@@ -36,7 +36,7 @@ Changes for DeepSkyStacker 6.2.3 Beta 4
     The code was changed to avoid raising an exception.    Inaccessible file list entries will be removed from the MRU list.
 
 4.  If a floating point FITS file is being read and the data values read are outside the range [DATAMIN, DATAMAX] 
-    specified in the FITS header or defaulted from the FITS/DDP settings, issue an warning reporting the data range in
+    specified in the FITS header or defaulted from the FITS/DDP settings, issue a warning reporting the data range in
     use and the actual out of range pixel values and stop processing the file.
 
 5.  Bug fix: Correction to handling of data in FITS files with signed integer data.   For example, when reading a FITS
