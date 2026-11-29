@@ -61,6 +61,10 @@ Changes for DeepSkyStacker 6.2.3 Beta 4
 11. Change the code in DeepSkyStackerLive to use qwt for the graphs, rather than QtCharts which is now deprecated.  QtGraphs
     was not an option because it uses the GPL license.
 
+12. Test version of an enhancement to allow flats, dark-flats, and the related bias frames to be shot with a different
+    ISO or Gain value from the lights, darks, and related bias frames.   This was reported by Ray Butler in the following
+    mailing list post: <https://groups.io/g/DeepSkyStacker/message/34084>.
+
 Changes for DeepSkyStacker 6.2.2
 ================================
 
