@@ -3,9 +3,9 @@
 #define DSSBETA
 
 #ifdef DSSBETA
-#define DSSBETARELEASE 4
-constexpr int DSSBETAEXPIREYEAR = 2026;
-constexpr int DSSBETAEXPIREMONTH = 12;
+#define DSSBETARELEASE 5
+constexpr int DSSBETAEXPIREYEAR = 2027;
+constexpr int DSSBETAEXPIREMONTH = 03;
 #endif
 
 #define DSSVER_MAJOR			6
