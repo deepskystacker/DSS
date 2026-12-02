@@ -272,8 +272,14 @@ double CBilinearParameters::Angle(int lWidth) const noexcept
 
 void CBilinearParameters::Offsets(double& dX, double& dY) const noexcept
 {
-	dX = a0 * fXWidth;
-	dY = b0 * fYWidth;
+	// The offset is the displacement of the centre of the frame, not of the
+	// origin: with any rotation between the frames the origin moves by a
+	// lever arm of up to half the frame diagonal, which swamps the real
+	// translation.  This is also the convention used by other tools.
+	const QPointF centre{ fXWidth / 2.0, fYWidth / 2.0 };
+	const QPointF mapped = transform(centre);
+	dX = mapped.x() - centre.x();
+	dY = mapped.y() - centre.y();
 }
 
 void CBilinearParameters::Footprint(QPointF& pt1, QPointF& pt2, QPointF& pt3, QPointF& pt4) const noexcept

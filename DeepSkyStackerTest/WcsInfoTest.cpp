@@ -186,9 +186,10 @@ TEST_CASE("WCS transformation recovers a known pixel shift", "[WCS][transformati
 	CHECK(centre.x() == Catch::Approx(1510.0).margin(1e-3));
 	CHECK(centre.y() == Catch::Approx(1020.0).margin(1e-3));
 
-	// Away from it the meridians converge, so the field is very slightly
-	// rotated between the two tangent points (about 0.003 degrees here),
-	// which moves pixel (0, 0) by a fraction of a pixel more.
+	// The reference pixel is the centre of the frame, so this is also the
+	// offset.  Away from the centre the meridians converge, so the field is
+	// very slightly rotated between the two tangent points (about 0.003
+	// degrees here).
 	double xOffset = 0.0, yOffset = 0.0;
 	t->Offsets(xOffset, yOffset);
 	CHECK(xOffset == Catch::Approx(10.0).margin(0.2));
@@ -219,10 +220,14 @@ TEST_CASE("WCS transformation rotation has the right sign for either parity", "[
 		const QPointF centre = t->transform(QPointF(1500.0, 1000.0));
 		CHECK(centre.x() == Catch::Approx(1500.0).margin(1e-6));
 		CHECK(centre.y() == Catch::Approx(1000.0).margin(1e-6));
-		// ... so the offset of pixel (0, 0) is far from zero.
-		double xOffset = 0.0, yOffset = 0.0;
+		// ... which is the centre of the frame, so the offset (the shift of
+		// the centre) is zero, even though pixel (0, 0) moves a long way.
+		double xOffset = 1.0, yOffset = 1.0;
 		t->Offsets(xOffset, yOffset);
-		CHECK(std::hypot(xOffset, yOffset) > 100.0);
+		CHECK(xOffset == Catch::Approx(0.0).margin(1e-6));
+		CHECK(yOffset == Catch::Approx(0.0).margin(1e-6));
+		const QPointF origin = t->transform(QPointF(0.0, 0.0));
+		CHECK(std::hypot(origin.x(), origin.y()) > 100.0);
 		CHECK(worstError(*t, frame, ref) < 1e-6);
 	}
 

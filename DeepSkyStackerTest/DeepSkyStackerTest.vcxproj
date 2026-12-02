@@ -145,6 +145,7 @@
     <ClCompile Include="AvxEntropyTest.cpp" />
     <ClCompile Include="AvxHistogramTest.cpp" />
     <ClCompile Include="AvxStackingTest.cpp" />
+    <ClCompile Include="BilinearParametersTest.cpp" />
     <ClCompile Include="BitMapFillerTest.cpp" />
     <ClCompile Include="catch_amalgamated.cpp" />
     <ClCompile Include="DeepSkyStackerTest.cpp" />
@@ -178,4 +179,4 @@
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-</Project>
+</Project>
