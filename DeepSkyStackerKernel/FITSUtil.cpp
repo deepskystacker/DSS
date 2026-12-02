@@ -760,7 +760,7 @@ bool CFITSReader::Read()
 	// This is to allow for the fact that the quantization of the data by RICE compression can result in values
 	// that are slightly outside the range of [DATAMIN, DATAMAX].
 	//
-	constexpr double allowedEpsilon = 1.0e-4;
+	constexpr double allowedEpsilon = 1.0e-3;
 
 	ZFUNCTRACE_RUNTIME();
 	bool result = true;
@@ -1097,6 +1097,20 @@ bool CFITSReader::Read()
 			// If any of the values are outside the range [dataMin, dataMax], then we have a problem with the data range.
 			// Allow for a small epsilon because RICE compression can result in values that are slightly outside the range of [DATAMIN, DATAMAX].
 			//
+#if (0)
+			qDebug() << "FITS file data range: redMin=" << redMin << ", redMax=" << redMax
+				<< ", greenMin=" << greenMin << ", greenMax=" << greenMax
+				<< ", blueMin=" << blueMin << ", blueMax=" << blueMax;
+			qDebug() << "FITS file DATAMIN=" << dataMin << ", DATAMAX=" << dataMax;
+			qDebug() << "FITS file allowedEpsilon=" << allowedEpsilon;
+			qDebug() << "std::fabs(dataMin - redMin)=" << std::fabs(dataMin - redMin) <<
+				" std::fabs(redMax - dataMax)=" << std::fabs(redMax - dataMax);
+			qDebug() << "std::fabs(dataMin - greenMin)=" << std::fabs(dataMin - greenMin) <<
+				" std::fabs(greenMax - dataMax)=" << std::fabs(greenMax - dataMax);
+			qDebug() << "std::fabs(dataMin - blueMin)=" << std::fabs(dataMin - blueMin) <<
+				" std::fabs(blueMax - dataMax)=" << std::fabs(blueMax - dataMax);
+#endif
+
 			if (((redMin   < dataMin) && (std::fabs(dataMin - redMin)   > allowedEpsilon)) || ((redMax   > dataMax) && (std::fabs(redMax - dataMax)   > allowedEpsilon)) ||
 				((greenMin < dataMin) && (std::fabs(dataMin - greenMin) > allowedEpsilon)) || ((greenMax > dataMax) && (std::fabs(greenMax - dataMax) > allowedEpsilon)) ||
 				((blueMin  < dataMin) && (std::fabs(dataMin - blueMin)  > allowedEpsilon)) || ((blueMax  > dataMax) && (std::fabs(blueMax - dataMax)  > allowedEpsilon)) )
