@@ -57,6 +57,9 @@
     <ClCompile Include="TimeStampTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BilinearParametersTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="WcsInfoTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -81,4 +84,4 @@
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
-</Project>
+</Project>
