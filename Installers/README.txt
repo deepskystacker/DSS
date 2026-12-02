@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.2.3 Beta 4
+Welcome to DeepSkyStacker 6.2.3 Beta 5
 ===============================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.2.3 Beta 4
+Changes for DeepSkyStacker 6.2.3 Beta 5
 ================================
 
 1.  Bug fix: MasterDark and MasterDarkFlat files were written without the TIFF EXIF Exposure tag, and the code that
@@ -64,6 +64,13 @@ Changes for DeepSkyStacker 6.2.3 Beta 4
 12. Test version of an enhancement to allow flats, dark-flats, and the related bias frames to be shot with a different
     ISO or Gain value from the lights, darks, and related bias frames.   This was reported by Ray Butler in the following
     mailing list post: <https://groups.io/g/DeepSkyStacker/message/34084>.
+
+13. Increase the acceptable epsilon value for DATAMIN and DATAMAX to 1.0E-3 from 1.0e-4.
+
+14. Report frame offset (dX, dY) as the shift of the image centre rather than the shift of pixel (0,0)
+    For small image rotations the results are similar, but with large rotations, the rotation moves pixel (0,0) by hundreds
+    of pixels.  That lever arm swamps the real translation.  Reporting the shift of the centre pixel aligns with other
+    software such as Maxim DL.
 
 Changes for DeepSkyStacker 6.2.2
 ================================
