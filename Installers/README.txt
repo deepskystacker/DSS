@@ -55,8 +55,7 @@ Changes for DeepSkyStacker 6.2.3 Beta 5
     DATAMAX when reading FITS files containing floating point data.  This is necessary because the quantization of the
     data by RICE compression can result in values that are slightly outside the range [DATAMIN, DATAMAX].
 
-10. Update Qt to 6.12.1 for Linux and Windows, and to 6.12.0 for macOS until a problem with the packaging of QtWebEngine
-    (which is needed by uchmviewer) is resolved.
+10. Update Qt to 6.12.1 for all platforms
 
 11. Change the code in DeepSkyStackerLive to use qwt for the graphs, rather than QtCharts which is now deprecated.  QtGraphs
     was not an option because it uses the GPL license.
@@ -65,7 +64,7 @@ Changes for DeepSkyStacker 6.2.3 Beta 5
     ISO or Gain value from the lights, darks, and related bias frames.   This was reported by Ray Butler in the following
     mailing list post: <https://groups.io/g/DeepSkyStacker/message/34084>.
 
-13. Increase the acceptable epsilon value for DATAMIN and DATAMAX to 1.0E-3 from 1.0e-4.
+13. Increase the acceptable epsilon value for DATAMIN and DATAMAX to 1.0e-3 from 1.0e-4.
 
 14. Report frame offset (dX, dY) as the shift of the image centre rather than the shift of pixel (0,0)
     For small image rotations the results are similar, but with large rotations, the rotation moves pixel (0,0) by hundreds
