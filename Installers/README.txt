@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.2.3 Beta 5
+Welcome to DeepSkyStacker 6.3.0 Beta 1
 ===============================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.2.3 Beta 5
+Changes for DeepSkyStacker 6.3.0 Beta 1
 ================================
 
 1.  Bug fix: MasterDark and MasterDarkFlat files were written without the TIFF EXIF Exposure tag, and the code that
@@ -70,6 +70,8 @@ Changes for DeepSkyStacker 6.2.3 Beta 5
     For small image rotations the results are similar, but with large rotations, the rotation moves pixel (0,0) by hundreds
     of pixels.  That lever arm swamps the real translation.  Reporting the shift of the centre pixel aligns with other
     software such as Maxim DL.
+	
+15. Add support for plate-solving all images for registration and stacking using a C++ port of skyshot-solver.
 
 Changes for DeepSkyStacker 6.2.2
 ================================
