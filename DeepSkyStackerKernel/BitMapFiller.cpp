@@ -114,7 +114,7 @@ size_t NonAvxBitmapFiller::Write(const void* source, const size_t bytesPerPixel,
 
 	if (this->isGray)
 	{
-		ZASSERTSTATE(bytesPerPixel == this->bytesPerChannel);
+		ZASSERTSTATE(bytesPerPixel == static_cast<size_t>(this->bytesPerChannel));
 		// constexpr size_t vectorLen = 16;
 		redBuffer.resize(nrPixels);
 
@@ -139,7 +139,7 @@ size_t NonAvxBitmapFiller::Write(const void* source, const size_t bytesPerPixel,
 	}
 	else
 	{
-		ZASSERTSTATE(bytesPerPixel == this->bytesPerChannel * 3);
+		ZASSERTSTATE(bytesPerPixel == static_cast<size_t>(this->bytesPerChannel) * 3);
 		redBuffer.resize(nrPixels);
 		greenBuffer.resize(nrPixels);
 		blueBuffer.resize(nrPixels);

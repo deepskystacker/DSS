@@ -12,6 +12,7 @@
 #include "ColorHelpers.h"
 #include "dssbase.h"
 #include "FITSUtil.h"
+#include "RegisterEngine.h"
 #include <fitsio.h>
 
 
@@ -1542,6 +1543,49 @@ bool	CFITSWriter::WriteKey(const char * szKey, const QString& szValue, const cha
 
 /* ------------------------------------------------------------------- */
 
+bool CFITSWriter::WritePlateSolution(const TanSipSolution& solution)
+{
+	const WCSKeywords keys{ solution.linear.toKeywords() };
+	const bool distorted = solution.order != 0;
+	const QString suffix{ distorted ? "-SIP" : "" };
+
+	bool result = WriteKey("WCSAXES", 2);
+	result = result && WriteKey("CTYPE1", keys.ctype1 + suffix);
+	result = result && WriteKey("CTYPE2", keys.ctype2 + suffix);
+	result = result && WriteKey("CUNIT1", keys.cunit1);
+	result = result && WriteKey("CUNIT2", keys.cunit2);
+	result = result && WriteKey("CRVAL1", *keys.crval1, "RA at the reference pixel");
+	result = result && WriteKey("CRVAL2", *keys.crval2, "Dec at the reference pixel");
+	result = result && WriteKey("CRPIX1", *keys.crpix1, "Reference pixel X");
+	result = result && WriteKey("CRPIX2", *keys.crpix2, "Reference pixel Y");
+	result = result && WriteKey("CD1_1", *keys.cd11);
+	result = result && WriteKey("CD1_2", *keys.cd12);
+	result = result && WriteKey("CD2_1", *keys.cd21);
+	result = result && WriteKey("CD2_2", *keys.cd22);
+	result = result && WriteKey("RADESYS", QStringLiteral("ICRS"), "Celestial reference system");
+
+	if (!distorted)
+		return result;
+
+	const auto writePolynomials = [this](const char* first, const char* second, const int order, const std::vector<SipTerm>& terms) -> bool
+	{
+		bool written = WriteKey(QString("%1_ORDER").arg(first).toLatin1().constData(), order, "SIP polynomial order");
+		written = written && WriteKey(QString("%1_ORDER").arg(second).toLatin1().constData(), order, "SIP polynomial order");
+		for (const SipTerm& term : terms)
+		{
+			written = written && WriteKey(QString("%1_%2_%3").arg(first).arg(term.p).arg(term.q).toLatin1().constData(), term.a);
+			written = written && WriteKey(QString("%1_%2_%3").arg(second).arg(term.p).arg(term.q).toLatin1().constData(), term.b);
+		}
+		return written;
+	};
+
+	result = result && writePolynomials("A", "B", solution.order, solution.forward);
+	result = result && writePolynomials("AP", "BP", solution.inverseOrder, solution.inverse);
+	return result;
+}
+
+/* ------------------------------------------------------------------- */
+
 void	CFITSWriter::WriteAllKeys()
 {
 	bool bFound = false;
@@ -1570,7 +1614,7 @@ void	CFITSWriter::WriteAllKeys()
 		int				nStatus = 0;
 
 
-		for (int i = 0;i<m_ExtraInfo.m_vExtras.size();i++)
+		for (size_t i = 0; i < m_ExtraInfo.m_vExtras.size(); i++)
 		{
 			const ExtraInfo &ei = m_ExtraInfo.m_vExtras[i];
 			char szValue[FLEN_VALUE];
@@ -1750,6 +1794,19 @@ bool CFITSWriter::Open()
 					bResult = bResult && WriteKey("DSSCFATYPE", static_cast<int>(m_CFAType));
 
 				WriteKey("SOFTWARE", QString("DeepSkyStacker %1").arg(VERSION_DEEPSKYSTACKER).toUtf8());
+
+				//
+				// WCS keywords propagated from the reference frame don't describe
+				// a final image, so must not be copied to it
+				//
+				if (plateSolution)
+				{
+					std::erase_if(m_ExtraInfo.m_vExtras,
+						[](const ExtraInfo& extra) { return WCSInfo::isWcsKeyword(extra.m_strName); });
+					if (plateSolution->linear.ok)
+						bResult = bResult && WritePlateSolution(*plateSolution);
+				}
+
 				WriteAllKeys();
 			};
 
@@ -2144,6 +2201,39 @@ bool CFITSWriteFromMemoryBitmap::OnClose()
 {
 	return true;
 };
+
+/* ------------------------------------------------------------------- */
+
+bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, FITSFORMAT FITSFormat)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	if (pBitmap == nullptr)
+		return false;
+
+	const bool monochrome = pBitmap->IsMonochrome();
+	const auto luminance = [pBitmap, monochrome](const int x, const int y) -> double
+	{
+		if (monochrome)
+		{
+			double gray = 0;
+			pBitmap->GetPixel(x, y, gray);
+			return gray;
+		}
+		double red = 0, green = 0, blue = 0;
+		pBitmap->GetPixel(x, y, red, green, blue);
+		return (red + green + blue) / 3.0;
+	};
+
+	CFITSWriteFromMemoryBitmap fits{ szFileName, pBitmap, pProgress };
+	fits.m_ExtraInfo = pBitmap->m_ExtraInfo;
+	fits.m_DateTime = pBitmap->m_DateTime;
+	fits.SetFormat(FITSFormat);
+	fits.plateSolution = DSS::plateSolveImage(pBitmap->Width(), pBitmap->Height(), luminance,
+		pBitmap->m_ExtraInfo, szFileName, pProgress);
+
+	return fits.Open() && fits.Write();
+}
 
 /* ------------------------------------------------------------------- */
 

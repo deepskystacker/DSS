@@ -11,6 +11,12 @@ namespace DSS { class OldProgressBase; }
 
 /* ------------------------------------------------------------------- */
 
+namespace skyshot::image_io
+{
+	struct GrayImage;
+	struct SourceInfo;
+}
+
 class CRegisteredFrame
 {
 public:
@@ -74,6 +80,13 @@ public:
 		return m_bInfoOk;
 	}
 
+	//
+	// The astrometric solution found by plate solving, if any (ok is false
+	// otherwise).  It is kept in the .info.txt file and, like a WCS read from
+	// the image file, refers to the pixels of the bitmap as DSS loads it.
+	//
+	DSS::WCSInfo solvedWcs_;
+
 	bool	SaveRegisteringInfo(const fs::path& szInfoFileName);
 	bool	LoadRegisteringInfo(const fs::path& szInfoFileName);
 };
@@ -81,6 +94,26 @@ public:
 namespace DSS {
 	size_t registerSubRect(const CGrayBitmap& inputBitmap, const double detectionThreshold, const DSSRect& rc, STARSET& stars,
 		std::pair<double, double>* backgroundLevelCache, const QPointF& comet);
+
+	//
+	// Call at the start of a registration run.  Returns false, having told the
+	// user why, if plate solving is selected but its index files can't be used.
+	//
+	bool preparePlateSolving();
+
+	//
+	// Plate solve a finished (e.g. stacked) image so that the solution can be
+	// saved with it.  luminance(x, y) must return values in the range [0, 256)
+	// and be safe to call from several threads at once.  extraInfo supplies
+	// any header keywords that hint where the telescope was pointing.
+	//
+	// The result refers to the bitmap's own pixel coordinates, and includes
+	// distortion terms if they are needed.  linear.ok is false if the image
+	// couldn't be solved, e.g. because the star index files
+	// haven't been downloaded.
+	//
+	TanSipSolution plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
+		const CBitmapExtraInfo& extraInfo, const fs::path& file, OldProgressBase* progress);
 }
 
 /* ------------------------------------------------------------------- */
@@ -129,6 +162,7 @@ public:
 	void SaveRegisteringInfo();
 
 private:
+	void PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
 	bool ReadInfoFileName();
 	double RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
 	double ComputeMedianValue(const CGrayBitmap& Bitmap) const;

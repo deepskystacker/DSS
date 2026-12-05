@@ -471,7 +471,7 @@ namespace DSS
 			for (int j = 0; j < static_cast<int>(height); j++)
 			{
 				QRgb* pOutPixel = reinterpret_cast<QRgb*>(pImageData + (j * bytes_per_line));
-				for (int i = 0; i < width; i++)
+				for (size_t i = 0; i < width; i++)
 				{
 					double			fRed, fGreen, fBlue;
 					pStackedImage->GetPixel(i, j, fRed, fGreen, fBlue);
@@ -503,7 +503,7 @@ namespace DSS
 				QRgb* pOutPixel = reinterpret_cast<QRgb*>(pImageData + (j * bytes_per_line));
 				threadVars.pixelItSrc.Reset(0, j);
 
-				for (int i = 0; i < width; i++, ++threadVars.pixelItSrc, ++pOutPixel)
+				for (int i = 0; i < static_cast<int>(width); i++, ++threadVars.pixelItSrc, ++pOutPixel)
 				{
 					double			fRed, fGreen, fBlue;
 					threadVars.pixelItSrc.GetPixel(fRed, fGreen, fBlue);

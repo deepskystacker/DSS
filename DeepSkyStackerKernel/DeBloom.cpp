@@ -115,7 +115,7 @@ bool CDeBloom::IsBottomEdge(CMemoryBitmap const* pBitmap, int x, int y) const
 inline double ComputeCenter(std::vector<double> & vValues)
 {
 	double fResult = -1.0;
-	int i;
+	size_t i;
 	bool bEmptyValues = false;
 	int lStartEmpty = -1, lEndEmpty = -1;
 	double fSum = 0, fNrValues = 0;
@@ -124,9 +124,9 @@ inline double ComputeCenter(std::vector<double> & vValues)
 	{
 		if (vValues[i]<0)
 		{
-			lEndEmpty = i+1;
+			lEndEmpty = static_cast<int>(i+1);
 			if (lStartEmpty<0)
-				lStartEmpty = i+1;
+				lStartEmpty = static_cast<int>(i+1);
 			bEmptyValues = true;
 		};
 	};
@@ -147,12 +147,12 @@ inline double ComputeCenter(std::vector<double> & vValues)
 
 		if (lNrLeftKeptValues>lNrKeptValues)
 		{
-			for (i = 0;i<lNrLeftKeptValues-lNrKeptValues;i++)
+			for (i = 0;i<static_cast<size_t>(lNrLeftKeptValues-lNrKeptValues);i++)
 				vValues[i] = -1.0;
 		}
 		else if (lNrRightKeptValues>lNrKeptValues)
 		{
-			for (i = 0;i<lNrRightKeptValues-lNrKeptValues;i++)
+			for (i = 0;i<static_cast<size_t>(lNrRightKeptValues-lNrKeptValues);i++)
 				vValues[vValues.size()-1-i] = -1.0;
 		};
 	};
@@ -699,7 +699,7 @@ void	CDeBloom::ComputeStarCenter(CMemoryBitmap * pBitmap, C8BitGrayBitmap * pMas
 	vAngles.push_back(225);
 	vAngles.push_back(315);
 
-	for (int a = 0;a<vAngles.size();a++)
+	for (size_t a = 0;a<vAngles.size();a++)
 	{
 		bFound = false;
 		for (i = 1;i<=fRadius*2.0 && !bFound;i++)
@@ -778,7 +778,7 @@ void	CDeBloom::MarkBorderAsBloomed(CMemoryBitmap * pMask, int x, int y, std::vec
 		vTests.emplace_back(x + 1, y - 0);
 		vTests.emplace_back(x + 1, y + 1);
 
-		for (int i = 0;i<vTests.size() && bBloomed;i++)
+		for (size_t i = 0;i<vTests.size() && bBloomed;i++)
 		{
 			//
 			// Don't attempt to check Pixel values that are out of bounds
@@ -963,7 +963,7 @@ void CDeBloom::ExpandBloomedArea(CMemoryBitmap const* pBitmap, C8BitGrayBitmap *
 		//ComputeStarCenter(ptStar.X, ptStar.Y, fRadius);
 
 		// Mark bloom area borders
-		for (int i = 0;i<vBloomed.size();i++)
+		for (size_t i = 0;i<vBloomed.size();i++)
 		{
 			MarkBloomBorder(pMask, vBloomed[i].x()-1, vBloomed[i].y()-1, vBorders);
 			MarkBloomBorder(pMask, vBloomed[i].x()  , vBloomed[i].y()-1, vBorders);
@@ -976,7 +976,7 @@ void CDeBloom::ExpandBloomedArea(CMemoryBitmap const* pBitmap, C8BitGrayBitmap *
 		};
 
 		// And mark lonely borders as bloomed
-		for (int i = 0;i<vBorders.size();i++)
+		for (size_t i = 0;i<vBorders.size();i++)
 			MarkBorderAsBloomed(pMask, static_cast<int>(vBorders[i].x()), static_cast<int>(vBorders[i].y()), vBloomed);
 
 		bs.m_fRadius = fRadius;
@@ -986,7 +986,7 @@ void CDeBloom::ExpandBloomedArea(CMemoryBitmap const* pBitmap, C8BitGrayBitmap *
 	else
 	{
 		// Reset the bloomed area
-		for (int i = 0;i<vBloomed.size();i++)
+		for (size_t i = 0;i<vBloomed.size();i++)
 			pMask->SetPixel(vBloomed[i].x(), vBloomed[i].y(), 0.0);
 	}
 }
@@ -1085,7 +1085,7 @@ void	CDeBloom::AddStar(CMemoryBitmap * pBitmap, C8BitGrayBitmap * pMask, CBloome
 
 	fFactor1 = 2.0*bs.m_fRadius*bs.m_fRadius;
 
-	for (int i = 0;i<bs.m_vBloomed.size();i++)
+	for (size_t i = 0;i<bs.m_vBloomed.size();i++)
 	{
 		double			fMask,
 						fValue,
@@ -1114,7 +1114,7 @@ void	CDeBloom::AddStar(CMemoryBitmap * pBitmap, C8BitGrayBitmap * pMask, CBloome
 
 			double		fBloomValue = 0.0;
 			double		fBloomWeight = 0.0;
-			for (int a = 0;a<bs.m_vBlooms.size();a++)
+			for (size_t a = 0;a<bs.m_vBlooms.size();a++)
 			{
 				double	fBloomDistance;
 
@@ -1253,7 +1253,7 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 	}
 
 	// Process recursively unprocessed
-	int					lNrUnprocessed = 0;
+	size_t	lNrUnprocessed = 0;
 
 	if (vUnprocessed.size())
 	{
@@ -1261,7 +1261,7 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 
 		while (vUnprocessed.size() && (vUnprocessed.size() != lNrUnprocessed))
 		{
-			for (int i = 0;i<vNewlyProcessed.size();i++)
+			for (size_t i = 0;i<vNewlyProcessed.size();i++)
 				pMask->SetPixel(vNewlyProcessed[i].x(), vNewlyProcessed[i].y(), 190.0);
 			vNewlyProcessed.clear();
 
@@ -1271,7 +1271,7 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 
 			vUnprocessed.clear();
 
-			for (int i = 0;i<vToProcess.size();i++)
+			for (size_t i = 0;i<vToProcess.size();i++)
 			{
 				double				fValue;
 				bool				bDone;
@@ -1304,7 +1304,7 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 	WriteTIFF("E:\\BloomImage_Step1.tif", pBitmap, nullptr, nullptr);
 #endif
 
-	for (int i = 0;i<m_vBloomedStars.size();i++)
+	for (size_t i = 0;i<m_vBloomedStars.size();i++)
 	{
 		AddStar(pBitmap, pMask.get(), m_vBloomedStars[i]);
 	}

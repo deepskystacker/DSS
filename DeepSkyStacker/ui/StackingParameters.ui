@@ -224,7 +224,7 @@
 (if available) to determine image offsets and rotation.</string>
             </property>
             <property name="text">
-             <string>Use FITS WCS Data</string>
+             <string>Use WCS Data</string>
             </property>
            </widget>
           </item>

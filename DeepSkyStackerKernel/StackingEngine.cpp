@@ -2801,7 +2801,7 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 	strBackgroundCalibration = QCoreApplication::translate("StackRecap", "RGB Channels Background Calibration: %1", "IDS_RECAP_BACKGROUNDCALIBRATION").arg((CalibrationMode == BCM_RGB) ? strYes : strNo);
 	strPerChannelBackgroundCalibration = QCoreApplication::translate("StackRecap", "Per Channel Background Calibration: %1", "IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION").arg((CalibrationMode == BCM_PERCHANNEL) ? strYes : strNo);
 
-	for (int i = 0; i < tasks.m_vStacks.size(); i++)
+	for (size_t i = 0; i < tasks.m_vStacks.size(); i++)
 	{
 		CStackingInfo& si = tasks.m_vStacks[i];
 
@@ -3029,7 +3029,7 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 
 	if (!bitmapsToStack.empty())
 	{
-		for (int i = 0; i < tasks.m_vStacks.size(); i++)
+		for (size_t i = 0; i < tasks.m_vStacks.size(); i++)
 		{
 			CStackingInfo& si = tasks.m_vStacks[i];
 

@@ -45,6 +45,8 @@
 #include "RecommendedSettings.h"
 #include "StackSettings.h"
 #include "RegisterEngine.h"
+#include "PlateSolveData.h"
+#include "PlateSolveDownloadDlg.h"
 
 extern bool		g_bShowRefStars;
 
@@ -86,6 +88,7 @@ namespace DSS
 		connect(ui->buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
 		connect(ui->forceRegister, &QCheckBox::checkStateChanged, this, &RegisterSettings::forceRegister_stateChanged);
+		connect(ui->plateSolve, &QCheckBox::checkStateChanged, this, &RegisterSettings::plateSolve_stateChanged);
 		connect(ui->hotPixels, &QCheckBox::checkStateChanged, this, &RegisterSettings::hotPixels_stateChanged);
 		connect(ui->stackAfter, &QGroupBox::clicked, this, &RegisterSettings::stackAfter_clicked);
 		connect(ui->percentStack, &QLineEdit::editingFinished, this, &RegisterSettings::percentStack_editingFinished);
@@ -111,6 +114,7 @@ namespace DSS
 	{
 		QSettings settings;
 		QString string;
+		bool plateSolve = workspace->value("Register/PlateSolve", false).toBool();
 		// bool checked = false;
 
 		//
@@ -140,6 +144,11 @@ namespace DSS
 		stackAfter = workspace->value("Register/StackAfter", false).toBool();
 		ui->stackAfter->setChecked(stackAfter);
 		ui->percentStack->setEnabled(stackAfter);
+
+		//
+		// Do we want to plate solve the images to do the registration?
+		//
+		ui->plateSolve->setChecked(plateSolve);
 
 		ui->hotPixels->setChecked(workspace->value("Register/DetectHotPixels", false).toBool());
 
@@ -240,8 +249,16 @@ namespace DSS
 		}
 
 		ui->forceRegister->setChecked(forceRegister);
+		// The signals aren't connected yet, so set the enabled states explicitly
+		updateDetectionControls();
 		connectSignalsToSlots();
 
+		//
+		// Plate solving may already be selected, but the files it needs have
+		// gone.  Check once this dialog is on the screen (we're still inside
+		// its showEvent), so that the download dialog appears on top of it.
+		//
+		QTimer::singleShot(0, this, &RegisterSettings::checkPlateSolveData);
 	}
 
 	void RegisterSettings::forceRegister_stateChanged(int)
@@ -251,6 +268,67 @@ namespace DSS
 		// calling exec() on this dialog.  So only held as a class variable
 		//
 		forceRegister = ui->forceRegister->isChecked();
+	}
+
+	void RegisterSettings::plateSolve_stateChanged(int)
+	{
+		const bool plateSolve = ui->plateSolve->isChecked();
+
+		// If the files can't be had turn plate solving back off, which calls
+		// this slot again
+		if (plateSolve && !plateSolveDataAvailable())
+		{
+			ui->plateSolve->setChecked(false);
+			return;
+		}
+
+		workspace->setValue("Register/PlateSolve", plateSolve);
+
+		//
+		// Plate solving records where each frame is on the sky, so have stacking
+		// use that to align them.  The user can still turn it off again in the
+		// stacking settings, and turning plate solving off leaves it alone
+		// because it also applies to files that already contain WCS data.
+		//
+		if (plateSolve)
+			workspace->setValue("Stacking/UseWCS", true);
+
+		updateDetectionControls();
+	}
+
+	//
+	// Plate solving needs the index files.  If they aren't present offer to
+	// download them.  Returns false if they are still not available.
+	//
+	bool RegisterSettings::plateSolveDataAvailable()
+	{
+		if (PlateSolveData::isInstalled(PlateSolveData::directory()))
+			return true;
+
+		PlateSolveDownloadDlg dlg{ this };
+		return dlg.exec() == QDialog::Accepted;
+	}
+
+	void RegisterSettings::checkPlateSolveData()
+	{
+		if (ui->plateSolve->isChecked() && !plateSolveDataAvailable())
+			ui->plateSolve->setChecked(false);
+	}
+
+	//
+	// The star detection controls don't apply when plate solving
+	//
+	void RegisterSettings::updateDetectionControls()
+	{
+		const bool detect = !ui->plateSolve->isChecked();
+		const bool manualThreshold = detect && !ui->checkBox_autoThreshold->isChecked();
+
+		ui->luminanceThreshold->setEnabled(manualThreshold);
+		ui->label_4->setEnabled(manualThreshold);
+		ui->checkBox_autoThreshold->setEnabled(detect);
+		// Computing the number of stars needs a light frame to work on
+		ui->computeDetectedStars->setEnabled(detect && !firstLightFrame.empty());
+		ui->medianFilter->setEnabled(detect);
 	}
 
 	void RegisterSettings::hotPixels_stateChanged(const int state)

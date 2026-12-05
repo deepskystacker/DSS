@@ -61,7 +61,7 @@ private:
 	inline bool	IsXYOk(size_t x, size_t y) const
 	{
 		// Remove the test for >= 0 for size_t
-		return (x < m_lWidth && y < m_lHeight);
+		return (x < static_cast<size_t>(m_lWidth) && y < static_cast<size_t>(m_lHeight));
 	}
 
 	size_t GetOffset(const size_t x, const size_t y) const

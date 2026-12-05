@@ -101,7 +101,7 @@
         <translation>DeepSkyStacker versiunea %1</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="49"/>
+        <location filename="../About.cpp" line="50"/>
         <source>RAW file decoding by LibRaw (version %1)
 Copyright © 1997-2025 LibRaw LLC</source>
         <comment>IDS_ABOUT_DCRAW</comment>
@@ -109,7 +109,7 @@ Copyright © 1997-2025 LibRaw LLC</source>
 Copyright © 1997-2025 LibRaw LLC</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="59"/>
+        <location filename="../About.cpp" line="60"/>
         <source>TIFF file encoding/decoding by LibTIFF (version %1)
 Copyright © 1988-1997 Sam Leffler
 Copyright © 1991-1996 Silicon Graphics, Inc.</source>
@@ -119,7 +119,7 @@ Copyright © 1988-1997 Sam Leffler
 Copyright © 1991-1996 Silicon Graphics, Inc.</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="66"/>
+        <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
 Copyright NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
@@ -127,106 +127,105 @@ Copyright NASA</source>
 Copyright NASA</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="73"/>
-        <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.3
+        <location filename="../About.cpp" line="74"/>
+        <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
 Copyright 2004-2025 Exiv2 authors</source>
-        <translation>Metadate imagini Exif, IPTC, XMP și ICC de Exiv2 - Versiunea 0.28.3
-Drepturi de autor 2004-2025 Autori Exiv2</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="79"/>
+        <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
 Copyright Tőkés Attila</source>
         <translation>Suport SMTP de către clientul SMTP pentru Qt (C++) - Versiunea 2.0
 Drepturi de autor Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="93"/>
+        <location filename="../About.cpp" line="94"/>
         <source>Default</source>
         <translation>Implicit</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="113"/>
+        <location filename="../About.cpp" line="114"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>Versiune spaniolă: Ricardo Contreras și echipa</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="117"/>
+        <location filename="../About.cpp" line="118"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>Versiune cehă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="121"/>
+        <location filename="../About.cpp" line="122"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>Versiune italiană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="125"/>
+        <location filename="../About.cpp" line="126"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>Versiune catalană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="129"/>
+        <location filename="../About.cpp" line="130"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>Versiune germană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="131"/>
-        <location filename="../About.cpp" line="135"/>
-        <location filename="../About.cpp" line="147"/>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="132"/>
+        <location filename="../About.cpp" line="136"/>
+        <location filename="../About.cpp" line="148"/>
         <location filename="../About.cpp" line="152"/>
+        <location filename="../About.cpp" line="153"/>
         <source>and</source>
         <translation>și</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="134"/>
+        <location filename="../About.cpp" line="135"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>Versiune olandeză:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="138"/>
+        <location filename="../About.cpp" line="139"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>Versiunea chineză simplificată: 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="141"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>Versiunea Chineză Tradițională:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="145"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>Versiunea portugheză:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="150"/>
+        <location filename="../About.cpp" line="151"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>&quot;Versiunea română:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="156"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>Versiunea rusă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>Versiunea Turcă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="163"/>
+        <location filename="../About.cpp" line="164"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>Versiunea japoneză: 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1205,6 +1204,169 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
     </message>
 </context>
 <context>
+    <name>DSS::PlateSolveDownloadDlg</name>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="14"/>
+        <source>Download plate solving files</source>
+        <translation>Descărcare fișiere pentru rezolvarea astrometrică</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="20"/>
+        <source>Plate solving needs star index files which are not present on this computer. They can be downloaded now from skyshot.app (about 4.9 GB). The index data is provided for non-commercial use: see the licence files that are installed with it.</source>
+        <translation>Rezolvarea astrometrică necesită fișiere index de stele care nu există pe acest calculator. Ele pot fi descărcate acum de pe skyshot.app (aproximativ 4,9 GB). Datele index sunt furnizate pentru uz necomercial: consultați fișierele de licență instalate împreună cu ele.</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="30"/>
+        <source>Directory for the files:</source>
+        <translation>Director pentru fișiere:</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="45"/>
+        <source>Browse...</source>
+        <translation>Răsfoire...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <source>Download</source>
+        <translation>Descarcă</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <source>Select the directory for the plate solving files</source>
+        <translation>Selectați directorul pentru fișierele de rezolvare astrometrică</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <source>Please enter the full path of a directory.</source>
+        <translation>Introduceți calea completă a unui director.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <source>The files are already present in this directory.</source>
+        <translation>Fișierele există deja în acest director.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <source>Use</source>
+        <translation>Utilizează</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <source>Unable to determine the free space for this directory.</source>
+        <translation>Nu se poate determina spațiul liber pentru acest director.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
+        <translation>Fișierele vor ocupa %1.  Spațiu liber necesar în timpul instalării: %2.  Disponibil: %3.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <source>There is not enough free space.</source>
+        <translation>Nu există suficient spațiu liber.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <source>Connecting...</source>
+        <translation>Se conectează...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <source>Cancelling...</source>
+        <translation>Se anulează...</translation>
+    </message>
+</context>
+<context>
+    <name>DSS::PlateSolveDownloader</name>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <source>Waiting for permission to create the directory...</source>
+        <translation>Se așteaptă permisiunea de a crea directorul...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="205"/>
+        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <source>Unable to create the directory %1</source>
+        <translation>Nu se poate crea directorul %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <source>Another download is already using this directory.</source>
+        <translation>O altă descărcare folosește deja acest director.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
+        <translation>%1 există deja, dar nu este o copie completă a fișierelor așteptate. Ștergeți-l sau alegeți alt director.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <source>Only HTTPS downloads are allowed.</source>
+        <translation>Sunt permise numai descărcările HTTPS.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <source>Downloading %1</source>
+        <translation>Se descarcă %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <source>The server returned an unexpected range.</source>
+        <translation>Serverul a returnat un interval neașteptat.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <source>The server returned HTTP status %1.</source>
+        <translation>Serverul a returnat starea HTTP %1.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <source>The download is larger than expected.</source>
+        <translation>Descărcarea este mai mare decât se aștepta.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <source>Download failed: %1</source>
+        <translation>Descărcarea a eșuat: %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <source>The download is incomplete.</source>
+        <translation>Descărcarea este incompletă.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <source>Verifying %1</source>
+        <translation>Se verifică %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <source>The downloaded file is corrupt and has been removed. Please try again.</source>
+        <translation>Fișierul descărcat este deteriorat și a fost șters. Încercați din nou.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <source>Unable to remove %1</source>
+        <translation>Nu se poate șterge %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <source>Unable to rename %1</source>
+        <translation>Nu se poate redenumi %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <source>The downloaded archive does not have the expected contents.</source>
+        <translation>Arhiva descărcată nu are conținutul așteptat.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <source>Unpacking %1</source>
+        <translation>Se dezarhivează %1</translation>
+    </message>
+</context>
+<context>
     <name>DSS::PostCalibration</name>
     <message>
         <location filename="../ui/PostCalibration.ui" line="14"/>
@@ -1285,7 +1447,7 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
         <translation>filtrul gaussian</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="386"/>
+        <location filename="../PostCalibration.cpp" line="388"/>
         <source>Cosmetic
 Detected Hot Pixels: %L1 (%L2%)
 Detected Cold Pixels: %L3 (%L4%)
@@ -1950,82 +2112,87 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
     </message>
     <message>
         <location filename="../ui/RegisterSettings.ui" line="225"/>
+        <source>Plate solve images to register light frames</source>
+        <translation>Înregistrează cadrele light prin rezolvarea astrometrică a imaginilor</translation>
+    </message>
+    <message>
+        <location filename="../ui/RegisterSettings.ui" line="232"/>
         <source>Star detection threshold</source>
         <translation>Nivel detectie stele</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="268"/>
+        <location filename="../ui/RegisterSettings.ui" line="275"/>
         <source>Use automatic threshold</source>
         <translation>Utilizați pragul automat</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="290"/>
+        <location filename="../ui/RegisterSettings.ui" line="297"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Calculez numarul de stele detectate</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="333"/>
+        <location filename="../ui/RegisterSettings.ui" line="340"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
         <translation>Redu zgomotul folosind un filtru median</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="189"/>
+        <location filename="../RegisterSettings.cpp" line="198"/>
         <source>Don&apos;t forget to add and check dark, flat and offset frames before stacking.</source>
         <comment>IDS_CHECK_DARKFLATOFFSET</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre dark, flat si offset inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="192"/>
+        <location filename="../RegisterSettings.cpp" line="201"/>
         <source>Don&apos;t forget to add and check dark and flat frames before stacking.</source>
         <comment>IDS_CHECK_DARKFLAT</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre dark si flat inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="195"/>
+        <location filename="../RegisterSettings.cpp" line="204"/>
         <source>Don&apos;t forget to add and check dark and offset frames before stacking.</source>
         <comment>IDS_CHECK_DARKOFFSET</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre dark si offset inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="198"/>
+        <location filename="../RegisterSettings.cpp" line="207"/>
         <source>Don&apos;t forget to add and check flat and offset frames before stacking.</source>
         <comment>IDS_CHECK_FLATOFFSET</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre flat si offset inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="201"/>
+        <location filename="../RegisterSettings.cpp" line="210"/>
         <source>Don&apos;t forget to add and check dark frames before stacking.</source>
         <comment>IDS_CHECK_DARK</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre dark inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="204"/>
+        <location filename="../RegisterSettings.cpp" line="213"/>
         <source>Don&apos;t forget to add and check flat frames before stacking.</source>
         <comment>IDS_CHECK_FLAT</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre flat inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="207"/>
+        <location filename="../RegisterSettings.cpp" line="216"/>
         <source>Don&apos;t forget to add and check offset frames before stacking.</source>
         <comment>IDS_CHECK_OFFSET</comment>
         <translation>Nu uitati sa adaugati si sa selectati cadre offset inainte de stackare.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="232"/>
+        <location filename="../RegisterSettings.cpp" line="241"/>
         <source>darks, flats and offsets/bias checked.</source>
         <comment>IDS_CHECK_ALLOK</comment>
         <translation>darks, flats si offset/bias selectate.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="297"/>
+        <location filename="../RegisterSettings.cpp" line="375"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Inregistrez %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="304"/>
+        <location filename="../RegisterSettings.cpp" line="382"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 stele</translation>
@@ -2301,7 +2468,7 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="746"/>
+        <location filename="../StackRecap.cpp" line="779"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Nota: spatiul necesar pe disc este calculat folosind dimensiunea cadrului de referinta. In functie de marimea totala a imaginii rezultate poate fi necesar mai mult spatiu.</translation>
@@ -2448,8 +2615,9 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
         <location filename="../StackRecap.cpp" line="450"/>
         <location filename="../StackRecap.cpp" line="494"/>
         <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="625"/>
-        <location filename="../StackRecap.cpp" line="680"/>
+        <location filename="../StackRecap.cpp" line="629"/>
+        <location filename="../StackRecap.cpp" line="676"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Metoda: </translation>
@@ -2469,7 +2637,6 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
     <message>
         <location filename="../StackRecap.cpp" line="506"/>
         <location filename="../StackRecap.cpp" line="576"/>
-        <location filename="../StackRecap.cpp" line="692"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Atentie: Sensibilitatea ISO nu corespunde cu cadrele Light</translation>
@@ -2477,7 +2644,6 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
     <message>
         <location filename="../StackRecap.cpp" line="516"/>
         <location filename="../StackRecap.cpp" line="586"/>
-        <location filename="../StackRecap.cpp" line="702"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Atentie: Gain-ul nu corespunde cu gain-ul cadrelor Light</translation>
@@ -2507,55 +2673,63 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
         <translation>-&gt; Lipsa Dark</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="612"/>
+        <location filename="../StackRecap.cpp" line="616"/>
+        <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
+        <comment>IDS_RECAP_FLATOFFSET</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="663"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Dark Flat: %1 cadre (%2 : %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="638"/>
+        <location filename="../StackRecap.cpp" line="641"/>
+        <location filename="../StackRecap.cpp" line="689"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Atentie: Sensibilitatea ISO nu corespunde cu cadrele Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="648"/>
+        <location filename="../StackRecap.cpp" line="651"/>
+        <location filename="../StackRecap.cpp" line="699"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Atentie: Gain-ul cadrelor Dark Flat nu corespunde cu gain-ul cadrelor Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="656"/>
+        <location filename="../StackRecap.cpp" line="707"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Atentie: timpul de expunere nu corespunde cu cadrele Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="668"/>
+        <location filename="../StackRecap.cpp" line="719"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Flat: %1 cadre (%2: %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="712"/>
+        <location filename="../StackRecap.cpp" line="745"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Lipsa Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="727"/>
+        <location filename="../StackRecap.cpp" line="760"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
         <translation>Timpul total estimat de expunere: %1&lt;br&gt;(timpul total de expunere este calculat considerand ca toate cadrele Light selectate se vor pastra pentru procesul de stackare)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="737"/>
+        <location filename="../StackRecap.cpp" line="770"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Procesul va utiliza temporar %1 pe discul %2 (%3 liberi).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="754"/>
+        <location filename="../StackRecap.cpp" line="787"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Atentie: optiunea de salvare a imaginilor inregistrate si calibrate este activata. Verificati daca aveti suficient spatiu pe disc pentru a pastra aceste fisiere.</translation>
@@ -2969,8 +3143,8 @@ Vreți să salvați modificările?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use FITS WCS Data</source>
-        <translation>Utilizați datele WCS FITS</translation>
+        <source>Use WCS Data</source>
+        <translation>Utilizați datele WCS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>
@@ -3295,15 +3469,61 @@ Probabil că puteți obține alta sau puteți descărca versiunea finală de pe 
     </message>
 </context>
 <context>
+    <name>PlateSolveDownloader</name>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <source>Unable to set the permissions of %1</source>
+        <translation>Nu se pot stabili permisiunile pentru %1</translation>
+    </message>
+</context>
+<context>
+    <name>PlateSolveElevation</name>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
+        <translation>Nu aveți permisiunea de a scrie în %1. Din motive de siguranță, permisiunile vor fi modificate numai pentru un director nou sau gol.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <source>Permission to create %1 was not given.</source>
+        <translation>Permisiunea de a crea %1 nu a fost acordată.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <source>Unable to change the permissions of %1.</source>
+        <translation>Nu se pot modifica permisiunile pentru %1.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <source>pkexec is not available. Please create the directory yourself with:
+%1</source>
+        <translation>pkexec nu este disponibil. Creați singur directorul cu:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <source>Unable to create %1:
+%2
+
+Please create the directory yourself with:
+%3</source>
+        <translation>Nu se poate crea %1:
+%2
+
+Creați singur directorul cu:
+%3</translation>
+    </message>
+</context>
+<context>
     <name>PostCalibration</name>
     <message>
-        <location filename="../PostCalibration.cpp" line="350"/>
+        <location filename="../PostCalibration.cpp" line="352"/>
         <source>Computing Cosmetic</source>
         <comment>IDS_COMPUTINGCOSMETICSTATS</comment>
         <translation>Calculează Cosmetica</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="366"/>
+        <location filename="../PostCalibration.cpp" line="368"/>
         <source>Loading %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_LOADRGBLIGHT</comment>
@@ -3311,7 +3531,7 @@ Probabil că puteți obține alta sau puteți descărca versiunea finală de pe 
 %3</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="368"/>
+        <location filename="../PostCalibration.cpp" line="370"/>
         <source>Loading %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_LOADGRAYLIGHT</comment>

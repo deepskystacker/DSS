@@ -676,8 +676,12 @@ void DeepSkyStackerLive::writeToLog(const QString& message, bool addTS, bool bol
 
 /* ------------------------------------------------------------------- */
 
-void DeepSkyStackerLive::startMonitoring()
+bool DeepSkyStackerLive::startMonitoring()
 {
+	// Don't start if plate solving is selected but can't be done
+	if (!DSS::preparePlateSolving())
+		return false;
+
 	QSettings settings;
 	settings.beginGroup("DeepSkyStackerLive");
 
@@ -707,6 +711,7 @@ void DeepSkyStackerLive::startMonitoring()
 		true, true, false, Qt::green);
 
 	fileRegistrar->enableRegistration();
+	return true;
 }
 
 /* ------------------------------------------------------------------- */
@@ -968,10 +973,8 @@ void DeepSkyStackerLive::monitorPressed([[maybe_unused]] bool checked)
 	ZFUNCTRACE_RUNTIME();
 	if (checked )
 	{
-		if (checkRestartMonitor())
-		{
-			startMonitoring();
-		}
+		if (checkRestartMonitor() && !startMonitoring())
+			actionMonitor->setChecked(false);
 	}
 	else
 	{
@@ -1017,9 +1020,10 @@ void DeepSkyStackerLive::stackPressed(bool checked)
 			{
 				if (checkRestartMonitor())
 				{
-					actionMonitor->setChecked(true);
-					startMonitoring();
-					startStacker = true;
+					startStacker = startMonitoring();
+					actionMonitor->setChecked(startStacker);
+					if (!startStacker)
+						actionStack->setChecked(false);
 				}
 			}
 		}

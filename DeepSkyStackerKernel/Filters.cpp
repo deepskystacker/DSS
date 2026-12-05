@@ -154,7 +154,7 @@ void CExtendedMedianImageFilter::ApplyFilterInternal(const CMemoryBitmap* pInBit
 {
 	ZFUNCTRACE_RUNTIME();
 	EXCLUDEDPIXELVECTOR vExcluded = m_vExcludedPixels;
-	int lNrOkNeighbors = 8;
+	size_t lNrOkNeighbors = 8;
 	const bool bMonochrome = pInBitmap->IsMonochrome();
 
 	std::sort(vExcluded.begin(), vExcluded.end());
@@ -188,7 +188,7 @@ void CExtendedMedianImageFilter::ApplyFilterInternal(const CMemoryBitmap* pInBit
 								fSumGreen= 0,
 								fSumBlue = 0;
 
-				for (int l = 0;l<vOkPixels.size();l++)
+				for (int l = 0; l < static_cast<int>(vOkPixels.size()); l++)
 				{
 					CExcludedPixel	&	OkPixel = vOkPixels[l];
 

@@ -979,11 +979,11 @@ namespace DSS
 			ColorOrder{qRgb(255, 0, 0), static_cast<size_t>(redCount)},
 			ColorOrder{qRgb(0, 255, 0), static_cast<size_t>(greenCount)},
 			ColorOrder{qRgb(0, 0, 255), static_cast<size_t>(blueCount)} }};
-		int lLastHeight = 0;
+		size_t lLastHeight = 0;
 
 		std::sort(vColors.begin(), vColors.end());
 
-		for (int i = 0; i < vColors.size(); i++)
+		for (size_t i = 0; i < vColors.size(); i++)
 		{
 			if (vColors[i].m_lSize > lLastHeight)
 			{
@@ -994,7 +994,7 @@ namespace DSS
 				double fGreen = qGreen(vColors[i].m_crColor);	// Get the green component of the colour
 				double fBlue = qBlue(vColors[i].m_crColor);	// Get the blue component of the colour
 
-				for (int j = i + 1; j < vColors.size(); j++)
+				for (size_t j = i + 1; j < vColors.size(); j++)
 				{
 					fRed += qRed(vColors[j].m_crColor);		// Get the red component of the colour
 					fGreen += qGreen(vColors[j].m_crColor);	// Get the green component of the colour
@@ -1008,7 +1008,7 @@ namespace DSS
 #pragma warning(push)
 #pragma warning(disable: 4267)
 #endif
-				painter.drawLine(static_cast<int>(X), lHeight - lLastHeight, static_cast<int>(X), lHeight - static_cast<int>(vColors[i].m_lSize));
+				painter.drawLine(static_cast<int>(X), static_cast<int>(lHeight - lLastHeight), static_cast<int>(X), lHeight - static_cast<int>(vColors[i].m_lSize));
 
 				lLastHeight = static_cast<int>(vColors[i].m_lSize);
 #ifdef _MSC_VER
@@ -1028,7 +1028,7 @@ namespace DSS
 		double				fSum[3] = { 0, 0, 0 };
 		double				fSquareSum[3] = { 0, 0, 0 };
 		double				fTotalPixels[3] = { 0, 0, 0 };
-		int				i;
+		size_t				i;
 
 		binCount = histo.GetRedHistogram().GetNrValues();
 
@@ -1043,12 +1043,12 @@ namespace DSS
 
 				histo.GetValues(i, redCount, greenCount, blueCount);
 
-				fSum[0] += redCount * i;	
-				fSum[1] += greenCount * i;
-				fSum[2] += blueCount * i;
-				fTotalPixels[0] += redCount;
-				fTotalPixels[1] += greenCount;
-				fTotalPixels[2] += blueCount;
+				fSum[0] += static_cast<double>(redCount) * static_cast<double>(i);	
+				fSum[1] += static_cast<double>(greenCount) * static_cast<double>(i);
+				fSum[2] += static_cast<double>(blueCount) * static_cast<double>(i);
+				fTotalPixels[0] += static_cast<double>(redCount);
+				fTotalPixels[1] += static_cast<double>(greenCount);
+				fTotalPixels[2] += static_cast<double>(blueCount)	;
 			};
 
 			fAverage[0] = fSum[0] / fTotalPixels[0];
@@ -1063,9 +1063,9 @@ namespace DSS
 
 				histo.GetValues(i, redCount, greenCount, blueCount);
 
-				fSquareSum[0] += pow(i - fAverage[0], 2) * redCount;
-				fSquareSum[1] += pow(i - fAverage[1], 2) * greenCount;
-				fSquareSum[2] += pow(i - fAverage[2], 2) * blueCount;
+				fSquareSum[0] += pow(static_cast<double>(i) - fAverage[0], 2) * static_cast<double>(redCount);
+				fSquareSum[1] += pow(static_cast<double>(i) - fAverage[1], 2) * static_cast<double>(greenCount);
+				fSquareSum[2] += pow(static_cast<double>(i) - fAverage[2], 2) * static_cast<double>(blueCount);
 			};
 
 			fStdDev[0] = sqrt(fSquareSum[0] / fTotalPixels[0]);
@@ -1092,7 +1092,7 @@ namespace DSS
 			{
 				double		fX,
 					fY;
-				fX = i;
+				fX = static_cast<double>(i);
 
 				fY = exp(-(fX - fAverage[0]) * (fX - fAverage[0]) / (fStdDev[0] * fStdDev[0] * 2)) * lWidth / static_cast<double>(binCount);
 				fY = lHeight - fY * lHeight;

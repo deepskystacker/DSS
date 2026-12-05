@@ -1052,7 +1052,7 @@ bool CMatchingStars::ComputeLargeTriangleTransformation(CBilinearParameters& Bil
 			const int lTgtStar1 = TargetStar(i).m_Star1;
 			const int lTgtStar2 = TargetStar(i).m_Star2;
 
-			for (int lTgtStar3 = 0; lTgtStar3 < m_vTgtStars.size(); lTgtStar3++)
+			for (int lTgtStar3 = 0; lTgtStar3 < static_cast<int>(m_vTgtStars.size()); lTgtStar3++)
 			{
 				if ((lTgtStar3 != lTgtStar1) && (lTgtStar3 != lTgtStar2))
 				{
@@ -1071,7 +1071,7 @@ bool CMatchingStars::ComputeLargeTriangleTransformation(CBilinearParameters& Bil
 						// Search a star from reference such as
 						// distance from 1 to 3 is near fTgtDistance13
 						// distance from 2 to 3 is near fTgtDistance23
-						for (int lRefStar3 = 0; lRefStar3 < m_vRefStars.size(); lRefStar3++)
+						for (int lRefStar3 = 0; lRefStar3 < static_cast<int>(m_vRefStars.size()); lRefStar3++)
 						{
 							if ((lRefStar3 != lRefStar1) && (lRefStar3 != lRefStar2))
 							{
@@ -1143,7 +1143,7 @@ void CMatchingStars::AdjustSize()
 	// if all the stars are in the top/left corner divide the sizes by two
 	bool				bAllInTopLeft = true;
 
-	for (int i = 0;(i<m_vTgtStars.size()) && bAllInTopLeft;i++)
+	for (int i = 0; (i < static_cast<int>(m_vTgtStars.size())) && bAllInTopLeft;i++)
 	{
 		if ((m_vTgtStars[i].x() > m_lWidth/2) || (m_vTgtStars[i].y() > m_lHeight/2))
 			bAllInTopLeft = false;
@@ -1158,7 +1158,7 @@ void CMatchingStars::AdjustSize()
 	{
 		// Check that stars are not outside the given sizes
 		bool			bOutside = false;
-		for (int i = 0;i<m_vTgtStars.size() && !bOutside;i++)
+		for (int i = 0; i < static_cast<int>(m_vTgtStars.size()) && !bOutside;i++)
 		{
 			if ((m_vTgtStars[i].x() > m_lWidth) || (m_vTgtStars[i].y() > m_lHeight))
 				bOutside = true;

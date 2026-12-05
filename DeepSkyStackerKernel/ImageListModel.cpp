@@ -57,7 +57,7 @@ namespace DSS
         if (!index.isValid())
             return QVariant();
 
-        if (index.row() >= mydata.size() || index.row() < 0)
+        if (static_cast<size_t>(index.row()) >= mydata.size() || index.row() < 0)
             return QVariant();
 
         int row = index.row();
@@ -416,7 +416,7 @@ namespace DSS
     bool ImageListModel::setData(const QModelIndex& index, const QVariant& value, int role)
     {
         bool changed{ true };
-        if (index.isValid() && !(index.row() >= mydata.size() || index.row() < 0))
+        if (index.isValid() && !(static_cast<size_t>(index.row()) >= mydata.size() || index.row() < 0))
         {
             int row = index.row();
             auto& file = mydata[row];
@@ -518,7 +518,7 @@ namespace DSS
     bool ImageListModel::setSkyBackground(const int row, const CSkyBackground& bg, int role)
     {
         QModelIndex index(createIndex(row, static_cast<int>(Column::Background)));
-        if (index.isValid() && !(index.row() >= mydata.size() || index.row() < 0))
+        if (index.isValid() && !(static_cast<size_t>(index.row()) >= mydata.size() || index.row() < 0))
         {
             if (role == Qt::DisplayRole || role == Qt::EditRole)
             {

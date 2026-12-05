@@ -101,7 +101,7 @@
         <translation>DeepSkyStacker sürümü %1</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="49"/>
+        <location filename="../About.cpp" line="50"/>
         <source>RAW file decoding by LibRaw (version %1)
 Copyright © 1997-2025 LibRaw LLC</source>
         <comment>IDS_ABOUT_DCRAW</comment>
@@ -109,7 +109,7 @@ Copyright © 1997-2025 LibRaw LLC</source>
 Copyright © 1997-2025 LibRaw LLC</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="59"/>
+        <location filename="../About.cpp" line="60"/>
         <source>TIFF file encoding/decoding by LibTIFF (version %1)
 Copyright © 1988-1997 Sam Leffler
 Copyright © 1991-1996 Silicon Graphics, Inc.</source>
@@ -119,7 +119,7 @@ Telif Hakkı © 1988-1997 Sam Leffler
 Telif Hakkı © 1991-1996 Silicon Graphics, Inc.</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="66"/>
+        <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
 Copyright NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
@@ -127,106 +127,105 @@ Copyright NASA</source>
 Telif Hakkı: NASA</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="73"/>
-        <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.3
+        <location filename="../About.cpp" line="74"/>
+        <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
 Copyright 2004-2025 Exiv2 authors</source>
-        <translation>Exiv2 tarafından sağlanan Exif, IPTC, XMP ve ICC görüntü meta verileri - Sürüm 0.28.3
-Telif Hakkı 2004-2025 Exiv2 yazarları</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="79"/>
+        <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
 Copyright Tőkés Attila</source>
         <translation>Qt (C++) için SMTP İstemcisi tarafından sağlanan SMTP desteği - Sürüm 2.0
 Telif Hakkı Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="93"/>
+        <location filename="../About.cpp" line="94"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="113"/>
+        <location filename="../About.cpp" line="114"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>İspanyolca Sürümü: Ricardo Contreras ve ekibi</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="117"/>
+        <location filename="../About.cpp" line="118"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>Çekçe Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="121"/>
+        <location filename="../About.cpp" line="122"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>İtalyanca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="125"/>
+        <location filename="../About.cpp" line="126"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>Katalan Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="129"/>
+        <location filename="../About.cpp" line="130"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>Almanca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="131"/>
-        <location filename="../About.cpp" line="135"/>
-        <location filename="../About.cpp" line="147"/>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="132"/>
+        <location filename="../About.cpp" line="136"/>
+        <location filename="../About.cpp" line="148"/>
         <location filename="../About.cpp" line="152"/>
+        <location filename="../About.cpp" line="153"/>
         <source>and</source>
         <translation>ve</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="134"/>
+        <location filename="../About.cpp" line="135"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>Hollandaca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="138"/>
+        <location filename="../About.cpp" line="139"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>Basitleştirilmiş Çince sürümü: 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="141"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>Geleneksel Çince Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="145"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>Portekizce Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="150"/>
+        <location filename="../About.cpp" line="151"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>Romen sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="156"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>Rusça Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>Türkçe Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="163"/>
+        <location filename="../About.cpp" line="164"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>Japonca versiyon: 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1200,6 +1199,169 @@ veya yakınlaştırmak için fare tekerleğini kullanın
     </message>
 </context>
 <context>
+    <name>DSS::PlateSolveDownloadDlg</name>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="14"/>
+        <source>Download plate solving files</source>
+        <translation>Plaka çözümleme dosyalarını indir</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="20"/>
+        <source>Plate solving needs star index files which are not present on this computer. They can be downloaded now from skyshot.app (about 4.9 GB). The index data is provided for non-commercial use: see the licence files that are installed with it.</source>
+        <translation>Plaka çözümleme için bu bilgisayarda bulunmayan yıldız indeks dosyaları gerekiyor. Bunlar şimdi skyshot.app adresinden indirilebilir (yaklaşık 4,9 GB). İndeks verileri ticari olmayan kullanım için sunulmaktadır: birlikte kurulan lisans dosyalarına bakın.</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="30"/>
+        <source>Directory for the files:</source>
+        <translation>Dosyaların klasörü:</translation>
+    </message>
+    <message>
+        <location filename="../ui/PlateSolveDownloadDlg.ui" line="45"/>
+        <source>Browse...</source>
+        <translation>Gözat...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <source>Select the directory for the plate solving files</source>
+        <translation>Plaka çözümleme dosyaları için klasör seçin</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <source>Please enter the full path of a directory.</source>
+        <translation>Lütfen bir klasörün tam yolunu girin.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <source>The files are already present in this directory.</source>
+        <translation>Dosyalar bu klasörde zaten mevcut.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <source>Use</source>
+        <translation>Kullan</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <source>Unable to determine the free space for this directory.</source>
+        <translation>Bu klasör için boş alan belirlenemiyor.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
+        <translation>Dosyalar %1 yer kaplayacak.  Kurulum sırasında gereken boş alan: %2.  Kullanılabilir: %3.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <source>There is not enough free space.</source>
+        <translation>Yeterli boş alan yok.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <source>Connecting...</source>
+        <translation>Bağlanılıyor...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <source>Cancelling...</source>
+        <translation>İptal ediliyor...</translation>
+    </message>
+</context>
+<context>
+    <name>DSS::PlateSolveDownloader</name>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <source>Waiting for permission to create the directory...</source>
+        <translation>Klasörü oluşturma izni bekleniyor...</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="205"/>
+        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <source>Unable to create the directory %1</source>
+        <translation>%1 klasörü oluşturulamıyor</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <source>Another download is already using this directory.</source>
+        <translation>Bu klasörü başka bir indirme işlemi zaten kullanıyor.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
+        <translation>%1 zaten var ancak beklenen dosyaların tam bir kopyası değil. Onu silin veya başka bir klasör seçin.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <source>Only HTTPS downloads are allowed.</source>
+        <translation>Yalnızca HTTPS üzerinden indirmeye izin verilir.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <source>Downloading %1</source>
+        <translation>%1 indiriliyor</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <source>The server returned an unexpected range.</source>
+        <translation>Sunucu beklenmeyen bir aralık döndürdü.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <source>The server returned HTTP status %1.</source>
+        <translation>Sunucu %1 HTTP durum kodunu döndürdü.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <source>The download is larger than expected.</source>
+        <translation>İndirilen veri beklenenden büyük.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <source>Download failed: %1</source>
+        <translation>İndirme başarısız: %1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <source>The download is incomplete.</source>
+        <translation>İndirme tamamlanmadı.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <source>Verifying %1</source>
+        <translation>%1 doğrulanıyor</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <source>The downloaded file is corrupt and has been removed. Please try again.</source>
+        <translation>İndirilen dosya bozuk olduğu için silindi. Lütfen tekrar deneyin.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <source>Unable to remove %1</source>
+        <translation>%1 silinemiyor</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <source>Unable to rename %1</source>
+        <translation>%1 yeniden adlandırılamıyor</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <source>The downloaded archive does not have the expected contents.</source>
+        <translation>İndirilen arşivin içeriği beklendiği gibi değil.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <source>Unpacking %1</source>
+        <translation>%1 açılıyor</translation>
+    </message>
+</context>
+<context>
     <name>DSS::PostCalibration</name>
     <message>
         <location filename="../ui/PostCalibration.ui" line="14"/>
@@ -1280,7 +1442,7 @@ veya yakınlaştırmak için fare tekerleğini kullanın
         <translation>Gauss Filtresi</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="386"/>
+        <location filename="../PostCalibration.cpp" line="388"/>
         <source>Cosmetic
 Detected Hot Pixels: %L1 (%L2%)
 Detected Cold Pixels: %L3 (%L4%)
@@ -1941,82 +2103,87 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     </message>
     <message>
         <location filename="../ui/RegisterSettings.ui" line="225"/>
+        <source>Plate solve images to register light frames</source>
+        <translation>Görüntü karelerini plaka çözümleme ile hizala</translation>
+    </message>
+    <message>
+        <location filename="../ui/RegisterSettings.ui" line="232"/>
         <source>Star detection threshold</source>
         <translation>Yıldız tespiti için eşik değeri</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="268"/>
+        <location filename="../ui/RegisterSettings.ui" line="275"/>
         <source>Use automatic threshold</source>
         <translation>Otomatik eşik değerini kullan</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="290"/>
+        <location filename="../ui/RegisterSettings.ui" line="297"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Tespit edilen yıldızların sayısını hesapla</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="333"/>
+        <location filename="../ui/RegisterSettings.ui" line="340"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
         <translation>Orta değer (median) Filtresi kullanarak gürültüyü azalt</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="189"/>
+        <location filename="../RegisterSettings.cpp" line="198"/>
         <source>Don&apos;t forget to add and check dark, flat and offset frames before stacking.</source>
         <comment>IDS_CHECK_DARKFLATOFFSET</comment>
         <translation>İstiflemeden önce siyah, düz ve Ofset kareleri ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="192"/>
+        <location filename="../RegisterSettings.cpp" line="201"/>
         <source>Don&apos;t forget to add and check dark and flat frames before stacking.</source>
         <comment>IDS_CHECK_DARKFLAT</comment>
         <translation>İstiflemeden önce siyah ve düz kareleri ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="195"/>
+        <location filename="../RegisterSettings.cpp" line="204"/>
         <source>Don&apos;t forget to add and check dark and offset frames before stacking.</source>
         <comment>IDS_CHECK_DARKOFFSET</comment>
         <translation>İstiflemeden önce düz ve ofset kareleri ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="198"/>
+        <location filename="../RegisterSettings.cpp" line="207"/>
         <source>Don&apos;t forget to add and check flat and offset frames before stacking.</source>
         <comment>IDS_CHECK_FLATOFFSET</comment>
         <translation>İstiflemeden önce düz ve ofset kareleri ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="201"/>
+        <location filename="../RegisterSettings.cpp" line="210"/>
         <source>Don&apos;t forget to add and check dark frames before stacking.</source>
         <comment>IDS_CHECK_DARK</comment>
         <translation>İstiflemeden önce siyah dosyaları ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="204"/>
+        <location filename="../RegisterSettings.cpp" line="213"/>
         <source>Don&apos;t forget to add and check flat frames before stacking.</source>
         <comment>IDS_CHECK_FLAT</comment>
         <translation>İstiflemeden önce düz kareleri ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="207"/>
+        <location filename="../RegisterSettings.cpp" line="216"/>
         <source>Don&apos;t forget to add and check offset frames before stacking.</source>
         <comment>IDS_CHECK_OFFSET</comment>
         <translation>İstiflemeden önce ofset dosyaları ekleyip işaretlemeyi unutmayın.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="232"/>
+        <location filename="../RegisterSettings.cpp" line="241"/>
         <source>darks, flats and offsets/bias checked.</source>
         <comment>IDS_CHECK_ALLOK</comment>
         <translation>Siyah, Düz ve Ofset dosyalar işaretlendi.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="297"/>
+        <location filename="../RegisterSettings.cpp" line="375"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Hizalanıyor %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="304"/>
+        <location filename="../RegisterSettings.cpp" line="382"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 yıldız</translation>
@@ -2292,7 +2459,7 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="746"/>
+        <location filename="../StackRecap.cpp" line="779"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Not: gerekli disk alanı referans karenin boyutundaki bir görüntü kullanılarak hesaplanır. Sonuç görüntünün toplam boyutuna bağlı olarak daha fazla alan gerekebilir.</translation>
@@ -2439,8 +2606,9 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
         <location filename="../StackRecap.cpp" line="450"/>
         <location filename="../StackRecap.cpp" line="494"/>
         <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="625"/>
-        <location filename="../StackRecap.cpp" line="680"/>
+        <location filename="../StackRecap.cpp" line="629"/>
+        <location filename="../StackRecap.cpp" line="676"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Yöntem: </translation>
@@ -2460,7 +2628,6 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
     <message>
         <location filename="../StackRecap.cpp" line="506"/>
         <location filename="../StackRecap.cpp" line="576"/>
-        <location filename="../StackRecap.cpp" line="692"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Uyarı: ISO hızı görüntülerle uyuşmuyor</translation>
@@ -2468,7 +2635,6 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
     <message>
         <location filename="../StackRecap.cpp" line="516"/>
         <location filename="../StackRecap.cpp" line="586"/>
-        <location filename="../StackRecap.cpp" line="702"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Uyarı: Kazanç hızı görüntülerle uyuşmuyor</translation>
@@ -2498,55 +2664,63 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
         <translation>-&gt; Siyah yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="612"/>
+        <location filename="../StackRecap.cpp" line="616"/>
+        <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
+        <comment>IDS_RECAP_FLATOFFSET</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="663"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Siyah Düz: %1 kare (%2 : %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="638"/>
+        <location filename="../StackRecap.cpp" line="641"/>
+        <location filename="../StackRecap.cpp" line="689"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Uyarı: ISO hızı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="648"/>
+        <location filename="../StackRecap.cpp" line="651"/>
+        <location filename="../StackRecap.cpp" line="699"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Uyarı: Kazanç hızı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="656"/>
+        <location filename="../StackRecap.cpp" line="707"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Uyarı: Poz Süresı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="668"/>
+        <location filename="../StackRecap.cpp" line="719"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Düz: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="712"/>
+        <location filename="../StackRecap.cpp" line="745"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Düz Yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="727"/>
+        <location filename="../StackRecap.cpp" line="760"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
         <translation>Tahmin edilen toplam poz süresi: %1&lt;br&gt;(toplam poz süresi bütün görüntü kareleri birleştirilecekmiş gibi hesaplanır)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="737"/>
+        <location filename="../StackRecap.cpp" line="770"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Bu işlem geçici olarak %1 kullanacak (kullanılacak olan %2 sürücüsünde %3 boşluk var).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="754"/>
+        <location filename="../StackRecap.cpp" line="787"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Uyarı: hizalanan ve kalibre edilen görüntüleri kaydet seçeği işaretlenmiş durumda. Lütfen bu dosyalar için yeterli disk alanı olup olmadığını kontrol edin.</translation>
@@ -2955,8 +3129,8 @@ Değişiklikler kaydedilsin mi?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use FITS WCS Data</source>
-        <translation>FITS WCS verilerini kullan</translation>
+        <source>Use WCS Data</source>
+        <translation>WCS verilerini kullan</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>
@@ -3278,15 +3452,61 @@ Muhtemelen başka bir tane alabilir veya son sürümü web sitesinden indirebili
     </message>
 </context>
 <context>
+    <name>PlateSolveDownloader</name>
+    <message>
+        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <source>Unable to set the permissions of %1</source>
+        <translation>%1 için izinler ayarlanamıyor</translation>
+    </message>
+</context>
+<context>
+    <name>PlateSolveElevation</name>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
+        <translation>%1 konumuna yazma izniniz yok. Güvenlik nedeniyle izinler yalnızca yeni veya boş bir klasör için değiştirilir.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <source>Permission to create %1 was not given.</source>
+        <translation>%1 oluşturma izni verilmedi.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <source>Unable to change the permissions of %1.</source>
+        <translation>%1 için izinler değiştirilemiyor.</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <source>pkexec is not available. Please create the directory yourself with:
+%1</source>
+        <translation>pkexec kullanılamıyor. Lütfen klasörü şu komutla kendiniz oluşturun:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <source>Unable to create %1:
+%2
+
+Please create the directory yourself with:
+%3</source>
+        <translation>%1 oluşturulamıyor:
+%2
+
+Lütfen klasörü şu komutla kendiniz oluşturun:
+%3</translation>
+    </message>
+</context>
+<context>
     <name>PostCalibration</name>
     <message>
-        <location filename="../PostCalibration.cpp" line="350"/>
+        <location filename="../PostCalibration.cpp" line="352"/>
         <source>Computing Cosmetic</source>
         <comment>IDS_COMPUTINGCOSMETICSTATS</comment>
         <translation>Kozmetik hesaplanıyor</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="366"/>
+        <location filename="../PostCalibration.cpp" line="368"/>
         <source>Loading %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_LOADRGBLIGHT</comment>
@@ -3294,7 +3514,7 @@ Muhtemelen başka bir tane alabilir veya son sürümü web sitesinden indirebili
 %3</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="368"/>
+        <location filename="../PostCalibration.cpp" line="370"/>
         <source>Loading %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_LOADGRAYLIGHT</comment>

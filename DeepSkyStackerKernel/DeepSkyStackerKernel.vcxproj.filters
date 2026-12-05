@@ -445,6 +445,9 @@
     <ClInclude Include="MultiBitmap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PlateSolveDirectory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="SkyBackground.h">
       <Filter>Header Files</Filter>
     </ClInclude>

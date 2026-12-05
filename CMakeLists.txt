@@ -99,6 +99,7 @@ find_package(OpenMP REQUIRED)
 find_package (Threads REQUIRED)
 endif()
 find_package(ZLIB REQUIRED)
+find_package(skyshot CONFIG REQUIRED)
 
 set(CMAKE_AUTOUIC_SEARCH_PATHS
 	"./ui"

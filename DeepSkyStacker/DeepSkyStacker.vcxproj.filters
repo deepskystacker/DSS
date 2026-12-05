@@ -72,6 +72,18 @@
     <ClCompile Include="RawDDPSettings.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
+    <ClCompile Include="PlateSolveData.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloadDlg.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloader.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveElevation.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
     <ClCompile Include="RecommendedSettings.cpp">
       <Filter>Dialogs\Stacking</Filter>
     </ClCompile>
@@ -575,6 +587,9 @@
     <QtUic Include="ui\StackRecap.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
+    <QtUic Include="ui\PlateSolveDownloadDlg.ui">
+      <Filter>Qt\ui</Filter>
+    </QtUic>
     <QtUic Include="ui\RecommendedSettings.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
@@ -628,6 +643,18 @@
     <QtMoc Include="RawDDPSettings.h">
       <Filter>Dialogs\Settings</Filter>
     </QtMoc>
+    <ClInclude Include="PlateSolveData.h">
+      <Filter>Dialogs\Settings</Filter>
+    </ClInclude>
+    <QtMoc Include="PlateSolveDownloadDlg.h">
+      <Filter>Dialogs\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="PlateSolveDownloader.h">
+      <Filter>Dialogs\Settings</Filter>
+    </QtMoc>
+    <ClInclude Include="PlateSolveElevation.h">
+      <Filter>Dialogs\Settings</Filter>
+    </ClInclude>
     <QtMoc Include="RecommendedSettings.h">
       <Filter>Dialogs\Stacking</Filter>
     </QtMoc>

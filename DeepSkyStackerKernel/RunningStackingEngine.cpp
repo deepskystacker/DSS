@@ -175,7 +175,7 @@ bool	CRunningStackingEngine::ComputeOffset(CLightFrameInfo & lfi)
 
 		std::sort(vStarsDst.begin(), vStarsDst.end(), CompareStarLuminancy);
 
-		for (int i = 0;i<min(vStarsDst.size(), MaxNumberOfConsideredStars);i++)
+		for (size_t i = 0;i<min(vStarsDst.size(), MaxNumberOfConsideredStars);i++)
 			m_MatchingStars.AddTargetedStar(vStarsDst[i].m_fX, vStarsDst[i].m_fY);
 
 		m_MatchingStars.SetSizes(lfi.RenderedWidth(), lfi.RenderedHeight());

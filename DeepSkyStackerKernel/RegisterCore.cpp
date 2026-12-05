@@ -153,8 +153,8 @@ namespace {
 			++n;
 		}
 
-		const int width = bitmap.Width();
-		const int height = bitmap.Height();
+		const size_t width = static_cast<size_t>(bitmap.Width());
+		const size_t height = static_cast<size_t>(bitmap.Height());
 		const double bitmapMultiplier = bitmap.GetMultiplier();
 		backgroundNoiseLevel *= bitmapMultiplier;
 

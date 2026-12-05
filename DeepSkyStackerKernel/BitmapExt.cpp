@@ -584,7 +584,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 		const size_t height = pInBitmap->Height();
 
 		// Check that the output bitmap size is matching the input bitmap
-		ZASSERTSTATE ((pImage->width() == width) && (pImage->height() == height));
+		ZASSERTSTATE ((pImage->width() == static_cast<int>(width)) && (pImage->height() == static_cast<int>(height)));
 
 		double const fMultiplier = pInBitmap->GetMultiplier() / 256.0;
 		//
@@ -612,7 +612,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 					const T* pGray = pInBitmap->GetGrayPixel(0, j);
 					unsigned char value = 0;
 
-					for (int i = 0; i < width; i++)
+					for (int i = 0; i < static_cast<int>(width); i++)
 					{
 						value = gammatrans.getTransformation(static_cast<int>(*pGray / fMultiplier));
 						*pOutPixel++ = static_cast<T>(value);
@@ -635,7 +635,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 						const T* pGray = pInBitmap->GetGrayPixel(0, j);
 						uint16_t value = 0;
 
-						for (int i = 0; i < width; i++)
+						for (int i = 0; i < static_cast<int>(width); i++)
 						{
 							value = gammatrans.getTransformation16(static_cast<int>(static_cast<double>(*pGray) / fMultiplier));
 							*pOutPixel++ = static_cast<T>(value);
@@ -659,7 +659,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 						T* pGreen = pInBitmap->GetGreenPixel(0, j);
 						T* pBlue = pInBitmap->GetBluePixel(0, j);
 
-						for (int i = 0; i < width; i++)
+						for (int i = 0; i < static_cast<int>(width); i++)
 						{
 							*pOutPixel++ = qRgb(
 								gammatrans.getTransformation(static_cast<int>(static_cast<double>(*pRed) / fMultiplier)),
@@ -676,7 +676,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 						const T* pGray = pInBitmap->GetGrayPixel(0, j);
 						unsigned char value = 0;
 
-						for (int i = 0; i < width; i++)
+						for (int i = 0; i < static_cast<int>(width); i++)
 						{
 							value = gammatrans.getTransformation(static_cast<int>(static_cast<double>(*pGray) / fMultiplier));
 							*pOutPixel++ = qRgb(value, value, value);
@@ -700,7 +700,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 						T* pGreen = pInBitmap->GetGreenPixel(0, j);
 						T* pBlue = pInBitmap->GetBluePixel(0, j);
 
-						for (int i = 0; i < width; i++)
+						for (int i = 0; i < static_cast<int>(width); i++)
 						{
 							*pOutPixel++ = QRgba64::fromRgba64(
 								gammatrans.getTransformation16(static_cast<int>(static_cast<double>(*pRed) / fMultiplier)),
@@ -718,7 +718,7 @@ bool ApplyGammaTransformation(QImage* pImage, BitmapClass<T>* pInBitmap, DSS::Ga
 						const T* pGray = pInBitmap->GetGrayPixel(0, j);
 						uint16_t value = 0;
 
-						for (int i = 0; i < width; i++)
+						for (int i = 0; i < static_cast<int>(width); i++)
 						{
 							value = gammatrans.getTransformation16(static_cast<int>(static_cast<double>(*pGray) / fMultiplier));
 							*pOutPixel++ = qRgba64(value, value, value, std::numeric_limits<uint16_t>::max());

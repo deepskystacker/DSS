@@ -156,7 +156,7 @@ static double	ComputeMinimumEntropyFactor(VALUEPAIRSET & sValuePairs)
 		// Compute Entropy
 		double					fEntropy = 0;
 
-		for (int i = 0; i < vHisto.size(); i++)
+		for (size_t i = 0; i < vHisto.size(); i++)
 		{
 			if (vHisto[i])
 			{
@@ -471,7 +471,7 @@ void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemor
 	}
 
 	// Remove the hot pixels
-	for (i = 0;i<m_vHotPixels.size();i++)
+	for (i = 0; i < static_cast<int>(m_vHotPixels.size()); i++)
 	{
 		VALUEPAIRITERATOR		it;
 		double					fLight;
@@ -975,7 +975,7 @@ void CDarkFrameHotParameters::ComputeParameters(CMemoryBitmap* pBitmap, HOTPIXEL
 	Filter.SetBitmap(pBitmap);
 	Filter.SetFilterSize(2);
 
-	for (int i = 0;i<vHotPixels.size();i++)
+	for (size_t i = 0;i<vHotPixels.size();i++)
 	{
 		// Compute the median around each hot pixel
 		int			X = vHotPixels[i].m_lX,
@@ -1024,7 +1024,7 @@ void CDarkFrameHotParameters::ComputeParameters(CMemoryBitmap* pBitmap, HOTPIXEL
 							dwCovered2 = 0;
 
 	std::sort(vHots.begin(), vHots.end());
-	for (int i = 0;i<vHots.size() && (lNrCovered!=18);i++)
+	for (size_t i = 0;i<vHots.size() && (lNrCovered!=18);i++)
 	{
 		if (!(dwCovered1 & vHots[i].m_Region) ||
 			!(dwCovered2 & vHots[i].m_Region))
@@ -1058,7 +1058,7 @@ void	CDarkAmpGlowParameters::ComputeParametersFromPoints(CMemoryBitmap * pBitmap
 	m_fMedianHotest = computeMedianValueInRect(pBitmap, m_rcHotest);
 	m_vMedianColdest.clear();
 
-	for (int k = 0;k<m_vrcColdest.size();k++)
+	for (size_t k = 0;k<m_vrcColdest.size();k++)
 	{
 		double		fValue;
 		fValue = computeMedianValueInRect(pBitmap, m_vrcColdest[k]);
@@ -1066,7 +1066,7 @@ void	CDarkAmpGlowParameters::ComputeParametersFromPoints(CMemoryBitmap * pBitmap
 		if ((m_fMedianColdest<0) || (m_fMedianColdest>fValue))
 		{
 			m_fMedianColdest = fValue;
-			m_lColdestIndice = k;
+			m_lColdestIndice = static_cast<int>(k);
 		}
 	}
 
@@ -1173,7 +1173,7 @@ void CDarkAmpGlowParameters::FindPointsAndComputeParameters(CMemoryBitmap* pBitm
 	// Inspect the 3 columns on each side to find the brighest pixel (in each color)
 	for (int j = 1;j<lHeight-1;j++)
 	{
-		for (int i = 0;i<vColumns.size();i++)
+		for (size_t i = 0;i<vColumns.size();i++)
 		{
 			if (bMonochrome)
 			{
@@ -1294,7 +1294,7 @@ void CDarkAmpGlowParameters::FindPointsAndComputeParameters(CMemoryBitmap* pBitm
 	m_vrcColdest = vRects;
 	m_vMedianColdest.clear();
 
-	for (int k = 0;k<vRects.size();k++)
+	for (size_t k = 0; k < vRects.size(); k++)
 	{
 		double			fValue;
 
@@ -1303,7 +1303,7 @@ void CDarkAmpGlowParameters::FindPointsAndComputeParameters(CMemoryBitmap* pBitm
 		if ((m_fMedianColdest<0) || (m_fMedianColdest>fValue))
 		{
 			m_fMedianColdest = fValue;
-			m_lColdestIndice = k;
+			m_lColdestIndice = static_cast<int>(k);
 		}
 	}
 
@@ -1676,7 +1676,7 @@ void	CDarkFrame::RemoveContiguousHotPixels(bool bCFA)
 	int					lStep = bCFA ? 2 : 1;
 	int					lNrDiscarded = 0;
 
-	for (int i = 0;i<m_vHotPixels.size();i++)
+	for (size_t i = 0; i < m_vHotPixels.size(); i++)
 	{
 		CHotPixel &			hp = m_vHotPixels[i];
 		int				lNrHotNeighbors = 0;

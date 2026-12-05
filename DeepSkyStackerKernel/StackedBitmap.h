@@ -110,6 +110,9 @@ namespace DSS
 	private:
 		bool LoadTIFF(const fs::path& file, DSS::OldProgressBase* pProgress = nullptr);
 		bool LoadFITS(const fs::path& file, DSS::OldProgressBase* pProgress = nullptr);
+		// Plate solve the part of the image that is about to be saved and give
+		// the writer the solution
+		void plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, DSS::OldProgressBase* pProgress) const;
 
 	//	COLORREF	GetPixel(float fRed, float fGreen, float fBlue, bool bApplySettings);
 
