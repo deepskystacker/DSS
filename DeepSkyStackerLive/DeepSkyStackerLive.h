@@ -163,7 +163,7 @@ private:
 	void createFileRegistrar();
 	void createFileStacker();
 	void makeLinks();
-	void startMonitoring();
+	bool startMonitoring();
 	void stopMonitoring();
 	void stopStacking();
 	bool checkRestartMonitor();

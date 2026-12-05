@@ -94,6 +94,12 @@ public:
 namespace DSS {
 	size_t registerSubRect(const CGrayBitmap& inputBitmap, const double detectionThreshold, const DSSRect& rc, STARSET& stars,
 		std::pair<double, double>* backgroundLevelCache, const QPointF& comet);
+
+	//
+	// Call at the start of a registration run.  Returns false, having told the
+	// user why, if plate solving is selected but its index files can't be used.
+	//
+	bool preparePlateSolving();
 }
 
 /* ------------------------------------------------------------------- */

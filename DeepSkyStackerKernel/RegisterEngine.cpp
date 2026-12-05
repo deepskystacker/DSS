@@ -711,6 +711,24 @@ namespace
 		return cache;
 	}
 
+	// The last error reported, so that it isn't repeated for every frame
+	std::mutex plateSolveErrorMutex;
+	QString lastPlateSolveError;
+
+	void reportPlateSolveError(const QString& message, const DSSBase::Severity severity)
+	{
+		ZTRACE_RUNTIME("%s", message.toUtf8().constData());
+		{
+			const std::scoped_lock lock{ plateSolveErrorMutex };
+			if (message == lastPlateSolveError)
+				return;
+			lastPlateSolveError = message;
+		}
+		// Not while locked: this may show a message box and wait for the user
+		if (DSSBase::instance() != nullptr)
+			DSSBase::instance()->reportError(message, "", severity);
+	}
+
 	//
 	// Give the solver whatever the file says about where the telescope was
 	// pointing and the image scale.  It uses this to decide where to look
@@ -865,6 +883,33 @@ namespace
 	}
 }
 
+bool DSS::preparePlateSolving()
+{
+	// This is a new run, so report any problem again
+	{
+		const std::scoped_lock lock{ plateSolveErrorMutex };
+		lastPlateSolveError.clear();
+	}
+
+	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
+		return true;
+
+	try
+	{
+		plateSolveIndexes();
+		return true;
+	}
+	catch (const std::exception& e)
+	{
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine",
+			"Plate solving is selected, but the star index files in %1 can't be used:\n%2\n\n"
+			"Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.")
+			.arg(QDir::toNativeSeparators(DSS::PlateSolveDirectory::current()), QString::fromUtf8(e.what())),
+			DSSBase::Severity::Critical);
+		return false;
+	}
+}
+
 //
 // Register the picture by plate solving it.  The stars recorded are those that
 // the solver identified in its catalogue, so noise, hot pixels, satellite
@@ -923,17 +968,8 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 	}
 	catch (const std::exception& e)
 	{
-		const QString message = QCoreApplication::translate("RegisterEngine", "Plate solving failed: %1")
-			.arg(QString::fromUtf8(e.what()));
-		ZTRACE_RUNTIME("%s", message.toUtf8().constData());
-
-		// Don't repeat the same message for every frame
-		static QString lastReported;
-		if (message != lastReported && DSSBase::instance() != nullptr)
-		{
-			lastReported = message;
-			DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);
-		}
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine", "Plate solving failed: %1")
+			.arg(QString::fromUtf8(e.what())), DSSBase::Severity::Warning);
 	}
 
 	if (m_pProgress != nullptr)
@@ -1208,7 +1244,7 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 			skyshot::image_io::SourceInfo sourceInfo{ skyshot::image_io::SourceFormat::Other, 16, 0.0f, std::nullopt };
 
 			size_t imageSize = static_cast<size_t>(pGrayBitmap->Width()) * static_cast<size_t>(pGrayBitmap->Height());
-			grayImage.pixels.reserve(imageSize);
+			grayImage.pixels.resize(imageSize);
 			auto multiplier = pGrayBitmap->GetMultiplier();
 			for (size_t i = 0; i < imageSize; ++i)
 			{
@@ -1568,6 +1604,27 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		bool success = ::FetchPicture(lfInfo->filePath, outputBitmap, pTaskProgress, pQImage);
 		return std::make_tuple(std::move(outputBitmap), success, std::move(lfInfo), std::move(bmpInfo));
 	};
+
+	//
+	// If plate solving is going to be needed, find out now whether it can be
+	// done, rather than registering every frame with no stars.  Nothing is
+	// checked if all the frames are already registered, so that they can still
+	// be stacked.
+	//
+	const bool needsRegistering = std::ranges::any_of(tasks.m_vStacks, [bForce](const auto& stack)
+	{
+		return stack.m_pLightTask != nullptr &&
+			std::ranges::any_of(stack.m_pLightTask->m_vBitmaps, [bForce](const CFrameInfo& frame)
+			{
+				if (bForce)
+					return true;
+				CLightFrameInfo info;
+				info.SetBitmap(frame.filePath);
+				return !info.IsRegistered();
+			});
+	});
+	if (needsRegistering && !DSS::preparePlateSolving())
+		return false;
 
 	int nrTotalImages = 0;
 	for (auto it = std::cbegin(tasks.m_vStacks); it != std::cend(tasks.m_vStacks); ++it)
