@@ -20,6 +20,7 @@
     },
     "expat",
     "libraw",
+  	"skyshot-solver",
     "smtpmime",
     "tiff",
     {

@@ -37,6 +37,14 @@ source_group("Dialogs\\Processing" FILES ${Dialogs__Processing})
 set(Dialogs__Registering
     "AskRegistering.cpp"
     "AskRegistering.h"
+    "PlateSolveData.cpp"
+    "PlateSolveData.h"
+    "PlateSolveDownloadDlg.cpp"
+    "PlateSolveDownloadDlg.h"
+    "PlateSolveDownloader.cpp"
+    "PlateSolveDownloader.h"
+    "PlateSolveElevation.cpp"
+    "PlateSolveElevation.h"
     "RegisterSettings.cpp"
     "RegisterSettings.h"
 )
@@ -145,6 +153,7 @@ set(Ui_Files
 	"ui/IntermediateFiles.ui"
     "ui/OldProgressDlg.ui"
 	"ui/OutputTab.ui"
+	"ui/PlateSolveDownloadDlg.ui"
 	"ui/PictureList.ui"
 	"ui/PostCalibration.ui"
 	"ui/MtfAutostretchSettings.ui"

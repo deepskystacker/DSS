@@ -190,9 +190,10 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_ReplaceMethod", (static_cast<uint>(1))));
 
 	vSettings.emplace_back(WorkspaceSetting("Register/PercentStack", QVariant(static_cast<uint>(80))));
-  	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));
-  	vSettings.emplace_back(WorkspaceSetting("Register/DetectHotPixels", QVariant(false)));
-  	vSettings.emplace_back(WorkspaceSetting("Register/DetectionThreshold", QVariant(static_cast<uint>(0))));
+	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));
+	vSettings.emplace_back(WorkspaceSetting("Register/DetectHotPixels", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Register/PlateSolve", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Register/DetectionThreshold", QVariant(static_cast<uint>(0))));
 	vSettings.emplace_back(WorkspaceSetting("Register/UseAutoThreshold", QVariant(true)));
 	vSettings.emplace_back(WorkspaceSetting("Register/ApplyMedianFilter", QVariant(false)));
 

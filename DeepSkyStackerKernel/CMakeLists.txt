@@ -79,6 +79,7 @@ set(Header_Files
     "MultiBitmap.h"
     "Multitask.h"
     "PixelTransform.h"
+    "PlateSolveDirectory.h"
     "QMessageLogger.h"
     "RAWUtils.h"
     "RegisterEngine.h"
@@ -405,6 +406,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE expat::expat)
 target_link_libraries(${PROJECT_NAME} PRIVATE libraw::raw_r)
 target_link_libraries(${PROJECT_NAME} PRIVATE TIFF::TIFF)
 target_link_libraries(${PROJECT_NAME} PRIVATE ZLIB::ZLIB)
+# Public so that the applications linking this library also link the solver
+target_link_libraries(${PROJECT_NAME} PUBLIC skyshot::skyshot)
 target_link_libraries(${PROJECT_NAME} PRIVATE DeepSkyStackerAVX)
 
 ################################################################################

@@ -11,6 +11,12 @@ namespace DSS { class OldProgressBase; }
 
 /* ------------------------------------------------------------------- */
 
+namespace skyshot::image_io
+{
+	struct GrayImage;
+	struct SourceInfo;
+}
+
 class CRegisteredFrame
 {
 public:
@@ -74,6 +80,13 @@ public:
 		return m_bInfoOk;
 	}
 
+	//
+	// The astrometric solution found by plate solving, if any (ok is false
+	// otherwise).  It is kept in the .info.txt file and, like a WCS read from
+	// the image file, refers to the pixels of the bitmap as DSS loads it.
+	//
+	DSS::WCSInfo solvedWcs_;
+
 	bool	SaveRegisteringInfo(const fs::path& szInfoFileName);
 	bool	LoadRegisteringInfo(const fs::path& szInfoFileName);
 };
@@ -129,6 +142,7 @@ public:
 	void SaveRegisteringInfo();
 
 private:
+	void PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
 	bool ReadInfoFileName();
 	double RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
 	double ComputeMedianValue(const CGrayBitmap& Bitmap) const;

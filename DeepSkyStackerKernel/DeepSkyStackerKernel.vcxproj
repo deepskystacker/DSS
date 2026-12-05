@@ -392,6 +392,7 @@
     <ClInclude Include="matrix.h" />
     <ClInclude Include="MedianFilterEngine.h" />
     <ClInclude Include="MultiBitmap.h" />
+    <ClInclude Include="PlateSolveDirectory.h" />
     <ClInclude Include="RunningStackingEngine.h" />
     <ClInclude Include="SkyBackground.h" />
     <ClInclude Include="StackedBitmap.h" />

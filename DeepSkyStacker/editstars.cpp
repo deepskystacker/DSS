@@ -965,6 +965,11 @@ namespace DSS
 			fs::path file{ fileName.toStdU16String() };
 			file.replace_extension(".info.txt");
 
+			// Editing the stars doesn't change any plate solve of the image
+			CRegisteredFrame previous;
+			previous.LoadRegisteringInfo(file);
+			regFrame.solvedWcs_ = previous.solvedWcs_;
+
 			regFrame.SaveRegisteringInfo(file.generic_wstring().c_str());
 
 			m_bDirty = false;
