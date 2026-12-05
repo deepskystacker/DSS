@@ -634,23 +634,34 @@ returned a status of %2, error text is:
         <translation>正在检测星点 %1 (%2 个星点)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="892"/>
+        <location filename="../RegisterEngine.cpp" line="904"/>
+        <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
+%2
+
+Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.</source>
+        <translation>已选择天体测量解析，但无法使用 %1 中的星表索引文件：
+%2
+
+请在 DeepSkyStacker 的星点检测设置中下载这些文件，或关闭天体测量解析。</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="937"/>
         <source>Plate solving %1</source>
         <translation>正在进行天体测量解析 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="926"/>
+        <location filename="../RegisterEngine.cpp" line="971"/>
         <source>Plate solving failed: %1</source>
         <translation>天体测量解析失败：%1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1116"/>
+        <location filename="../RegisterEngine.cpp" line="1152"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>计算明度 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1360"/>
+        <location filename="../RegisterEngine.cpp" line="1396"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -658,7 +669,7 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1364"/>
+        <location filename="../RegisterEngine.cpp" line="1400"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -666,19 +677,19 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1522"/>
+        <location filename="../RegisterEngine.cpp" line="1558"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>保存校正图像到 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1578"/>
+        <location filename="../RegisterEngine.cpp" line="1635"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>正在检测星点</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1596"/>
+        <location filename="../RegisterEngine.cpp" line="1653"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>正在检测星点 %1/%2</translation>

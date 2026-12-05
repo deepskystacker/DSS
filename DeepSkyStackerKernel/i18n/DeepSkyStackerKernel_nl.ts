@@ -637,23 +637,34 @@ heeft de status %2 geretourneerd, de fouttekst is:
         <translation>Registreren %1 (%2 sterren)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="892"/>
+        <location filename="../RegisterEngine.cpp" line="904"/>
+        <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
+%2
+
+Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.</source>
+        <translation>Plate solving is geselecteerd, maar de sterindexbestanden in %1 kunnen niet worden gebruikt:
+%2
+
+Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om plate solving uit te schakelen.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="937"/>
         <source>Plate solving %1</source>
         <translation>Plate solving van %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="926"/>
+        <location filename="../RegisterEngine.cpp" line="971"/>
         <source>Plate solving failed: %1</source>
         <translation>Plate solving mislukt: %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1116"/>
+        <location filename="../RegisterEngine.cpp" line="1152"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>Berekening verlichtingen %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1360"/>
+        <location filename="../RegisterEngine.cpp" line="1396"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -661,7 +672,7 @@ heeft de status %2 geretourneerd, de fouttekst is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1364"/>
+        <location filename="../RegisterEngine.cpp" line="1400"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -669,19 +680,19 @@ heeft de status %2 geretourneerd, de fouttekst is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1522"/>
+        <location filename="../RegisterEngine.cpp" line="1558"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>Bewaren Gecalibreerde afbeelding naar %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1578"/>
+        <location filename="../RegisterEngine.cpp" line="1635"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>Registratie afbeeldingen</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1596"/>
+        <location filename="../RegisterEngine.cpp" line="1653"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>Registreren %1 op %2</translation>

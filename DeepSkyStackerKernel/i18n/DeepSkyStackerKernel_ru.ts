@@ -637,23 +637,34 @@ returned a status of %2, error text is:
         <translation>Регистрирую %1 (%2 звёзд)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="892"/>
+        <location filename="../RegisterEngine.cpp" line="904"/>
+        <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
+%2
+
+Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.</source>
+        <translation>Выбрана астрометрическая привязка, но индексные файлы звёзд в %1 использовать нельзя:
+%2
+
+В настройках регистрации DeepSkyStacker загрузите их или отключите астрометрическую привязку.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="937"/>
         <source>Plate solving %1</source>
         <translation>Астрометрическая привязка %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="926"/>
+        <location filename="../RegisterEngine.cpp" line="971"/>
         <source>Plate solving failed: %1</source>
         <translation>Ошибка астрометрической привязки: %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1116"/>
+        <location filename="../RegisterEngine.cpp" line="1152"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>Подсчёт освещённости %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1360"/>
+        <location filename="../RegisterEngine.cpp" line="1396"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -661,7 +672,7 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1364"/>
+        <location filename="../RegisterEngine.cpp" line="1400"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -669,19 +680,19 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1522"/>
+        <location filename="../RegisterEngine.cpp" line="1558"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>Сохранение откалиброванного кадра в %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1578"/>
+        <location filename="../RegisterEngine.cpp" line="1635"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>Регистрация кадров</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1596"/>
+        <location filename="../RegisterEngine.cpp" line="1653"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>Регистрация %1 из %2</translation>

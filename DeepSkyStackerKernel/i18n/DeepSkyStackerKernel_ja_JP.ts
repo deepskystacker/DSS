@@ -637,23 +637,34 @@ returned a status of %2, error text is:
         <translation>%1 を登録中 (%2 個の星を検出)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="892"/>
+        <location filename="../RegisterEngine.cpp" line="904"/>
+        <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
+%2
+
+Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.</source>
+        <translation>プレートソルブが選択されていますが、%1 にある星のインデックスファイルを使用できません：
+%2
+
+DeepSkyStacker の星検出設定でファイルをダウンロードするか、プレートソルブを無効にしてください。</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="937"/>
         <source>Plate solving %1</source>
         <translation>%1 をプレートソルブ中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="926"/>
+        <location filename="../RegisterEngine.cpp" line="971"/>
         <source>Plate solving failed: %1</source>
         <translation>プレートソルブに失敗しました：%1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1116"/>
+        <location filename="../RegisterEngine.cpp" line="1152"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>輝度を計算中 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1360"/>
+        <location filename="../RegisterEngine.cpp" line="1396"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -661,7 +672,7 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1364"/>
+        <location filename="../RegisterEngine.cpp" line="1400"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -669,19 +680,19 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1522"/>
+        <location filename="../RegisterEngine.cpp" line="1558"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>キャリブレーション済み画像を %1 に保存中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1578"/>
+        <location filename="../RegisterEngine.cpp" line="1635"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>画像を登録中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1596"/>
+        <location filename="../RegisterEngine.cpp" line="1653"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>画像を登録中: %1 / %2</translation>
