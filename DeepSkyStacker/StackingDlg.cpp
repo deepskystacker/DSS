@@ -2887,7 +2887,7 @@ namespace DSS
 		// Add all tabs needed
 		//
 		auto groupCount = frameList.groupCount();
-		for (int i = 0; i < groupCount; i++)
+		for (int i = 0; i < static_cast<int>(groupCount); i++)
 		{
 			pictureList->tabBar->addTab(frameList.groupName(i));
 		}

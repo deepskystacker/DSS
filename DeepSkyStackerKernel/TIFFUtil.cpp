@@ -335,7 +335,7 @@ bool CTIFFReader::Open()
 				{
 					ZTRACE_RUNTIME("TIFFTAG_CFAPATTERN read OK");
 					count = unionLong.Short1;
-					ZASSERT(count == patternSize && count <= sizeof(cfaDimPat.cfa));
+					ZASSERT(count == patternSize && count <= static_cast<int>(sizeof(cfaDimPat.cfa)));
 					memcpy(&cfaDimPat.cfa, pVoidArray, count);
 					decodeCfaDimPat(patternSize, "TIFFTAG_CFAPATTERN");
 				}
@@ -533,15 +533,15 @@ bool CTIFFReader::Read()
 		return (static_cast<double>(value) - sampleMin) * normalizationFactor;
 	};
 
-	const auto loopOverPixels = [height = this->h, width = this->w, progress = this->m_pProgress](const int row, std::predicate<int> auto const& function) -> void
+	const auto loopOverPixels = [height = this->h, width = this->w, progress = this->m_pProgress](const uint32_t row, std::predicate<int> auto const& function) -> void
 	{
-		for (int col = 0; col < width; ++col)
+		for (uint32_t col = 0; col < width; ++col)
 		{
 			if (!function(col))
 				return;
 		}
 		if (progress != nullptr && omp_get_thread_num() == 0)
-			progress->Progress2((height + row) / 2);
+			progress->Progress2(static_cast<int>(height + row) / 2);
 
 	};
 
@@ -551,7 +551,7 @@ bool CTIFFReader::Read()
 
 		if (spp == 1)
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1) // GetNrProcessors() returns 1, if user selected single-thread.
-			for (int y = 0; y < this->h; ++y)
+			for (int y = 0; y < static_cast<int>(this->h); ++y)
 			{
 				if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
 				loopOverPixels(y, [&](const int x) -> bool
@@ -570,10 +570,10 @@ bool CTIFFReader::Read()
 			}
 		else
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-			for (int y = 0; y < this->h; ++y)
+			for (int y = 0; y < static_cast<int>(this->h); ++y)
 			{
 				if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-				loopOverPixels(y, [&](const int x) -> bool
+				loopOverPixels(y, [&](const uint32_t x) -> bool
 				{
 					//
 					// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -599,10 +599,10 @@ bool CTIFFReader::Read()
 			case 8:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -622,10 +622,10 @@ bool CTIFFReader::Read()
 			case 16:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -644,10 +644,10 @@ bool CTIFFReader::Read()
 			case 32:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -672,10 +672,10 @@ bool CTIFFReader::Read()
 			case 8:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -697,10 +697,10 @@ bool CTIFFReader::Read()
 			case 16:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -722,10 +722,10 @@ bool CTIFFReader::Read()
 			case 32:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -1173,11 +1173,11 @@ bool CTIFFWriter::Write()
 
 			std::atomic_bool stop{ false };
 #pragma omp parallel for default(shared) if(nrProcessors > 1)
-			for (int row = 0; row < h; row++)
+			for (int row = 0; row <	static_cast<int>(h); row++)
 			{
 				if (stop.load())
 					continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-				for (int col = 0; col < w; col++)
+				for (int col = 0; col < static_cast<int>(w); col++)
 				{
 					if (stop.load())
 						break;	// OK to break from inner loop

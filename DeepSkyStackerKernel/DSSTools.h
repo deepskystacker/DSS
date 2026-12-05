@@ -285,7 +285,7 @@ void	DetectFlatParts(std::vector<T> & vValues, double fMaximum, std::vector<CFla
 	for (double fThreshold = 0.05;fThreshold<=0.20;fThreshold+=0.05)
 	{
 		fSummedVariation = 0;
-		for (std::int64_t i = 0; i<vValues.size(); i++)
+		for (size_t i = 0; i<vValues.size(); i++)
 		{
 			if (bInFlatPart)
 			{
@@ -379,7 +379,7 @@ double	Homogenize(std::vector<T> & vValues, double fMaximum)
 
 		vAuxValues.reserve(vFlatParts[0].Length());
 
-		for (size_t i = vFlatParts[0].m_lStart; i<=vFlatParts[0].m_lEnd; i++)
+		for (size_t i = vFlatParts[0].m_lStart; i<=static_cast<size_t>(vFlatParts[0].m_lEnd); i++)
 			vAuxValues.push_back(vValues[i]);
 
 		vValues = vAuxValues;
@@ -494,7 +494,7 @@ double	Homogenize(std::vector<T> & v1Values, std::vector<T> & v2Values, std::vec
 		v2AuxValues.reserve(vFlatParts[0].Length());
 		v3AuxValues.reserve(vFlatParts[0].Length());
 
-		for (size_t i = vFlatParts[0].m_lStart;i<=vFlatParts[0].m_lEnd;i++)
+		for (size_t i = vFlatParts[0].m_lStart; i<=static_cast<size_t>(vFlatParts[0].m_lEnd); i++)
 		{
 			v1AuxValues.push_back(v1Values[i]);
 			v2AuxValues.push_back(v2Values[i]);
@@ -622,8 +622,8 @@ double	KappaSigmaClip(const std::vector<T> & vValues, double fKappa, int lIterat
 	{
 		double			fAverage;
 		double			fSigma;
-		int			lCurrentIndice = 0;
-		int			j = 0;
+		size_t  		currentIndex = 0;
+		size_t			j = 0;
 		double			fMin,
 						fMax;
 
@@ -640,8 +640,8 @@ double	KappaSigmaClip(const std::vector<T> & vValues, double fKappa, int lIterat
 		};
 		while (j<vAuxValues.size() && vAuxValues[j]<=fMax)
 		{
-			vAuxValues[lCurrentIndice] = vAuxValues[j];
-			lCurrentIndice++;
+			vAuxValues[currentIndex] = vAuxValues[j];
+			currentIndex++;
 			j++;
 		};
 
@@ -660,8 +660,8 @@ double	KappaSigmaClip(const std::vector<T> & vValues, double fKappa, int lIterat
 				DynStats.RemoveValue(vAuxValues[j]);
 		};*/
 
-		bEnd = !lCurrentIndice || (lCurrentIndice == vAuxValues.size());
-		vAuxValues.resize(lCurrentIndice);
+		bEnd = !currentIndex || (currentIndex == vAuxValues.size());
+		vAuxValues.resize(currentIndex);
 		//bEnd = !vTempValues.size() || (vAuxValues.size() == vTempValues.size());
 		//vAuxValues = vTempValues;
 	};
@@ -699,7 +699,7 @@ double	MedianKappaSigmaClip(const std::vector<T> & vValues, double fKappa, int l
 
 		// Go through and populate the temp buffer according to the values.
 		vecTempBuffer.clear();
-		for (int j = 0;j< vecCurrentPass.size();j++)
+		for (size_t j = 0;j< vecCurrentPass.size();j++)
 		{
 			if ((static_cast<double>(vecCurrentPass[j]) >= (fAverage - fKappa*fSigma)) &&
 				(static_cast<double>(vecCurrentPass[j]) <= (fAverage + fKappa*fSigma)))

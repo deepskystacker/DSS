@@ -1570,7 +1570,7 @@ void	CFITSWriter::WriteAllKeys()
 		int				nStatus = 0;
 
 
-		for (int i = 0;i<m_ExtraInfo.m_vExtras.size();i++)
+		for (size_t i = 0; i < m_ExtraInfo.m_vExtras.size(); i++)
 		{
 			const ExtraInfo &ei = m_ExtraInfo.m_vExtras[i];
 			char szValue[FLEN_VALUE];

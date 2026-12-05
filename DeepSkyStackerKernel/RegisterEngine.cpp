@@ -116,7 +116,7 @@ double CRegisteredFrame::ComputeScore(const STARVECTOR& stars)
 	double sumWeights = 0;
 	double sum = 0;
 	// Sorted indexes -> get CStar -> filter out removed -> take max. 100 -> get circularity.
-	for (int ndx = 0; const double q : indexes | vs::transform(std::bind_front(Projector, std::identity{})) | Filter | vs::take(MaxNumberOfConsideredStars) | vs::transform(&CStar::m_fCircularity))
+	for (size_t ndx = 0; const double q : indexes | vs::transform(std::bind_front(Projector, std::identity{})) | Filter | vs::take(MaxNumberOfConsideredStars) | vs::transform(&CStar::m_fCircularity))
 	{
 		const double w = ndx < weights.size() ? weights[ndx] : (ndx < 40 ? 1.0 : 0.1); // Star 0..26 Gaussian weights, then 1.0, above 40 0.1.
 		sumWeights += w;
@@ -715,6 +715,10 @@ namespace
 	std::mutex plateSolveErrorMutex;
 	QString lastPlateSolveError;
 
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
 	void reportPlateSolveError(const QString& message, const DSSBase::Severity severity)
 	{
 		ZTRACE_RUNTIME("%s", message.toUtf8().constData());
@@ -728,6 +732,9 @@ namespace
 		if (DSSBase::instance() != nullptr)
 			DSSBase::instance()->reportError(message, "", severity);
 	}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 	//
 	// Give the solver whatever the file says about where the telescope was
@@ -879,10 +886,25 @@ namespace
 		result.cd21 /= binning;
 		result.cd22 /= binning;
 		result.creator = QStringLiteral("DeepSkyStacker");
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wnrvo"
+#endif
+
 		return result;
+
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+
 	}
 }
 
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
 bool DSS::preparePlateSolving()
 {
 	// This is a new run, so report any problem again
@@ -890,6 +912,9 @@ bool DSS::preparePlateSolving()
 		const std::scoped_lock lock{ plateSolveErrorMutex };
 		lastPlateSolveError.clear();
 	}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
 		return true;

@@ -14,7 +14,7 @@ void CColorBitmapT<TType>::CheckXY(size_t x, size_t y) const
 	//
 	// Remove tests for unsigned types >= 0
 	//
-	ZASSERTSTATE(x < m_lWidth && y < m_lHeight);
+	ZASSERTSTATE(static_cast<int>(x) < m_lWidth && static_cast<int>(y) < m_lHeight);
 }
 
 template <typename TType>
@@ -157,7 +157,7 @@ bool CColorBitmapT<TType>::GetScanLine(size_t j, void* pScanLine) const
 {
 	bool bResult = false;
 
-	if (j < m_lHeight)
+	if (j < static_cast<size_t>(m_lHeight))
 	{
 		auto* const pTempScan = static_cast<std::uint8_t*>(pScanLine);
 		const size_t w = static_cast<size_t>(m_lWidth);
@@ -177,7 +177,7 @@ bool CColorBitmapT<TType>::SetScanLine(size_t j, void* pScanLine)
 {
 	bool bResult = false;
 
-	if (j < m_lHeight)
+	if (j < static_cast<size_t>(m_lHeight))
 	{
 		const auto* const pTempScan = static_cast<const std::uint8_t*>(pScanLine);
 		const size_t w = static_cast<size_t>(m_lWidth);

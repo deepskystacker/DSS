@@ -186,7 +186,7 @@ namespace DSS
 			QString				strISOGainText;
 			QString				strISOText(tr("ISO", "IDS_ISO"));
 			QString				strGainText(tr("Gain", "IDS_GAIN"));
-			int				i, j;
+			size_t				i, j;
 			double				totalExposure = 0;
 			std::uint64_t		ulNeededSpace;
 			std::uint64_t		ulFreeSpace;

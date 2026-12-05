@@ -1418,7 +1418,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 	// ZFUNCTRACE_RUNTIME();
 
 	CTaskInfo *			pResult = nullptr;
-	int				j;
+	size_t			j;
 	// A dark flat has to match the flat's exposure, just as a dark matches
 	// the light's.  (BaseTask is the flat when resolving a dark flat.)
 	bool				bExposureFirst = (TaskType == PICTURETYPE_DARKFRAME);
@@ -1773,7 +1773,7 @@ bool CAllStackingTasks::DoOffsetTasks(OldProgressBase * pProgress)
 	// 1. create all the offset masters: the one for the lights (and darks) and
 	// the one for the flats (and dark flats), which may be at a different ISO.
 	// A task shared between stacks or roles is only built once (m_bDone).
-	for (int i = 0;i<m_vStacks.size() && bResult;i++)
+	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
 		for (CTaskInfo* const pOffsetTask : { m_vStacks[i].m_pOffsetTask, m_vStacks[i].m_pFlatOffsetTask })
 		{
@@ -1799,7 +1799,7 @@ bool CAllStackingTasks::DoDarkTasks(OldProgressBase * pProgress)
 	bool				bResult = true;
 
 	// 2. create all the dark masters (using the offset master if necessary)
-	for (int i = 0;i<m_vStacks.size() && bResult;i++)
+	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
 		if (m_vStacks[i].m_pDarkTask)
 		{
@@ -1832,7 +1832,7 @@ bool CAllStackingTasks::DoDarkFlatTasks(OldProgressBase * pProgress)
 	bool				bResult = true;
 
 	// 2. create all the dark masters (using the offset master if necessary)
-	for (int i = 0;i<m_vStacks.size() && bResult;i++)
+	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
 		if (m_vStacks[i].m_pDarkFlatTask)
 		{
@@ -1909,9 +1909,9 @@ bool CAllStackingTasks::checkReadOnlyStatus(QStringList & folders)
 {
 	std::set<fs::path>			sFolders;
 
-	for (int i = 0;i<m_vTasks.size();i++)
+	for (size_t i = 0; i < m_vTasks.size(); i++)
 	{
-		for (int j = 0;j<m_vTasks[i].m_vBitmaps.size();j++)
+		for (size_t j = 0; j < m_vTasks[i].m_vBitmaps.size(); j++)
 		{
 			QString		strFileName;
 
@@ -1976,7 +1976,7 @@ std::uintmax_t	CAllStackingTasks::computeNecessaryDiskSpace(const DSSRect& rcOut
 	ulPixelSize = GetPixelSizeMultiplier();
 	ulPixelSize *= ulPixelSize;
 
-	for (int i = 0;i<m_vStacks.size();i++)
+	for (size_t i = 0; i < m_vStacks.size(); i++)
 	{
 		int lWidth,
 			lHeight,
