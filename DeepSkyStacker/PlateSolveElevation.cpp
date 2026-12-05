@@ -51,7 +51,7 @@ namespace
 		CloseHandle(token);
 		return result;
 	}
-#elif !defined(Q_OS_MACOS)
+#else
 	// The command the user can run to do the job of makeWritable() by hand
 	QString manualCommand(const QString& user, const QString& group, const QString& path)
 	{
@@ -203,26 +203,34 @@ namespace DSS::PlateSolveElevation
 		const bool ran = process.waitForFinished(-1) &&
 			process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
 
-#if !defined(Q_OS_MACOS)
 		//
-		// pkexec exits with 126 if the user dismisses the password dialog.
-		// Any other failure may well mean that the user was never asked: for
-		// example there is no polkit authentication agent for this session
-		// (SSH, some window managers).  So say what went wrong and how to do
-		// the job by hand.
+		// If the user dismisses the password dialog there's nothing to add.  Any
+		// other failure may well mean that the user was never asked, for example
+		// because DSS was started over SSH, or (on Linux) there is no polkit
+		// authentication agent for this session.  So say what went wrong and how
+		// to do the job by hand.
 		//
-		constexpr int dismissed = 126;
-		if (!ran && !(process.exitStatus() == QProcess::NormalExit && process.exitCode() == dismissed))
+		if (!ran)
 		{
 			QString reason = QString::fromLocal8Bit(process.readAllStandardError()).trimmed();
-			if (reason.isEmpty())
-				reason = process.errorString();
-			error = QCoreApplication::translate("PlateSolveElevation",
-				"Unable to create %1:\n%2\n\nPlease create the directory yourself with:\n%3")
-				.arg(QDir::toNativeSeparators(path), reason, manualCommand(user, group, path));
-			return false;
-		}
+#if defined(Q_OS_MACOS)
+			// osascript always exits with 1, so look for AppleScript's error
+			// number for "User canceled", which is the same in all languages
+			const bool dismissed = reason.contains(QStringLiteral("(-128)"));
+#else
+			// pkexec exits with 126 if the user dismisses the dialog
+			const bool dismissed = process.exitStatus() == QProcess::NormalExit && process.exitCode() == 126;
 #endif
+			if (!dismissed)
+			{
+				if (reason.isEmpty())
+					reason = process.errorString();
+				error = QCoreApplication::translate("PlateSolveElevation",
+					"Unable to create %1:\n%2\n\nPlease create the directory yourself with:\n%3")
+					.arg(QDir::toNativeSeparators(path), reason, manualCommand(user, group, path));
+				return false;
+			}
+		}
 #endif
 
 		if (!ran || !isWritable(path))

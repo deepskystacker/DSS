@@ -85,7 +85,8 @@ namespace DSS::PlateSolveData
 		if (files.isEmpty())
 			return false;
 
-		for (const auto& entry : files)
+		// By value: iterating a const QJsonArray yields temporary proxy objects
+		for (const auto entry : files)
 		{
 			const QJsonObject file = entry.toObject();
 			const QFileInfo info{ dir.filePath(file.value(QStringLiteral("path")).toString()) };

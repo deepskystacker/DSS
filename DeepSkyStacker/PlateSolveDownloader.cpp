@@ -526,7 +526,8 @@ namespace DSS
 		if (files.isEmpty())
 			throw badArchive;
 
-		for (const auto& entry : files)
+		// By value: iterating a const QJsonArray yields temporary proxy objects
+		for (const auto entry : files)
 		{
 			const QJsonObject file = entry.toObject();
 			const QString name = file.value(QStringLiteral("path")).toString();
