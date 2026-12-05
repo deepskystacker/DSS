@@ -413,7 +413,16 @@ namespace DSS
 			return {};
 
 		ZTRACE_RUNTIME("TAN projection with SIP order %d fitted with rms error of %.3f pixels", best.order, bestRms);
+
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wnrvo"
+#endif
 		return best;
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic pop
+#endif
+
 	}
 
 	// The CD matrix converts pixel offsets (from CRPIX) into "intermediate
