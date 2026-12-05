@@ -46,6 +46,15 @@ namespace DSS::PlateSolveData
 				882'960'662LL,
 				QByteArrayLiteral("72aae33b63c4642727e45aa97d076dbdc508cde28ddcc14acc6919f68929f0f1"),
 				QByteArrayLiteral("ca23cdfe424d9b9de6147997a327bfa1de74231524c5521d7e7331db344e8d70")
+			},
+			{
+				// The wide field companion: skyshot expects this directory name
+				QStringLiteral("index-phone"),
+				QStringLiteral("skyshot-wide-lgq-2026.10.17.2"),
+				16'574'921LL,
+				21'992'359LL,
+				QByteArrayLiteral("ef9b7a7ae9f24597558303b81ae977715852499403141bbbb93ee0f5eb2dad23"),
+				QByteArrayLiteral("08bb24d43a1637ac2d83db80a1e1f3c4610d962943db6f259a030d09c59f1a46")
 			}
 		};
 		return list;

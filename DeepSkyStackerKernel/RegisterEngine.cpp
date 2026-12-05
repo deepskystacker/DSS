@@ -695,10 +695,13 @@ namespace
 
 		const std::scoped_lock lock{ mutex };
 		const QString directory = DSS::PlateSolveDirectory::current();
-		if (cache.main == nullptr || cache.directory != directory)
+		const fs::path path = fs::path{ directory.toStdU16String() } / "index";
+		// Also reopen if a companion has been downloaded since they were opened
+		if (cache.main == nullptr || cache.directory != directory ||
+			(cache.deep == nullptr && skyshot::index::companion_deep_dir(path)) ||
+			(cache.wide == nullptr && skyshot::index::companion_wide_dir(path)))
 		{
 			// As skyshot::Engine::open(), but we need the indexes themselves
-			const fs::path path = fs::path{ directory.toStdU16String() } / "index";
 			PlateSolveIndexes indexes;
 			indexes.directory = directory;
 			indexes.main = skyshot::index::Index::open(path);
@@ -933,6 +936,92 @@ bool DSS::preparePlateSolving()
 			DSSBase::Severity::Critical);
 		return false;
 	}
+}
+
+DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, const std::function<double(int, int)>& luminance,
+	const CBitmapExtraInfo& extraInfo, const fs::path& file, OldProgressBase* progress)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	// Longer than for a single frame: stacked images can be very large
+	// (drizzle, mosaics) and this is only done once.
+	constexpr double SolveDeadlineMs = 60'000.0;
+
+	if (width <= 0 || height <= 0)
+		return {};
+
+	const QString fileName = QString::fromStdU16String(file.generic_u16string());
+
+	PlateSolveIndexes indexes;
+	try
+	{
+		indexes = plateSolveIndexes();
+	}
+	catch (const std::exception& e)
+	{
+		// Not an error: the user may never have set up plate solving
+		ZTRACE_RUNTIME("Not plate solving %s, the index files can't be used: %s", fileName.toUtf8().constData(), e.what());
+		return {};
+	}
+
+	// The first progress line, as the dialog hides the second if it has no range
+	if (progress != nullptr)
+		progress->Start1(QCoreApplication::translate("RegisterEngine", "Plate solving %1").arg(fileName), 0, false);
+
+	DSS::TanSipSolution result;
+	try
+	{
+		skyshot::image_io::GrayImage grayImage{ static_cast<uint32_t>(width), static_cast<uint32_t>(height), {}, std::nullopt };
+		skyshot::image_io::SourceInfo sourceInfo{ skyshot::image_io::SourceFormat::Other, 16, 0.0f, std::nullopt };
+		grayImage.pixels.resize(static_cast<size_t>(width) * static_cast<size_t>(height));
+
+		const int nrProcessors = Multitask::GetNrProcessors();
+#pragma omp parallel for default(shared) schedule(static) if(nrProcessors > 1)
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+				grayImage.pixels[static_cast<size_t>(y) * width + x] = static_cast<float>(luminance(x, y) * 256.0);
+		}
+
+		BitmapInfo info;
+		info.m_lWidth = width;
+		info.m_lHeight = height;
+		info.m_ExtraInfo = extraInfo;
+		sourceInfo.hint = plateSolveHint(info, 1.0);
+
+		skyshot::solve::SolveConfig config;
+		config.deadline_ms = SolveDeadlineMs;
+		config.deep_index = indexes.deep;
+		config.wide_index = indexes.wide;
+
+		const auto solved = skyshot::pipeline::solve_gray(*indexes.main, grayImage, sourceInfo, config);
+		const auto& solution = solved.solution;
+		if (solution.status == "solved" && solution.wcs)
+		{
+			ZTRACE_RUNTIME("Plate solved %s: RA=%.6f Dec=%.6f scale=%.3f\"/pixel rotation=%.3f",
+				fileName.toUtf8().constData(), solution.ra, solution.dec, solution.scale_arcsec, solution.rotation_deg);
+			// The solver may use other projections and distortion models
+			result = DSS::fitTanSip(width, height, [&wcs = *solution.wcs](const double x, const double y)
+				{
+					const auto sky = wcs.pixel_to_sky(x, y);
+					return std::make_tuple(sky[0], sky[1]);
+				});
+		}
+		else
+			ZTRACE_RUNTIME("Plate solve of %s was not successful: %s", fileName.toUtf8().constData(), solution.status.c_str());
+	}
+	catch (const std::exception& e)
+	{
+		// The image must still be saved, so only warn
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine", "Plate solving failed: %1")
+			.arg(QString::fromUtf8(e.what())), DSSBase::Severity::Warning);
+	}
+
+	// Replace the plate solving message, the caller is about to save the image
+	if (progress != nullptr)
+		progress->Start1(QCoreApplication::translate("StackedBitmap", "Saving %1", "IDS_SAVINGPICTURE").arg(fileName), 0, false);
+
+	return result;
 }
 
 //

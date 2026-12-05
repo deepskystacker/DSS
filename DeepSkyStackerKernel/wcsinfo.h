@@ -35,8 +35,10 @@
 **
 ****************************************************************************/
 
+#include <functional>
 #include <optional>
 #include <tuple>
+#include <vector>
 #include "BilinearParameters.h"
 
 namespace DSS
@@ -91,6 +93,15 @@ namespace DSS
 		// a complete, invertible RA/Dec TAN projection in degrees.
 		bool setFromKeywords(const WCSKeywords& keys);
 
+		// The keywords that describe this solution in a FITS file whose rows
+		// are stored top-down (as DSS writes them).  The inverse of
+		// setFromKeywords() followed by toBitmapCoordinates().
+		WCSKeywords toKeywords() const;
+
+		// True for any keyword that forms part of a WCS solution, including
+		// those DSS doesn't use itself (e.g. SIP distortion terms).
+		static bool isWcsKeyword(const QString& name);
+
 		// Converts from FITS pixel coordinates to those of the bitmap DSS
 		// loads from the file: pixel centres are 0-based, and the rows are
 		// reversed if the file is stored bottom-up.  height is NAXIS2.
@@ -120,4 +131,38 @@ namespace DSS
 		std::optional<CBilinearParameters> transformationTo(const WCSInfo& referenceWCSInfo,
 			int renderedWidth, int renderedHeight, int binning = 1, int referenceBinning = 1) const;
 	};
+
+	// One term, coefficient * u^p * v^q, of a SIP distortion polynomial
+	struct SipTerm
+	{
+		int p, q;
+		double a, b;	// Coefficients for the first and second axis
+	};
+
+	//
+	// A TAN projection, with SIP distortion terms if it needs them, as written
+	// to FITS files (Shupe et al, "The SIP Convention").  With (u, v) the
+	// pixel offsets from CRPIX, the CD matrix is applied to
+	// (u + A(u, v), v + B(u, v)).  The inverse terms (AP, BP) take the result
+	// of applying the inverse CD matrix, (U, V), back to
+	// (U + AP(U, V), V + BP(U, V)).
+	//
+	struct TanSipSolution
+	{
+		WCSInfo linear;				// ok is false if there is no solution
+		int order{ 0 };				// Of A and B, 0 if there is no distortion
+		int inverseOrder{ 0 };		// Of AP and BP, 0 if there is no distortion
+		std::vector<SipTerm> forward;	// A and B
+		std::vector<SipTerm> inverse;	// AP and BP
+	};
+
+	//
+	// Describe any pixel to sky mapping (RA and Dec in degrees, pixel centres
+	// 0-based) over an image of the given size.  A plain TAN projection is
+	// used unless its rms error exceeds one pixel, in which case distortion
+	// terms are added.
+	// linear.ok is false if the mapping can't be represented.
+	//
+	TanSipSolution fitTanSip(int width, int height,
+		const std::function<std::tuple<double, double>(double, double)>& pixelToSky);
 }

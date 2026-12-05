@@ -97,6 +97,7 @@ namespace DSS::PlateSolveElevation
 		for (const QString& name : dir.entryList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot))
 		{
 			if (name != QStringLiteral("index") && name != QStringLiteral("index-deep") &&
+				name != QStringLiteral("index-phone") &&
 				name != QStringLiteral(".download-cache") && name != QStringLiteral(".DS_Store") &&
 				!name.startsWith(QStringLiteral(".unpack-")))
 				return false;

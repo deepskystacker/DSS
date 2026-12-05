@@ -2601,9 +2601,9 @@ namespace DSS
 					else
 					{
 						if (pBitmap->IsMonochrome())
-							WriteFITS(strFileName, pBitmap.get(), &dlg, FF_32BITGRAYFLOAT);
+							WriteFinalFITS(strFileName, pBitmap.get(), &dlg, FF_32BITGRAYFLOAT);
 						else
-							WriteFITS(strFileName, pBitmap.get(), &dlg, FF_32BITRGBFLOAT);
+							WriteFinalFITS(strFileName, pBitmap.get(), &dlg, FF_32BITRGBFLOAT);
 					}
 
 					dlg.End2();

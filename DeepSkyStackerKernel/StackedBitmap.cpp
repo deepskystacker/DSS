@@ -10,6 +10,7 @@
 #include "tiffio.h"
 #include "FITSUtil.h"
 #include "BitmapExt.h"
+#include "RegisterEngine.h"
 #include "Multitask.h"
 #include "avx_histogram.h"
 #include "avx_includes.h"
@@ -987,6 +988,30 @@ bool CFITSWriterStacker::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
+void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, OldProgressBase* pProgress) const
+{
+	// The same clipping as CFITSWriterStacker::OnOpen()
+	int left = 0, top = 0, right = m_lWidth, bottom = m_lHeight;
+	if (!rect.isEmpty())
+	{
+		left = std::max(0, rect.left);
+		top = std::max(0, rect.top);
+		right = std::min(m_lWidth, rect.right);
+		bottom = std::min(m_lHeight, rect.bottom);
+	}
+
+	const auto luminance = [this, left, top](const int x, const int y) -> double
+	{
+		double red = 0, green = 0, blue = 0;
+		GetPixel(x + left, y + top, red, green, blue);
+		return (red + green + blue) / 3.0;
+	};
+
+	fitsWriter.plateSolution = plateSolveImage(right - left, bottom - top, luminance, bmpInfo.m_ExtraInfo, file, pProgress);
+}
+
+/* ------------------------------------------------------------------- */
+
 void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, OldProgressBase * pProgress, bool bApplySettings)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -1011,6 +1036,7 @@ void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, 
 	fits.m_fExposureTime	= m_lTotalTime;
 	fits.m_lISOSpeed		= m_lISOSpeed;
 	fits.m_lGain		= m_lGain;
+	plateSolve(fits, rect, file, pProgress);
 	if (fits.Open())
 	{
 		fits.Write();
@@ -1058,6 +1084,7 @@ void StackedBitmap::SaveFITS32Bitmap(const fs::path& file, const DSSRect& rect, 
 	fits.m_lISOSpeed		= m_lISOSpeed;
 	fits.m_lGain		= m_lGain;
 
+	plateSolve(fits, rect, file, pProgress);
 	if (fits.Open())
 	{
 		fits.Write();

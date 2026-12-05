@@ -171,12 +171,18 @@ public:
 	fs::path file;
 	DSS::OldProgressBase* m_pProgress;
 	QString m_strDescription;
+	//
+	// Set this for a final image.  Any WCS keywords in m_ExtraInfo are then
+	// discarded, and the solution is written if there is one (linear.ok).
+	//
+	std::optional<DSS::TanSipSolution> plateSolution;
 
 private :
 	bool	WriteKey(const char * szKey, double fValue, const char * szComment = nullptr);
 	bool	WriteKey(const char * szKey, int lValue, const char * szComment = nullptr);
 	bool	WriteKey(const char * szKey, const QString& szValue, const char * szComment = nullptr);
 	void	WriteAllKeys();
+	bool	WritePlateSolution(const DSS::TanSipSolution& solution);
 
 protected:
 	void SetFormat(int lWidth, int lHeight, FITSFORMAT FITSFormat, CFATYPE CFAType);
@@ -228,6 +234,10 @@ bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgr
 bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, const QString& szDescriptionL, int lISOSpeed, int lGain, double fExposure);
 bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, const QString& szDescription);
 bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
+// For the final stacked image: as WriteFITS, but the image is plate solved
+// first.  WCS keywords carried over from the source images are replaced by
+// the solution, or just removed if the image can't be solved.
+bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, FITSFORMAT FITSFormat);
 bool IsFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo);
 int	LoadFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, DSS::OldProgressBase* pProgress);
 bool IsFITSRawBayer();

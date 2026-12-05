@@ -3,10 +3,11 @@
 // Description of the index files needed for plate solving, and where they
 // live on this machine.
 //
-// The files are the Skyshot "full-deep" preset.  They are installed as
+// The files are the Skyshot "complete" preset.  They are installed as
 //
 //   <directory>/index        the full index
 //   <directory>/index-deep   the DEEP companion, used for narrow fields
+//   <directory>/index-phone  the wide companion, used for wide fields
 //
 // which is the sibling layout that the skyshot engine looks for when asked to
 // open <directory>/index.
@@ -34,7 +35,7 @@ namespace DSS::PlateSolveData
 	// HTTPS location of the archives
 	QString baseUrl();
 
-	// The bundles that make up the full + deep installation
+	// The bundles that make up the full + deep + wide installation
 	const std::vector<Bundle>& bundles();
 
 	// The directory recorded in QSettings (empty if never set)

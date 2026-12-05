@@ -100,6 +100,20 @@ namespace DSS {
 	// user why, if plate solving is selected but its index files can't be used.
 	//
 	bool preparePlateSolving();
+
+	//
+	// Plate solve a finished (e.g. stacked) image so that the solution can be
+	// saved with it.  luminance(x, y) must return values in the range [0, 256)
+	// and be safe to call from several threads at once.  extraInfo supplies
+	// any header keywords that hint where the telescope was pointing.
+	//
+	// The result refers to the bitmap's own pixel coordinates, and includes
+	// distortion terms if they are needed.  linear.ok is false if the image
+	// couldn't be solved, e.g. because the star index files
+	// haven't been downloaded.
+	//
+	TanSipSolution plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
+		const CBitmapExtraInfo& extraInfo, const fs::path& file, OldProgressBase* progress);
 }
 
 /* ------------------------------------------------------------------- */

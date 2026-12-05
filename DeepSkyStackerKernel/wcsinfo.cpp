@@ -35,6 +35,7 @@
 ****************************************************************************/
 #include "pch.h"
 #include <numbers>
+#include <QRegularExpression>
 #include "wcsinfo.h"
 
 namespace DSS
@@ -74,6 +75,88 @@ namespace DSS
 			const QString unit = cunit.trimmed().toLower();
 			return unit.isEmpty() || unit == QLatin1StringView("deg") ||
 				unit == QLatin1StringView("degree") || unit == QLatin1StringView("degrees");
+		}
+
+		// The exponents (p, q) of the terms with minimum <= p + q <= maximum
+		std::vector<std::pair<int, int>> polynomialTerms(int minimum, int maximum)
+		{
+			std::vector<std::pair<int, int>> terms;
+			for (int degree = minimum; degree <= maximum; ++degree)
+				for (int p = degree; p >= 0; --p)
+					terms.emplace_back(p, degree - p);
+			return terms;
+		}
+
+		struct Sample
+		{
+			double x, y;		// Input
+			double f, g;		// The two values to be fitted
+		};
+
+		//
+		// Least squares fit of f = sum(a.x^p.y^q), and g with coefficients b.
+		// The normal equations are solved by Gaussian elimination.  Working in
+		// units of "scale" pixels keeps them well conditioned.
+		//
+		std::optional<std::vector<SipTerm>> fitPolynomials(const std::vector<Sample>& samples,
+			const std::vector<std::pair<int, int>>& terms, double scale)
+		{
+			const size_t n = terms.size();
+			// Each row has n columns of the matrix then the two right hand sides
+			std::vector<std::vector<double>> matrix(n, std::vector<double>(n + 2, 0.0));
+			std::vector<double> values(n);
+			for (const Sample& sample : samples)
+			{
+				for (size_t i = 0; i < n; ++i)
+					values[i] = std::pow(sample.x / scale, terms[i].first) * std::pow(sample.y / scale, terms[i].second);
+				for (size_t i = 0; i < n; ++i)
+				{
+					for (size_t j = 0; j < n; ++j)
+						matrix[i][j] += values[i] * values[j];
+					matrix[i][n] += values[i] * sample.f;
+					matrix[i][n + 1] += values[i] * sample.g;
+				}
+			}
+
+			for (size_t column = 0; column < n; ++column)
+			{
+				size_t pivot = column;
+				for (size_t row = column + 1; row < n; ++row)
+					if (fabs(matrix[row][column]) > fabs(matrix[pivot][column]))
+						pivot = row;
+				if (!(fabs(matrix[pivot][column]) > 0.0))
+					return std::nullopt;
+				std::swap(matrix[column], matrix[pivot]);
+				for (size_t row = 0; row < n; ++row)
+				{
+					if (row == column)
+						continue;
+					const double factor = matrix[row][column] / matrix[column][column];
+					for (size_t j = column; j < n + 2; ++j)
+						matrix[row][j] -= factor * matrix[column][j];
+				}
+			}
+
+			std::vector<SipTerm> result;
+			for (size_t i = 0; i < n; ++i)
+			{
+				const auto [p, q] = terms[i];
+				const double unit = matrix[i][i] * std::pow(scale, p + q);
+				result.push_back({ p, q, matrix[i][n] / unit, matrix[i][n + 1] / unit });
+			}
+			return result;
+		}
+
+		std::pair<double, double> evaluate(const std::vector<SipTerm>& terms, double x, double y)
+		{
+			double a = 0.0, b = 0.0;
+			for (const SipTerm& term : terms)
+			{
+				const double value = std::pow(x, term.p) * std::pow(y, term.q);
+				a += term.a * value;
+				b += term.b * value;
+			}
+			return { a, b };
 		}
 	}
 
@@ -168,6 +251,169 @@ namespace DSS
 		}
 		else
 			crpix2 -= 1.0;
+	}
+
+	// Bitmap pixel centres are 0-based, FITS ones 1-based.  The rows are in
+	// the same order, so the CD matrix is unchanged.
+	WCSKeywords WCSInfo::toKeywords() const
+	{
+		ZASSERT(ok);
+		WCSKeywords keys;
+		keys.crpix1 = crpix1 + 1.0;
+		keys.crpix2 = crpix2 + 1.0;
+		keys.crval1 = crval1;
+		keys.crval2 = crval2;
+		keys.cd11 = cd11;
+		keys.cd12 = cd12;
+		keys.cd21 = cd21;
+		keys.cd22 = cd22;
+		keys.ctype1 = QStringLiteral("RA---TAN");
+		keys.ctype2 = QStringLiteral("DEC--TAN");
+		keys.cunit1 = QStringLiteral("deg");
+		keys.cunit2 = QStringLiteral("deg");
+		return keys;
+	}
+
+	bool WCSInfo::isWcsKeyword(const QString& name)
+	{
+		static const QRegularExpression pattern{ QRegularExpression::anchoredPattern(QStringLiteral(
+			"WCSAXES|CRPIX\\d|CRVAL\\d|CTYPE\\d|CUNIT\\d|CDELT\\d|CROTA\\d|"
+			"CD\\d_\\d|PC\\d_\\d|PV\\d_\\d+|PS\\d_\\d+|LONPOLE|LATPOLE|"
+			"RADESYS|RADECSYS|EQUINOX|(A|B|AP|BP)_(ORDER|DMAX|\\d_\\d)")),
+			QRegularExpression::CaseInsensitiveOption };
+		return pattern.match(name.trimmed()).hasMatch();
+	}
+
+	//
+	// CRPIX is put at the centre of the image and CRVAL at the sky position
+	// there, so the polynomials mapping pixel offsets to the tangent plane
+	// have no constant term.  Their linear terms are the CD matrix, and the
+	// inverse of that applied to the rest gives the SIP A and B terms.
+	//
+	TanSipSolution fitTanSip(int width, int height,
+		const std::function<std::tuple<double, double>(double, double)>& pixelToSky)
+	{
+		constexpr double GoodRmsPixels = 0.25;	// No need for a higher SIP order
+		// A plain TAN projection is used up to this error, and nothing worse
+		// than it is any use
+		constexpr double MaxRmsPixels = 1.0;
+		constexpr int MaxOrder = 7;
+		constexpr int MaxSipOrder = 9;
+		constexpr int GridSize = 31;
+
+		if (width < 2 || height < 2)
+			return {};
+
+		const double centreX = (width - 1) / 2.0;
+		const double centreY = (height - 1) / 2.0;
+		const double scale = std::max(centreX, centreY);
+		const auto [ra0, dec0] = pixelToSky(centreX, centreY);
+
+		// With this WCS worldToPixel() gives tangent plane coordinates in degrees
+		WCSInfo tangentPlane;
+		tangentPlane.crval1 = ra0;
+		tangentPlane.crval2 = dec0;
+		tangentPlane.cd11 = tangentPlane.cd22 = 1.0;
+		tangentPlane.ok = true;
+
+		std::vector<Sample> samples;
+		for (int j = 0; j < GridSize; ++j)
+		{
+			for (int i = 0; i < GridSize; ++i)
+			{
+				const double u = i * (width - 1.0) / (GridSize - 1) - centreX;
+				const double v = j * (height - 1.0) / (GridSize - 1) - centreY;
+				const auto [ra, dec] = pixelToSky(u + centreX, v + centreY);
+				const auto projected = tangentPlane.worldToPixel(ra, dec);
+				if (!projected)
+					return {};
+				const auto [xi, eta] = *projected;
+				if (!std::isfinite(xi) || !std::isfinite(eta))
+					return {};
+				samples.push_back({ u, v, xi, eta });
+			}
+		}
+
+		TanSipSolution best;
+		double bestRms = std::numeric_limits<double>::infinity();
+
+		for (int order = 1; order <= MaxOrder && bestRms > GoodRmsPixels; ++order)
+		{
+			// Only add distortion terms if plain TAN isn't good enough
+			if (order == 2 && bestRms <= MaxRmsPixels)
+				break;
+
+			const auto fit = fitPolynomials(samples, polynomialTerms(1, order), scale);
+			if (!fit)
+				break;
+
+			TanSipSolution solution;
+			WCSInfo& wcs = solution.linear;
+			wcs.crval1 = ra0;
+			wcs.crval2 = dec0;
+			wcs.crpix1 = centreX;
+			wcs.crpix2 = centreY;
+			// polynomialTerms() puts u first, then v
+			wcs.cd11 = (*fit)[0].a;
+			wcs.cd12 = (*fit)[1].a;
+			wcs.cd21 = (*fit)[0].b;
+			wcs.cd22 = (*fit)[1].b;
+			if (isSingular(wcs.cd11, wcs.cd12, wcs.cd21, wcs.cd22))
+				break;
+			wcs.matrixSource = WCSInfo::MatrixSource::CD;
+			wcs.ok = true;
+
+			const double determinant = wcs.cd11 * wcs.cd22 - wcs.cd12 * wcs.cd21;
+			const auto toPixels = [&](double xi, double eta)
+				{
+					return std::pair{ (wcs.cd22 * xi - wcs.cd12 * eta) / determinant,
+						(-wcs.cd21 * xi + wcs.cd11 * eta) / determinant };
+				};
+
+			for (size_t k = 2; k < fit->size(); ++k)
+			{
+				const SipTerm& term = (*fit)[k];
+				const auto [a, b] = toPixels(term.a, term.b);
+				solution.forward.push_back({ term.p, term.q, a, b });
+			}
+			solution.order = order > 1 ? order : 0;
+
+			double sumSquares = 0.0;
+			std::vector<Sample> inverseSamples;
+			for (const Sample& sample : samples)
+			{
+				const auto [U, V] = toPixels(sample.f, sample.g);
+				const auto [a, b] = evaluate(solution.forward, sample.x, sample.y);
+				const double errorX = sample.x + a - U;
+				const double errorY = sample.y + b - V;
+				sumSquares += errorX * errorX + errorY * errorY;
+				inverseSamples.push_back({ U, V, sample.x - U, sample.y - V });
+			}
+			const double rms = std::sqrt(sumSquares / static_cast<double>(samples.size()));
+
+			// Only accept a higher order if it is an improvement
+			if (!(rms < bestRms))
+				continue;
+
+			// The inverse of a polynomial needs a higher order to match it
+			if (solution.order != 0)
+			{
+				solution.inverseOrder = std::min(order + 2, MaxSipOrder);
+				const auto inverse = fitPolynomials(inverseSamples, polynomialTerms(0, solution.inverseOrder), scale);
+				if (!inverse)
+					break;
+				solution.inverse = *inverse;
+			}
+
+			best = std::move(solution);
+			bestRms = rms;
+		}
+
+		if (!(bestRms <= MaxRmsPixels))
+			return {};
+
+		ZTRACE_RUNTIME("TAN projection with SIP order %d fitted with rms error of %.3f pixels", best.order, bestRms);
+		return best;
 	}
 
 	// The CD matrix converts pixel offsets (from CRPIX) into "intermediate
