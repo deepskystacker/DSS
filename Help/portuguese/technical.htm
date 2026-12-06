@@ -55,6 +55,23 @@ ajustar o parâmetro de detecção de estrelas (threshold) em "Configurações/C
 "Configurações/Avançada" de modo que o DeepSkyStacker detecte 20 ou mais estrelas, assim com boa chance de encontrar as oito estrelas em comum nas imagens Light Frames.  
 </span></p>
 <hr color="#0000ff" size="1">
+<p align="justify"><STRONG>Usar a resolução astrométrica (plate-solving) no registro e na integração das imagens</STRONG>&nbsp;</P>
+<p align="justify">
+<TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 cellPadding=5 width="100%" border=1>
+  <TBODY>
+  <TR>
+    <TD width="63%">
+      <P><FONT size=2>Se você tiver espaço em disco suficiente (*), recomenda-se usar a resolução astrométrica (plate-solving) para registrar e integrar as suas imagens.&nbsp;&nbsp; Isso não era oferecido nas versões anteriores do DeepSkyStacker, porque os resolvedores então disponíveis eram bastante lentos.&nbsp;&nbsp; Isso mudou com o surgimento do incrivelmente rápido «skyshot-solver», que normalmente resolve as imagens em milissegundos.&nbsp;&nbsp; É muito mais rápido do que o código de registro antigo, e o cálculo dos deslocamentos e da rotação é muitas vezes mais rápido.</FONT></P>
+      <P><FONT size=2>Para usar a resolução astrométrica, basta marcar a caixa de seleção «Registrar os fotogramas de luz por resolução astrométrica das imagens».&nbsp;&nbsp; Na primeira vez que fizer isso, os arquivos de índice necessários serão baixados e instalados.&nbsp;&nbsp; Se o download ou a instalação falhar no meio, será retomado na próxima vez que você tentar usar a resolução astrométrica.</FONT></P>
+      <P><FONT size=2>Ao ativar a resolução astrométrica, a opção «Usar dados WCS» também é ativada.&nbsp;&nbsp; Qualquer tipo de imagem suportado pelo DeepSkyStacker pode ser resolvido.&nbsp;&nbsp; O código de resolução grava as informações WCS dos fotogramas de luz nos arquivos «info.txt» neste formato:</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>bem como as informações sobre todas as estrelas encontradas na resolução.&nbsp;&nbsp; Os dados WCS começam em zero, e não em um, como seria o caso nos arquivos FITS.</FONT></P>
+      <P><FONT size=2>Essas informações não são gravadas pelo código de registro original; portanto, se você já registrou imagens da maneira «antiga», precisa dizer ao DeepSkyStacker para «Registrar imagens já registradas» na aba Ações - isso força o registro das imagens com o código de resolução astrométrica.</FONT></P>
+      <P><FONT size=2>As imagens FITS que contêm dados WCS são sempre resolvidas novamente, usando os dados WCS e outras informações dos cabeçalhos FITS como «dica» para o código de resolução.&nbsp; Isso é feito porque alguns aplicativos podem gravar nos cabeçalhos FITS dados WCS desatualizados da última resolução que fizeram, em vez de resolver cada quadro.&nbsp;&nbsp; Isso não é um problema de desempenho, porque o código de resolução «skyshot-solver» é muito rápido.</FONT></P>
+      <P><FONT size=2>Se você gravar o resultado final da integração em um arquivo FITS (em vez de um arquivo TIFF), ele é resolvido astrometricamente e os dados WCS completos são colocados nos cabeçalhos do arquivo FITS.</FONT></P>
+      <P><FONT size=2>(*) Os arquivos de índice ocupam aproximadamente 4,9 GiB, mas são necessários até cerca de 9 GiB durante o download e a instalação.</FONT></P></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 508px; WIDTH: 519px" alt="" src="../images/portuguese/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+<hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><b><font size="2">A aplicação dos Darks, Flats e Bias/Offsets
 é realizada antes do registro</font><br>
 </b><font size="2">Se as fotografias das imagens Dark, Flat e/ou Bias/Offset forem verificadas,

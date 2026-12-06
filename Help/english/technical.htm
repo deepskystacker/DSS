@@ -54,18 +54,75 @@ stars.&nbsp; In simple terms, DeepSkyStacker
 the luminance.</span><FONT size=3> </FONT></p>
 <p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">DeepSkyStacker will only stack images that contain at 
       <STRONG>least</STRONG> eight stars that are common between 
-      <STRONG>all</STRONG> light frames.&nbsp;&nbsp; In practice this 
- means 
+      <STRONG>all</STRONG> light frames.&nbsp;&nbsp; In practice this means 
       that you should set the Star Detection Threshold in the Settings.../Register 
       Settings or Register checked pictures/Register Settings/Advanced dialogue so that 
       DeepSkyStacker detects 20 or more stars to stand a good
       chance of finding eight stars in common between all 
-light frames.</span></p>
+light frames.</span></p><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
+<hr color="#0000ff" size="1">
+<p align="justify"><STRONG>Using plate-solving for image registration and stacking</STRONG>
+               
+ </span>&nbsp;</P>
+<p align="justify">
+<TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 
+cellPadding=5 width="100%" border=1>
+  <TBODY>
+  <TR>
+    <TD width="63%">
+      <P><FONT size=2>If you have sufficient disk space available (*),&nbsp;it 
+      is&nbsp;recommended that you use&nbsp;plate-solving for Registering and 
+      Stacking&nbsp; your images.&nbsp;&nbsp;&nbsp;This wasn't offered in 
+      earlier releases of DeepSkyStacker, because the plate-solvers that were 
+      available then were pretty slow.&nbsp;&nbsp;&nbsp;This has changed with 
+      the availability of the incredibly fast "skyshot-solver" which typically 
+      solves images in milli-seconds.&nbsp;&nbsp; It&nbsp;is much faster that 
+      using the older registration code, and the offset and rotation 
+      calculations are very many times faster.</FONT></P>
+      <P><FONT size=2>To use&nbsp;plate-solving, simply&nbsp;tick the "Plate 
+      solve images ..." check box to plate solve the images.&nbsp;&nbsp; When 
+      you do this&nbsp;for the first time, the necessary index files will be 
+      downloaded and installed.&nbsp;&nbsp; If the download and install fails 
+      part way through, it will resume&nbsp;the next time that you attempt to 
+      use plate-solving.</FONT></P>
+      <P><FONT size=2>When you enable plate-solving, the "Use WCS data" option 
+      is also enabled.&nbsp;&nbsp; Any image type that DeepSkyStacker supports 
+      can be plate-solved.&nbsp;&nbsp; The plate-solving code writes the WCS 
+      information&nbsp;&nbsp;for light frames into&nbsp;the "info.txt" files in 
+      this format:</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 
+      58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = 
+      -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 
+      0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>as well as the information about all the stars found by 
+      the plate-solve.&nbsp;&nbsp; The WCS data is zero based rather than one 
+      based as it would be for FITS files.</FONT></P>
+      <P><FONT size=2>This information isn't written by the original 
+      registration code, so if you have already registered images the "old" way, 
+      you need to tell DeepSkyStacker to "Register already registerd 
+      images"&nbsp;on the Actions tab - this forces the images to be registered 
+      using the plate-solving code.</FONT></P>
+      <P><FONT size=2>FITS images that contain WCS data are always plate-solved 
+      again using the WCS data and other information from the FITS headers to 
+      provide a "hint" to the plate-solving code.&nbsp; This is done because 
+      some applications can write stale WCS data to the FITS headers from the 
+      last plate solve that they did rather than plate-solving every 
+      frame.&nbsp;&nbsp; This isn't a performance&nbsp;issue because the 
+      "skyshot-solver"&nbsp;plate-solving code is so fast.</FONT></P>
+      <P><FONT size=2>If you write the final stacking output to a FITS file 
+      (rather than a TIFF file), then it is plate solved and full WCS data is 
+      placed in the FITS file&nbsp;headers.</FONT></P>
+      <P><FONT size=2><font face="Arial" >&nbsp;</P></FONT></FONT>
+<P class=MsoNormal><FONT size=2>  
+                   
+               (*) The index 
+      files occupy approximately 4.9GiB, though up to&nbsp;about 9GiB is needed during the download and 
+      installation.<font face="Arial" ></P></FONT></FONT></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 
+  508px; WIDTH: 519px" alt="" src="../images/english/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+<P></P>
 <p align="justify"></SPAN>
 <hr color="#0000ff" size="1">
-
-<P></P>
-
 <P></P>
 <p align="justify"><font face="Arial"><b><font size="2">Application of darks, flats and offsets 
 before registering</font><br>
@@ -152,7 +209,7 @@ threshold of 1% is still not low enough to find a reasonable number of stars
       already been chosen, then this image will be used as the first one to 
       register.<font face="Arial" ></P></font></FONT></TD>
     <TD>&nbsp;<IMG style="HEIGHT: 
-  441px; WIDTH: 519px" alt="" src="../images/english/Register_Settings.jpg" width=520 height=447 ></TD></TR></TBODY></TABLE></p></FONT>
+  516px; WIDTH: 519px" alt="" src="../images/english/Register_Settings.jpg" width=520 height=447 ></TD></TR></TBODY></TABLE></p></FONT>
   <span lang="EN-US">
 <p align="justify">
   <hr size="1" noshade color="blue">
@@ -667,14 +724,14 @@ in the light frames. So, you need to:<br>
 <UL>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
-  align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">Mark the position of the centre of the comet in 2 
+  align="justify" data-stringify-border="0" 
+  data-stringify-indent="0">Mark the position of the centre of the comet in 2 
   lightframes with a large temporal distance (ideally the first and the last 
   lightframe in chronological order).</p>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
-  align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">Marking the comet centre in additional light frames 
+  align="justify" data-stringify-border="0" 
+  data-stringify-indent="0">Marking the comet centre in additional light frames 
   can potentially improve the results.</p></LI></UL>
 <p align="justify"></font><font face="Arial" size="2">To do this, just select a light frame in the list and using the
 <A href="userguide.htm#imagepreview">Edit Comet Mode</A> set the comet center.<br>

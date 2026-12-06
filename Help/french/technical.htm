@@ -38,6 +38,23 @@ directions.<br>
 Une fois l'étoile détectée, son centre exact est calculé à l'aide d'une courbe 
 de Gauss sur la luminosité.</font></font></p>
 <hr size="1" color="#0000ff">
+<p align="justify"><STRONG>Utiliser la résolution astrométrique (plate-solving) pour l'enregistrement et l'empilement des images</STRONG>&nbsp;</P>
+<p align="justify">
+<TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 cellPadding=5 width="100%" border=1>
+  <TBODY>
+  <TR>
+    <TD width="63%">
+      <P><FONT size=2>Si vous disposez d'un espace disque suffisant (*), il est recommandé d'utiliser la résolution astrométrique (plate-solving) pour enregistrer et empiler vos images.&nbsp;&nbsp; Cette possibilité n'existait pas dans les versions précédentes de DeepSkyStacker, car les solveurs disponibles à l'époque étaient assez lents.&nbsp;&nbsp; Cela a changé avec l'arrivée de l'incroyablement rapide « skyshot-solver », qui résout généralement une image en quelques millisecondes.&nbsp;&nbsp; Il est bien plus rapide que l'ancien code d'enregistrement, et le calcul des décalages et de la rotation est lui aussi très nettement plus rapide.</FONT></P>
+      <P><FONT size=2>Pour utiliser la résolution astrométrique, il suffit de cocher la case « Enregistrer les images par résolution astrométrique ».&nbsp;&nbsp; Lors de la première utilisation, les fichiers d'index nécessaires sont téléchargés et installés.&nbsp;&nbsp; Si le téléchargement ou l'installation échoue en cours de route, il reprendra lors de votre prochaine tentative d'utilisation de la résolution astrométrique.</FONT></P>
+      <P><FONT size=2>Lorsque vous activez la résolution astrométrique, l'option « Utiliser les données WCS » est également activée.&nbsp;&nbsp; Tous les types d'image pris en charge par DeepSkyStacker peuvent être résolus.&nbsp;&nbsp; Le code de résolution écrit les informations WCS des images dans les fichiers « info.txt » sous cette forme :</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>ainsi que les informations sur toutes les étoiles trouvées lors de la résolution.&nbsp;&nbsp; Les données WCS sont indexées à partir de zéro et non à partir de un comme c'est le cas pour les fichiers FITS.</FONT></P>
+      <P><FONT size=2>Ces informations ne sont pas écrites par l'ancien code d'enregistrement ; si vous avez déjà enregistré des images à l'« ancienne », vous devez donc demander à DeepSkyStacker de « Ré-enregistrer les images déjà enregistrées » dans l'onglet Actions - cela force l'enregistrement des images avec le code de résolution astrométrique.</FONT></P>
+      <P><FONT size=2>Les images FITS contenant des données WCS sont toujours résolues à nouveau, les données WCS et les autres informations des en-têtes FITS servant d'« indice » au code de résolution.&nbsp; Cela s'explique par le fait que certaines applications peuvent écrire dans les en-têtes FITS des données WCS obsolètes, issues de la dernière résolution qu'elles ont effectuée, au lieu de résoudre chaque image.&nbsp;&nbsp; Ce n'est pas un problème de performances, car le code de résolution « skyshot-solver » est extrêmement rapide.</FONT></P>
+      <P><FONT size=2>Si vous enregistrez le résultat final de l'empilement dans un fichier FITS (plutôt que TIFF), celui-ci est résolu astrométriquement et les données WCS complètes sont placées dans les en-têtes du fichier FITS.</FONT></P>
+      <P><FONT size=2>(*) Les fichiers d'index occupent environ 4,9 Gio, mais jusqu'à environ 9 Gio sont nécessaires pendant le téléchargement et l'installation.</FONT></P></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 508px; WIDTH: 519px" alt="" src="../images/french/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+<hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><b><font size="2">Utilisation des darks, flat et offsets 
 pendant l'enregistrement</font><br>
 </b><font size="2">Si des darks, flat et offsets sont cochés ils sont 

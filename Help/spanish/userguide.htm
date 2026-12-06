@@ -47,7 +47,10 @@ cellSpacing=0 cellPadding=0 width="89%" border=0>
       pestaña actual que es utilizada para configurar y ver.</font></p>
       <p class=Standard><font size=2 face=Arial       >Para cambiar la pestaña actual puede pinchar en 
       cualquier lado de la pestaña.</font></p>
-      <p>&nbsp;</p>
+          <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker ahora puede resolver astrométricamente (plate-solving) las imágenes para el registrado y el apilado</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0 incluye ahora una versión en C++ (*) del excelente «skyshot-solver», diseñado y desarrollado por Adam Jesionkiewicz en el lenguaje de programación Rust.&nbsp; Es increíblemente rápido: tarda apenas unos milisegundos en resolver una imagen típica.&nbsp;&nbsp; Esto significa que el código de registrado y apilado puede utilizarlo para determinar los desplazamientos y la rotación de las imágenes mucho más rápidamente que con el código anterior.&nbsp;&nbsp; Para activarlo, simplemente marque la casilla de resolución astrométrica en el cuadro de diálogo Configuración de Registrado que aparece al hacer clic en «Registrar imágenes seleccionadas...» o en Configuración/Configuración de Registrado.&nbsp;&nbsp; Encontrará más información <A href="technical.htm#Registering">aquí</A> y <A href="userguide.htm#lightsettings">aquí</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) La versión en C++ fue realizada para mí por Claude Code y se puede encontrar aquí: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;en el directorio cpp.</FONT></p>
+    <p>&nbsp;</p>
       <div align=center>
       <center>
       <table id=AutoNumber16 cellSpacing=1 width="90%" border=1 
@@ -234,11 +237,13 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       fondo</A> para los archivos de imagen light o la <A href="technical.htm#hotpixelsremoval" >deteccion y remoción de hot 
       pixels</A> y la <A href="technical.htm#badlinesdetection" >detección y remoción de 
       columnas defectuosas</A> de los archivos de imagen dark.</font></p>
-      <p class=Standard><FONT size=2 face=Arial       >Si todos tus fotogramas de luz son archivos FITS y 
+      <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Si todos tus fotogramas de luz son archivos FITS y 
       contienen datos válidos del Sistema de Coordenadas Mundiales (WCS) en los 
-      encabezados de los archivos FITS, la casilla «Usar datos WCS de FITS» 
+      encabezados de los archivos FITS, la casilla «Utilizar datos WCS» 
       determina si se utilizan esos datos para calcular los desplazamientos y la 
       rotación de la imagen con respecto al marco de referencia.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Esta casilla también activa el uso de los datos WCS creados para todas las imágenes por el resolutor integrado (skyshot-solver), si está activado en el cuadro de diálogo Configuración de Registrado (al marcarlo se activa esta opción).&nbsp;&nbsp; En ese caso, la información WCS (si existe) y otra información de los encabezados FITS se suministra al resolutor como «pista» para acelerar aún más este resolutor ya muy rápido (normalmente milisegundos por imagen).&nbsp;&nbsp; Para más información, consulte <A href="technical.htm#Registering">aquí</A>.</FONT></p>
+
       <p class=Standard><FONT size=2 face=Arial       >Si está marcada, los desplazamientos y la rotación de 
       la imagen con respecto al fotograma de referencia se derivarán de los 
       datos WCS, lo cual es muy rápido; en cambio, si no está marcada, los 

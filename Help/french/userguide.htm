@@ -60,6 +60,9 @@ fonctionnalités<br>
 configurer et visualiser.</font></p>
     <p class="Standard" align="justify"><font size="2" face="Arial">Pour changer d'onglet il suffit de cliquer 
     n'importe où dans l'onglet.</font></p>
+        <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker peut désormais résoudre astrométriquement (« plate-solving ») les images pour l'enregistrement et l'empilement</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0 inclut désormais un portage C++ (*) de l'excellent « skyshot-solver », conçu et développé par Adam Jesionkiewicz en langage Rust.&nbsp; Il est d'une rapidité fulgurante : quelques millisecondes lui suffisent pour résoudre une image typique.&nbsp;&nbsp; Le code d'enregistrement et d'empilement peut donc l'utiliser pour déterminer les décalages et la rotation des images beaucoup plus rapidement qu'avec l'ancien code.&nbsp;&nbsp; Pour l'activer, il suffit de cocher la case de résolution astrométrique dans la boîte de dialogue des paramètres d'enregistrement, qui s'affiche lorsque vous cliquez sur « Enregistrer les images cochées ... » ou sur Paramètres/Paramètres d'enregistrement.&nbsp;&nbsp; Vous trouverez plus d'informations <A href="technical.htm#Registering">ici</A> et <A href="userguide.htm#lightsettings">ici</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) Le portage C++ a été réalisé pour moi par Claude Code ; il est disponible ici : <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;dans le répertoire cpp.</FONT></p>
     <p>&nbsp;</p>
     <div align="center">
       <center>
@@ -274,11 +277,13 @@ score</a> est supérieur à une valeur donnée. </font></p>
       href="http://deepskystacker.free.fr/french/technical.htm#badlinesdetection" 
       >détection et la suppression des mauvaises 
       colonnes</a> pour les darks.</font></p>
-      <p class=Standard><FONT size=2 face=Arial       >Si toutes vos images sont au format FITS et que leurs 
+      <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Si toutes vos images sont au format FITS et que leurs 
       en-têtes contiennent des données WCS (World Coordinate System) valides, la 
-      case à cocher « Utiliser les données WCS FITS » permet de choisir 
+      case à cocher « Utiliser les données WCS » permet de choisir 
       d'utiliser ou non ces données pour déterminer les décalages et la rotation 
       de l'image par rapport au repère de référence.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Cette case à cocher active également l'utilisation des données WCS créées pour toutes les images par le solveur intégré (skyshot-solver), s'il est activé dans la boîte de dialogue des paramètres d'enregistrement (le cocher active cette option).&nbsp;&nbsp; Dans ce cas, les informations WCS (si elles existent) et les autres informations des en-têtes FITS sont transmises au solveur comme « indice » afin d'accélérer ce solveur déjà très rapide (généralement quelques millisecondes par image).&nbsp;&nbsp; Pour plus d'informations, voir <A href="technical.htm#Registering">ici</A>.</FONT></p>
+
       <p class=Standard><FONT size=2 face=Arial       >Si elle est cochée, les décalages et la rotation de 
       l'image par rapport au cadre de référence seront dérivés des données WCS, 
       ce qui est très rapide ; en revanche, si elle n'est pas cochée, les 

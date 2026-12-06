@@ -64,7 +64,10 @@ cellSpacing=0 cellPadding=0 width="89%" border=0>
       presente Aba de configuração basta levar o cursor do mouse para outra aba 
       e acionar uma vez. 
       <p class=Standard><font size=2 face=Arial       ></font></p>
-      <p>&nbsp;</p>
+          <p class="Standard"><FONT size=2 face=Arial><STRONG>O DeepSkyStacker agora pode resolver astrometricamente (plate-solving) as imagens para o registro e a integração</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>O DeepSkyStacker 6.3.0 inclui agora uma versão em C++ (*) do excelente «skyshot-solver», projetado e desenvolvido por Adam Jesionkiewicz na linguagem de programação Rust.&nbsp; É incrivelmente rápido: leva apenas alguns milissegundos para resolver uma imagem típica.&nbsp;&nbsp; Isso significa que o código de registro e integração pode usá-lo para determinar os deslocamentos e a rotação das imagens muito mais rapidamente do que com o código antigo.&nbsp;&nbsp; Para ativá-lo, basta marcar a caixa de seleção de resolução astrométrica na caixa de diálogo Configurações de registro, que aparece ao clicar em «Registrar imagens selecionadas...» ou em Configurações/Configurações de registro.&nbsp;&nbsp; Mais informações podem ser encontradas <A href="technical.htm#Registering">aqui</A> e <A href="userguide.htm#lightsettings">aqui</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) A versão em C++ foi feita para mim pelo Claude Code e pode ser encontrada aqui: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;no diretório cpp.</FONT></p>
+    <p>&nbsp;</p>
       <div align=center>
       <center>
       <table id=AutoNumber16 cellSpacing=1 width="90%" border=1 
@@ -255,11 +258,13 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       background</A> para as fotografias astronômicas ou a deteção <A href="technical.htm#hotpixelsremoval" >automática e remoção dos 
       pixels quentes</A> e <A href="technical.htm#badlinesdetection" >deteção e remoção de 
       artefatos </A>para os Dark Frames.</font></p>
-      <p class=Standard><FONT size=2 face=Arial       >Se todos os seus quadros de luz forem ficheiros FITS 
+      <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Se todos os seus quadros de luz forem ficheiros FITS 
       e tiverem dados válidos do Sistema de Coordenadas Mundiais (WCS) nos 
-      cabeçalhos dos ficheiros FITS, a caixa de seleção «Usar dados WCS do FITS» 
+      cabeçalhos dos ficheiros FITS, a caixa de seleção «Usar dados WCS» 
       determina se esses dados serão utilizados para calcular os deslocamentos e 
       a rotação da imagem em relação ao quadro de referência.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Esta caixa de seleção também ativa o uso dos dados WCS criados para todas as imagens pelo resolvedor incorporado (skyshot-solver), se ele estiver ativado na caixa de diálogo Configurações de registro (marcá-lo ativa esta opção).&nbsp;&nbsp; Nesse caso, as informações WCS (se existirem) e outras informações dos cabeçalhos FITS são fornecidas ao resolvedor como «dica» para acelerar ainda mais esse resolvedor já muito rápido (normalmente milissegundos por imagem).&nbsp;&nbsp; Para mais informações, consulte <A href="technical.htm#Registering">aqui</A>.</FONT></p>
+
       <p class=Standard><FONT size=2 face=Arial       >Se estiver marcada, os deslocamentos e a rotação da 
       imagem em relação ao quadro de referência serão derivados dos dados WCS, o 
       que é muito rápido; por outro lado, se não estiver marcada, os 

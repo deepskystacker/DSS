@@ -53,6 +53,9 @@ groups.io:</SPAN></SPAN></SPAN><BR></FONT><A href="https://groups.io/g/DeepSkySt
     Auf der linken Seite befinden sich eine Reihe von Register, die Zugriff auf alle Funktionen und Befehle bieten.<br>
     Auf der rechten Seite finden Sie ein Bild, abhängig von dem jeweilig verwendeten Register, zur Ansicht und zum Konfigurieren.</font></p>
     <p class="Standard"><font face="Arial" size="2">Zum Wechsel des laufenden Registers können Sie jederzeit einfach auf ein anderes Register klicken.</font></p>
+        <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker kann Bilder jetzt per Plate-Solving für Registrierung und Stacking lösen</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0 enthält jetzt eine C++-Portierung (*) des hervorragenden „skyshot-solver“, der von Adam Jesionkiewicz in der Programmiersprache Rust entworfen und entwickelt wurde.&nbsp; Er ist blitzschnell und benötigt nur wenige Millisekunden, um ein typisches Bild zu lösen.&nbsp;&nbsp; Dadurch kann der Registrierungs- und Stacking-Code ihn nutzen, um Bildversätze und Drehung wesentlich schneller zu bestimmen als mit dem alten Code.&nbsp;&nbsp; Zum Aktivieren markieren Sie einfach das Plate-Solving-Kontrollkästchen im Dialog „Registrierungs-Einstellungen“, der erscheint, wenn Sie auf „Ausgewählte Bilder registrieren...“ klicken oder Einstellungen/Registrierungs-Einstellungen wählen.&nbsp;&nbsp; Weitere Informationen finden Sie <A href="technical.htm#Registering">hier</A> und <A href="userguide.htm#lightsettings">hier</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) Die C++-Portierung wurde für mich von Claude Code erstellt und ist hier zu finden: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;im Verzeichnis cpp.</FONT></p>
     <p>&nbsp;</p>
     <div align="center">
       <center>
@@ -225,11 +228,13 @@ Wert haben, als der eingegebene Wert.</font></p>
       </A>Option für die Lightframes oder die automatische <A href="technical.htm#hotpixelsremoval" >Erkennung und Entfernung 
       von Hot-Pixel</A> und <A href="technical.htm#badlinesdetection" >Erkennung und Entfernung 
       fehlerhafter Zeilen</A> für die Darkframes aktivieren.</font></p><FONT                            size=2 face=Arial>
-      <p class=Standard><FONT size=2 face=Arial       >Wenn alle Ihre Einzelbilder FITS-Dateien sind und 
+      <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Wenn alle Ihre Einzelbilder FITS-Dateien sind und 
       gültige WCS-Daten (World Coordinate System) in den FITS-Dateiköpfen 
-      enthalten, bestimmt das Kontrollkästchen „FITS-WCS-Daten verwenden“, ob 
+      enthalten, bestimmt das Kontrollkästchen „WCS-Daten verwenden“, ob 
       diese Daten zur Bestimmung der Bildverschiebungen und der Drehung in Bezug 
       auf den Referenzrahmen verwendet werden sollen.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Dieses Kontrollkästchen aktiviert außerdem die Verwendung von WCS-Daten, die der integrierte Plate-Solver (skyshot-solver) für alle Bilder erzeugt hat, sofern er im Dialog „Registrierungs-Einstellungen“ aktiviert ist (dessen Auswahl aktiviert diese Option).&nbsp;&nbsp; In diesem Fall werden die (vorhandenen) WCS-Informationen und weitere Informationen aus den FITS-Dateiköpfen dem Plate-Solver als „Hinweis“ übergeben, um den ohnehin sehr schnellen Plate-Solver (typischerweise Millisekunden pro Bild) weiter zu beschleunigen.&nbsp;&nbsp; Weitere Informationen finden Sie <A href="technical.htm#Registering">hier</A>.</FONT></p>
+
       <p class=Standard><FONT size=2 face=Arial       >Ist das Kontrollkästchen aktiviert, werden die 
       Bildversätze und die Drehung in Bezug auf den Referenzrahmen aus den 
       WCS-Daten abgeleitet, was sehr schnell geht. Ist es hingegen nicht 

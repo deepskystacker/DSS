@@ -62,6 +62,23 @@ regularmente en todas las direcciones.</span><span lang="ES-ES" style="FONT-SIZE
 la estrella es detectada, su centro exacto es obtenido utilizando una curva 
 Gausiana en la luminancia</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">.</span></p>
 <hr color="#0000ff" size="1">
+<p align="justify"><STRONG>Uso de la resolución astrométrica (plate-solving) para el registrado y el apilado de imágenes</STRONG>&nbsp;</P>
+<p align="justify">
+<TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 cellPadding=5 width="100%" border=1>
+  <TBODY>
+  <TR>
+    <TD width="63%">
+      <P><FONT size=2>Si dispone de suficiente espacio en disco (*), se recomienda utilizar la resolución astrométrica (plate-solving) para registrar y apilar sus imágenes.&nbsp;&nbsp; Esta opción no se ofrecía en versiones anteriores de DeepSkyStacker, porque los resolutores disponibles entonces eran bastante lentos.&nbsp;&nbsp; Eso ha cambiado con la aparición del increíblemente rápido «skyshot-solver», que normalmente resuelve las imágenes en milisegundos.&nbsp;&nbsp; Es mucho más rápido que el código de registrado anterior, y el cálculo de desplazamientos y rotación es muchísimo más rápido.</FONT></P>
+      <P><FONT size=2>Para utilizar la resolución astrométrica, simplemente marque la casilla «Resolver astrométricamente las imágenes para registrar los light frames».&nbsp;&nbsp; La primera vez que lo haga, se descargarán e instalarán los archivos de índice necesarios.&nbsp;&nbsp; Si la descarga o la instalación falla a medias, se reanudará la próxima vez que intente utilizar la resolución astrométrica.</FONT></P>
+      <P><FONT size=2>Al activar la resolución astrométrica, también se activa la opción «Utilizar datos WCS».&nbsp;&nbsp; Se puede resolver cualquier tipo de imagen compatible con DeepSkyStacker.&nbsp;&nbsp; El código de resolución escribe la información WCS de los light frames en los archivos «info.txt» con este formato:</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>así como la información de todas las estrellas encontradas en la resolución.&nbsp;&nbsp; Los datos WCS se numeran desde cero en lugar de desde uno, como ocurriría en los archivos FITS.</FONT></P>
+      <P><FONT size=2>Esta información no la escribe el código de registrado original, por lo que, si ya ha registrado imágenes de la manera «antigua», debe indicar a DeepSkyStacker que «Registrar imágenes ya registradas» en la pestaña Acciones; esto fuerza el registrado de las imágenes con el código de resolución astrométrica.</FONT></P>
+      <P><FONT size=2>Las imágenes FITS que contienen datos WCS se vuelven a resolver siempre, utilizando los datos WCS y otra información de los encabezados FITS como «pista» para el código de resolución.&nbsp; Esto se hace porque algunas aplicaciones pueden escribir en los encabezados FITS datos WCS obsoletos de la última resolución que realizaron, en lugar de resolver cada fotograma.&nbsp;&nbsp; No supone un problema de rendimiento, porque el código de resolución «skyshot-solver» es muy rápido.</FONT></P>
+      <P><FONT size=2>Si escribe el resultado final del apilado en un archivo FITS (en lugar de un archivo TIFF), se resuelve astrométricamente y los datos WCS completos se incluyen en los encabezados del archivo FITS.</FONT></P>
+      <P><FONT size=2>(*) Los archivos de índice ocupan aproximadamente 4,9 GiB, aunque durante la descarga y la instalación se necesitan hasta unos 9 GiB.</FONT></P></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 508px; WIDTH: 519px" alt="" src="../images/spanish/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+<hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><b><font size="2">Aplica<span lang="es">c</span>i<span lang="es">ó</span>n 
 <span lang="es">de</span> darks, flats <span lang="es">y</span> offsets
 <span lang="es">antes de registrar</span></font><br>

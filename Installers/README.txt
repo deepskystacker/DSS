@@ -73,6 +73,8 @@ Changes for DeepSkyStacker 6.3.0 Beta 1
 	
 15. Add support for plate-solving all images for registration and stacking using a C++ port of skyshot-solver.
 
+16: Write the final output image with plate-solved WCS information if writing as a FITS file.
+
 Changes for DeepSkyStacker 6.2.2
 ================================
 

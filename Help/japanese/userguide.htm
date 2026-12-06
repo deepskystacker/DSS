@@ -52,6 +52,9 @@ jsaction                    ="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7L
     左側には、すべてのコマンドや機能にアクセスできる一連のタブがあります。<br>
     右側には、現在のタブに応じて設定および表示を行うための画面があります。</font></p>
     <p class="Standard"><font face="Arial" size="2">現在のタブを変更するには、タブ内の任意の場所をクリックします。</font></p>
+        <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStackerは、プレートソルブによる画像の星検出とスタッキングに対応しました</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0には、Adam Jesionkiewicz氏がRustプログラミング言語で設計・開発した優れた「skyshot-solver」のC++移植版(*)が含まれています。&nbsp; 非常に高速で、一般的な画像をわずか数ミリ秒で解析できます。&nbsp;&nbsp; そのため、星検出およびスタッキングのコードはこれを利用して、従来のコードよりもはるかに高速に画像のオフセットと回転を求めることができます。&nbsp;&nbsp; 有効にするには、「チェックした画像の星を検出...」をクリックしたとき、または「設定」/「星検出設定」をクリックしたときに表示される星検出設定ダイアログで、プレートソルブのチェックボックスをオンにするだけです。&nbsp;&nbsp; 詳細は<A href="technical.htm#Registering">こちら</A>および<A href="userguide.htm#lightsettings">こちら</A>をご覧ください。</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) このC++移植版はClaude Codeが私のために作成したもので、次の場所のcppディレクトリにあります: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A></FONT></p>
     <p>&nbsp;</p>
     <div align="center">
       <center>
@@ -208,8 +211,9 @@ AutoSave.tif</A>に自動的に保存されることに注意してください�
   <tr>
     <td width="34%" valign="top">
     <p class="Standard"><font face="Arial" size="2">その他のライト、ダーク、フラット、バイアスタブは、各種類のフレームのスタッキング方法を変更したり、ライトフレームの背景キャリブレーションオプションや、ダークフレーム用のホットピクセルの自動検出と除去、および不良列の検出と除去を有効にしたりするために使用されます。</font></p>
-    <p class="Standard">FITSファイルのヘッダーにWCSデータが含まれている場合、「FITS 
-      WCSデータを使用」チェックボックスをオンにすると、そのデータを使用して基準フレームに対する画像のオフセットと回転を決定します。</p>
+    <p class="Standard"><A name=lightsettings></A>FITSファイルのヘッダーにWCSデータが含まれている場合、「WCSデータを使用」チェックボックスをオンにすると、そのデータを使用して基準フレームに対する画像のオフセットと回転を決定します。</p>
+    <p class="Standard"><FONT size=2 face=Arial>このチェックボックスは、星検出設定ダイアログで有効にした場合、内蔵のプレートソルバー（skyshot-solver）がすべての画像に対して作成したWCSデータの使用も有効にします（プレートソルブを選択すると、このオプションが有効になります）。&nbsp;&nbsp; その場合、（存在すれば）WCS情報とFITSヘッダーのその他の情報が「ヒント」としてプレートソルバーに渡され、すでに非常に高速なプレートソルバー（通常、1画像あたり数ミリ秒）がさらに高速になります。&nbsp;&nbsp; 詳細は<A href="technical.htm#Registering">こちら</A>をご覧ください。</FONT></p>
+
     <p class="Standard">このチェックボックスがオンになっている場合、参照フレームに対する画像のオフセットと回転は WCS 
       データから導出されるため、処理が非常に高速になります。一方、オフになっている場合は、参照フレームと現在の画像における星の位置を比較してオフセットと回転を計算するため、処理が大幅に遅くなります。</p></td>
     <td width="66%" align="center">
