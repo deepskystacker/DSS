@@ -471,6 +471,40 @@ double CLightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
 	return makeBackgroundCalibrator(BCI_LINEAR, BCM_PERCHANNEL, RBCM_MIDDLE, 256.0).calculateModelParameters(bitmap, false, nullptr) / 256.0;
 }
 
+namespace
+{
+	//
+	// Robust estimate of the pixel noise (sigma) of the bitmap, in the range [0, 1) like the detection threshold.
+	//
+	// We take the median absolute difference of horizontally adjacent pixels (on a subsample of rows and columns).
+	// Differencing neighbours cancels gradients, nebulosity and galaxies, so this measures the pixel-to-pixel noise
+	// rather than the image structure. For Gaussian noise sigma = 1.4826 * MAD, and the difference of two independent
+	// samples has sqrt(2) times the sigma of one sample.
+	//
+	// Returns 0 if the estimate is not possible (tiny image) or the data is so coarsely quantised that the median
+	// difference is 0, in which case the caller falls back to the fixed lowest threshold.
+	//
+	double estimateNoiseSigma(const CGrayBitmap& bitmap)
+	{
+		constexpr size_t RowStep = 8;
+		constexpr size_t ColumnStep = 2;
+		const size_t width = static_cast<size_t>(bitmap.Width());
+		const size_t height = static_cast<size_t>(bitmap.Height());
+		if (width < 2 || height < 1)
+			return 0.0;
+
+		std::vector<float> diffs;
+		diffs.reserve((height / RowStep + 1) * (width / ColumnStep + 1));
+		for (size_t y = 0; y < height; y += RowStep)
+			for (size_t x = 0; x + 1 < width; x += ColumnStep)
+				diffs.push_back(static_cast<float>(std::abs(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y))));
+
+		const auto median = diffs.begin() + diffs.size() / 2;
+		std::ranges::nth_element(diffs, median);
+		return 1.4826 * static_cast<double>(*median) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
+	}
+}
+
 //
 // MT, August 2024
 // New auto-threshold optimisation algorithm optionally available, if user ticked the checkbox in the GUI "Use automatic threshold".
@@ -478,7 +512,8 @@ double CLightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
 // 
 // IF auto-threshold enabled:
 // 'threshold' is used as starting point to iteratively find that threshold, where the number of found stars is >= 'numberOfWantedStars'.
-// The search algorithm is stopped, if EITHER the number of stars >= numberOfWantedStars OR the used threshold <= 0.075% (found out heuristically).
+// The search algorithm is stopped, if EITHER the number of stars >= numberOfWantedStars OR the used threshold has reached the minimum,
+// which is the larger of 0.05% and 3 x the noise sigma of the image (see minimumThreshold below).
 // 
 // If at the end of an iteration, the number of detected stars < numberOfWantedStars, the threshold is updated as follows:
 //   If no stars found yet: return lastThreshold * 0.5;
@@ -530,18 +565,43 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 	const int nrEnabledThreads = Multitask::GetNrProcessors(); // Returns 1 if multithreading disabled by user, otherwise # HW threads.
 	constexpr double LowestPossibleThreshold = 0.00050;
 
+	//
+	// David Partridge, December 2026
+	//
+	// A star whose peak is less than a few sigma above the local background cannot be distinguished from noise.
+	// Lowering the threshold below that point only finds noise speckles, and is very expensive: a large fraction
+	// of all pixels then pass the threshold and are tested as star candidates. On an image that contains no stars
+	// (e.g. clouds) the auto-threshold search would otherwise descend all the way to LowestPossibleThreshold,
+	// taking a very long time and producing many false "stars" which then make Compute Offsets extremely slow.
+	// So the auto-threshold search never goes below NoiseSigmaFactor * sigma of this image.
+	//
+	constexpr double NoiseSigmaFactor = 3.0;
+	const double noiseSigma = estimateNoiseSigma(Bitmap);
+	const double minimumThreshold = std::max(LowestPossibleThreshold, NoiseSigmaFactor * noiseSigma);
+	ZTRACE_RUNTIME("Noise sigma = %f %%; minimum auto-threshold = %f %%.", noiseSigma * 100, minimumThreshold * 100);
+
+	// The starting value may come from a previous (less noisy) light-frame, so it may be below this frame's minimum.
+	if (optimizeThreshold)
+		threshold = std::max(threshold, minimumThreshold);
+
 	int oneMoreIteration = 0; // 0 = continue search; 1 = one more iteration please; 2 = last iteration was already the "one more", so stop now.
 
 	// Lambda for stopping criterion.
-	const auto Stop = [optimizeThreshold, &oneMoreIteration, numberOfWantedStars](const double thres, const size_t nStars) -> bool
+	// thres is the threshold that was used for the iteration just completed, so the search finishes with one pass at
+	// minimumThreshold (NewThreshold() never returns less than that) unless enough stars were found before.
+	// The iteration count is a safety net: because the threshold can no longer fall below minimumThreshold, a "one more
+	// iteration" pass (oneMoreIteration == 1) that finds no stars at the minimum would otherwise repeat forever.
+	constexpr int MaxIterations = 30;
+	auto Stop = [optimizeThreshold, &oneMoreIteration, numberOfWantedStars, minimumThreshold, iteration = 0](const double thres, const size_t nStars) mutable -> bool
 	{
 		return !optimizeThreshold // IF optimizeThreshold == false THEN return always true (=stop after the first iteration).
+			|| (++iteration >= MaxIterations)
 			|| (oneMoreIteration == 2)
-			|| (oneMoreIteration != 1 && (nStars >= numberOfWantedStars || thres <= LowestPossibleThreshold));
+			|| (oneMoreIteration != 1 && (nStars >= numberOfWantedStars || thres <= minimumThreshold));
 	};
 
 	// Lambda for threshold update.
-	auto NewThreshold = [&oneMoreIteration, n1 = size_t{ 0 }, n2 = size_t{ 0 }, previousThreshold = 1.0, numberOfWantedStars, optimizeThreshold](
+	auto NewThreshold = [&oneMoreIteration, n1 = size_t{ 0 }, n2 = size_t{ 0 }, previousThreshold = 1.0, numberOfWantedStars, optimizeThreshold, minimumThreshold](
 		const double lastThreshold, const size_t nStars) mutable -> double
 	{
 		if (!optimizeThreshold) // IF optimizeThreshold == false THEN return last threshold.
@@ -572,7 +632,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 				: std::sqrt((Offset - std::exp(-tau * nAvg)) * (Offset - std::exp(-tau * nDelta)));
 		}
 		previousThreshold = lastThreshold;
-		return lastThreshold * std::clamp(factor, 0.05, 2.0);
+		return std::max(minimumThreshold, lastThreshold * std::clamp(factor, 0.05, 2.0));
 	};
 
 	double usedThreshold = threshold;
@@ -695,7 +755,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 
 		usedThreshold = threshold;
 		threshold = NewThreshold(threshold, stars1.size());
-	} while (!Stop(threshold, stars1.size())); // loop over thresholds
+	} while (!Stop(usedThreshold, stars1.size())); // loop over thresholds
 
 	if (m_pProgress != nullptr)
 		m_pProgress->End2();

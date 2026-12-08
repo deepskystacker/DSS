@@ -323,7 +323,10 @@ namespace DSS {
 
 							// Check that this pixel is not already used for another star.
 							// Note: stars are sorted by x-coordinate.
-							for (auto it = ranges::lower_bound(stars, CStar{ ptTest.x() - STARMAXSIZE, 0 }); it != ranges::end(stars) && bNew; ++it)
+							// Use the member std::set::lower_bound: std::ranges::lower_bound only
+							// gets bidirectional iterators from a set, so it advances linearly
+							// through the set and becomes very slow when many stars are found.
+							for (auto it = stars.lower_bound(CStar{ ptTest.x() - STARMAXSIZE, 0 }); it != stars.end() && bNew; ++it)
 							{
 								if (it->IsInRadius(ptTest))
 									bNew = false;
