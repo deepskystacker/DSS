@@ -45,8 +45,12 @@
       style='FONT-SIZE: 12pt; FONT-FAMILY: "Yu Gothic",sans-serif; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA; mso-ascii-font-family: Aptos; mso-fareast-theme-font: minor-fareast; mso-hansi-font-family: Aptos; mso-bidi-font-family: Aptos; mso-font-kerning: 0pt; mso-ligatures: none'>注</SPAN>)は、画像の星検出とスタッキングにプレートソルブを使用することをお勧めします。&nbsp;&nbsp; 以前のバージョンのDeepSkyStackerでは、当時利用可能だったプレートソルバーがかなり低速だったため、この機能は提供されていませんでした。&nbsp;&nbsp; しかし、驚異的に高速な「skyshot-solver」が登場したことで状況が変わりました。通常、画像を数ミリ秒で解析できます。&nbsp;&nbsp; 従来の星検出コードよりもはるかに高速で、オフセットと回転の計算も何倍も高速です。</FONT></P>
       <P><FONT size=2>プレートソルブを使用するには、「画像をプレートソルブしてライトフレームの星を検出する」チェックボックスをオンにするだけです。&nbsp;&nbsp; 初めて使用するときは、必要なインデックスファイルがダウンロードされ、インストールされます。&nbsp;&nbsp; ダウンロードまたはインストールが途中で失敗した場合は、次回プレートソルブを使用しようとしたときに再開されます。</FONT></P>
       <P><FONT size=2>プレートソルブを有効にすると、「WCSデータを使用」オプションも有効になります。&nbsp;&nbsp; DeepSkyStackerがサポートするすべての画像形式をプレートソルブできます。&nbsp;&nbsp; プレートソルブのコードは、ライトフレームのWCS情報を「info.txt」ファイルに次の形式で書き込みます。</FONT></P>
-      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 =  58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 =  -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
-      <P><FONT size=2>また、プレートソルブで見つかったすべての星に関する情報も書き込まれます。&nbsp;&nbsp; WCSデータは、FITSファイルの場合のように1始まりではなく、0始まりです。</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 =  58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 =    -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>また、プレートソルブで見つかったすべての星に関する情報も書き込まれます。&nbsp;&nbsp; 
+      <SPAN lang=JA 
+      style='FONT-SIZE: 10.5pt; FONT-FAMILY: "MS PGothic",sans-serif; BACKGROUND: aqua; mso-ansi-language: EN-US; mso-fareast-language: JA; mso-bidi-language: AR-SA; mso-ascii-font-family: "Segoe UI"; mso-hansi-font-family: "Segoe UI"; mso-bidi-font-family: "Segoe UI"; mso-font-kerning: 0pt; mso-ligatures: none; mso-highlight: aqua'><FONT style="BACKGROUND-COLOR: #ffffff" size=2 face="Times New Roman">このWCS座標を他の天文ソフトで使うときは、FITS標準の1始まりと思い込まないでください。DSSでは0始まりです。</FONT></SPAN><SPAN 
+      lang=JA 
+      style='FONT-SIZE: 10.5pt; FONT-FAMILY: "MS PGothic",sans-serif; BACKGROUND: aqua; mso-ansi-language: EN-US; mso-fareast-language: JA; mso-bidi-language: AR-SA; mso-ascii-font-family: "Segoe UI"; mso-hansi-font-family: "Segoe UI"; mso-bidi-font-family: "Segoe UI"; mso-font-kerning: 0pt; mso-ligatures: none; mso-highlight: aqua'></SPAN> </FONT></P>
       <P><FONT size=2>この情報は従来の星検出コードでは書き込まれないため、すでに「従来の」方法で星検出済みの画像がある場合は、「操作」タブで「すでに検出済みの画像を再検出する」をDeepSkyStackerに指示する必要があります。これにより、画像がプレートソルブのコードで再度処理されます。</FONT></P>
       <P><FONT size=2>WCSデータを含むFITS画像は、FITSヘッダーのWCSデータやその他の情報をプレートソルブのコードへの「ヒント」として使用して、常に再度プレートソルブされます。&nbsp; これは、一部のアプリケーションが、フレームごとにプレートソルブを行わず、最後に行ったプレートソルブの古いWCSデータをFITSヘッダーに書き込むことがあるためです。&nbsp;&nbsp; 「skyshot-solver」のプレートソルブのコードは非常に高速なので、パフォーマンス上の問題にはなりません。</FONT></P>
       <P><FONT size=2>最終的なスタッキング結果をFITSファイル（TIFFファイルではなく）に書き込む場合、その画像はプレートソルブされ、完全なWCSデータがFITSファイルのヘッダーに書き込まれます。</FONT></P>
@@ -446,13 +450,13 @@ DeepSkyStackerは、この操作を行おうとすると警告を発します。
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px"
    
-  align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">時間的に大きく離れた2つのライトフレーム（理想的には時系列で最初のライトフレームと最後のライトフレーム）で彗星の中心位置をマークします。</p>
+  align="justify" data-stringify-border="0" 
+  data-stringify-indent="0">時間的に大きく離れた2つのライトフレーム（理想的には時系列で最初のライトフレームと最後のライトフレーム）で彗星の中心位置をマークします。</p>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px"
    
-  align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">追加のライトフレームで彗星の中心をマークすることで、結果が向上する可能性があります。</p></LI></UL>
+  align="justify" data-stringify-border="0" 
+  data-stringify-indent="0">追加のライトフレームで彗星の中心をマークすることで、結果が向上する可能性があります。</p></LI></UL>
 <p align="justify"></font><font face="Arial" size="2">これを行うには、リストからライトフレームを選択し、<A href="userguide.htm#imagepreview">コメット編集モード（Edit Comet Mode）</A>を使用して彗星の中心を設定します。<br>
 彗星の中心が暗すぎたり明るすぎたりする場合は、Shiftキーを押しながら彗星の中心を配置することで、DeepSkyStackerに任意の位置を強制的に受け入れさせることができます。<br>
 <br>

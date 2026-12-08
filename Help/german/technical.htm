@@ -47,7 +47,7 @@ Details</span></b></p>
 Um es ganz einfach zu formulieren: Ein Stern ist ein rundes Objekt, dessen Luminanz gleichmäßig nach allen Seiten abnimmt.<br>
 Sobald ein Stern entdeckt wird, wird mit Hilfe einer sogenannten Gaußkurve (der Helligkeitsverteilung) das exakte Zentrum des Sterns berechnet.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><STRONG>Plate-Solving für Registrierung und Stacking der Bilder verwenden</STRONG>&nbsp;</P>
+<p align="justify"><STRONG>Plate-Solving für Registrierung und Stacking der Bilder verwenden</STRONG>&nbsp;</p>
 <p align="justify">
 <TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 cellPadding=5 width="100%" border=1>
   <TBODY>
@@ -56,8 +56,11 @@ Sobald ein Stern entdeckt wird, wird mit Hilfe einer sogenannten Gaußkurve (der
       <P><FONT size=2>Wenn genügend Speicherplatz zur Verfügung steht (*), wird empfohlen, für die Registrierung und das Stacking Ihrer Bilder Plate-Solving zu verwenden.&nbsp;&nbsp; In früheren Versionen von DeepSkyStacker wurde dies nicht angeboten, weil die damals verfügbaren Plate-Solver ziemlich langsam waren.&nbsp;&nbsp; Das hat sich mit dem unglaublich schnellen „skyshot-solver“ geändert, der ein Bild typischerweise in Millisekunden löst.&nbsp;&nbsp; Er ist wesentlich schneller als der ältere Registrierungscode, und auch die Berechnung von Versatz und Drehung ist um ein Vielfaches schneller.</FONT></P>
       <P><FONT size=2>Um Plate-Solving zu verwenden, markieren Sie einfach das Kontrollkästchen „Lightframes durch Plate-Solving der Bilder registrieren“.&nbsp;&nbsp; Wenn Sie dies zum ersten Mal tun, werden die erforderlichen Indexdateien heruntergeladen und installiert.&nbsp;&nbsp; Schlägt der Download oder die Installation zwischendurch fehl, wird sie beim nächsten Versuch, Plate-Solving zu verwenden, fortgesetzt.</FONT></P>
       <P><FONT size=2>Wenn Sie Plate-Solving aktivieren, wird auch die Option „WCS-Daten verwenden“ aktiviert.&nbsp;&nbsp; Jeder von DeepSkyStacker unterstützte Bildtyp kann per Plate-Solving gelöst werden.&nbsp;&nbsp; Der Plate-Solving-Code schreibt die WCS-Informationen für Lightframes in die „info.txt“-Dateien, und zwar in diesem Format:</FONT></P>
-      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
-      <P><FONT size=2>sowie die Informationen über alle beim Plate-Solving gefundenen Sterne.&nbsp;&nbsp; Die WCS-Daten sind nullbasiert und nicht einsbasiert, wie es bei FITS-Dateien der Fall wäre.</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 =  -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>sowie die 
+      Informationen über alle beim Plate-Solving gefundenen Sterne.&nbsp;&nbsp; 
+      Wenn Sie diese WCS-Koordinaten mit anderer Astronomie-Software verwenden, 
+      gehen Sie bitte nicht davon aus, dass sie dem FITS-Standard mit einem Koordinatensystem ab 1 entsprechen. DSS verwendet Koordinaten, die bei 0 beginnen.</FONT></P>
       <P><FONT size=2>Diese Informationen werden vom ursprünglichen Registrierungscode nicht geschrieben. Wenn Sie Bilder bereits auf die „alte“ Weise registriert haben, müssen Sie DeepSkyStacker im Register „Aktionen“ anweisen, „Registrieren bereits registrierter Bilder“ auszuführen – dadurch werden die Bilder mit dem Plate-Solving-Code registriert.</FONT></P>
       <P><FONT size=2>FITS-Bilder, die WCS-Daten enthalten, werden immer erneut per Plate-Solving gelöst, wobei die WCS-Daten und weitere Informationen aus den FITS-Dateiköpfen dem Plate-Solving-Code als „Hinweis“ dienen.&nbsp; Das geschieht, weil manche Anwendungen veraltete WCS-Daten vom letzten von ihnen durchgeführten Plate-Solve in die FITS-Dateiköpfe schreiben, statt jedes Bild zu lösen.&nbsp;&nbsp; Ein Leistungsproblem ist das nicht, da der Plate-Solving-Code „skyshot-solver“ so schnell ist.</FONT></P>
       <P><FONT size=2>Wenn Sie das endgültige Stacking-Ergebnis in eine FITS-Datei (statt in eine TIFF-Datei) schreiben, wird es per Plate-Solving gelöst, und vollständige WCS-Daten werden in die FITS-Dateiköpfe geschrieben.</FONT></P>
@@ -518,20 +521,22 @@ jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN
 class="jCAhz ChMk0b" jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
 jsname="txFAF" 
 jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-&#13;&#10;&#13;&#10;&#13;&#10;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te; mouseover:E6Tfl,c2aHje" jsname="W297wb"><FONT size=3 face="Times New Roman">Sie müssen 
+&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te; mouseover:E6Tfl,c2aHje" jsname="W297wb"><FONT size=3 face="Times New Roman">Sie müssen 
 also:</FONT></SPAN></SPAN></SPAN>         </font></P>
 <UL>
   <LI><SPAN lang=de class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;  &#13;&#10;  
   &#13;&#10;  
-  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD; 
-  mouseout:Nqw7Te; 
-  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  contextmenu:Nqw7Te,QP7LD; 
+  &#13;&#10;  mouseout:Nqw7Te; 
+  &#13;&#10;  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb">Markieren 
   Sie die Position des Kometenzentrums in 2 Lightframes mit großem zeitlichem 
   Abstand (idealerweise das erste und das letzte Lightframe in chronologischer 
@@ -539,40 +544,46 @@ also:</FONT></SPAN></SPAN></SPAN>         </font></P>
   <LI><SPAN lang=de class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;  &#13;&#10;  
   &#13;&#10;  
-  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD; 
-  mouseout:Nqw7Te; 
-  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  contextmenu:Nqw7Te,QP7LD; 
+  &#13;&#10;  mouseout:Nqw7Te; 
+  &#13;&#10;  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb"><SPAN 
   lang=de class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;  &#13;&#10;  
   &#13;&#10;  
-  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD; 
-  mouseout:Nqw7Te; 
-  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  contextmenu:Nqw7Te,QP7LD; 
+  &#13;&#10;  mouseout:Nqw7Te; 
+  &#13;&#10;  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb">Die 
   Markierung des Kometenzentrums in zusätzlichen Lightframes kann möglicherweise 
   die Ergebnisse 
   verbessern.</SPAN></SPAN></SPAN></SPAN></SPAN></SPAN></span><span lang="EN-US"><font face="Times New Roman" size="3"><SPAN lang=de class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;  &#13;&#10;  
   &#13;&#10;  
-  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD; 
-  mouseout:Nqw7Te; 
-  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  contextmenu:Nqw7Te,QP7LD; 
+  &#13;&#10;  mouseout:Nqw7Te; 
+  &#13;&#10;  &#13;&#10;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb"></SPAN></SPAN></SPAN>
         </font></span></LI></UL>
 <P><span lang="EN-US"><font face="Arial" size="2">Dazu öffnen Sie ein Lightframe aus der Liste und verwenden den <A href="userguide.htm#imagepreview">Edit Comet Mode</A> um das Kometenzentrum zu markieren.<br>

@@ -38,7 +38,7 @@ directions.<br>
 Une fois l'étoile détectée, son centre exact est calculé à l'aide d'une courbe 
 de Gauss sur la luminosité.</font></font></p>
 <hr size="1" color="#0000ff">
-<p align="justify"><STRONG>Utiliser la résolution astrométrique (plate-solving) pour l'enregistrement et l'empilement des images</STRONG>&nbsp;</P>
+<p align="justify"><STRONG>Utiliser la résolution astrométrique (plate-solving) pour l'enregistrement et l'empilement des images</STRONG>&nbsp;</p>
 <p align="justify">
 <TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 cellPadding=5 width="100%" border=1>
   <TBODY>
@@ -47,8 +47,10 @@ de Gauss sur la luminosité.</font></font></p>
       <P><FONT size=2>Si vous disposez d'un espace disque suffisant (*), il est recommandé d'utiliser la résolution astrométrique (plate-solving) pour enregistrer et empiler vos images.&nbsp;&nbsp; Cette possibilité n'existait pas dans les versions précédentes de DeepSkyStacker, car les solveurs disponibles à l'époque étaient assez lents.&nbsp;&nbsp; Cela a changé avec l'arrivée de l'incroyablement rapide « skyshot-solver », qui résout généralement une image en quelques millisecondes.&nbsp;&nbsp; Il est bien plus rapide que l'ancien code d'enregistrement, et le calcul des décalages et de la rotation est lui aussi très nettement plus rapide.</FONT></P>
       <P><FONT size=2>Pour utiliser la résolution astrométrique, il suffit de cocher la case « Enregistrer les images par résolution astrométrique ».&nbsp;&nbsp; Lors de la première utilisation, les fichiers d'index nécessaires sont téléchargés et installés.&nbsp;&nbsp; Si le téléchargement ou l'installation échoue en cours de route, il reprendra lors de votre prochaine tentative d'utilisation de la résolution astrométrique.</FONT></P>
       <P><FONT size=2>Lorsque vous activez la résolution astrométrique, l'option « Utiliser les données WCS » est également activée.&nbsp;&nbsp; Tous les types d'image pris en charge par DeepSkyStacker peuvent être résolus.&nbsp;&nbsp; Le code de résolution écrit les informations WCS des images dans les fichiers « info.txt » sous cette forme :</FONT></P>
-      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
-      <P><FONT size=2>ainsi que les informations sur toutes les étoiles trouvées lors de la résolution.&nbsp;&nbsp; Les données WCS sont indexées à partir de zéro et non à partir de un comme c'est le cas pour les fichiers FITS.</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 =  -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>ainsi que les 
+      informations sur toutes les étoiles trouvées lors de la 
+      résolution.&nbsp;&nbsp; Lorsque vous utilisez ces coordonnées WCS avec d'autres logiciels d'astronomie, veuillez ne pas supposer qu'elles suivent le système de coordonnées standard FITS basé sur 1. Le DSS utilise des coordonnées basées sur 0.</FONT></P>
       <P><FONT size=2>Ces informations ne sont pas écrites par l'ancien code d'enregistrement ; si vous avez déjà enregistré des images à l'« ancienne », vous devez donc demander à DeepSkyStacker de « Ré-enregistrer les images déjà enregistrées » dans l'onglet Actions - cela force l'enregistrement des images avec le code de résolution astrométrique.</FONT></P>
       <P><FONT size=2>Les images FITS contenant des données WCS sont toujours résolues à nouveau, les données WCS et les autres informations des en-têtes FITS servant d'« indice » au code de résolution.&nbsp; Cela s'explique par le fait que certaines applications peuvent écrire dans les en-têtes FITS des données WCS obsolètes, issues de la dernière résolution qu'elles ont effectuée, au lieu de résoudre chaque image.&nbsp;&nbsp; Ce n'est pas un problème de performances, car le code de résolution « skyshot-solver » est extrêmement rapide.</FONT></P>
       <P><FONT size=2>Si vous enregistrez le résultat final de l'empilement dans un fichier FITS (plutôt que TIFF), celui-ci est résolu astrométriquement et les données WCS complètes sont placées dans les en-têtes du fichier FITS.</FONT></P>
@@ -109,14 +111,14 @@ class="jCAhz ChMk0b"
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Si vous sélectionnez «&nbsp;Utiliser le seuil 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Si vous sélectionnez «&nbsp;Utiliser le seuil 
 automatique&nbsp;», DeepSkyStacker essaiera de déterminer un bon seuil de 
 détection à l'aide d'un algorithme d'optimisation.<BR></SPAN></SPAN><SPAN 
 class="jCAhz ChMk0b" 
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Cela signifie qu'il n'est plus nécessaire d'ajuster manuellement 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Cela signifie qu'il n'est plus nécessaire d'ajuster manuellement 
 le «&nbsp;Seuil de détection d'étoiles&nbsp;».</SPAN></SPAN></SPAN> 
       </FONT>
 </p>
@@ -127,11 +129,11 @@ class="jCAhz ChMk0b"
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"><FONT size=2>Cela est particulièrement utile pour les images où le seuil 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"><FONT size=2>Cela est particulièrement utile pour les images où le seuil 
 minimum de 1&nbsp;% n'est toujours pas assez bas pour trouver un nombre 
 raisonnable d'étoiles (le seuil automatique peut descendre jusqu'à 
 0,05&nbsp;%).<BR></FONT></SPAN></SPAN></SPAN><FONT size=2><SPAN lang=fr class="HwtZe" 
@@ -140,7 +142,7 @@ class="jCAhz ChMk0b"
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Le seuil sera défini de telle sorte que le nombre d'étoiles 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Le seuil sera défini de telle sorte que le nombre d'étoiles 
 détectées soit d'au moins 50 (si possible, sinon un nombre inférieur est 
 accepté).</SPAN></SPAN></SPAN> </FONT>
 </p>
@@ -151,17 +153,17 @@ class="jCAhz ChMk0b"
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"></SPAN></SPAN><FONT size=2><SPAN class="jCAhz ChMk0b" 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb"></SPAN></SPAN><FONT size=2><SPAN class="jCAhz ChMk0b" 
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Le seuil calculé de la première image sera utilisé comme point 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Le seuil calculé de la première image sera utilisé comme point 
 de départ pour trouver le seuil optimal pour les images suivantes.</SPAN></SPAN> 
 <SPAN class="jCAhz ChMk0b" 
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb" 
 jsname="txFAF" jscontroller="BiTO4b"><SPAN class="ryNqvb" 
 jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  
-&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Si un cadre de référence a déjà été choisi, cette image sera 
+&#13;&#10;&#13;&#10;&#13;&#10;mouseover:PDNqTc,c2aHje" jsname ="W297wb">Si un cadre de référence a déjà été choisi, cette image sera 
 alors utilisée comme première à enregistrer.</SPAN></SPAN></FONT></SPAN></p></td>
     <td>&nbsp;<IMG alt="" src="../images/french/Register_Settings.jpg"></td></tr></tbody></table>
 </p></font></font><hr size="1" color="#0000ff">
@@ -677,11 +679,11 @@ Etape 1 : Enregistrer la position de la comète</font><br>
 </b></font><font size="2" face="Arial">DeepSkyStacker ne peut pas détecter automatiquement la 
 position de la comète dans les images brutes.&nbsp;&nbsp; <SPAN lang=fr 
 class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
-&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;mousedown:qjlr0e" jsname ="jqKxS"><SPAN class="jCAhz ChMk0b" 
+&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;mousedown:qjlr0e" jsname ="jqKxS"><SPAN class="jCAhz ChMk0b" 
 jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
 jsname="txFAF" 
 jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
-&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;contextmenu:Nqw7Te,QP7LD;   mouseout:Nqw7Te; mouseover:E6Tfl,c2aHje" jsname ="W297wb"><FONT size=3 face="Times New Roman">Donc, vous devez 
+&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;contextmenu:Nqw7Te,QP7LD;   mouseout:Nqw7Te; mouseover:E6Tfl,c2aHje" jsname ="W297wb"><FONT size=3 face="Times New Roman">Donc, vous devez 
 :</FONT></SPAN></SPAN></SPAN>        </font></P>
 <UL>
   <LI>
@@ -689,26 +691,30 @@ jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe;
   &#13;&#10;   
   &#13;&#10;   &#13;&#10;    
   &#13;&#10;   &#13;&#10; 
-  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;   &#13;&#10; 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
   &#13;&#10;     
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
-  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
+  &#13;&#10;  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb"><SPAN 
   lang=fr class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;   
   &#13;&#10;   &#13;&#10;    
   &#13;&#10;   &#13;&#10; 
-  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;   &#13;&#10; 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><FONT size=3><FONT face="Times New Roman"><SPAN class="jCAhz ChMk0b" jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
   &#13;&#10;     
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
-  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
+  &#13;&#10;  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb">Marquez 
   la position du centre de la comète dans 2 images lumineuses avec une grande 
   distance temporelle (idéalement la première et la dernière image lumineuse 
@@ -719,33 +725,38 @@ jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe;
   &#13;&#10;   
   &#13;&#10;   &#13;&#10;    
   &#13;&#10;   &#13;&#10; 
-  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;   &#13;&#10; 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
   jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
   &#13;&#10;     
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
-  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
+  &#13;&#10;  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb"><SPAN 
   lang=fr class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
   &#13;&#10;   
   &#13;&#10;   &#13;&#10;    
   &#13;&#10;   &#13;&#10; 
-  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
+  &#13;&#10;  &#13;&#10;   &#13;&#10; 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  mousedown:qjlr0e" 
   jsname="jqKxS"><FONT size=3><FONT face="Times New Roman"><SPAN class="jCAhz ChMk0b" jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
   &#13;&#10;     
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
-  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
+  &#13;&#10;  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb"></SPAN></SPAN><SPAN 
   class="jCAhz ChMk0b" jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;bmeZHc:iURhpf;Oxj3Xe:qAKMYb,yaf12d" 
   jsname="txFAF" 
   jscontroller="Gn4SMb"><SPAN class="ryNqvb" jsaction="click:E6Tfl,GFf3ac,tMZCfe; 
   &#13;&#10;     
-  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
-  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
+  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  &#13;&#10;  
+  &#13;&#10;  contextmenu:Nqw7Te,QP7LD;  
+  &#13;&#10;  mouseout:Nqw7Te;  mouseover:E6Tfl,c2aHje" 
   jsname="W297wb">Marquer 
   le centre de la comète dans des cadres lumineux supplémentaires peut 
   potentiellement améliorer les 

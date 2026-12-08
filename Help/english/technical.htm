@@ -94,9 +94,10 @@ cellPadding=5 width="100%" border=1>
       58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = 
       -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 
       0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
-      <P><FONT size=2>as well as the information about all the stars found by 
-      the plate-solve.&nbsp;&nbsp; The WCS data is zero based rather than one 
-      based as it would be for FITS files.</FONT></P>
+      <P><FONT size=2>as well as the 
+      information about all the stars found by the plate-solve.&nbsp;&nbsp; When using these WCS coordinates with 
+      other astronomy software, please do not assume they follow the FITS 
+      standard 1-based coordinate system. DSS uses 0-based coordinates.</FONT></P>
       <P><FONT size=2>This information isn't written by the original 
       registration code, so if you have already registered images the "old" way, 
       you need to tell DeepSkyStacker to "Register already registered 
@@ -724,14 +725,14 @@ in the light frames. So, you need to:<br>
 <UL>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
-  align="justify" data-stringify-border="0" 
-  data-stringify-indent="0">Mark the position of the centre of the comet in 2 
+  align="justify" data-stringify-indent="0" 
+  data-stringify-border="0">Mark the position of the centre of the comet in 2 
   lightframes with a large temporal distance (ideally the first and the last 
   lightframe in chronological order).</p>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
-  align="justify" data-stringify-border="0" 
-  data-stringify-indent="0">Marking the comet centre in additional light frames 
+  align="justify" data-stringify-indent="0" 
+  data-stringify-border="0">Marking the comet centre in additional light frames 
   can potentially improve the results.</p></LI></UL>
 <p align="justify"></font><font face="Arial" size="2">To do this, just select a light frame in the list and using the
 <A href="userguide.htm#imagepreview">Edit Comet Mode</A> set the comet center.<br>

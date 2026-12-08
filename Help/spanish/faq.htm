@@ -1,10 +1,10 @@
-<html>
+ï»¿<html>
 
 <head>
 <meta http-equiv="Content-Language" content="es">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
-<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Preguntas Frecuentes</title>
 <style>
 <!--
@@ -25,39 +25,40 @@ Preguntas Frecuentes</span></b></p>
 <blockquote>
 
 <p><span lang="ES-ES"><b><span style="FONT-FAMILY: Arial"><A href="#Install">
-Instalación</A><br>
-<A href="#lightdarkflatoffset">Light, Dark, Flat, Bias... ¿Qué son y cómo los creamos?</A><br>
+InstalaciÃ³n</A><br>
+<A href="#lightdarkflatoffset">Light, Dark, Flat, Bias... Â¿QuÃ© son y cÃ³mo los creamos?</A><br>
 <A href="#FileAndList">Archivos y Listas de Archivos</A><br>
 <A href="#Registering">Registrando</A><br>
 <A href="#Stacking">Apilando</A><br>
 <A href="#Processing">Procesando</A><br>
-<A href="#Performances">Desempeño</A><br>
+<A href="#Performances">DesempeÃ±o</A><br>
 <A href="#saveresult">Cargar/Guardar</A><br>
 </span></b></span><b>
 <span lang="ES-ES" style="FONT-FAMILY: Arial" >
-<A href="#Misc">Misceláneos</A></span></b></p>
+<A href="#Misc">MiscelÃ¡neos</A></span></b></p>
 </blockquote>
 <hr color="#0000ff">
 <p align="justify"><font face="Arial"><font size="4" color="#ff0000">
-<a name="Install"></a><STRONG>Instalación</STRONG></font></font></p>
+<a name="Install"></a><STRONG>InstalaciÃ³n</STRONG></font></font></p>
 <p align="justify"><font face="Arial">
-<font size="2"><STRONG>Los archivos de instalación 
-descargados están corruptos.<br></STRONG>
-<font size=2>Los archivos ejecutables en github definitivamente están 
-bien. Es posible que esté utilizando un acelerador de descargas.<BR>Si es 
-así, le sugiero que lo desactive y descargue el 
-archivo nuevamente y todo debería quedar bien.
+<font size="2"><STRONG>Si el archivo de instalaciÃ³n 
+descargado estÃ¡ daÃ±ado.<br></STRONG>
+<font size=2>Se sabe que el 
+archivo ejecutable disponible en GitHub es vÃ¡lido. Si te aparece un error de 
+daÃ±o en el archivo, es posible que se deba a un acelerador de descargas. En 
+ese caso, desactiva el acelerador y vuelve a descargar 
+el archivo. Esto deberÃ­a resolver el problema.
 <br ></font><b>
 <font size=2><br>
-Cuando intento ejecutar DeepSkyStacker después de haberlo instalado, 
+Cuando intento ejecutar DeepSkyStacker despuÃ©s de haberlo instalado, 
 aparece un mensaje: "Este programa no puede iniciarse porque falta 
 el archivo api-ms-win-crt-runtime-l1-1-0.dll".
 <br ></font></b><font size=2>
  
- Deberá instalar ese archivo DLL. Puede descargarlo 
+ DeberÃ¡ instalar ese archivo DLL. Puede descargarlo 
 desde: 
 <A href="https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows" >https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows</A>&nbsp;<BR>
-  Deberá descargar la versión específica de su versión 
+  DeberÃ¡ descargar la versiÃ³n especÃ­fica de su versiÃ³n 
 de Windows.</font><font face=Arial>
 <font size=2 >
   
@@ -68,51 +69,51 @@ de Windows.</font><font face=Arial>
 <P></P>
 <p align="justify"><span lang="ES-ES"><font size="4" color="#ff0000"><b>
 <span style="FONT-FAMILY: Arial"><a name="lightdarkflatoffset"></a>Light, Dark, 
-Flat, Bias... ¿Qué son y cómo los creamos?</span></b></font></span><span lang="ES-ES" style="FONT-FAMILY: Arial"><b><br>
+Flat, Bias... Â¿QuÃ© son y cÃ³mo los creamos?</span></b></font></span><span lang="ES-ES" style="FONT-FAMILY: Arial"><b><br>
 <br>
 Archivos de Imagen Light<br>
-</b><font size="2">Los archivos de imagen Light son imágenes que contienen la información real, imágenes de galaxias, nebulosas.<br>
+</b><font size="2">Los archivos de imagen Light son imÃ¡genes que contienen la informaciÃ³n real, imÃ¡genes de galaxias, nebulosas.<br>
 Esto es lo que queremos apilar.<br>
 <br>
 </font><b>Archivos de Imagen Dark<br>
-</b><font size="2">Los archivos de imagen Dark son utilizados para remover la señal oscura de los 
+</b><font size="2">Los archivos de imagen Dark son utilizados para remover la seÃ±al oscura de los 
 archivos de imagen light (o los archivos de imagen flat para los archivos de imagen Dark Flat) <br>
-Con las cámaras DSLR y CCD, el CMOS o CCD genera una señal oscura dependiendo del tiempo de exposición, temperatura y velocidad o velocidad ISO (sólo en cámaras DSLR).<br>
-Para remover la señal oscura de los archivos de imagen light se utiliza un  archivos de imagen dark que contiene sólo la señal oscura.<br>
+Con las cÃ¡maras DSLR y CCD, el CMOS o CCD genera una seÃ±al oscura dependiendo del tiempo de exposiciÃ³n, temperatura y velocidad o velocidad ISO (sÃ³lo en cÃ¡maras DSLR).<br>
+Para remover la seÃ±al oscura de los archivos de imagen light se utiliza un  archivos de imagen dark que contiene sÃ³lo la seÃ±al oscura.<br>
 <br>
-La mejor forma de crear los archivos de imagen dark es disparar fotos en la oscuridad (de aquí el nombre) cubriendo la lente.<br>
-Los archivos de imagen dark deben ser creados con el mismo tiempo de exposición, temperatura y velocidad ISO que usamos para los archivos de imagen light. (resp. archivos de imagen flat) <br>
-Debido a que la temperatura es importante trate de realizar los archivos de imagen dark al final o durante la sesión de fotografía..<br>
+La mejor forma de crear los archivos de imagen dark es disparar fotos en la oscuridad (de aquÃ­ el nombre) cubriendo la lente.<br>
+Los archivos de imagen dark deben ser creados con el mismo tiempo de exposiciÃ³n, temperatura y velocidad ISO que usamos para los archivos de imagen light. (resp. archivos de imagen flat) <br>
+Debido a que la temperatura es importante trate de realizar los archivos de imagen dark al final o durante la sesiÃ³n de fotografÃ­a..<br>
 <br>
-Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinará automáticamente para crear y utilizar un archivos de imagen dark maestro.<br>
+Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinarÃ¡ automÃ¡ticamente para crear y utilizar un archivos de imagen dark maestro.<br>
 </font></span></p>
-<p align="justify"><span lang="ES-ES" style="FONT-FAMILY: Arial"><b>Archivos de imagen Bias (también conocidas  como archivos de imagen Offset)<br>
-  </b><font size="2">Los archivos de imagen Bias/Offset son utilizadas para remover de los archivos de imagen light la señal de lectura del chip CCD o CMOS.<br>
-  Cada chip CCD o CMOS genera una señal de lectura la cual es una  creada por el circuito electrónico al leer el contenido del chip.<br>
+<p align="justify"><span lang="ES-ES" style="FONT-FAMILY: Arial"><b>Archivos de imagen Bias (tambiÃ©n conocidas  como archivos de imagen Offset)<br>
+  </b><font size="2">Los archivos de imagen Bias/Offset son utilizadas para remover de los archivos de imagen light la seÃ±al de lectura del chip CCD o CMOS.<br>
+  Cada chip CCD o CMOS genera una seÃ±al de lectura la cual es una  creada por el circuito electrÃ³nico al leer el contenido del chip.<br>
   <br>
-  Es muy fácil crear  archivos de imagen bias/offset: solo tiene que realizar exposiciones de cortísima duración (puede ser  1/4000s o 1/8000s dependiendo de la cámara) en la oscuridad y con la lente tapada.<br>
+  Es muy fÃ¡cil crear  archivos de imagen bias/offset: solo tiene que realizar exposiciones de cortÃ­sima duraciÃ³n (puede ser  1/4000s o 1/8000s dependiendo de la cÃ¡mara) en la oscuridad y con la lente tapada.<br>
   Los archivos de imagen bias deben ser creados con la misma velocidad ISO de los archivos de imagen light. La temperatura no es importante.<br>
   <br>
   <br>
-  Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinará automáticamente para crear y utilizar un  archivo de imagen bias/offset maestro. <br>
+  Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinarÃ¡ automÃ¡ticamente para crear y utilizar un  archivo de imagen bias/offset maestro. <br>
   <br>
   </font><b>Archivos de imagen Flat<br>
-  </b><font size="2">Los archivos de imagen Flat son utilizados para corregir el vigneteo y la iluminación despareja creada por polvo o manchas en el tren óptico.<br>
+  </b><font size="2">Los archivos de imagen Flat son utilizados para corregir el vigneteo y la iluminaciÃ³n despareja creada por polvo o manchas en el tren Ã³ptico.<br>
   <br>
-  Para crear buenos archivos de imagen flat es muy importante  <u><b>no</b></u> remover la cámara del telescopio antes de realizar la toma (además de no cambiar el foco).<br>
-Puede utilizar un montón de distintos métodos (incluyendo el uso de la un flatbox) pero la forma más simple que encontre fue colocar una remera blanca  frente al telescopio evitando las costuras. Luego disparar a algún objeto luminoso (un flash, una luz blanca brillante, el cielo al amanecer...) y dejar que la cámara decida el tiempo de exposición (modo Av), </font></span></p>
+  Para crear buenos archivos de imagen flat es muy importante  <u><b>no</b></u> remover la cÃ¡mara del telescopio antes de realizar la toma (ademÃ¡s de no cambiar el foco).<br>
+Puede utilizar un montÃ³n de distintos mÃ©todos (incluyendo el uso de la un flatbox) pero la forma mÃ¡s simple que encontre fue colocar una remera blanca  frente al telescopio evitando las costuras. Luego disparar a algÃºn objeto luminoso (un flash, una luz blanca brillante, el cielo al amanecer...) y dejar que la cÃ¡mara decida el tiempo de exposiciÃ³n (modo Av), </font></span></p>
 <p align="justify"><span lang="ES-ES" style="FONT-FAMILY: Arial"><font size="2">Los archivos de imagen flat deben ser creados con la misma velocidad ISO de los archivos de imagen light. La temperatura no es importante.<br>
   <br>
-  Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinará automáticamente para crear y utilizar un  archivos de imagen flat maestro. </font></span></p>
-<p><b><font face="Arial" size="2">¿Es posible utilizar imágenes flat de colores?
+  Realice varias tomas (entre 10 y 20 son suficientes por lo general). DeepSkyStacker las combinarÃ¡ automÃ¡ticamente para crear y utilizar un  archivos de imagen flat maestro. </font></span></p>
+<p><b><font face="Arial" size="2">Â¿Es posible utilizar imÃ¡genes flat de colores?
 </font></b><font face="Arial" size="2"><br>
-La respuesta rápida es si. <br>
-El tinte general de sus imágenes flat realmente no es importante debido a que el 
-DeepSkyStacker procesa cada canal por separado y aplica las imágenes flat a cada 
+La respuesta rÃ¡pida es si. <br>
+El tinte general de sus imÃ¡genes flat realmente no es importante debido a que el 
+DeepSkyStacker procesa cada canal por separado y aplica las imÃ¡genes flat a cada 
 canal respectivamente. <br>
 Por supuesto si sus archivos flat son totalmente rojos solo el canal rojo de sus 
-archivos de imagen será calibrados adecuadamente, mientras que el pico de cada 
-canal este enre 1/3 y 2/3 del máximo no debería tener problemas al utilizar 
+archivos de imagen serÃ¡ calibrados adecuadamente, mientras que el pico de cada 
+canal este enre 1/3 y 2/3 del mÃ¡ximo no deberÃ­a tener problemas al utilizar 
 archivos flat apenas coloreados. </font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
@@ -123,42 +124,42 @@ archivos flat apenas coloreados. </font></p>
 <b><span lang="ES-ES" style="FONT-FAMILY: Arial">
 <font size="2"><a name="TIFFIssue"></a>DSS no puede leer mis archivos TIFF y/o se cuelga cuando intenta leer archivos TIFF</font></span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-DeepSkyStacker sólo soporta archivos TIFF sin comprimir o archivos comprimidos con LZQ y ZIP (Deflate).<br>
-De todos modos, los archivos TIFF pueden venir en muchas variantes y a veces la decodificación puede fallar especialmente decodificando la información EXIF.<br>
-Es posible desactivar la decodificación EXIF al leer archivos TIFF agregando la siguiente clave de registro bajo <b>HKEY_CURRENT_USER\Software\DeepSkyStacker</b>: 
+DeepSkyStacker sÃ³lo soporta archivos TIFF sin comprimir o archivos comprimidos con LZQ y ZIP (Deflate).<br>
+De todos modos, los archivos TIFF pueden venir en muchas variantes y a veces la decodificaciÃ³n puede fallar especialmente decodificando la informaciÃ³n EXIF.<br>
+Es posible desactivar la decodificaciÃ³n EXIF al leer archivos TIFF agregando la siguiente clave de registro bajo <b>HKEY_CURRENT_USER\Software\DeepSkyStacker</b>: 
 SkipTIFFExifInfo (DWORD) con un valor de 1.<br>
 <br>
 Si Ud. no sabe como agregar una clave de registro, puede descargar este 
-<A href="../download/DSS_SkipTIFFExifInfo.reg">pequeño archivo</A> y hacer doble click en él. Este agregará la clave por Ud. </span></p>
+<A href="../download/DSS_SkipTIFFExifInfo.reg">pequeÃ±o archivo</A> y hacer doble click en Ã©l. Este agregarÃ¡ la clave por Ud. </span></p>
 <hr color="#0000ff" size="1">
 <p align="justify">
 <font size="2" face="Arial"><b>Mis archivos FITS no son decodificados correctamente.<br>
-</b>Hay un montón de formatos de archivos FITS dando vueltas.<br>
-Si su archivo FITS no es decodificado correctamente por favor envíeme un correo electrónico con el archivo FITS adjunto.</font></p>
+</b>Hay un montÃ³n de formatos de archivos FITS dando vueltas.<br>
+Si su archivo FITS no es decodificado correctamente por favor envÃ­eme un correo electrÃ³nico con el archivo FITS adjunto.</font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial" size="2"><b>Mis archivos FITS fueron creados con una DSLR y son muy oscuros y sin contraste.<br>
-</b>Los programas que capturan la salida de una DSLR y posterior guardado como archivos FITS a veces utilizan el formato de archivo de 16 bits para almacenar imágenes de solo 12 bits de profundidad (profundidad de bits original de la mayoría de los archivos RAW de DSLR).<br>
-En este caso los valores almacenados en los archivos están entre 0 y 4095 en vez de 0 a 65535 lo que explica porque las imágenes son tan oscuras.<br>
-Ud. puede ajustar los parámetros en la  <A href="userguide.htm#rawddp">Pestaña de Archivos FITS</A> dentro de la ventana de Configuración DPP  RAW/FITS para ver estos archivos en forma correcta.<br>
-Dicho de una manera simple Ud. puede multiplicar el brillo total hasta 16 veces sin exceder el umbral máximo. Si Ud. modifica el balance de blancos cambiando las escalas de rojo y/o azul tenga cuidado de no superar el multiplicador por 16 para cada canal (brillo * escala de canal).</font></p>
+</b>Los programas que capturan la salida de una DSLR y posterior guardado como archivos FITS a veces utilizan el formato de archivo de 16 bits para almacenar imÃ¡genes de solo 12 bits de profundidad (profundidad de bits original de la mayorÃ­a de los archivos RAW de DSLR).<br>
+En este caso los valores almacenados en los archivos estÃ¡n entre 0 y 4095 en vez de 0 a 65535 lo que explica porque las imÃ¡genes son tan oscuras.<br>
+Ud. puede ajustar los parÃ¡metros en la  <A href="userguide.htm#rawddp">PestaÃ±a de Archivos FITS</A> dentro de la ventana de ConfiguraciÃ³n DPP  RAW/FITS para ver estos archivos en forma correcta.<br>
+Dicho de una manera simple Ud. puede multiplicar el brillo total hasta 16 veces sin exceder el umbral mÃ¡ximo. Si Ud. modifica el balance de blancos cambiando las escalas de rojo y/o azul tenga cuidado de no superar el multiplicador por 16 para cada canal (brillo * escala de canal).</font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font face="Arial" size="2"><b>Mis archivos FITS fueron creados con una DSLR y aparecen todos mal mientras que elegi la DSLR correcta en la pestaña de Archivos FITS<br>
-</b>Ud. debería chequear que el software que realizó las capturas no utilizo "binning". En este caso DSS no puede utilizar el Patrón de Filtros Bayer estándar de su DSLR y por esta razón todas sus imágenes aparecen mal.<br>
-La única forma de solucionarlo es desactivando el "binning".</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Mis archivos FITS fueron creados con una DSLR y aparecen todos mal mientras que elegi la DSLR correcta en la pestaÃ±a de Archivos FITS<br>
+</b>Ud. deberÃ­a chequear que el software que realizÃ³ las capturas no utilizo "binning". En este caso DSS no puede utilizar el PatrÃ³n de Filtros Bayer estÃ¡ndar de su DSLR y por esta razÃ³n todas sus imÃ¡genes aparecen mal.<br>
+La Ãºnica forma de solucionarlo es desactivando el "binning".</font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font face="Arial" size="2"><b>Mis archivos FITS fueron creados con una cámara CCD color y sólo veo las imágenes en Blanco y Negro.<br>
-</b>Sus archivos FITS estan utilizando una Matriz Bayer (como una DSLR). Para decodificar correctamente los colores  DeepSkyStacker debe saber que tipo de Matriz Bayer utiliza su cámara.<br>
-Ud. puede indicarle al  DeepSkyStacker en la pestaña FITS en la ventana <A href="userguide.htm#rawddp">Configuración RAW/FITS DPP</A>   que matrix Bayer debe ser utilizada. La mayoría de las veces tendrá que seleccionar su cámara CCD de la lista.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Mis archivos FITS fueron creados con una cÃ¡mara CCD color y sÃ³lo veo las imÃ¡genes en Blanco y Negro.<br>
+</b>Sus archivos FITS estan utilizando una Matriz Bayer (como una DSLR). Para decodificar correctamente los colores  DeepSkyStacker debe saber que tipo de Matriz Bayer utiliza su cÃ¡mara.<br>
+Ud. puede indicarle al  DeepSkyStacker en la pestaÃ±a FITS en la ventana <A href="userguide.htm#rawddp">ConfiguraciÃ³n RAW/FITS DPP</A>   que matrix Bayer debe ser utilizada. La mayorÃ­a de las veces tendrÃ¡ que seleccionar su cÃ¡mara CCD de la lista.</font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font face="Arial"><font size="2"><b>¿Que es una Lista de Archivos?<br>
+<p align="justify"><font face="Arial"><font size="2"><b>Â¿Que es una Lista de Archivos?<br>
 </b>Una Lista de Archivos es un archivo de texto plano que contiene nombres de archivos con, para cada uno de ellos, su tipo (light, dark, flat, offset) y el status 
 (seleccionado o deseleccionado).<br>
-Debe tener en cuenta que cuando se carga una Lista de Archivos la lista que contiene todos los archivos no se vacía.<br>
-De esta forma es posible tener una Lista de Archivos con todos los archivos de imagen dark, otra con los archivos de imagen flat, y una tercera con el offset maestro y todas las Listas de Archivos para cargarlas en una sola operación..<br>
+Debe tener en cuenta que cuando se carga una Lista de Archivos la lista que contiene todos los archivos no se vacÃ­a.<br>
+De esta forma es posible tener una Lista de Archivos con todos los archivos de imagen dark, otra con los archivos de imagen flat, y una tercera con el offset maestro y todas las Listas de Archivos para cargarlas en una sola operaciÃ³n..<br>
 El formato de la Lista de Archivos esta explicado en detalle  <A href="commandline.htm#filelistformat">
 aqui</A>.</font></font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><font face="Arial" size="2">Tengo archivos del mismo objeto tomadas en múltiples sesiones. ¿Como le indico a DSS que asocie correctamente los archivos de imagen darks y light de la misma noche para cada noche?</font></b><font size="2" face="Arial"><b><br>
+<p align="justify"><b><font face="Arial" size="2">Tengo archivos del mismo objeto tomadas en mÃºltiples sesiones. Â¿Como le indico a DSS que asocie correctamente los archivos de imagen darks y light de la misma noche para cada noche?</font></b><font size="2" face="Arial"><b><br>
 </b>La respuesta a esta pregunta es utilizar  <A href="technical.htm#filegroup">Grupos de Archivos</A>.</font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
@@ -167,28 +168,28 @@ aqui</A>.</font></font></p>
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
 <a name="Registering"></a>Registrando</span><span lang="ES-ES" style="FONT-FAMILY: Arial"><br>
-</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Porqué crear un archivo de registro para cada imagen?<br>
+</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿PorquÃ© crear un archivo de registro para cada imagen?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Debido a que es simple y evita la re-registración..<br>
-Esta es tambien otra forma de evitar la carga de todas las imágenes durante el proceso de registrado y apilado.</span></p>
+Debido a que es simple y evita la re-registraciÃ³n..<br>
+Esta es tambien otra forma de evitar la carga de todas las imÃ¡genes durante el proceso de registrado y apilado.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Puedo borrar el archivo de registro?<br>
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿Puedo borrar el archivo de registro?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Si. 
-Este será recreado de ser necesario.</span></p>
+Este serÃ¡ recreado de ser necesario.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Puedo modificar el contenido del archivo de registro?<br>
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿Puedo modificar el contenido del archivo de registro?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Si, aunque no es ni aconsejado ni necesario. <br>
 No puedo garantizar que el contenido no evolucione, pero garantizo que el contenido actual siempre sera decodificado.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<a name="score"></a>¿Qué es el puntaje, y cuál es su significado?<br>
+<a name="score"></a>Â¿QuÃ© es el puntaje, y cuÃ¡l es su significado?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">El puntaje es una medida de la calidad de la imagen.<br>
-Para hacerlo simple, cuanto más alto sea el puntaje, las estrellas serán mas redondas y pequeñas. </span></p>
+Para hacerlo simple, cuanto mÃ¡s alto sea el puntaje, las estrellas serÃ¡n mas redondas y pequeÃ±as. </span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿El puntaje es una medida de la calidad absoluta de la imagen?<br>
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿El puntaje es una medida de la calidad absoluta de la imagen?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">No. 
-El puntaje es una medida relativa que sólo se utiliza para ordenar las imágenes de un área aproximadamente similar de tal forma de mantener sólo las mejores imagenes para el apilado.<br>
-Si modifica la <A style="TEXT-DECORATION: underline; COLOR: blue; text-underline: single" href="technical.htm#rawdecod">configuración del proceso de desarrollo RAW</A> deberá registrar las imágenes nuevamente y un nuevo puntaje será calculado.</span></p>
+El puntaje es una medida relativa que sÃ³lo se utiliza para ordenar las imÃ¡genes de un Ã¡rea aproximadamente similar de tal forma de mantener sÃ³lo las mejores imagenes para el apilado.<br>
+Si modifica la <A style="TEXT-DECORATION: underline; COLOR: blue; text-underline: single" href="technical.htm#rawdecod">configuraciÃ³n del proceso de desarrollo RAW</A> deberÃ¡ registrar las imÃ¡genes nuevamente y un nuevo puntaje serÃ¡ calculado.</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
@@ -197,40 +198,40 @@ Si modifica la <A style="TEXT-DECORATION: underline; COLOR: blue; text-underline
 <span lang="ES-ES" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
 <a name="Stacking"></a>Apilado</span><span lang="ES-ES" style="FONT-FAMILY: Arial"><br>
 </span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<a name="autosave"></a>¿Que es el archivo  AutoSave.DSImage creado luego del proceso de apilado?<br>
-</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">El archivo AutoSave.DSImage es un archivo propio el cuál es creado automáticamente al final de cada proceso de apilado y que contiene la imagen resultante. Esta en formato de canales de 32 bits (rational).<br>
-Debido a que la única forma de crear este archivo es realizar un nuevo proceso de apilado no es posible sobreescribirlo por error.<br>
-Este puede ser abierto nuevamente en la pestaña de procesamiento..<br>
-A partir de la version  2.5.3 el archivo AutoSave.DSImage es reemplazado por un archivo AutoSave.tif el cuál es un archivo TIFF de 32 bits rational (Deflate compressed).</span></p>
-<p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Los viejos archivos .DSImage aún pueden ser abiertos por  DeepSkyStacker.</span></p>
+<a name="autosave"></a>Â¿Que es el archivo  AutoSave.DSImage creado luego del proceso de apilado?<br>
+</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">El archivo AutoSave.DSImage es un archivo propio el cuÃ¡l es creado automÃ¡ticamente al final de cada proceso de apilado y que contiene la imagen resultante. Esta en formato de canales de 32 bits (rational).<br>
+Debido a que la Ãºnica forma de crear este archivo es realizar un nuevo proceso de apilado no es posible sobreescribirlo por error.<br>
+Este puede ser abierto nuevamente en la pestaÃ±a de procesamiento..<br>
+A partir de la version  2.5.3 el archivo AutoSave.DSImage es reemplazado por un archivo AutoSave.tif el cuÃ¡l es un archivo TIFF de 32 bits rational (Deflate compressed).</span></p>
+<p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Los viejos archivos .DSImage aÃºn pueden ser abiertos por  DeepSkyStacker.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">La imagen resultante muestra grupos de estrellas multiples en toda la imagen<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Los grupos de estrellas múltiples son una señal clara que el proceso de alineado esta basándose en estrellas "falsas".<br>
-La principal razón es que los hot pixels están perturbando el proceso de registrado y por lo tanto creando estrellas falsas.<br>
-Ud. puede intentar detectar los hot pixels automáticamente (ver Opciones de Registración) o, 
+Los grupos de estrellas mÃºltiples son una seÃ±al clara que el proceso de alineado esta basÃ¡ndose en estrellas "falsas".<br>
+La principal razÃ³n es que los hot pixels estÃ¡n perturbando el proceso de registrado y por lo tanto creando estrellas falsas.<br>
+Ud. puede intentar detectar los hot pixels automÃ¡ticamente (ver Opciones de RegistraciÃ³n) o, 
 mucho mejor, cargar y verificar sus <font size="2">archivos de imagen </font>dark antes de comenzar el proceso de apilado.<br>
-Todos los <font size="2">archivos de imagen </font> dark, flat y offsets serán aplicados a cada <font size="2">archivos de imagen </font>light  del proceso de registración garantizando que ningun hot pixel o artefacto perturbará la detección de estrellas la cuál sera mucho mejor y más precisa. </span></p>
+Todos los <font size="2">archivos de imagen </font> dark, flat y offsets serÃ¡n aplicados a cada <font size="2">archivos de imagen </font>light  del proceso de registraciÃ³n garantizando que ningun hot pixel o artefacto perturbarÃ¡ la detecciÃ³n de estrellas la cuÃ¡l sera mucho mejor y mÃ¡s precisa. </span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">La imagen resultante muestra una imagen extremadamente recortada en el borde superior izquierdo<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Este es el resultado de registrar los <font size="2">archivos de imagen </font>light utilizando el modo de súper pixeles y el apilado en otro modo.<br>
-Cuando cambia de o a el modo súper pixeles es necesario registrar los <font size="2">archivos de imagen </font>light nuevamente.</span></p>
+Este es el resultado de registrar los <font size="2">archivos de imagen </font>light utilizando el modo de sÃºper pixeles y el apilado en otro modo.<br>
+Cuando cambia de o a el modo sÃºper pixeles es necesario registrar los <font size="2">archivos de imagen </font>light nuevamente.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial">Mis archivos de imagen dark no tienen todos la misma exposición y el DeepSkyStacker no los agrupa.</span></b></font><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><br>
-</span></b><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Si no utiliza una forma automática para tomar cada imagen a menudo es posible que los tiempos de exposición sean diferentes en algunos segundos y en ese caso  DeepSkyStacker no los agrupa para crear un dark maestro.<br>
-Ud. puede forzar el tiempo de exposición de cada imagen al mismo valor seleccionando las imágenes en la lista y utilizando el menu contextual para editar las 
-<A href="userguide.htm#contextmenu">propiedades de las imágenes</A>.</span></p>
+<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial">Mis archivos de imagen dark no tienen todos la misma exposiciÃ³n y el DeepSkyStacker no los agrupa.</span></b></font><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><br>
+</span></b><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Si no utiliza una forma automÃ¡tica para tomar cada imagen a menudo es posible que los tiempos de exposiciÃ³n sean diferentes en algunos segundos y en ese caso  DeepSkyStacker no los agrupa para crear un dark maestro.<br>
+Ud. puede forzar el tiempo de exposiciÃ³n de cada imagen al mismo valor seleccionando las imÃ¡genes en la lista y utilizando el menu contextual para editar las 
+<A href="userguide.htm#contextmenu">propiedades de las imÃ¡genes</A>.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial">Mi imagen resultante es muy oscura. ¿Es esto normal?<br>
-</span></b></font><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Las imágenes RAW son muy oscuras y apilarlas crea una imagen resultante muy oscura.<br>
+<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial">Mi imagen resultante es muy oscura. Â¿Es esto normal?<br>
+</span></b></font><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Las imÃ¡genes RAW son muy oscuras y apilarlas crea una imagen resultante muy oscura.<br>
 Para ver los detalles en la imagen tiene que encoger el histograma ajustando los niveles RGB y la luminancia en la  <A href="userguide.htm#processingtab">
-Pestaña de Procesamiento</A>.</span></p>
+PestaÃ±a de Procesamiento</A>.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial"><strong>¿Cómo alineo las imágenes resultantes de 4 apiladas (rojo, verde, azul y lumnancia)?</strong><br>
-</span></b></font><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Para alinear las imágenes resultantes en el mismo archivo de imagen de referencia solo tiene que agregar el archivo de imagen de referencia a la lista incluso si no corresponde a la misma apilada, forzando al DeepSkyStacker a usarlo como archivo de imagen de referencia   (utilizando el  <A href="userguide.htm#contextmenu">menu contextual</A>) pero sin tenerlo seleccionado. <BR>
+<p align="justify"><font size="2"><b><span style="FONT-FAMILY: Arial"><strong>Â¿CÃ³mo alineo las imÃ¡genes resultantes de 4 apiladas (rojo, verde, azul y lumnancia)?</strong><br>
+</span></b></font><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Para alinear las imÃ¡genes resultantes en el mismo archivo de imagen de referencia solo tiene que agregar el archivo de imagen de referencia a la lista incluso si no corresponde a la misma apilada, forzando al DeepSkyStacker a usarlo como archivo de imagen de referencia   (utilizando el  <A href="userguide.htm#contextmenu">menu contextual</A>) pero sin tenerlo seleccionado. <BR>
 Esto le dice al DeepSkyStacker que lo utilice como archivo de imagen de referencia pero que no lo agregue a la pila..</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
@@ -239,18 +240,18 @@ Esto le dice al DeepSkyStacker que lo utilice como archivo de imagen de referenc
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
 <a name="Processing"></a>Procesamiento<br>
-</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Qué es el archivo  DSSSettings.DSSSettings creado en la carpeta DeepSkyStacker?<br>
-</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">El archivo DSSSettings.DSSSettings contiene todas las configuraciones de ajustes que pueden ser guardadas y cargadas desde la pestaña de procesamiento.</span></p>
+</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿QuÃ© es el archivo  DSSSettings.DSSSettings creado en la carpeta DeepSkyStacker?<br>
+</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">El archivo DSSSettings.DSSSettings contiene todas las configuraciones de ajustes que pueden ser guardadas y cargadas desde la pestaÃ±a de procesamiento.</span></p>
 <hr color="#0000ff">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="Performances"></a>Desempeño<br>
-</font><font face="Arial" size="2">¿Como acelero el apilado</font></b><font size="2" face="Arial"><b>?<br>
-</b>Mas allá de las respuestas obvias (procesador más rápido, más memoria), la mejor forma de acelerar el procesamiento es utilizar modos sin interpolación (<A href="technical.htm#bayerdrizzle">Bayer 
+<a name="Performances"></a>DesempeÃ±o<br>
+</font><font face="Arial" size="2">Â¿Como acelero el apilado</font></b><font size="2" face="Arial"><b>?<br>
+</b>Mas allÃ¡ de las respuestas obvias (procesador mÃ¡s rÃ¡pido, mÃ¡s memoria), la mejor forma de acelerar el procesamiento es utilizar modos sin interpolaciÃ³n (<A href="technical.htm#bayerdrizzle">Bayer 
 Drizzle y Super Pixeles</A>) o las interpolaciones bilinear y AHD las cuales trabajan solamente en los archivos RAW con canales de 16 bits en vez de los 3 canales RGB.<br>
-La decodificación de las imágenes es más rápida  (rápida o sin interpolación), la cantidad de memoria requerida es la tercera parte y los archivos de imagen</font><font size="2" face="Arial"> flat, dark y offset son calculados e internamente almacenados con un sólo plano en vez de 3.<br>
+La decodificaciÃ³n de las imÃ¡genes es mÃ¡s rÃ¡pida  (rÃ¡pida o sin interpolaciÃ³n), la cantidad de memoria requerida es la tercera parte y los archivos de imagen</font><font size="2" face="Arial"> flat, dark y offset son calculados e internamente almacenados con un sÃ³lo plano en vez de 3.<br>
 <br>
-Otra forma de lograr  más rápidamente la imagen resultante es utilizando un 
-<A href="technical.htm#customrect">Rectángulo a Medida</A> el cuál contiene sólo la parte interesante de la imagen.</font></p>
+Otra forma de lograr  mÃ¡s rÃ¡pidamente la imagen resultante es utilizando un 
+<A href="technical.htm#customrect">RectÃ¡ngulo a Medida</A> el cuÃ¡l contiene sÃ³lo la parte interesante de la imagen.</font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
@@ -258,27 +259,27 @@ Otra forma de lograr  más rápidamente la imagen resultante es utilizando un
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
 <a name="saveresult"></a>Cargar/Guardar</span><span lang="ES-ES" style="FONT-FAMILY: Arial"><br>
-</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Dónde se guardan los ajustes de post-procesamiento en los archivos TIFF?<br>
-</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Los ajustes son almacenados en tags TIFF privados. Es una característica documentada del formato de archivo TIFF.<br>
-Por otro lado si sobreescribe el archivo con un programa distinto al DeepSkyStacker, se removerán los tags privados y se perderán los ajustes. </span></p>
+</span><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿DÃ³nde se guardan los ajustes de post-procesamiento en los archivos TIFF?<br>
+</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Los ajustes son almacenados en tags TIFF privados. Es una caracterÃ­stica documentada del formato de archivo TIFF.<br>
+Por otro lado si sobreescribe el archivo con un programa distinto al DeepSkyStacker, se removerÃ¡n los tags privados y se perderÃ¡n los ajustes. </span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿Cuál es la diferencia entre la configuración de aplicar ajustes y la configuración y agregar ajustes en el archivo TIFF?<br>
-</b>Cuando la configuración de los ajustes es agregada a la imagen guardada, el archivo TIFF contiene la imagen sin ninguna modificación tal como resulta del proceso de apilado. La configuración es incluída de tal forma que la próxima vez que abra el archivo TIFF en DeepSkyStacker puede continuar trabajando donde lo dejo.<br>
-Esta opción es útil si desea continuar luego post-procesando utilizando el DeepSkyStacker o si desea realizar todo el post-procesamiento con otro programa.<br>
-Cuando la configuración de los ajustes es aplicada, la imagen almacenada en el archivo TIFF es la resultante de aplicar la configuración a la imagen resultante del proceso de apilado. Es la imagen tal como la ve en la pestaña de procesamiento.</span></p>
+<b>Â¿CuÃ¡l es la diferencia entre la configuraciÃ³n de aplicar ajustes y la configuraciÃ³n y agregar ajustes en el archivo TIFF?<br>
+</b>Cuando la configuraciÃ³n de los ajustes es agregada a la imagen guardada, el archivo TIFF contiene la imagen sin ninguna modificaciÃ³n tal como resulta del proceso de apilado. La configuraciÃ³n es incluÃ­da de tal forma que la prÃ³xima vez que abra el archivo TIFF en DeepSkyStacker puede continuar trabajando donde lo dejo.<br>
+Esta opciÃ³n es Ãºtil si desea continuar luego post-procesando utilizando el DeepSkyStacker o si desea realizar todo el post-procesamiento con otro programa.<br>
+Cuando la configuraciÃ³n de los ajustes es aplicada, la imagen almacenada en el archivo TIFF es la resultante de aplicar la configuraciÃ³n a la imagen resultante del proceso de apilado. Es la imagen tal como la ve en la pestaÃ±a de procesamiento.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿El Photoshop 
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿El Photoshop 
 no puede abrir los archivos TIFF de  32 bits (integer) creados por  DeepSkyStacker?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Correcto, Ud. debe grabar la imagen en formato de archivo TIFF de 32 bits (rational) para abrirla más tarde en  Photoshop. <br>
+Correcto, Ud. debe grabar la imagen en formato de archivo TIFF de 32 bits (rational) para abrirla mÃ¡s tarde en  Photoshop. <br>
 Programas como el 
 Pleiades PixInsight pueden abrir archivos TIFF de 32 bits (integer) creados por el 
 DeepSkyStacker.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿El DeepSkyStacker utiliza el registry para almacenar sus ajustes?<br>
-</b>Sí. El DeepSkyStacker almacena los ajustes asociados con el usuario en la base de datos del registro: últimas carpetas para cada tipo de archivo, últimos ajustes de las ventanas... <br>
+<b>Â¿El DeepSkyStacker utiliza el registry para almacenar sus ajustes?<br>
+</b>SÃ­. El DeepSkyStacker almacena los ajustes asociados con el usuario en la base de datos del registro: Ãºltimas carpetas para cada tipo de archivo, Ãºltimos ajustes de las ventanas... <br>
 Todo es almacenado en la clave HKEY_CURRENT_USER\Software\DeepSkyStacker</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="ES-ES">
@@ -286,95 +287,95 @@ Todo es almacenado en la clave HKEY_CURRENT_USER\Software\DeepSkyStacker</span><
 </div>
 <p align="justify"><b>
 <span lang="ES-ES" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
-<a name="Misc"></a>Misceláneos</span></b><span lang="ES-ES"><br>
-</span><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Porqué 
+<a name="Misc"></a>MiscelÃ¡neos</span></b><span lang="ES-ES"><br>
+</span><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿PorquÃ© 
 DeepSkyStacker?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Simplemente porque el hecho de pasar incontables horas repitiendo las mismas tareas una y otra vez para cada nuevo set de imágenes dejo de resultarme interesante.<br>
-Cada propietario de una  DSLR entenderá de que estoy hablando: transformación a TIFF (o CFA para los más audaces), registrado, apilado...<br>
+Simplemente porque el hecho de pasar incontables horas repitiendo las mismas tareas una y otra vez para cada nuevo set de imÃ¡genes dejo de resultarme interesante.<br>
+Cada propietario de una  DSLR entenderÃ¡ de que estoy hablando: transformaciÃ³n a TIFF (o CFA para los mÃ¡s audaces), registrado, apilado...<br>
 <br>
-Despues de probar un montón de programas hambrientos de memoria decidí escribir el software que resuelva mi problema: tomar un montón de imágenes (algunas veces varios cientos) y hacer todo el proceso automáticamente de tal forma de poder irme a dormir sabiendo que a la mañana siguiente puedo comenzar el post-procesamiento que es la parte divertida.</span></p>
+Despues de probar un montÃ³n de programas hambrientos de memoria decidÃ­ escribir el software que resuelva mi problema: tomar un montÃ³n de imÃ¡genes (algunas veces varios cientos) y hacer todo el proceso automÃ¡ticamente de tal forma de poder irme a dormir sabiendo que a la maÃ±ana siguiente puedo comenzar el post-procesamiento que es la parte divertida.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Porqué no imágenes planetarias?<br>
-</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Porqué? 
-Debido a que no hago fotografía planetaria no tengo experiencia y no sabría por donde comenzar.<br>
-Tal vez un día encuentre interés y escriba PlanetaryStacker... pero no cuenten con ello por lo pronto.</span></p>
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿PorquÃ© no imÃ¡genes planetarias?<br>
+</span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿PorquÃ©? 
+Debido a que no hago fotografÃ­a planetaria no tengo experiencia y no sabrÃ­a por donde comenzar.<br>
+Tal vez un dÃ­a encuentre interÃ©s y escriba PlanetaryStacker... pero no cuenten con ello por lo pronto.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">¿Y el  
+<p align="justify"><b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Â¿Y el  
 DeepSkyStacker 1.0?<br>
 </span></b><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-El DeepSkyStacker 1.0 fue utilizado solamente por mi y por amigos cercanos. No fue pensado hacerlo público y por más que el motor ya estaba allí había un montón de características que faltaban.<br>
-DeepSkyStacker 2.0 es la primera versión pública.</span></p>
+El DeepSkyStacker 1.0 fue utilizado solamente por mi y por amigos cercanos. No fue pensado hacerlo pÃºblico y por mÃ¡s que el motor ya estaba allÃ­ habÃ­a un montÃ³n de caracterÃ­sticas que faltaban.<br>
+DeepSkyStacker 2.0 es la primera versiÃ³n pÃºblica.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿En que lenguaje esta escrito el DeepSkyStacker?<br>
+<b>Â¿En que lenguaje esta escrito el DeepSkyStacker?<br>
 </b>DeepSkyStacker esta codificado en  C++.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><SPAN><STRONG>¿Cómo son decodificados los archivos RAW?<br></STRONG>
+<p align="justify"><SPAN><STRONG>Â¿CÃ³mo son decodificados los archivos RAW?<br></STRONG>
 <span lang=EN-GB style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Los 
 archivos RAW son decodificados usando
 <A href="https://www.libraw.org/" > LibRaw</A> &nbsp;Copyright 
- ©&nbsp;2008-2019 
+ Â©&nbsp;2008-2019 
 LibRaw LLC, el cual es el&nbsp;succesor del grandioso decodificador 
 DCRAW escrito por Dave</span></SPAN><SPAN>
 <span lang=EN-GB style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Coffin.<BR> 
           
-      <br></span><FONT size=2 face=Arial>Además, me gustaría 
+      <br></span><FONT size=2 face=Arial>AdemÃ¡s, me gustarÃ­a 
 agradecerle por sugerirme el algoritmo </FONT>
 
        
 <A style="TEXT-DECORATION: underline; COLOR: blue; text-underline: single" href="technical.htm#bayerdrizzle"><FONT size=2 face=Arial>Bayer 
 Drizzle</FONT> </A><FONT size=2 face=Arial>.</FONT></SPAN></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><SPAN><STRONG>¿Es soportado el formato de mi DSLR?<br></STRONG><span lang=EN-GB 
+<p align="justify"><SPAN><STRONG>Â¿Es soportado el formato de mi DSLR?<br></STRONG><span lang=EN-GB 
 style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><SPAN 
-style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-ascii-theme-font: minor-latin; mso-fareast-font-family: Calibri; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA'><FONT size=2 face=Arial>La lista de todas las cámaras DSLR 
-admitidas (actualmente más de 300) aumenta constantemente. Vaya al sitio web 
+style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-fareast-font-family: Calibri; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA; mso-ascii-theme-font: minor-latin; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi'><FONT size=2 face=Arial>La lista de todas las cÃ¡maras DSLR 
+admitidas (actualmente mÃ¡s de 300) aumenta constantemente. Vaya al sitio web 
 de</FONT></SPAN>    
               
  <A href="https://www.libraw.org/" >LibRaw</A>  para saber si su DSLR 
 es compatible.<br><SPAN 
-style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-ascii-theme-font: minor-latin; mso-fareast-font-family: Calibri; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA'><FONT size=2 face=Arial>DeepSkyStacker le avisará si su DSLR 
-no es compatible con la versión actual.</FONT></SPAN>       
+style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-fareast-font-family: Calibri; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA; mso-ascii-theme-font: minor-latin; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi'><FONT size=2 face=Arial>DeepSkyStacker le avisarÃ¡ si su DSLR 
+no es compatible con la versiÃ³n actual.</FONT></SPAN>       
       <BR></span></SPAN>
 <hr color="#0000ff" size="1">
 
 <P></P>
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿Cómo se leen y escriben las imágenes TIFF?<br>
-</b>Los archivos TIFF son leídos y escritos usando la más que excelente biblioteca libtiff</span></p>
+<b>Â¿CÃ³mo se leen y escriben las imÃ¡genes TIFF?<br>
+</b>Los archivos TIFF son leÃ­dos y escritos usando la mÃ¡s que excelente biblioteca libtiff</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿Cómo se leen y escriben los archivos FITS?<br>
-</b>Los archivos FITS son leídos utilizando la más que excelente biblioteca CFitsIO</span></p>
+<b>Â¿CÃ³mo se leen y escriben los archivos FITS?<br>
+</b>Los archivos FITS son leÃ­dos utilizando la mÃ¡s que excelente biblioteca CFitsIO</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><font face="Arial" size="2">¿Es posible cambiar el idioma utilizado por DeepSkyStacker?</font></b><font size="2" face="Arial"><b><br>
-</b>El idioma utilizado por el  DeepSkyStacker (Francés, Inglés, Español, Checo, Italiano, Catalàn, 
-Alemán o Holandés) es seleccionado automáticamente por el que utiliza el Sistema Operativo..<br>
+<p align="justify"><b><font face="Arial" size="2">Â¿Es posible cambiar el idioma utilizado por DeepSkyStacker?</font></b><font size="2" face="Arial"><b><br>
+</b>El idioma utilizado por el  DeepSkyStacker (FrancÃ©s, InglÃ©s, EspaÃ±ol, Checo, Italiano, CatalÃ n, 
+AlemÃ¡n o HolandÃ©s) es seleccionado automÃ¡ticamente por el que utiliza el Sistema Operativo..<br>
 Si Ud. desea forzar otro idioma puede cambiarlo desde la ventana de Acerca de.<br>
-Para que los nuevos valores de idioma sean efectivos el DeepSkyStacker deberá ser reiniciado.</font></p>
+Para que los nuevos valores de idioma sean efectivos el DeepSkyStacker deberÃ¡ ser reiniciado.</font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><font size="2" face="Arial"><b>¿Cómo chequea si hay una nueva versión disponible el DeepSkyStacker?<br>
-</b>Para chequear si hay una nueva versión disponible el  DeepSkyStacker se conecta al comenzar al sitio web y compara la versión utilizada con la versión descargable.<br>
-El DeepSkyStacker no envía ningún tipo de información personal al sitio web o ningún otro lado durante este proceso. Sólo descarga un archivo muy pequeño que contiene la información necesaria.</font></p>
+<p align="justify"><font size="2" face="Arial"><b>Â¿CÃ³mo chequea si hay una nueva versiÃ³n disponible el DeepSkyStacker?<br>
+</b>Para chequear si hay una nueva versiÃ³n disponible el  DeepSkyStacker se conecta al comenzar al sitio web y compara la versiÃ³n utilizada con la versiÃ³n descargable.<br>
+El DeepSkyStacker no envÃ­a ningÃºn tipo de informaciÃ³n personal al sitio web o ningÃºn otro lado durante este proceso. SÃ³lo descarga un archivo muy pequeÃ±o que contiene la informaciÃ³n necesaria.</font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><SPAN><STRONG>¿El  
-DeepSkyStacker es Open Source / Código Abierto ? ¿Están disponibles los programas fuente?<br></STRONG>       <span lang=EN-GB 
+<p align="justify"><SPAN><STRONG>Â¿El  
+DeepSkyStacker es Open Source / CÃ³digo Abierto ? Â¿EstÃ¡n disponibles los programas fuente?<br></STRONG>       <span lang=EN-GB 
 style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><SPAN 
-style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-ascii-theme-font: minor-latin; mso-fareast-font-family: Calibri; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA'><FONT size=2 face=Arial>Si, DeepSkyStacker ha sido código 
+style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri","sans-serif"; mso-fareast-font-family: Calibri; mso-ansi-language: EN-GB; mso-fareast-language: EN-US; mso-bidi-language: AR-SA; mso-ascii-theme-font: minor-latin; mso-fareast-theme-font: minor-latin; mso-hansi-theme-font: minor-latin; mso-bidi-font-family: "Times New Roman"; mso-bidi-theme-font: minor-bidi'><FONT size=2 face=Arial>Si, DeepSkyStacker ha sido cÃ³digo 
 abierto desde 2018.&nbsp; El proyecto&nbsp;</FONT></SPAN>
  
        
 <A href="https://github.com/deepskystacker/DSS" > 
- DeepSkyStacker</A> <FONT size=3 face="Times New Roman">está almacenado en github.</FONT>    </span>
+ DeepSkyStacker</A> <FONT size=3 face="Times New Roman">estÃ¡ almacenado en github.</FONT>    </span>
 <FONT size=3 face="Times New Roman"></FONT></SPAN>
 
 <hr color="#0000ff" size="1">
 
 <P></P>
 <p align="justify"><span lang="ES-ES" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-<b>¿Cómo desinstalo el DeepSkyStacker?<br>
-</b>Simplemente utilice el desinstalador desde la opción Agregar/Remover en el panel de control.</span></p>
+<b>Â¿CÃ³mo desinstalo el DeepSkyStacker?<br>
+</b>Simplemente utilice el desinstalador desde la opciÃ³n Agregar/Remover en el panel de control.</span></p>
 
 <script type="text/javascript">
 var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
