@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.3.0 Beta 1
+Welcome to DeepSkyStacker 6.3.0 Beta 2
 ===============================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.3.0 Beta 1
+Changes for DeepSkyStacker 6.3.0 Beta 2
 ================================
 
 1.  Bug fix: MasterDark and MasterDarkFlat files were written without the TIFF EXIF Exposure tag, and the code that
@@ -74,6 +74,21 @@ Changes for DeepSkyStacker 6.3.0 Beta 1
 15. Add support for plate-solving all images for registration and stacking using a C++ port of skyshot-solver.
 
 16: Write the final output image with plate-solved WCS information if writing as a FITS file.
+
+17. Stop star registration hanging on star-less (noise only) images.  On an image containing only noise the auto-threshold
+    search descended to 0.05%, which could be below the noise level. A large fraction of all pixels then became star
+    candidates, making registration extremely slow and producing many false stars that made Compute Offsets appear to hang.
+
+	- Estimate the image's noise sigma (MAD of adjacent-pixel differences) and
+  	  never let the auto-threshold go below max(0.05%, 3 sigma).
+	- Limit the threshold search to 30 iterations as a safety net.
+
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+18. Reject star alignments that too few distinct stars agree with.  With a reference frame containing only noise "stars",
+    triangle matching could accept a false alignment, which was then stacked with no warnings.
+
+19. Bug fix: Incorrect star matching resulting in the wrong candidate pairs being rejected.
 
 Changes for DeepSkyStacker 6.2.2
 ================================

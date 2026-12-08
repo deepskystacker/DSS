@@ -3,7 +3,7 @@
 #define DSSBETA
 
 #ifdef DSSBETA
-#define DSSBETARELEASE 1
+#define DSSBETARELEASE 2
 constexpr int DSSBETAEXPIREYEAR = 2027;
 constexpr int DSSBETAEXPIREMONTH = 03;
 #endif
