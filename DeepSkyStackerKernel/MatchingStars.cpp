@@ -1177,12 +1177,55 @@ bool CMatchingStars::ComputeCoordinateTransformation(CBilinearParameters& Biline
 	if (GetTransformationType() == TT_NONE)
 		return true;
 
+	//
+	// David Partridge, December 2026
+	//
+	// Reject a transformation that too few stars agree with.
+	//
+	// The fit starts from 8 pairs (the minimum for a bilinear transformation), then tries to add every further
+	// pair that agrees with it to within 2 pixels; the accepted pairs end up in m_vVotedPairs (excluding the
+	// locked corners). With random points (e.g. a reference frame containing only noise "stars") the search can
+	// find a false alignment in two ways:
+	//   - 8 pairs that happen to fit, but no further pair agrees with them (seen with 100 noise stars), or
+	//   - a degenerate transformation that maps many target stars onto the SAME reference star; every one of
+	//     those pairs then "agrees" (seen with 10 noise stars: 14 pairs, all using one reference star).
+	// So count distinct stars rather than pairs: the smaller of the number of different reference stars and
+	// different target stars used. A genuine match uses most of the stars (93 distinct stars for 100 stars in
+	// one test). Require 8 + max(2, n/10) distinct stars, n being the smaller number of stars in the two frames.
+	//
+	const auto IsConfirmed = [this]() -> bool
+	{
+		constexpr size_t MinimumFitPairs = 8;
+		const size_t nrStars = std::min(m_vRefStars.size(), m_vTgtStars.size());
+		const size_t requiredStars = MinimumFitPairs + std::max(size_t{ 2 }, nrStars / 10);
+
+		std::set<int> refStars;
+		std::set<int> tgtStars;
+		for (const VotingPair& pair : m_vVotedPairs)
+		{
+			if (!pair.IsCorner())
+			{
+				refStars.insert(pair.m_RefStar);
+				tgtStars.insert(pair.m_TgtStar);
+			}
+		}
+		const size_t agreeingStars = std::min(refStars.size(), tgtStars.size());
+
+		const bool confirmed = agreeingStars >= requiredStars;
+		if (!confirmed)
+			ZTRACE_RUNTIME("Transformation rejected: only %zu distinct stars agree (%zu pairs), %zu required.",
+				agreeingStars, m_vVotedPairs.size(), requiredStars);
+		return confirmed;
+	};
+
 	//AdjustSize();
 	if (m_vRefStars.size() >= 8 && m_vTgtStars.size() >= 8)
 	{
-		bool bResult = ComputeLargeTriangleTransformation(BilinearParameters);
+		bool bResult = ComputeLargeTriangleTransformation(BilinearParameters) && IsConfirmed();
 		if (!bResult)
-			bResult = ComputeMatchingTriangleTransformation(BilinearParameters);
+			bResult = ComputeMatchingTriangleTransformation(BilinearParameters) && IsConfirmed();
+		if (!bResult)
+			BilinearParameters.Clear(); // Don't leave a rejected transformation behind for the caller.
 		return bResult;
 	}
 	return false;
