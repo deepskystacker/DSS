@@ -545,28 +545,35 @@ bool CMatchingStars::ComputeCoordinatesTransformation(VOTINGPAIRVECTOR& vVotingP
 				// If one star is far from the spot - deactivate the pair
 				if (fMaxDistance > 3)
 				{
-					int lDeactivatedIndice = 0;
 					bool bOneDeactivated = false;
 
 					const double fAverage = Average(vDistances);
 					const double fSigma = Sigma(vDistances);
 
+					//
+					// vDistances holds only the non-corner pairs (ComputeDistanceBetweenStars skips the corners),
+					// whereas vTestedPairs and vAddedPairs also contain the four locked corners when "lock corners"
+					// is enabled. So vDistances[i] is NOT the distance of vTestedPairs[i]: map each distance back to
+					// the index of the tested pair it came from. Previously vAddedPairs[i] was used, which with
+					// corners present deactivated the wrong pairs (or hit a corner and deactivated nothing).
+					//
+					std::vector<size_t> testedPairOfDistance;
+					testedPairOfDistance.reserve(vDistances.size());
+					for (size_t i = 0; i < vTestedPairs.size(); i++)
+					{
+						if (!vTestedPairs[i].IsCorner())
+							testedPairOfDistance.push_back(i);
+					}
+
 					for (size_t i = 0; i < vDistances.size(); i++)
 					{
 						if (std::abs(vDistances[i] - fAverage) > 2 * fSigma)
 						{
-							lDeactivatedIndice = vAddedPairs[i];
-							if (vPairs[lDeactivatedIndice].IsCorner())
-							{
-								// Trouble here (corner no good)
-							}
-							else
-							{
-								vPairs[lDeactivatedIndice].SetActive(false);
-								if (vDistances[i] < 7)
-									vPairs[lDeactivatedIndice].SetPossible(true);
-								bOneDeactivated = true;
-							}
+							VotingPair& pair = vPairs[vAddedPairs[testedPairOfDistance[i]]];
+							pair.SetActive(false);
+							if (vDistances[i] < 7)
+								pair.SetPossible(true);
+							bOneDeactivated = true;
 						}
 					}
 
@@ -574,34 +581,17 @@ bool CMatchingStars::ComputeCoordinatesTransformation(VOTINGPAIRVECTOR& vVotingP
 					{
 						for (size_t i = 0; i < vDistances.size(); i++)
 						{
-							if (fabs(vDistances[i] - fAverage) > fSigma)
+							if (std::abs(vDistances[i] - fAverage) > fSigma)
 							{
-								lDeactivatedIndice = vAddedPairs[i];
-								if (vPairs[lDeactivatedIndice].IsCorner())
-								{
-									// Trouble here (corner no good)
-								}
-								else
-								{
-									vPairs[lDeactivatedIndice].SetActive(false);
-									bOneDeactivated = true;
-								}
+								vPairs[vAddedPairs[testedPairOfDistance[i]]].SetActive(false);
+								bOneDeactivated = true;
 							}
 						}
 					}
 
+					// maxDistanceIndex is already an index into vTestedPairs, and never a corner.
 					if (!bOneDeactivated)
-					{
-						lDeactivatedIndice = vAddedPairs[maxDistanceIndex];
-						if (vPairs[lDeactivatedIndice].IsCorner())
-						{
-							// Trouble here (corner no good)
-						}
-						else
-						{
-							vPairs[lDeactivatedIndice].SetActive(false);
-						}
-					}
+						vPairs[vAddedPairs[maxDistanceIndex]].SetActive(false);
 				}
 				else // fMaxDistance <= 3 here.
 				{

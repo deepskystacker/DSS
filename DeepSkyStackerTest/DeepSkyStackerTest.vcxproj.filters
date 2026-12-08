@@ -60,6 +60,9 @@
     <ClCompile Include="BilinearParametersTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MatchingStarsTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="WcsInfoTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

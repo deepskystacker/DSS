@@ -27,6 +27,7 @@ set(Source_Files
     "catch_amalgamated.cpp"
     "DeepSkyStackerTest.cpp"
     "DssRectTest.cpp"
+    "MatchingStarsTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
     "RegisterTest.cpp"
