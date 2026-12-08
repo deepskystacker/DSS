@@ -121,111 +121,121 @@ Copyright © 1991-1996 Silicon Graphics, Inc.</translation>
     <message>
         <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
-Copyright NASA</source>
+Copyright © NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
         <translation>Decodificación de archivos FITS con CFitsIO (versión %1)
-Copyright NASA</translation>
+Copyright © NASA</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="74"/>
         <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
-Copyright 2004-2025 Exiv2 authors</source>
-        <translation type="unfinished"></translation>
+Copyright © 2004-2025 Exiv2 authors</source>
+        <translation>Metadatos de imagen Exif, IPTC, XMP e ICC con Exiv2 - Versión 0.28.9
+Copyright © 2004-2025 autores de Exiv2</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
-Copyright Tőkés Attila</source>
+Copyright © Tőkés Attila</source>
         <translation>Soporte SMTP por parte del Cliente SMTP para Qt (C++) - Versión 2.0
-Copyright Tőkés Atila</translation>
+Copyright © Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="94"/>
+        <location filename="../About.cpp" line="86"/>
+        <source>Plate solving support by a C++ port of &quot;skyshot-solver&quot;,
+which was designed and written by Adam Jesionkiewicz.
+The C++ port was done by Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</source>
+        <translation>Soporte de resolución astrométrica (plate solving) mediante una adaptación a C++ de &quot;skyshot-solver&quot;,
+diseñado y escrito por Adam Jesionkiewicz.
+La adaptación a C++ fue realizada por Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</translation>
+    </message>
+    <message>
+        <location filename="../About.cpp" line="101"/>
         <source>Default</source>
         <translation>Idioma por defecto</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="114"/>
+        <location filename="../About.cpp" line="121"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>Versión en Español: Ricardo Contreras y su equipo del sitio</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="118"/>
+        <location filename="../About.cpp" line="125"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>Versión en Checo:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="122"/>
+        <location filename="../About.cpp" line="129"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>Versión en Italiano:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="126"/>
+        <location filename="../About.cpp" line="133"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>Versión en Catala:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="130"/>
+        <location filename="../About.cpp" line="137"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>Versión en Alemán:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="132"/>
-        <location filename="../About.cpp" line="136"/>
-        <location filename="../About.cpp" line="148"/>
-        <location filename="../About.cpp" line="152"/>
-        <location filename="../About.cpp" line="153"/>
+        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="143"/>
+        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>and</source>
         <translation>y</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="135"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>Versión Holandesa:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>Versión en chino simplificado: 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="142"/>
+        <location filename="../About.cpp" line="149"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>Versión en Chino Tradicional:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="146"/>
+        <location filename="../About.cpp" line="153"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>Versión en Portugés:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="158"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>Versión Rumana:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="156"/>
+        <location filename="../About.cpp" line="163"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>Versión en Ruso:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="160"/>
+        <location filename="../About.cpp" line="167"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>Versión Turca:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="164"/>
+        <location filename="../About.cpp" line="171"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>Versión japonesa: 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1223,53 +1233,53 @@ Ctrl+4 para alternar el modo de 4 esquinas</translation>
         <translation>Examinar...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Download</source>
         <translation>Descargar</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Seleccione la carpeta para los archivos de resolución astrométrica</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Introduzca la ruta completa de una carpeta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
         <source>The files are already present in this directory.</source>
         <translation>Los archivos ya están en esta carpeta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
         <source>Use</source>
         <translation>Usar</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>No se puede determinar el espacio libre para esta carpeta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Los archivos ocuparán %1.  Espacio libre necesario durante la instalación: %2.  Disponible: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
         <source>There is not enough free space.</source>
         <translation>No hay suficiente espacio libre.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
         <source>Connecting...</source>
         <translation>Conectando...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
         <source>Cancelling...</source>
         <translation>Cancelando...</translation>
     </message>
@@ -1277,88 +1287,88 @@ Ctrl+4 para alternar el modo de 4 esquinas</translation>
 <context>
     <name>DSS::PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <location filename="../PlateSolveDownloader.cpp" line="223"/>
         <source>Waiting for permission to create the directory...</source>
         <translation>Esperando permiso para crear la carpeta...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="205"/>
-        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <location filename="../PlateSolveDownloader.cpp" line="240"/>
+        <location filename="../PlateSolveDownloader.cpp" line="450"/>
         <source>Unable to create the directory %1</source>
         <translation>No se puede crear la carpeta %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <location filename="../PlateSolveDownloader.cpp" line="249"/>
         <source>Another download is already using this directory.</source>
         <translation>Otra descarga ya está usando esta carpeta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <location filename="../PlateSolveDownloader.cpp" line="263"/>
         <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
         <translation>%1 ya existe pero no es una copia completa de los archivos esperados. Elimínelo o elija otra carpeta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <location filename="../PlateSolveDownloader.cpp" line="307"/>
         <source>Only HTTPS downloads are allowed.</source>
         <translation>Solo se permiten descargas HTTPS.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <location filename="../PlateSolveDownloader.cpp" line="323"/>
         <source>Downloading %1</source>
         <translation>Descargando %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <location filename="../PlateSolveDownloader.cpp" line="344"/>
         <source>The server returned an unexpected range.</source>
         <translation>El servidor ha devuelto un intervalo inesperado.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <location filename="../PlateSolveDownloader.cpp" line="353"/>
         <source>The server returned HTTP status %1.</source>
         <translation>El servidor ha devuelto el estado HTTP %1.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <location filename="../PlateSolveDownloader.cpp" line="367"/>
         <source>The download is larger than expected.</source>
         <translation>La descarga es más grande de lo esperado.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <location filename="../PlateSolveDownloader.cpp" line="403"/>
         <source>Download failed: %1</source>
         <translation>La descarga ha fallado: %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <location filename="../PlateSolveDownloader.cpp" line="405"/>
         <source>The download is incomplete.</source>
         <translation>La descarga está incompleta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <location filename="../PlateSolveDownloader.cpp" line="414"/>
         <source>Verifying %1</source>
         <translation>Verificando %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <location filename="../PlateSolveDownloader.cpp" line="434"/>
         <source>The downloaded file is corrupt and has been removed. Please try again.</source>
         <translation>El archivo descargado está dañado y se ha eliminado. Inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <location filename="../PlateSolveDownloader.cpp" line="448"/>
         <source>Unable to remove %1</source>
         <translation>No se puede eliminar %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <location filename="../PlateSolveDownloader.cpp" line="462"/>
         <source>Unable to rename %1</source>
         <translation>No se puede cambiar el nombre de %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <location filename="../PlateSolveDownloader.cpp" line="480"/>
         <source>The downloaded archive does not have the expected contents.</source>
         <translation>El archivo comprimido descargado no tiene el contenido esperado.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <location filename="../PlateSolveDownloader.cpp" line="481"/>
         <source>Unpacking %1</source>
         <translation>Descomprimiendo %1</translation>
     </message>
@@ -3463,7 +3473,7 @@ Probablemente puedas obtener otra o desgarcar la versión final del sitio web.</
 <context>
     <name>PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <location filename="../PlateSolveDownloader.cpp" line="166"/>
         <source>Unable to set the permissions of %1</source>
         <translation>No se pueden establecer los permisos de %1</translation>
     </message>
@@ -3471,29 +3481,29 @@ Probablemente puedas obtener otra o desgarcar la versión final del sitio web.</
 <context>
     <name>PlateSolveElevation</name>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <location filename="../PlateSolveElevation.cpp" line="162"/>
         <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
         <translation>No tiene permiso para escribir en %1. Por seguridad, los permisos solo se cambiarán en una carpeta nueva o vacía.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <location filename="../PlateSolveElevation.cpp" line="168"/>
         <source>Permission to create %1 was not given.</source>
         <translation>No se ha concedido permiso para crear %1.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <location filename="../PlateSolveElevation.cpp" line="175"/>
         <source>Unable to change the permissions of %1.</source>
         <translation>No se pueden cambiar los permisos de %1.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <location filename="../PlateSolveElevation.cpp" line="230"/>
         <source>pkexec is not available. Please create the directory yourself with:
 %1</source>
         <translation>pkexec no está disponible. Cree la carpeta usted mismo con:
 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <location filename="../PlateSolveElevation.cpp" line="264"/>
         <source>Unable to create %1:
 %2
 

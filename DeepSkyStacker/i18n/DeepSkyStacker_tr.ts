@@ -121,111 +121,121 @@ Telif Hakkı © 1991-1996 Silicon Graphics, Inc.</translation>
     <message>
         <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
-Copyright NASA</source>
+Copyright © NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
         <translation>FITS kod çözümü CFitsIO (sürümü %1) ile
-Telif Hakkı: NASA</translation>
+Telif Hakkı © NASA</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="74"/>
         <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
-Copyright 2004-2025 Exiv2 authors</source>
-        <translation type="unfinished"></translation>
+Copyright © 2004-2025 Exiv2 authors</source>
+        <translation>Exiv2 ile Exif, IPTC, XMP ve ICC görüntü meta verileri - Sürüm 0.28.9
+Telif Hakkı © 2004-2025 Exiv2 yazarları</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
-Copyright Tőkés Attila</source>
+Copyright © Tőkés Attila</source>
         <translation>Qt (C++) için SMTP İstemcisi tarafından sağlanan SMTP desteği - Sürüm 2.0
-Telif Hakkı Tőkés Attila</translation>
+Telif Hakkı © Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="94"/>
+        <location filename="../About.cpp" line="86"/>
+        <source>Plate solving support by a C++ port of &quot;skyshot-solver&quot;,
+which was designed and written by Adam Jesionkiewicz.
+The C++ port was done by Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</source>
+        <translation>Plaka çözümleme (plate solving) desteği, Adam Jesionkiewicz tarafından
+tasarlanıp yazılan &quot;skyshot-solver&quot; yazılımının C++ uyarlaması ile sağlanır.
+C++ uyarlaması Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt; tarafından yapılmıştır</translation>
+    </message>
+    <message>
+        <location filename="../About.cpp" line="101"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="114"/>
+        <location filename="../About.cpp" line="121"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>İspanyolca Sürümü: Ricardo Contreras ve ekibi</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="118"/>
+        <location filename="../About.cpp" line="125"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>Çekçe Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="122"/>
+        <location filename="../About.cpp" line="129"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>İtalyanca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="126"/>
+        <location filename="../About.cpp" line="133"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>Katalan Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="130"/>
+        <location filename="../About.cpp" line="137"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>Almanca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="132"/>
-        <location filename="../About.cpp" line="136"/>
-        <location filename="../About.cpp" line="148"/>
-        <location filename="../About.cpp" line="152"/>
-        <location filename="../About.cpp" line="153"/>
+        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="143"/>
+        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>and</source>
         <translation>ve</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="135"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>Hollandaca Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>Basitleştirilmiş Çince sürümü: 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="142"/>
+        <location filename="../About.cpp" line="149"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>Geleneksel Çince Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="146"/>
+        <location filename="../About.cpp" line="153"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>Portekizce Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="158"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>Romen sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="156"/>
+        <location filename="../About.cpp" line="163"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>Rusça Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="160"/>
+        <location filename="../About.cpp" line="167"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>Türkçe Sürümü:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="164"/>
+        <location filename="../About.cpp" line="171"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>Japonca versiyon: 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1221,53 +1231,53 @@ veya yakınlaştırmak için fare tekerleğini kullanın
         <translation>Gözat...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Download</source>
         <translation>İndir</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Plaka çözümleme dosyaları için klasör seçin</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Lütfen bir klasörün tam yolunu girin.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
         <source>The files are already present in this directory.</source>
         <translation>Dosyalar bu klasörde zaten mevcut.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
         <source>Use</source>
         <translation>Kullan</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>Bu klasör için boş alan belirlenemiyor.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Dosyalar %1 yer kaplayacak.  Kurulum sırasında gereken boş alan: %2.  Kullanılabilir: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
         <source>There is not enough free space.</source>
         <translation>Yeterli boş alan yok.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
         <source>Connecting...</source>
         <translation>Bağlanılıyor...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
         <source>Cancelling...</source>
         <translation>İptal ediliyor...</translation>
     </message>
@@ -1275,88 +1285,88 @@ veya yakınlaştırmak için fare tekerleğini kullanın
 <context>
     <name>DSS::PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <location filename="../PlateSolveDownloader.cpp" line="223"/>
         <source>Waiting for permission to create the directory...</source>
         <translation>Klasörü oluşturma izni bekleniyor...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="205"/>
-        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <location filename="../PlateSolveDownloader.cpp" line="240"/>
+        <location filename="../PlateSolveDownloader.cpp" line="450"/>
         <source>Unable to create the directory %1</source>
         <translation>%1 klasörü oluşturulamıyor</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <location filename="../PlateSolveDownloader.cpp" line="249"/>
         <source>Another download is already using this directory.</source>
         <translation>Bu klasörü başka bir indirme işlemi zaten kullanıyor.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <location filename="../PlateSolveDownloader.cpp" line="263"/>
         <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
         <translation>%1 zaten var ancak beklenen dosyaların tam bir kopyası değil. Onu silin veya başka bir klasör seçin.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <location filename="../PlateSolveDownloader.cpp" line="307"/>
         <source>Only HTTPS downloads are allowed.</source>
         <translation>Yalnızca HTTPS üzerinden indirmeye izin verilir.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <location filename="../PlateSolveDownloader.cpp" line="323"/>
         <source>Downloading %1</source>
         <translation>%1 indiriliyor</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <location filename="../PlateSolveDownloader.cpp" line="344"/>
         <source>The server returned an unexpected range.</source>
         <translation>Sunucu beklenmeyen bir aralık döndürdü.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <location filename="../PlateSolveDownloader.cpp" line="353"/>
         <source>The server returned HTTP status %1.</source>
         <translation>Sunucu %1 HTTP durum kodunu döndürdü.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <location filename="../PlateSolveDownloader.cpp" line="367"/>
         <source>The download is larger than expected.</source>
         <translation>İndirilen veri beklenenden büyük.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <location filename="../PlateSolveDownloader.cpp" line="403"/>
         <source>Download failed: %1</source>
         <translation>İndirme başarısız: %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <location filename="../PlateSolveDownloader.cpp" line="405"/>
         <source>The download is incomplete.</source>
         <translation>İndirme tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <location filename="../PlateSolveDownloader.cpp" line="414"/>
         <source>Verifying %1</source>
         <translation>%1 doğrulanıyor</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <location filename="../PlateSolveDownloader.cpp" line="434"/>
         <source>The downloaded file is corrupt and has been removed. Please try again.</source>
         <translation>İndirilen dosya bozuk olduğu için silindi. Lütfen tekrar deneyin.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <location filename="../PlateSolveDownloader.cpp" line="448"/>
         <source>Unable to remove %1</source>
         <translation>%1 silinemiyor</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <location filename="../PlateSolveDownloader.cpp" line="462"/>
         <source>Unable to rename %1</source>
         <translation>%1 yeniden adlandırılamıyor</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <location filename="../PlateSolveDownloader.cpp" line="480"/>
         <source>The downloaded archive does not have the expected contents.</source>
         <translation>İndirilen arşivin içeriği beklendiği gibi değil.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <location filename="../PlateSolveDownloader.cpp" line="481"/>
         <source>Unpacking %1</source>
         <translation>%1 açılıyor</translation>
     </message>
@@ -3454,7 +3464,7 @@ Muhtemelen başka bir tane alabilir veya son sürümü web sitesinden indirebili
 <context>
     <name>PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <location filename="../PlateSolveDownloader.cpp" line="166"/>
         <source>Unable to set the permissions of %1</source>
         <translation>%1 için izinler ayarlanamıyor</translation>
     </message>
@@ -3462,29 +3472,29 @@ Muhtemelen başka bir tane alabilir veya son sürümü web sitesinden indirebili
 <context>
     <name>PlateSolveElevation</name>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <location filename="../PlateSolveElevation.cpp" line="162"/>
         <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
         <translation>%1 konumuna yazma izniniz yok. Güvenlik nedeniyle izinler yalnızca yeni veya boş bir klasör için değiştirilir.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <location filename="../PlateSolveElevation.cpp" line="168"/>
         <source>Permission to create %1 was not given.</source>
         <translation>%1 oluşturma izni verilmedi.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <location filename="../PlateSolveElevation.cpp" line="175"/>
         <source>Unable to change the permissions of %1.</source>
         <translation>%1 için izinler değiştirilemiyor.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <location filename="../PlateSolveElevation.cpp" line="230"/>
         <source>pkexec is not available. Please create the directory yourself with:
 %1</source>
         <translation>pkexec kullanılamıyor. Lütfen klasörü şu komutla kendiniz oluşturun:
 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <location filename="../PlateSolveElevation.cpp" line="264"/>
         <source>Unable to create %1:
 %2
 

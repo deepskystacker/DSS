@@ -121,111 +121,121 @@ Copyright © 1991-1996 Silicon Graphics, Inc.</translation>
     <message>
         <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
-Copyright NASA</source>
+Copyright © NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
         <translation>Decodare FITS de CFitsIO (versiune %1)
-Copyright NASA</translation>
+Copyright © NASA</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="74"/>
         <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
-Copyright 2004-2025 Exiv2 authors</source>
-        <translation type="unfinished"></translation>
+Copyright © 2004-2025 Exiv2 authors</source>
+        <translation>Metadate de imagine Exif, IPTC, XMP și ICC de Exiv2 - Versiunea 0.28.9
+Drepturi de autor © 2004-2025 autorii Exiv2</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
-Copyright Tőkés Attila</source>
+Copyright © Tőkés Attila</source>
         <translation>Suport SMTP de către clientul SMTP pentru Qt (C++) - Versiunea 2.0
-Drepturi de autor Tőkés Attila</translation>
+Drepturi de autor © Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="94"/>
+        <location filename="../About.cpp" line="86"/>
+        <source>Plate solving support by a C++ port of &quot;skyshot-solver&quot;,
+which was designed and written by Adam Jesionkiewicz.
+The C++ port was done by Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</source>
+        <translation>Suport pentru rezolvarea astrometrică (plate solving) printr-un port C++ al &quot;skyshot-solver&quot;,
+proiectat și scris de Adam Jesionkiewicz.
+Portul C++ a fost realizat de Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</translation>
+    </message>
+    <message>
+        <location filename="../About.cpp" line="101"/>
         <source>Default</source>
         <translation>Implicit</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="114"/>
+        <location filename="../About.cpp" line="121"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>Versiune spaniolă: Ricardo Contreras și echipa</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="118"/>
+        <location filename="../About.cpp" line="125"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>Versiune cehă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="122"/>
+        <location filename="../About.cpp" line="129"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>Versiune italiană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="126"/>
+        <location filename="../About.cpp" line="133"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>Versiune catalană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="130"/>
+        <location filename="../About.cpp" line="137"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>Versiune germană:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="132"/>
-        <location filename="../About.cpp" line="136"/>
-        <location filename="../About.cpp" line="148"/>
-        <location filename="../About.cpp" line="152"/>
-        <location filename="../About.cpp" line="153"/>
+        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="143"/>
+        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>and</source>
         <translation>și</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="135"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>Versiune olandeză:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>Versiunea chineză simplificată: 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="142"/>
+        <location filename="../About.cpp" line="149"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>Versiunea Chineză Tradițională:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="146"/>
+        <location filename="../About.cpp" line="153"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>Versiunea portugheză:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="158"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>&quot;Versiunea română:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="156"/>
+        <location filename="../About.cpp" line="163"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>Versiunea rusă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="160"/>
+        <location filename="../About.cpp" line="167"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>Versiunea Turcă:</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="164"/>
+        <location filename="../About.cpp" line="171"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>Versiunea japoneză: 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1226,53 +1236,53 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
         <translation>Răsfoire...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Selectați directorul pentru fișierele de rezolvare astrometrică</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Introduceți calea completă a unui director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
         <source>The files are already present in this directory.</source>
         <translation>Fișierele există deja în acest director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
         <source>Use</source>
         <translation>Utilizează</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>Nu se poate determina spațiul liber pentru acest director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Fișierele vor ocupa %1.  Spațiu liber necesar în timpul instalării: %2.  Disponibil: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
         <source>There is not enough free space.</source>
         <translation>Nu există suficient spațiu liber.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
         <source>Connecting...</source>
         <translation>Se conectează...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
         <source>Cancelling...</source>
         <translation>Se anulează...</translation>
     </message>
@@ -1280,88 +1290,88 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
 <context>
     <name>DSS::PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <location filename="../PlateSolveDownloader.cpp" line="223"/>
         <source>Waiting for permission to create the directory...</source>
         <translation>Se așteaptă permisiunea de a crea directorul...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="205"/>
-        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <location filename="../PlateSolveDownloader.cpp" line="240"/>
+        <location filename="../PlateSolveDownloader.cpp" line="450"/>
         <source>Unable to create the directory %1</source>
         <translation>Nu se poate crea directorul %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <location filename="../PlateSolveDownloader.cpp" line="249"/>
         <source>Another download is already using this directory.</source>
         <translation>O altă descărcare folosește deja acest director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <location filename="../PlateSolveDownloader.cpp" line="263"/>
         <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
         <translation>%1 există deja, dar nu este o copie completă a fișierelor așteptate. Ștergeți-l sau alegeți alt director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <location filename="../PlateSolveDownloader.cpp" line="307"/>
         <source>Only HTTPS downloads are allowed.</source>
         <translation>Sunt permise numai descărcările HTTPS.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <location filename="../PlateSolveDownloader.cpp" line="323"/>
         <source>Downloading %1</source>
         <translation>Se descarcă %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <location filename="../PlateSolveDownloader.cpp" line="344"/>
         <source>The server returned an unexpected range.</source>
         <translation>Serverul a returnat un interval neașteptat.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <location filename="../PlateSolveDownloader.cpp" line="353"/>
         <source>The server returned HTTP status %1.</source>
         <translation>Serverul a returnat starea HTTP %1.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <location filename="../PlateSolveDownloader.cpp" line="367"/>
         <source>The download is larger than expected.</source>
         <translation>Descărcarea este mai mare decât se aștepta.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <location filename="../PlateSolveDownloader.cpp" line="403"/>
         <source>Download failed: %1</source>
         <translation>Descărcarea a eșuat: %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <location filename="../PlateSolveDownloader.cpp" line="405"/>
         <source>The download is incomplete.</source>
         <translation>Descărcarea este incompletă.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <location filename="../PlateSolveDownloader.cpp" line="414"/>
         <source>Verifying %1</source>
         <translation>Se verifică %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <location filename="../PlateSolveDownloader.cpp" line="434"/>
         <source>The downloaded file is corrupt and has been removed. Please try again.</source>
         <translation>Fișierul descărcat este deteriorat și a fost șters. Încercați din nou.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <location filename="../PlateSolveDownloader.cpp" line="448"/>
         <source>Unable to remove %1</source>
         <translation>Nu se poate șterge %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <location filename="../PlateSolveDownloader.cpp" line="462"/>
         <source>Unable to rename %1</source>
         <translation>Nu se poate redenumi %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <location filename="../PlateSolveDownloader.cpp" line="480"/>
         <source>The downloaded archive does not have the expected contents.</source>
         <translation>Arhiva descărcată nu are conținutul așteptat.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <location filename="../PlateSolveDownloader.cpp" line="481"/>
         <source>Unpacking %1</source>
         <translation>Se dezarhivează %1</translation>
     </message>
@@ -3471,7 +3481,7 @@ Probabil că puteți obține alta sau puteți descărca versiunea finală de pe 
 <context>
     <name>PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <location filename="../PlateSolveDownloader.cpp" line="166"/>
         <source>Unable to set the permissions of %1</source>
         <translation>Nu se pot stabili permisiunile pentru %1</translation>
     </message>
@@ -3479,29 +3489,29 @@ Probabil că puteți obține alta sau puteți descărca versiunea finală de pe 
 <context>
     <name>PlateSolveElevation</name>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <location filename="../PlateSolveElevation.cpp" line="162"/>
         <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
         <translation>Nu aveți permisiunea de a scrie în %1. Din motive de siguranță, permisiunile vor fi modificate numai pentru un director nou sau gol.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <location filename="../PlateSolveElevation.cpp" line="168"/>
         <source>Permission to create %1 was not given.</source>
         <translation>Permisiunea de a crea %1 nu a fost acordată.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <location filename="../PlateSolveElevation.cpp" line="175"/>
         <source>Unable to change the permissions of %1.</source>
         <translation>Nu se pot modifica permisiunile pentru %1.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <location filename="../PlateSolveElevation.cpp" line="230"/>
         <source>pkexec is not available. Please create the directory yourself with:
 %1</source>
         <translation>pkexec nu este disponibil. Creați singur directorul cu:
 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <location filename="../PlateSolveElevation.cpp" line="264"/>
         <source>Unable to create %1:
 %2
 

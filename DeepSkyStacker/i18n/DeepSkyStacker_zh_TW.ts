@@ -123,111 +123,121 @@ Copyright © 1991-1996 Silicon Graphics, Inc.</source>
     <message>
         <location filename="../About.cpp" line="67"/>
         <source>FITS decoding by CFitsIO (version %1)
-Copyright NASA</source>
+Copyright © NASA</source>
         <comment>IDS_ABOUT_FITS</comment>
         <translation>透過 CFitsIO 進行 FITS 解碼（版本 %1）
-版權所有美國宇航局</translation>
+版權所有 © NASA</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="74"/>
         <source>Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9
-Copyright 2004-2025 Exiv2 authors</source>
-        <translation type="unfinished"></translation>
+Copyright © 2004-2025 Exiv2 authors</source>
+        <translation>Exif、IPTC、XMP 與 ICC 影像中繼資料由 Exiv2 提供 - 版本 0.28.9
+版權所有 © 2004-2025 Exiv2 作者</translation>
     </message>
     <message>
         <location filename="../About.cpp" line="80"/>
         <source>SMTP support by SMTP Client for Qt (C++) - Version 2.0
-Copyright Tőkés Attila</source>
+Copyright © Tőkés Attila</source>
         <translation>SMTP Client for Qt (C++) 提供的 SMTP 支援 - 版本 2.0
-版權所有 Tőkés Attila</translation>
+版權所有 © Tőkés Attila</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="94"/>
+        <location filename="../About.cpp" line="86"/>
+        <source>Plate solving support by a C++ port of &quot;skyshot-solver&quot;,
+which was designed and written by Adam Jesionkiewicz.
+The C++ port was done by Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt;</source>
+        <translation>星圖解析（Plate Solving）支援由 &quot;skyshot-solver&quot; 的 C++ 移植版提供，
+該程式由 Adam Jesionkiewicz 設計與撰寫。
+C++ 移植由 Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;gt; 完成</translation>
+    </message>
+    <message>
+        <location filename="../About.cpp" line="101"/>
         <source>Default</source>
         <translation>預設</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="114"/>
+        <location filename="../About.cpp" line="121"/>
         <source>Spanish version: Ricardo Contreras and the team from</source>
         <comment>IDS_ABOUT_LANG_SPANISH</comment>
         <translation>西班牙語版本：里卡多·孔特雷拉斯 (Ricardo Contreras) 和他的團隊</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="118"/>
+        <location filename="../About.cpp" line="125"/>
         <source>Czech version:</source>
         <comment>IDS_ABOUT_LANG_CZECH</comment>
         <translation>捷克語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="122"/>
+        <location filename="../About.cpp" line="129"/>
         <source>Italian version:</source>
         <comment>IDS_ABOUT_LANG_ITALIAN</comment>
         <translation>義大利文版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="126"/>
+        <location filename="../About.cpp" line="133"/>
         <source>Catalan version:</source>
         <comment>IDS_ABOUT_LANG_CATALAN</comment>
         <translation>加泰隆尼亞語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="130"/>
+        <location filename="../About.cpp" line="137"/>
         <source>German version:</source>
         <comment>IDS_ABOUT_LANG_GERMAN</comment>
         <translation>德文版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="132"/>
-        <location filename="../About.cpp" line="136"/>
-        <location filename="../About.cpp" line="148"/>
-        <location filename="../About.cpp" line="152"/>
-        <location filename="../About.cpp" line="153"/>
+        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="143"/>
+        <location filename="../About.cpp" line="155"/>
+        <location filename="../About.cpp" line="159"/>
+        <location filename="../About.cpp" line="160"/>
         <source>and</source>
         <translation>以及</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="135"/>
+        <location filename="../About.cpp" line="142"/>
         <source>Dutch version:</source>
         <comment>IDS_ABOUT_LANG_DUTCH</comment>
         <translation>荷蘭語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="139"/>
+        <location filename="../About.cpp" line="146"/>
         <source>Simplified Chinese version: 张博 (Zhang Bo)&lt;br&gt;</source>
         <translation>簡體中文版： 张博 (Zhang Bo)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="142"/>
+        <location filename="../About.cpp" line="149"/>
         <source>Traditional Chinese version:</source>
         <comment>IDS_ABOUT_LANG_CHINESET</comment>
         <translation>繁体中文版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="146"/>
+        <location filename="../About.cpp" line="153"/>
         <source>Portuguese version:</source>
         <comment>IDS_ABOUT_LANG_PORTUGUESE</comment>
         <translation>葡萄牙語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="151"/>
+        <location filename="../About.cpp" line="158"/>
         <source>Romanian version:</source>
         <comment>IDS_ABOUT_LANG_ROMANIAN</comment>
         <translation>羅馬尼亞語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="156"/>
+        <location filename="../About.cpp" line="163"/>
         <source>Russian version:</source>
         <comment>IDS_ABOUT_LANG_RUSSIAN</comment>
         <translation>俄文版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="160"/>
+        <location filename="../About.cpp" line="167"/>
         <source>Turkish version:</source>
         <comment>IDS_ABOUT_LANG_TURKISH</comment>
         <translation>土耳其語版本：</translation>
     </message>
     <message>
-        <location filename="../About.cpp" line="164"/>
+        <location filename="../About.cpp" line="171"/>
         <source>Japanese version: 三浦 修 (Miura Shu)&lt;br&gt;</source>
         <translation>日文版： 三浦 修 (Miura Shu)&lt;br&gt;</translation>
     </message>
@@ -1217,53 +1227,53 @@ Ctrl+4 切換四角模式</translation>
         <translation>瀏覽...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="13"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="76"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Download</source>
         <translation>下載</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="47"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
         <source>Select the directory for the plate solving files</source>
         <translation>選擇天體測量解析檔案的檔案夾</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="63"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
         <source>Please enter the full path of a directory.</source>
         <translation>請輸入檔案夾的完整路徑。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="70"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
         <source>The files are already present in this directory.</source>
         <translation>此檔案夾中已有這些檔案。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="71"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
         <source>Use</source>
         <translation>使用</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="83"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>無法判斷此檔案夾的可用空間。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="89"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>檔案將佔用 %1。安裝過程中所需的可用空間：%2。目前可用：%3。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="95"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
         <source>There is not enough free space.</source>
         <translation>可用空間不足。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="139"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
         <source>Connecting...</source>
         <translation>連線中...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="185"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
         <source>Cancelling...</source>
         <translation>取消中...</translation>
     </message>
@@ -1271,88 +1281,88 @@ Ctrl+4 切換四角模式</translation>
 <context>
     <name>DSS::PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="188"/>
+        <location filename="../PlateSolveDownloader.cpp" line="223"/>
         <source>Waiting for permission to create the directory...</source>
         <translation>正在等待建立檔案夾的權限...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="205"/>
-        <location filename="../PlateSolveDownloader.cpp" line="415"/>
+        <location filename="../PlateSolveDownloader.cpp" line="240"/>
+        <location filename="../PlateSolveDownloader.cpp" line="450"/>
         <source>Unable to create the directory %1</source>
         <translation>無法建立檔案夾 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="214"/>
+        <location filename="../PlateSolveDownloader.cpp" line="249"/>
         <source>Another download is already using this directory.</source>
         <translation>另一個下載工作正在使用此檔案夾。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="228"/>
+        <location filename="../PlateSolveDownloader.cpp" line="263"/>
         <source>%1 already exists but is not a complete copy of the expected files. Remove it or choose another directory.</source>
         <translation>%1 已存在，但不是所需檔案的完整副本。請將其刪除或選擇其他檔案夾。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="272"/>
+        <location filename="../PlateSolveDownloader.cpp" line="307"/>
         <source>Only HTTPS downloads are allowed.</source>
         <translation>僅允許透過 HTTPS 下載。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="288"/>
+        <location filename="../PlateSolveDownloader.cpp" line="323"/>
         <source>Downloading %1</source>
         <translation>下載中 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="309"/>
+        <location filename="../PlateSolveDownloader.cpp" line="344"/>
         <source>The server returned an unexpected range.</source>
         <translation>伺服器傳回了非預期的資料範圍。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="318"/>
+        <location filename="../PlateSolveDownloader.cpp" line="353"/>
         <source>The server returned HTTP status %1.</source>
         <translation>伺服器傳回了 HTTP 狀態碼 %1。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="332"/>
+        <location filename="../PlateSolveDownloader.cpp" line="367"/>
         <source>The download is larger than expected.</source>
         <translation>下載的資料超過預期大小。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="368"/>
+        <location filename="../PlateSolveDownloader.cpp" line="403"/>
         <source>Download failed: %1</source>
         <translation>下載失敗：%1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="370"/>
+        <location filename="../PlateSolveDownloader.cpp" line="405"/>
         <source>The download is incomplete.</source>
         <translation>下載不完整。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="379"/>
+        <location filename="../PlateSolveDownloader.cpp" line="414"/>
         <source>Verifying %1</source>
         <translation>驗證中 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="399"/>
+        <location filename="../PlateSolveDownloader.cpp" line="434"/>
         <source>The downloaded file is corrupt and has been removed. Please try again.</source>
         <translation>下載的檔案已損毀，現已刪除。請再試一次。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="413"/>
+        <location filename="../PlateSolveDownloader.cpp" line="448"/>
         <source>Unable to remove %1</source>
         <translation>無法刪除 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="427"/>
+        <location filename="../PlateSolveDownloader.cpp" line="462"/>
         <source>Unable to rename %1</source>
         <translation>無法重新命名 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="445"/>
+        <location filename="../PlateSolveDownloader.cpp" line="480"/>
         <source>The downloaded archive does not have the expected contents.</source>
         <translation>下載的壓縮檔內容與預期不符。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="446"/>
+        <location filename="../PlateSolveDownloader.cpp" line="481"/>
         <source>Unpacking %1</source>
         <translation>解壓縮中 %1</translation>
     </message>
@@ -3444,7 +3454,7 @@ You can probably get another one or download the final release from the web site
 <context>
     <name>PlateSolveDownloader</name>
     <message>
-        <location filename="../PlateSolveDownloader.cpp" line="131"/>
+        <location filename="../PlateSolveDownloader.cpp" line="166"/>
         <source>Unable to set the permissions of %1</source>
         <translation>無法設定 %1 的權限</translation>
     </message>
@@ -3452,29 +3462,29 @@ You can probably get another one or download the final release from the web site
 <context>
     <name>PlateSolveElevation</name>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="126"/>
+        <location filename="../PlateSolveElevation.cpp" line="162"/>
         <source>You don&apos;t have permission to write to %1. For safety, permissions will only be changed for a new or empty directory.</source>
         <translation>您沒有寫入 %1 的權限。為安全起見，僅會變更新建或空白檔案夾的權限。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="132"/>
+        <location filename="../PlateSolveElevation.cpp" line="168"/>
         <source>Permission to create %1 was not given.</source>
         <translation>未取得建立 %1 的權限。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="139"/>
+        <location filename="../PlateSolveElevation.cpp" line="175"/>
         <source>Unable to change the permissions of %1.</source>
         <translation>無法變更 %1 的權限。</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="194"/>
+        <location filename="../PlateSolveElevation.cpp" line="230"/>
         <source>pkexec is not available. Please create the directory yourself with:
 %1</source>
         <translation>pkexec 無法使用。請使用以下指令自行建立檔案夾：
 %1</translation>
     </message>
     <message>
-        <location filename="../PlateSolveElevation.cpp" line="220"/>
+        <location filename="../PlateSolveElevation.cpp" line="264"/>
         <source>Unable to create %1:
 %2
 

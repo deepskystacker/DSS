@@ -64,23 +64,30 @@ namespace DSS
         strText = QString("<a href=\"%1\">%1</a><br><br>").arg("http://www.simplesystems.org/libtiff/");
         strHTML += strText;
 
-        strText = tr("FITS decoding by CFitsIO (version %1)\nCopyright NASA",
+        strText = tr("FITS decoding by CFitsIO (version %1)\nCopyright © NASA",
             "IDS_ABOUT_FITS").arg(xstr(CFITSIO_VERSION));
         strText = strText.replace("\n", "<br>");
         strHTML += strText + "<br>";
         strText = QString("<a href=\"%1\">%1</a><br><br>").arg("http://heasarc.gsfc.nasa.gov/docs/software/fitsio/fitsio.html");
         strHTML += strText;
 
-        strText = tr("Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9\nCopyright 2004-2025 Exiv2 authors");
+        strText = tr("Exif, IPTC, XMP and ICC image metadata by Exiv2 - Version 0.28.9\nCopyright © 2004-2025 Exiv2 authors");
         strText = strText.replace("\n", "<br>");
         strHTML += strText + "<br>";
         strText = QString("<a href=\"%1\">%1</a><br><br>").arg("https://github.com/Exiv2/exiv2");
         strHTML += strText;
 
-        strText = tr("SMTP support by SMTP Client for Qt (C++) - Version 2.0\nCopyright Tőkés Attila");
+        strText = tr("SMTP support by SMTP Client for Qt (C++) - Version 2.0\nCopyright © Tőkés Attila");
         strText = strText.replace("\n", "<br>");
         strHTML += strText + "<br>";
-        strText = QString("<a href=\"%1\">%1</a><br>").arg("https://github.com/bluetiger9/SmtpClient-for-Qt");
+        strText = QString("<a href=\"%1\">%1</a><br><br>").arg("https://github.com/bluetiger9/SmtpClient-for-Qt");
+        strHTML += strText;
+
+        strText = tr("Plate solving support by a C++ port of \"skyshot-solver\",\nwhich was designed and written by Adam Jesionkiewicz.\n"
+            "The C++ port was done by Claude Sonnet 5.5 &lt;noreply@anthropic.com&gt;");
+        strText = strText.replace("\n", "<br>");
+        strHTML += strText + "<br>";
+        strText = QString("<a href=\"%1\">%1</a><br>").arg("https://github.com/ashtree74/skyshot-solver");
         strHTML += strText;
 
         ui->setupUi(this);
