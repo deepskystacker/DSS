@@ -233,16 +233,41 @@ namespace DSS
 		QThreadPool pool;
 		pool.setMaxThreadCount(1);
 
+		// Nothing may escape the worker unreported: an exception rethrown here
+		// would go into the event loop of whatever called us.  So we catch it
+		// there, and tell the user once the dialog has gone.
+		QString error;
+
 		QFuture<void> future = QtConcurrent::run(&pool,
-			[work = std::move(work), hooks = std::move(hooks)](QPromise<void>& promise)
+			[work = std::move(work), hooks = std::move(hooks), &error](QPromise<void>& promise)
 			{
-				ProgressBars progress{ promise, hooks };
-				work(&progress);
+				try
+				{
+					ProgressBars progress{ promise, hooks };
+					work(&progress);
+				}
+				catch (const std::exception& e)
+				{
+					error = QString::fromUtf8(e.what());
+					if (error.isEmpty())
+						error = QCoreApplication::translate("DSS::ProgressDlg", "Unknown error");
+				}
+				catch (...)
+				{
+					error = QCoreApplication::translate("DSS::ProgressDlg", "Unknown error");
+				}
 			});
 
 		dlg.setFuture(future);
 		dlg.exec();				// Closes itself when the worker has finished
-		future.waitForFinished();	// Rethrows anything the worker threw
+		future.waitForFinished();	// (The worker has caught what it threw)
+
+		if (!error.isEmpty())
+		{
+			QMessageBox::critical(parent, QCoreApplication::translate("DSS::ProgressDlg", "Error"),
+				QCoreApplication::translate("DSS::ProgressDlg", "The operation failed: %1").arg(error));
+			return false;
+		}
 
 		return !dlg.isCanceled();
 	}

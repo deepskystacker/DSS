@@ -124,9 +124,9 @@ namespace DSS
 	// out through captured variables (it has finished when we return), and
 	// do the GUI updates afterwards - or use runOnGuiThread().
 	//
-	// Exceptions from the work are rethrown here.
+	// An exception from the work is reported to the user in a message box.
 	//
-	// Returns false if the user cancelled.
+	// Returns false if the user cancelled or the work failed.
 	//
 	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work);
 
