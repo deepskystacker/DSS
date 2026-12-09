@@ -66,7 +66,10 @@ namespace DSS
 		QObject::connect(&watcher_, &QFutureWatcher<void>::progressValueChanged, &owner_,
 			[this](int value)
 			{
-				emit owner_.progress(text_, value, watcher_.progressMaximum());
+				// Without a range there is no bar to show (a maximum of 0 would
+				// make it a busy indicator, and Qt reports the initial state).
+				if (watcher_.progressMaximum() > watcher_.progressMinimum())
+					emit owner_.progress(text_, value, watcher_.progressMaximum());
 			});
 		QObject::connect(&watcher_, &QFutureWatcher<void>::progressRangeChanged, &owner_,
 			[this](int minimum, int maximum)
