@@ -36,68 +36,75 @@
 ****************************************************************************/
 // ProgressDlg.h : Defines the NEW DSS Progress Dialog class
 //
+#include <memory>
+#include <QDialog>
 #include "DSSProgress.h"
-#include "ui_ProgressDlg.h"
 
 namespace DSS
 {
+	namespace Ui {
+		class OldProgressDlg;
+	}
 
-	class ProgressDlg final : public QDialog, public ProgressBase, public Ui::ProgressDlg
+	//
+	// The GUI progress dialog, driven by QFuture progress via ProgressBase
+	// (see DSSProgress.h).  It uses the same form as OldProgressDlg.
+	//
+	//   auto future = QtConcurrent::run([](QPromise<void>& promise)
+	//   {
+	//       promise.setProgressRange(0, nSteps);
+	//       for (int i = 0; i < nSteps && !promise.isCanceled(); ++i)
+	//       {
+	//           doStep(i);
+	//           promise.setProgressValueAndText(i + 1, "Doing step...");
+	//       }
+	//   });
+	//   ProgressDlg dlg{ parent };
+	//   dlg.setFuture(future);
+	//   dlg.exec();	// Returns when the future finishes
+	//
+	// exec() returns QDialog::Accepted if the work ran to completion and
+	// QDialog::Rejected if it was cancelled, after the worker has returned.
+	//
+	class ProgressDlg final : public QDialog, public ProgressBase
 	{
 		Q_OBJECT
 
-	using Inherited = ProgressBase;
-
-	private:
-		bool cancelInProgress;
-
 	public:
-		ProgressDlg(QWidget* parent = nullptr);
+		explicit ProgressDlg(QWidget* parent = nullptr);
 		~ProgressDlg() override;
 
-		void enableCancel(bool value = true)
-		{
-			cancelButton->setEnabled(value);
-		}
-
-		virtual bool isCanceled() const override;
-
-		void showProgress();
-		void hideProgress();
-
 	protected:
-		void closeEvent(QCloseEvent* bar) override;
-		void retainHiddenWidgetSize(QWidget* widget);
-
-		//
-		// Slots
-		//
-	public slots:
-
-		//
-		// These twelve mfs implement the public interface defined in DSS::ProgressBase
-		// They are defined as slots in the base class.    Any long running operation
-		// should be invoked using QtConcurrent::run() so that the GUI remains responsive,
-		// and a QFutureWatcher should used to monitor progress and update the progress bars.
-		//
-		virtual void setMode(ProgressMode mode) override;
-		virtual void setTitleText(const QString& title) override;
-		virtual void setTopText(QString& text) override;
-		virtual void setPartialMinimum(int minimum) override;
-		virtual void setPartialMaximum(int maximum) override;
-		virtual void setPartialRange(int minimum, int maximum) override;
-		virtual void setPartialValue(int value) override;
-		virtual void setTotalMinimum(int minimum) override;
-		virtual void setTotalMaximum(int maximum) override;
-		virtual void setTotalRange(int minimum, int maximum) override;
-		virtual void setTotalValue(int value) override;
-		virtual void setBottomText(QString& text) override;
+		void showEvent(QShowEvent* event) override;
+		void closeEvent(QCloseEvent* event) override;
+		void done(int result) override;
 
 		// ProgressBase
-		virtual void applyProcessorsUsed(int nCount) override;
+		void applyTitleText(const QString& title) override;
+		void applyCancelEnabled(bool enabled) override;
+		void applyMainRange(int minimum, int maximum) override;
+		void applyMainValue(int value) override;
+		void applyMainText(const QString& text) override;
+		void applyDetailRange(int minimum, int maximum) override;
+		void applyDetailValue(int value) override;
+		void applyDetailText(const QString& text) override;
+		void applyDetailVisible(bool visible) override;
+		void applyTimeRemaining(const QString& text) override;
+		void applyProcessorsUsed(int count) override;
+		void progressFinished(bool canceled) override;
+
+	public slots:
+		// Escape and the close button ask for confirmation instead of closing.
+		void reject() override;
 
 	private slots:
 		void cancelPressed();
 
+	private:
+		std::unique_ptr<Ui::OldProgressDlg> ui;
+		bool subDialogsDisabled_{ false };
+
+		void enableSubDialogs();
+		static void retainHiddenWidgetSize(QWidget& widget);
 	};
 }

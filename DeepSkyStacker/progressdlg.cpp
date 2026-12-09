@@ -37,252 +37,161 @@
 //
 #include "pch.h"
 #include "progressdlg.h"
+#include "ui/ui_OldProgressDlg.h"
 #include "DeepSkyStacker.h"
+#include "Multitask.h"
 
-using namespace DSS;
-
-/*!
-  Constructs a progress dialog.
-
-  Default settings:
-  \list
-  \li The top and bottom label texts are empty.
-  \li The cancel button text is (translated) "Cancel".
-  \li partialMinimum is 0
-  \li partialMaximum is 100
-  \li totalMinimum is 0
-  \li totalMaximum is 100
-  \endlist
-
-  The \a parent argument is dialog's parent widget.
-
-  The \a mode argument is the progress mode. It can be either \c ProgressMode::Single, or
-  \c ProgressMode::Dual. The default is \c ProgressMode::Dual.  If \c ProgressMode::Single is
-  specified, the first (partial) progress bar is hidden, and the second (total) progress bar is shown.
-
-  The \a enableCancel argument specifies whether the cancel button is enabled or not.
-  The default is \c true, which means the cancel button is enabled.
-
-  \sa setTopText(), setBottomText(),
-  setPartialMinimum(), setPartialMaximum(), setPartialRange(), setPartialValue(),
-  setTotalMinimum() and setTotalMaximum(), setTotalRange(), setTotalValue()
-*/
-ProgressDlg::ProgressDlg(QWidget* parent) :
-	QDialog{ parent },
-	ProgressBase{ }
+namespace DSS
 {
-	setupUi(this);
-
-	// Don't mess with the size of our hidden widgets
-	retainHiddenWidgetSize(topLabel);
-	retainHiddenWidgetSize(bottomLabel);
-	retainHiddenWidgetSize(partialProgress);
-	retainHiddenWidgetSize(totalProgress);
-
-	connect(cancelButton, &QPushButton::clicked, this, &ProgressDlg::cancelPressed);
-}
-
-ProgressDlg::~ProgressDlg()
-{
-	hideProgress();
-}
-
-//
-// Slots
-//
-void ProgressDlg::applyProcessorsUsed(int number)
-{
-	processors->setText(tr("%n Processor(s) Used", nullptr, number));
-}
-
-void ProgressDlg::setMode(ProgressMode mode)
-{
-	//
-	// Hide the partial text and progress bar if we are in single mode
-	//
-	if (mode == ProgressMode::Single)
+	ProgressDlg::ProgressDlg(QWidget* parent) :
+		QDialog{ parent },
+		ProgressBase{},
+		ui{ std::make_unique<Ui::OldProgressDlg>() }
 	{
-		topLabel->setVisible(false);
-		partialProgress->setVisible(false);
+		ui->setupUi(this);
+		setModal(true);
+		// The only way out is the cancel button (which asks first).
+		setWindowFlags(windowFlags() & ~(Qt::WindowContextHelpButtonHint | Qt::WindowCloseButtonHint));
+
+		// Stop the layout jumping about as the second bar comes and goes.
+		retainHiddenWidgetSize(*ui->ProcessText1);
+		retainHiddenWidgetSize(*ui->ProcessText2);
+		retainHiddenWidgetSize(*ui->ProgressBar1);
+		retainHiddenWidgetSize(*ui->ProgressBar2);
+		applyDetailVisible(false);
+
+		connect(ui->StopButton, &QPushButton::clicked, this, &ProgressDlg::cancelPressed);
 	}
-	else
-	{
-		topLabel->setVisible(true);
-		partialProgress->setVisible(true);
 
+	ProgressDlg::~ProgressDlg()
+	{
+		// Don't leave the main window's sub dialogs disabled if we die early.
+		enableSubDialogs();
 	}
-}
 
-void ProgressDlg::setTitleText(const QString& title)
-{
-	setWindowTitle(title);
-}
-
-void ProgressDlg::setTopText(QString& text)
-{
-	topLabel->setText(text);
-}
-
-void ProgressDlg::setPartialMinimum(int minimum)
-{
-	partialMinimum = minimum;
-	partialProgress->setMinimum(minimum);
-}
-
-void ProgressDlg::setPartialMaximum(int maximum)
-{
-	partialMaximum = maximum;
-	partialProgress->setMaximum(maximum);
-}
-
-void ProgressDlg::setPartialRange(int minimum, int maximum)
-{
-	partialMinimum = minimum; partialMaximum = maximum;
-	partialProgress->setRange(minimum, maximum);
-}
-
-void ProgressDlg::setPartialValue(int value)
-{
-	partialValue = value;
-	partialProgress->setValue(value);
-}
-
-void ProgressDlg::setTotalMinimum(int minimum)
-{
-	totalMinimum = minimum;
-	totalProgress->setMinimum(minimum);
-}
-
-void ProgressDlg::setTotalMaximum(int maximum)
-{
-	totalMaximum = maximum;
-	totalProgress->setMaximum(maximum);
-}
-
-void ProgressDlg::setTotalRange(int minimum, int maximum)
-{
-	totalMinimum = minimum; totalMaximum = maximum;
-	totalProgress->setRange(minimum, maximum);
-}
-
-void ProgressDlg::setTotalValue(int value)
-{
-	totalProgress->setValue(value);
-
-	//
-	// Guesstimate time remaining
-	//
-	ZASSERT(value > 0);
-	std::uint32_t remainingTime = static_cast<std::uint32_t>(static_cast<double>(timer.elapsed()) / static_cast<double>(value - 1) * static_cast<double>(totalMaximum - value + 1));
-	if (value > totalMaximum)	// If OpemMP tasks are not multiple of processors, this gets too large!
-		remainingTime = 0;
-	else
-		remainingTime /= 1000;
-
-	const std::uint32_t hours = remainingTime / 3600;
-	remainingTime -= hours * 3600;
-	const std::uint32_t minutes = remainingTime / 60;
-	remainingTime -= minutes * 60;
-	const std::uint32_t seconds = remainingTime;
-
-	QString text;
-	if (hours != 0)
-		text = tr("Estimated remaining time: %1 hr %2 mn %3 s ",
-			"IDS_ESTIMATED3").arg(hours).arg(minutes).arg(seconds);
-	else if (minutes != 0)
-		text = tr("Estimated remaining time: %1 mn %2 s ",
-			"IDS_ESTIMATED2").arg(minutes).arg(seconds);
-	else if (seconds != 0)
-		text = tr("Estimated remaining time : %1 s ",
-			"IDS_ESTIMATED1").arg(seconds);
-	else
-		text = tr("Estimated remaining time: < 1 s ",
-			"IDS_ESTIMATED0");
-
-	timeRemaining->setText(text);
-}
-
-void ProgressDlg::setBottomText(QString& text)
-{
-	bottomLabel->setText(text);
-}
-
-
-bool ProgressDlg::isCanceled() const
-{
-	return canceled;
-}
-
-
-void ProgressDlg::retainHiddenWidgetSize(QWidget* widget)
-{
-	QSizePolicy sp_retain = widget->sizePolicy();
-	sp_retain.setRetainSizeWhenHidden(true);
-	widget->setSizePolicy(sp_retain);
-}
-
-void ProgressDlg::closeEvent(QCloseEvent* pEvent)
-{
-	cancelPressed();
-	pEvent->ignore();
-}
-
-void ProgressDlg::cancelPressed()
-{
-	if (QMessageBox::question(this, "DeepSkyStacker", tr("Are you sure you wish to cancel this operation?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes)
+	void ProgressDlg::showEvent(QShowEvent* event)
 	{
-		canceled = true;
-		cancelButton->setEnabled(false);
+		QDialog::showEvent(event);
+		// Disable child dialogs of DeepSkyStackerDlg while we are up.
+		if (!subDialogsDisabled_)
+			if (auto* mainWindow = DeepSkyStacker::instance())
+			{
+				mainWindow->disableSubDialogs();
+				subDialogsDisabled_ = true;
+			}
+	}
+
+	void ProgressDlg::closeEvent(QCloseEvent* event)
+	{
+		cancelPressed();
+		event->ignore();
+	}
+
+	void ProgressDlg::reject()
+	{
+		// Escape key: ask, don't close.  We close in progressFinished().
+		cancelPressed();
+	}
+
+	void ProgressDlg::done(int result)
+	{
+		enableSubDialogs();
+		QDialog::done(result);
+	}
+
+	void ProgressDlg::enableSubDialogs()
+	{
+		if (!subDialogsDisabled_)
+			return;
+		subDialogsDisabled_ = false;
+		if (auto* mainWindow = DeepSkyStacker::instance())
+			mainWindow->enableSubDialogs();
+	}
+
+	void ProgressDlg::cancelPressed()
+	{
+		if (isCanceled())
+			return;
+
+		if (QMessageBox::question(this, "DeepSkyStacker",
+			tr("Are you sure you wish to cancel this operation?"),
+			QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes)
+		{
+			// We stay up until the worker really has finished.
+			cancel();
+		}
+	}
+
+	//
+	// ProgressBase display hooks
+	//
+	void ProgressDlg::applyTitleText(const QString& title)
+	{
+		if (!title.isEmpty())
+			setWindowTitle(title);
+	}
+
+	void ProgressDlg::applyCancelEnabled(bool enabled)
+	{
+		ui->StopButton->setEnabled(enabled);
+	}
+
+	void ProgressDlg::applyMainRange(int minimum, int maximum)
+	{
+		// A 0,0 range shows a busy indicator.
+		ui->ProgressBar1->setRange(minimum, maximum);
+	}
+
+	void ProgressDlg::applyMainValue(int value)
+	{
+		ui->ProgressBar1->setValue(value);
+	}
+
+	void ProgressDlg::applyMainText(const QString& text)
+	{
+		ui->ProcessText1->setText(text);
+	}
+
+	void ProgressDlg::applyDetailRange(int minimum, int maximum)
+	{
+		ui->ProgressBar2->setRange(minimum, maximum);
+	}
+
+	void ProgressDlg::applyDetailValue(int value)
+	{
+		ui->ProgressBar2->setValue(value);
+	}
+
+	void ProgressDlg::applyDetailText(const QString& text)
+	{
+		ui->ProcessText2->setText(text);
+	}
+
+	void ProgressDlg::applyDetailVisible(bool visible)
+	{
+		ui->ProcessText2->setVisible(visible);
+		ui->ProgressBar2->setVisible(visible);
+	}
+
+	void ProgressDlg::applyTimeRemaining(const QString& text)
+	{
+		ui->TimeRemaining->setText(text);
+	}
+
+	void ProgressDlg::applyProcessorsUsed(int count)
+	{
+		ui->Processors->setText(tr("%n Processor(s) Used", nullptr, count));
+	}
+
+	void ProgressDlg::progressFinished(bool canceled)
+	{
+		done(canceled ? QDialog::Rejected : QDialog::Accepted);
+	}
+
+	void ProgressDlg::retainHiddenWidgetSize(QWidget& widget)
+	{
+		QSizePolicy policy = widget.sizePolicy();
+		policy.setRetainSizeWhenHidden(true);
+		widget.setSizePolicy(policy);
 	}
 }
-
-//////////////////////////////////////////////////////////////////////////
-// ProgressBase
-void ProgressDlg::showProgress()
-{
-	// Disable child dialogs of DeepSkyStackerDlg
-	DeepSkyStacker::instance()->disableSubDialogs();
-
-	enableCancel(true);
-	setFocus();
-	raise();
-	show();
-}
-
-void ProgressDlg::hideProgress()
-{
-	DeepSkyStacker* pMainWindow = DeepSkyStacker::instance();
-	if (pMainWindow) pMainWindow->enableSubDialogs();
-	hide();
-}
-
-/************************************************************************************/
-
-//void ProgressDlg::slotProgress1(const QString& szText, int lAchieved1)
-//{
-//	// Always update on first loop, then only if 100ms has passed or a min progress has occurred.
-//	if (!(m_firstProgress ||
-//		(static_cast<double>(lAchieved1 - m_lastTotal1) > (m_total1 / 100.0) * m_minProgressStep) ||	// Update only if diff is sm_fMinProgressStep %age change
-//		(m_timer.elapsed() > 100)		// Was 1s (1000)
-//		))
-//		return;
-//
-//	m_firstProgress = false;
-//	m_lastTotal1 = lAchieved1;
-//
-//	if (GetStart1Text().compare(szText, Qt::CaseInsensitive) != 0)
-//	{
-//		if (!szText.isEmpty())
-//			m_strLastOut[OT_TEXT1] = szText;
-//		applyStart1Text(GetStart1Text());
-//	}
-//
-//	if (m_total1)
-//	{
-//		double percentage = (double)m_lastTotal1 / (double)m_total1 * 100.0;
-//		m_strLastOut[OT_PROGRESS1] = QString("%1%").arg(percentage, 0, 'f', 0);
-//		applyProgress1(lAchieved1);
-//	}
-//	updateProcessorsUsed();
-//	QCoreApplication::processEvents();
-//}

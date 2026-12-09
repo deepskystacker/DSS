@@ -1,6 +1,8 @@
 #pragma once
 #include "DSSProgress.h"
 #include "DSSCommon.h"
+#include <QEventLoop>
+#include <QTextStream>
 
 namespace DSS
 {
@@ -164,6 +166,99 @@ namespace DSS
 				break;
 			}
 			m_out.flush();
+		}
+	};
+
+	//
+	// Console progress display driven by QFuture progress via ProgressBase.
+	// Output is the same style as OldProgressConsole: title and text lines when
+	// they change, and a percentage (overwritten in place) for each bar.
+	//
+	//   ProgressConsole progress{ mode };
+	//   progress.setFuture(QtConcurrent::run(worker));
+	//   progress.wait();	// Runs an event loop until the work is finished
+	//
+	class ProgressConsole final : public ProgressBase
+	{
+	public:
+		explicit ProgressConsole(TERMINAL_OUTPUT_MODE mode) :
+			out_{ stdout },
+			style_{ mode }
+		{
+		}
+
+		~ProgressConsole() override
+		{
+			if (style_ == TERMINAL_OUTPUT_MODE::COLOURED)
+				out_ << "\033[0m";
+			out_.flush();
+		}
+
+		// Returns true if the work ran to completion, false if cancelled.
+		// There is no user interface to cancel, but cancel() may be called
+		// from elsewhere (e.g. a signal handler hooked to the event loop).
+		bool wait()
+		{
+			QEventLoop loop;
+			loop_ = &loop;
+			// Futures that are already finished report via the event loop,
+			// so there is no race with exec().
+			loop.exec();
+			loop_ = nullptr;
+			return !isCanceled();
+		}
+
+	protected:
+		void applyTitleText(const QString& title) override { printLine(title, 0, "\033[036m"); }
+		void applyCancelEnabled([[maybe_unused]] bool enabled) override {}
+		void applyMainRange(int minimum, int maximum) override { mainMin_ = minimum; mainMax_ = maximum; }
+		void applyMainValue(int value) override { printPercent(value, mainMin_, mainMax_, mainPercent_); }
+		void applyMainText(const QString& text) override { printLine(text, 1, "\033[1;33m"); }
+		void applyDetailRange(int minimum, int maximum) override { detailMin_ = minimum; detailMax_ = maximum; detailPercent_ = -1; }
+		void applyDetailValue(int value) override { printPercent(value, detailMin_, detailMax_, detailPercent_); }
+		void applyDetailText(const QString& text) override { printLine(text, 2, "\033[1;33m"); }
+		void applyDetailVisible([[maybe_unused]] bool visible) override {}
+		void applyTimeRemaining([[maybe_unused]] const QString& text) override {}
+		void applyProcessorsUsed([[maybe_unused]] int count) override {}
+
+		void progressFinished([[maybe_unused]] bool canceled) override
+		{
+			if (loop_)
+				loop_->quit();
+		}
+
+	private:
+		QTextStream out_;
+		TERMINAL_OUTPUT_MODE style_;
+		QEventLoop* loop_{ nullptr };
+		QString lastLine_[3];
+		int mainMin_{ 0 }, mainMax_{ 0 }, mainPercent_{ -1 };
+		int detailMin_{ 0 }, detailMax_{ 0 }, detailPercent_{ -1 };
+
+		bool output() const { return true; }
+
+		void printLine(const QString& text, int which, const char* colour)
+		{
+			if (!output() || text.isEmpty() || lastLine_[which] == text)
+				return;
+			lastLine_[which] = text;
+			QString line{ text };
+			line.replace('\n', ' ');
+			out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? colour : "") << line << "\n";
+			out_.flush();
+		}
+
+		// Only print when the whole percentage changes, to keep output sane.
+		void printPercent(int value, int minimum, int maximum, int& lastPercent)
+		{
+			if (!output() || maximum <= minimum)
+				return;
+			const int percent = static_cast<int>(100.0 * (value - minimum) / (maximum - minimum));
+			if (percent == lastPercent)
+				return;
+			lastPercent = percent;
+			out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? "\033[32m" : "") << percent << "%\r";
+			out_.flush();
 		}
 	};
 }
