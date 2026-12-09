@@ -1601,7 +1601,14 @@ int main(int argc, char* argv[])
 	setDssExceptionHandling();
 #endif
 
+	//
+	// The Qt Windows platform plugin's call to RoGetActivationFactory makes
+	// the Windows COM catalog (clbcatq.dll) allocate a couple of blocks it
+	// never frees, so VLD reports them as leaks.  Not ours to fix.
+	//
+	VLDDisable();		// Known leaks from QApplication
 	QApplication app(argc, argv);
+	VLDEnable();
 
 	//
 	// Set up organisation etc. for QSettings usage
