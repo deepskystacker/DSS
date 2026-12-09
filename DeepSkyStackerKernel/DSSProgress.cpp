@@ -1,5 +1,6 @@
 #include "pch.h"
 #include <QCoreApplication>
+#include <QTimer>
 #include "DSSProgress.h"
 #include "Multitask.h"
 #include <mutex>
@@ -23,9 +24,29 @@ namespace DSS
 		connectTo(mainWatcher_, [this](int mn, int mx) { mainRange(mn, mx); applyMainValue(mn); }, &QFutureWatcherBase::progressRangeChanged);
 		connectTo(detailWatcher_, [this](int mn, int mx)
 			{
-				applyDetailRange(mn, mx);
-				applyDetailValue(mn);
-				applyDetailVisible(mx != mn);	// (0, 0) is "no sub-operation"
+				++detailGeneration_;
+				if (mx != mn)
+				{
+					applyDetailRange(mn, mx);
+					applyDetailValue(mn);
+					applyDetailVisible(true);
+					return;
+				}
+
+				// (0, 0) is "no sub-operation".  A series of short ones, one
+				// after another, would have the bar flashing in and out, so
+				// leave it as it is for a while: if another begins it will
+				// not have gone.
+				if (detailHideDelay_ <= 0)
+				{
+					applyDetailVisible(false);
+					return;
+				}
+				QTimer::singleShot(detailHideDelay_, &detailWatcher_, [this, generation = detailGeneration_]()
+					{
+						if (generation == detailGeneration_)
+							applyDetailVisible(false);
+					});
 			}, &QFutureWatcherBase::progressRangeChanged);
 		connectTo(detailWatcher_, [this](int v) { showStoredText(detailWatcher_, lastDetailText_, false); applyDetailValue(v); }, &QFutureWatcherBase::progressValueChanged);
 		

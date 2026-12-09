@@ -102,6 +102,10 @@ namespace DSS
 		// the range of that promise is not the empty (0, 0) range.
 		void setDetailFuture(const QFuture<void>& future);
 
+		// How long bar 2 stays once its operation is over (0 for no time), so
+		// that a run of short operations does not make it flash.
+		void setDetailHideDelay(int milliseconds) { detailHideDelay_ = milliseconds; }
+
 		// Cancel the work.  The worker sees QPromise::isCanceled() and is
 		// expected to return promptly; progressFinished() is called when it has.
 		void cancel();
@@ -134,6 +138,8 @@ namespace DSS
 		QElapsedTimer timer_;
 		QString lastMainText_;
 		QString lastDetailText_;
+		int detailHideDelay_{ 400 };
+		unsigned detailGeneration_{ 0 };
 		bool canceled_{ false };
 		int minimum_{ 0 };
 		int maximum_{ 0 };

@@ -90,6 +90,12 @@ Changes for DeepSkyStacker 6.3.0 Beta 2
 
 19. Bug fix: Incorrect star matching resulting in the wrong candidate pairs being rejected.
 
+20. Major code re-factoring so that long running code is no longer run on the UI thread.
+    The old progress dialogue is replaced with a completely new design that that actually runs that work in its own
+    thread pool and makes use of QPromise::setProgressRange() and QPromise::setProgressValue() to update the progress
+    bars.  This is something I've wanted to do for ages.
+    Claude Sonnet 5.5 was able to do a lot of the hard work for me with a fair amount of guidance.
+
 Changes for DeepSkyStacker 6.2.2
 ================================
 

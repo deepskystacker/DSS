@@ -37,6 +37,8 @@ namespace
 		bool finishedCanceled{ false };
 		bool finishedCalled{ false };
 
+		Recorder() { setDetailHideDelay(0); }
+
 	protected:
 		void applyTitleText(const QString& title) override { titles << title; }
 		void applyCancelEnabled(bool) override {}
