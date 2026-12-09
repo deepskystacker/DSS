@@ -3,11 +3,12 @@
 
 //
 // Visual Leak Detector
-// 
-#if defined(_WINDOWS) && __has_include(<vld.h>)
 //
-// Visual Leak Detector
+// The test is a console app so _WINDOWS isn't defined; use _WIN32 instead,
+// otherwise VLDDisable()/VLDEnable() silently become no-ops (VLD itself is
+// still active as ZClass pulls it in).  vld.h makes them no-ops in Release.
 //
+#if defined(_WIN32) && __has_include(<vld.h>)
 #include <vld.h>
 #else 
 #define VLDEnable()
