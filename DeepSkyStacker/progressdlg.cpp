@@ -239,12 +239,12 @@ namespace DSS
 		QString error;
 
 		QFuture<void> future = QtConcurrent::run(&pool,
-			[work = std::move(work), hooks = std::move(hooks), &error](QPromise<void>& promise)
+			[workFn = std::move(work), progressHooks = std::move(hooks), &error](QPromise<void>& promise)
 			{
 				try
 				{
-					ProgressBars progress{ promise, hooks };
-					work(&progress);
+					ProgressBars progress{ promise, progressHooks };
+					workFn(&progress);
 				}
 				catch (const std::exception& e)
 				{
