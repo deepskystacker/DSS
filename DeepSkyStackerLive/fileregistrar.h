@@ -69,11 +69,11 @@ namespace DSS
 		void addFile(fs::path file);
 		inline void enableRegistration(bool enable = true)
 		{
+			// Change the flag under the mutex so run() cannot miss the wakeup
+			QMutexLocker lock(&mutex);
 			registrationEnabled = enable;
-			if (enable && !pending.empty())
-			{
-				condvar.wakeOne();
-			}
+			if (enable)
+				condvar.wakeAll();
 		}
 		size_t pendingImageCount();
 

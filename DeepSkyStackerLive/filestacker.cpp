@@ -66,26 +66,15 @@ namespace DSS
 		ZFUNCTRACE_RUNTIME();
 		{
 			//
-			// Prevent new work being added to or removed from the queue
+			// Clear the work queue and tell run() to finish.  We must not
+			// take 'stacking' while holding 'mutex': stackNextImage() takes
+			// them in the opposite order, which would deadlock.  wait()
+			// below lets any stack in progress complete.
 			//
 			QMutexLocker lock(&mutex);
-			//
-			// Now it is safe to wait for the current image stack to complete (if one is active).
-			//
-			QMutexLocker stackLock(&stacking);
-
-
-			// Clear the work queue
-
-			if (!pending.empty())
-				pending.clear();
-
-			// Add a null entry to the work queue to show we're done
-			// and wake up the run() mf
-			ZTRACE_RUNTIME("Adding null entry to pending queue to terminate run()");
-			std::shared_ptr<CLightFrameInfo> nullSharedPtr;
-			pending.emplace_back(nullSharedPtr);
-			condvar.wakeOne();
+			pending.clear();
+			closing = true;
+			condvar.wakeAll();
 		}
 
 		//
@@ -105,13 +94,23 @@ namespace DSS
 				//
 				// Wait for stacking to be be enabled, and if enabled, for work to arrive
 				//
-				if (!stackingEnabled || pending.empty())
+				// A loop is required: wakeups can be spurious, and dropPendingImages()
+				// can empty the queue while we wait.
+				while (!closing && (!stackingEnabled || pending.empty()))
 					condvar.wait(&mutex);
-	
-				if (nullptr == pending.front()) break;
+
+				if (closing)
+					break;
 			}
 
-			stackNextImage();
+			if (!stackNextImage())
+			{
+				// Nothing could be done yet (e.g. waiting for the minimum number
+				// of images).  Sleep until something changes rather than spinning.
+				QMutexLocker lock(&mutex);
+				if (!closing)
+					condvar.wait(&mutex, 1000);
+			}
 			
 		}
 	}
@@ -121,10 +120,16 @@ namespace DSS
 		QMutexLocker lock(&mutex);
 		pending.emplace_back(lfi);
 		if (stackingEnabled)
-		{
-			condvar.wakeOne();
-		}
+			condvar.wakeAll();
+	}
 
+	void FileStacker::enableStacking(bool enable)
+	{
+		// Change the flag under the mutex so run() cannot miss the wakeup
+		QMutexLocker lock(&mutex);
+		stackingEnabled = enable;
+		if (enable)
+			condvar.wakeAll();
 	}
 
 	size_t FileStacker::registeredImageCount()
@@ -152,15 +157,15 @@ namespace DSS
 		emitStackedImage(path);
 	}
 
-	void FileStacker::stackNextImage()
+	bool FileStacker::stackNextImage()
 	{
 		ZFUNCTRACE_RUNTIME();
 		QMutexLocker stackLock(&stacking);		// Seize the mutex to show stacking is active
 
 		if (!referenceFrameIsSet)
 		{
-			if (liveSettings->IsDontStack_Until() && pending.size() < liveSettings->GetMinImages())
-				return;
+			if (liveSettings->IsDontStack_Until() && registeredImageCount() < liveSettings->GetMinImages())
+				return false;
 			else
 			{
 				std::shared_ptr<CLightFrameInfo> lfi;
@@ -222,6 +227,9 @@ namespace DSS
 
 			{
 				QMutexLocker lock(&mutex);
+				// dropPendingImages() may have emptied the queue meanwhile
+				if (pending.empty())
+					return false;
 				pInfo = pending.front();
 				pending.pop_front();
 			}
@@ -279,6 +287,8 @@ namespace DSS
 				emit fileNotStackable(lfi.filePath);
 			}
 		}
+
+		return true;
 	}
 
 	bool FileStacker::isImageStackable(const fs::path& file, double dX, double dY, double angle, QString& error)
