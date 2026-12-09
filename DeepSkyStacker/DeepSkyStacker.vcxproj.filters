@@ -596,9 +596,6 @@
     <QtUic Include="ui\RenameGroup.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
-    <QtUic Include="ui\OldProgressDlg.ui">
-      <Filter>Qt\ui</Filter>
-    </QtUic>
     <QtUic Include="ui\SaveEditChanges.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>

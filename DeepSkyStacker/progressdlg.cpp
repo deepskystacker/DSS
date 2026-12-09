@@ -37,7 +37,7 @@
 //
 #include "pch.h"
 #include "progressdlg.h"
-#include "ui/ui_OldProgressDlg.h"
+#include "ui/ui_ProgressDlg.h"
 #include "DeepSkyStacker.h"
 #include "Multitask.h"
 #include <QtConcurrentRun>
@@ -48,7 +48,7 @@ namespace DSS
 	ProgressDlg::ProgressDlg(QWidget* parent) :
 		QDialog{ parent },
 		ProgressBase{},
-		ui{ std::make_unique<Ui::OldProgressDlg>() }
+		ui{ std::make_unique<Ui::ProgressDlg>() }
 	{
 		ui->setupUi(this);
 		setModal(true);
@@ -56,13 +56,13 @@ namespace DSS
 		setWindowFlags(windowFlags() & ~(Qt::WindowContextHelpButtonHint | Qt::WindowCloseButtonHint));
 
 		// Stop the layout jumping about as the second bar comes and goes.
-		retainHiddenWidgetSize(*ui->ProcessText1);
-		retainHiddenWidgetSize(*ui->ProcessText2);
-		retainHiddenWidgetSize(*ui->ProgressBar1);
-		retainHiddenWidgetSize(*ui->ProgressBar2);
+		retainHiddenWidgetSize(*ui->topLabel);
+		retainHiddenWidgetSize(*ui->bottomLabel);
+		retainHiddenWidgetSize(*ui->totalProgress);
+		retainHiddenWidgetSize(*ui->partialProgress);
 		applyDetailVisible(false);
 
-		connect(ui->StopButton, &QPushButton::clicked, this, &ProgressDlg::cancelPressed);
+		connect(ui->cancelButton, &QPushButton::clicked, this, &ProgressDlg::cancelPressed);
 	}
 
 	ProgressDlg::~ProgressDlg()
@@ -135,54 +135,54 @@ namespace DSS
 
 	void ProgressDlg::applyCancelEnabled(bool enabled)
 	{
-		ui->StopButton->setEnabled(enabled);
+		ui->cancelButton->setEnabled(enabled);
 	}
 
 	void ProgressDlg::applyMainRange(int minimum, int maximum)
 	{
 		// A 0,0 range shows a busy indicator.
-		ui->ProgressBar1->setRange(minimum, maximum);
+		ui->totalProgress->setRange(minimum, maximum);
 	}
 
 	void ProgressDlg::applyMainValue(int value)
 	{
-		ui->ProgressBar1->setValue(value);
+		ui->totalProgress->setValue(value);
 	}
 
 	void ProgressDlg::applyMainText(const QString& text)
 	{
-		ui->ProcessText1->setText(text);
+		ui->topLabel->setText(text);
 	}
 
 	void ProgressDlg::applyDetailRange(int minimum, int maximum)
 	{
-		ui->ProgressBar2->setRange(minimum, maximum);
+		ui->partialProgress->setRange(minimum, maximum);
 	}
 
 	void ProgressDlg::applyDetailValue(int value)
 	{
-		ui->ProgressBar2->setValue(value);
+		ui->partialProgress->setValue(value);
 	}
 
 	void ProgressDlg::applyDetailText(const QString& text)
 	{
-		ui->ProcessText2->setText(text);
+		ui->bottomLabel->setText(text);
 	}
 
 	void ProgressDlg::applyDetailVisible(bool visible)
 	{
-		ui->ProcessText2->setVisible(visible);
-		ui->ProgressBar2->setVisible(visible);
+		ui->bottomLabel->setVisible(visible);
+		ui->partialProgress->setVisible(visible);
 	}
 
 	void ProgressDlg::applyTimeRemaining(const QString& text)
 	{
-		ui->TimeRemaining->setText(text);
+		ui->timeRemaining->setText(text);
 	}
 
 	void ProgressDlg::applyProcessorsUsed(int count)
 	{
-		ui->Processors->setText(tr("%n Processor(s) Used", nullptr, count));
+		ui->processors->setText(tr("%n Processor(s) Used", nullptr, count));
 	}
 
 	void ProgressDlg::progressFinished(bool canceled)

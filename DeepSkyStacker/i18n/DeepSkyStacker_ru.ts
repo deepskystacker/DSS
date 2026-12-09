@@ -4,7 +4,7 @@
 <context>
     <name>BatchStacking</name>
     <message>
-        <location filename="../BatchStacking.cpp" line="105"/>
+        <location filename="../BatchStacking.cpp" line="108"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Сохранить итоговое изображение в %1</translation>
@@ -962,13 +962,11 @@ Tick this box to keep the trace file.</source>
 <context>
     <name>DSS::ImageView</name>
     <message>
-        <location filename="../../Tools/imageview.cpp" line="58"/>
-        <location filename="../../Tools/imageview.cpp" line="78"/>
         <source>Ctrl++ or Ctrl+= to zoom in
 Ctrl+- to zoom out
  or use the mouse wheel to zoom
 Ctrl+4 to toggle 4-Corners mode</source>
-        <translation>Ctrl++ или Ctrl+= для увеличения
+        <translation type="vanished">Ctrl++ или Ctrl+= для увеличения
 Ctrl+- для уменьшения масштаба
 или используйте колесо мыши для увеличения
 Ctrl+4 для переключения режима 4-х углов</translation>
@@ -1071,63 +1069,6 @@ Ctrl+4 для переключения режима 4-х углов</translation
         <location filename="../ui/MtfAutostretchSettings.ui" line="169"/>
         <source>Reset shadow clipping factor to the default value (2.8).</source>
         <translation>Сбросить коэффициент обрезания теней до значения по умолчанию (2,8).</translation>
-    </message>
-</context>
-<context>
-    <name>DSS::OldProgressDlg</name>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="155"/>
-        <source>Are you sure you wish to cancel this operation?</source>
-        <translation>Вы уверены, что хотите отменить эту операцию?</translation>
-    </message>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="230"/>
-        <source>Estimated remaining time: %1 hr %2 mn %3 s </source>
-        <comment>IDS_ESTIMATED3</comment>
-        <translation>Осталось времени: %1 ч %2 мин %3 сек </translation>
-    </message>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="233"/>
-        <source>Estimated remaining time: %1 mn %2 s </source>
-        <comment>IDS_ESTIMATED2</comment>
-        <translation>Осталось времени: %1 мин %2 сек </translation>
-    </message>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="236"/>
-        <source>Estimated remaining time : %1 s </source>
-        <comment>IDS_ESTIMATED1</comment>
-        <translation>Осталось времени: %1 сек </translation>
-    </message>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="239"/>
-        <source>Estimated remaining time: &lt; 1 s </source>
-        <comment>IDS_ESTIMATED0</comment>
-        <translation>Осталось времени: &lt; 1 сек </translation>
-    </message>
-    <message>
-        <location filename="../oldprogressdlg.cpp" line="246"/>
-        <source>Estimated remaining time: Unknown</source>
-        <comment>IDS_ESTIMATEDUNKNOWN</comment>
-        <translation>Осталось времени: Неизвестно</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../oldprogressdlg.cpp" line="259"/>
-        <source>%n Processor(s) Used</source>
-        <translation>
-            <numerusform>Используется %n процессор</numerusform>
-            <numerusform>Используются %n процессора</numerusform>
-            <numerusform>Используются %n процессоров</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../ui/OldProgressDlg.ui" line="14"/>
-        <source>Processing ...</source>
-        <translation>Обработка ...</translation>
-    </message>
-    <message>
-        <location filename="../ui/OldProgressDlg.ui" line="86"/>
-        <source>Cancel</source>
-        <translation>Отмена</translation>
     </message>
 </context>
 <context>
@@ -1457,7 +1398,7 @@ Ctrl+4 для переключения режима 4-х углов</translation
         <translation>гаусовский фильтр</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="388"/>
+        <location filename="../PostCalibration.cpp" line="400"/>
         <source>Cosmetic
 Detected Hot Pixels: %L1 (%L2%)
 Detected Cold Pixels: %L3 (%L4%)
@@ -1627,95 +1568,95 @@ Right-click to change Autostretch parameters</source>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1238"/>
+        <location filename="../ProcessingDlg.cpp" line="1241"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Хотите сохранить изменения?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="582"/>
+        <location filename="../ProcessingDlg.cpp" line="581"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>Изображение TIFF или FITS (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="475"/>
+        <location filename="../ProcessingDlg.cpp" line="467"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Маска звёзд, созданная DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="477"/>
+        <location filename="../ProcessingDlg.cpp" line="468"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Сохранить маску звёзд в %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="545"/>
-        <location filename="../ProcessingDlg.cpp" line="647"/>
+        <location filename="../ProcessingDlg.cpp" line="546"/>
+        <location filename="../ProcessingDlg.cpp" line="649"/>
         <source>Failed to load image %1</source>
         <translation>Не удалось загрузить изображение %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="676"/>
+        <location filename="../ProcessingDlg.cpp" line="678"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Изображение 16 бит/канал (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="677"/>
+        <location filename="../ProcessingDlg.cpp" line="679"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF изображение 32 бит/канал - целые (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="678"/>
+        <location filename="../ProcessingDlg.cpp" line="680"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF изображение 32 бит/канал - дробные (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="679"/>
+        <location filename="../ProcessingDlg.cpp" line="681"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Изображение 16 бит/канал (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="682"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Изображение 32 бит/канал - целые (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="683"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS изображение 32 бит/канал -дробные (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="690"/>
+        <location filename="../ProcessingDlg.cpp" line="692"/>
         <source>Save Image</source>
         <translation>Сохранить изображение</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="793"/>
+        <location filename="../ProcessingDlg.cpp" line="796"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Нечего сохранять.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="808"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Инфо не доступно</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="831"/>
+        <location filename="../ProcessingDlg.cpp" line="834"/>
         <source>Exposure: %1 </source>
         <translation>Выдержка: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="832"/>
+        <location filename="../ProcessingDlg.cpp" line="835"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1725,40 +1666,40 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1410"/>
+        <location filename="../ProcessingDlg.cpp" line="1413"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>Растяжение MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1423"/>
+        <location filename="../ProcessingDlg.cpp" line="1426"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>ASinH stretch: beta %L1, bp %L2, ​​hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1435"/>
+        <location filename="../ProcessingDlg.cpp" line="1438"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Цветовой баланс: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1446"/>
+        <location filename="../ProcessingDlg.cpp" line="1449"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Насыщенность: %L1, Вибрация: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1456"/>
-        <location filename="../ProcessingDlg.cpp" line="1484"/>
-        <location filename="../ProcessingDlg.cpp" line="1523"/>
+        <location filename="../ProcessingDlg.cpp" line="1459"/>
+        <location filename="../ProcessingDlg.cpp" line="1487"/>
+        <location filename="../ProcessingDlg.cpp" line="1526"/>
         <source>Undo %1</source>
         <translation>Отменить %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1473"/>
-        <location filename="../ProcessingDlg.cpp" line="1527"/>
+        <location filename="../ProcessingDlg.cpp" line="1476"/>
+        <location filename="../ProcessingDlg.cpp" line="1530"/>
         <source>Redo %1</source>
         <translation>Повторить %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1852"/>
+        <location filename="../ProcessingDlg.cpp" line="1855"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Редактировать параметры автоматического растяжения ...</translation>
     </message>
@@ -1776,7 +1717,7 @@ Right-click to change Autostretch parameters</source>
         <translation>Отмена</translation>
     </message>
     <message numerus="yes">
-        <location filename="../progressdlg.cpp" line="95"/>
+        <location filename="../progressdlg.cpp" line="185"/>
         <source>%n Processor(s) Used</source>
         <translation>
             <numerusform>Используется %n процессор</numerusform>
@@ -1785,31 +1726,23 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="190"/>
-        <source>Estimated remaining time: %1 hr %2 mn %3 s </source>
-        <comment>IDS_ESTIMATED3</comment>
-        <translation>Осталось времени: %1 ч %2 мин %3 сек </translation>
+        <location filename="../progressdlg.cpp" line="253"/>
+        <location filename="../progressdlg.cpp" line="257"/>
+        <source>Unknown error</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="193"/>
-        <source>Estimated remaining time: %1 mn %2 s </source>
-        <comment>IDS_ESTIMATED2</comment>
-        <translation>Осталось времени: %1 мин %2 сек </translation>
+        <location filename="../progressdlg.cpp" line="267"/>
+        <source>Error</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="196"/>
-        <source>Estimated remaining time : %1 s </source>
-        <comment>IDS_ESTIMATED1</comment>
-        <translation>Осталось времени: %1 сек </translation>
+        <location filename="../progressdlg.cpp" line="268"/>
+        <source>The operation failed: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="199"/>
-        <source>Estimated remaining time: &lt; 1 s </source>
-        <comment>IDS_ESTIMATED0</comment>
-        <translation>Осталось времени: &lt; 1 сек </translation>
-    </message>
-    <message>
-        <location filename="../progressdlg.cpp" line="232"/>
+        <location filename="../progressdlg.cpp" line="119"/>
         <source>Are you sure you wish to cancel this operation?</source>
         <translation>Вы уверены, что хотите отменить эту операцию?</translation>
     </message>
@@ -2196,13 +2129,13 @@ Right-click to change Autostretch parameters</source>
         <translation>dark, flat и offset отмечены.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="375"/>
+        <location filename="../RegisterSettings.cpp" line="374"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Регистрирую %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="382"/>
+        <location filename="../RegisterSettings.cpp" line="387"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 звёзд</translation>
@@ -2900,7 +2833,7 @@ Ctrl-A или эквивалент для выбора всех строк
         <translation>Кадров изображения:%1      -      Dark кадров: %2      -      Flat кадров:%3      -   Dark Flat кадров: %4   -      Offset/Bias кадров: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2277"/>
+        <location filename="../StackingDlg.cpp" line="2278"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
         <translation>Не все ваши проверенные световые рамки имеют рассчитанное качество. Вам следует перерегистрировать ваши световые рамки.</translation>
     </message>
@@ -3010,18 +2943,18 @@ Offset/Bias кадров: %5</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2266"/>
+        <location filename="../StackingDlg.cpp" line="2267"/>
         <source>Total registering time: %1 %2</source>
         <translation>Общее время регистрации: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2293"/>
+        <location filename="../StackingDlg.cpp" line="2294"/>
         <source>You must check light frames to register them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED2</comment>
         <translation>Вы должны выбрать кадры с изображениями, чтобы зарегистрировать их.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2350"/>
+        <location filename="../StackingDlg.cpp" line="2354"/>
         <source>The following folder(s) are read-only:
 %1
 DeepSkyStacker needs to create files in these folders during its processing.</source>
@@ -3031,19 +2964,19 @@ DeepSkyStacker needs to create files in these folders during its processing.</so
 DeepSkyStacker должен иметь возможность создавать файлы в каталогах в процессе работы.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2371"/>
+        <location filename="../StackingDlg.cpp" line="2375"/>
         <source>The checked pictures are not compatible: %1.</source>
         <comment>IDS_ERROR_NOTCOMPATIBLE</comment>
         <translation>Выбранные изображения несовместимы: %1.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2375"/>
+        <location filename="../StackingDlg.cpp" line="2379"/>
         <source>You must check light frames to stack them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED</comment>
         <translation>Вы должны выбрать кадры с изображениями, чтобы сложить их.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2423"/>
+        <location filename="../StackingDlg.cpp" line="2427"/>
         <source>You have made some changes to the %1 file list and/or to the settings.
 
 Do you want to save the changes?</source>
@@ -3053,18 +2986,18 @@ Do you want to save the changes?</source>
 Хотите сохранить изменения?</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2539"/>
+        <location filename="../StackingDlg.cpp" line="2554"/>
         <source>Total stacking time: %1 %2</source>
         <translation>Общее время накопления: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2570"/>
+        <location filename="../StackingDlg.cpp" line="2581"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Сохранить итоговое изображение в %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2654"/>
+        <location filename="../StackingDlg.cpp" line="2651"/>
         <source>Exception caught in function: %1
 %2 (line %3):
 
@@ -3527,13 +3460,13 @@ Please create the directory yourself with:
 <context>
     <name>PostCalibration</name>
     <message>
-        <location filename="../PostCalibration.cpp" line="352"/>
+        <location filename="../PostCalibration.cpp" line="358"/>
         <source>Computing Cosmetic</source>
         <comment>IDS_COMPUTINGCOSMETICSTATS</comment>
         <translation>Подсчёт &quot;косметики&quot;</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="368"/>
+        <location filename="../PostCalibration.cpp" line="374"/>
         <source>Loading %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_LOADRGBLIGHT</comment>
@@ -3541,7 +3474,7 @@ Please create the directory yourself with:
 %3</translation>
     </message>
     <message>
-        <location filename="../PostCalibration.cpp" line="370"/>
+        <location filename="../PostCalibration.cpp" line="376"/>
         <source>Loading %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_LOADGRAYLIGHT</comment>
@@ -3552,9 +3485,8 @@ Please create the directory yourself with:
 <context>
     <name>QLinearGradientCtrl</name>
     <message>
-        <location filename="../../Tools/QLinearGradientCtrl.cpp" line="44"/>
         <source>After selecting a slider with the mouse, you can move it using the Up Arrow, Right Arrow, Down Arrow, Left Arrow, Page Up, and Page Down keys.</source>
-        <translation>Выбрав ползунок с помощью мыши, вы можете перемещать его с помощью клавиш «Стрелка вверх», «Стрелка вправо», «Стрелка вниз», «Стрелка влево», Page Up и Page Down.</translation>
+        <translation type="vanished">Выбрав ползунок с помощью мыши, вы можете перемещать его с помощью клавиш «Стрелка вверх», «Стрелка вправо», «Стрелка вниз», «Стрелка влево», Page Up и Page Down.</translation>
     </message>
 </context>
 <context>

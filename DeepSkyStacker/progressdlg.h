@@ -44,12 +44,12 @@
 namespace DSS
 {
 	namespace Ui {
-		class OldProgressDlg;
+		class ProgressDlg;
 	}
 
 	//
 	// The GUI progress dialog, driven by QFuture progress via ProgressBase
-	// (see DSSProgress.h).  It uses the same form as OldProgressDlg.
+	// (see DSSProgress.h).  It has two progress bars, as the old dialog did.
 	//
 	//   auto future = QtConcurrent::run([](QPromise<void>& promise)
 	//   {
@@ -102,7 +102,7 @@ namespace DSS
 		void cancelPressed();
 
 	private:
-		std::unique_ptr<Ui::OldProgressDlg> ui;
+		std::unique_ptr<Ui::ProgressDlg> ui;
 		bool subDialogsDisabled_{ false };
 
 		void enableSubDialogs();

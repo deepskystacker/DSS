@@ -14,20 +14,9 @@
     </message>
 </context>
 <context>
-    <name>DSS::OldProgressDlg</name>
-    <message numerus="yes">
-        <location filename="../oldprogressdlg.cpp" line="259"/>
-        <source>%n Processor(s) Used</source>
-        <translation>
-            <numerusform>%n Processor used</numerusform>
-            <numerusform>%n Processors used</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>DSS::ProcessingDlg</name>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="832"/>
+        <location filename="../ProcessingDlg.cpp" line="835"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -39,7 +28,7 @@
 <context>
     <name>DSS::ProgressDlg</name>
     <message numerus="yes">
-        <location filename="../progressdlg.cpp" line="95"/>
+        <location filename="../progressdlg.cpp" line="185"/>
         <source>%n Processor(s) Used</source>
         <translation type="unfinished">
             <numerusform>%n Processor used</numerusform>

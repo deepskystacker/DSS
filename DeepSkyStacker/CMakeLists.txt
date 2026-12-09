@@ -149,7 +149,6 @@ set(Ui_Files
     "ui/FlatChart.ui"
 	"ui/ImageProperties.ui"
 	"ui/IntermediateFiles.ui"
-    "ui/OldProgressDlg.ui"
 	"ui/OutputTab.ui"
 	"ui/PlateSolveDownloadDlg.ui"
 	"ui/PictureList.ui"

@@ -10,20 +10,20 @@
     </message>
     <message>
         <location filename="../ui/ChartTab.ui" line="31"/>
-        <location filename="../ChartTab.cpp" line="39"/>
+        <location filename="../ChartTab.cpp" line="79"/>
         <source>Quality</source>
         <translation>Qualitat</translation>
     </message>
     <message>
         <location filename="../ui/ChartTab.ui" line="47"/>
-        <location filename="../ChartTab.cpp" line="46"/>
+        <location filename="../ChartTab.cpp" line="80"/>
         <source>FWHM</source>
         <comment>IDC_FWHM</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../ui/ChartTab.ui" line="63"/>
-        <location filename="../ChartTab.cpp" line="53"/>
+        <location filename="../ChartTab.cpp" line="81"/>
         <source>#Stars</source>
         <comment>IDC_STARS</comment>
         <translation># Estrelles</translation>
@@ -36,14 +36,14 @@
     </message>
     <message>
         <location filename="../ui/ChartTab.ui" line="95"/>
-        <location filename="../ChartTab.cpp" line="77"/>
+        <location filename="../ChartTab.cpp" line="83"/>
         <source>Angle</source>
         <comment>IDC_ANGLE</comment>
         <translation>Àngle</translation>
     </message>
     <message>
         <location filename="../ui/ChartTab.ui" line="111"/>
-        <location filename="../ChartTab.cpp" line="85"/>
+        <location filename="../ChartTab.cpp" line="86"/>
         <source>Sky Background</source>
         <comment>IDC_SKYBACKGROUND</comment>
         <translation>Fons de cel</translation>
@@ -75,7 +75,7 @@
 <context>
     <name>DSS::FileRegistrar</name>
     <message>
-        <location filename="../fileregistrar.cpp" line="128"/>
+        <location filename="../fileregistrar.cpp" line="127"/>
         <source>-&gt; New file: %1
 </source>
         <comment>IDS_LOG_NEWFILE</comment>
@@ -83,7 +83,7 @@
 </translation>
     </message>
     <message>
-        <location filename="../fileregistrar.cpp" line="152"/>
+        <location filename="../fileregistrar.cpp" line="151"/>
         <source>Loading %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_LOADRGBLIGHT</comment>
@@ -91,7 +91,7 @@
 %3</translation>
     </message>
     <message>
-        <location filename="../fileregistrar.cpp" line="154"/>
+        <location filename="../fileregistrar.cpp" line="153"/>
         <source>Loading %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_LOADGRAYLIGHT</comment>
@@ -165,13 +165,13 @@
 <context>
     <name>DSS::FileStacker</name>
     <message>
-        <location filename="../filestacker.cpp" line="266"/>
+        <location filename="../filestacker.cpp" line="279"/>
         <source>No transformation found from reference frame</source>
         <comment>IDS_NOSTACK_NOTRANSFORMATION</comment>
         <translation>No s&apos;ha trobat cap transformació del marc de referència</translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="237"/>
+        <location filename="../filestacker.cpp" line="250"/>
         <source>Warning: Image %1 -&gt; %2
 </source>
         <comment>IDS_LOG_WARNING</comment>
@@ -179,7 +179,7 @@
 </translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="272"/>
+        <location filename="../filestacker.cpp" line="285"/>
         <source>Image %1 is not stackable (%2)
 </source>
         <comment>IDS_LOG_IMAGENOTSTACKABLE1</comment>
@@ -187,27 +187,32 @@
 </translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="290"/>
-        <location filename="../filestacker.cpp" line="325"/>
+        <location filename="../filestacker.cpp" line="305"/>
+        <location filename="../filestacker.cpp" line="340"/>
         <source>dX (%L1 pixels) or dY (%L2 pixels) is greater than %L3 pixels</source>
         <comment>IDS_NOSTACK_OFFSET</comment>
         <translation>dX (%L1 píxels) o dY (%L2) és més gran que %L3 píxels</translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="305"/>
-        <location filename="../filestacker.cpp" line="344"/>
+        <location filename="../filestacker.cpp" line="320"/>
+        <location filename="../filestacker.cpp" line="359"/>
         <source>Angle (%L1°) is greater than %L2°</source>
         <comment>IDS_NOSTACK_ANGLE</comment>
         <translation>L&apos;angle (%L1°) és més gran que %L2°</translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="373"/>
+        <location filename="../filestacker.cpp" line="385"/>
+        <source>Saving Stacked Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../filestacker.cpp" line="388"/>
         <source>The stacked image has been saved</source>
         <comment>IDS_STACKEDIMAGESAVED</comment>
         <translation>La imatge apilada ha estat guardada</translation>
     </message>
     <message>
-        <location filename="../filestacker.cpp" line="398"/>
+        <location filename="../filestacker.cpp" line="413"/>
         <source>Image %1 has been added to the stack
 </source>
         <translation>La imatge %1 s&apos;ha afegit a la pila
@@ -232,13 +237,13 @@ Ctrl+4 per canviar el mode de 4 cantonades</translation>
 <context>
     <name>DSS::ImageViewer</name>
     <message>
-        <location filename="../imageviewer.cpp" line="208"/>
+        <location filename="../imageviewer.cpp" line="209"/>
         <source>The stacked image will be saved as soon as possible</source>
         <comment>IDS_STACKEDIMAGEWILLBESAVED</comment>
         <translation>La imatge apilada serà guardada tan aviat com sigui possible</translation>
     </message>
     <message>
-        <location filename="../imageviewer.cpp" line="220"/>
+        <location filename="../imageviewer.cpp" line="221"/>
         <source>You must select an output folder first.
 Go to the Settings tab to select the Stacked Image Output Folder.</source>
         <comment>IDS_NOSTACKEDIMAGEFOLDER</comment>
@@ -246,7 +251,7 @@ Go to the Settings tab to select the Stacked Image Output Folder.</source>
 Vagi a les opcions d&apos;Ajustaments per a seleccionar el Directori de Sortida d&apos;Imatges Apilades.</translation>
     </message>
     <message>
-        <location filename="../imageviewer.cpp" line="230"/>
+        <location filename="../imageviewer.cpp" line="231"/>
         <source>The stacked image has been saved</source>
         <comment>IDS_STACKEDIMAGESAVED</comment>
         <translation>La imatge apilada ha estat guardada</translation>
@@ -510,7 +515,7 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
         <location filename="../ui/SettingsTab.ui" line="658"/>
         <location filename="../settingstab.cpp" line="88"/>
         <location filename="../settingstab.cpp" line="262"/>
-        <location filename="../settingstab.cpp" line="464"/>
+        <location filename="../settingstab.cpp" line="474"/>
         <source>Click here to select the warning file folder</source>
         <comment>IDC_WARNINGFILEFOLDER</comment>
         <translation>Feu clic aquí per seleccionar el direcotri del fitxer d&apos;advertència</translation>
@@ -519,8 +524,8 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
         <location filename="../ui/SettingsTab.ui" line="634"/>
         <location filename="../settingstab.cpp" line="87"/>
         <location filename="../settingstab.cpp" line="251"/>
-        <location filename="../settingstab.cpp" line="405"/>
-        <location filename="../settingstab.cpp" line="449"/>
+        <location filename="../settingstab.cpp" line="415"/>
+        <location filename="../settingstab.cpp" line="459"/>
         <source>Click here to set or change the email address</source>
         <comment>IDC_EMAIL</comment>
         <translation>Fes click aquí per a entrar una adreça de correu electrònic</translation>
@@ -529,7 +534,7 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
         <location filename="../ui/SettingsTab.ui" line="769"/>
         <location filename="../settingstab.cpp" line="89"/>
         <location filename="../settingstab.cpp" line="270"/>
-        <location filename="../settingstab.cpp" line="435"/>
+        <location filename="../settingstab.cpp" line="445"/>
         <source>Click here to select the stacked image output folder</source>
         <comment>IDC_STACKEDOUTPUTFOLDER</comment>
         <translation>Faci click aquí per a seleccionar el directori de sortida</translation>
@@ -541,7 +546,7 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingstab.cpp" line="375"/>
+        <location filename="../settingstab.cpp" line="377"/>
         <source>Select Stacked Image Output Folder</source>
         <comment>IDS_SELECTSTACKEDFOLDER</comment>
         <translation></translation>
@@ -550,14 +555,14 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
 <context>
     <name>DeepSkyStackerLive</name>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="157"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="130"/>
         <source>This beta version of DeepSkyStacker has expired
 You can probably get another one or download the final release from the web site.</source>
         <translation>Aquesta versió beta de DeepSkyStacker ha caducat
 Probablement en podeu obtenir un altre o descarregar la versió final del lloc web.</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="456"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="434"/>
         <source>
 How to use  DeepSkyStacker Live ?
 </source>
@@ -567,7 +572,7 @@ Com usar el DeepSkyStacker Live?
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="459"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="437"/>
         <source>Step 1
 Check the Settings tabs for all the stacking and warning settings
 
@@ -579,7 +584,7 @@ Comprovi la pestanya de Configuració per a tot el procés d&apos;apilat i els a
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="462"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="440"/>
         <source>Step 2
 Click on the Monitor button to start monitoring the folder
 When monitoring is active incoming images are only registered but not stacked.
@@ -592,7 +597,7 @@ Faci click en el botó Supervisar per a començar a supervisar el directori\nQua
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="466"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="444"/>
         <source>Step 3
 To start stacking the images click on the Stack button
 At this point all the incoming (and all previously registered) images will be stacked.
@@ -603,7 +608,7 @@ Per a començar a apilar les imatges, faci click en el botó Apilar\nEn aquest m
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="470"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="448"/>
         <source>You can pause/restart the stacking process by clicking on the Stack button.
 </source>
         <comment>IDS_LOG_STARTING_4</comment>
@@ -611,7 +616,7 @@ Per a començar a apilar les imatges, faci click en el botó Apilar\nEn aquest m
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="473"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="451"/>
         <source>To stop monitoring and stacking click on the Stop button.
 
 </source>
@@ -621,126 +626,125 @@ Per a començar a apilar les imatges, faci click en el botó Apilar\nEn aquest m
 </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="526"/>
-        <location filename="../DeepSkyStackerLive.cpp" line="1211"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="521"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1226"/>
         <source>No stacked image</source>
         <comment>IDS_NOSTACKEDIMAGE</comment>
         <translation>No hi ha cap imatge apilada</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="527"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="522"/>
         <source>No image loaded</source>
         <comment>IDS_NOIMAGELOADED</comment>
         <translation>No hi ha cap imatge carregada</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="581"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="576"/>
         <source>Status</source>
         <translation>Condició</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="582"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="577"/>
         <source>File</source>
         <comment>IDS_COLUMN_FILE</comment>
         <translation>Arxiu</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="583"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="578"/>
         <source>Exposure</source>
         <comment>IDS_COLUMN_EXPOSURE</comment>
         <translation>Exposició</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="584"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="579"/>
         <source>Aperture</source>
         <comment>IDS_COLUMN_APERTURE</comment>
         <translation>Obertura</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="585"/>
         <source>Score</source>
         <comment>IDS_COLUMN_SCORE</comment>
-        <translation>Puntuació</translation>
+        <translation type="vanished">Puntuació</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="586"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="580"/>
         <source>Quality</source>
         <comment>IDS_COLUMN_MEANQUALITY</comment>
         <translation>Qualitat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="587"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="581"/>
         <source>#Stars</source>
         <comment>IDS_COLUMN_STARS</comment>
         <translation># Estrelles</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="588"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="582"/>
         <source>FWHM</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="589"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="583"/>
         <source>dX</source>
         <comment>IDS_COLUMN_DX</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="590"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="584"/>
         <source>dY</source>
         <comment>IDS_COLUMN_DY</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="591"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="585"/>
         <source>Angle</source>
         <comment>IDS_COLUMN_ANGLE</comment>
         <translation>Àngle</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="592"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="586"/>
         <source>Date/Time</source>
         <comment>IDS_COLUMN_DATETIME</comment>
         <translation>Data/Hora</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="593"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="587"/>
         <source>Size</source>
         <comment>IDS_COLUMN_SIZES</comment>
         <translation>Grandària</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="594"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="588"/>
         <source>CFA</source>
         <comment>IDS_COLUMN_CFA</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="595"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="589"/>
         <source>Depth</source>
         <comment>IDS_COLUMN_DEPTH</comment>
         <translation>Profunditat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="596"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="590"/>
         <source>Info</source>
         <comment>IDS_COLUMN_INFOS</comment>
         <translation>Informació</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="597"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="591"/>
         <source>ISO/Gain</source>
         <comment>IDS_COLUMN_ISO_GAIN</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="598"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="592"/>
         <source>Sky Background</source>
         <comment>IDS_COLUMN_SKYBACKGROUND</comment>
         <translation>Fons de cel</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="701"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="700"/>
         <source>%1 is not a directory. Please select a valid directory.</source>
         <translation>55 / 5,000
 Translation results
@@ -748,7 +752,7 @@ Translation result
 %1 no és un directori. Seleccioneu un directori vàlid.</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="711"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="710"/>
         <source>Start monitoring folder %1
 </source>
         <comment>IDS_LOG_STARTMONITORING</comment>
@@ -768,52 +772,52 @@ Translation result
         <translation>Parar d&apos;Apilar Arxius</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="751"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="753"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation>Ayuda DeepSkyStacker.chm</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="856"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="871"/>
         <source>You cannot change the monitored folder while monitoring.</source>
         <comment>IDS_CANTCHANGEMONITOREDFOLDER</comment>
         <translation>Vostè no pot canviar el directori supervisat mentre s&apos;està supervisant.</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="868"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="883"/>
         <source>Select the folder to be monitored</source>
         <comment>IDS_SELECTMONITOREDFOLDER</comment>
         <translation>Seleccioni la carpeta supervisada</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="903"/>
-        <location filename="../DeepSkyStackerLive.cpp" line="1250"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="926"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1265"/>
         <source>Stacked</source>
         <comment>IDS_STATUS_STACKED</comment>
         <translation>Apilat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="909"/>
-        <location filename="../DeepSkyStackerLive.cpp" line="1168"/>
-        <location filename="../DeepSkyStackerLive.cpp" line="1235"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="932"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1183"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1250"/>
         <source>Pending</source>
         <translation>Pendents</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="910"/>
-        <location filename="../DeepSkyStackerLive.cpp" line="1241"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="933"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1256"/>
         <source>Registered</source>
         <comment>IDS_STATUS_REGISTERED</comment>
         <translation>Registrat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1019"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1034"/>
         <source>Start Stacking files</source>
         <comment>IDS_LOG_STARTSTACKING</comment>
         <translation>Començar a Apilar Arxius</translation>
     </message>
     <message numerus="yes">
-        <location filename="../DeepSkyStackerLive.cpp" line="1084"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1099"/>
         <source>You have %n image(s) in the monitored folder.
 Do you want to process them?</source>
         <comment>IDS_USEEXISTINGIMAGES</comment>
@@ -825,7 +829,7 @@ Vol processar-les?</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../DeepSkyStackerLive.cpp" line="1095"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1110"/>
         <source>%n new file(s) found
 </source>
         <comment>IDS_LOG_NEWFILESFOUND</comment>
@@ -837,60 +841,60 @@ Vol processar-les?</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1222"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1237"/>
         <source>Click here to save the stacked image to file</source>
         <comment>IDS_SAVESTACKEDIMAGE</comment>
         <translation>Faci click aquí per a guardar la imatge apilada a un arxiu</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1238"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1253"/>
         <source>Loaded</source>
         <comment>IDS_STATUS_LOADED</comment>
         <translation>Carregat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1244"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1259"/>
         <source>Stack delayed</source>
         <comment>IDS_STATUS_STACKDELAYED</comment>
         <translation>Apilat ajornat</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1247"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1262"/>
         <source>Not stackable</source>
         <comment>IDS_STATUS_NOTSTACKABLE</comment>
         <translation>No apilable</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1330"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1345"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1332"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1347"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Si</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1335"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1350"/>
         <source>RGB %1 bit/ch</source>
         <comment>IDS_FORMAT_RGB</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1337"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1352"/>
         <source>Gray %1 bit</source>
         <comment>IDS_FORMAT_GRAY</comment>
         <translation>Gris %1 bit</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1349"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1364"/>
         <source>%1%</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStackerLive.cpp" line="1530"/>
+        <location filename="../DeepSkyStackerLive.cpp" line="1545"/>
         <source>Pending: %1 - Registered: %2 - Stacked: %3 - Total exposure time: %4</source>
         <translation>Pendent: %1 - Registrat: %2 - Apilat: %3 - Temps d&apos;exposició total: %4</translation>
     </message>
@@ -932,34 +936,34 @@ Vol processar-les?</numerusform>
         <translation>Llista d&apos;imatges</translation>
     </message>
     <message>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="259"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="264"/>
         <source>Log</source>
         <comment>IDC_LOGLIST</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="264"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="269"/>
         <source>Settings</source>
         <comment>IDC_WARNINGS</comment>
         <translation>Configuració</translation>
     </message>
     <message>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="280"/>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="283"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="285"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="288"/>
         <source>Monitor</source>
         <comment>IDC_MONITOR</comment>
         <translation>Supervisar</translation>
     </message>
     <message>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="296"/>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="299"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="301"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="304"/>
         <source>Stack</source>
         <comment>IDC_STACK_DSSLIVE</comment>
         <translation>Apilar</translation>
     </message>
     <message>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="308"/>
-        <location filename="../ui/DeepSkyStackerLive.ui" line="311"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="313"/>
+        <location filename="../ui/DeepSkyStackerLive.ui" line="316"/>
         <source>Stop</source>
         <comment>IDC_STOP</comment>
         <translation>Atura</translation>
