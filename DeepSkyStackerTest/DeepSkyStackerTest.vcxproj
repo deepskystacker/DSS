@@ -111,6 +111,10 @@
       <AdditionalDependencies>ZClass.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>../ZClass/x64/debug;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
+    <PostBuildEvent>
+      <Command>if exist "$(SolutionDir)vld.ini" copy /Y "$(SolutionDir)vld.ini" "$(OutDir)"</Command>
+      <Message>Copy vld.ini (VLD settings) to the output directory</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>

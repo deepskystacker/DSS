@@ -255,7 +255,8 @@ $(QtToolsPath)\windeployqt $(TargetPath)</Command>
     </Manifest>
     <CustomBuildStep />
     <PostBuildEvent>
-      <Command>call $(QtToolsPath)\qtenv2.bat
+      <Command>if exist "$(SolutionDir)vld.ini" copy /Y "$(SolutionDir)vld.ini" "$(OutDir)"
+call $(QtToolsPath)\qtenv2.bat
 call "$(VCInstallDir)Auxiliary\Build\vcvars64.bat"
 $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     </PostBuildEvent>

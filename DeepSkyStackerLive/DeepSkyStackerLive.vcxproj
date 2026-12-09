@@ -164,6 +164,10 @@
     <QtUic>
       <QtUicDir>.\GeneratedFiles\%(RelativeDir)</QtUicDir>
     </QtUic>
+    <PostBuildEvent>
+      <Command>if exist "$(SolutionDir)vld.ini" copy /Y "$(SolutionDir)vld.ini" "$(OutDir)"</Command>
+      <Message>Copy vld.ini (VLD settings) to the output directory</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Midl>
