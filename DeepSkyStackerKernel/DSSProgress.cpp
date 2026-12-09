@@ -227,11 +227,21 @@ void startProgressText(QPromise<void>* promise, const QString& text)
 {
 	if (!promise)
 		return;
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
+
 	{
 		std::lock_guard lock{ DSS::registryMutex };
+
 		for (DSS::ProgressBars* bars : DSS::registry)
 			if (bars->setBarText(promise, text))
 				return;
 	}
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic pop
+#endif
+
 	promise->setProgressValueAndText(promise->future().progressMinimum() + 1, text);
 }
