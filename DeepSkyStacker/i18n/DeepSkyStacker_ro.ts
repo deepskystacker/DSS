@@ -1729,17 +1729,17 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Eroare necunoscută</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Eroare</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Operațiunea a eșuat: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

@@ -1724,17 +1724,17 @@ Right-click to change Autostretch parameters</source>
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Error desconocido</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Error</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>La operación ha fallado: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

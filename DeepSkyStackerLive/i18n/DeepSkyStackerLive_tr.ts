@@ -201,7 +201,7 @@
     <message>
         <location filename="../filestacker.cpp" line="385"/>
         <source>Saving Stacked Image</source>
-        <translation type="unfinished"></translation>
+        <translation>İstiflenen görüntü kaydediliyor</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="388"/>

@@ -1725,17 +1725,17 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Onbekende fout</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Fout</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>De bewerking is mislukt: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

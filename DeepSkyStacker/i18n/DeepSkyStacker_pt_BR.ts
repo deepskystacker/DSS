@@ -1727,17 +1727,17 @@ Clique com o botão direito do mouse para alterar os parâmetros de alongamento 
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro desconhecido</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>A operação falhou: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

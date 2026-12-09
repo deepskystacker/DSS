@@ -201,7 +201,7 @@
     <message>
         <location filename="../filestacker.cpp" line="385"/>
         <source>Saving Stacked Image</source>
-        <translation type="unfinished"></translation>
+        <translation>正在儲存疊合影像</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="388"/>

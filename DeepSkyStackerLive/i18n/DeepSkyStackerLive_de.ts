@@ -203,7 +203,7 @@
     <message>
         <location filename="../filestacker.cpp" line="385"/>
         <source>Saving Stacked Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestacktes Bild wird gespeichert</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="388"/>

@@ -1730,17 +1730,17 @@ Klikněte pravým tlačítkem myši pro změnu parametrů automatického roztaž
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Neznámá chyba</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Operace selhala: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

@@ -1724,17 +1724,17 @@ Feu clic amb el botó dret per canviar els paràmetres d&apos;estirament automà
         <location filename="../progressdlg.cpp" line="253"/>
         <location filename="../progressdlg.cpp" line="257"/>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>Error desconegut</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="267"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Error</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="268"/>
         <source>The operation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;operació ha fallat: %1</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="119"/>

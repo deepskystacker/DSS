@@ -203,7 +203,7 @@
     <message>
         <location filename="../filestacker.cpp" line="385"/>
         <source>Saving Stacked Image</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;està guardant la imatge apilada</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="388"/>
