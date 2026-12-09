@@ -8,7 +8,7 @@ namespace DSS
 {
 
 	// Can't be const due to RegisterPicture(pBitmap).
-	std::shared_ptr<CMemoryBitmap> StarMaskEngine::createStarMask(CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+	std::shared_ptr<CMemoryBitmap> StarMaskEngine::createStarMask(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 	{
 		CLightFrameInfo LightFrame;
 
@@ -32,7 +32,8 @@ namespace DSS
 			if (pProgress != nullptr)
 			{
 				const QString strText(QCoreApplication::translate("StarMask", "Creating Star Mask...", "IDS_CREATINGSTARMASK"));
-				pProgress->Start2(strText, static_cast<int>(vStars.size()));
+				pProgress->setProgressRange(0, static_cast<int>(vStars.size()));
+				startProgressText(pProgress, strText);
 			}
 
 			for (size_t k = 0; k < vStars.size(); k++)
@@ -73,10 +74,8 @@ namespace DSS
 					}
 				}
 				if (pProgress != nullptr)
-					pProgress->Progress2(static_cast<int>(k + 1));
+					pProgress->setProgressValue(static_cast<int>(k + 1));
 			}
-			if (pProgress != nullptr)
-				pProgress->End2();
 		}
 
 		return pOutBitmap;

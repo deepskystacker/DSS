@@ -27,7 +27,7 @@ void CFlatFrame::Clear()
 	m_pFlatFrame.reset();
 }
 
-bool CFlatFrame::ApplyFlat(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBase * pProgress)
+bool CFlatFrame::ApplyFlat(std::shared_ptr<CMemoryBitmap> pTarget, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -57,7 +57,7 @@ bool CFlatFrame::ApplyFlat(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBa
 			const bool bUseCFA = IsCFA();
 			
 			if (pProgress != nullptr)
-				pProgress->Start2(height);
+				pProgress->setProgressRange(0, height);
 			bResult = true;
 
 			int	rowProgress = 0;
@@ -94,11 +94,9 @@ bool CFlatFrame::ApplyFlat(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBa
 				}
 
 				if (omp_get_thread_num() == 0 && pProgress != nullptr)
-					pProgress->Progress2(rowProgress += nrProcessors);
+					pProgress->setProgressValue(rowProgress += nrProcessors);
 			}
 
-			if (pProgress != nullptr)
-				pProgress->End2();
 		}
 		else
 		{
@@ -116,19 +114,17 @@ bool CFlatFrame::ApplyFlat(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBa
 
 /* ------------------------------------------------------------------- */
 
-void CFlatFrame::ComputeFlatNormalization(OldProgressBase* pProgress)
+void CFlatFrame::ComputeFlatNormalization(QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	if (IsOk() && !m_bComputed)
 	{
 		ZTRACE_RUNTIME("Compute Flat normalization");
-		QString	strStart2;
-
 		if (pProgress)
 		{
-			strStart2 = pProgress->GetStart2Text();
 			const QString strText(QCoreApplication::translate("FlatFrame", "Calibrating Master Flat", "IDS_NORMALIZINGMASTERFLAT"));
-			pProgress->Start2(strText, m_pFlatFrame->RealHeight());
+			pProgress->setProgressRange(0, m_pFlatFrame->RealHeight());
+			startProgressText(pProgress, strText);
 		};
 
 		// Color compute flat is not monochrome and not CFA
@@ -217,7 +213,7 @@ void CFlatFrame::ComputeFlatNormalization(OldProgressBase* pProgress)
 			};
 
 			if (pProgress)
-				pProgress->Progress2(j+1);
+				pProgress->setProgressValue(j+1);
 		};
 
 		if (m_pFlatFrame->IsMonochrome() && !bCFA)
@@ -241,11 +237,6 @@ void CFlatFrame::ComputeFlatNormalization(OldProgressBase* pProgress)
 				m_FlatNormalization.SetParameters(1.0);
 		};
 
-		if (pProgress)
-		{
-			pProgress->End2();
-			pProgress->Start2(strStart2, 0);
-		};
 		m_bComputed = true;
 	};
 };

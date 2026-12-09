@@ -45,6 +45,9 @@
     <ClCompile Include="PixelIteratorTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ProgressTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="DssRectTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

@@ -171,7 +171,7 @@ void PopRAWSettings()
 
 namespace { // Only use in this .cpp file
 
-	static thread_local OldProgressBase* g_Progress;
+	static thread_local QPromise<void>* g_Progress;
 
 	class DSSLibRaw : public LibRaw
 	{
@@ -303,7 +303,7 @@ namespace { // Only use in this .cpp file
 		}
 
 		bool IsRawFile() const;
-		bool LoadRawFile(CMemoryBitmap* pBitmap, OldProgressBase* pProgress);
+		bool LoadRawFile(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
 
 		QString getModel()
 		{
@@ -450,7 +450,7 @@ namespace { // Only use in this .cpp file
 #endif
 
 
-	bool CRawDecod::LoadRawFile(CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+	bool CRawDecod::LoadRawFile(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 	{
 		ZFUNCTRACE_RUNTIME();
 
@@ -934,7 +934,7 @@ bool IsRAWPicture(const fs::path& path, BitmapInfo& BitmapInfo)
 
 /* ------------------------------------------------------------------- */
 
-bool LoadRAWPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress)
+bool LoadRAWPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;

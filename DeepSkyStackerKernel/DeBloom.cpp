@@ -1007,7 +1007,7 @@ std::shared_ptr<C8BitGrayBitmap> CDeBloom::CreateMask(CMemoryBitmap const* pBitm
 		m_fBackground = ComputeBackgroundValue(pBitmap);
 
 		if (m_pProgress != nullptr)
-			m_pProgress->Start2(m_lHeight);
+			m_pProgress->setProgressRange(0, m_lHeight);
 
 		// Start at the bottom
 		for (int j = m_lHeight-1;j>=0;j--)
@@ -1026,11 +1026,9 @@ std::shared_ptr<C8BitGrayBitmap> CDeBloom::CreateMask(CMemoryBitmap const* pBitm
 				}
 			}
 			if (m_pProgress != nullptr)
-				m_pProgress->Progress2(j+1);
+				m_pProgress->setProgressValue(j+1);
 		}
 
-		if (m_pProgress != nullptr)
-			m_pProgress->End2();
 	}
 
 #ifdef DEBUGDEBLOOM
@@ -1204,21 +1202,19 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 
 	{
 		if (m_pProgress != nullptr)
-			m_pProgress->Start2(static_cast<int>(m_vBloomedStars.size()));
+			m_pProgress->setProgressRange(0, static_cast<int>(m_vBloomedStars.size()));
 
 		for (size_t i = 0; i < m_vBloomedStars.size(); i++)
 		{
 			if (m_pProgress != nullptr)
-				m_pProgress->Progress2(static_cast<int>(i) + 1);
+				m_pProgress->setProgressValue(static_cast<int>(i) + 1);
 			ComputeStarCenter(pBitmap, pMask.get(), m_vBloomedStars[i]);
 		}
 
-		if (m_pProgress != nullptr)
-			m_pProgress->End2();
 	}
 
 	if (m_pProgress != nullptr)
-		m_pProgress->Start2(m_lWidth);
+		m_pProgress->setProgressRange(0, m_lWidth);
 
 	std::vector<QPoint> vUnprocessed;
 	std::vector<QPoint> vProcessed;
@@ -1249,7 +1245,7 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 			}
 		}
 		if (m_pProgress != nullptr)
-			m_pProgress->Progress2(i+1);
+			m_pProgress->setProgressValue(i+1);
 	}
 
 	// Process recursively unprocessed
@@ -1297,8 +1293,6 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 			pMask->SetPixel(point.x(), point.y(), 255.0);
 	}
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 #ifdef DEBUGDEBLOOM
 	WriteTIFF("E:\\BloomImage_Step1.tif", pBitmap, nullptr, nullptr);
@@ -1316,14 +1310,14 @@ void CDeBloom::DeBloom(CMemoryBitmap* pBitmap, std::shared_ptr<C8BitGrayBitmap> 
 }
 
 
-void CDeBloom::CreateBloomMask(CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+void CDeBloom::CreateBloomMask(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	m_pProgress = pProgress;
 	this->m_pMask = CreateMask(pBitmap);
 }
 
 
-void CDeBloom::DeBloomImage(CMemoryBitmap * pBitmap, OldProgressBase * pProgress)
+void CDeBloom::DeBloomImage(CMemoryBitmap * pBitmap, QPromise<void>* pProgress)
 {
 	m_pProgress = pProgress;
 	if (static_cast<bool>(m_pMask))

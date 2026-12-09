@@ -65,7 +65,7 @@ void DeepSkyStackerCommandLine::reportError(const QString& message, const QStrin
 
 void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStream& consoleOut)
 {
-	DSS::OldProgressConsole progress(stackingParams.GetTerminalMode());
+	DSS::ProgressConsole progress(stackingParams.GetTerminalMode());
 	DSS::FrameList frameList;
 	bool bContinue = true;
 	bool bUseFits = stackingParams.IsOptionSet(StackingParams::eStackingOption::FITS_OUTPUT);
@@ -94,7 +94,11 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		// Register checked light frames
 		CRegisterEngine	RegisterEngine;
 		RegisterEngine.OverrideIntermediateFileFormat(bUseFits ? IFF_FITS : IFF_TIFF);
-		bContinue = RegisterEngine.RegisterLightFrames(tasks, frameList.getReferenceFrame(), stackingParams.IsOptionSet(StackingParams::eStackingOption::FORCE_REGISTER), &progress);
+		const bool forceRegister = stackingParams.IsOptionSet(StackingParams::eStackingOption::FORCE_REGISTER);
+		progress.run([&](DSS::ProgressBars* bars)
+			{
+				bContinue = RegisterEngine.RegisterLightFrames(tasks, frameList.getReferenceFrame(), forceRegister, bars);
+			});
 	}
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING) && bContinue)
 	{
@@ -105,7 +109,10 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		StackingEngine.SetSaveIntermediate(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_INTERMEDIATE));
 		StackingEngine.SetSaveCalibrated(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_CALIBRATED));
 		StackingEngine.OverrideIntermediateFileFormat(bUseFits ? IFF_FITS : IFF_TIFF);
-		bContinue = StackingEngine.StackLightFrames(tasks, &progress, pBitmap);
+		progress.run([&](DSS::ProgressBars* bars)
+			{
+				bContinue = StackingEngine.StackLightFrames(tasks, bars, pBitmap);
+			});
 		if (bContinue)
 		{
 			fs::path outputPath(stackingParams.GetOutputFilename().toStdU16String());
@@ -305,11 +312,18 @@ void DeepSkyStackerCommandLine::SaveBitmap(StackingParams& stackingParams, const
 	if (!(pBitmap && !stackingParams.GetOutputFilename().isEmpty()))
 		return;
 
-	DSS::OldProgressConsole progress(stackingParams.GetTerminalMode());
+	DSS::ProgressConsole progress(stackingParams.GetTerminalMode());
 
 	const QString strText(QCoreApplication::translate("DeepSkyStackerCL", "Saving Final image in %1", "IDS_SAVINGFINAL").arg(stackingParams.GetOutputFilename()));
-	progress.Start1(strText, 0);
-	progress.Start2(strText, 0);
+	progress.run([&](DSS::ProgressBars* bars)
+		{
+			bars->beginMain(strText, 0, false);
+			SaveBitmapWithProgress(stackingParams, pBitmap, subBar(bars));
+		});
+}
+
+void DeepSkyStackerCommandLine::SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress)
+{
 
 	bool bMonochrome = pBitmap->IsMonochrome();
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::FITS_OUTPUT))
@@ -329,7 +343,7 @@ void DeepSkyStackerCommandLine::SaveBitmap(StackingParams& stackingParams, const
 		default:
 			break;
 		}
-		WriteFinalFITS(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), &progress, fitsformat);
+		WriteFinalFITS(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, fitsformat);
 	}
 	else
 	{
@@ -350,7 +364,7 @@ void DeepSkyStackerCommandLine::SaveBitmap(StackingParams& stackingParams, const
 				break;
 			}
 		}
-		WriteTIFF(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), &progress, tiffFormat, stackingParams.GetTiffCompression(), nullptr);
+		WriteTIFF(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, tiffFormat, stackingParams.GetTiffCompression(), nullptr);
 	}
 }
 

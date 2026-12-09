@@ -40,6 +40,8 @@
 #include "ui/ui_OldProgressDlg.h"
 #include "DeepSkyStacker.h"
 #include "Multitask.h"
+#include <QtConcurrentRun>
+#include <QThreadPool>
 
 namespace DSS
 {
@@ -193,5 +195,63 @@ namespace DSS
 		QSizePolicy policy = widget.sizePolicy();
 		policy.setRetainSizeWhenHidden(true);
 		widget.setSizePolicy(policy);
+	}
+
+	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work)
+	{
+		ProgressDlg dlg{ parent };
+		const QPointer<ProgressDlg> dialog{ &dlg };
+
+		// The hooks are called on the worker thread.  Each does its job on the
+		// GUI thread, in order.  (Nothing can be left queued for a dialog that
+		// has gone: we do not return until the worker has finished.)
+		const auto post = [dialog](auto&& fn)
+		{
+			if (dialog)
+				QMetaObject::invokeMethod(dialog.data(), [dialog, fn]() { if (dialog) fn(*dialog); }, Qt::QueuedConnection);
+		};
+
+		ProgressBars::Hooks hooks;
+		hooks.title = [post](const QString& title) { post([title](ProgressDlg& d) { d.setTitleText(title); }); };
+		hooks.cancelEnabled = [post](bool enabled) { post([enabled](ProgressDlg& d) { d.setCancelEnabled(enabled); }); };
+		hooks.mainText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showMainText(text); }); };
+		hooks.detailText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showDetailText(text); }); };
+		hooks.detail = [post](const QFuture<void>& f) { post([f](ProgressDlg& d) { d.setDetailFuture(f); }); };
+		hooks.warning = [dialog](const QString& text)
+		{
+			bool answer{ true };
+			if (dialog)
+				QMetaObject::invokeMethod(dialog.data(), [&]()
+					{
+						answer = (QMessageBox::question(dialog.data(), "", text) == QMessageBox::Yes);
+					}, Qt::BlockingQueuedConnection);
+			return answer;
+		};
+
+		// Our own pool, so that we cannot starve (or be starved by) the tasks that
+		// the kernel code runs on the global pool.
+		QThreadPool pool;
+		pool.setMaxThreadCount(1);
+
+		QFuture<void> future = QtConcurrent::run(&pool,
+			[work = std::move(work), hooks = std::move(hooks)](QPromise<void>& promise)
+			{
+				ProgressBars progress{ promise, hooks };
+				work(&progress);
+			});
+
+		dlg.setFuture(future);
+		dlg.exec();				// Closes itself when the worker has finished
+		future.waitForFinished();	// Rethrows anything the worker threw
+
+		return !dlg.isCanceled();
+	}
+
+	void runOnGuiThread(const std::function<void()>& fn)
+	{
+		if (QThread::currentThread() == QCoreApplication::instance()->thread())
+			fn();
+		else
+			QMetaObject::invokeMethod(QCoreApplication::instance(), fn, Qt::BlockingQueuedConnection);
 	}
 }

@@ -37,12 +37,21 @@
 // ProgressLive.h : Defines the DSS Live Progress class
 //
 #include <QObject>
-#include "DSSProgress.h"
+#include <QFutureWatcher>
+#include <QPromise>
+#include <memory>
 
 namespace DSS
 {
-
-	class ProgressLive : public QObject, public OldProgressBase
+	//
+	// The progress display of DeepSkyStackerLive: a bar in its window.
+	//
+	// The kernel code reports progress through the QPromise of a Bar, from
+	// whatever thread it runs on.  A watcher (on the GUI thread) turns that
+	// into the signals the window is connected to.  The file registrar and the
+	// file stacker work at the same time, so each has its own Bar.
+	//
+	class ProgressLive : public QObject
 	{
 		Q_OBJECT
 
@@ -51,48 +60,37 @@ namespace DSS
 		void endProgress();
 
 	public:
-		ProgressLive(QObject* parent = nullptr);
+		class Bar
+		{
+		public:
+			explicit Bar(ProgressLive& owner);
+			~Bar();
+			Bar(const Bar&) = delete;
+			Bar& operator=(const Bar&) = delete;
+
+			// For the kernel code.
+			QPromise<void>* promise() { return &promise_; }
+
+			// An operation starts: its text goes to the log.
+			void begin(const QString& text);
+			// The operation has finished: hide the bar.
+			void end();
+
+		private:
+			ProgressLive& owner_;
+			QPromise<void> promise_;
+			QFutureWatcher<void> watcher_;
+			QString text_;
+		};
+
+		explicit ProgressLive(QObject* parent = nullptr);
 		~ProgressLive() override;
 
-		//
-		// These eight mfs implement the public interface defined in DSS::OldProgressBase
-		// Unlike DeepSkyStacker and DeepSkyStackerCL they run on whatever thread invokes
-		// them.
-		// 
-		// They or the functions they call emit Qt signals to update the progress
-		// information in the DeepSkyStackerLive window.
-		//
-		virtual void Start1(const QString& szTitle, int lTotal1, bool bEnableCancel = true) override;
-		virtual void Progress1(const QString& szText, int lAchieved1) override;
-		virtual void Start2(const QString& szText, int lTotal2) override;
-		virtual void Progress2(const QString& szText, int lAchieved2) override;
-		virtual void End2() override;
-		virtual void Close() override;
-		virtual bool IsCanceled() const override { return false; }
-		virtual bool Warning([[maybe_unused]]const QString& szText) override { return true; }
-
-		virtual const QString& GetStart1Text() const override { return progress1Text; }
-		virtual const QString& GetStart2Text() const override { return progress2Text; }
-/*
-		void setTimeRemaining(const QString& strText);
-		void setProgress1Range(int nMin, int nMax);
-		void setProgress2Range(int nMin, int nMax);
-		void setItemVisibility(bool bSet1, bool bSet2);
-
-		void EnableCancelButton(bool bState);
-*/
-
-	protected:
-		// OldProgressBase
-		virtual void applyProcessorsUsed([[maybe_unused]] int nCount) override {}
+		Bar& registrarBar() { return registrar_; }
+		Bar& stackerBar() { return stacker_; }
 
 	private:
-		QString progress1Text;
-		QString progress2Text;
-		int total1;
-		int total2;
-		int achieved1;
-		int achieved2;
-		QRecursiveMutex mutex;
+		Bar registrar_;
+		Bar stacker_;
 	};
 }

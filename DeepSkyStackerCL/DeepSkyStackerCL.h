@@ -113,6 +113,7 @@ protected:
 	static bool fileExists(const QString& path);
 	static bool checkFileCanBeWrittenTo(const QString& path);
 	static void SaveBitmap(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap> pBitmap);
+	static void SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress);
 	static void Process(StackingParams& stackingParams, QTextStream& consoleOut);
 
 protected:

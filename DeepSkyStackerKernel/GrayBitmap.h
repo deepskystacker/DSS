@@ -1,8 +1,8 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "MemoryBitmap.h"
 #include "CFABitmapInfo.h"
 
-namespace DSS { class OldProgressDlg; }
 
 namespace {
 	template <typename TType>
@@ -188,7 +188,7 @@ public:
 	virtual bool SetScanLine(size_t j, void* pScanLine) override;
 	virtual std::shared_ptr<CMultiBitmap> CreateEmptyMultiBitmap() const override;
 
-	virtual void RemoveHotPixels(DSS::OldProgressBase* pProgress = nullptr) override;
+	virtual void RemoveHotPixels(QPromise<void>* pProgress = nullptr) override;
 
 	TType* GetGrayPixel(const int i, const int j)
 	{

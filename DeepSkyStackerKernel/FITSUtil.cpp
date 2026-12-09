@@ -775,7 +775,7 @@ bool CFITSReader::Read()
 	if (m_fits != nullptr)
 	{
 		if (m_pProgress != nullptr)
-			m_pProgress->Start2(m_lHeight);
+			m_pProgress->setProgressRange(0, m_lHeight);
 
 		ZTRACE_RUNTIME("FITS colours=%d, bps=%d, w=%d, h=%d", colours, m_lBitsPerPixel, m_lWidth, m_lHeight);
 
@@ -1087,7 +1087,7 @@ bool CFITSReader::Read()
 			atomicMax(atomicBlueMax, rowBlueMax);
 
 			if (m_pProgress != nullptr && 0 == omp_get_thread_num() && (rowProgress++ % 25) == 0)	// Are we on the master thread?
-				m_pProgress->Progress2(row);
+				m_pProgress->setProgressValue(row);
 		}
 		const double redMin = atomicRedMin.load(), redMax = atomicRedMax.load();
 		const double greenMin = atomicGreenMin.load(), greenMax = atomicGreenMax.load();
@@ -1190,8 +1190,6 @@ bool CFITSReader::Read()
 				result = false;
 			}
 		}
-		if (m_pProgress)
-			m_pProgress->End2();
 	}
 
 	return result;
@@ -1221,7 +1219,7 @@ private :
 	std::shared_ptr<CMemoryBitmap> m_pBitmap;
 
 public :
-	CFITSReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress) :
+	CFITSReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress) :
 		CFITSReader{ szFileName, pProgress },
 		m_outBitmap{ rpBitmap }
 	{}
@@ -1430,7 +1428,7 @@ void CFITSReadInMemoryBitmap::OnClose()
 }
 
 
-bool ReadFITS(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress)
+bool ReadFITS(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	CFITSReadInMemoryBitmap	fitsReader{ szFileName, rpBitmap, pProgress };
@@ -1895,7 +1893,7 @@ bool CFITSWriter::Write()
 			// Start the progress bar
 			//
 			if (m_pProgress)
-				m_pProgress->Start2(m_lHeight);
+				m_pProgress->setProgressRange(0, m_lHeight);
 
 			for (int j = 0; j < m_lHeight; j++)
 			{
@@ -2024,11 +2022,9 @@ bool CFITSWriter::Write()
 				}
 
 				if (m_pProgress)
-					m_pProgress->Progress2(j + 1);
+					m_pProgress->setProgressValue(j + 1);
 			}
 
-			if (m_pProgress)
-				m_pProgress->End2();
 		}
 	}
 
@@ -2067,7 +2063,7 @@ private :
 	FITSFORMAT GetBestFITSFormat(const CMemoryBitmap* pBitmap);
 
 public :
-	CFITSWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress) :
+	CFITSWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress) :
 		CFITSWriter(szFileName, pProgress),
 		m_pMemoryBitmap{ pBitmap }
 	{}
@@ -2204,7 +2200,7 @@ bool CFITSWriteFromMemoryBitmap::OnClose()
 
 /* ------------------------------------------------------------------- */
 
-bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, FITSFORMAT FITSFormat)
+bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -2237,7 +2233,7 @@ bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgr
 
 /* ------------------------------------------------------------------- */
 
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, FITSFORMAT FITSFormat, const QString& szDescription, int lISOSpeed, int lGain, double fExposure)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat, const QString& szDescription, int lISOSpeed, int lGain, double fExposure)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -2269,19 +2265,19 @@ bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 
 /* ------------------------------------------------------------------- */
 
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, FITSFORMAT FITSFormat)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat)
 {
 	return WriteFITS(szFileName, pBitmap, pProgress, FITSFormat, /*szDescription*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0);
 }
 
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, FITSFORMAT FITSFormat, const QString& szDescription)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat, const QString& szDescription)
 {
 	return WriteFITS(szFileName, pBitmap, pProgress, FITSFormat, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0);
 }
 
 /* ------------------------------------------------------------------- */
 
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -2310,12 +2306,12 @@ bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 };
 
 /* ------------------------------------------------------------------- */
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	return WriteFITS(szFileName, pBitmap, pProgress, /*szDestription*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0);
 }
 
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, const QString& szDescription)
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription)
 {
 	return WriteFITS(szFileName, pBitmap, pProgress, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0);
 }
@@ -2328,7 +2324,7 @@ bool IsFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo)
 };
 
 
-int	LoadFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress)
+int	LoadFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	int result = -1; // -1 means not a FITS file.

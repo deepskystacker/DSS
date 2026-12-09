@@ -321,7 +321,6 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <ClCompile Include="picturelist.cpp" />
     <ClCompile Include="processingcontrols.cpp" />
     <ClCompile Include="ProcessingDlg.cpp" />
-    <ClCompile Include="oldprogressdlg.cpp" />
     <ClCompile Include="progressdlg.cpp" />
     <ClCompile Include="QualityChart.cpp" />
     <ClCompile Include="RenameGroup.cpp" />
@@ -444,7 +443,6 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtMoc Include="processingcontrols.h" />
     <QtMoc Include="MtfAutostretchSettings.h" />
     <QtMoc Include="RawDDPSettings.h" />
-    <QtMoc Include="oldprogressdlg.h" />
     <ClInclude Include="PlateSolveData.h" />
     <ClInclude Include="PlateSolveElevation.h" />
     <QtMoc Include="PlateSolveDownloadDlg.h" />

@@ -30,6 +30,7 @@ set(Source_Files
     "MatchingStarsTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
+    "ProgressTest.cpp"
     "RegisterTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"

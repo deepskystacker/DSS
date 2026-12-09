@@ -202,7 +202,7 @@ namespace DSS
 					stackingEngine.ComputeOffset(*lfi);
 					emit setImageOffsets(name, 0, 0, 0);
 
-					stackingEngine.AddImage(*lfi, pProgress);
+					stackingEngine.AddImage(*lfi, pProgress->stackerBar().promise());
 					emit fileStacked(lfi);
 					referenceFrameIsSet = true;
 					//
@@ -256,7 +256,7 @@ namespace DSS
 
 				if (isImageStackable(lfi.filePath, dX, dY, angle, strError))
 				{
-					stackingEngine.AddImage(lfi, pProgress);
+					stackingEngine.AddImage(lfi, pProgress->stackerBar().promise());
 					emit fileStacked(pInfo);
 
 					QPointF		pt1, pt2, pt3, pt4;
@@ -382,9 +382,9 @@ namespace DSS
 				fs::remove(file, ec);
 
 				const QString description("Autostacked Image");
-				pProgress->Start2("Saving Stacked Image", 0);
-				WriteTIFF(file, pStackedImage.get(), pProgress, description, 0, -1, stackingEngine.GetTotalExposure(), 0.0);
-				pProgress->End2();
+				pProgress->stackerBar().begin(tr("Saving Stacked Image"));
+				WriteTIFF(file, pStackedImage.get(), pProgress->stackerBar().promise(), description, 0, -1, stackingEngine.GetTotalExposure(), 0.0);
+				pProgress->stackerBar().end();
 				QString message{ tr("The stacked image has been saved", "IDS_STACKEDIMAGESAVED") + "\n" };
 				emit writeToLog(message, true);
 				emit stackedImageSaved();

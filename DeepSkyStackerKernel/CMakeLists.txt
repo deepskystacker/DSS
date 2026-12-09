@@ -51,6 +51,7 @@ set(Header_Files
     "dssbase.h"
     "DSSCommon.h"
     "DSSProgress.h"
+    "DSSProgressFwd.h"
     "dssrect.h"
     "DSSTools.h"
     "DSSVersion.h"

@@ -5,7 +5,7 @@
 #include "StackSettings.h"
 #include "zexcept.h"
 #include "ztrace.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "MasterFrames.h"
 #include "BitmapInfo.h"
 #include "BitmapExt.h"
@@ -320,7 +320,6 @@ namespace DSS
 			tasks.ResolveTasks();
 			if (tasks.m_vStacks.size())
 			{
-				DSS::OldProgressDlg				dlg{ DeepSkyStacker::instance() } ;
 				CStackingInfo& StackingInfo = tasks.m_vStacks[0];
 
 				if (StackingInfo.m_pLightTask &&
@@ -349,54 +348,64 @@ namespace DSS
 					if (StackingInfo.m_pLightTask)
 						StackingInfo.m_pLightTask->m_bDone = false;
 
-					QString strText(QCoreApplication::translate("PostCalibration", "Computing Cosmetic", "IDS_COMPUTINGCOSMETICSTATS"));
-					dlg.Start1(strText, 0, false);
+					// Results of the work, which has to be done off the GUI thread
+					CCosmeticStats Stats;
+					bool haveStats{ false };
+					const CPostCalibrationSettings settings{ pcs };
 
-					dlg.SetJointProgress(true);
-					tasks.DoAllPreTasks(&dlg);
-					MasterFrames.LoadMasters(StackingInfo, &dlg);
-
-					// Load the image
-					BitmapInfo		bmpInfo;
-					// Load the bitmap
-					if (GetPictureInfo(filePath, bmpInfo) && bmpInfo.CanLoad())
-					{
-						QString	strDescription;
-						bmpInfo.GetDescription(strDescription);
-						QString name{ QString::fromStdU16String(filePath.generic_u16string()) };
-						if (bmpInfo.m_lNrChannels == 3)
-							strText = QCoreApplication::translate("PostCalibration", "Loading %1 bit/ch %2 light frame\n%3", "IDS_LOADRGBLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
-						else
-							strText = QCoreApplication::translate("PostCalibration", "Loading %1 bits gray %2 light frame\n%3", "IDS_LOADGRAYLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
-						dlg.Start2(strText, 0);
-
-						std::shared_ptr<CMemoryBitmap> pBitmap;
-						std::shared_ptr<QImage> pQImage;
-						if (::FetchPicture(filePath, pBitmap, &dlg, pQImage))
+					runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
 						{
-							// Apply offset, dark and flat to lightframe
-							MasterFrames.ApplyAllMasters(pBitmap, nullptr, &dlg);
+							QString strText(QCoreApplication::translate("PostCalibration", "Computing Cosmetic", "IDS_COMPUTINGCOSMETICSTATS"));
+							progress->beginMain(strText, 0, false);
 
-							// Then simulate the cosmetic on this image
-							CCosmeticStats Stats;
-							SimulateCosmetic(pBitmap, pcs, Stats, &dlg);
+							progress->setJointProgress(true);
+							tasks.DoAllPreTasks(progress);
+							MasterFrames.LoadMasters(StackingInfo, subBar(progress));
 
-							// Show the results
-							const double fHotPct = static_cast<double>(Stats.m_lNrDetectedHotPixels) / Stats.m_lNrTotalPixels * 100.0;
-							const double fColdPct = static_cast<double>(Stats.m_lNrDetectedColdPixels) / Stats.m_lNrTotalPixels * 100.0;
+							// Load the image
+							BitmapInfo		bmpInfo;
+							// Load the bitmap
+							if (GetPictureInfo(filePath, bmpInfo) && bmpInfo.CanLoad())
+							{
+								QString	strDescription;
+								bmpInfo.GetDescription(strDescription);
+								QString name{ QString::fromStdU16String(filePath.generic_u16string()) };
+								if (bmpInfo.m_lNrChannels == 3)
+									strText = QCoreApplication::translate("PostCalibration", "Loading %1 bit/ch %2 light frame\n%3", "IDS_LOADRGBLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
+								else
+									strText = QCoreApplication::translate("PostCalibration", "Loading %1 bits gray %2 light frame\n%3", "IDS_LOADGRAYLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
 
-							QString message{ tr("Cosmetic\nDetected Hot Pixels: %L1 (%L2%)\nDetected Cold Pixels: %L3 (%L4%)\n",
-								"IDS_COSMETICSTATS")
-								.arg(Stats.m_lNrDetectedHotPixels)
-								.arg(fHotPct, 0, 'f', 2)
-								.arg(Stats.m_lNrDetectedColdPixels)
-								.arg(fColdPct, 0, 'f', 2)
-							};
+								std::shared_ptr<CMemoryBitmap> pBitmap;
+								std::shared_ptr<QImage> pQImage;
+								if (::FetchPicture(filePath, pBitmap, subBar(progress), pQImage))
+								{
+									// Apply offset, dark and flat to lightframe
+									MasterFrames.ApplyAllMasters(pBitmap, nullptr, subBar(progress));
 
-							QMessageBox::information(this, "DeepSkyStacker", message, QMessageBox::Ok, QMessageBox::Ok);
-						}
+									// Then simulate the cosmetic on this image
+									SimulateCosmetic(pBitmap, settings, Stats, subBar(progress));
+									haveStats = true;
+								}
 
-						dlg.End2();
+								progress->endSub();
+							}
+						});
+
+					if (haveStats)
+					{
+						// Show the results
+						const double fHotPct = static_cast<double>(Stats.m_lNrDetectedHotPixels) / Stats.m_lNrTotalPixels * 100.0;
+						const double fColdPct = static_cast<double>(Stats.m_lNrDetectedColdPixels) / Stats.m_lNrTotalPixels * 100.0;
+
+						QString message{ tr("Cosmetic\nDetected Hot Pixels: %L1 (%L2%)\nDetected Cold Pixels: %L3 (%L4%)\n",
+							"IDS_COSMETICSTATS")
+							.arg(Stats.m_lNrDetectedHotPixels)
+							.arg(fHotPct, 0, 'f', 2)
+							.arg(Stats.m_lNrDetectedColdPixels)
+							.arg(fColdPct, 0, 'f', 2)
+						};
+
+						QMessageBox::information(this, "DeepSkyStacker", message, QMessageBox::Ok, QMessageBox::Ok);
 					}
 				}
 			}

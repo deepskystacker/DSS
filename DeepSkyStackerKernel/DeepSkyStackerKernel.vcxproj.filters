@@ -505,6 +505,9 @@
     <ClInclude Include=".\DSSProgress.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include=".\DSSProgressFwd.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="wcsinfo.h">
       <Filter>Header Files</Filter>
     </ClInclude>

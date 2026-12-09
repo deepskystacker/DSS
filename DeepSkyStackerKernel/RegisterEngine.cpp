@@ -423,7 +423,7 @@ CLightFrameInfo::CLightFrameInfo(const CFrameInfo& cbi) : CFrameInfo{ cbi }, CRe
 	Reset();
 }
 
-CLightFrameInfo::CLightFrameInfo(DSS::OldProgressBase* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
+CLightFrameInfo::CLightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
 {
 	Reset();
 	SetProgress(pPrg);
@@ -461,7 +461,7 @@ void CLightFrameInfo::SetHotPixelRemoval(const bool bHotPixels)
 	m_bRemoveHotPixels = bHotPixels;
 }
 
-void CLightFrameInfo::SetProgress(DSS::OldProgressBase* pProgress)
+void CLightFrameInfo::SetProgress(QPromise<void>* pProgress)
 {
 	m_pProgress = pProgress;
 }
@@ -548,7 +548,8 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 		const int lNrSubRects = ((Bitmap.Width() - STARMAXSIZE * 2) / SubRectWidth * 2) * ((Bitmap.Height() - STARMAXSIZE * 2) / SubRectHeight * 2);
 		const QString strText(QCoreApplication::translate("RegisterEngine", "Registering %1", "IDS_REGISTERINGNAME").
 			arg(QString::fromStdU16String(filePath.generic_u16string())));
-		m_pProgress->Start2(strText, lNrSubRects * 2); // lNrSubRects * 2 -> assume we will be doing 2 iterations.
+		m_pProgress->setProgressRange(0, lNrSubRects * 2); // lNrSubRects * 2 -> assume we will be doing 2 iterations.
+		startProgressText(m_pProgress, strText);
 	}
 
 	m_vStars.clear();
@@ -663,7 +664,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 				const QString strText(QCoreApplication::translate("RegisterEngine", "Registering %1 (%2 stars)", "IDS_REGISTERINGNAMEPLUSTARS")
 					.arg(filePath.filename().generic_u8string().c_str())
 					.arg(nStars.load()));
-				m_pProgress->Progress2(strText, nrSubrects.load());
+				m_pProgress->setProgressValueAndText(nrSubrects.load(), strText);
 			}
 		};
 
@@ -757,8 +758,6 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 		threshold = NewThreshold(threshold, stars1.size());
 	} while (!Stop(usedThreshold, stars1.size())); // loop over thresholds
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 	m_vStars.assign(stars1.cbegin(), stars1.cend());
 	this->quality = ComputeScore(m_vStars);
@@ -1034,7 +1033,7 @@ bool DSS::preparePlateSolving()
 }
 
 DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, const std::function<double(int, int)>& luminance,
-	const CBitmapExtraInfo& extraInfo, const fs::path& file, OldProgressBase* progress)
+	const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1061,7 +1060,7 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 
 	// The first progress line, as the dialog hides the second if it has no range
 	if (progress != nullptr)
-		progress->Start1(QCoreApplication::translate("RegisterEngine", "Plate solving %1").arg(fileName), 0, false);
+		progress->setProgressRange(0, 0);
 
 	DSS::TanSipSolution result;
 	try
@@ -1114,7 +1113,7 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 
 	// Replace the plate solving message, the caller is about to save the image
 	if (progress != nullptr)
-		progress->Start1(QCoreApplication::translate("StackedBitmap", "Saving %1", "IDS_SAVINGPICTURE").arg(fileName), 0, false);
+		progress->setProgressRange(0, 0);
 
 	return result;
 }
@@ -1143,7 +1142,7 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 	const QString fileName = QString::fromStdU16String(filePath.generic_u16string());
 
 	if (m_pProgress != nullptr)
-		m_pProgress->Start2(QCoreApplication::translate("RegisterEngine", "Plate solving %1").arg(fileName), 0);
+		m_pProgress->setProgressRange(0, 0);
 
 	// In super-pixel mode the image is half the size of that in the file
 	BitmapInfo info;
@@ -1181,8 +1180,6 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 			.arg(QString::fromUtf8(e.what())), DSSBase::Severity::Warning);
 	}
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 	const auto& solution = result.solution;
 	if (solution.status != "solved" || !result.stars)
@@ -1290,10 +1287,10 @@ class CComputeLuminanceTask
 public:
 	CGrayBitmap* m_pGrayBitmap;
 	const CMemoryBitmap* m_pBitmap;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 public:
-	CComputeLuminanceTask(const CMemoryBitmap* pBm, CGrayBitmap* pGb, OldProgressBase* pPrg) :
+	CComputeLuminanceTask(const CMemoryBitmap* pBm, CGrayBitmap* pGb, QPromise<void>* pPrg) :
 		m_pGrayBitmap{ pGb },
 		m_pBitmap{ pBm },
 		m_pProgress{ pPrg }
@@ -1320,7 +1317,7 @@ void CComputeLuminanceTask::process()
 	for (int row = 0; row < height; row += lineBlockSize)
 	{
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(progress += nrProcessors * lineBlockSize);
+			m_pProgress->setProgressValue(progress += nrProcessors * lineBlockSize);
 
 		const int endRow = std::min(row + lineBlockSize, height);
 		if (avxLuminance.computeLuminanceBitmap(row, endRow) != 0)
@@ -1360,7 +1357,8 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 	{
 		const QString strText(QCoreApplication::translate("RegisterEngine", "Computing luminances %1", "IDS_COMPUTINGLUMINANCE")
 			.arg(QString::fromStdU16String(filePath.generic_u16string())));
-		m_pProgress->Start2(strText, m_lHeight);
+		m_pProgress->setProgressRange(0, m_lHeight);
+		startProgressText(m_pProgress, strText);
 	}
 
 	std::shared_ptr<CGrayBitmap> pGrayBitmap = std::make_shared<CGrayBitmap>();
@@ -1369,8 +1367,6 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 
 	CComputeLuminanceTask{ pBitmap, pGrayBitmap.get(), m_pProgress }.process();
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 	if (m_bApplyMedianFilter)
 	{
@@ -1580,7 +1576,7 @@ bool CLightFrameInfo::ComputeStarShifts(CMemoryBitmap* pBitmap, CStar& star, dou
 // Public function to run a test registering of a light-frame using the path to the file.
 // Used in: RegisterSettings::on_computeDetectedStars_clicked().
 //
-void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, OldProgressBase* pProgress)
+void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	Reset();
@@ -1611,14 +1607,12 @@ void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminan
 			.arg(QString::fromStdU16String(filePath.generic_u16string()));
 
 		if (m_pProgress != nullptr)
-			m_pProgress->Start2(strText, 0);
+			m_pProgress->setProgressRange(0, 0);
 
 		std::shared_ptr<CMemoryBitmap> pBitmap;
 		std::shared_ptr<QImage> pQImage;
 		bLoaded = ::FetchPicture(filePath, pBitmap, m_pProgress, pQImage);
 
-		if (m_pProgress != nullptr)
-			m_pProgress->End2();
 
 		if (bLoaded)
 		{
@@ -1721,7 +1715,7 @@ CRegisterEngine::CRegisterEngine()
 	m_bSaveCalibratedDebayered = CAllStackingTasks::GetSaveCalibratedDebayered();
 }
 
-bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase* pProgress, QString& strCalibratedFile)
+bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile)
 {
 	bool bResult = false;
 
@@ -1765,7 +1759,7 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 		if (pProgress)
 		{
 			const QString strText(QCoreApplication::translate("RegisterEngine", "Saving Calibrated image in %1", "IDS_SAVINGCALIBRATED").arg(strCalibratedFile));
-			pProgress->Start2(strText, 0);
+			pProgress->setProgressRange(0, 0);
 		}
 
 		const QString description("Calibrated light frame");
@@ -1777,8 +1771,6 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 		if (CFATransform == CFAT_SUPERPIXEL)
 			pCFABitmapInfo->UseSuperPixels(true);
 
-		if (pProgress)
-			pProgress->End2();
 	}
 
 	return bResult;
@@ -1788,13 +1780,13 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 // Register all light-frames of all the stacking tasks. 
 // Will call lfInfo->RegisterPicture(pBitmap.get(), successfulRegisteredPictures++); for all light-frames.
 //
-bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QString& referenceFrame, bool bForce, OldProgressBase* pProgress)
+bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QString& referenceFrame, bool bForce, DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	using ReadReturnType = std::tuple<std::shared_ptr<CMemoryBitmap>, bool, std::unique_ptr<CLightFrameInfo>, std::unique_ptr<BitmapInfo>>;
 	using FutureType = std::future<ReadReturnType>;
 
-	const auto ReadTask = [bForce](const FRAMEINFOVECTOR::const_pointer pBitmap, OldProgressBase* pTaskProgress) -> ReadReturnType
+	const auto ReadTask = [bForce](const FRAMEINFOVECTOR::const_pointer pBitmap, QPromise<void>* pTaskProgress) -> ReadReturnType
 	{
 		if (pBitmap == nullptr)
 			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
@@ -1843,14 +1835,14 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 
 	const QString strText = QCoreApplication::translate("RegisterEngine", "Registering pictures", "IDS_REGISTERING");
 	if (pProgress != nullptr)
-		pProgress->Start1(strText, nrTotalImages, true);
+		pProgress->beginMain(strText, nrTotalImages, true);
 
 	if (!tasks.DoAllPreTasks(pProgress))
 		return false;
 
 	// Do it again in case pretasks change the progress.
 	if (pProgress != nullptr)
-		pProgress->Start1(strText, nrTotalImages, true);
+		pProgress->beginMain(strText, nrTotalImages, true);
 	//
 	// This lambda does the actual registering of the light frame.
 	//
@@ -1860,7 +1852,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (pProgress != nullptr)
 		{
 			const QString strText1 = QCoreApplication::translate("RegisterEngine", "Registering %1 of %2", "IDS_REGISTERINGPICTURE").arg(fileNumber).arg(nrTotalImages);
-			pProgress->Progress1(strText1, successfulRegisteredPictures);
+			pProgress->setMainProgress(successfulRegisteredPictures, strText1);
 		}
 
 		auto&& [pBitmap, success, lfInfo, bmpInfo] = std::move(data);
@@ -1873,18 +1865,8 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			return true; // Has already been registered.
 
 		ZTRACE_RUNTIME("Register %s file # %d: %s", isReferenceFrame ? "REFERENCE" : "", successfulRegisteredPictures, lfInfo->filePath.generic_u8string().c_str());
-		if (pProgress != nullptr)
-		{
-			QString strDescription;
-			bmpInfo->GetDescription(strDescription);
-			const bool isRGB = bmpInfo->m_lNrChannels == 3;
-			const char* info = isRGB ? "Loading %1 bit/ch %2 light frame\n%3" : "Loading %1 bits gray %2 light frame\n%3";
-			pProgress->Start2(QCoreApplication::translate("RegisterEngine", info, isRGB ? "IDS_LOADRGBLIGHT" : "IDS_LOADGRAYLIGHT")
-				.arg(bmpInfo->m_lBitsPerChannel).arg(strDescription).arg(lfInfo->filePath.c_str()), 0);
-		}
-
 		// Apply offset, dark and flat to lightframe
-		masterFrames.ApplyAllMasters(pBitmap, nullptr, pProgress);
+		masterFrames.ApplyAllMasters(pBitmap, nullptr, subBar(pProgress));
 
 		//
 		// Apply image scaling here.
@@ -1936,11 +1918,11 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (m_bSaveCalibrated &&
 			(stackingInfo.m_pDarkTask != nullptr || stackingInfo.m_pDarkFlatTask != nullptr || stackingInfo.m_pFlatTask != nullptr || stackingInfo.m_pOffsetTask != nullptr))
 		{
-			SaveCalibratedLightFrame(*lfInfo, pBitmap, pProgress, strCalibratedFile);
+			SaveCalibratedLightFrame(*lfInfo, pBitmap, subBar(pProgress), strCalibratedFile);
 		}
 
 		// Then register the light frame
-		lfInfo->SetProgress(pProgress);
+		lfInfo->SetProgress(subBar(pProgress));
 		lfInfo->RegisterPicture(pBitmap.get(), successfulRegisteredPictures++);
 		lfInfo->SaveRegisteringInfo();
 
@@ -1950,8 +1932,6 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			lfInfo->CRegisteredFrame::SaveRegisteringInfo(file.replace_extension(".info.txt"));
 		}
 
-		if (pProgress != nullptr)
-			pProgress->End2();
 
 		return true;
 	};
@@ -1969,8 +1949,8 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			if (referenceFrame.compare(frame.filePath.generic_u16string()) == 0)
 			{
 				CMasterFrames masterFrames;
-				masterFrames.LoadMasters(*it, pProgress);
-				DoRegister(ReadTask(&frame, pProgress), masterFrames, *it, 0, true); // true = this is the reference frame.
+				masterFrames.LoadMasters(*it, subBar(pProgress));
+				DoRegister(ReadTask(&frame, subBar(pProgress)), masterFrames, *it, 0, true); // true = this is the reference frame.
 				bResult = false;
 				break;
 			}
@@ -1984,10 +1964,10 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			continue;
 
 		CMasterFrames MasterFrames;
-		MasterFrames.LoadMasters(*it, pProgress);
+		MasterFrames.LoadMasters(*it, subBar(pProgress));
 
 		FRAMEINFOVECTOR::const_pointer pData = it->m_pLightTask->m_vBitmaps.data(); // m_vBitmaps is not empty!
-		FutureType future = std::async(std::launch::deferred, ReadTask, pData, pProgress);
+		FutureType future = std::async(std::launch::deferred, ReadTask, pData, subBar(pProgress));
 
 		int numberOfRegisteredLightframes = 0;
 		for (size_t j = 0; j < it->m_pLightTask->m_vBitmaps.size() && bResult; ++j)
@@ -2002,7 +1982,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 				++numberSeenFiles;
 			}
 
-			bResult = !pProgress->IsCanceled();
+			bResult = !pProgress->isCanceled();
 		}
 
 		//

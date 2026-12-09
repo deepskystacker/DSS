@@ -12,7 +12,7 @@ using namespace DSS;
 // BitmapFillerInterface
 // ----------------------------------
 
-std::unique_ptr<BitmapFillerInterface> BitmapFillerInterface::makeBitmapFiller(CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+std::unique_ptr<BitmapFillerInterface> BitmapFillerInterface::makeBitmapFiller(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	if (AvxSimdCheck::checkSimdAvailability())
 		return std::make_unique<AvxBitmapFiller>(pBitmap, pProgress);
@@ -27,7 +27,7 @@ bool BitmapFillerInterface::isThreadSafe() const { return false; }
 // BitmapFillerBase
 // ----------------------------------
 
-BitmapFillerBase::BitmapFillerBase(CMemoryBitmap* pB, OldProgressBase* pP) :
+BitmapFillerBase::BitmapFillerBase(CMemoryBitmap* pB, QPromise<void>* pP) :
 	BitmapFillerInterface{},
 	pProgress{ pP },
 	pBitmap{ pB },
@@ -74,7 +74,7 @@ void BitmapFillerBase::setHeight(int h)
 {
 	this->height = h;
 	//if (pProgress != nullptr)					// Commented out as no matching End2()
-	//	pProgress->Start2(pBitmap->Height());
+	//	pProgress->setProgressRange(0, pBitmap->Height());
 }
 
 void BitmapFillerBase::setMaxColors(int maxcolors)
@@ -87,7 +87,7 @@ void BitmapFillerBase::setMaxColors(int maxcolors)
 // Non-AVX Bitmap Filler
 // ---------------------------------
 
-NonAvxBitmapFiller::NonAvxBitmapFiller(CMemoryBitmap* pB, OldProgressBase* pP) :
+NonAvxBitmapFiller::NonAvxBitmapFiller(CMemoryBitmap* pB, QPromise<void>* pP) :
 	BitmapFillerBase{ pB, pP }
 {}
 
@@ -179,7 +179,7 @@ size_t NonAvxBitmapFiller::Write(const void* source, const size_t bytesPerPixel,
 	}
 
 	//if (((rowIndex + 1) % 32) == 0 && this->pProgress != nullptr)
-	//	this->pProgress->Progress2(static_cast<int>(rowIndex + 1));
+	//	this->pProgress->setProgressValue(static_cast<int>(rowIndex + 1));
 
 	return nrPixels;
 }

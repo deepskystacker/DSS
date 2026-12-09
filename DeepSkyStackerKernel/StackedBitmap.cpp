@@ -483,7 +483,7 @@ void StackedBitmap::updateQImage(uchar* pImageData, qsizetype bytes_per_line, DS
 // MT, 11-March-2024
 // This function is only used for creating star masks.
 //
-std::shared_ptr<CMemoryBitmap> StackedBitmap::GetBitmap(OldProgressBase* const pProgress)
+std::shared_ptr<CMemoryBitmap> StackedBitmap::GetBitmap(QPromise<void>* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -510,7 +510,8 @@ std::shared_ptr<CMemoryBitmap> StackedBitmap::GetBitmap(OldProgressBase* const p
 		{
 			QString			strText;
 			strText = QCoreApplication::translate("StackedBitmap", "Processing Image...", "IDS_PROCESSINGIMAGE");
-			pProgress->Start2(strText, lYMax - lYMin);
+			pProgress->setProgressRange(0, lYMax - lYMin);
+			startProgressText(pProgress, strText);
 		}
 
 		pBaseRedPixel = m_vRedPlane.data() + (m_lWidth * lYMin + lXMin);
@@ -549,18 +550,16 @@ std::shared_ptr<CMemoryBitmap> StackedBitmap::GetBitmap(OldProgressBase* const p
 			if (pProgress != nullptr && 0 == omp_get_thread_num())	// Are we on the master thread?
 			{
 				iProgress += omp_get_num_threads();
-				pProgress->Progress2(iProgress);
+				pProgress->setProgressValue(iProgress);
 			}
 		}
-		if (pProgress != nullptr)
-			pProgress->End2();
 	}
 	return pBitmap;
 }
 
 /* ------------------------------------------------------------------- */
 
-bool StackedBitmap::Load(const fs::path& file, OldProgressBase * pProgress)
+bool StackedBitmap::Load(const fs::path& file, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -675,7 +674,7 @@ private :
 						m_lYStart;
 
 public :
-	CTIFFWriterStacker(const fs::path& p, const DSSRect& rc, OldProgressBase *	pProgress) :
+	CTIFFWriterStacker(const fs::path& p, const DSSRect& rc, QPromise<void>* pProgress) :
 	   CTIFFWriter(p, pProgress),
 		rect { rc },
 		m_pStackedBitmap{ nullptr },
@@ -745,17 +744,6 @@ bool CTIFFWriterStacker::OnOpen()
 		bResult = true;
 	};
 
-	if (m_pProgress)
-	{
-		QString		strText;
-
-		m_pProgress->SetJointProgress(true);
-		strText = QCoreApplication::translate("StackedBitmap", "Saving TIFF %1 bit", "IDS_SAVINGTIFF").arg(bps);
-
-		m_pProgress->Start1(strText, 0, false);
-		strText = QCoreApplication::translate("StackedBitmap", "Saving %1", "IDS_SAVINGPICTURE").arg(QString::fromStdU16String(file.generic_u16string()));
-		m_pProgress->Progress1(strText, 0);
-	};
 
 	return bResult;
 };
@@ -785,7 +773,7 @@ bool CTIFFWriterStacker::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-void StackedBitmap::SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, OldProgressBase * pProgress, TIFFCOMPRESSION TiffComp)
+void StackedBitmap::SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress, TIFFCOMPRESSION TiffComp)
 {
 	ZFUNCTRACE_RUNTIME();
 	CTIFFWriterStacker		tiff(file, rect, pProgress);
@@ -819,7 +807,7 @@ void StackedBitmap::SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, 
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-void StackedBitmap::SaveTIFF32Bitmap(const fs::path& file, const DSSRect& rect, OldProgressBase * pProgress, bool bFloat, TIFFCOMPRESSION TiffComp)
+void StackedBitmap::SaveTIFF32Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress, bool bFloat, TIFFCOMPRESSION TiffComp)
 {
 	ZFUNCTRACE_RUNTIME();
 	CTIFFWriterStacker		tiff(file, rect, pProgress);
@@ -875,7 +863,7 @@ private :
 						m_lYStart;
 
 public :
-	CFITSWriterStacker(const fs::path& path, const DSSRect& rc, OldProgressBase *	pProgress) :
+	CFITSWriterStacker(const fs::path& path, const DSSRect& rc, QPromise<void>* pProgress) :
 		CFITSWriter(path, pProgress),
 		rect{rc}
 	{
@@ -946,17 +934,6 @@ bool CFITSWriterStacker::OnOpen()
 		bResult = true;
 	};
 
-	if (m_pProgress)
-	{
-		QString		strText;
-
-		m_pProgress->SetJointProgress(true);
-		strText = QCoreApplication::translate("StackedBitmap", "Saving FITS %1 bit", "IDS_SAVINGFITS").arg(m_lBitsPerPixel);
-
-		m_pProgress->Start1(strText, 0, false);
-		strText = QCoreApplication::translate("StackedBitmap", "Saving %1", "IDS_SAVINGPICTURE").arg(file.generic_u16string().c_str());
-		m_pProgress->Progress1(strText, 0);
-	};
 
 	return bResult;
 };
@@ -988,7 +965,7 @@ bool CFITSWriterStacker::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, OldProgressBase* pProgress) const
+void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, QPromise<void>* pProgress) const
 {
 	// The same clipping as CFITSWriterStacker::OnOpen()
 	int left = 0, top = 0, right = m_lWidth, bottom = m_lHeight;
@@ -1012,7 +989,7 @@ void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, con
 
 /* ------------------------------------------------------------------- */
 
-void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, OldProgressBase * pProgress, bool bApplySettings)
+void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress, bool bApplySettings)
 {
 	ZFUNCTRACE_RUNTIME();
 	CFITSWriterStacker		fits(file, rect, pProgress);
@@ -1056,7 +1033,7 @@ void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, 
 
 /* ------------------------------------------------------------------- */
 
-void StackedBitmap::SaveFITS32Bitmap(const fs::path& file, const DSSRect& rect, OldProgressBase * pProgress, bool bFloat)
+void StackedBitmap::SaveFITS32Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress, bool bFloat)
 {
 	ZFUNCTRACE_RUNTIME();
 	CFITSWriterStacker		fits(file, rect, pProgress);
@@ -1111,7 +1088,7 @@ private :
 	StackedBitmap *		m_pStackedBitmap;
 
 public :
-	CTIFFReadStacker(const fs::path& path, OldProgressBase *	pProgress)
+	CTIFFReadStacker(const fs::path& path, QPromise<void>* pProgress)
 		: CTIFFReader(path, pProgress)
 	{
         m_pStackedBitmap = NULL;
@@ -1136,20 +1113,6 @@ bool CTIFFReadStacker::OnOpen()
 	ZFUNCTRACE_RUNTIME();
 	bool			bResult = false;
 
-	if (m_pProgress)
-	{
-		QString		strText;
-
-		m_pProgress->SetJointProgress(true);
-		if (spp == 1)
-			strText = QCoreApplication::translate("StackedBitmap", "Loading TIFF %1 bit monochrome", "IDS_LOADGRAYTIFF").arg(bps);
-		else
-			strText = QCoreApplication::translate("StackedBitmap", "Loading TIFF %1 bit/ch", "IDS_LOADRGBTIFF").arg(bps);
-
-		m_pProgress->Start1(strText, 0, false);
-		strText = QCoreApplication::translate("StackedBitmap", "Loading %1", "IDS_LOADPICTURE").arg(QString::fromStdU16String(file.generic_u16string()));
-		m_pProgress->Progress1(strText, 0);
-	};
 
 	// Read specific tags
 	if (m_pStackedBitmap && m_tiff)
@@ -1180,7 +1143,7 @@ bool CTIFFReadStacker::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-bool StackedBitmap::LoadTIFF(const fs::path& file, OldProgressBase * pProgress)
+bool StackedBitmap::LoadTIFF(const fs::path& file, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = false;
@@ -1226,7 +1189,7 @@ private :
 	StackedBitmap *		m_pStackedBitmap;
 
 public :
-	CFITSReadStacker(const fs::path& path, OldProgressBase *	pProgress)
+	CFITSReadStacker(const fs::path& path, QPromise<void>* pProgress)
 		: CFITSReader(path, pProgress)
 	{
         m_pStackedBitmap = NULL;
@@ -1251,20 +1214,6 @@ bool CFITSReadStacker::OnOpen()
 	ZFUNCTRACE_RUNTIME();
 	bool			bResult = false;
 
-	if (m_pProgress)
-	{
-		QString		strText;
-
-		m_pProgress->SetJointProgress(true);
-		if (m_lNrChannels == 1)
-			strText = QCoreApplication::translate("StackedBitmap", "Loading FITS %1 bit monochrome", "IDS_LOADGRAYFITS").arg(m_lBitsPerPixel);
-		else
-			strText = QCoreApplication::translate("StackedBitmap", "Loading FITS %1 bit/ch", "IDS_LOADRGBFITS").arg(m_lBitsPerPixel);
-
-		m_pProgress->Start1(strText, 0, false);
-		strText = QCoreApplication::translate("StackedBitmap", "Loading %1", "IDS_LOADPICTURE").arg(file.generic_u16string().c_str());
-		m_pProgress->Progress1(strText, 0);
-	};
 
 	// Read specific tags
 	if (m_pStackedBitmap && m_fits)
@@ -1295,7 +1244,7 @@ void CFITSReadStacker::OnClose()
 
 /* ------------------------------------------------------------------- */
 
-bool StackedBitmap::LoadFITS(const fs::path& file, OldProgressBase * pProgress)
+bool StackedBitmap::LoadFITS(const fs::path& file, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = false;

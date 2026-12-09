@@ -55,63 +55,17 @@ void	SpaceToQString(std::uintmax_t ulSpace, QString& strSpace)
 
 /* ------------------------------------------------------------------- */
 
-bool LoadFrame(const fs::path filePath, PICTURETYPE PictureType, OldProgressBase* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+bool LoadFrame(const fs::path filePath, PICTURETYPE PictureType, QPromise<void>* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
 
 	bool bResult = false;
 	BitmapInfo bmpInfo;
 
-	const auto fileName{ QString::fromStdU16String(filePath.generic_u16string()) };
-
 	if (GetPictureInfo(filePath, bmpInfo) && bmpInfo.CanLoad())
 	{
-		QString strText;
-		QString strDescription;
-		bool bOverrideRAW = true;
-
-		bmpInfo.GetDescription(strDescription);
-
-		switch (PictureType)
-		{
-		case PICTURETYPE_DARKFRAME:
-			if (bmpInfo.m_lNrChannels==3)
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bit/ch %2 dark frame\n%3", "IDS_LOADRGBDARK").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			else
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bits gray %2 dark frame\n%3", "IDS_LOADGRAYDARK").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			break;
-		case PICTURETYPE_DARKFLATFRAME:
-			if (bmpInfo.m_lNrChannels == 3)
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bit/ch %2 dark flat frame\n%3", "IDS_LOADRGBDARKFLAT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			else
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bits gray %2 dark flat frame\n%3", "IDS_LOADGRAYDARKFLAT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			break;
-		case PICTURETYPE_OFFSETFRAME:
-			if (bmpInfo.m_lNrChannels == 3)
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bit/ch %2 offset frame\n%3", "IDS_LOADRGBOFFSET").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			else
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bits gray %2 offset frame\n%3", "IDS_LOADGRAYOFFSET").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			break;
-		case PICTURETYPE_FLATFRAME:
-			if (bmpInfo.m_lNrChannels == 3)
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bit/ch %2 flat frame\n%3", "IDS_LOADRGBFLAT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			else
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bits gray %2 flat frame\n%3", "IDS_LOADGRAYFLAT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			break;
-		case PICTURETYPE_LIGHTFRAME:
-		case PICTURETYPE_REFLIGHTFRAME:
-			if (bmpInfo.m_lNrChannels == 3)
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bit/ch %2 light frame\n%3", "IDS_LOADRGBLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			else
-				strText = QCoreApplication::translate("StackingTasks", "Loading %1 bits gray %2 light frame\n%3", "IDS_LOADGRAYLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(fileName);
-			bOverrideRAW = false;
-			break;
-		default:
-			break;
-		};
-
-		if (pProgress)
-			pProgress->Start2(strText, 0);
+		// Always use Raw Bayer for dark, offset, and flat frames
+		const bool bOverrideRAW = PictureType != PICTURETYPE_LIGHTFRAME && PictureType != PICTURETYPE_REFLIGHTFRAME;
 
 		if (bOverrideRAW)
 			PushRAWSettings(false, true); // Allways use Raw Bayer for dark, offset, and flat frames
@@ -120,9 +74,6 @@ bool LoadFrame(const fs::path filePath, PICTURETYPE PictureType, OldProgressBase
 
 		if (bOverrideRAW)
 			PopRAWSettings();
-
-		if (pProgress)
-			pProgress->End2();
 	}
 
 	return bResult;
@@ -164,7 +115,7 @@ public:
 		m_pFlatBitmap.reset();
 	}
 
-	bool GetTaskResult(const CTaskInfo* pTaskInfo, OldProgressBase* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+	bool GetTaskResult(const CTaskInfo* pTaskInfo, QPromise<void>* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 	{
 		ZFUNCTRACE_RUNTIME();
 
@@ -223,7 +174,7 @@ static CTaskBitmapCache g_BitmapCache;
 
 /* ------------------------------------------------------------------- */
 
-bool GetTaskResult(const CTaskInfo* pTaskInfo, OldProgressBase* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+bool GetTaskResult(const CTaskInfo* pTaskInfo, QPromise<void>* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	return ::g_BitmapCache.GetTaskResult(pTaskInfo, pProgress, rpBitmap);
 }
@@ -274,7 +225,7 @@ static void BuildMasterFileNames(CTaskInfo* pTaskInfo, const QString& type, bool
 
 /* ------------------------------------------------------------------- */
 
-static void WriteMasterTIFF(fs::path szFileName, CMemoryBitmap* pMasterBitmap, OldProgressBase* pProgress, const QString& szDescription, CTaskInfo* pTaskInfo)
+static void WriteMasterTIFF(fs::path szFileName, CMemoryBitmap* pMasterBitmap, QPromise<void>* pProgress, const QString& szDescription, CTaskInfo* pTaskInfo)
 {
     WriteTIFF(szFileName, pMasterBitmap, pProgress, szDescription,
 		pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure, pTaskInfo->m_fAperture);
@@ -310,7 +261,7 @@ bool	CStackingInfo::CheckForExistingOffset(CTaskInfo* pOffsetTask, fs::path& mas
 	return bResult;
 }
 
-bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const pProgress)
+bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, DSS::ProgressBars* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = true;
@@ -337,9 +288,9 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 			ZTRACE_RUNTIME(strText);
 
 			if (pProgress)
-				pProgress->Start1(strText, static_cast<int>(pOffsetTask->m_vBitmaps.size()), true);
+				pProgress->beginMain(strText, static_cast<int>(pOffsetTask->m_vBitmaps.size()), true);
 
-			const auto readTask = [pOffsetTask](const size_t bitmapNdx, OldProgressBase* const pPrgress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
+			const auto readTask = [pOffsetTask](const size_t bitmapNdx, QPromise<void>* const pPrgress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
 			{
 				if (bitmapNdx >= pOffsetTask->m_vBitmaps.size())
 					return { {}, false };
@@ -348,7 +299,7 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 				return { pBitmap, success };
 			};
 
-			auto futureForRead = std::async(std::launch::deferred, readTask, 0, pProgress); // Load first frame synchronously.
+			auto futureForRead = std::async(std::launch::deferred, readTask, 0, subBar(pProgress)); // Load first frame synchronously.
 
 			for (size_t i = 0; i < pOffsetTask->m_vBitmaps.size() && bResult; i++)
 			{
@@ -362,7 +313,7 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 				ZTRACE_RUNTIME(strText);
 
 				if (pProgress)
-					pProgress->Progress1(strText, static_cast<int>(i));
+					pProgress->setMainProgress(static_cast<int>(i), strText);
 
 				// Load the bitmap
 				if (!pOffsetTask->m_pMaster)
@@ -372,9 +323,9 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 				//	<< pBitmap->getValue(0, 0) << pBitmap->getValue(1, 0) << pBitmap->getValue(2, 0) << pBitmap->getValue(3, 0) << pBitmap->getValue(4, 0)
 				//	<< pBitmap->getValue(5, 0) << pBitmap->getValue(6, 0) << pBitmap->getValue(7, 0) << pBitmap->getValue(8, 0) << pBitmap->getValue(9, 0);
 
-				pOffsetTask->AddToMaster(pBitmap.get(), pProgress);
+				pOffsetTask->AddToMaster(pBitmap.get(), subBar(pProgress));
 				if (pProgress)
-					bResult = !pProgress->IsCanceled();
+					bResult = !pProgress->isCanceled();
 			}
 
 			if (bResult)
@@ -389,14 +340,14 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 
 				if (pProgress != nullptr)
 				{
-					pProgress->Start1(strText, 1, false);
-					pProgress->Progress1(strText, 0);
-					pProgress->SetJointProgress(true);
+					pProgress->beginMain(strText, 1, false);
+					pProgress->setMainProgress(0, strText);
+					pProgress->setJointProgress(true);
 				}
 
-				std::shared_ptr<CMemoryBitmap> pOffsetBitmap = pOffsetTask->GetMaster(pProgress);
+				std::shared_ptr<CMemoryBitmap> pOffsetBitmap = pOffsetTask->GetMaster(subBar(pProgress));
 				if (pProgress != nullptr)
-					pProgress->SetJointProgress(false);
+					pProgress->setJointProgress(false);
 				if (static_cast<bool>(pOffsetBitmap))
 				{
 					//qDebug() << "Master Offset bitmap output" 
@@ -415,13 +366,12 @@ bool CStackingInfo::DoOffsetTask(CTaskInfo* pOffsetTask, OldProgressBase* const 
 
 					if (pProgress != nullptr)
 					{
-						pProgress->Start1(strText, 1, false);
-						pProgress->Progress1(strText, 1);
-						pProgress->Start2(QString::fromStdU16String(strMasterOffset.generic_u16string()), 0);
+						pProgress->beginMain(strText, 1, false);
+						pProgress->setMainProgress(1, strText);
 					}
 
 					// TODO: Work out how to do this better.
-					WriteMasterTIFF(strMasterOffset, pOffsetBitmap.get(), pProgress, strInfo, pOffsetTask);
+					WriteMasterTIFF(strMasterOffset, pOffsetBitmap.get(), subBar(pProgress), strInfo, pOffsetTask);
 
 					pOffsetTask->m_strOutputFile = strMasterOffset;
 					pOffsetTask->m_bDone = true;
@@ -472,7 +422,7 @@ bool CStackingInfo::CheckForExistingDark(fs::path& masterFile)
 }
 
 
-bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
+bool CStackingInfo::DoDarkTask(DSS::ProgressBars* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -501,18 +451,18 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 			ZTRACE_RUNTIME(strText);
 
 			if (pProgress)
-				pProgress->Start1(strText, static_cast<int>(m_pDarkTask->m_vBitmaps.size()), true);
+				pProgress->beginMain(strText, static_cast<int>(m_pDarkTask->m_vBitmaps.size()), true);
 
 			// First load the master offset if available
 			std::shared_ptr<CMemoryBitmap> pMasterOffset;
 			if (m_pOffsetTask)
-				g_BitmapCache.GetTaskResult(m_pOffsetTask, pProgress, pMasterOffset);
+				g_BitmapCache.GetTaskResult(m_pOffsetTask, subBar(pProgress), pMasterOffset);
 
 			//qDebug() << "Master Offset"
 			//	<< pMasterOffset->getValue(0, 0) << pMasterOffset->getValue(1, 0) << pMasterOffset->getValue(2, 0) << pMasterOffset->getValue(3, 0) << pMasterOffset->getValue(4, 0)
 			//	<< pMasterOffset->getValue(5, 0) << pMasterOffset->getValue(6, 0) << pMasterOffset->getValue(7, 0) << pMasterOffset->getValue(8, 0) << pMasterOffset->getValue(9, 0);
 
-			const auto readTask = [this](const size_t bitmapNdx, OldProgressBase* const pPrgress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
+			const auto readTask = [this](const size_t bitmapNdx, QPromise<void>* const pPrgress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
 			{
 				if (bitmapNdx >= m_pDarkTask->m_vBitmaps.size())
 					return { {}, false };
@@ -536,7 +486,7 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 				ZTRACE_RUNTIME(strText.toUtf8().constData());
 
 				if (pProgress)
-					pProgress->Progress1(strText, static_cast<int>(i));
+					pProgress->setMainProgress(static_cast<int>(i), strText);
 
 				if (!m_pDarkTask->m_pMaster)
 					m_pDarkTask->CreateEmptyMaster(pBitmap.get());
@@ -548,14 +498,12 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 				// Subtract the offset frame from the dark frame
 				if (static_cast<bool>(pMasterOffset) && !pBitmap->IsMaster())
 				{
-					QString strStart2;
 					if (pProgress != nullptr)
 					{
 						strText = QCoreApplication::translate("StackingTasks", "Subtracting Offset Frame", "IDS_SUBSTRACTINGOFFSET");
 						ZTRACE_RUNTIME(strText.toUtf8().constData());
-						pProgress->Start2(strText, 0);
 					}
-					Subtract(pBitmap, pMasterOffset, pProgress);
+					Subtract(pBitmap, pMasterOffset, subBar(pProgress));
 				}
 
 				//qDebug() << "Input bitmap" << (1 + i) << "after subtracting offset"
@@ -563,10 +511,10 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 				//	<< pBitmap->getValue(5, 0) << pBitmap->getValue(6, 0) << pBitmap->getValue(7, 0) << pBitmap->getValue(8, 0) << pBitmap->getValue(9, 0);
 
 				// Add the dark frame
-				m_pDarkTask->AddToMaster(pBitmap.get(), pProgress);
+				m_pDarkTask->AddToMaster(pBitmap.get(), subBar(pProgress));
 
 				if (pProgress)
-					bResult = !pProgress->IsCanceled();
+					bResult = !pProgress->isCanceled();
 			}
 
 			if (bResult)
@@ -581,14 +529,13 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 
 				if (pProgress != nullptr)
 				{
-					pProgress->Start1(strText, 1, false);
-					pProgress->Progress1(strText, 0);
-					pProgress->SetJointProgress(true);
-					pProgress->Start2(strText, 0);
+					pProgress->beginMain(strText, 1, false);
+					pProgress->setMainProgress(0, strText);
+					pProgress->setJointProgress(true);
 				}
-				std::shared_ptr<CMemoryBitmap> pDarkBitmap = m_pDarkTask->GetMaster(pProgress);
+				std::shared_ptr<CMemoryBitmap> pDarkBitmap = m_pDarkTask->GetMaster(subBar(pProgress));
 				if (pProgress != nullptr)
-					pProgress->SetJointProgress(false);
+					pProgress->setJointProgress(false);
 				if (static_cast<bool>(pDarkBitmap))
 				{
 					//qDebug() << "Master Dark Output bitmap"
@@ -607,12 +554,11 @@ bool CStackingInfo::DoDarkTask(OldProgressBase* const pProgress)
 
 					if (pProgress != nullptr)
 					{
-						pProgress->Start1(strText, 1, false);
-						pProgress->Progress1(strText, 1);
-						pProgress->Start2(QString::fromStdU16String(strMasterDark.generic_u16string()), 0);
+						pProgress->beginMain(strText, 1, false);
+						pProgress->setMainProgress(1, strText);
 					}
 
-					WriteMasterTIFF(strMasterDark, pDarkBitmap.get(), pProgress, strInfo, m_pDarkTask);
+					WriteMasterTIFF(strMasterDark, pDarkBitmap.get(), subBar(pProgress), strInfo, m_pDarkTask);
 
 					m_pDarkTask->m_strOutputFile = strMasterDark;
 					m_pDarkTask->m_bDone = true;
@@ -667,7 +613,7 @@ bool CStackingInfo::CheckForExistingDarkFlat(fs::path& masterFile)
 
 /* ------------------------------------------------------------------- */
 
-bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
+bool	CStackingInfo::DoDarkFlatTask(DSS::ProgressBars* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -697,11 +643,11 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 			ZTRACE_RUNTIME(strText.toUtf8().constData());
 
 			if (pProgress)
-				pProgress->Start1(strText, static_cast<int>(m_pDarkFlatTask->m_vBitmaps.size()), true);
+				pProgress->beginMain(strText, static_cast<int>(m_pDarkFlatTask->m_vBitmaps.size()), true);
 
 			// First load the master offset if available
 			if (m_pFlatOffsetTask)
-				g_BitmapCache.GetTaskResult(m_pFlatOffsetTask, pProgress, pMasterOffset);
+				g_BitmapCache.GetTaskResult(m_pFlatOffsetTask, subBar(pProgress), pMasterOffset);
 
 			//qDebug() << "Master Offset"
 			//	<< pMasterOffset->getValue(0, 0) << pMasterOffset->getValue(1, 0) << pMasterOffset->getValue(2, 0) << pMasterOffset->getValue(3, 0) << pMasterOffset->getValue(4, 0)
@@ -716,9 +662,9 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 				ZTRACE_RUNTIME(strText.toUtf8().constData());
 
 				if (pProgress)
-					pProgress->Progress1(strText, static_cast<int>(i));
+					pProgress->setMainProgress(static_cast<int>(i), strText);
 
-				if (::LoadFrame(m_pDarkFlatTask->m_vBitmaps[i].filePath, PICTURETYPE_DARKFLATFRAME, pProgress, pBitmap))
+				if (::LoadFrame(m_pDarkFlatTask->m_vBitmaps[i].filePath, PICTURETYPE_DARKFLATFRAME, subBar(pProgress), pBitmap))
 				{
 					if (!m_pDarkFlatTask->m_pMaster)
 						m_pDarkFlatTask->CreateEmptyMaster(pBitmap.get());
@@ -735,9 +681,8 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 							strText = QCoreApplication::translate("StackingTasks", "Subtracting Offset Frame", "IDS_SUBSTRACTINGOFFSET");
 							ZTRACE_RUNTIME(strText.toUtf8().constData());
 
-							pProgress->Start2(strText, 0);
 						}
-						Subtract(pBitmap, pMasterOffset, pProgress);
+						Subtract(pBitmap, pMasterOffset, subBar(pProgress));
 					}
 
 					//qDebug() << "Input bitmap" << (1 + i) << "after subtracting offset"
@@ -745,11 +690,11 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 					//	<< pBitmap->getValue(5, 0) << pBitmap->getValue(6, 0) << pBitmap->getValue(7, 0) << pBitmap->getValue(8, 0) << pBitmap->getValue(9, 0);
 
 					// Add the dark frame
-					m_pDarkFlatTask->AddToMaster(pBitmap.get(), pProgress);
+					m_pDarkFlatTask->AddToMaster(pBitmap.get(), subBar(pProgress));
 				}
 
 				if (pProgress)
-					bResult = !pProgress->IsCanceled();
+					bResult = !pProgress->isCanceled();
 			}
 
 			if (bResult)
@@ -765,14 +710,13 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 
 				if (pProgress)
 				{
-					pProgress->Start1(strText, 1, false);
-					pProgress->Progress1(strText, 0);
-					pProgress->SetJointProgress(true);
-					pProgress->Start2(strText, 0);
+					pProgress->beginMain(strText, 1, false);
+					pProgress->setMainProgress(0, strText);
+					pProgress->setJointProgress(true);
 				};
-				std::shared_ptr<CMemoryBitmap> pDarkFlatBitmap = m_pDarkFlatTask->GetMaster(pProgress);
+				std::shared_ptr<CMemoryBitmap> pDarkFlatBitmap = m_pDarkFlatTask->GetMaster(subBar(pProgress));
 				if (pProgress)
-					pProgress->SetJointProgress(false);
+					pProgress->setJointProgress(false);
 				if (static_cast<bool>(pDarkFlatBitmap))
 				{
 					//qDebug() << "Master DarkFlat Output bitmap"
@@ -790,12 +734,11 @@ bool	CStackingInfo::DoDarkFlatTask(OldProgressBase* const pProgress)
 
 					if (pProgress)
 					{
-						pProgress->Start1(strText, 1, false);
-						pProgress->Progress1(strText, 1);
-						pProgress->Start2(QString::fromStdU16String(strMasterDarkFlat.generic_u16string()), 0);
+						pProgress->beginMain(strText, 1, false);
+						pProgress->setMainProgress(1, strText);
 					};
 
-					WriteMasterTIFF(strMasterDarkFlat, pDarkFlatBitmap.get(), pProgress, strInfo, m_pDarkFlatTask);
+					WriteMasterTIFF(strMasterDarkFlat, pDarkFlatBitmap.get(), subBar(pProgress), strInfo, m_pDarkFlatTask);
 
 					m_pDarkFlatTask->m_strOutputFile = strMasterDarkFlat;
 					m_pDarkFlatTask->m_bDone = true;
@@ -934,26 +877,23 @@ public :
 		return m_bInitialized;
 	}
 
-	void	ComputeParameters(CMemoryBitmap* pBitmap, OldProgressBase * pProgress);
-	void	ApplyParameters(CMemoryBitmap * pBitmap, const CFlatCalibrationParameters & fcp, OldProgressBase * pProgress);
+	void	ComputeParameters(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
+	void	ApplyParameters(CMemoryBitmap * pBitmap, const CFlatCalibrationParameters & fcp, QPromise<void>* pProgress);
 };
 
 /* ------------------------------------------------------------------- */
 
-void	CFlatCalibrationParameters::ComputeParameters(CMemoryBitmap* pBitmap, OldProgressBase * pProgress)
+void	CFlatCalibrationParameters::ComputeParameters(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
-	QString			strStart2;
-
 	if (pProgress)
 	{
 		QString			strText;
 
-		strStart2 = pProgress->GetStart2Text();
 		strText = QCoreApplication::translate("StackingTasks", "Computing Flat Calibration Parameters", "IDS_COMPUTINGFLATCALIBRATION");
 		ZTRACE_RUNTIME(strText);
 
-		pProgress->Start2(strText, 0);
-		pProgress->Start2(pBitmap->RealWidth());
+		pProgress->setProgressRange(0, pBitmap->RealWidth());
+		startProgressText(pProgress, strText);
 	};
 
 	for (int i = 0;i<pBitmap->RealWidth();i++)
@@ -979,13 +919,7 @@ void	CFlatCalibrationParameters::ComputeParameters(CMemoryBitmap* pBitmap, OldPr
 		};
 
 		if (pProgress)
-			pProgress->Progress2(i+1);
-	};
-
-	if (pProgress)
-	{
-		pProgress->End2();
-		pProgress->Start2(strStart2, 0);
+			pProgress->setProgressValue(i+1);
 	};
 
 	m_bInitialized = true;
@@ -993,19 +927,17 @@ void	CFlatCalibrationParameters::ComputeParameters(CMemoryBitmap* pBitmap, OldPr
 
 /* ------------------------------------------------------------------- */
 
-void	CFlatCalibrationParameters::ApplyParameters(CMemoryBitmap * pBitmap, const CFlatCalibrationParameters & fcp, OldProgressBase * pProgress)
+void	CFlatCalibrationParameters::ApplyParameters(CMemoryBitmap * pBitmap, const CFlatCalibrationParameters & fcp, QPromise<void>* pProgress)
 {
-	QString			strStart2;
 	if (pProgress)
 	{
 		QString			strText;
 
-		strStart2 = pProgress->GetStart2Text();
 		strText = QCoreApplication::translate("StackingTasks", "Applying Flat Calibration Parameters", "IDS_APPLYINGFLATCALIBRATION");
 		ZTRACE_RUNTIME(strText);
 
-		pProgress->Start2(strText, 0);
-		pProgress->Start2(pBitmap->RealWidth());
+		pProgress->setProgressRange(0, pBitmap->RealWidth());
+		startProgressText(pProgress, strText);
 	};
 
 	for (int i = 0;i<pBitmap->RealWidth();i++)
@@ -1041,13 +973,7 @@ void	CFlatCalibrationParameters::ApplyParameters(CMemoryBitmap * pBitmap, const 
 		};
 
 		if (pProgress)
-			pProgress->Progress2(i+1);
-	};
-
-	if (pProgress)
-	{
-		pProgress->End2();
-		pProgress->Start2(strStart2, 0);
+			pProgress->setProgressValue(i+1);
 	};
 };
 
@@ -1089,7 +1015,7 @@ bool CStackingInfo::CheckForExistingFlat(fs::path& strMasterFile)
 }
 
 
-bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
+bool CStackingInfo::DoFlatTask(DSS::ProgressBars* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1122,12 +1048,12 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 			ZTRACE_RUNTIME(strText);
 
 			if (pProgress != nullptr)
-				pProgress->Start1(strText, static_cast<int>(m_pFlatTask->m_vBitmaps.size()), true);
+				pProgress->beginMain(strText, static_cast<int>(m_pFlatTask->m_vBitmaps.size()), true);
 
 			// First load the master offset if available
 			if (m_pFlatOffsetTask != nullptr)
 			{
-				g_BitmapCache.GetTaskResult(m_pFlatOffsetTask, pProgress, pMasterOffset);
+				g_BitmapCache.GetTaskResult(m_pFlatOffsetTask, subBar(pProgress), pMasterOffset);
 				// getValue() only implemented for grey bitmaps
 				//if (pMasterOffset->IsMonochrome())
 				//{
@@ -1139,7 +1065,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 
 			if (m_pDarkFlatTask != nullptr)
 			{
-				g_BitmapCache.GetTaskResult(m_pDarkFlatTask, pProgress, pMasterDarkFlat);
+				g_BitmapCache.GetTaskResult(m_pDarkFlatTask, subBar(pProgress), pMasterDarkFlat);
 				// getValue() only implemented for grey bitmaps
 				//if (pMasterDarkFlat->IsMonochrome())
 				//{
@@ -1149,7 +1075,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 				//}
 			}
 
-			const auto readTask = [this](const size_t bitmapNdx, OldProgressBase* const progress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
+			const auto readTask = [this](const size_t bitmapNdx, QPromise<void>* const progress) -> std::pair<std::shared_ptr<CMemoryBitmap>, bool>
 			{
 				if (bitmapNdx >= m_pFlatTask->m_vBitmaps.size())
 					return { {}, false };
@@ -1158,7 +1084,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 				return { pBitmap, success };
 			};
 
-			auto futureForRead = std::async(std::launch::deferred, readTask, 0, pProgress); // First frame synchronously.
+			auto futureForRead = std::async(std::launch::deferred, readTask, 0, subBar(pProgress)); // First frame synchronously.
 
 			for (size_t i = 0; i < m_pFlatTask->m_vBitmaps.size() && bResult; i++)
 			{
@@ -1172,7 +1098,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 				ZTRACE_RUNTIME(strText.toUtf8().constData());
 
 				if (pProgress)
-					pProgress->Progress1(strText, static_cast<int>(i));
+					pProgress->setMainProgress(static_cast<int>(i), strText);
 
 				if (!m_pFlatTask->m_pMaster)
 					m_pFlatTask->CreateEmptyMaster(pBitmap.get());
@@ -1189,9 +1115,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 					strText = QCoreApplication::translate("StackingTasks", "Subtracting Offset Frame", "IDS_SUBSTRACTINGOFFSET");
 					ZTRACE_RUNTIME(strText.toUtf8().constData());
 
-					if (pProgress != nullptr)
-						pProgress->Start2(strText, 0);
-					Subtract(pBitmap, pMasterOffset, pProgress);
+					Subtract(pBitmap, pMasterOffset, subBar(pProgress));
 				}
 
 				if (static_cast<bool>(pMasterDarkFlat) && !pBitmap->IsMaster())
@@ -1199,9 +1123,7 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 					strText = QCoreApplication::translate("StackingTasks", "Subtracting Dark Frame", "IDS_SUBSTRACTINGDARK");
 					ZTRACE_RUNTIME(strText.toUtf8().constData());
 
-					if (pProgress != nullptr)
-						pProgress->Start2(strText, 0);
-					Subtract(pBitmap, pMasterDarkFlat, pProgress);
+					Subtract(pBitmap, pMasterDarkFlat, subBar(pProgress));
 				}
 
 				//if (static_cast<bool>(pBitmap) && pBitmap->IsMonochrome()) { // getValue() only implemented for grey bitmaps
@@ -1213,13 +1135,13 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 				if (!fcpBase.IsInitialized())
 				{
 					// This is the first flat
-					fcpBase.ComputeParameters(pBitmap.get(), pProgress);
+					fcpBase.ComputeParameters(pBitmap.get(), subBar(pProgress));
 				}
 				else
 				{
 					CFlatCalibrationParameters fcpBitmap;
-					fcpBitmap.ComputeParameters(pBitmap.get(), pProgress);
-					fcpBase.ApplyParameters(pBitmap.get(), fcpBitmap, pProgress);
+					fcpBitmap.ComputeParameters(pBitmap.get(), subBar(pProgress));
+					fcpBase.ApplyParameters(pBitmap.get(), fcpBitmap, subBar(pProgress));
 				}
 
 				//if (static_cast<bool>(pBitmap) && pBitmap->IsMonochrome()) { // getValue() only implemented for grey bitmaps
@@ -1229,10 +1151,10 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 				//}
 
 				// Add the flat frame
-				m_pFlatTask->AddToMaster(pBitmap.get(), pProgress);
+				m_pFlatTask->AddToMaster(pBitmap.get(), subBar(pProgress));
 
 				if (pProgress != nullptr)
-					bResult = !pProgress->IsCanceled();
+					bResult = !pProgress->isCanceled();
 			}
 
 			if (bResult)
@@ -1248,14 +1170,14 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 
 				if (pProgress != nullptr)
 				{
-					pProgress->Start1(strText, 1, false);
-					pProgress->Progress1(strText, 0);
-					pProgress->SetJointProgress(true);
+					pProgress->beginMain(strText, 1, false);
+					pProgress->setMainProgress(0, strText);
+					pProgress->setJointProgress(true);
 				}
 
-				std::shared_ptr<CMemoryBitmap> pFlatBitmap = m_pFlatTask->GetMaster(pProgress);
+				std::shared_ptr<CMemoryBitmap> pFlatBitmap = m_pFlatTask->GetMaster(subBar(pProgress));
 				if (pProgress != nullptr)
-					pProgress->SetJointProgress(false);
+					pProgress->setJointProgress(false);
 
 				if (static_cast<bool>(pFlatBitmap))
 				{
@@ -1276,12 +1198,11 @@ bool CStackingInfo::DoFlatTask(OldProgressBase* const pProgress)
 
 					if (pProgress != nullptr)
 					{
-						pProgress->Start1(strText, 1, false);
-						pProgress->Progress1(strText, 1);
-						pProgress->Start2(QString::fromStdU16String(strMasterFlat.generic_u16string()), 0);
+						pProgress->beginMain(strText, 1, false);
+						pProgress->setMainProgress(1, strText);
 					}
 
-					WriteMasterTIFF(strMasterFlat, pFlatBitmap.get(), pProgress, strInfo, m_pFlatTask);
+					WriteMasterTIFF(strMasterFlat, pFlatBitmap.get(), subBar(pProgress), strInfo, m_pFlatTask);
 
 					m_pFlatTask->m_strOutputFile = strMasterFlat;
 					m_pFlatTask->m_bDone = true;
@@ -1765,7 +1686,7 @@ void CAllStackingTasks::UpdateTasksMethods()
 
 /* ------------------------------------------------------------------- */
 
-bool CAllStackingTasks::DoOffsetTasks(OldProgressBase * pProgress)
+bool CAllStackingTasks::DoOffsetTasks(DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = true;
@@ -1793,7 +1714,7 @@ bool CAllStackingTasks::DoOffsetTasks(OldProgressBase * pProgress)
 
 /* ------------------------------------------------------------------- */
 
-bool CAllStackingTasks::DoDarkTasks(OldProgressBase * pProgress)
+bool CAllStackingTasks::DoDarkTasks(DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = true;
@@ -1826,7 +1747,7 @@ bool CAllStackingTasks::DoDarkTasks(OldProgressBase * pProgress)
 	return bResult;
 };
 
-bool CAllStackingTasks::DoDarkFlatTasks(OldProgressBase * pProgress)
+bool CAllStackingTasks::DoDarkFlatTasks(DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = true;
@@ -1859,7 +1780,7 @@ bool CAllStackingTasks::DoDarkFlatTasks(OldProgressBase * pProgress)
 	return bResult;
 };
 
-bool CAllStackingTasks::DoAllPreTasks(OldProgressBase* pProgress)
+bool CAllStackingTasks::DoAllPreTasks(DSS::ProgressBars* pProgress)
 {
 	if (!DoOffsetTasks(pProgress)) return false;
 	if (!DoDarkTasks(pProgress)) return false;
@@ -1868,7 +1789,7 @@ bool CAllStackingTasks::DoAllPreTasks(OldProgressBase* pProgress)
 	return true;
 }
 
-bool CAllStackingTasks::DoFlatTasks(OldProgressBase * pProgress)
+bool CAllStackingTasks::DoFlatTasks(DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = true;

@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 class CCosmeticStats
 {
@@ -38,7 +39,6 @@ public :
 
 class CPostCalibrationSettings;
 class CMemoryBitmap;
-namespace DSS { class OldProgressBase; }
 
-std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, DSS::OldProgressBase* const pProgress);
-void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, CCosmeticStats& cs, DSS::OldProgressBase* const pProgress);
+std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, QPromise<void>* const pProgress);
+void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, CCosmeticStats& cs, QPromise<void>* const pProgress);

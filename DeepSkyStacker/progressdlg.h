@@ -36,6 +36,7 @@
 ****************************************************************************/
 // ProgressDlg.h : Defines the NEW DSS Progress Dialog class
 //
+#include <functional>
 #include <memory>
 #include <QDialog>
 #include "DSSProgress.h"
@@ -107,4 +108,28 @@ namespace DSS
 		void enableSubDialogs();
 		static void retainHiddenWidgetSize(QWidget& widget);
 	};
+
+	//
+	// Run long running work on a worker thread with a ProgressDlg showing its
+	// progress, and wait for it (the GUI stays responsive).
+	//
+	// The work is given the ProgressBars to pass to the kernel code: stage
+	// functions take it, and pass subBar(progress) to the leaf code (which
+	// takes the QPromise of the bar to use).  The dialog watches the
+	// promises.  The work should return early, as the kernel code does, if
+	// progress->isCanceled().
+	//
+	// The work runs on another thread, so it must not touch widgets or other
+	// objects of the GUI thread: gather what it needs beforehand, pass results
+	// out through captured variables (it has finished when we return), and
+	// do the GUI updates afterwards - or use runOnGuiThread().
+	//
+	// Exceptions from the work are rethrown here.
+	//
+	// Returns false if the user cancelled.
+	//
+	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work);
+
+	// For use by the work: run fn on the GUI thread and wait for it to finish.
+	void runOnGuiThread(const std::function<void()>& fn);
 }

@@ -41,7 +41,7 @@
 #include "Workspace.h"
 #include "DeepSkyStacker.h"
 #include "StackingDlg.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "RecommendedSettings.h"
 #include "StackSettings.h"
 #include "RegisterEngine.h"
@@ -366,7 +366,6 @@ namespace DSS
 	void RegisterSettings::computeDetectedStars_clicked()
 	{
 		// Retrieve the first checked light frame of the list
-		DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 		CLightFrameInfo				fi;
 
 		QFileInfo info(firstLightFrame);
@@ -374,10 +373,16 @@ namespace DSS
 
 		QString string = tr("Registering %1", "IDS_REGISTERINGNAME").arg(fileName);
 
-		dlg.Start1(string, 0, false);
-		dlg.SetJointProgress(true);
-		fi.RegisterPicture(firstLightFrame, static_cast<double>(detectionThreshold) / 100.0, true, medianFilter, &dlg);
-		dlg.SetJointProgress(false);
+		const fs::path lightFrame{ firstLightFrame };
+		const double threshold{ static_cast<double>(detectionThreshold) / 100.0 };
+		const bool median{ medianFilter };
+		DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+			{
+				progress->beginMain(string, 0, false);
+				progress->setJointProgress(true);
+				fi.RegisterPicture(lightFrame, threshold, true, median, subBar(progress));
+				progress->setJointProgress(false);
+			});
 
 		string = tr("%1 star(s)", "IDC_NRSTARS").arg(fi.m_vStars.size());
 		ui->starCount->setText(string);

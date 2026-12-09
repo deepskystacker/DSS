@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 /* ------------------------------------------------------------------- */
 #include "cfa.h"
@@ -110,13 +111,12 @@ public:
 };
 
 /* ------------------------------------------------------------------- */
-namespace DSS { class OldProgressBase; }
 class CFITSReader : public CFITSHeader
 {
 public:
 	fitsfile* m_fits;
 	fs::path file;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 protected:
 	double					m_fGreenRatio;
@@ -136,7 +136,7 @@ private :
 	void	ReadAllKeys();
 
 public:
-	CFITSReader(const fs::path& path, DSS::OldProgressBase *	pProgress) :
+	CFITSReader(const fs::path& path, QPromise<void>* pProgress) :
 		CFITSHeader(),
 		m_fits{ nullptr },
 		file { path },
@@ -169,7 +169,7 @@ class CFITSWriter : public CFITSHeader
 public:
 	fitsfile* m_fits;
 	fs::path file;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	QString m_strDescription;
 	//
 	// Set this for a final image.  Any WCS keywords in m_ExtraInfo are then
@@ -188,7 +188,7 @@ protected:
 	void SetFormat(int lWidth, int lHeight, FITSFORMAT FITSFormat, CFATYPE CFAType);
 
 public:
-	CFITSWriter(const fs::path& path, DSS::OldProgressBase*	pProgress) :
+	CFITSWriter(const fs::path& path, QPromise<void>* pProgress) :
 		CFITSHeader(),
 		m_fits{ nullptr },
 		file {path},
@@ -227,19 +227,19 @@ class CMemoryBitmap;
 
 CFATYPE GetFITSCFATYPE();
 bool GetFITSInfo(const fs::path& szFileName, BitmapInfo& BitmapInfo);
-bool ReadFITS(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, DSS::OldProgressBase* pProgress);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, FITSFORMAT FITSFormat, const QString& szDescription, int lISOSpeed, int lGain, double fExposure);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, FITSFORMAT FITSFormat, const QString& szDescription);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, FITSFORMAT FITSFormat);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, const QString& szDescriptionL, int lISOSpeed, int lGain, double fExposure);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, const QString& szDescription);
-bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
+bool ReadFITS(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat, const QString& szDescription, int lISOSpeed, int lGain, double fExposure);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat, const QString& szDescription);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescriptionL, int lISOSpeed, int lGain, double fExposure);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription);
+bool WriteFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
 // For the final stacked image: as WriteFITS, but the image is plate solved
 // first.  WCS keywords carried over from the source images are replaced by
 // the solution, or just removed if the image can't be solved.
-bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress, FITSFORMAT FITSFormat);
+bool WriteFinalFITS(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, FITSFORMAT FITSFormat);
 bool IsFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo);
-int	LoadFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, DSS::OldProgressBase* pProgress);
+int	LoadFITSPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress);
 bool IsFITSRawBayer();
 bool IsFITSSuperPixels();
 bool IsFITSBilinear();

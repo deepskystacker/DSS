@@ -11,8 +11,6 @@ set(Dialogs
     "About.h"
     "ExplorerBar.cpp"
     "ExplorerBar.h"
-    "oldprogressdlg.cpp"
-    "oldprogressdlg.h"
     "progressdlg.cpp"
     "progressdlg.h"
 )

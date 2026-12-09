@@ -543,14 +543,15 @@ void CGrayBitmapT<T>::GetCharacteristics(CBitmapCharacteristics& bc) const
 #endif
 
 template <typename T>
-void CGrayBitmapT<T>::RemoveHotPixels(OldProgressBase* pProgress)
+void CGrayBitmapT<T>::RemoveHotPixels(QPromise<void>* pProgress)
 {
 	const int nrProcessors = Multitask::GetNrProcessors();
 
 	if (pProgress != nullptr)
 	{
 		const QString strText(QCoreApplication::translate("BitmapBase", "Detecting hot pixels", "IDS_REMOVINGHOTPIXELS"));
-		pProgress->Start2(strText, m_lHeight);
+		pProgress->setProgressRange(0, m_lHeight);
+		startProgressText(pProgress, strText);
 	}
 
 	const int height = this->Height();
@@ -588,8 +589,6 @@ void CGrayBitmapT<T>::RemoveHotPixels(OldProgressBase* pProgress)
 	for (const auto hotOffset : hotOffsets)
 		this->m_vPixels[hotOffset] = 0;
 
-	if (pProgress != nullptr)
-		pProgress->End2();
 }
 
 #if defined(_MSC_VER)

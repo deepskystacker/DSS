@@ -38,7 +38,7 @@
 #include "DeepSkyStacker.h"
 #include "ProcessingDlg.h"
 #include "MtfAutostretchSettings.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "selectrect.h"
 #include "FrameInfoSupport.h"
 #include "SavePicture.h"
@@ -461,27 +461,26 @@ namespace DSS
 
 			if (QDialog::Accepted == dlg.exec())
 			{
-				OldProgressDlg progress{ DeepSkyStacker::instance() };
 				StarMaskEngine starMaskEngine;
+				const fs::path file{ dlg.outputFile() };
+				const bool isFits{ dlg.outputIsFits() };
+				const QString description{ tr("Star Mask created by DeepSkyStacker", "IDS_STARMASKDESCRIPTION") };
+				const QString strText(tr("Saving the Star Mask in %1", "IDS_SAVINGSTARMASK").arg(file.generic_u16string()));
 
-				progress.SetJointProgress(true);
-				std::shared_ptr<CMemoryBitmap> pBitmap = dssApp->deepStack().GetStackedBitmap().GetBitmap(&progress);
-				if (std::shared_ptr<CMemoryBitmap> pStarMask = starMaskEngine.createStarMask(pBitmap.get(), &progress))
-				{
-					// Save the star mask to a file
-					fs::path file{ dlg.outputFile() };
-					bool isFits{ dlg.outputIsFits() };
-
-					const QString description{ tr("Star Mask created by DeepSkyStacker", "IDS_STARMASKDESCRIPTION") };
-
-					const QString strText(tr("Saving the Star Mask in %1", "IDS_SAVINGSTARMASK").arg(file.generic_u16string()));
-					progress.Start2(strText, 0);
-					if (isFits)
-						WriteFITS(file, pStarMask.get(), &progress, description);
-					else
-						WriteTIFF(file, pStarMask.get(), &progress, description);
-				}
-				progress.End2();
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						progress->setJointProgress(true);
+						std::shared_ptr<CMemoryBitmap> pBitmap = dssApp->deepStack().GetStackedBitmap().GetBitmap(subBar(progress));
+						if (std::shared_ptr<CMemoryBitmap> pStarMask = starMaskEngine.createStarMask(pBitmap.get(), subBar(progress)))
+						{
+							// Save the star mask to a file
+							if (isFits)
+								WriteFITS(file, pStarMask.get(), subBar(progress), description);
+							else
+								WriteTIFF(file, pStarMask.get(), subBar(progress), description);
+						}
+						progress->endSub();
+					});
 
 			}
 
@@ -499,7 +498,6 @@ namespace DSS
 		//
 		// Load the output file created at the end of the stacking process.
 		//
-		OldProgressDlg dlg{ DeepSkyStacker::instance() };
 		bool ok { false };
 
 		undoRedoStack.clear();
@@ -515,9 +513,12 @@ namespace DSS
 
 		QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 		dssApp->deepStack().reset();
-		dssApp->deepStack().SetProgress(&dlg);
-		ok = dssApp->deepStack().LoadStackedInfo(file);
-		dssApp->deepStack().SetProgress(nullptr);
+		runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+			{
+				dssApp->deepStack().SetProgress(subBar(progress));
+				ok = dssApp->deepStack().LoadStackedInfo(file);
+				dssApp->deepStack().SetProgress(nullptr);
+			});
 		QGuiApplication::restoreOverrideCursor();
 
 		if (ok)
@@ -571,8 +572,6 @@ namespace DSS
 			// 
 			fileDialog.setOption(QFileDialog::DontUseNativeDialog, true);
 
-			DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
-
 			directory = settings.value("Folders/SaveDSIFolder").toString();
 			extension = settings.value("Folders/SavePictureExtension").toString();
 			if (extension.isEmpty()) extension = "tif";
@@ -619,9 +618,12 @@ namespace DSS
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 				dssApp->deepStack().reset();
-				dssApp->deepStack().SetProgress(&dlg);
-				ok = dssApp->deepStack().LoadStackedInfo(file);
-				dssApp->deepStack().SetProgress(nullptr);
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						dssApp->deepStack().SetProgress(subBar(progress));
+						ok = dssApp->deepStack().LoadStackedInfo(file);
+						dssApp->deepStack().SetProgress(nullptr);
+					});
 				QGuiApplication::restoreOverrideCursor();
 
 				if (ok)
@@ -716,8 +718,6 @@ namespace DSS
 				compression = dlg.compression();
 				bool useRect = dlg.useRect();
 				DSSRect rect;			// Empty rectangle
-				DSS::OldProgressDlg progress{ DeepSkyStacker::instance() };
-
 
 				//
 				// If only wish to save the selected rectangle, copy it
@@ -743,28 +743,31 @@ namespace DSS
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
-				switch (index)
-				{
-				case 0:		// TIFF 16 bit
-					stackedBitmap.SaveTIFF16Bitmap(file, rect, &progress, compression);
-					break;
-				case 1:		// TIFF 32 bit integer
-					stackedBitmap.SaveTIFF32Bitmap(file, rect, &progress, false, compression);
-					break;
-				case 2:		// TIFF 32 bit rational
-					stackedBitmap.SaveTIFF32Bitmap(file, rect, &progress, true, compression);
-					break;
-				case 3:		// FITS 16 bit
-					stackedBitmap.SaveFITS16Bitmap(file, rect, &progress);
-					break;
-				case 4:		// FITS 32 bit integer
-					stackedBitmap.SaveFITS32Bitmap(file, rect, &progress, false);
-					break;
-				case 5:		// FITS 32 bit rational
-					stackedBitmap.SaveFITS32Bitmap(file, rect, &progress, true);
-					break;
-				default: break;
-				}
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						switch (index)
+						{
+						case 0:		// TIFF 16 bit
+							stackedBitmap.SaveTIFF16Bitmap(file, rect, subBar(progress), compression);
+							break;
+						case 1:		// TIFF 32 bit integer
+							stackedBitmap.SaveTIFF32Bitmap(file, rect, subBar(progress), false, compression);
+							break;
+						case 2:		// TIFF 32 bit rational
+							stackedBitmap.SaveTIFF32Bitmap(file, rect, subBar(progress), true, compression);
+							break;
+						case 3:		// FITS 16 bit
+							stackedBitmap.SaveFITS16Bitmap(file, rect, subBar(progress));
+							break;
+						case 4:		// FITS 32 bit integer
+							stackedBitmap.SaveFITS32Bitmap(file, rect, subBar(progress), false);
+							break;
+						case 5:		// FITS 32 bit rational
+							stackedBitmap.SaveFITS32Bitmap(file, rect, subBar(progress), true);
+							break;
+						default: break;
+						}
+					});
 
 				if (file.has_parent_path())
 					directory = QString::fromStdU16String(file.parent_path().generic_u16string());
