@@ -92,18 +92,33 @@ namespace DSS
 	protected:
 		void applyTitleText(const QString& title) override { printLine(title, 0, "\033[036m"); }
 		void applyCancelEnabled([[maybe_unused]] bool enabled) override {}
-		void applyMainRange(int minimum, int maximum) override { mainMin_ = minimum; mainMax_ = maximum; }
+		void applyMainRange(int minimum, int maximum) override
+		{
+			completePercent(mainMax_ > mainMin_, mainPercent_);
+			mainMin_ = minimum;
+			mainMax_ = maximum;
+		}
 		void applyMainValue(int value) override { printPercent(value, mainMin_, mainMax_, mainPercent_); }
 		void applyMainText(const QString& text) override { printLine(text, 1, "\033[1;33m"); }
-		void applyDetailRange(int minimum, int maximum) override { detailMin_ = minimum; detailMax_ = maximum; detailPercent_ = -1; }
+		void applyDetailRange(int minimum, int maximum) override
+		{
+			completePercent(detailMax_ > detailMin_, detailPercent_);
+			detailMin_ = minimum;
+			detailMax_ = maximum;
+		}
 		void applyDetailValue(int value) override { printPercent(value, detailMin_, detailMax_, detailPercent_); }
 		void applyDetailText(const QString& text) override { printLine(text, 2, "\033[1;33m"); }
 		void applyDetailVisible([[maybe_unused]] bool visible) override {}
 		void applyTimeRemaining([[maybe_unused]] const QString& text) override {}
 		void applyProcessorsUsed([[maybe_unused]] int count) override {}
 
-		void progressFinished([[maybe_unused]] bool canceled) override
+		void progressFinished(bool canceled) override
 		{
+			if (!canceled)
+			{
+				completePercent(detailMax_ > detailMin_, detailPercent_);
+				completePercent(mainMax_ > mainMin_, mainPercent_);
+			}
 			if (loop_)
 				loop_->quit();
 		}
@@ -127,6 +142,20 @@ namespace DSS
 			line.replace('\n', ' ');
 			out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? colour : "") << line << "\n";
 			out_.flush();
+		}
+
+		// An operation that is over is complete, whatever the last value we saw
+		// was: the work may not report its final step, and Qt drops updates
+		// that come too fast.  Print the 100% so the line is not left short.
+		// (Also starts the next operation afresh.)
+		void completePercent(bool hadRange, int& lastPercent)
+		{
+			if (hadRange && lastPercent >= 0 && lastPercent < 100)
+			{
+				out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? "\033[32m" : "") << "100%\r";
+				out_.flush();
+			}
+			lastPercent = -1;
 		}
 
 		// Only print when the whole percentage changes, to keep output sane.
