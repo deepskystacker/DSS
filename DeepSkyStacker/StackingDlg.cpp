@@ -1701,10 +1701,11 @@ namespace DSS
 		fileDialog.selectNameFilter(INPUTFILE_FILTERS.at(filterIndex - 1));
 
 		ZTRACE_RUNTIME("About to show file open dlg");
-		// There are known memory leaks in QFileDialog::exec() on Windows
-		VLDDisable();
+		// There are known memory leaks in QFileDialog::exec() on Windows, many
+		// of them on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		const auto result = fileDialog.exec();
-		VLDEnable();
+		VLDGlobalEnable();
 		if (QDialog::Accepted == result)
 		{
 			QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
@@ -2020,16 +2021,17 @@ namespace DSS
 		fileDialog.setDirectory(directory);
 
 		ZTRACE_RUNTIME("About to show file open dlg");
-		// There are known memory leaks in QFileDialog::exec() on Windows
-		VLDDisable();
+		// There are known memory leaks in QFileDialog::exec() on Windows, many
+		// of them on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		const auto result = fileDialog.exec();
-		VLDEnable();
+		VLDGlobalEnable();
 		if (QDialog::Accepted == result)
 		{
 			QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 			QStringList files = fileDialog.selectedFiles();
 
-			for (qsizetype i = 0; i < files.size(); i++)
+			for(qsizetype i = 0; i < files.size(); i++)
 			{
 				const fs::path file{ files.at(i).toStdU16String() }; // as UTF-16
 

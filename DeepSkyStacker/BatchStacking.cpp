@@ -190,7 +190,11 @@ namespace DSS
 		options = QFileDialog::DontUseNativeDialog;
 #endif // Q_OS_LINUX
 
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		auto files = QFileDialog::getOpenFileNames(this, QString(), baseDir, OUTPUTLIST_FILTERS.join(QStringLiteral(";;")), nullptr, options);
+		VLDGlobalEnable();
 
 		const auto& filePaths = getFilePaths();
 		QStringList pathsToAdd;
