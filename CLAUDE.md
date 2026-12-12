@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-DeepSkyStacker (DSS) is a C++23 / Qt 6.10 astrophotography stacking application for Windows, Linux and macOS (BSD 3-Clause). Version is set in `CMakeLists.txt` (`project(... VERSION ...)`), `CurrentVersion.txt`, and `DeepSkyStackerKernel/DSSVersion.h`; release installers live under `Installers/{Windows,Linux,macOS}`.
+DeepSkyStacker (DSS) is a C++23 / Qt 6.12.1 astrophotography stacking application for Windows, Linux and macOS (BSD 3-Clause). Version is set in `CMakeLists.txt` (`project(... VERSION ...)`), `CurrentVersion.txt`, and `DeepSkyStackerKernel/DSSVersion.h`; release installers live under `Installers/{Windows,Linux,macOS}`.
 
 ## Build
 
-- **Windows (primary dev environment):** open `DeepSkyStacker.VS2022.sln` in Visual Studio 2026 (do *not* accept the retarget/upgrade prompt on older solutions). Requires Qt 6.10.0 with the Qt VS Tools named installation `6.10.0_msvc2022_64`, vcpkg (triplet `x64-windows-static-md`), and Visual Leak Detector 2.5.12 installed at `C:\Program Files (x86)\Visual Leak Detector`. Shared settings are in `Debug.props`, `Release.props`, `vcpkg.props`.
+- **Windows (primary dev environment):** open `DeepSkyStacker.VS2022.sln` in Visual Studio 2026 (do *not* accept the retarget/upgrade prompt on older solutions). Requires Qt 6.12.1 with the Qt VS Tools named installation `6.12.1_msvc2022_64`, vcpkg (triplet `x64-windows-static-md`), and Visual Leak Detector 2.5.12 installed at `C:\Program Files (x86)\Visual Leak Detector`. Shared settings are in `Debug.props`, `Release.props`, `vcpkg.props`.
 - **Linux/macOS:** CMake + Ninja via `CMakePresets.json` (e.g. `DSS-Debug-Linux`, `DSS-Release-Linux`; Qt path comes from the `QTDIR` env var, vcpkg from `VCPKG_ROOT`). Build output goes to `build/`. See `Setup Linux.txt` / `Setup MacOS.txt`.
 - Dependencies are declared in `vcpkg.json` (cfitsio, exiv2, libraw, tiff, brotli, boost, smtpmime, …) with pinned versions/overlays in `vcpkg_overlay_ports/`.
 - Each project is dual-maintained: a `.vcxproj` (+ `.filters`) **and** a `CMakeLists.txt`. When adding/removing a source file, update both.
