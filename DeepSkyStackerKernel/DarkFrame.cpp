@@ -405,7 +405,7 @@ void	CDarkFrame::FillExcludedPixelList(const STARVECTOR * pStars, EXCLUDEDPIXELV
 
 /* ------------------------------------------------------------------- */
 
-void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemoryBitmap * pDark, double & fRatio, OldProgressBase * pProgress)
+void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemoryBitmap * pDark, double & fRatio, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	EXCLUDEDPIXELVECTOR		vExcludedPixels;
@@ -417,7 +417,7 @@ void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemor
 	VALUEPAIRSET			sBlueValuePairs;
 
 	if (pProgress)
-		pProgress->Start2(lHeight);
+		pProgress->setProgressRange(0, lHeight);
 
 
 	for (j = 0;j<pBitmap->RealHeight();j++)
@@ -467,7 +467,7 @@ void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemor
 		}
 
 		if (pProgress)
-			pProgress->Progress2(j+1);
+			pProgress->setProgressValue(j+1);
 	}
 
 	// Remove the hot pixels
@@ -537,8 +537,6 @@ void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemor
 
     fRatio = 0.1;
 
-	if (pProgress)
-		pProgress->End2();
 #if (0)
 	{
 		VALUEPAIRITERATOR		it;
@@ -571,7 +569,7 @@ void	CDarkFrame::ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemor
 
 /* ------------------------------------------------------------------- */
 
-void	CDarkFrame::ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars, double & fRedFactor, double & fGreenFactor, double & fBlueFactor, OldProgressBase * pProgress)
+void	CDarkFrame::ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars, double & fRedFactor, double & fGreenFactor, double & fBlueFactor, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	EXCLUDEDPIXELVECTOR		vExcludedPixels;
@@ -586,7 +584,7 @@ void	CDarkFrame::ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars,
 	if (pProgress)
 	{
 		const QString strText(QCoreApplication::translate("DarkFrame", "Computing Dark Optimization parameters", "IDS_COMPUTINGDARKOPTIMIZATIONFACTOR"));
-		pProgress->Start2(strText, 0);
+		pProgress->setProgressRange(0, 0);
 	}
 
 	int lBestSquare = -1;
@@ -595,7 +593,7 @@ void	CDarkFrame::ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars,
 	CSubSquares subSquareGrid{ pBitmap->RealWidth(), pBitmap->RealHeight() };
 
 	if (pProgress)
-		pProgress->Start2(subSquareGrid.GetNrPixels());
+		pProgress->setProgressRange(0, subSquareGrid.GetNrPixels());
 
 	for (size_t k = 0;k < subSquareGrid.GetSubSquares().size(); k++)
 	{
@@ -641,7 +639,7 @@ void	CDarkFrame::ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars,
 		}
 
 		if (pProgress)
-			pProgress->Progress2(lNrPixels);
+			pProgress->setProgressValue(lNrPixels);
 	}
 
 	const CSubSquare subSquare = subSquareGrid.GetSubSquare(lBestSquare);
@@ -1313,7 +1311,7 @@ void CDarkAmpGlowParameters::FindPointsAndComputeParameters(CMemoryBitmap* pBitm
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-void CDarkFrame::ComputeDarkFactorFromMedian(CMemoryBitmap* pBitmap, double& fHotDark, double& fAmpGlow, OldProgressBase* pProgress)
+void CDarkFrame::ComputeDarkFactorFromMedian(CMemoryBitmap* pBitmap, double& fHotDark, double& fAmpGlow, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	if (!static_cast<bool>(m_pAmpGlow))
@@ -1326,7 +1324,7 @@ void CDarkFrame::ComputeDarkFactorFromMedian(CMemoryBitmap* pBitmap, double& fHo
 		if (pProgress != nullptr)
 		{
 			const QString strText(QCoreApplication::translate("DarkFrame", "Creating Median Filtered Image", "IDS_CREATINGMEDIANIMAGE"));
-			pProgress->Start2(strText, 0);
+			pProgress->setProgressRange(0, 0);
 		}
 
 		m_pAmpGlow = Filter.ApplyFilter(m_pMasterDark.get(), pProgress);
@@ -1501,7 +1499,7 @@ void	CDarkFrame::ComputeDarkFactorFromHotPixels(CMemoryBitmap * pBitmap, STARVEC
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-void CDarkFrame::FindBadVerticalLines(OldProgressBase*)
+void CDarkFrame::FindBadVerticalLines(QPromise<void>*)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bMonochrome = m_pMasterDark->IsMonochrome();
@@ -1601,10 +1599,10 @@ class CFindHotPixelTask1
 public:
 	RGBHistogram m_RGBHistogram;
 	std::shared_ptr<CMemoryBitmap> m_pBitmap;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 public:
-	explicit CFindHotPixelTask1(std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase* pProgress) :
+	explicit CFindHotPixelTask1(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress) :
 		m_pBitmap{ pBitmap },
 		m_pProgress{ pProgress }
 	{
@@ -1647,7 +1645,7 @@ void CFindHotPixelTask1::process()
 		for (int row = 0; row < height; ++row)
 		{
 			if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-				m_pProgress->Progress2(progress += nrProcessors);
+				m_pProgress->setProgressValue(progress += nrProcessors);
 
 			threadVars.PixelIt.Reset(0, row);
 			double r, g, b;
@@ -1710,7 +1708,7 @@ void	CDarkFrame::RemoveContiguousHotPixels(bool bCFA)
 
 /* ------------------------------------------------------------------- */
 
-void CDarkFrame::FindHotPixels(OldProgressBase* pProgress)
+void CDarkFrame::FindHotPixels(QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	m_vHotPixels.clear();
@@ -1722,7 +1720,8 @@ void CDarkFrame::FindHotPixels(OldProgressBase* pProgress)
 		if (pProgress)
 		{
 			const QString strText(QCoreApplication::translate("DarkFrame", "Detecting Hot Pixels (1/2)", "IDS_DETECTINGHOTPIXELS1"));
-			pProgress->Start2(strText, m_pMasterDark->RealHeight());
+			pProgress->setProgressRange(0, m_pMasterDark->RealHeight());
+			startProgressText(pProgress, strText);
 		}
 
 		CFindHotPixelTask1 hotPixelTask1{ m_pMasterDark, pProgress };
@@ -1730,9 +1729,9 @@ void CDarkFrame::FindHotPixels(OldProgressBase* pProgress)
 
 		if (pProgress)
 		{
-			pProgress->End2();
 			const QString strText(QCoreApplication::translate("DarkFrame", "Detecting Hot Pixels (2/2)", "IDS_DETECTINGHOTPIXELS2"));
-			pProgress->Start2(strText, m_pMasterDark->RealHeight());
+			pProgress->setProgressRange(0, m_pMasterDark->RealHeight());
+			startProgressText(pProgress, strText);
 		}
 
 		double fRedThreshold = hotPixelTask1.m_RGBHistogram.GetRedHistogram().GetMedian()+16.0 * hotPixelTask1.m_RGBHistogram.GetRedHistogram().GetStdDeviation();
@@ -1763,10 +1762,8 @@ void CDarkFrame::FindHotPixels(OldProgressBase* pProgress)
 				}
 			}
 			if (pProgress)
-				pProgress->Progress2(j+1);
+				pProgress->setProgressValue(j+1);
 		}
-		if (pProgress)
-			pProgress->End2();
 
 		std::sort(m_vHotPixels.begin(), m_vHotPixels.end());
 		RemoveContiguousHotPixels(m_pMasterDark->IsCFA());
@@ -1805,7 +1802,7 @@ void	CDarkFrame::GetValidNeighbors(int lX, int lY, HOTPIXELVECTOR & vPixels, int
 
 /* ------------------------------------------------------------------- */
 
-void	CDarkFrame::InterpolateHotPixels(std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase*)
+void	CDarkFrame::InterpolateHotPixels(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>*)
 {
 	ZFUNCTRACE_RUNTIME();
 	if (static_cast<bool>(pBitmap) && !m_vHotPixels.empty())
@@ -1892,7 +1889,7 @@ void	CDarkFrame::InterpolateHotPixels(std::shared_ptr<CMemoryBitmap> pBitmap, Ol
 
 /* ------------------------------------------------------------------- */
 
-bool CDarkFrame::Subtract(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBase* pProgress)
+bool CDarkFrame::Subtract(std::shared_ptr<CMemoryBitmap> pTarget, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1918,14 +1915,14 @@ bool CDarkFrame::Subtract(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBas
 			if (pProgress != nullptr)
 			{
 				const QString strText(QCoreApplication::translate("DarkFrame", "Optimizing Dark Matching", "IDS_OPTIMIZINGDARKMATCHING"));
-				pProgress->Start2(strText, 0);
+				pProgress->setProgressRange(0, 0);
 			}
 			ComputeDarkFactorFromMedian(pTarget.get(), fHotDark, fAmpGlow, pProgress);
 
 			if (pProgress != nullptr)
 			{
 				const QString strText(QCoreApplication::translate("DarkFrame", "Subtracting Dark Frame", "IDS_SUBSTRACTINGDARK"));
-				pProgress->Start2(strText, 0);
+				pProgress->setProgressRange(0, 0);
 			}
 			::Subtract(pTarget, m_pAmpGlow, pProgress, fAmpGlow, fAmpGlow, fAmpGlow);
 			::Subtract(pTarget, m_pDarkCurrent, pProgress, fHotDark, fHotDark, fHotDark);
@@ -1935,7 +1932,7 @@ bool CDarkFrame::Subtract(std::shared_ptr<CMemoryBitmap> pTarget, OldProgressBas
 			if (pProgress != nullptr)
 			{
 				const QString strText(QCoreApplication::translate("DarkFrame", "Subtracting Dark Frame", "IDS_SUBSTRACTINGDARK"));
-				pProgress->Start2(strText, 0);
+				pProgress->setProgressRange(0, 0);
 			}
 			::Subtract(pTarget, m_pMasterDark, pProgress, m_fDarkFactor, m_fDarkFactor, m_fDarkFactor);
 		}

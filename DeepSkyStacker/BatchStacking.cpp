@@ -7,7 +7,7 @@
 #include "Workspace.h"
 #include "StackingTasks.h"
 #include "FrameList.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "StackingEngine.h"
 #include "TIFFUtil.h"
 #include "FITSUtil.h"
@@ -74,58 +74,60 @@ namespace DSS
 		if (!tasks.m_vStacks.empty())
 		{
 			bool bContinue = true;
-			DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 			CStackingEngine StackingEngine;
 
-			// First check that the images are registered
-			if (stackingDlg->frameList.countUnregisteredCheckedLightFrames() != 0)
-			{
-				CRegisterEngine	RegisterEngine;
-				bContinue = RegisterEngine.RegisterLightFrames(tasks, stackingDlg->frameList.getReferenceFrame(), false, &dlg);
-			}
+			// Gather what the worker thread needs: it must not touch the GUI objects.
+			const bool needRegistering{ stackingDlg->frameList.countUnregisteredCheckedLightFrames() != 0 };
+			const QString referenceFrame(stackingDlg->frameList.getReferenceFrame());
+			const auto iff = workspace.value("Stacking/IntermediateFileFormat").toUInt();
 
-			if (bContinue)
-			{
-				const QString referenceFrame(stackingDlg->frameList.getReferenceFrame());
-				if (!referenceFrame.isEmpty())
-					StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
-
-				std::shared_ptr<CMemoryBitmap> pBitmap;
-				bContinue = StackingEngine.StackLightFrames(tasks, &dlg, pBitmap);
-				if (bContinue)
+			const bool completed = runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
 				{
-					fs::path file;
-
-					const auto iff = workspace.value("Stacking/IntermediateFileFormat").toUInt();
-
-					if (StackingEngine.GetDefaultOutputFileName(file, fileList, iff == IFF_TIFF))
+					// First check that the images are registered
+					if (needRegistering)
 					{
-						StackingEngine.WriteDescription(tasks, file);
-
-						const QString strText(QCoreApplication::translate("BatchStacking", "Saving Final image in %1", "IDS_SAVINGFINAL").arg(QString::fromStdU16String(file.generic_u16string())));
-						dlg.Start2(strText, 0);
-
-						if (iff == IFF_TIFF)
-						{
-							if (pBitmap->IsMonochrome())
-								WriteTIFF(file, pBitmap.get(), &dlg, TF_32BITGRAYFLOAT, TC_DEFLATE);
-							else
-								WriteTIFF(file, pBitmap.get(), &dlg, TF_32BITRGBFLOAT, TC_DEFLATE);
-						}
-						else
-						{
-							if (pBitmap->IsMonochrome())
-								WriteFinalFITS(file, pBitmap.get(), &dlg, FF_32BITGRAYFLOAT);
-							else
-								WriteFinalFITS(file, pBitmap.get(), &dlg, FF_32BITRGBFLOAT);
-						}
-						dlg.End2();
+						CRegisterEngine	RegisterEngine;
+						bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, false, progress);
 					}
-					outputFile = QString::fromStdU16String(file.generic_u16string());
-				}
-			}
-			dlg.Close();
-			bResult = bContinue;
+
+					if (bContinue)
+					{
+						if (!referenceFrame.isEmpty())
+							StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
+
+						std::shared_ptr<CMemoryBitmap> pBitmap;
+						bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
+						if (bContinue)
+						{
+							fs::path file;
+
+							if (StackingEngine.GetDefaultOutputFileName(file, fileList, iff == IFF_TIFF))
+							{
+								StackingEngine.WriteDescription(tasks, file);
+
+								const QString strText(QCoreApplication::translate("BatchStacking", "Saving Final image in %1", "IDS_SAVINGFINAL").arg(QString::fromStdU16String(file.generic_u16string())));
+
+								if (iff == IFF_TIFF)
+								{
+									if (pBitmap->IsMonochrome())
+										WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+									else
+										WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITRGBFLOAT, TC_DEFLATE);
+								}
+								else
+								{
+									if (pBitmap->IsMonochrome())
+										WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITGRAYFLOAT);
+									else
+										WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITRGBFLOAT);
+								}
+								progress->endSub();
+							}
+							outputFile = QString::fromStdU16String(file.generic_u16string());
+						}
+					}
+				});
+			bResult = bContinue && completed;
 		}
 		workspace.Pop();
 

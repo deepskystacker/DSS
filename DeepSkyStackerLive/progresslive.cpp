@@ -51,88 +51,66 @@ namespace
 
 namespace DSS
 {
-	ProgressLive::ProgressLive(QObject* parent)
-		: QObject(parent),
-		total1{ 0 },
-		total2{ 0 },
-		achieved1{ 0 },
-		achieved2{ 0 }
-	{}
+	ProgressLive::Bar::Bar(ProgressLive& owner) :
+		owner_{ owner }
+	{
+		promise_.start();
+
+		// The watcher is on the GUI thread (the thread of the owner), so these run there.
+		QObject::connect(&watcher_, &QFutureWatcher<void>::progressTextChanged, &owner_,
+			[this](const QString& text)
+			{
+				text_ = text;
+				DeepSkyStackerLive::instance()->writeToLog(stripString(text));
+			});
+		QObject::connect(&watcher_, &QFutureWatcher<void>::progressValueChanged, &owner_,
+			[this](int value)
+			{
+				// Without a range there is no bar to show (a maximum of 0 would
+				// make it a busy indicator, and Qt reports the initial state).
+				if (watcher_.progressMaximum() > watcher_.progressMinimum())
+					emit owner_.progress(text_, value, watcher_.progressMaximum());
+			});
+		QObject::connect(&watcher_, &QFutureWatcher<void>::progressRangeChanged, &owner_,
+			[this](int minimum, int maximum)
+			{
+				// No range is how an operation says it is over.
+				if (minimum == maximum)
+					emit owner_.endProgress();
+				else
+					emit owner_.progress(text_, minimum, maximum);
+			});
+		watcher_.setFuture(promise_.future());
+	}
+
+	ProgressLive::Bar::~Bar()
+	{
+		watcher_.disconnect();
+		promise_.finish();
+	}
+
+	void ProgressLive::Bar::begin(const QString& text)
+	{
+		if (!text.isEmpty())
+			DeepSkyStackerLive::instance()->writeToLog(stripString(text));
+		text_ = text;
+		promise_.setProgressRange(0, 0);
+		promise_.setProgressValueAndText(1, text);
+	}
+
+	void ProgressLive::Bar::end()
+	{
+		promise_.setProgressRange(0, 0);
+	}
+
+	ProgressLive::ProgressLive(QObject* parent) :
+		QObject(parent),
+		registrar_{ *this },
+		stacker_{ *this }
+	{
+	}
 
 	ProgressLive::~ProgressLive()
-	{}
-
-	// DSSProgress methods
-	void	ProgressLive::Start1(const QString& title, int t1, [[maybe_unused]] bool bEnableCancel)
 	{
-		if (!title.isEmpty())
-		{
-			progress1Text = title;
-			DeepSkyStackerLive::instance()->writeToLog(stripString(title));
-		};
-		if (0 != t1)
-			total1 = t1;
-		achieved1 = 0;
-	};
-
-	/* ------------------------------------------------------------------- */
-
-	void	ProgressLive::Progress1(const QString& text, int lAchieved1)
-	{
-		if (!text.isEmpty())
-			progress1Text = text;
-		if ((static_cast<double>(lAchieved1) - static_cast<double>(achieved1)) / static_cast<double>(total1) > 0.10)
-		{
-			emit progress(progress1Text, lAchieved1, total1);
-			achieved1 = lAchieved1;
-		};
-	};
-
-	/* ------------------------------------------------------------------- */
-
-	void	ProgressLive::Start2(const QString& text, int lTotal2)
-	{
-		ZFUNCTRACE_RUNTIME();
-		mutex.lock();
-		if (!text.isEmpty())
-		{
-			progress2Text = text;
-			DeepSkyStackerLive::instance()->writeToLog(stripString(text));
-		};
-		total2 = lTotal2;
-		achieved2 = 0;
-		emit progress(progress2Text, achieved2, total2);
-	};
-
-	/* ------------------------------------------------------------------- */
-
-	void	ProgressLive::Progress2(const QString& text, int lAchieved2)
-	{
-		if (!text.isEmpty())
-			progress2Text = text;
-		if ((static_cast<double>(lAchieved2) - static_cast<double>(achieved2)) / static_cast<double>(total2) > 0.10 ||
-			(lAchieved2 == total2))
-		{
-			emit progress(progress2Text, lAchieved2, total2);
-			achieved2 = lAchieved2;
-		};
-	};
-
-	/* ------------------------------------------------------------------- */
-
-	void	ProgressLive::End2()
-	{
-		ZFUNCTRACE_RUNTIME();
-		emit endProgress();
-		mutex.unlock();
-	};
-
-	/* ------------------------------------------------------------------- */
-
-	void ProgressLive::Close()
-	{
-		emit endProgress();
-	};
-
-	/* ------------------------------------------------------------------- */
+	}
 }

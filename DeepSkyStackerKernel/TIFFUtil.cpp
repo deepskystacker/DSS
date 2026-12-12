@@ -482,7 +482,7 @@ bool CTIFFReader::Read()
 	tmsize_t		scanLineSize;
 
 	if (m_pProgress)
-		m_pProgress->Start2(h);
+		m_pProgress->setProgressRange(0, h);
 
 	scanLineSize = TIFFScanlineSize(m_tiff);
 	ZTRACE_RUNTIME("TIFF Scan Line Size %zu", scanLineSize);
@@ -513,7 +513,7 @@ bool CTIFFReader::Read()
 		}
 		curr += count; // Increment current buffer pointer
 		if (m_pProgress != nullptr)
-			m_pProgress->Progress2((this->h / 2 * i) / stripCount);
+			m_pProgress->setProgressValue((this->h / 2 * i) / stripCount);
 	}
 
 	std::uint8_t* byteBuff = buffer.get();
@@ -541,7 +541,7 @@ bool CTIFFReader::Read()
 				return;
 		}
 		if (progress != nullptr && omp_get_thread_num() == 0)
-			progress->Progress2(static_cast<int>(height + row) / 2);
+			progress->setProgressValue(static_cast<int>(height + row) / 2);
 
 	};
 
@@ -749,8 +749,6 @@ bool CTIFFReader::Read()
 			}
 	}
 
-	if (m_pProgress)
-		m_pProgress->End2();
 	if (stop.load()) return false;
 
 	return true;
@@ -777,7 +775,7 @@ bool CTIFFReader::Close()
 
 /* ------------------------------------------------------------------- */
 
-CTIFFWriter::CTIFFWriter(const fs::path& p, OldProgressBase* pProgress) :
+CTIFFWriter::CTIFFWriter(const fs::path& p, QPromise<void>* pProgress) :
 	m_tiff{ nullptr },
 	file{ p },
 	m_pProgress{ pProgress },
@@ -1162,7 +1160,7 @@ bool CTIFFWriter::Write()
 		{
 			const int nrProcessors = Multitask::GetNrProcessors();
 			if (m_pProgress != nullptr)
-				m_pProgress->Start2(h);
+				m_pProgress->setProgressRange(0, h);
 
 			auto* byteBuff = static_cast<std::uint8_t*>(buff);
 			auto* shortBuff = static_cast<std::uint16_t*>(buff);
@@ -1278,7 +1276,7 @@ bool CTIFFWriter::Write()
 
 				}
 				if (m_pProgress != nullptr && 0 == omp_get_thread_num()) // Are we on the master thread? Without OPENMP omp_get_thread_num() returns always 0.
-					m_pProgress->Progress2( (row * nrProcessors) / 2);	// Half the progress on the conversion, the other below on the writing.
+					m_pProgress->setProgressValue((row * nrProcessors) / 2);	// Half the progress on the conversion, the other below on the writing.
 			}
 
 			if (false == result)
@@ -1323,12 +1321,10 @@ bool CTIFFWriter::Write()
 				bytesRemaining -= written;
 
 				if (m_pProgress != nullptr)
-					m_pProgress->Progress2((h/2) + ((percentStep * strip) / 2));
+					m_pProgress->setProgressValue((h/2) + ((percentStep * strip) / 2));
 			}
 
 			free(buff);
-			if (m_pProgress)
-				m_pProgress->End2();
 		}
 		result = (!error);
 	}
@@ -1376,7 +1372,7 @@ private :
 	TIFFFORMAT GetBestTiffFormat(const CMemoryBitmap* pBitmap);
 
 public :
-	CTIFFWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress) :
+	CTIFFWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress) :
 		CTIFFWriter{ szFileName, pProgress },
 		m_pMemoryBitmap{ pBitmap }
 	{}
@@ -1509,7 +1505,7 @@ bool CTIFFWriteFromMemoryBitmap::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -1547,18 +1543,18 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 }
 
 /* ------------------------------------------------------------------- */
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, /*description*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase * pProgress, const QString& szDescription)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
 
 /* ------------------------------------------------------------------- */
 
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression,
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression,
 	const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -1599,11 +1595,11 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 }
 
 /* ------------------------------------------------------------------- */
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, TIFFFormat, TIFFCompression, /*description*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, TIFFFormat, TIFFCompression, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
@@ -1617,7 +1613,7 @@ private :
 	std::shared_ptr<CMemoryBitmap> m_pBitmap;
 
 public :
-	CTIFFReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress):
+	CTIFFReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress):
 		CTIFFReader(szFileName, pProgress),
 		m_outBitmap{ rpBitmap }
 	{}
@@ -1777,7 +1773,7 @@ bool CTIFFReadInMemoryBitmap::OnClose()
 
 /* ------------------------------------------------------------------- */
 
-bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase *	pProgress)
+bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	CTIFFReadInMemoryBitmap	tiff(szFileName, rpBitmap, pProgress);
@@ -1830,7 +1826,7 @@ bool	IsTIFFPicture(const fs::path& szFileName, BitmapInfo & BitmapInfo)
 }
 
 
-int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress)
+int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	int result = -1;		// -1 means not a TIFF file.

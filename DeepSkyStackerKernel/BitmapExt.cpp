@@ -42,7 +42,7 @@ namespace
 }
 
 /* ------------------------------------------------------------------- */
-bool DebayerPicture(CMemoryBitmap* pInBitmap, std::shared_ptr<CMemoryBitmap>& rpOutBitmap, OldProgressBase* pProgress)
+bool DebayerPicture(CMemoryBitmap* pInBitmap, std::shared_ptr<CMemoryBitmap>& rpOutBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -183,7 +183,7 @@ bool	CAllDepthBitmap::initQImage()
 }
 
 
-bool LoadPicture(const fs::path& file, CAllDepthBitmap& AllDepthBitmap, OldProgressBase* pProgress)
+bool LoadPicture(const fs::path& file, CAllDepthBitmap& AllDepthBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -294,7 +294,7 @@ bool LoadPicture(const fs::path& file, CAllDepthBitmap& AllDepthBitmap, OldProgr
 }
 
 
-bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* const pProgress, 
+bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* const pProgress, 
 	std::shared_ptr<QImage>& pQImage )
 {
 	constexpr double scaleFactorInt16 = 1.0 + std::numeric_limits<std::uint8_t>::max();
@@ -353,7 +353,7 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 	const int height{ pQImage->height() };
 
 	if (pProgress != nullptr)
-		pProgress->Start2(height);
+		pProgress->setProgressRange(0, height);
 
 	pBitmap->Init(width, height);
 	//
@@ -390,7 +390,7 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 				}
 			}
 			if (pProgress != nullptr && omp_get_thread_num() == 0)
-				pProgress->Progress2(loopCtr);
+				pProgress->setProgressValue(loopCtr);
 			++loopCtr;
 		}
 	};
@@ -433,7 +433,7 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 
 			}
 			if (pProgress != nullptr)
-				pProgress->Progress2(++loopCtr);
+				pProgress->setProgressValue(++loopCtr);
 		}
 		break;
 	case 16:
@@ -450,7 +450,7 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 
 			}
 			if (pProgress != nullptr)
-				pProgress->Progress2(++loopCtr);
+				pProgress->setProgressValue(++loopCtr);
 		}
 		break;
 	case 24:
@@ -472,7 +472,7 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 
 			}
 			if (pProgress != nullptr)
-				pProgress->Progress2(++loopCtr);
+				pProgress->setProgressValue(++loopCtr);
 		}
 		break;
 	case 48:
@@ -493,13 +493,11 @@ bool LoadOtherPicture(const fs::path& file, std::shared_ptr<CMemoryBitmap>& rpBi
 				pRgba64Pixel++;
 			}
 			if (pProgress != nullptr)
-				pProgress->Progress2(++loopCtr);
+				pProgress->setProgressValue(++loopCtr);
 		}
 		break;
 	}
 */
-	if (pProgress != nullptr)
-		pProgress->End2();
 
 	rpBitmap = pBitmap;
 
@@ -1052,7 +1050,7 @@ bool GetPictureInfo(const fs::path& path, BitmapInfo& bitmapInfo)
 /* ------------------------------------------------------------------- */
 
 bool FetchPicture(const fs::path filePath, std::shared_ptr<CMemoryBitmap>& rpBitmap,
-	OldProgressBase* const pProgress, std::shared_ptr<QImage>& pQImage)
+	QPromise<void>* const pProgress, std::shared_ptr<QImage>& pQImage)
 {
 	ZFUNCTRACE_RUNTIME();
 	ZTRACE_RUNTIME("Processing file %s", filePath.generic_u8string().c_str());
@@ -1142,7 +1140,7 @@ class CSubtractTask
 private :
 	std::shared_ptr<CMemoryBitmap> m_pTarget;
 	std::shared_ptr<const CMemoryBitmap> m_pSource;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	double m_fRedFactor;
 	double m_fGreenFactor;
 	double m_fBlueFactor;
@@ -1172,7 +1170,7 @@ public :
 
 	~CSubtractTask() = default;
 
-	void Init(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, OldProgressBase* pProgress, const double fRedFactor, const double fGreenFactor, const double fBlueFactor)
+	void Init(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, QPromise<void>* pProgress, const double fRedFactor, const double fGreenFactor, const double fBlueFactor)
 	{
 		m_pProgress = pProgress;
 		m_pTarget = pTarget;
@@ -1184,7 +1182,7 @@ public :
 		m_fGrayFactor = m_bMonochrome ? std::max(fRedFactor, std::max(fGreenFactor, fBlueFactor)) : 1.0;
 
 		if (pProgress != nullptr)
-			pProgress->Start2(pTarget->RealWidth());
+			pProgress->setProgressRange(0, pTarget->RealWidth());
 	}
 
 	CSubtractTask& SetShift(const double fXShift, const double fYShift)
@@ -1208,8 +1206,6 @@ public :
 
 	void End()
 	{
-		if (m_pProgress != nullptr)
-			m_pProgress->End2();
 	}
 
 	void process();
@@ -1222,7 +1218,7 @@ void CSubtractTask::process()
 	const int nrProcessors = Multitask::GetNrProcessors();
 
 	if (m_pProgress != nullptr)
-		m_pProgress->Start2(height);
+		m_pProgress->setProgressRange(0, height);
 
 	const int extraWidth = m_fXShift == 0 ? 0 : static_cast<int>(std::abs(m_fXShift) + 0.5);
 	const int width = m_pTarget->RealWidth() - extraWidth;
@@ -1301,15 +1297,13 @@ void CSubtractTask::process()
 		sourceIt.pixelIt += extraWidth;
 
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(row);
+			m_pProgress->setProgressValue(row);
 	}
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 }
 
 
-bool Subtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, OldProgressBase* pProgress, const double fRedFactor, const double fGreenFactor, const double fBlueFactor)
+bool Subtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, QPromise<void>* pProgress, const double fRedFactor, const double fGreenFactor, const double fBlueFactor)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -1352,7 +1346,7 @@ bool Subtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMem
 
 /* ------------------------------------------------------------------- */
 
-bool ShiftAndSubtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, OldProgressBase* pProgress, double fXShift, double fYShift)
+bool ShiftAndSubtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, QPromise<void>* pProgress, double fXShift, double fYShift)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1376,7 +1370,7 @@ bool ShiftAndSubtract(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<co
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-bool Add(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, OldProgressBase* pProgress)
+bool Add(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBitmap> pSource, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool			bResult = false;
@@ -1400,7 +1394,7 @@ bool Add(std::shared_ptr<CMemoryBitmap> pTarget, std::shared_ptr<const CMemoryBi
 
 
 
-std::shared_ptr<CMemoryBitmap> GetFilteredImage(const CMemoryBitmap* pInBitmap, const int lFilterSize, OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> GetFilteredImage(const CMemoryBitmap* pInBitmap, const int lFilterSize, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 

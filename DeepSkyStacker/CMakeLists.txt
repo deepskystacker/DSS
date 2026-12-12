@@ -11,8 +11,6 @@ set(Dialogs
     "About.h"
     "ExplorerBar.cpp"
     "ExplorerBar.h"
-    "oldprogressdlg.cpp"
-    "oldprogressdlg.h"
     "progressdlg.cpp"
     "progressdlg.h"
 )
@@ -151,7 +149,6 @@ set(Ui_Files
     "ui/FlatChart.ui"
 	"ui/ImageProperties.ui"
 	"ui/IntermediateFiles.ui"
-    "ui/OldProgressDlg.ui"
 	"ui/OutputTab.ui"
 	"ui/PlateSolveDownloadDlg.ui"
 	"ui/PictureList.ui"

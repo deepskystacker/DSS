@@ -125,6 +125,7 @@ namespace DSS
 		//
 		static constexpr float DefaultAsinhBeta{ 100.0f };
 		static constexpr float DefaultAsinhBP{ 0.001f };
+		static constexpr float AsinHBPSliderScale{ 10000.0f };
 
 		bool useLogarithmicHistogram{ false };	// Whether to use a logarithmic scale for the histogram display
 
@@ -240,6 +241,7 @@ namespace DSS
 		void onReset();
 		void onLinkToggled();
 		void onAutostretch();
+		void onAsinhAutostretch();
 
 		//
 		// Asinh stretch and black point sliders and spin boxes
@@ -261,7 +263,7 @@ namespace DSS
 				const QSignalBlocker spinBoxBlocker(controls->asinhBPSpinBox);
 				const QSignalBlocker sliderBlocker(controls->asinhBPSlider);
 				controls->asinhBPSpinBox->setValue(value);
-				controls->asinhBPSlider->setValue(static_cast<int>(value * 1000.0f));
+				controls->asinhBPSlider->setValue(static_cast<int>(value * AsinHBPSliderScale));
 				//
 				// if preview is enabled, apply the stretch asynchronously to the preview image.
 				// when the preview processing is complete, the apply button will be enabled
@@ -308,7 +310,7 @@ namespace DSS
 
 		void asinhBPSliderChanged(int value)
 		{
-			setAsinhBP(static_cast<float>(value) / 1000.0f);
+			setAsinhBP(static_cast<float>(value) / 10000.0f);
 		}
 
 		void asinhStretchChangedHandler(float value)

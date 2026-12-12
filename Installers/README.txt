@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.3.0 Beta 2
+Welcome to DeepSkyStacker 6.3.0
 ===============================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.3.0 Beta 2
+Changes for DeepSkyStacker 6.3.0
 ================================
 
 1.  Bug fix: MasterDark and MasterDarkFlat files were written without the TIFF EXIF Exposure tag, and the code that
@@ -89,6 +89,15 @@ Changes for DeepSkyStacker 6.3.0 Beta 2
     triangle matching could accept a false alignment, which was then stacked with no warnings.
 
 19. Bug fix: Incorrect star matching resulting in the wrong candidate pairs being rejected.
+
+20. Major code re-factoring so that long running code is no longer run on the UI thread.
+    The old progress dialogue is replaced with a completely new design that that actually runs that work in its own
+    thread pool and makes use of QPromise::setProgressRange() and QPromise::setProgressValue() to update the progress
+    bars.  This is something I've wanted to do for ages.
+    Claude Sonnet 5.5 was able to do a lot of the hard work for me with a fair amount of guidance.
+
+21. Add an Autostretch button to the AsinH stretch tab that automatically determines the black point and beta values
+    for the stretch.   The black point is set to 2.5 sigma below the median (or background) level.
 
 Changes for DeepSkyStacker 6.2.2
 ================================

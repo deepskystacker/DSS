@@ -150,7 +150,7 @@ inline void	CheckPixel(int X, int Y, EXCLUDEDPIXELVECTOR &vExcluded, EXCLUDEDPIX
 
 /* ------------------------------------------------------------------- */
 
-void CExtendedMedianImageFilter::ApplyFilterInternal(const CMemoryBitmap* pInBitmap, CMemoryBitmap* pOutBitmap, OldProgressBase*)
+void CExtendedMedianImageFilter::ApplyFilterInternal(const CMemoryBitmap* pInBitmap, CMemoryBitmap* pOutBitmap, QPromise<void>*)
 {
 	ZFUNCTRACE_RUNTIME();
 	EXCLUDEDPIXELVECTOR vExcluded = m_vExcludedPixels;
@@ -238,7 +238,7 @@ void CExtendedMedianImageFilter::ApplyFilterInternal(const CMemoryBitmap* pInBit
 
 /* ------------------------------------------------------------------- */
 
-std::shared_ptr<CMemoryBitmap> CExtendedMedianImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> CExtendedMedianImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	//
@@ -322,7 +322,7 @@ void	CMedianImageFilter::ComputeMedianAt(int x, int y, double & fRedValue, doubl
 
 /* ------------------------------------------------------------------- */
 
-std::shared_ptr<CMemoryBitmap> CMedianImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> CMedianImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, QPromise<void>* pProgress)
 {
 	return GetFilteredImage(pInBitmap, m_lFilterSize, pProgress);
 }
@@ -381,7 +381,7 @@ void CDirectionalImageFilter::InitFilterMatrix(CFilterMatrix & fm)
 
 /* ------------------------------------------------------------------- */
 
-std::shared_ptr<CMemoryBitmap> CDirectionalImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> CDirectionalImageFilter::ApplyFilter(const CMemoryBitmap* pInBitmap, QPromise<void>* pProgress)
 {
 	if (pInBitmap == nullptr)
 		return std::shared_ptr<CMemoryBitmap>{};
@@ -391,7 +391,7 @@ std::shared_ptr<CMemoryBitmap> CDirectionalImageFilter::ApplyFilter(const CMemor
 	const bool monochrome = pInBitmap->IsMonochrome();
 
 	if (pProgress)
-		pProgress->Start2(lWidth);
+		pProgress->setProgressRange(0, lWidth);
 
 	std::shared_ptr<CMemoryBitmap> pOutBitmap{ pInBitmap->Clone() };
 
@@ -440,11 +440,9 @@ std::shared_ptr<CMemoryBitmap> CDirectionalImageFilter::ApplyFilter(const CMemor
 		}
 
 		if (pProgress)
-			pProgress->Progress2(i+1);
+			pProgress->setProgressValue(i+1);
 	}
 
-	if (pProgress)
-		pProgress->End2();
 
 	return pOutBitmap;
 }

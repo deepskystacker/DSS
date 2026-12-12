@@ -1,11 +1,11 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 #include "DSSCommon.h"
 #include "FrameInfo.h"
 
 class CMultiBitmap;
 class CMemoryBitmap;
-namespace DSS { class OldProgressBase; }
 
 class CTaskInfo final
 {
@@ -34,7 +34,7 @@ public:
 
 	void SetMethod(MULTIBITMAPPROCESSMETHOD Method, double fKappa, int lNrIterations);
 	void CreateEmptyMaster(const CMemoryBitmap* pBitmap);
-	void AddToMaster(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
-	std::shared_ptr<CMemoryBitmap> GetMaster(DSS::OldProgressBase* const pProgress);
+	void AddToMaster(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
+	std::shared_ptr<CMemoryBitmap> GetMaster(QPromise<void>* const pProgress);
 	bool HasISOSpeed() const;
 };

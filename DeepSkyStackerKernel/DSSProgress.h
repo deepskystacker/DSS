@@ -36,160 +36,216 @@
 ****************************************************************************/
 // DSSProgress.h : Header file
 //
+#include <functional>
+#include <mutex>
+#include <optional>
 #include <QObject>
 #include <QElapsedTimer>
 #include <QString>
+// QFuture pulls in QException, which derives from std::exception
+// and trips C4275 in projects that treat warnings as errors.
+#if defined (_MSC_VER)
+#pragma warning(push)
+#pragma warning(disable: 4275)
+#endif
+#include <QFuture>
+#include <QFutureWatcher>
+#include <QPromise>
+#if defined (_MSC_VER)
+#pragma warning(pop)
+#endif
 namespace DSS
 {
-	class OldProgressBase
-	{
-	protected:
-		bool m_jointProgress;
-		int m_total1;
-		int m_total2;
-		int m_lastTotal1;
-		int m_lastTotal2;
-		bool m_firstProgress;
-		bool m_enableCancel;
-		QElapsedTimer m_timer;
-
-		enum eOutputType
-		{
-			OT_TITLE = 0,
-			OT_TEXT1,
-			OT_TEXT2,
-			OT_PROGRESS1,
-			OT_PROGRESS2,
-			OT_MAX,
-		};
-		QString m_strLastOut[OT_MAX];
-
-		static inline const QString m_strEmptyString {};
-		static constexpr float m_minProgressStep{ 5.0f };
-
-	public:
-		OldProgressBase() :
-			m_jointProgress{ false },
-			m_total1{ 0 },
-			m_total2{ 0 },
-			m_lastTotal1{ 0 },
-			m_lastTotal2{ 0 },
-			m_firstProgress{ false },
-			m_enableCancel{ false }
-		{}
-
-		virtual ~OldProgressBase() = default;
-
-		//
-		// These eight mfs define the interface implemented in subclasses
-		//
-		virtual void Start1(const QString& szTitle, int lTotal1, bool bEnableCancel = true) = 0 ;
-		virtual void Progress1(const QString& szText, int lAchieved1) = 0;
-		virtual void Start2(const QString& szText, int lTotal2) = 0;
-		virtual void Progress2(const QString& szText, int lAchieved2) = 0;
-		virtual void End2() = 0;
-		virtual void Close() = 0;
-		virtual bool IsCanceled() const = 0;
-		virtual bool Warning(const QString& szText) = 0;
-
-		void SetJointProgress(bool bJointProgress) { m_jointProgress = bJointProgress; }
-		virtual const QString& GetStart1Text() const { return m_strLastOut[OT_TEXT1]; }
-		virtual const QString& GetStart2Text() const { return m_strLastOut[OT_TEXT2]; }
-		const QString& GetTitleText() const { return m_strLastOut[OT_TITLE]; }
-		const QString& GetProgress1Text() const { return m_strLastOut[OT_PROGRESS1]; }
-		const QString& GetProgress2Text() const { return m_strLastOut[OT_PROGRESS2]; }
-
-		// Helper functions - when you just want to update the progress and not the text.
-		void Start1(int lTotal1, bool bEnableCancel = true) { Start1(m_strEmptyString, lTotal1, bEnableCancel); }
-		void Start2(int lTotal2) { Start2(m_strEmptyString, lTotal2); }
-		void Progress1(int lAchieved1) { Progress1(m_strEmptyString, lAchieved1); }
-		void Progress2(int lAchieved2) { Progress2(m_strEmptyString, lAchieved2); }
-
-	protected:
-		void UpdateProcessorsUsed();
-		virtual void applyProcessorsUsed(int nCount) = 0;
-	};
-
-
 	//
-	// Enum class for mode of Progress reporting (single or dual)
+	// Base class for the progress displays (the GUI dialog and the console)
+	// that are driven by QFuture progress rather than by calls from the worker.
 	//
-	enum class ProgressMode
-	{
-		Single, // Single progress bar (default)
-		Dual    // Dual progress bar (for two progress bars)
-	};
-
-	// 
-	// Enum class to say which progress bar we are referring to.
+	// The long running work runs on a worker thread, started with
+	// QtConcurrent::run() with a QPromise<void>& as the first parameter of the
+	// worker, which reports progress via setProgressRange(), setProgressValue()
+	// and setProgressValueAndText(), and polls QPromise::isCanceled().
+	// The display is told about the future(s) with setFuture() and
+	// setDetailFuture().  All state changes are delivered by QFutureWatcher
+	// to the thread that owns the watchers (the GUI/main thread), so the
+	// apply...() hooks below are always called on that thread.
 	//
-	enum class ProgressBar
-	{
-		Partial,  // First progress bar for process of indiviual actions
-		Total     // Second progress bar for overall progress
-	};
-
+	// Two levels of progress are supported:
+	//  - the main future drives "bar 1", its text and the time estimate;
+	//  - the detail future drives "bar 2" and its text, for a sub-operation.
+	// A new range on a promise starts a new operation on its bar (see
+	// ProgressBars, which the worker uses).
 	//
-	// This is the base class for all progress classes. It defines the interface
-	// that all progress classes must implement. It also provides some common
-	// functionality that is used by all progress classes.
-	// The interface is defined in the pure virtual functions that are
-	// implemented in the subclasses. The subclasses are responsible for
-	// implementing the actual progress display. The base class provides
-	// some common functionality that is used by all progress classes.
-	// 
-
+	// This is deliberately not a QObject, so that a QDialog (or QObject)
+	// subclass can derive from it.  The watchers are connected with lambdas.
+	//
 	class ProgressBase
 	{
-	protected:
-		bool firstProgress{ false };
-		bool cancelEnabled{ true };
-		bool canceled{ false };
-		int partialMinimum{ 0 };
-		int partialMaximum{ 100 };
-		int partialValue{ 0 };
-		int totalMinimum{ 0 };
-		int totalMaximum{ 100 };
-		int totalValue{ 0 };	
-
-		QElapsedTimer timer;
-		// Properties
-		QString topText{};
-		QString bottomText{};
-
-		static inline const QString m_strEmptyString{};
-		static constexpr float m_minProgressStep{ 5.0f };
-
-		void updateProcessorsUsed();
-		virtual void applyProcessorsUsed(int nCount) = 0;
-
 	public:
-		ProgressBase() 
-			{}
-
-		// Deleted copy and move constructors and assignment operators
+		ProgressBase();
 		ProgressBase(const ProgressBase&) = delete;
 		ProgressBase(ProgressBase&&) = delete;
 		ProgressBase& operator=(const ProgressBase&) = delete;
 		ProgressBase& operator=(ProgressBase&&) = delete;
 		virtual ~ProgressBase() = default;
-		virtual bool isCanceled() const = 0;
 
+		void setTitleText(const QString& title) { applyTitleText(title); }
+		void showMainText(const QString& text) { applyMainText(text); }
+		void showDetailText(const QString& text) { applyDetailText(text); }
+		void setCancelEnabled(bool enabled);
+
+		// Start watching the work: the future's progress drives bar 1, and
+		// its finishing ends the display.  The current state of the future
+		// (even if finished already) is replayed through the hooks.
+		// The worker restarts the bar by setting a new range on its promise.
+		void setFuture(const QFuture<void>& future);
+		// Start watching the promise that drives bar 2.  The bar is shown while
+		// the range of that promise is not the empty (0, 0) range.
+		void setDetailFuture(const QFuture<void>& future);
+
+		// How long bar 2 stays once its operation is over (0 for no time), so
+		// that a run of short operations does not make it flash.
+		void setDetailHideDelay(int milliseconds) { detailHideDelay_ = milliseconds; }
+
+		// Cancel the work.  The worker sees QPromise::isCanceled() and is
+		// expected to return promptly; progressFinished() is called when it has.
+		void cancel();
+		bool isCanceled() const { return canceled_; }
+
+	protected:
 		//
-		// These twelve mfs define the interface implemented in subclasses
+		// Display hooks, called on the watchers' thread
 		//
-		virtual void setMode(ProgressMode mode) = 0;
-		virtual void setTitleText(const QString& title) = 0;
-		virtual void setTopText(QString& text) = 0;
-		virtual void setPartialMinimum(int minimum) = 0;
-		virtual void setPartialMaximum(int maximum) = 0;
-		virtual void setPartialRange(int minimum, int maximum) = 0;
-		virtual void setPartialValue(int value) = 0;
-		virtual void setTotalMinimum(int minimum) = 0;
-		virtual void setTotalMaximum(int maximum) = 0;
-		virtual void setTotalRange(int minimum, int maximum) = 0;
-		virtual void setTotalValue(int value) = 0;
-		virtual void setBottomText(QString& text) = 0;
+		virtual void applyTitleText(const QString& title) = 0;
+		virtual void applyCancelEnabled(bool enabled) = 0;
+		virtual void applyMainRange(int minimum, int maximum) = 0;
+		virtual void applyMainValue(int value) = 0;
+		virtual void applyMainText(const QString& text) = 0;
+		virtual void applyDetailRange(int minimum, int maximum) = 0;
+		virtual void applyDetailValue(int value) = 0;
+		virtual void applyDetailText(const QString& text) = 0;
+		virtual void applyDetailVisible(bool visible) = 0;
+		virtual void applyTimeRemaining(const QString& text) = 0;
+		virtual void applyProcessorsUsed(int count) = 0;
+		// The main future has finished (completed or cancelled).
+		virtual void progressFinished(bool canceled) = 0;
+
+		// For subclasses that cancel from their own UI
+		void markCanceled();
+
+	private:
+		QFutureWatcher<void> mainWatcher_;
+		QFutureWatcher<void> detailWatcher_;
+		QElapsedTimer timer_;
+		QString lastMainText_;
+		QString lastDetailText_;
+		int detailHideDelay_{ 400 };
+		unsigned detailGeneration_{ 0 };
+		bool canceled_{ false };
+		int minimum_{ 0 };
+		int maximum_{ 0 };
+
+		void mainRange(int minimum, int maximum);
+		void mainValue(int value);
+		void showStoredText(QFutureWatcher<void>& watcher, QString& last, bool main);
+		void updateTimeRemaining(int value);
+	};
+
+	//
+	// The bars as seen by the worker thread, for the kernel's long running code.
+	//
+	// There are two bars, each driven by a QPromise: bar 1 by the promise of the
+	// worker (see ProgressBase), bar 2, for a sub-operation, by one made here.
+	// The code reports on a bar by using the promise directly:
+	//   promise->setProgressRange(0, total)	starts, or restarts, the bar
+	//   promise->setProgressValue(n)			progress (it only ever increases)
+	//   promise->setProgressValueAndText(n, text)
+	//   promise->isCanceled()
+	// A new range puts the bar back at its start.  Bar 2 is shown only while its
+	// range is not (0, 0); bar 1 shows a busy indicator for that range.
+	// Text accompanies a value, it is not shown until the value increases.
+	//
+	// Functions that run one operation take the QPromise<void>* of the bar to
+	// report it on (nullptr for no progress).  Those that sequence operations
+	// take a ProgressBars*, and give each operation the bar it is to be shown
+	// on with subBar().  With joint progress that is bar 1: just one bar is used.
+	//
+	// Safe to use from any thread (e.g. from OpenMP threads).
+	//
+	class ProgressBars
+	{
+	public:
+		struct Hooks
+		{
+			// Called on the worker thread, and must do their own marshalling to
+			// the thread of the display
+			std::function<void(const QString&)> title;
+			std::function<void(bool)> cancelEnabled;
+			std::function<void(const QString&)> mainText;
+			std::function<void(const QString&)> detailText;
+			std::function<void(const QFuture<void>&)> detail;		// The future of bar 2
+			std::function<bool(const QString&)> warning;			// May block, true for yes
+		};
+
+		ProgressBars(QPromise<void>& main, Hooks hooks);
+		~ProgressBars();
+		ProgressBars(const ProgressBars&) = delete;
+		ProgressBars& operator=(const ProgressBars&) = delete;
+
+		QPromise<void>& mainBar() { return main_; }
+		QPromise<void>& detailBar() { return detail_; }
+		// The bar for the operations of a stage: bar 2, or bar 1 if joint
+		QPromise<void>* subBar() { return joint_ ? &main_ : &detail_; }
+
+		void setJointProgress(bool joint) { joint_ = joint; }
+		bool jointProgress() const { return joint_; }
+
+		// Start a new operation on bar 1: the title of the window (what the bar
+		// is doing is its text, which goes with its progress), whether it can be
+		// cancelled, and its range.
+		void beginMain(const QString& title, int total, bool enableCancel = true)
+		{
+			setTitle(title);
+			setCancelEnabled(enableCancel);
+			main_.setProgressRange(0, total);
+		}
+
+		// The text of bar 1.  Text goes with a value that increases, so it would
+		// not be shown for the first step (or one repeated): the stages, which
+		// work in steps like that, give it separately.
+		void setMainText(const QString& text);
+		// The text of the bar of this promise (ours, or none if it is not)
+		bool setBarText(const QPromise<void>* bar, const QString& text);
+		void setMainProgress(int value, const QString& text)
+		{
+			setMainText(text);
+			main_.setProgressValue(value);
+		}
+
+		// The title of the window (what bar 1 is doing is its text)
+		void setTitle(const QString& title);
+		void setCancelEnabled(bool enabled);
+		bool isCanceled() const { return main_.isCanceled(); }
+		// Ask the user, which waits for them
+		bool warning(const QString& text);
+
+		// Finished with the sub-operation(s): hide bar 2
+		void endSub() { if (!joint_) detail_.setProgressRange(0, 0); }
+
+	private:
+		QPromise<void>& main_;
+		QPromise<void> detail_;
+		Hooks hooks_;
+		bool joint_{ false };
 	};
 }
 
+// Helpers for code that may have no progress (so are not in DSS: used all over)
+// Gives the bar of a promise its text for when it starts.  Qt would drop the
+// text along with the update that carries it if that comes soon after the
+// last one, which it does for the first step of an operation, so the text
+// goes to the display separately if the promise is one of a ProgressBars.
+void startProgressText(QPromise<void>* promise, const QString& text);
+
+// For code that may have no progress
+inline QPromise<void>* mainBar(DSS::ProgressBars* bars) { return bars ? &bars->mainBar() : nullptr; }
+inline QPromise<void>* subBar(DSS::ProgressBars* bars) { return bars ? bars->subBar() : nullptr; }

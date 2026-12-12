@@ -1,169 +1,174 @@
 #pragma once
 #include "DSSProgress.h"
 #include "DSSCommon.h"
+#include <QEventLoop>
+#include <exception>
+#include <thread>
+#include <QTextStream>
 
 namespace DSS
 {
-	class OldProgressConsole : public QObject, public OldProgressBase
+
+	//
+	// Console progress display driven by QFuture progress via ProgressBase.
+	// Output: title and text lines when
+	// they change, and a percentage (overwritten in place) for each bar.
+	//
+	//   ProgressConsole progress{ mode };
+	//   progress.setFuture(QtConcurrent::run(worker));
+	//   progress.wait();	// Runs an event loop until the work is finished
+	//
+	class ProgressConsole final : public ProgressBase
 	{
-		Q_OBJECT
-
-	private:
-		QTextStream m_out;
-		TERMINAL_OUTPUT_MODE m_style;
-		QString m_strLastSent[3];
-
 	public:
-		OldProgressConsole(TERMINAL_OUTPUT_MODE mode) :
-			OldProgressBase(),
-			m_out(stdout),
-			m_style(mode)
+		explicit ProgressConsole(TERMINAL_OUTPUT_MODE mode) :
+			out_{ stdout },
+			style_{ mode }
 		{
-		}
-		virtual ~OldProgressConsole() override
-		{
-			if(m_style == TERMINAL_OUTPUT_MODE::COLOURED)
-				m_out << "\033[0m";
-			Close();
 		}
 
-		//
-		// These eight mfs implement the public interface defined in DSS::OldProgressBase
-		// They invoke the corresponding slots using QMetaObject::invokeMethod
-		// so that they can be invoked from ANY thread in the application will run on
-		// the GUI thread.
-		//
-		virtual void Start1(const QString& title, int total1, bool enableCancel = false) override
+		~ProgressConsole() override
 		{
-			QMetaObject::invokeMethod(this, "slotStart1", Qt::AutoConnection,
-				Q_ARG(const QString&, title),
-				Q_ARG(int, total1),
-				Q_ARG(bool, enableCancel));
+			if (style_ == TERMINAL_OUTPUT_MODE::COLOURED)
+				out_ << "\033[0m";
+			out_.flush();
 		}
 
-		virtual void Progress1(const QString& text, int achieved) override
+		// Returns true if the work ran to completion, false if cancelled.
+		// There is no user interface to cancel, but cancel() may be called
+		// from elsewhere (e.g. a signal handler hooked to the event loop).
+		// Runs the work on a thread of its own, with the ProgressBars to pass
+		// to the kernel code, while this thread displays its progress.
+		// Exceptions from the work are rethrown here.
+		// Returns false if the work was cancelled.
+		bool run(const std::function<void(ProgressBars*)>& work)
 		{
-			QMetaObject::invokeMethod(this, "slotProgress1", Qt::AutoConnection,
-				Q_ARG(const QString&, text),
-				Q_ARG(int, achieved));
+			QPromise<void> promise;
+			promise.start();
+			setFuture(promise.future());
+
+			std::exception_ptr error;
+			std::thread worker([&]
+				{
+					try
+					{
+						// The hooks run on this thread: the display is used on the other
+						const auto post = [this](const std::function<void()>& fn)
+						{
+							QMetaObject::invokeMethod(QCoreApplication::instance(), fn, Qt::QueuedConnection);
+						};
+						ProgressBars::Hooks hooks;
+						hooks.title = [&](const QString& t) { post([this, t]() { setTitleText(t); }); };
+						hooks.mainText = [&](const QString& t) { post([this, t]() { showMainText(t); }); };
+						hooks.detailText = [&](const QString& t) { post([this, t]() { showDetailText(t); }); };
+						hooks.detail = [&](const QFuture<void>& f) { post([this, f]() { setDetailFuture(f); }); };
+						ProgressBars bars{ promise, hooks };
+						work(&bars);
+					}
+					catch (...)
+					{
+						error = std::current_exception();
+					}
+					promise.finish();
+				});
+			wait();
+			worker.join();
+			if (error)
+				std::rethrow_exception(error);
+			return !isCanceled();
 		}
 
-		virtual void Start2(const QString& title, int total2) override
+		bool wait()
 		{
-			QMetaObject::invokeMethod(this, "slotStart2", Qt::AutoConnection,
-				Q_ARG(const QString&, title),
-				Q_ARG(int, total2));
+			QEventLoop loop;
+			loop_ = &loop;
+			// Futures that are already finished report via the event loop,
+			// so there is no race with exec().
+			loop.exec();
+			loop_ = nullptr;
+			return !isCanceled();
 		}
 
-		virtual void Progress2(const QString& text, int achieved) override
+	protected:
+		void applyTitleText(const QString& title) override { printLine(title, 0, "\033[036m"); }
+		void applyCancelEnabled([[maybe_unused]] bool enabled) override {}
+		void applyMainRange(int minimum, int maximum) override
 		{
-			QMetaObject::invokeMethod(this, "slotProgress2", Qt::AutoConnection,
-				Q_ARG(const QString&, text),
-				Q_ARG(int, achieved));
+			completePercent(mainMax_ > mainMin_, mainPercent_);
+			mainMin_ = minimum;
+			mainMax_ = maximum;
 		}
-
-		virtual void End2() override
+		void applyMainValue(int value) override { printPercent(value, mainMin_, mainMax_, mainPercent_); }
+		void applyMainText(const QString& text) override { printLine(text, 1, "\033[1;33m"); }
+		void applyDetailRange(int minimum, int maximum) override
 		{
-			QMetaObject::invokeMethod(this, "slotEnd2", Qt::AutoConnection);
+			completePercent(detailMax_ > detailMin_, detailPercent_);
+			detailMin_ = minimum;
+			detailMax_ = maximum;
 		}
+		void applyDetailValue(int value) override { printPercent(value, detailMin_, detailMax_, detailPercent_); }
+		void applyDetailText(const QString& text) override { printLine(text, 2, "\033[1;33m"); }
+		void applyDetailVisible([[maybe_unused]] bool visible) override {}
+		void applyTimeRemaining([[maybe_unused]] const QString& text) override {}
+		void applyProcessorsUsed([[maybe_unused]] int count) override {}
 
-		virtual void Close() override
+		void progressFinished(bool canceled) override
 		{
-			QMetaObject::invokeMethod(this, "slotClose", Qt::AutoConnection);
+			if (!canceled)
+			{
+				completePercent(detailMax_ > detailMin_, detailPercent_);
+				completePercent(mainMax_ > mainMin_, mainPercent_);
+			}
+			if (loop_)
+				loop_->quit();
 		}
-
-		virtual bool IsCanceled() const override { return false; }
-
-		virtual bool Warning(const QString& szText) override
-		{
-			return doWarning(szText);
-		}
-
-		void initialise(){}
-		void applyStart1Text(const QString& strText) { PrintText(strText, OT_TEXT1); }
-		void applyStart2Text(const QString& strText) 
-		{
-			if(m_total2>0)
-				PrintText(strText, OT_TEXT2); 
-		}
-		void applyProgress1([[maybe_unused]] int lAchieved)
-		{
-			PrintText(GetProgress1Text(), OT_PROGRESS1);
-		}
-		void applyProgress2([[maybe_unused]] int lAchieved)
-		{
-			PrintText(GetProgress2Text(), OT_PROGRESS2);
-		}
-		void applyTitleText(const QString& strText) { PrintText(strText, OT_TITLE); }
-
-		void endProgress2(){}
-		void closeProgress() { }
-		bool doWarning([[maybe_unused]] const QString& szText) { return true; }
-		virtual void applyProcessorsUsed([[maybe_unused]] int nCount) override {}
-
-	protected slots:
-		virtual void slotStart1(const QString& szTitle, int lTotal1, bool bEnableCancel = true);
-		virtual void slotProgress1(const QString& szText, int lAchieved1);
-		virtual void slotStart2(const QString& szText, int lTotal2);
-		virtual void slotProgress2(const QString& szText, int lAchieved2);
-		virtual void slotEnd2();
-		virtual void slotClose();
 
 	private:
-		void PrintText(const QString& szText, eOutputType type)
-		{
-			QString singleLineText(szText);
-			singleLineText.replace('\n', ' ');
+		QTextStream out_;
+		TERMINAL_OUTPUT_MODE style_;
+		QEventLoop* loop_{ nullptr };
+		QString lastLine_[3];
+		int mainMin_{ 0 }, mainMax_{ 0 }, mainPercent_{ -1 };
+		int detailMin_{ 0 }, detailMax_{ 0 }, detailPercent_{ -1 };
 
-			switch (m_style)
-			{
-			case TERMINAL_OUTPUT_MODE::BASIC:
-				PrintBasic(singleLineText, type, false);
-				break;
-			case TERMINAL_OUTPUT_MODE::COLOURED:
-				PrintBasic(singleLineText, type, true);
-				break;
-			default: break;
-			}
-		}
-		void PrintBasic(const QString& szText, eOutputType type, bool bColour)
+		bool output() const { return true; }
+
+		void printLine(const QString& text, int which, const char* colour)
 		{
-			switch(type)
+			if (!output() || text.isEmpty() || lastLine_[which] == text)
+				return;
+			lastLine_[which] = text;
+			QString line{ text };
+			line.replace('\n', ' ');
+			out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? colour : "") << line << "\n";
+			out_.flush();
+		}
+
+		// An operation that is over is complete, whatever the last value we saw
+		// was: the work may not report its final step, and Qt drops updates
+		// that come too fast.  Print the 100% so the line is not left short.
+		// (Also starts the next operation afresh.)
+		void completePercent(bool hadRange, int& lastPercent)
+		{
+			if (hadRange && lastPercent >= 0 && lastPercent < 100)
 			{
-			case OT_TITLE:
-				if (m_strLastSent[0].compare(szText) != 0)
-				{
-					m_out << (bColour ? "\033[036m" : "") << szText << "\n";
-					m_strLastSent[0] = szText;
-				}
-				break;
-			case OT_TEXT1:
-				if (m_strLastSent[1].compare(szText) != 0)
-				{
-					// Don't echo out if the same as the title text.
-					if (m_strLastSent[1].compare(m_strLastSent[0]) != 0)
-						m_out << (bColour ? "\033[1;33m" : "") << szText << "\n";
-					m_strLastSent[1] = szText;
-				}
-				break;
-			case OT_TEXT2:
-				if (m_strLastSent[2].compare(szText) != 0)
-				{
-					// Don't echo out if the same as the detail text
-					if(m_strLastSent[2].compare(m_strLastSent[1]) != 0)
-						m_out << (bColour ? "\033[1;33m" : "") << szText << "\n";
-					m_strLastSent[2] = szText;
-				}
-					
-				break;
-			case OT_PROGRESS1:
-			case OT_PROGRESS2:
-				m_out << (bColour ? "\033[32m" : "") << szText << "\r";
-				break;
-			default:
-				break;
+				out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? "\033[32m" : "") << "100%\r";
+				out_.flush();
 			}
-			m_out.flush();
+			lastPercent = -1;
+		}
+
+		// Only print when the whole percentage changes, to keep output sane.
+		void printPercent(int value, int minimum, int maximum, int& lastPercent)
+		{
+			if (!output() || maximum <= minimum)
+				return;
+			const int percent = static_cast<int>(100.0 * (value - minimum) / (maximum - minimum));
+			if (percent == lastPercent)
+				return;
+			lastPercent = percent;
+			out_ << (style_ == TERMINAL_OUTPUT_MODE::COLOURED ? "\033[32m" : "") << percent << "%\r";
+			out_.flush();
 		}
 	};
 }

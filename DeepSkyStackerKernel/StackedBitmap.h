@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "DSSCommon.h"
 #include "histogram.h"
 #include "ColorRef.h"
@@ -6,7 +7,6 @@
 #include "dssrect.h"
 
 
-namespace DSS { class OldProgressBase; }
 class CMemoryBitmap;
 /* ------------------------------------------------------------------- */
 
@@ -108,11 +108,11 @@ namespace DSS
 		StackedBitmap& operator = (StackedBitmap&& rhs) = default;
 
 	private:
-		bool LoadTIFF(const fs::path& file, DSS::OldProgressBase* pProgress = nullptr);
-		bool LoadFITS(const fs::path& file, DSS::OldProgressBase* pProgress = nullptr);
+		bool LoadTIFF(const fs::path& file, QPromise<void>* pProgress = nullptr);
+		bool LoadFITS(const fs::path& file, QPromise<void>* pProgress = nullptr);
 		// Plate solve the part of the image that is about to be saved and give
 		// the writer the solution
-		void plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, DSS::OldProgressBase* pProgress) const;
+		void plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, const fs::path& file, QPromise<void>* pProgress) const;
 
 	//	COLORREF	GetPixel(float fRed, float fGreen, float fBlue, bool bApplySettings);
 
@@ -150,12 +150,12 @@ namespace DSS
 		int GetTotalTime() const;
 		int	GetNrStackedFrames() const;
 
-		bool Load(const fs::path& file, DSS::OldProgressBase* pProgress = nullptr);
-		void SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, DSS::OldProgressBase* pProgress = nullptr, TIFFCOMPRESSION TiffComp = TC_NONE);
-		void SaveTIFF32Bitmap(const fs::path& file, const DSSRect& rect, DSS::OldProgressBase* pProgress = nullptr, bool bFloat = false, TIFFCOMPRESSION TiffComp = TC_NONE);
-		void SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, DSS::OldProgressBase* pProgress = nullptr, bool bApplySettings = true);
-		void SaveFITS32Bitmap(const fs::path& file, const DSSRect& rect, DSS::OldProgressBase* pProgress = nullptr, bool bFloat = false);
-		std::shared_ptr<CMemoryBitmap> GetBitmap(DSS::OldProgressBase* const pProgress = nullptr);
+		bool Load(const fs::path& file, QPromise<void>* pProgress = nullptr);
+		void SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress = nullptr, TIFFCOMPRESSION TiffComp = TC_NONE);
+		void SaveTIFF32Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress = nullptr, bool bFloat = false, TIFFCOMPRESSION TiffComp = TC_NONE);
+		void SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress = nullptr, bool bApplySettings = true);
+		void SaveFITS32Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress = nullptr, bool bFloat = false);
+		std::shared_ptr<CMemoryBitmap> GetBitmap(QPromise<void>* const pProgress = nullptr);
 
 		void updateQImage(uchar* pImageData, qsizetype bytes_per_line, DSSRect& rect) const;
 
@@ -183,6 +183,18 @@ namespace DSS
 		// Source is in asinhstretch.cpp
 		//
 		void asinhStretch(float beta, float offset, bool human_luminance);
+
+		//
+		// Compute the ASinH stretch parameters for an autostretch:
+		//   - the black point is the 0.1th centile of the luminance distribution,
+		//   - the white point is left at full scale, and
+		//   - beta is chosen so the 90th centile maps to 25% of full intensity.
+		//
+		// The image data is expected to have been normalised to the range [0.0, 1.0]
+		//
+		// Source is in asinhstretch.cpp
+		//
+		void asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint) const;
 
 		//
 		// Adjust the image colour balance according to the values of:

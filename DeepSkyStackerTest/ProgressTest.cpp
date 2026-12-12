@@ -1,0 +1,248 @@
+#include "pch.h"
+#include "catch_amalgamated.hpp"
+#include <QCoreApplication>
+#include <QEventLoop>
+#include <QFutureWatcher>
+#include <QTimer>
+#include <thread>
+#include "DSSProgress.h"
+
+//
+// Tests of ProgressBase, driven by a worker thread through ProgressBars,
+// which is how the GUI (ProgressDlg) and the console use them.
+//
+namespace
+{
+	QCoreApplication& application()
+	{
+		static int argc{ 1 };
+		static char name[] = "DeepSkyStackerTest";
+		static char* argv[] = { name, nullptr };
+		static QCoreApplication app{ argc, argv };
+		return app;
+	}
+
+	// A "display" that just records what it is told
+	class Recorder final : public DSS::ProgressBase
+	{
+	public:
+		QEventLoop loop;
+		QList<std::pair<int, int>> ranges;
+		QList<int> values;
+		QStringList texts;
+		QList<int> detailValues;
+		QStringList detailTexts;
+		QStringList titles;
+		bool detailVisible{ false };
+		bool finishedCanceled{ false };
+		bool finishedCalled{ false };
+
+		Recorder() { setDetailHideDelay(0); }
+
+	protected:
+		void applyTitleText(const QString& title) override { titles << title; }
+		void applyCancelEnabled(bool) override {}
+		void applyMainRange(int minimum, int maximum) override { ranges << std::pair{ minimum, maximum }; }
+		void applyMainValue(int value) override { values << value; }
+		void applyMainText(const QString& text) override { texts << text; }
+		void applyDetailRange(int, int) override {}
+		void applyDetailValue(int value) override { detailValues << value; }
+		void applyDetailText(const QString& text) override { detailTexts << text; }
+		void applyDetailVisible(bool visible) override { detailVisible = visible; }
+		void applyTimeRemaining(const QString&) override {}
+		void applyProcessorsUsed(int) override {}
+		void progressFinished(bool canceled) override
+		{
+			finishedCalled = true;
+			finishedCanceled = canceled;
+			loop.quit();
+		}
+	};
+
+	// Run work on its own thread, as runWithProgress() does, and wait for it
+	// The worker is given a sync() to call when it wants the display to have caught
+	// up with it.  Otherwise a fast worker finishes phases before the display sees
+	// them (which is fine for the display: it just shows the latest state).
+	void run(Recorder& recorder, const std::function<void(DSS::ProgressBars*, const std::function<void()>&)>& work)
+	{
+		auto& app{ application() };
+		const auto post = [&app](const std::function<void()>& fn)
+		{
+			QMetaObject::invokeMethod(&app, fn, Qt::QueuedConnection);
+		};
+
+		DSS::ProgressBars::Hooks hooks;
+		hooks.title = [&](const QString& t) { post([&recorder, t]() { recorder.setTitleText(t); }); };
+		hooks.mainText = [&](const QString& t) { post([&recorder, t]() { recorder.showMainText(t); }); };
+		hooks.detailText = [&](const QString& t) { post([&recorder, t]() { recorder.showDetailText(t); }); };
+		hooks.detail = [&](const QFuture<void>& f) { post([&recorder, f]() { recorder.setDetailFuture(f); }); };
+
+		// What QtConcurrent::run() does for a worker taking a QPromise
+		QPromise<void> promise;
+		promise.start();
+		QFuture<void> future = promise.future();
+		std::thread worker{ [&]()
+			{
+				{
+					DSS::ProgressBars progress{ promise, hooks };
+					const auto sync = [&app]()
+					{
+						// Twice: what the first leads to is queued after it
+						for (int i = 0; i < 2; ++i)
+							QMetaObject::invokeMethod(&app, []() {}, Qt::BlockingQueuedConnection);
+					};
+					work(&progress, sync);
+					sync();
+				}
+				promise.finish();
+			} };
+		recorder.setFuture(future);
+		recorder.loop.exec();
+		QCoreApplication::processEvents();
+		worker.join();
+	}
+}
+
+TEST_CASE("Progress", "[progress]")
+{
+	SECTION("Each beginMain restarts the bar, with its own range")
+	{
+		Recorder recorder;
+		run(recorder, [](DSS::ProgressBars* progress, const std::function<void()>& sync)
+			{
+				progress->beginMain("Title", 100);
+				for (int i = 1; i <= 100; ++i)
+					progress->setMainProgress(i, "First");
+				sync();
+				progress->beginMain("Title", 10);
+				progress->setMainProgress(5, "Second");
+				progress->mainBar().setProgressValue(10);
+				sync();
+			});
+
+		REQUIRE(recorder.finishedCalled);
+		REQUIRE_FALSE(recorder.finishedCanceled);
+		REQUIRE(recorder.titles.contains("Title"));
+		REQUIRE(recorder.ranges.contains(std::pair{ 0, 100 }));
+		REQUIRE(recorder.ranges.contains(std::pair{ 0, 10 }));
+		// Second phase: range, then reset to 0, then up to its end
+		REQUIRE(recorder.values.last() == 10);
+		REQUIRE(recorder.values.contains(0));
+		REQUIRE(recorder.texts.contains("First"));
+		REQUIRE(recorder.texts.last() == "Second");
+	}
+
+	SECTION("The second bar for a sub-operation")
+	{
+		Recorder recorder;
+		run(recorder, [](DSS::ProgressBars* progress, const std::function<void()>& sync)
+			{
+				progress->beginMain("Title", 10);
+				progress->setMainProgress(1, "Main");
+				QPromise<void>* sub = progress->subBar();
+				sub->setProgressRange(0, 4);
+				startProgressText(sub, "Detail");
+				sub->setProgressValue(2);
+				sub->setProgressValue(4);
+				sync();
+				progress->endSub();
+				sync();
+			});
+
+		REQUIRE_FALSE(recorder.detailVisible);			// Hidden again by the end
+		REQUIRE(recorder.detailValues.contains(4));
+		REQUIRE(recorder.detailTexts.contains("Detail"));
+	}
+
+	SECTION("Joint progress puts the sub-operation on the first bar")
+	{
+		Recorder recorder;
+		run(recorder, [](DSS::ProgressBars* progress, const std::function<void()>& sync)
+			{
+				progress->beginMain("Title", 0, false);
+				progress->setJointProgress(true);
+				QPromise<void>* sub = progress->subBar();
+				REQUIRE(sub == &progress->mainBar());
+				sub->setProgressRange(0, 8);
+				sub->setProgressValue(4);
+				sub->setProgressValue(8);
+				sync();
+				progress->endSub();					// Nothing to do when joint
+				progress->setJointProgress(false);
+			});
+
+		REQUIRE(recorder.ranges.contains(std::pair{ 0, 8 }));
+		REQUIRE(recorder.values.last() == 8);
+		REQUIRE_FALSE(recorder.detailValues.contains(4));
+	}
+
+	SECTION("Cancelling reaches the worker, which then finishes")
+	{
+		Recorder recorder;
+		bool workerSawCancel{ false };
+		QTimer::singleShot(100, [&]() { recorder.cancel(); });
+		run(recorder, [&](DSS::ProgressBars* progress, const std::function<void()>&)
+			{
+				progress->beginMain("Title", 1000);
+				for (int i = 1; i <= 1000 && !progress->isCanceled(); ++i)
+				{
+					progress->mainBar().setProgressValue(i);
+					QThread::msleep(10);
+				}
+				workerSawCancel = progress->isCanceled();
+			});
+
+		REQUIRE(workerSawCancel);
+		REQUIRE(recorder.finishedCanceled);
+		REQUIRE(recorder.isCanceled());
+	}
+}
+
+//
+// What the kernel relies on of QPromise progress
+//
+TEST_CASE("QPromise progress semantics", "[progress]")
+{
+	application();
+
+	QPromise<void> promise;
+	promise.start();
+	QFuture<void> future = promise.future();
+	QFutureWatcher<void> watcher;
+	QList<int> values;
+	QStringList texts;
+	QList<std::pair<int, int>> ranges;
+	QObject::connect(&watcher, &QFutureWatcherBase::progressValueChanged, &watcher, [&](int v) { values << v; });
+	QObject::connect(&watcher, &QFutureWatcherBase::progressTextChanged, &watcher, [&](const QString& t) { texts << t; });
+	QObject::connect(&watcher, &QFutureWatcherBase::progressRangeChanged, &watcher, [&](int a, int b) { ranges << std::pair{ a, b }; });
+	watcher.setFuture(future);
+
+	promise.setProgressRange(0, 10);
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValueAndText(5, "first");
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValue(10);
+	QThread::msleep(60); QCoreApplication::processEvents();
+	// Restart the same promise
+	promise.setProgressRange(0, 4);
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValueAndText(0, "zero");
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValueAndText(1, "second");
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValue(1);	// Same value again
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValueAndText(1, "same value, new text");
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValue(3);
+	QThread::msleep(60); QCoreApplication::processEvents();
+	promise.setProgressValue(2);	// Backwards
+	QThread::msleep(60); QCoreApplication::processEvents();
+	QCoreApplication::processEvents();
+
+	const auto str = [](const auto& list) { QString r; for (const auto& i : list) { if constexpr (std::is_same_v<std::decay_t<decltype(i)>, std::pair<int, int>>) r += QString("(%1,%2) ").arg(i.first).arg(i.second); else r += QString("%1 ").arg(i); } return r.toStdString(); };
+	WARN("ranges " << str(ranges) << "| values " << str(values) << "| texts " << texts.join(";").toStdString() << "| now " << future.progressValue());
+	// Restarted: 5, 10, then 1, 3 (not dropped as being lower than 10)
+	REQUIRE(future.progressValue() == 3);
+	promise.finish();
+}

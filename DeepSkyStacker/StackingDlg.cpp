@@ -52,7 +52,7 @@
 #include "DeepSkyStacker.h"
 #include "CheckAbove.h"
 #include "Workspace.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "RegisterSettings.h"
 #include "avx_simd_check.h"
 #include "FrameInfoSupport.h"
@@ -2233,8 +2233,6 @@ namespace DSS
 					if (bStackAfter)
 						bContinue = bContinue && showRecap(tasks);
 
-					DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
-
 					const auto start{ std::chrono::steady_clock::now() };
 
 					if (bContinue)
@@ -2244,7 +2242,12 @@ namespace DSS
 						imageLoader.clearCache();
 						frameList.blankCheckedItemScores();
 
-						bContinue = RegisterEngine.RegisterLightFrames(tasks, this->frameList.getReferenceFrame(), bForceRegister, &dlg);
+						const QString referenceFrame{ frameList.getReferenceFrame() };
+						const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+							{
+								bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, bForceRegister, progress);
+							});
+						bContinue = bContinue && completed;
 
 						frameList.updateCheckedItemScores();
 						// Update the current image score if necessary
@@ -2254,8 +2257,6 @@ namespace DSS
 							editStars->setLightFrame(QString::fromStdU16String(fileToShow.generic_u16string()));
 							ui->picture->update();
 						}
-
-						dlg.Close();
 					}
 					const auto now{ std::chrono::steady_clock::now() };
 					std::chrono::duration<double> elapsed{ now - start };
@@ -2321,12 +2322,15 @@ namespace DSS
 					if (frameList.countUnregisteredCheckedLightFrames() != 0)
 					{
 						CRegisterEngine	RegisterEngine;
-						DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 
 						frameList.blankCheckedItemScores();
-						bContinue = RegisterEngine.RegisterLightFrames(tasks, this->frameList.getReferenceFrame(), false, &dlg);
+						const QString referenceFrame{ frameList.getReferenceFrame() };
+						const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+							{
+								bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, false, progress);
+							});
+						bContinue = bContinue && completed;
 						frameList.updateCheckedItemScores();
-						dlg.Close();
 					};
 
 					if (bContinue)
@@ -2501,7 +2505,6 @@ namespace DSS
 		ZFUNCTRACE_RUNTIME();
 
 		bool bContinue = true;
-		DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 		const auto start{ std::chrono::steady_clock::now() };
 
 		if (tasks.m_vStacks.empty())
@@ -2528,88 +2531,82 @@ namespace DSS
 
 			StackingEngine.SetKeptPercentage(fPercent);
 
+			// The stacking and saving the result run on a worker thread, which
+			// must not touch the GUI: gather what it needs, and leave the GUI
+			// updates to the GUI thread.
+			Workspace workspace;
+			const auto iff = static_cast<INTERMEDIATEFILEFORMAT>((workspace.value("Stacking/IntermediateFileFormat", static_cast<uint>(IFF_TIFF)).toUInt()));
 			std::shared_ptr<CMemoryBitmap> pBitmap;
-			bContinue = StackingEngine.StackLightFrames(tasks, &dlg, pBitmap);
-			const auto now{ std::chrono::steady_clock::now() };
-			std::chrono::duration<double> elapsed{ now - start };
+			fs::path strFileName;
+			bool written{ false };
 
-			QString avxActive;
-			if (AvxSimdCheck::checkSimdAvailability())
-				avxActive += "(SIMD)";
-			QString message{ tr("Total stacking time: %1 %2")
-				.arg(exposureToString(elapsed.count()))
-				.arg(avxActive) };
-			ZTRACE_RUNTIME(message);
+			const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+				{
+					bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
+					const auto now{ std::chrono::steady_clock::now() };
+					std::chrono::duration<double> elapsed{ now - start };
 
-			//
-			// Get current status message and append the stacking time 
-			//
-			QString statusMsg = dssApp->statusMessage();
-			if (statusMsg.isEmpty())
-			{
-				emit statusMessage(message);
-			}
-			else
-			{
-				statusMsg.append(" : ").append(message);
-				emit statusMessage(statusMsg);
-			}
-			if (QSettings{}.value("Beep", false).toBool()) QApplication::beep();
+					DSS::runOnGuiThread([&]()
+						{
+							QString avxActive;
+							if (AvxSimdCheck::checkSimdAvailability())
+								avxActive += "(SIMD)";
+							QString message{ tr("Total stacking time: %1 %2")
+								.arg(exposureToString(elapsed.count()))
+								.arg(avxActive) };
+							ZTRACE_RUNTIME(message);
 
-			updateCheckedAndOffsets(StackingEngine);
+							//
+							// Get current status message and append the stacking time 
+							//
+							QString statusMsg = dssApp->statusMessage();
+							if (statusMsg.isEmpty())
+							{
+								emit statusMessage(message);
+							}
+							else
+							{
+								statusMsg.append(" : ").append(message);
+								emit statusMessage(statusMsg);
+							}
+							if (QSettings{}.value("Beep", false).toBool()) QApplication::beep();
+
+							updateCheckedAndOffsets(StackingEngine);
+						});
+
+					if (bContinue && StackingEngine.GetDefaultOutputFileName(strFileName, fileList, iff == IFF_TIFF))
+					{
+						StackingEngine.WriteDescription(tasks, strFileName);
+
+						const QString strText(tr("Saving Final image in %1", "IDS_SAVINGFINAL").arg(QString::fromStdU16String(strFileName.generic_u16string())));
+						progress->setJointProgress(true);
+
+						if (iff == IFF_TIFF)
+						{
+							if (pBitmap->IsMonochrome())
+								WriteTIFF(strFileName, pBitmap.get(), subBar(progress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+							else
+								WriteTIFF(strFileName, pBitmap.get(), subBar(progress), TF_32BITRGBFLOAT, TC_DEFLATE);
+						}
+						else
+						{
+							if (pBitmap->IsMonochrome())
+								WriteFinalFITS(strFileName, pBitmap.get(), subBar(progress), FF_32BITGRAYFLOAT);
+							else
+								WriteFinalFITS(strFileName, pBitmap.get(), subBar(progress), FF_32BITRGBFLOAT);
+						}
+
+						progress->endSub();
+						progress->setJointProgress(false);
+						written = true;
+					}
+				});
+			bContinue = bContinue && completed;
 
 			if (bContinue)
 			{
-				Workspace workspace;
-				const auto iff = static_cast<INTERMEDIATEFILEFORMAT>((workspace.value("Stacking/IntermediateFileFormat", static_cast<uint>(IFF_TIFF)).toUInt()));
-				fs::path strFileName;
-				if (StackingEngine.GetDefaultOutputFileName(strFileName, fileList, iff == IFF_TIFF))
+				if (written)
 				{
-					StackingEngine.WriteDescription(tasks, strFileName);
-
-					const QString strText(tr("Saving Final image in %1", "IDS_SAVINGFINAL").arg(QString::fromStdU16String(strFileName.generic_u16string())));
-					dlg.Start2(strText, 0);
-					dlg.SetJointProgress(true);
-
-#if (0)
-					auto deb{ qDebug() }; deb.nospace();
-					deb << "Final stacked image:" << Qt::endl;
-
-
-					if (pBitmap->IsMonochrome())
-					{
-						for (size_t ix = 0; ix < 12; ix++)
-							deb << " " << pBitmap->getValue(ix, 0);
-					}
-					else
-					{
-						for (size_t i = 0; i < 4; i++)
-						{
-							auto [r, g, b] = pBitmap->getValues(i, 0);
-							deb << " " << r << " " << g << " " << b << Qt::endl;
-						}
-					}
-#endif
-
-					if (iff == IFF_TIFF)
-					{
-						if (pBitmap->IsMonochrome())
-							WriteTIFF(strFileName, pBitmap.get(), &dlg, TF_32BITGRAYFLOAT, TC_DEFLATE);
-						else
-							WriteTIFF(strFileName, pBitmap.get(), &dlg, TF_32BITRGBFLOAT, TC_DEFLATE);
-					}
-					else
-					{
-						if (pBitmap->IsMonochrome())
-							WriteFinalFITS(strFileName, pBitmap.get(), &dlg, FF_32BITGRAYFLOAT);
-						else
-							WriteFinalFITS(strFileName, pBitmap.get(), &dlg, FF_32BITRGBFLOAT);
-					}
-
-					dlg.End2();
-					dlg.SetJointProgress(false);
-					dlg.Close();
-
 					dssApp->getProcessingDlg().loadStackedImage(strFileName);
 
 					// Change tab to processing
@@ -2682,17 +2679,19 @@ namespace DSS
 			if (frameList.countUnregisteredCheckedLightFrames() != 0)
 			{
 				CRegisterEngine	RegisterEngine;
-				DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 
 				frameList.blankCheckedItemScores();
-				bContinue = RegisterEngine.RegisterLightFrames(tasks, this->frameList.getReferenceFrame(), false, &dlg);
+				const QString referenceFrame{ frameList.getReferenceFrame() };
+				const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+					{
+						bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, false, progress);
+					});
+				bContinue = bContinue && completed;
 				frameList.updateCheckedItemScores();
-				dlg.Close();
 			};
 
 			if (bContinue)
 			{
-				DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
 				CStackingEngine			StackingEngine;
 
 				QString referenceFrame{ frameList.getReferenceFrame() };
@@ -2700,7 +2699,10 @@ namespace DSS
 					StackingEngine.SetReferenceFrame(referenceFrame.toStdWString().c_str());
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
-				StackingEngine.ComputeOffsets(tasks, &dlg);
+				DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
+					{
+						StackingEngine.ComputeOffsets(tasks, progress);
+					});
 
 				// For each light frame - update the offset in the list
 				updateCheckedAndOffsets(StackingEngine);

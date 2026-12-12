@@ -32,7 +32,7 @@ void CChannelAlign::CopyBitmap(std::shared_ptr<const CMemoryBitmap> pSrcBitmap, 
 }
 
 // static
-std::shared_ptr<CMemoryBitmap> CChannelAlign::AlignChannel(const CMemoryBitmap* pBitmap, const CPixelTransform& PixTransform, DSS::OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> CChannelAlign::AlignChannel(const CMemoryBitmap* pBitmap, const CPixelTransform& PixTransform, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -47,7 +47,8 @@ std::shared_ptr<CMemoryBitmap> CChannelAlign::AlignChannel(const CMemoryBitmap* 
 	if (pProgress != nullptr)
 	{
 		const QString text(QCoreApplication::translate("ChannelAlign", "Aligning Channel", "IDS_ALIGNINGCHANNEL"));
-		pProgress->Start2(text, lHeight);
+		pProgress->setProgressRange(0, lHeight);
+		startProgressText(pProgress, text);
 	}
 
 #pragma omp parallel for default(shared) firstprivate(vPixels) if(Multitask::GetNrProcessors(false) > 1)
@@ -77,17 +78,15 @@ std::shared_ptr<CMemoryBitmap> CChannelAlign::AlignChannel(const CMemoryBitmap* 
 			}
 		}
 		if (pProgress != nullptr && omp_get_thread_num() == 0)
-			pProgress->Progress2(j+1);
+			pProgress->setProgressValue(j+1);
 	}
 
-	if (pProgress != nullptr)
-		pProgress->End2();
 
 	return pOutBitmap;
 }
 
 // static
-bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::OldProgressBase* pProgress)
+bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -103,8 +102,8 @@ bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::O
 		if (pProgress)
 		{
 			// We will advance the progress1 bar for each channel (3 of them)
-			pProgress->Start1(3, false);
-			pProgress->Progress1(0);
+			pProgress->beginMain({}, 3, false);
+			pProgress->mainBar().setProgressValue(0);
 		}
 
 		// Register each channels
@@ -112,19 +111,19 @@ bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::O
 		CLightFrameInfo lfiGreen;
 		CLightFrameInfo lfiBlue;
 
-		lfiRed.SetProgress(pProgress);
-		lfiGreen.SetProgress(pProgress);
-		lfiBlue.SetProgress(pProgress);
+		lfiRed.SetProgress(subBar(pProgress));
+		lfiGreen.SetProgress(subBar(pProgress));
+		lfiBlue.SetProgress(subBar(pProgress));
 
 		lfiRed.RegisterPicture(pRed, -1); // -1 means, we do NOT register a series of frames.
 		if (pProgress)
-			pProgress->Progress1(1);
+			pProgress->mainBar().setProgressValue(1);
 		lfiGreen.RegisterPicture(pGreen, -1);
 		if (pProgress)
-			pProgress->Progress1(2);
+			pProgress->mainBar().setProgressValue(2);
 		lfiBlue.RegisterPicture(pBlue, -1);
 		if (pProgress)
-			pProgress->Progress1(3);
+			pProgress->mainBar().setProgressValue(3);
 
 		// Get the best one to align the others
 		CLightFrameInfo* pReference;
@@ -224,22 +223,22 @@ bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::O
 			if (pProgress != nullptr)
 			{
 				// Advance the progress1 bar for each alignment step (2 of them)
-				pProgress->Start1(2, false);
-				pProgress->Progress1(0);
+				pProgress->beginMain({}, 2, false);
+				pProgress->mainBar().setProgressValue(0);
 			}
 
 			CPixelTransform pixTransform;
 			pixTransform.m_BilinearParameters = pSecond->m_BilinearParameters;
-			std::shared_ptr<CMemoryBitmap> pOutSecondBitmap = AlignChannel(pSecondBitmap, pixTransform, pProgress);
+			std::shared_ptr<CMemoryBitmap> pOutSecondBitmap = AlignChannel(pSecondBitmap, pixTransform, subBar(pProgress));
 
 			if (pProgress != nullptr)
-				pProgress->Progress1(1);
+				pProgress->mainBar().setProgressValue(1);
 
 			pixTransform.m_BilinearParameters = pThird->m_BilinearParameters;
-			std::shared_ptr<CMemoryBitmap> pOutThirdBitmap = AlignChannel(pThirdBitmap, pixTransform, pProgress);
+			std::shared_ptr<CMemoryBitmap> pOutThirdBitmap = AlignChannel(pThirdBitmap, pixTransform, subBar(pProgress));
 
 			if (pProgress != nullptr)
-				pProgress->Progress1(2);
+				pProgress->mainBar().setProgressValue(2);
 
 			// Dump the resulting modified channels in the image
 			CopyBitmap(pOutSecondBitmap, pSecondBitmap);

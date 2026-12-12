@@ -152,12 +152,12 @@ namespace DSS
 			else
 				strText = tr("Loading %1 bits gray %2 light frame\n%3", "IDS_LOADGRAYLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
 
-			pProgress->Start2(strText, 0);
+			pProgress->registrarBar().begin(strText);
 			CAllDepthBitmap				adb;
 			adb.SetDontUseAHD(true);
 
-			result = LoadPicture(file, adb, pProgress);
-			pProgress->End2();
+			result = LoadPicture(file, adb, pProgress->registrarBar().promise());
+			pProgress->registrarBar().end();
 
 			if (result)
 			{
@@ -171,7 +171,7 @@ namespace DSS
 				// Now register the image
 
 				lfi->SetBitmap(file);
-				lfi->SetProgress(pProgress);
+				lfi->SetProgress(pProgress->registrarBar().promise());
 				lfi->RegisterPicture(adb.m_pBitmap.get(), -1);
 				lfi->SaveRegisteringInfo();
 				lfi->m_lBitsPerChannel = bmpInfo.m_lBitsPerChannel;

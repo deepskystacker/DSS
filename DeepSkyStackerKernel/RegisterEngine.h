@@ -42,7 +42,6 @@
 #include "DSSProgress.h"
 #include "GrayBitmap.h"
 
-namespace DSS { class OldProgressBase; }
 
 /* ------------------------------------------------------------------- */
 
@@ -148,7 +147,7 @@ namespace DSS {
 	// haven't been downloaded.
 	//
 	TanSipSolution plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
-		const CBitmapExtraInfo& extraInfo, const fs::path& file, OldProgressBase* progress);
+		const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress);
 }
 
 /* ------------------------------------------------------------------- */
@@ -169,7 +168,7 @@ public:
 	double m_fAngle;
 
 	bool m_bDisabled;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 	bool m_bRemoveHotPixels;
 
@@ -180,7 +179,7 @@ public:
 	CLightFrameInfo();
 	CLightFrameInfo(const CLightFrameInfo&) = default;
 	explicit CLightFrameInfo(const CFrameInfo& cbi);
-	explicit CLightFrameInfo(DSS::OldProgressBase* const pPrg);
+	explicit CLightFrameInfo(QPromise<void>* const pPrg);
 	virtual ~CLightFrameInfo() override = default;
 
 	CLightFrameInfo& operator=(const CLightFrameInfo&) = default;
@@ -188,12 +187,12 @@ public:
 
 
 	void SetHotPixelRemoval(const bool bHotPixels);
-	void SetProgress(DSS::OldProgressBase* pProgress);
+	void SetProgress(QPromise<void>* pProgress);
 	void SetBitmap(fs::path path);
 
 public:
 	void RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex);
-	void RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, DSS::OldProgressBase* pProgress);
+	void RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress);
 	void SaveRegisteringInfo();
 
 private:
@@ -217,12 +216,12 @@ private :
 	bool						m_bSaveCalibratedDebayered;
 
 private :
-	bool SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, DSS::OldProgressBase* pProgress, QString& strCalibratedFile);
+	bool SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile);
 
 public :
 	CRegisterEngine();
 	~CRegisterEngine() = default;
 
 	void OverrideIntermediateFileFormat(INTERMEDIATEFILEFORMAT fmt) { m_IntermediateFileFormat = fmt; }
-	bool RegisterLightFrames(class CAllStackingTasks& tasks, const QString& referenceFrame, bool bForceRegister, DSS::OldProgressBase* pProgress);
+	bool RegisterLightFrames(class CAllStackingTasks& tasks, const QString& referenceFrame, bool bForceRegister, DSS::ProgressBars* pProgress);
 };

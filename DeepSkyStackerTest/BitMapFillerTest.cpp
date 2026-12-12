@@ -210,47 +210,12 @@ TEMPLATE_TEST_CASE("BitmapFiller color", "[Bitmap][BitmapFiller][color]", AvxBit
 // Progress
 // ---------------
 using namespace DSS;
-class MyProgress : public OldProgressBase
-{
-public:
-	int nrCallsStart2 = 0;
-	int nrCallsProgress2 = 0;
-	int argumentStart2 = -1;
-	std::vector<int> argumentsAchieved2;
-public:
-
-	virtual void Start1([[maybe_unused]] const QString& szTitle, [[maybe_unused]] int lTotal1, [[maybe_unused]] bool bEnableCancel = true) override {};
-	virtual void Progress1([[maybe_unused]] const QString& szText, [[maybe_unused]] int lAchieved1) override {};
-	virtual void Start2([[maybe_unused]] const QString& szText, [[maybe_unused]] int lTotal2) override {};
-	virtual void Progress2([[maybe_unused]] const QString& szText, [[maybe_unused]] int lAchieved2) override {};
-	virtual void End2() override {};
-	virtual void Close() override {};
-	virtual bool IsCanceled() const override { return false; }
-	virtual bool Warning([[maybe_unused]] const QString& szText) override { return true; };
-
-	virtual void applyStart1Text(const QString&) {}
-	virtual void applyStart2Text(const QString&) {
-		++nrCallsStart2;
-		argumentStart2 = m_total2;
-	}
-	virtual void applyProgress1(int) {}
-	virtual void applyProgress2(int lAchieved) {
-		++nrCallsProgress2;
-		argumentsAchieved2.push_back(lAchieved);
-	}
-	virtual void applyTitleText(const QString&) {}
-	virtual void initialise() {}
-	virtual void endProgress2() {}
-	virtual bool hasBeenCanceled() { return false; }
-	virtual void closeProgress() { }
-	virtual bool doWarning(const QString&) { return true; }
-	virtual void applyProcessorsUsed(int) override {};
-};
 
 TEMPLATE_TEST_CASE("BitmapFiller progress check", "[Bitmap][BitmapFiller][progress]", AvxBitmapFiller, NonAvxBitmapFiller)
 {
 	std::shared_ptr<CMemoryBitmap> pBitmap = std::make_shared<CGrayBitmapT<std::uint16_t>>();
-	MyProgress prg{};
+	QPromise<void> prg;
+	prg.start();
 	CopyableSmartPtr<BitmapFillerInterface> filler = std::make_unique<TestType>(pBitmap.get(), &prg);
 	filler->setGrey(true);
 
@@ -271,7 +236,7 @@ TEMPLATE_TEST_CASE("BitmapFiller progress check", "[Bitmap][BitmapFiller][progre
 			filler->Write(pD, 1, 4, i);
 
 //		REQUIRE(prg.nrCallsStart2 == 1);
-		REQUIRE(prg.nrCallsProgress2 == 0); // AVX BitmapFiller doesn't make progress callbacks anymore.
+		REQUIRE(prg.future().progressValue() == 0); // AVX BitmapFiller doesn't make progress callbacks anymore.
 //		REQUIRE(prg.argumentStart2 == H);
 	}
 }

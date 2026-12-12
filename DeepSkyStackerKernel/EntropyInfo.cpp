@@ -26,7 +26,7 @@ void CEntropyInfo::InitSquareEntropies() // virtual
 	m_vBlueEntropies.resize(m_lNrSquaresX*m_lNrSquaresY);
 
 	if (m_pProgress != nullptr)
-		m_pProgress->Start2(m_lNrSquaresX);
+		m_pProgress->setProgressRange(0, m_lNrSquaresX);
 
 	AvxEntropy avxEntropy(*m_pBitmap, *this, nullptr);
 	if (avxEntropy.calcEntropies(lSquareSize, m_lNrSquaresX, m_lNrSquaresY, m_vRedEntropies, m_vGreenEntropies, m_vBlueEntropies) != 0)
@@ -53,12 +53,10 @@ void CEntropyInfo::InitSquareEntropies() // virtual
 			}
 
 			if (m_pProgress != nullptr && i % m_lWindowSize == 0)
-				m_pProgress->Progress2(1 + i);
+				m_pProgress->setProgressValue(1 + i);
 		}
 	}
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 }
 
 /* ------------------------------------------------------------------- */
@@ -108,7 +106,7 @@ void CEntropyInfo::ComputeEntropies(int lMinX, int lMinY, int lMaxX, int lMaxY, 
 	};
 }
 
-void CEntropyInfo::Init(std::shared_ptr<CMemoryBitmap> pBitmap, int lWindowSize /* = 10 */, DSS::OldProgressBase* pProgress /* = nullptr */)
+void CEntropyInfo::Init(std::shared_ptr<CMemoryBitmap> pBitmap, int lWindowSize /* = 10 */, QPromise<void>* pProgress /* = nullptr */)
 {
 	m_pBitmap = pBitmap;
 	m_lWindowSize = lWindowSize;

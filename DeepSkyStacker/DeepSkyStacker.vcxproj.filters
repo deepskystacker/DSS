@@ -180,9 +180,6 @@
     <ClCompile Include="progressdlg.cpp">
       <Filter>Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="oldprogressdlg.cpp">
-      <Filter>Dialogs</Filter>
-    </ClCompile>
     <ClCompile Include="QMTFSlider.cpp">
       <Filter>Tools</Filter>
     </ClCompile>
@@ -599,9 +596,6 @@
     <QtUic Include="ui\RenameGroup.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
-    <QtUic Include="ui\OldProgressDlg.ui">
-      <Filter>Qt\ui</Filter>
-    </QtUic>
     <QtUic Include="ui\SaveEditChanges.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
@@ -761,9 +755,6 @@
       <Filter>Dialogs\Stacking</Filter>
     </QtMoc>
     <QtMoc Include="progressdlg.h">
-      <Filter>Dialogs</Filter>
-    </QtMoc>
-    <QtMoc Include="oldprogressdlg.h">
       <Filter>Dialogs</Filter>
     </QtMoc>
     <QtMoc Include="QMTFSlider.h">

@@ -765,7 +765,7 @@ void InterpolateBorders(CGrayBitmapT<T>* pGrayBitmap, std::shared_ptr<CColorBitm
 }
 
 template <class T>
-bool AHDDemosaicing(CGrayBitmapT<T>* pGrayInputBitmap, std::shared_ptr<CMemoryBitmap>& rpColorBitmap, OldProgressBase* pProgress)
+bool AHDDemosaicing(CGrayBitmapT<T>* pGrayInputBitmap, std::shared_ptr<CMemoryBitmap>& rpColorBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -780,14 +780,14 @@ bool AHDDemosaicing(CGrayBitmapT<T>* pGrayInputBitmap, std::shared_ptr<CMemoryBi
 	const auto progressCallback = [pProgress](const int p, const int threadNumber) -> void
 	{
 		if (threadNumber == 0 && pProgress != nullptr)
-			pProgress->Progress2(p);
+			pProgress->setProgressValue(p);
 	};
 
 	if (pColorBitmap->Init(width, height) && ahdVariables.Init())
 	{
 		const auto nrProcessors = Multitask::GetNrProcessors();
 		if (pProgress != nullptr)
-			pProgress->Start2(height);
+			pProgress->setProgressRange(0, height);
 
 #pragma omp parallel for schedule(dynamic, 50) default(shared) firstprivate(ahdVariables) if(nrProcessors > 1)
 		for (int row = 0; row < height; row += AHDWS - 4)
@@ -801,8 +801,6 @@ bool AHDDemosaicing(CGrayBitmapT<T>* pGrayInputBitmap, std::shared_ptr<CMemoryBi
 
 		rpColorBitmap = pColorBitmap;
 
-		if (pProgress != nullptr)
-			pProgress->End2();
 
 		return true;
 	}
@@ -811,4 +809,4 @@ bool AHDDemosaicing(CGrayBitmapT<T>* pGrayInputBitmap, std::shared_ptr<CMemoryBi
 }
 
 // Explicit template instantiation.
-template bool AHDDemosaicing<std::uint16_t>(CGrayBitmapT<std::uint16_t>* pGrayInputBitmap, std::shared_ptr<CMemoryBitmap>& rpColorBitmap, OldProgressBase* pProgress);
+template bool AHDDemosaicing<std::uint16_t>(CGrayBitmapT<std::uint16_t>* pGrayInputBitmap, std::shared_ptr<CMemoryBitmap>& rpColorBitmap, QPromise<void>* pProgress);
