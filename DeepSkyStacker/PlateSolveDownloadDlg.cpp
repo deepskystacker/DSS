@@ -78,8 +78,12 @@ namespace DSS
 
 	void PlateSolveDownloadDlg::browse_clicked()
 	{
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		const QString directory = QFileDialog::getExistingDirectory(this,
 			tr("Select the directory for the plate solving files"), chosenDirectory());
+		VLDGlobalEnable();
 		if (!directory.isEmpty())
 			directoryEdit->setText(QDir::toNativeSeparators(directory));
 	}

@@ -879,6 +879,9 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 		if (startDir.isEmpty())
 			startDir = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).first();
 
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		QString dir = QFileDialog::getExistingDirectory(this,
 			tr("Select the folder to be monitored", "IDS_SELECTMONITOREDFOLDER"),
 			startDir,
@@ -891,6 +894,7 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 			| QFileDialog::DontUseNativeDialog
 #endif // Q_OS_LINUX
 			);
+		VLDGlobalEnable();
 
 		if (!dir.isEmpty())
 		{

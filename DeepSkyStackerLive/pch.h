@@ -11,6 +11,8 @@
 #else 
 #define VLDEnable()
 #define VLDDisable()
+#define VLDGlobalEnable()
+#define VLDGlobalDisable()
 #endif
 
 // Qt Files

@@ -2113,7 +2113,11 @@ namespace DSS
 
 
 		ZTRACE_RUNTIME("About to show file save dlg");
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		const QString file = QFileDialog::getSaveFileName(this, tr("Save file list"), QString::fromStdU16String(defaultName.generic_u16string()), OUTPUTLIST_FILTERS[filterIndex] /*DssFileListFilter*/, nullptr);
+		VLDGlobalEnable();
 		if (!file.isEmpty())
 		{
 			// If the user has not specified the extension, we add it.

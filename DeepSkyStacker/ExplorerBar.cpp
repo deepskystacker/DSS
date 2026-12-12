@@ -644,7 +644,12 @@ namespace DSS
 		fileDialog.setDirectory(directory);
 
 		ZTRACE_RUNTIME("About to show file save dlg");
-		if (QDialog::Accepted == fileDialog.exec())
+		// There are known memory leaks in QFileDialog::exec() on Windows, many
+		// of them on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
+		const auto result = fileDialog.exec();
+		VLDGlobalEnable();
+		if (QDialog::Accepted == result)
 		{
 			QString file = fileDialog.selectedFiles()[0];
 
