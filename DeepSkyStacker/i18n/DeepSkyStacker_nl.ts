@@ -959,11 +959,13 @@ Vink dit vakje aan om het tracebestand te behouden.</translation>
 <context>
     <name>DSS::ImageView</name>
     <message>
+        <location filename="../../Tools/imageview.cpp" line="58"/>
+        <location filename="../../Tools/imageview.cpp" line="78"/>
         <source>Ctrl++ or Ctrl+= to zoom in
 Ctrl+- to zoom out
  or use the mouse wheel to zoom
 Ctrl+4 to toggle 4-Corners mode</source>
-        <translation type="vanished">Ctrl++ of Ctrl+= om in te zoomen
+        <translation>Ctrl++ of Ctrl+= om in te zoomen
 Ctrl+- om uit te zoomen
 of gebruik het muiswiel om in te zoomen
 Ctrl+4 om de 4-Hoeken-modus in te schakelen</translation>
@@ -1416,7 +1418,7 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="745"/>
+        <location filename="../ui/ProcessingControls.ui" line="755"/>
         <source>Colour Balance</source>
         <translation>Kleurbalans</translation>
     </message>
@@ -1501,35 +1503,40 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation>Zwart punt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="685"/>
+        <location filename="../ui/ProcessingControls.ui" line="672"/>
         <source>Human-weighted luminance</source>
         <translation>Mensgewogen luminantie</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="949"/>
+        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <source>Automatically estimate the black point and beta values from the current image.</source>
+        <translation>Schat automatisch het zwartpunt en de bètawaarden op basis van de huidige afbeelding.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="959"/>
         <source>Saturation</source>
         <translation>Verzadiging</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="968"/>
+        <location filename="../ui/ProcessingControls.ui" line="978"/>
         <source>Saturation shift</source>
         <translation>Verzadigingsverschuiving</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1030"/>
+        <location filename="../ui/ProcessingControls.ui" line="1040"/>
         <source>Vibrance</source>
         <translation>Levendigheid</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1129"/>
+        <location filename="../ui/ProcessingControls.ui" line="1139"/>
         <source>Preview</source>
         <translation>Voorbeeld</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="722"/>
-        <location filename="../ui/ProcessingControls.ui" line="926"/>
-        <location filename="../ui/ProcessingControls.ui" line="1101"/>
+        <location filename="../ui/ProcessingControls.ui" line="732"/>
+        <location filename="../ui/ProcessingControls.ui" line="936"/>
+        <location filename="../ui/ProcessingControls.ui" line="1111"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Toepassen</translation>
@@ -1543,21 +1550,22 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
+        <location filename="../ui/ProcessingControls.ui" line="695"/>
         <source>Autostretch</source>
         <translation>Autostretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1152"/>
+        <location filename="../ui/ProcessingControls.ui" line="1162"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Geef pixels onder het Black Level weer als blauw en pixels boven het White Level als rood.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1155"/>
+        <location filename="../ui/ProcessingControls.ui" line="1165"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Schaduw- en hooglichtclipping weergeven</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1235"/>
+        <location filename="../ui/ProcessingControls.ui" line="1245"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reset</translation>
@@ -1566,95 +1574,95 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1241"/>
+        <location filename="../ProcessingDlg.cpp" line="1243"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Wilt u de veranderingen bewaren?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="581"/>
+        <location filename="../ProcessingDlg.cpp" line="583"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF en FITS-afbeelding (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="467"/>
+        <location filename="../ProcessingDlg.cpp" line="469"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Ster Masker gemaakt door DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="468"/>
+        <location filename="../ProcessingDlg.cpp" line="470"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Bewaren van Ster Masker in %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="546"/>
-        <location filename="../ProcessingDlg.cpp" line="649"/>
+        <location filename="../ProcessingDlg.cpp" line="548"/>
+        <location filename="../ProcessingDlg.cpp" line="651"/>
         <source>Failed to load image %1</source>
         <translation>Kan afbeelding %1 niet laden</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="678"/>
+        <location filename="../ProcessingDlg.cpp" line="680"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 16 bit/kan (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="679"/>
+        <location filename="../ProcessingDlg.cpp" line="681"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 32 bit/kan - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="682"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 32 bit/kan - rationeel (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="683"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 16 bit/kan (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="684"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 32 bit/kan - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="685"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 32 bit/kan - rationeel (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="692"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>Save Image</source>
         <translation>Bewaar afbeelding</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="796"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Er is geen afbeelding om te bewaren.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="811"/>
+        <location filename="../ProcessingDlg.cpp" line="813"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Geen informatie beschikbaar</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="834"/>
+        <location filename="../ProcessingDlg.cpp" line="836"/>
         <source>Exposure: %1 </source>
         <translation>Belichting: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="835"/>
+        <location filename="../ProcessingDlg.cpp" line="837"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1663,40 +1671,40 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1413"/>
+        <location filename="../ProcessingDlg.cpp" line="1415"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>MTF-uitrekking: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1426"/>
+        <location filename="../ProcessingDlg.cpp" line="1428"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>ASinH-rek: bèta %L1, bp %L2, ​​hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1438"/>
+        <location filename="../ProcessingDlg.cpp" line="1440"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Kleurbalans: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1449"/>
+        <location filename="../ProcessingDlg.cpp" line="1451"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Verzadiging: %L1, Levendigheid: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1459"/>
-        <location filename="../ProcessingDlg.cpp" line="1487"/>
-        <location filename="../ProcessingDlg.cpp" line="1526"/>
+        <location filename="../ProcessingDlg.cpp" line="1461"/>
+        <location filename="../ProcessingDlg.cpp" line="1489"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Undo %1</source>
         <translation>Ongedaan maken %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1476"/>
-        <location filename="../ProcessingDlg.cpp" line="1530"/>
+        <location filename="../ProcessingDlg.cpp" line="1478"/>
+        <location filename="../ProcessingDlg.cpp" line="1532"/>
         <source>Redo %1</source>
         <translation>Opnieuw doen %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1855"/>
+        <location filename="../ProcessingDlg.cpp" line="1897"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Bewerk autostretch-parameters ...</translation>
     </message>
@@ -3477,8 +3485,9 @@ Maak de map zelf met:
 <context>
     <name>QLinearGradientCtrl</name>
     <message>
+        <location filename="../../Tools/QLinearGradientCtrl.cpp" line="44"/>
         <source>After selecting a slider with the mouse, you can move it using the Up Arrow, Right Arrow, Down Arrow, Left Arrow, Page Up, and Page Down keys.</source>
-        <translation type="vanished">Nadat u een schuifregelaar met de muis hebt geselecteerd, kunt u deze verplaatsen met de toetsen Pijl-omhoog, Pijl-rechts, Pijl-omlaag, Pijl-links, Page Up en Page Down.</translation>
+        <translation>Nadat u een schuifregelaar met de muis hebt geselecteerd, kunt u deze verplaatsen met de toetsen Pijl-omhoog, Pijl-rechts, Pijl-omlaag, Pijl-links, Page Up en Page Down.</translation>
     </message>
 </context>
 <context>

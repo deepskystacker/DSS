@@ -955,11 +955,13 @@ Tick this box to keep the trace file.</source>
 <context>
     <name>DSS::ImageView</name>
     <message>
+        <location filename="../../Tools/imageview.cpp" line="58"/>
+        <location filename="../../Tools/imageview.cpp" line="78"/>
         <source>Ctrl++ or Ctrl+= to zoom in
 Ctrl+- to zoom out
  or use the mouse wheel to zoom
 Ctrl+4 to toggle 4-Corners mode</source>
-        <translation type="vanished">Ctrl++ 或 Ctrl+= 放大
+        <translation>Ctrl++ 或 Ctrl+= 放大
 Ctrl+- 縮小
 或使用鼠標滾輪縮放
 Ctrl+4 切換四角模式</translation>
@@ -1411,7 +1413,7 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="745"/>
+        <location filename="../ui/ProcessingControls.ui" line="755"/>
         <source>Colour Balance</source>
         <translation>色彩平衡</translation>
     </message>
@@ -1496,35 +1498,40 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>黑點</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="685"/>
+        <location filename="../ui/ProcessingControls.ui" line="672"/>
         <source>Human-weighted luminance</source>
         <translation>人為加權亮度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="949"/>
+        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <source>Automatically estimate the black point and beta values from the current image.</source>
+        <translation>根據目前影像自動估算黑點和 beta 值。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="959"/>
         <source>Saturation</source>
         <translation>飽和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="968"/>
+        <location filename="../ui/ProcessingControls.ui" line="978"/>
         <source>Saturation shift</source>
         <translation>飽和度偏移</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1030"/>
+        <location filename="../ui/ProcessingControls.ui" line="1040"/>
         <source>Vibrance</source>
         <translation>自然飽和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1129"/>
+        <location filename="../ui/ProcessingControls.ui" line="1139"/>
         <source>Preview</source>
         <translation>預覽</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="722"/>
-        <location filename="../ui/ProcessingControls.ui" line="926"/>
-        <location filename="../ui/ProcessingControls.ui" line="1101"/>
+        <location filename="../ui/ProcessingControls.ui" line="732"/>
+        <location filename="../ui/ProcessingControls.ui" line="936"/>
+        <location filename="../ui/ProcessingControls.ui" line="1111"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>套用</translation>
@@ -1538,21 +1545,22 @@ Right-click to change Autostretch parameters</source>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
+        <location filename="../ui/ProcessingControls.ui" line="695"/>
         <source>Autostretch</source>
         <translation>自動拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1152"/>
+        <location filename="../ui/ProcessingControls.ui" line="1162"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>將低於黑色電平的像素顯示為藍色，將高於白色電平的像素顯示為紅色。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1155"/>
+        <location filename="../ui/ProcessingControls.ui" line="1165"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>顯示陰影和高光剪切</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1235"/>
+        <location filename="../ui/ProcessingControls.ui" line="1245"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>重設</translation>
@@ -1561,95 +1569,95 @@ Right-click to change Autostretch parameters</source>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1241"/>
+        <location filename="../ProcessingDlg.cpp" line="1243"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>要儲存這些改變嗎？</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="581"/>
+        <location filename="../ProcessingDlg.cpp" line="583"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF 或 FITS 影像 (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="467"/>
+        <location filename="../ProcessingDlg.cpp" line="469"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>星點遮罩由DeepSkyStacker製作</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="468"/>
+        <location filename="../ProcessingDlg.cpp" line="470"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>將星點遮罩儲存於 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="546"/>
-        <location filename="../ProcessingDlg.cpp" line="649"/>
+        <location filename="../ProcessingDlg.cpp" line="548"/>
+        <location filename="../ProcessingDlg.cpp" line="651"/>
         <source>Failed to load image %1</source>
         <translation>加載圖像 %1 失敗</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="678"/>
+        <location filename="../ProcessingDlg.cpp" line="680"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔 每色16 bit (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="679"/>
+        <location filename="../ProcessingDlg.cpp" line="681"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔 每色32 bit - 整數 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="682"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔(每色32 bit - 有理數 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="683"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS檔 每色16 bit (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="684"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS檔 每色32 bit - 整數 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="685"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS 檔 每色32 bit - 有理數 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="692"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>Save Image</source>
         <translation>儲存影像</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="796"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>沒有可存的照片.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="811"/>
+        <location filename="../ProcessingDlg.cpp" line="813"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>沒有資訊</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="834"/>
+        <location filename="../ProcessingDlg.cpp" line="836"/>
         <source>Exposure: %1 </source>
         <translation>曝光: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="835"/>
+        <location filename="../ProcessingDlg.cpp" line="837"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1657,40 +1665,40 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1413"/>
+        <location filename="../ProcessingDlg.cpp" line="1415"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>MTF 拉伸: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1426"/>
+        <location filename="../ProcessingDlg.cpp" line="1428"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>ASinH 拉伸：β %L1，bp %L2，hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1438"/>
+        <location filename="../ProcessingDlg.cpp" line="1440"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>色彩平衡：R %L1，G %L2，B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1449"/>
+        <location filename="../ProcessingDlg.cpp" line="1451"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>飽和度: %L1, 自然飽和度: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1459"/>
-        <location filename="../ProcessingDlg.cpp" line="1487"/>
-        <location filename="../ProcessingDlg.cpp" line="1526"/>
+        <location filename="../ProcessingDlg.cpp" line="1461"/>
+        <location filename="../ProcessingDlg.cpp" line="1489"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Undo %1</source>
         <translation>撤銷 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1476"/>
-        <location filename="../ProcessingDlg.cpp" line="1530"/>
+        <location filename="../ProcessingDlg.cpp" line="1478"/>
+        <location filename="../ProcessingDlg.cpp" line="1532"/>
         <source>Redo %1</source>
         <translation>重做 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1855"/>
+        <location filename="../ProcessingDlg.cpp" line="1897"/>
         <source>Edit autostretch parameters ...</source>
         <translation>編輯自動拉伸參數 ...</translation>
     </message>
@@ -3460,8 +3468,9 @@ Please create the directory yourself with:
 <context>
     <name>QLinearGradientCtrl</name>
     <message>
+        <location filename="../../Tools/QLinearGradientCtrl.cpp" line="44"/>
         <source>After selecting a slider with the mouse, you can move it using the Up Arrow, Right Arrow, Down Arrow, Left Arrow, Page Up, and Page Down keys.</source>
-        <translation type="vanished">用滑鼠選擇滑桿後，可以使用向上箭頭、向右箭頭、向下箭頭、向左箭頭、向上翻頁和向下翻頁鍵來移動它。</translation>
+        <translation>用滑鼠選擇滑桿後，可以使用向上箭頭、向右箭頭、向下箭頭、向左箭頭、向上翻頁和向下翻頁鍵來移動它。</translation>
     </message>
 </context>
 <context>

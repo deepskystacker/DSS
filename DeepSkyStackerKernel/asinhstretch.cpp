@@ -38,6 +38,8 @@
 #include "Multitask.h"
 #include "StackedBitmap.h"
 #include <algorithm>
+#include <cmath>
+#include <vector>
 
 namespace DSS 
 {
@@ -63,6 +65,112 @@ namespace DSS
 	// 
 	// which gets results closer to human perceptual color balance.
 	//
+	//
+	// Autostretch parameters for the asinh stretch.
+	//
+	// The stretch maps a (black point corrected) luminance x in [0, 1] to
+	//
+	//		f(x) = asinh(beta * x) / asinh(beta)
+	//
+	// which always maps 1 to 1, so the white point is automatically the full input value.
+	// For a fixed x < 1, f rises monotonically from x (beta -> 0) towards 1 (beta -> infinity),
+	// so the beta that sends the 90th centile to the target is found by bisection.
+	//
+	// The limits below match the range of the Stretch and Black Point controls.
+	//
+	void StackedBitmap::asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint) const
+	{
+		constexpr float backgroundCentile{ 0.5f };		// Median = sky background level
+		constexpr float backgroundOffsetSigmas{ 2.5f };	// How far below the background to put the black point
+		constexpr float targetCentile{ 0.90f };
+		constexpr float targetOutput{ 0.25f };
+		constexpr float maxBeta{ 2000.0f };
+		constexpr float maxBlackPoint{ 0.2f };
+		constexpr std::int64_t maxSamples{ 1000000 };
+
+		beta = 0.0f;
+		blackPoint = 0.0f;
+
+		const std::int64_t n = static_cast<std::int64_t>(m_lWidth) * m_lHeight;
+		if (n <= 0)
+			return;
+
+		const float factor[3] = {
+			human_luminance ? 0.2126f : 1.0f / 3.0f,
+			human_luminance ? 0.7152f : 1.0f / 3.0f,
+			human_luminance ? 0.0722f : 1.0f / 3.0f };
+
+		//
+		// Subsample large images; a million samples gives ample precision for the centiles
+		//
+		const std::int64_t stride = std::max<std::int64_t>(1, n / maxSamples);
+		std::vector<float> lum;
+		lum.reserve(static_cast<size_t>(n / stride) + 1);
+		for (std::int64_t i = 0; i < n; i += stride)
+		{
+			const float value = m_bMonochrome
+				? m_vRedPlane[i]
+				: factor[0] * m_vRedPlane[i] + factor[1] * m_vGreenPlane[i] + factor[2] * m_vBluePlane[i];
+			lum.push_back(std::max(0.0f, value));
+		}
+
+		const auto centile = [&lum](float fraction)
+		{
+			const size_t index = std::min(lum.size() - 1, static_cast<size_t>(fraction * static_cast<float>(lum.size())));
+			std::nth_element(lum.begin(), lum.begin() + index, lum.end());
+			return lum[index];
+		};
+
+		//
+		// The black point goes just below the sky background.  In a typical astro image the
+		// sky fills most of the frame, so its level is the median and its noise is estimated
+		// from the median absolute deviation (MAD * 1.4826 ~ sigma for Gaussian noise, and
+		// unlike the standard deviation it is barely affected by stars and nebulosity).
+		//
+		const float background = centile(backgroundCentile);
+		std::vector<float> deviations(lum.size());
+		std::ranges::transform(lum, deviations.begin(), [background](float v) { return std::abs(v - background); });
+		const size_t madIndex = deviations.size() / 2;
+		std::nth_element(deviations.begin(), deviations.begin() + madIndex, deviations.end());
+		const float sigma = 1.4826f * deviations[madIndex];
+
+		blackPoint = std::clamp(background - backgroundOffsetSigmas * sigma, 0.0f, maxBlackPoint);
+		const float p90 = centile(targetCentile);
+
+		// Position of the 90th centile once the black point has been removed
+		const float x = (p90 - blackPoint) / (1.0f - blackPoint);
+
+		// No stretching is needed (or possible) if the 90th centile is already at or above the target
+		if (x >= targetOutput)
+			return;
+		// The 90th centile is at the black point (mostly empty image): use the strongest stretch
+		if (x <= 0.0f)
+		{
+			beta = maxBeta;
+			return;
+		}
+
+		const auto output = [x](float b) { return std::asinh(b * x) / std::asinh(b); };
+		if (output(maxBeta) < targetOutput)
+		{
+			beta = maxBeta;		// Even the strongest stretch can't reach the target
+			return;
+		}
+
+		// Bisect in the log domain, as beta spans several orders of magnitude
+		float lo = std::log(1.0e-3f);
+		float hi = std::log(maxBeta);
+		for (int iteration = 0; iteration < 50; ++iteration)
+		{
+			const float mid = 0.5f * (lo + hi);
+			if (output(std::exp(mid)) < targetOutput)
+				lo = mid;
+			else
+				hi = mid;
+		}
+		beta = std::exp(0.5f * (lo + hi));
+	}
+
 	void StackedBitmap::asinhStretch(float beta, float offset, bool human_luminance)
 	{
 		//

@@ -963,11 +963,13 @@ Zaškrtnutím tohoto políčka uchováte trasovací soubor.</translation>
 <context>
     <name>DSS::ImageView</name>
     <message>
+        <location filename="../../Tools/imageview.cpp" line="58"/>
+        <location filename="../../Tools/imageview.cpp" line="78"/>
         <source>Ctrl++ or Ctrl+= to zoom in
 Ctrl+- to zoom out
  or use the mouse wheel to zoom
 Ctrl+4 to toggle 4-Corners mode</source>
-        <translation type="vanished">Ctrl++ nebo Ctrl+= pro přiblížení
+        <translation>Ctrl++ nebo Ctrl+= pro přiblížení
 Ctrl+- pro oddálení
 nebo použijte kolečko myši pro přiblížení
 Ctrl+4 přepne režim 4 rohů</translation>
@@ -1419,7 +1421,7 @@ Zjištěné studené pixely: %L3 (%L4 %)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="745"/>
+        <location filename="../ui/ProcessingControls.ui" line="755"/>
         <source>Colour Balance</source>
         <translation>Vyvážení barev</translation>
     </message>
@@ -1504,35 +1506,40 @@ Zjištěné studené pixely: %L3 (%L4 %)
         <translation>Černý bod</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="685"/>
+        <location filename="../ui/ProcessingControls.ui" line="672"/>
         <source>Human-weighted luminance</source>
         <translation>Jas vážený lidskou silou</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="949"/>
+        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <source>Automatically estimate the black point and beta values from the current image.</source>
+        <translation>Automaticky odhadne černý bod a hodnotu beta z aktuálního obrázku.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="959"/>
         <source>Saturation</source>
         <translation>Sytost</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="968"/>
+        <location filename="../ui/ProcessingControls.ui" line="978"/>
         <source>Saturation shift</source>
         <translation>Posun sytosti</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1030"/>
+        <location filename="../ui/ProcessingControls.ui" line="1040"/>
         <source>Vibrance</source>
         <translation>Živost</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1129"/>
+        <location filename="../ui/ProcessingControls.ui" line="1139"/>
         <source>Preview</source>
         <translation>Náhled</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="722"/>
-        <location filename="../ui/ProcessingControls.ui" line="926"/>
-        <location filename="../ui/ProcessingControls.ui" line="1101"/>
+        <location filename="../ui/ProcessingControls.ui" line="732"/>
+        <location filename="../ui/ProcessingControls.ui" line="936"/>
+        <location filename="../ui/ProcessingControls.ui" line="1111"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Použít</translation>
@@ -1546,21 +1553,22 @@ Klikněte pravým tlačítkem myši pro změnu parametrů automatického roztaž
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
+        <location filename="../ui/ProcessingControls.ui" line="695"/>
         <source>Autostretch</source>
         <translation>Automatické roztažení</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1152"/>
+        <location filename="../ui/ProcessingControls.ui" line="1162"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Zobrazte pixely pod Black Level jako modré a pixely nad White Level jako červené.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1155"/>
+        <location filename="../ui/ProcessingControls.ui" line="1165"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Zobrazit ořez stínů a světlých bodů</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1235"/>
+        <location filename="../ui/ProcessingControls.ui" line="1245"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Obnovit</translation>
@@ -1569,95 +1577,95 @@ Klikněte pravým tlačítkem myši pro změnu parametrů automatického roztaž
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1241"/>
+        <location filename="../ProcessingDlg.cpp" line="1243"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Chcete změny uložit?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="581"/>
+        <location filename="../ProcessingDlg.cpp" line="583"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>Obrázky TIFF a FITS (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="467"/>
+        <location filename="../ProcessingDlg.cpp" line="469"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Maska hvězd vytvořená v DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="468"/>
+        <location filename="../ProcessingDlg.cpp" line="470"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Uložení masky hvězd do %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="546"/>
-        <location filename="../ProcessingDlg.cpp" line="649"/>
+        <location filename="../ProcessingDlg.cpp" line="548"/>
+        <location filename="../ProcessingDlg.cpp" line="651"/>
         <source>Failed to load image %1</source>
         <translation>Nepodařilo se načíst obrázek %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="678"/>
+        <location filename="../ProcessingDlg.cpp" line="680"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF obraz 16 bit/k (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="679"/>
+        <location filename="../ProcessingDlg.cpp" line="681"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF obraz 32 bit/k - celočíselné (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="682"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF obraz 32 bit/k - racionální (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="683"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS obraz 16 bit/k (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="684"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS obraz 32 bit/k - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="685"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS obraz 32 bit/k - rational (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="692"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>Save Image</source>
         <translation>Uložit obrázek</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="796"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Není žádný obraz k uložení.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="811"/>
+        <location filename="../ProcessingDlg.cpp" line="813"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Informace jsou nedostupné</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="834"/>
+        <location filename="../ProcessingDlg.cpp" line="836"/>
         <source>Exposure: %1 </source>
         <translation>Expozice: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="835"/>
+        <location filename="../ProcessingDlg.cpp" line="837"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1667,40 +1675,40 @@ Klikněte pravým tlačítkem myši pro změnu parametrů automatického roztaž
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1413"/>
+        <location filename="../ProcessingDlg.cpp" line="1415"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>Roztažení obrazu MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1426"/>
+        <location filename="../ProcessingDlg.cpp" line="1428"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>ASinH stretch: beta %L1, bp %L2, hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1438"/>
+        <location filename="../ProcessingDlg.cpp" line="1440"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Barevná vyváženost: R %L1, G %L2, B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1449"/>
+        <location filename="../ProcessingDlg.cpp" line="1451"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Sytost: %L1, Živost: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1459"/>
-        <location filename="../ProcessingDlg.cpp" line="1487"/>
-        <location filename="../ProcessingDlg.cpp" line="1526"/>
+        <location filename="../ProcessingDlg.cpp" line="1461"/>
+        <location filename="../ProcessingDlg.cpp" line="1489"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Undo %1</source>
         <translation>Vrátit zpět %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1476"/>
-        <location filename="../ProcessingDlg.cpp" line="1530"/>
+        <location filename="../ProcessingDlg.cpp" line="1478"/>
+        <location filename="../ProcessingDlg.cpp" line="1532"/>
         <source>Redo %1</source>
         <translation>Znovu %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1855"/>
+        <location filename="../ProcessingDlg.cpp" line="1897"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Upravit parametry automatického roztažení ...</translation>
     </message>
@@ -3487,8 +3495,9 @@ Vytvořte složku sami příkazem:
 <context>
     <name>QLinearGradientCtrl</name>
     <message>
+        <location filename="../../Tools/QLinearGradientCtrl.cpp" line="44"/>
         <source>After selecting a slider with the mouse, you can move it using the Up Arrow, Right Arrow, Down Arrow, Left Arrow, Page Up, and Page Down keys.</source>
-        <translation type="vanished">Po výběru posuvníku pomocí myši jej můžete přesunout pomocí kláves Šipka nahoru, Šipka doprava, Šipka dolů, Šipka doleva, Page Up a Page Down.</translation>
+        <translation>Po výběru posuvníku pomocí myši jej můžete přesunout pomocí kláves Šipka nahoru, Šipka doprava, Šipka dolů, Šipka doleva, Page Up a Page Down.</translation>
     </message>
 </context>
 <context>

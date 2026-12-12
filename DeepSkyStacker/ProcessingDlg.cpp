@@ -268,7 +268,7 @@ namespace DSS
 		controls->asinhStretchSlider->setValue(static_cast<int>(DefaultAsinhBeta * 10.0f));
 
 		controls->asinhBPSpinBox->setValue(DefaultAsinhBP);
-		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * 1000.0f));
+		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * AsinHBPSliderScale));
 
 		zeroColourBalanceControls();
 		zeroMtfControls();
@@ -398,6 +398,8 @@ namespace DSS
 		connect(this, &ProcessingDlg::asinhBPChanged, this, &ProcessingDlg::asinhBPChangedHandler);
 
 		connect(controls->asinhHumanWeighted, &QCheckBox::checkStateChanged, this, &ProcessingDlg::asinhHumanWeightedChanged);
+
+		connect(controls->asinhAutostretchButton, &QPushButton::clicked, this, &ProcessingDlg::onAsinhAutostretch);
 
 		connect(controls->asinhApply, &QPushButton::pressed, this, &ProcessingDlg::asinhApplyPressed);
 
@@ -1646,6 +1648,46 @@ namespace DSS
 
 		if (preview) emit onPreview(ProcessingFunction::MtfStretch);
 		else controls->mtfApply->setEnabled(true);
+	}
+
+	void ProcessingDlg::onAsinhAutostretch()
+	{
+		if (!imageLoaded)
+			return;
+
+		//
+		// Work on a normalised temporary copy so the statistics are in the range [0, 1]
+		//
+		DeepStack tempStack = undoRedoStack.current();
+		StackedBitmap& tempBitmap = tempStack.GetStackedBitmap();
+		tempBitmap.normalise();
+
+		float beta{ 0.0f };
+		float blackPoint{ 0.0f };
+		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint);
+
+		//
+		// Round to the precision the controls can display, so that what is shown is what is applied
+		//
+		asinhBeta = std::round(beta * 10.0f) / 10.0f;
+		asinhBP = std::round(blackPoint * 100000.0f) / 100000.0f;
+
+		previewTimer.stop();	// Discard any pending slider/spin box change
+
+		{
+			const QSignalBlocker betaSpinBoxBlocker(controls->asinhStretchSpinBox);
+			const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
+			const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
+			const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+
+			controls->asinhStretchSpinBox->setValue(asinhBeta);
+			controls->asinhStretchSlider->setValue(static_cast<int>(asinhBeta * 10.0f));
+			controls->asinhBPSpinBox->setValue(asinhBP);
+			controls->asinhBPSlider->setValue(static_cast<int>(asinhBP * AsinHBPSliderScale));
+		}
+
+		if (preview) emit onPreview(ProcessingFunction::AsinhStretch);
+		else controls->asinhApply->setEnabled(true);
 	}
 
 	void ProcessingDlg::setSelectionRect(const QRectF& rect)

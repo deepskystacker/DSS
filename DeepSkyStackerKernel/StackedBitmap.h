@@ -185,6 +185,18 @@ namespace DSS
 		void asinhStretch(float beta, float offset, bool human_luminance);
 
 		//
+		// Compute the ASinH stretch parameters for an autostretch:
+		//   - the black point is the 0.1th centile of the luminance distribution,
+		//   - the white point is left at full scale, and
+		//   - beta is chosen so the 90th centile maps to 25% of full intensity.
+		//
+		// The image data is expected to have been normalised to the range [0.0, 1.0]
+		//
+		// Source is in asinhstretch.cpp
+		//
+		void asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint) const;
+
+		//
 		// Adjust the image colour balance according to the values of:
 		//   
 		//   redShift
