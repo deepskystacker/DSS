@@ -132,12 +132,6 @@ namespace DSS
 				++row;
 			}
 		}
-		//
-		// Tell the table view which columns have been impacted
-		//
-		imageGroups[index].pictures->emitChanged(0, imageGroups[index].pictures->rowCount(),
-			static_cast<int>(Column::dX),
-			static_cast<int>(Column::Angle));
 	}
 
 	void FrameList::clearOffset(fs::path file)
@@ -707,11 +701,15 @@ namespace DSS
 			{
 				file.m_bChecked = checkState;
 			}
-			group.pictures->dataChanged(
-				group.pictures->createIndex(0, 0),
-				group.pictures->createIndex(group.pictures->rowCount(), 0), 
-				QList<int>{ Qt::CheckStateRole }
-			);
+			// The range is inclusive, and there's nothing to report if empty
+			if (const int rows = group.pictures->rowCount(); rows > 0)
+			{
+				group.pictures->dataChanged(
+					group.pictures->createIndex(0, 0),
+					group.pictures->createIndex(rows - 1, 0),
+					QList<int>{ Qt::CheckStateRole }
+				);
+			}
 			group.setDirty();
 		}
 	}
