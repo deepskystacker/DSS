@@ -89,6 +89,11 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     JPEG::JPEG
     ZLIB::ZLIB
 )
+if(WIN32)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    psapi
+)
+endif()
 if(LINUX)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     OpenMP::OpenMP_CXX
