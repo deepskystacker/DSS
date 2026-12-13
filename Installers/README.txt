@@ -83,7 +83,7 @@ Changes for DeepSkyStacker 6.3.0
   	  never let the auto-threshold go below max(0.05%, 3 sigma).
 	- Limit the threshold search to 30 iterations as a safety net.
 
-    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+    Co-Authored-By: Claude Sonnet 5.5
 
 18. Reject star alignments that too few distinct stars agree with.  With a reference frame containing only noise "stars",
     triangle matching could accept a false alignment, which was then stacked with no warnings.
