@@ -760,7 +760,6 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 
 
 	m_vStars.assign(stars1.cbegin(), stars1.cend());
-	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
 	// We return the threshold of the last iteration. This can be used by the caller as starting value for the next light-frame.
 	return usedThreshold;
@@ -1462,6 +1461,13 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 			m_SkyBackground.m_fLight = m_fBackground;
 
 			PlateSolvePicture(grayImage, sourceInfo);
+
+			//
+			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value
+			// (0.01) to indicate that the registration was unsuccessful.
+			//
+			if (0.0 == quality) quality = 0.01f;
+
 			ZTRACE_RUNTIME("Finished registering file # %d. Found %zu stars; Quality=%f",
 				bitmapIndex, m_vStars.size(), this->quality);
 		}
@@ -1472,6 +1478,13 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 			this->usedDetectionThreshold = usedThres;
 			// IF auto-threshold: Take the threshold of the first lightframe (bitmapIndex == 0) as starting value for the following lightframes.
 			previousThreshold = bitmapIndex == 0 ? usedThres : previousThreshold;
+
+			//
+			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value
+			// (0.01) to indicate that the registration was unsuccessful.
+			//
+			if (0.0 == quality) quality = 0.01f;
+
 			ZTRACE_RUNTIME("Finished registering file # %d. Final threshold = %f; Found %zu stars; Quality=%f",
 				bitmapIndex, usedThres, m_vStars.size(), this->quality);
 		}
