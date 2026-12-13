@@ -201,7 +201,7 @@ namespace DSS
 		QThread{ parent },
 		downloadDirectory{ directory },
 		bundles{ theBundles },
-		baseUrl{ baseUrl }
+		baseUrl{ theBaseUrl }
 	{
 	}
 
