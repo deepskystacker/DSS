@@ -99,6 +99,9 @@ Changes for DeepSkyStacker 6.3.0
 21. Add an Autostretch button to the AsinH stretch tab that automatically determines the black point and beta values
     for the stretch.   The black point is set to 2.5 sigma below the median (or background) level.
 
+22. Add a line to the info.txt files when registering camera raw files reporting the White Balance setting that
+    DeepSkyStacker is using (None, Daylight or Camera)
+
 Changes for DeepSkyStacker 6.2.2
 ================================
 
