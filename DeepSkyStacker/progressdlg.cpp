@@ -75,11 +75,11 @@ namespace DSS
 	{
 		QDialog::showEvent(event);
 		// Disable child dialogs of DeepSkyStackerDlg while we are up.
-		if (!subDialogsDisabled_)
+		if (!subDialogsDisabled)
 			if (auto* mainWindow = DeepSkyStacker::instance())
 			{
 				mainWindow->disableSubDialogs();
-				subDialogsDisabled_ = true;
+				subDialogsDisabled = true;
 			}
 	}
 
@@ -103,9 +103,9 @@ namespace DSS
 
 	void ProgressDlg::enableSubDialogs()
 	{
-		if (!subDialogsDisabled_)
+		if (!subDialogsDisabled)
 			return;
-		subDialogsDisabled_ = false;
+		subDialogsDisabled = false;
 		if (auto* mainWindow = DeepSkyStacker::instance())
 			mainWindow->enableSubDialogs();
 	}
@@ -138,10 +138,10 @@ namespace DSS
 		ui->cancelButton->setEnabled(enabled);
 	}
 
-	void ProgressDlg::applyMainRange(int minimum, int maximum)
+	void ProgressDlg::applyMainRange(int min, int max)
 	{
 		// A 0,0 range shows a busy indicator.
-		ui->totalProgress->setRange(minimum, maximum);
+		ui->totalProgress->setRange(min, max);
 	}
 
 	void ProgressDlg::applyMainValue(int value)
@@ -154,9 +154,9 @@ namespace DSS
 		ui->topLabel->setText(text);
 	}
 
-	void ProgressDlg::applyDetailRange(int minimum, int maximum)
+	void ProgressDlg::applyDetailRange(int min, int max)
 	{
-		ui->partialProgress->setRange(minimum, maximum);
+		ui->partialProgress->setRange(min, max);
 	}
 
 	void ProgressDlg::applyDetailValue(int value)
@@ -185,9 +185,9 @@ namespace DSS
 		ui->processors->setText(tr("%n Processor(s) Used", nullptr, count));
 	}
 
-	void ProgressDlg::progressFinished(bool canceled)
+	void ProgressDlg::progressFinished(bool cancel)
 	{
-		done(canceled ? QDialog::Rejected : QDialog::Accepted);
+		done(cancel ? QDialog::Rejected : QDialog::Accepted);
 	}
 
 	void ProgressDlg::retainHiddenWidgetSize(QWidget& widget)

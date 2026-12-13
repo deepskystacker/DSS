@@ -104,12 +104,12 @@ namespace DSS
 
 		// How long bar 2 stays once its operation is over (0 for no time), so
 		// that a run of short operations does not make it flash.
-		void setDetailHideDelay(int milliseconds) { detailHideDelay_ = milliseconds; }
+		void setDetailHideDelay(int milliseconds) { detailHideDelay = milliseconds; }
 
 		// Cancel the work.  The worker sees QPromise::isCanceled() and is
 		// expected to return promptly; progressFinished() is called when it has.
 		void cancel();
-		bool isCanceled() const { return canceled_; }
+		bool isCanceled() const { return canceled; }
 
 	protected:
 		//
@@ -133,16 +133,16 @@ namespace DSS
 		void markCanceled();
 
 	private:
-		QFutureWatcher<void> mainWatcher_;
-		QFutureWatcher<void> detailWatcher_;
-		QElapsedTimer timer_;
-		QString lastMainText_;
-		QString lastDetailText_;
-		int detailHideDelay_{ 400 };
-		unsigned detailGeneration_{ 0 };
-		bool canceled_{ false };
-		int minimum_{ 0 };
-		int maximum_{ 0 };
+		QFutureWatcher<void> mainWatcher;
+		QFutureWatcher<void> detailWatcher;
+		QElapsedTimer timer;
+		QString lastMainText;
+		QString lastDetailText;
+		int detailHideDelay{ 400 };
+		unsigned detailGeneration{ 0 };
+		bool canceled{ false };
+		int minimum{ 0 };
+		int maximum{ 0 };
 
 		void mainRange(int minimum, int maximum);
 		void mainValue(int value);

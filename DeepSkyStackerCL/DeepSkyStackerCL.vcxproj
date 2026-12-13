@@ -219,7 +219,7 @@
     <ClInclude Include="..\DeepSkyStackerKernel\dssbase.h" />
     <ClInclude Include="..\DeepSkyStackerKernel\dssrect.h" />
     <QtMoc Include="DeepSkyStackerCL.h" />
-    <QtMoc Include="progressconsole.h" />
+    <ClInclude Include="progressconsole.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>

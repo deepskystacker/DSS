@@ -77,20 +77,20 @@ namespace DSS
 			void end();
 
 		private:
-			ProgressLive& owner_;
+			ProgressLive& owner;
 			QPromise<void> promise_;
-			QFutureWatcher<void> watcher_;
-			QString text_;
+			QFutureWatcher<void> watcher;
+			QString text;
 		};
 
 		explicit ProgressLive(QObject* parent = nullptr);
 		~ProgressLive() override;
 
-		Bar& registrarBar() { return registrar_; }
-		Bar& stackerBar() { return stacker_; }
+		Bar& registrarBar() { return registrar; }
+		Bar& stackerBar() { return stacker; }
 
 	private:
-		Bar registrar_;
-		Bar stacker_;
+		Bar registrar;
+		Bar stacker;
 	};
 }

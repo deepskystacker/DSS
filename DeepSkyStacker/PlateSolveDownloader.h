@@ -64,7 +64,7 @@ namespace DSS
 		// Native handle of the window that any request for permission belongs to
 		void setParentWindow(const quintptr window) noexcept
 		{
-			parentWindow_ = window;
+			parentWindow = window;
 		}
 
 		// Empty if the run succeeded or was cancelled
@@ -92,13 +92,13 @@ namespace DSS
 		void report(const QString& description, qint64 done, qint64 total);
 		void checkCancelled() const;
 
-		const QString directory_;
-		const std::vector<PlateSolveData::Bundle> bundles_;
-		const QString baseUrl_;
+		const QString downloadDirectory;
+		const std::vector<PlateSolveData::Bundle> bundles;
+		const QString baseUrl;
 		QString errorMessage_;
 		bool succeeded_{ false };
-		quintptr parentWindow_{ 0 };
-		QString lastDescription_;
-		int lastPermille_{ -1 };
+		quintptr parentWindow{ 0 };
+		QString lastDescription;
+		int lastPermille{ -1 };
 	};
 }

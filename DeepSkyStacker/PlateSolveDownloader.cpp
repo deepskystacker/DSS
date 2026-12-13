@@ -199,9 +199,9 @@ namespace DSS
 	PlateSolveDownloader::PlateSolveDownloader(const QString& directory,
 		const std::vector<PlateSolveData::Bundle>& bundles, const QString& baseUrl, QObject* parent) :
 		QThread{ parent },
-		directory_{ directory },
-		bundles_{ bundles },
-		baseUrl_{ baseUrl }
+		downloadDirectory{ directory },
+		bundles{ bundles },
+		baseUrl{ baseUrl }
 	{
 	}
 
@@ -216,13 +216,13 @@ namespace DSS
 		try
 		{
 			// Note this before anything creates it
-			const bool existed = QFileInfo::exists(directory_);
+			const bool existed = QFileInfo::exists(downloadDirectory);
 
-			if (!PlateSolveElevation::isWritable(directory_))
+			if (!PlateSolveElevation::isWritable(downloadDirectory))
 			{
 				report(tr("Waiting for permission to create the directory..."), 0, 1);
 				QString error;
-				if (!PlateSolveElevation::makeWritable(directory_, parentWindow_, error))
+				if (!PlateSolveElevation::makeWritable(downloadDirectory, parentWindow, error))
 					throw Failure{ error };
 				checkCancelled();
 			}
@@ -232,10 +232,10 @@ namespace DSS
 			// so that it is even if this attempt doesn't finish.  The
 			// permissions of a directory that already existed are left alone.
 			//
-			if (!existed && isSharedDirectory(directory_))
-				makeWorldReadable(directory_, true);
+			if (!existed && isSharedDirectory(downloadDirectory))
+				makeWorldReadable(downloadDirectory, true);
 
-			const QString cache = PlateSolveData::cacheDirectory(directory_);
+			const QString cache = PlateSolveData::cacheDirectory(downloadDirectory);
 			if (!QDir{}.mkpath(cache))
 				throw Failure{ tr("Unable to create the directory %1").arg(QDir::toNativeSeparators(cache)) };
 
@@ -251,19 +251,19 @@ namespace DSS
 			// The network manager must belong to this thread
 			QNetworkAccessManager manager;
 
-			for (const PlateSolveData::Bundle& bundle : bundles_)
+			for (const PlateSolveData::Bundle& bundle : bundles)
 			{
 				checkCancelled();
-				if (PlateSolveData::isBundleInstalled(directory_, bundle))
+				if (PlateSolveData::isBundleInstalled(downloadDirectory, bundle))
 					continue;
 
 				// Find this out before spending hours downloading
-				const QString target = QDir{ directory_ }.filePath(bundle.slot);
+				const QString target = QDir{ downloadDirectory }.filePath(bundle.slot);
 				if (QFileInfo::exists(target))
 					throw Failure{ tr("%1 already exists but is not a complete copy of the expected files. "
 						"Remove it or choose another directory.").arg(QDir::toNativeSeparators(target)) };
 
-				const QString fileName = PlateSolveData::partialFileName(directory_, bundle);
+				const QString fileName = PlateSolveData::partialFileName(downloadDirectory, bundle);
 				download(manager, bundle, fileName);
 				verify(bundle, fileName);
 				install(bundle, fileName);
@@ -302,7 +302,7 @@ namespace DSS
 		if (have == expected)
 			return;
 
-		const QUrl url{ baseUrl_ + bundle.bundleId + QStringLiteral(".tar.gz") };
+		const QUrl url{ baseUrl + bundle.bundleId + QStringLiteral(".tar.gz") };
 		if (url.scheme() != QStringLiteral("https"))
 			throw Failure{ tr("Only HTTPS downloads are allowed.") };
 
@@ -437,12 +437,12 @@ namespace DSS
 
 	void PlateSolveDownloader::install(const PlateSolveData::Bundle& bundle, const QString& fileName)
 	{
-		const QDir root{ directory_ };
+		const QDir root{ downloadDirectory };
 		//
 		// Unpack into a staging directory, which is only renamed to its final
 		// name once everything in it has been verified.
 		//
-		const QString staging = PlateSolveData::stagingDirectory(directory_, bundle);
+		const QString staging = PlateSolveData::stagingDirectory(downloadDirectory, bundle);
 		QDir stagingDir{ staging };
 		if (stagingDir.exists() && !stagingDir.removeRecursively())
 			throw Failure{ tr("Unable to remove %1").arg(QDir::toNativeSeparators(staging)) };
@@ -452,7 +452,7 @@ namespace DSS
 		try
 		{
 			unpack(bundle, fileName, staging);
-			if (isSharedDirectory(directory_))
+			if (isSharedDirectory(downloadDirectory))
 			{
 				for (const QFileInfo& file : stagingDir.entryInfoList(QDir::Files))
 					makeWorldReadable(file.absoluteFilePath(), false);
@@ -577,10 +577,10 @@ namespace DSS
 	{
 		const int permille = total > 0 ? static_cast<int>(std::min(done, total) * 1000 / total) : 0;
 		// Only signal changes, so as not to flood the UI thread
-		if (permille == lastPermille_ && description == lastDescription_)
+		if (permille == lastPermille && description == lastDescription)
 			return;
-		lastPermille_ = permille;
-		lastDescription_ = description;
+		lastPermille = permille;
+		lastDescription = description;
 		emit progressChanged(description, permille);
 	}
 

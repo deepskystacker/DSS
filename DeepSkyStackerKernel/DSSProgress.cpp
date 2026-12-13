@@ -16,15 +16,15 @@ namespace DSS
 			QObject::connect(&w, signal, &w, slot);
 		};
 
-		connectTo(mainWatcher_, [this](int v) { showStoredText(mainWatcher_, lastMainText_, true); mainValue(v); }, &QFutureWatcherBase::progressValueChanged);
-				connectTo(mainWatcher_, [this]() { markCanceled(); }, &QFutureWatcherBase::canceled);
-		connectTo(mainWatcher_, [this]() { progressFinished(canceled_); }, &QFutureWatcherBase::finished);
+		connectTo(mainWatcher, [this](int v) { showStoredText(mainWatcher, lastMainText, true); mainValue(v); }, &QFutureWatcherBase::progressValueChanged);
+				connectTo(mainWatcher, [this]() { markCanceled(); }, &QFutureWatcherBase::canceled);
+		connectTo(mainWatcher, [this]() { progressFinished(canceled); }, &QFutureWatcherBase::finished);
 
 		// A new range is a new operation: the bar goes back to its start
-		connectTo(mainWatcher_, [this](int mn, int mx) { mainRange(mn, mx); applyMainValue(mn); }, &QFutureWatcherBase::progressRangeChanged);
-		connectTo(detailWatcher_, [this](int mn, int mx)
+		connectTo(mainWatcher, [this](int mn, int mx) { mainRange(mn, mx); applyMainValue(mn); }, &QFutureWatcherBase::progressRangeChanged);
+		connectTo(detailWatcher, [this](int mn, int mx)
 			{
-				++detailGeneration_;
+				++detailGeneration;
 				if (mx != mn)
 				{
 					applyDetailRange(mn, mx);
@@ -37,54 +37,54 @@ namespace DSS
 				// after another, would have the bar flashing in and out, so
 				// leave it as it is for a while: if another begins it will
 				// not have gone.
-				if (detailHideDelay_ <= 0)
+				if (detailHideDelay <= 0)
 				{
 					applyDetailVisible(false);
 					return;
 				}
-				QTimer::singleShot(detailHideDelay_, &detailWatcher_, [this, generation = detailGeneration_]()
+				QTimer::singleShot(detailHideDelay, &detailWatcher, [this, generation = detailGeneration]()
 					{
-						if (generation == detailGeneration_)
+						if (generation == detailGeneration)
 							applyDetailVisible(false);
 					});
 			}, &QFutureWatcherBase::progressRangeChanged);
-		connectTo(detailWatcher_, [this](int v) { showStoredText(detailWatcher_, lastDetailText_, false); applyDetailValue(v); }, &QFutureWatcherBase::progressValueChanged);
+		connectTo(detailWatcher, [this](int v) { showStoredText(detailWatcher, lastDetailText, false); applyDetailValue(v); }, &QFutureWatcherBase::progressValueChanged);
 		
 	}
 
 	void ProgressBase::setCancelEnabled(bool enabled)
 	{
-		applyCancelEnabled(enabled && !canceled_);
+		applyCancelEnabled(enabled && !canceled);
 	}
 
 	void ProgressBase::setFuture(const QFuture<void>& future)
 	{
-		timer_.start();
-		minimum_ = 0;
-		maximum_ = 0;
+		timer.start();
+		minimum = 0;
+		maximum = 0;
 		applyMainRange(0, 0);	// Busy until the worker sets a real range
 		applyTimeRemaining(QCoreApplication::translate("DSS::ProgressBase",
 			"Estimated remaining time: Unknown", "IDS_ESTIMATEDUNKNOWN"));
-		mainWatcher_.setFuture(future);
+		mainWatcher.setFuture(future);
 	}
 
 	void ProgressBase::setDetailFuture(const QFuture<void>& future)
 	{
 		applyDetailVisible(false);
-		detailWatcher_.setFuture(future);
+		detailWatcher.setFuture(future);
 	}
 
 	void ProgressBase::cancel()
 	{
 		markCanceled();
 		// Makes QPromise::isCanceled() true in the worker(s).
-		mainWatcher_.cancel();
-		detailWatcher_.cancel();
+		mainWatcher.cancel();
+		detailWatcher.cancel();
 	}
 
 	void ProgressBase::markCanceled()
 	{
-		canceled_ = true;
+		canceled = true;
 		applyCancelEnabled(false);
 	}
 
@@ -103,11 +103,11 @@ namespace DSS
 			applyDetailText(text);
 	}
 
-	void ProgressBase::mainRange(int minimum, int maximum)
+	void ProgressBase::mainRange(int min, int max)
 	{
-		minimum_ = minimum;
-		maximum_ = maximum;
-		timer_.start();		// A new operation
+		minimum = min;
+		maximum = max;
+		timer.start();		// A new operation
 		applyMainRange(minimum, maximum);
 	}
 
@@ -122,18 +122,18 @@ namespace DSS
 	{
 		const auto tr = [](const char* text, const char* id) { return QCoreApplication::translate("DSS::ProgressBase", text, id); };
 
-		const int completed = value - minimum_;
+		const int completed = value - minimum;
 		// Need some progress, and a real range, to be able to estimate.
-		if (completed <= 0 || maximum_ <= minimum_)
+		if (completed <= 0 || maximum <= minimum)
 		{
 			applyTimeRemaining(tr("Estimated remaining time: Unknown", "IDS_ESTIMATEDUNKNOWN"));
 			return;
 		}
 
-		const int remainingSteps = std::max(maximum_ - value, 0);
+		const int remainingSteps = std::max(maximum - value, 0);
 		// Assume the remaining steps take as long, on average, as those so far.
 		std::uint32_t remaining = static_cast<std::uint32_t>(
-			static_cast<double>(timer_.elapsed()) * remainingSteps / completed / 1000.0);
+			static_cast<double>(timer.elapsed()) * remainingSteps / completed / 1000.0);
 
 		const std::uint32_t hours = remaining / 3600;
 		remaining -= hours * 3600;

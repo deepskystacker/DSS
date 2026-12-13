@@ -103,7 +103,7 @@ namespace DSS
 
 	private:
 		std::unique_ptr<Ui::ProgressDlg> ui;
-		bool subDialogsDisabled_{ false };
+		bool subDialogsDisabled{ false };
 
 		void enableSubDialogs();
 		static void retainHiddenWidgetSize(QWidget& widget);

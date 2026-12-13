@@ -51,62 +51,62 @@ namespace
 
 namespace DSS
 {
-	ProgressLive::Bar::Bar(ProgressLive& owner) :
-		owner_{ owner }
+	ProgressLive::Bar::Bar(ProgressLive& theOwner) :
+		owner{ theOwner }
 	{
 		promise_.start();
 
 		// The watcher is on the GUI thread (the thread of the owner), so these run there.
-		QObject::connect(&watcher_, &QFutureWatcher<void>::progressTextChanged, &owner_,
-			[this](const QString& text)
+		QObject::connect(&watcher, &QFutureWatcher<void>::progressTextChanged, &owner,
+			[this](const QString& txt)
 			{
-				text_ = text;
+				text = txt;
 				DeepSkyStackerLive::instance()->writeToLog(stripString(text));
 			});
-		QObject::connect(&watcher_, &QFutureWatcher<void>::progressValueChanged, &owner_,
+		QObject::connect(&watcher, &QFutureWatcher<void>::progressValueChanged, &owner,
 			[this](int value)
 			{
 				// Without a range there is no bar to show (a maximum of 0 would
 				// make it a busy indicator, and Qt reports the initial state).
-				if (watcher_.progressMaximum() > watcher_.progressMinimum())
-					emit owner_.progress(text_, value, watcher_.progressMaximum());
+				if (watcher.progressMaximum() > watcher.progressMinimum())
+					emit owner.progress(text, value, watcher.progressMaximum());
 			});
-		QObject::connect(&watcher_, &QFutureWatcher<void>::progressRangeChanged, &owner_,
+		QObject::connect(&watcher, &QFutureWatcher<void>::progressRangeChanged, &owner,
 			[this](int minimum, int maximum)
 			{
 				// No range is how an operation says it is over.
 				if (minimum == maximum)
-					emit owner_.endProgress();
+					emit owner.endProgress();
 				else
-					emit owner_.progress(text_, minimum, maximum);
+					emit owner.progress(text, minimum, maximum);
 			});
-		watcher_.setFuture(promise_.future());
+		watcher.setFuture(promise_.future());
 	}
 
 	ProgressLive::Bar::~Bar()
 	{
-		watcher_.disconnect();
+		watcher.disconnect();
 		promise_.finish();
 	}
 
-	void ProgressLive::Bar::begin(const QString& text)
+	void ProgressLive::Bar::begin(const QString& txt)
 	{
-		if (!text.isEmpty())
-			DeepSkyStackerLive::instance()->writeToLog(stripString(text));
-		text_ = text;
-		promise_.setProgressRange(0, 0);
-		promise_.setProgressValueAndText(1, text);
+		if (!txt.isEmpty())
+			DeepSkyStackerLive::instance()->writeToLog(stripString(txt));
+		text = txt;
+		promise.setProgressRange(0, 0);
+		promise.setProgressValueAndText(1, text);
 	}
 
 	void ProgressLive::Bar::end()
 	{
-		promise_.setProgressRange(0, 0);
+		promise.setProgressRange(0, 0);
 	}
 
 	ProgressLive::ProgressLive(QObject* parent) :
 		QObject(parent),
-		registrar_{ *this },
-		stacker_{ *this }
+		registrar{ *this },
+		stacker{ *this }
 	{
 	}
 
