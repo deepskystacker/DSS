@@ -68,6 +68,13 @@ public:
 	double			m_fYComet;
 	CSkyBackground	m_SkyBackground;
 	double quality{ 0.0 };
+	//
+	// The RAW white balance used when the frame was registered ("Camera",
+	// "Daylight" or "None"), empty if not a RAW file or not known.  It changes
+	// the pixel values, so quality is only comparable between frames that used
+	// the same one.
+	//
+	QString whiteBalance;
 protected:
 	double usedDetectionThreshold{ 0.0 };
 

@@ -87,6 +87,7 @@ void CRegisteredFrame::Reset()
 
 	m_fFWHM = 0;
 	quality = 0;
+	whiteBalance.clear();
 	solvedWcs_ = {};
 }
 
@@ -192,6 +193,18 @@ namespace {
 	constexpr char ThresholdParam[] = "ThresholdPercent";
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
+	constexpr char WhiteBalanceParam[] = "WhiteBalance";
+
+	// The RAW white balance setting, in the precedence used by RAWUtils
+	QString rawWhiteBalanceSetting()
+	{
+		const Workspace workspace;
+		if (workspace.value("RawDDP/NoWB", false).toBool())
+			return QStringLiteral("None");
+		if (workspace.value("RawDDP/CameraWB", false).toBool())
+			return QStringLiteral("Camera");
+		return QStringLiteral("Daylight");
+	}
 
 	const QString paramString(std::string_view param, std::string_view part2)
 	{
@@ -230,6 +243,8 @@ bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 	fileOut << "RedYShift = 0.0" << Qt::endl;
 	fileOut << "BlueXShift = 0.0" << Qt::endl;
 	fileOut << "BlueYShift = 0.0" << Qt::endl;
+	if (!whiteBalance.isEmpty())
+		fileOut << WhiteBalanceParam << " = " << whiteBalance << Qt::endl;
 	if (m_bComet)
 		fileOut << QString("Comet = %1, %2").arg(m_fXComet, 0, 'f', 2).arg(m_fYComet, 0, 'f', 2) << Qt::endl;
 	fileOut << QString("SkyBackground = %1").arg(m_SkyBackground.m_fLight, 0, 'f', 4) << Qt::endl;
@@ -282,6 +297,7 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 	};
 
 	solvedWcs_ = {};
+	whiteBalance.clear();
 
 	QFile data(szInfoFileName);
 	if (!data.open(QFile::ReadOnly | QIODeviceBase::Text))
@@ -306,6 +322,9 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 		if (0 == strVariable.compare(QualityParam, Qt::CaseInsensitive))
 			this->quality = strValue.toDouble();
+
+		if (0 == strVariable.compare(WhiteBalanceParam, Qt::CaseInsensitive))
+			whiteBalance = strValue;
 
 		if (0 == strVariable.compare("Comet", Qt::CaseInsensitive))
 		{
@@ -1434,6 +1453,10 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 		m_bApplyMedianFilter = false;
 
 	solvedWcs_ = {};
+
+	BitmapInfo pictureInfo;
+	const bool isRaw = GetPictureInfo(filePath, pictureInfo) && pictureInfo.m_strFileType == "RAW";
+	whiteBalance = isRaw ? rawWhiteBalanceSetting() : QString{};
 
 	const std::shared_ptr<const CGrayBitmap> pGrayBitmap = ComputeLuminanceBitmap(pBitmap);
 

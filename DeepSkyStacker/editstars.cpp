@@ -965,10 +965,12 @@ namespace DSS
 			fs::path file{ fileName.toStdU16String() };
 			file.replace_extension(".info.txt");
 
-			// Editing the stars doesn't change any plate solve of the image
+			// Editing the stars doesn't change any plate solve of the image,
+			// or the white balance it was registered with
 			CRegisteredFrame previous;
 			previous.LoadRegisteringInfo(file);
 			regFrame.solvedWcs_ = previous.solvedWcs_;
+			regFrame.whiteBalance = previous.whiteBalance;
 
 			regFrame.SaveRegisteringInfo(file.generic_wstring().c_str());
 
