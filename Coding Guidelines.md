@@ -9,6 +9,8 @@
 * Hungarian notation is anathema as far as I am concerned.   If you must name class member variables m_variableName then I will accept that practice, though I prefer the use of a trailing underscore for that purpose.  For example:
 
 		std::unique_ptr<QImage> image_;
+		
+however, this should only be done for cases where a member variable name conflicts with a function name, or for public member variables.
 
 * The names of lambdas, functions and variables should be descriptive and use "camel case".  Exceptions are allowed for short lived local variables whose usage and lifetime is clear.
 
