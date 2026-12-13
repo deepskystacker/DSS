@@ -42,7 +42,7 @@ namespace
 	protected:
 		void applyTitleText(const QString& title) override { titles << title; }
 		void applyCancelEnabled(bool) override {}
-		void applyMainRange(int minimum, int maximum) override { ranges << std::pair{ minimum, maximum }; }
+		void applyMainRange(int min, int max) override { ranges << std::pair{ min, max }; }
 		void applyMainValue(int value) override { values << value; }
 		void applyMainText(const QString& text) override { texts << text; }
 		void applyDetailRange(int, int) override {}
@@ -51,10 +51,10 @@ namespace
 		void applyDetailVisible(bool visible) override { detailVisible = visible; }
 		void applyTimeRemaining(const QString&) override {}
 		void applyProcessorsUsed(int) override {}
-		void progressFinished(bool canceled) override
+		void progressFinished(bool cancel) override
 		{
 			finishedCalled = true;
-			finishedCanceled = canceled;
+			finishedCanceled = cancel;
 			loop.quit();
 		}
 	};
@@ -105,6 +105,8 @@ namespace
 
 TEST_CASE("Progress", "[progress]")
 {
+	application();	// Must exist before any QEventLoop or QTimer is used
+
 	SECTION("Each beginMain restarts the bar, with its own range")
 	{
 		Recorder recorder;
@@ -157,12 +159,14 @@ TEST_CASE("Progress", "[progress]")
 	SECTION("Joint progress puts the sub-operation on the first bar")
 	{
 		Recorder recorder;
-		run(recorder, [](DSS::ProgressBars* progress, const std::function<void()>& sync)
+		// Catch2 assertions aren't safe on the worker thread: check afterwards
+		bool subIsMainBar{ false };
+		run(recorder, [&](DSS::ProgressBars* progress, const std::function<void()>& sync)
 			{
 				progress->beginMain("Title", 0, false);
 				progress->setJointProgress(true);
 				QPromise<void>* sub = progress->subBar();
-				REQUIRE(sub == &progress->mainBar());
+				subIsMainBar = sub == &progress->mainBar();
 				sub->setProgressRange(0, 8);
 				sub->setProgressValue(4);
 				sub->setProgressValue(8);
@@ -171,6 +175,7 @@ TEST_CASE("Progress", "[progress]")
 				progress->setJointProgress(false);
 			});
 
+		REQUIRE(subIsMainBar);
 		REQUIRE(recorder.ranges.contains(std::pair{ 0, 8 }));
 		REQUIRE(recorder.values.last() == 8);
 		REQUIRE_FALSE(recorder.detailValues.contains(4));
@@ -240,9 +245,16 @@ TEST_CASE("QPromise progress semantics", "[progress]")
 	QThread::msleep(60); QCoreApplication::processEvents();
 	QCoreApplication::processEvents();
 
-	const auto str = [](const auto& list) { QString r; for (const auto& i : list) { if constexpr (std::is_same_v<std::decay_t<decltype(i)>, std::pair<int, int>>) r += QString("(%1,%2) ").arg(i.first).arg(i.second); else r += QString("%1 ").arg(i); } return r.toStdString(); };
-	WARN("ranges " << str(ranges) << "| values " << str(values) << "| texts " << texts.join(";").toStdString() << "| now " << future.progressValue());
-	// Restarted: 5, 10, then 1, 3 (not dropped as being lower than 10)
+	const QList<std::pair<int, int>> expectedRanges{ { 0, 0 }, { 0, 10 }, { 0, 4 } };
+	REQUIRE(ranges == expectedRanges);
+	// Restarted: 5, 10, then 1, 3 (not dropped as being lower than 10).
+	// The repeated 1 and the backwards 2 are ignored.
+	const QList<int> expectedValues{ 0, 5, 10, 1, 3 };
+	REQUIRE(values == expectedValues);
 	REQUIRE(future.progressValue() == 3);
+	// Text sent with an unchanged value ("zero", "same value, new text")
+	// is dropped, which is why startProgressText() uses minimum + 1.
+	const QStringList expectedTexts{ "first", "second" };
+	REQUIRE(texts == expectedTexts);
 	promise.finish();
 }
