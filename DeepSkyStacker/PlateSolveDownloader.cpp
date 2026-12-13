@@ -197,10 +197,10 @@ namespace
 namespace DSS
 {
 	PlateSolveDownloader::PlateSolveDownloader(const QString& directory,
-		const std::vector<PlateSolveData::Bundle>& bundles, const QString& baseUrl, QObject* parent) :
+		const std::vector<PlateSolveData::Bundle>& theBundles, const QString& baseUrl, QObject* parent) :
 		QThread{ parent },
 		downloadDirectory{ directory },
-		bundles{ bundles },
+		bundles{ theBundles },
 		baseUrl{ baseUrl }
 	{
 	}
