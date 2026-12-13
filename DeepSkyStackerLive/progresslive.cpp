@@ -94,13 +94,13 @@ namespace DSS
 		if (!txt.isEmpty())
 			DeepSkyStackerLive::instance()->writeToLog(stripString(txt));
 		text = txt;
-		promise.setProgressRange(0, 0);
-		promise.setProgressValueAndText(1, text);
+		promise_.setProgressRange(0, 0);
+		promise_.setProgressValueAndText(1, text);
 	}
 
 	void ProgressLive::Bar::end()
 	{
-		promise.setProgressRange(0, 0);
+		promise_.setProgressRange(0, 0);
 	}
 
 	ProgressLive::ProgressLive(QObject* parent) :
