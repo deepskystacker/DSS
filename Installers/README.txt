@@ -1,5 +1,5 @@
-Welcome to DeepSkyStacker 6.3.0
-===============================
+Welcome to DeepSkyStacker 6.3.1 Beta 1
+======================================
 
 Reporting problems:
 
@@ -13,6 +13,11 @@ Known problems:
    then the exposure is set to zero.   This would be a lot of work to fix as it would require us to implement our own
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
+
+Changes for DeepSkyStacker 6.3.1 Beta 1
+=======================================
+
+1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
 
 Changes for DeepSkyStacker 6.3.0
 ================================

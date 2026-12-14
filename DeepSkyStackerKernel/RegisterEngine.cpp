@@ -1137,10 +1137,10 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 }
 
 //
-// Register the picture by plate solving it.  The stars recorded are those that
-// the solver identified in its catalogue, so noise, hot pixels, satellite
-// trails and the like are left out.  Their positions and brightness are as
-// measured in this image.
+// Register the picture by plate solving it.  The stars recorded are the
+// brightest of those that the solver identified in its catalogue, so noise,
+// hot pixels, satellite trails and the like are left out.  Their positions and
+// brightness are as measured in this image.
 //
 // grayImage holds the luminance in the range [0, 65536).  If the image can't
 // be solved no stars are recorded.
@@ -1294,7 +1294,14 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 		stars.insert(std::move(star));
 	}
 
-	m_vStars.assign(stars.cbegin(), stars.cend());
+	//
+	// The solver can identify a very large number of stars, so only keep the
+	// brightest ones, still ordered by position.
+	//
+	m_vStars.resize(std::min(stars.size(), MaxNumberOfConsideredStars));
+	std::ranges::partial_sort_copy(stars, m_vStars, CompareStarLuminancy);
+	std::ranges::sort(m_vStars);
+
 	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
 }
