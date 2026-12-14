@@ -4,7 +4,7 @@
 <context>
     <name>DeepSkyStackerCL</name>
     <message>
-        <location filename="../DeepSkyStackerCL.cpp" line="333"/>
+        <location filename="../DeepSkyStackerCL.cpp" line="317"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Enregistrement de l&apos;image finale dans %1</translation>

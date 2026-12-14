@@ -1,4 +1,39 @@
 #pragma once
+/****************************************************************************
+**
+** Copyright (C) 2026 David C. Partridge
+**
+** BSD License Usage
+** You may use this file under the terms of the BSD license as follows:
+**
+** "Redistribution and use in source and binary forms, with or without
+** modification, are permitted provided that the following conditions are
+** met:
+**   * Redistributions of source code must retain the above copyright
+**     notice, this list of conditions and the following disclaimer.
+**   * Redistributions in binary form must reproduce the above copyright
+**     notice, this list of conditions and the following disclaimer in
+**     the documentation and/or other materials provided with the
+**     distribution.
+**   * Neither the name of DeepSkyStacker nor the names of its
+**     contributors may be used to endorse or promote products derived
+**     from this software without specific prior written permission.
+**
+**
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+** "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+** LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+** A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+** OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+** SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+** LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+** DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+** THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+** (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+**
+**
+****************************************************************************/
 #include "Stars.h"
 #include "SkyBackground.h"
 #include "FrameInfo.h"
@@ -7,9 +42,14 @@
 #include "DSSProgress.h"
 #include "GrayBitmap.h"
 
-namespace DSS { class OldProgressBase; }
 
 /* ------------------------------------------------------------------- */
+
+namespace skyshot::image_io
+{
+	struct GrayImage;
+	struct SourceInfo;
+}
 
 class CRegisteredFrame
 {
@@ -28,6 +68,13 @@ public:
 	double			m_fYComet;
 	CSkyBackground	m_SkyBackground;
 	double quality{ 0.0 };
+	//
+	// The RAW white balance used when the frame was registered ("Camera",
+	// "Daylight" or "None"), empty if not a RAW file or not known.  It changes
+	// the pixel values, so quality is only comparable between frames that used
+	// the same one.
+	//
+	QString whiteBalance;
 protected:
 	double usedDetectionThreshold{ 0.0 };
 
@@ -74,6 +121,13 @@ public:
 		return m_bInfoOk;
 	}
 
+	//
+	// The astrometric solution found by plate solving, if any (ok is false
+	// otherwise).  It is kept in the .info.txt file and, like a WCS read from
+	// the image file, refers to the pixels of the bitmap as DSS loads it.
+	//
+	DSS::WCSInfo solvedWcs_;
+
 	bool	SaveRegisteringInfo(const fs::path& szInfoFileName);
 	bool	LoadRegisteringInfo(const fs::path& szInfoFileName);
 };
@@ -81,6 +135,26 @@ public:
 namespace DSS {
 	size_t registerSubRect(const CGrayBitmap& inputBitmap, const double detectionThreshold, const DSSRect& rc, STARSET& stars,
 		std::pair<double, double>* backgroundLevelCache, const QPointF& comet);
+
+	//
+	// Call at the start of a registration run.  Returns false, having told the
+	// user why, if plate solving is selected but its index files can't be used.
+	//
+	bool preparePlateSolving();
+
+	//
+	// Plate solve a finished (e.g. stacked) image so that the solution can be
+	// saved with it.  luminance(x, y) must return values in the range [0, 256)
+	// and be safe to call from several threads at once.  extraInfo supplies
+	// any header keywords that hint where the telescope was pointing.
+	//
+	// The result refers to the bitmap's own pixel coordinates, and includes
+	// distortion terms if they are needed.  linear.ok is false if the image
+	// couldn't be solved, e.g. because the star index files
+	// haven't been downloaded.
+	//
+	TanSipSolution plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
+		const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress);
 }
 
 /* ------------------------------------------------------------------- */
@@ -101,7 +175,7 @@ public:
 	double m_fAngle;
 
 	bool m_bDisabled;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 	bool m_bRemoveHotPixels;
 
@@ -112,7 +186,7 @@ public:
 	CLightFrameInfo();
 	CLightFrameInfo(const CLightFrameInfo&) = default;
 	explicit CLightFrameInfo(const CFrameInfo& cbi);
-	explicit CLightFrameInfo(DSS::OldProgressBase* const pPrg);
+	explicit CLightFrameInfo(QPromise<void>* const pPrg);
 	virtual ~CLightFrameInfo() override = default;
 
 	CLightFrameInfo& operator=(const CLightFrameInfo&) = default;
@@ -120,15 +194,16 @@ public:
 
 
 	void SetHotPixelRemoval(const bool bHotPixels);
-	void SetProgress(DSS::OldProgressBase* pProgress);
+	void SetProgress(QPromise<void>* pProgress);
 	void SetBitmap(fs::path path);
 
 public:
 	void RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex);
-	void RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, DSS::OldProgressBase* pProgress);
+	void RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress);
 	void SaveRegisteringInfo();
 
 private:
+	void PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
 	bool ReadInfoFileName();
 	double RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
 	double ComputeMedianValue(const CGrayBitmap& Bitmap) const;
@@ -148,12 +223,12 @@ private :
 	bool						m_bSaveCalibratedDebayered;
 
 private :
-	bool SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, DSS::OldProgressBase* pProgress, QString& strCalibratedFile);
+	bool SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile);
 
 public :
 	CRegisterEngine();
 	~CRegisterEngine() = default;
 
 	void OverrideIntermediateFileFormat(INTERMEDIATEFILEFORMAT fmt) { m_IntermediateFileFormat = fmt; }
-	bool RegisterLightFrames(class CAllStackingTasks& tasks, const QString& referenceFrame, bool bForceRegister, DSS::OldProgressBase* pProgress);
+	bool RegisterLightFrames(class CAllStackingTasks& tasks, const QString& referenceFrame, bool bForceRegister, DSS::ProgressBars* pProgress);
 };

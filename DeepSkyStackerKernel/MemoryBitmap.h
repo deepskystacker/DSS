@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 #include "BitmapExtraInfo.h"
 #include "ColorRef.h"
@@ -8,7 +9,6 @@
 class CMultiBitmap;
 class CMedianFilterEngine;
 class CBitmapCharacteristics;
-namespace DSS { class OldProgressBase; }
 
 class CMemoryBitmap
 {
@@ -207,8 +207,8 @@ public:
 	virtual std::unique_ptr<CMemoryBitmap> Clone(bool bEmpty = false) const = 0;
 
 	virtual std::shared_ptr<CMultiBitmap> CreateEmptyMultiBitmap() const = 0;
-	virtual void AverageBitmap(CMemoryBitmap*, DSS::OldProgressBase*) {}
-	virtual void RemoveHotPixels(DSS::OldProgressBase* pProgress = nullptr) = 0;
+	virtual void AverageBitmap(CMemoryBitmap*, QPromise<void>*) {}
+	virtual void RemoveHotPixels(QPromise<void>* pProgress = nullptr) = 0;
 	virtual std::shared_ptr<CMedianFilterEngine> GetMedianFilterEngine() const = 0;
 
 	virtual double GetMaximumValue() const = 0;

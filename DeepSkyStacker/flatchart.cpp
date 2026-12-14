@@ -114,8 +114,8 @@ namespace DSS
 		::LoadPicture(lbmp.filePath, bitmap, nullptr);
 	
 		valueData.reserve(width * height);
-		for (int y = 0; y < height; ++y)
-			for (int x = 0; x < width; ++x)
+		for (int y = 0; y < static_cast<int>(height); ++y)
+			for (int x = 0; x < static_cast<int>(width); ++x)
 			{
 				valueData.push_back(qGray(bitmap.m_Image->pixel(x,y)));
 			}

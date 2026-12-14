@@ -44,7 +44,7 @@
          </size>
         </property>
         <property name="currentIndex">
-         <number>0</number>
+         <number>1</number>
         </property>
         <widget class="QWidget" name="mtfStretchTab">
          <attribute name="title">
@@ -231,7 +231,7 @@ Right-click to change Autostretch parameters</string>
                  <string>Shadow Clipping:</string>
                 </property>
                 <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                 <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                 </property>
                 <property name="indent">
                  <number>10</number>
@@ -303,7 +303,7 @@ Right-click to change Autostretch parameters</string>
                  <string notr="true">&lt;b&gt;0.000%&lt;/b&gt;</string>
                 </property>
                 <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                 <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                 </property>
                 <property name="indent">
                  <number>5</number>
@@ -385,7 +385,7 @@ Right-click to change Autostretch parameters</string>
                  <string notr="true">&lt;b&gt;0.000%&lt;/b&gt;</string>
                 </property>
                 <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                 <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                 </property>
                 <property name="indent">
                  <number>5</number>
@@ -407,7 +407,7 @@ Right-click to change Autostretch parameters</string>
                  <string>Highlight Clipping:</string>
                 </property>
                 <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                 <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                 </property>
                 <property name="indent">
                  <number>10</number>
@@ -573,6 +573,9 @@ Right-click to change Autostretch parameters</string>
               <property name="maximum">
                <double>2000.000000000000000</double>
               </property>
+              <property name="singleStep">
+               <double>1.000000000000000</double>
+              </property>
              </widget>
             </item>
            </layout>
@@ -642,7 +645,7 @@ Right-click to change Autostretch parameters</string>
                <double>0.200000000000000</double>
               </property>
               <property name="singleStep">
-               <double>0.001000000000000</double>
+               <double>0.000100000000000</double>
               </property>
              </widget>
             </item>
@@ -667,6 +670,13 @@ Right-click to change Autostretch parameters</string>
           <item>
            <layout class="QHBoxLayout" name="horizontalLayout_3">
             <item>
+             <widget class="QCheckBox" name="asinhHumanWeighted">
+              <property name="text">
+               <string>Human-weighted luminance</string>
+              </property>
+             </widget>
+            </item>
+            <item>
              <spacer name="horizontalSpacer_3">
               <property name="orientation">
                <enum>Qt::Orientation::Horizontal</enum>
@@ -680,9 +690,12 @@ Right-click to change Autostretch parameters</string>
              </spacer>
             </item>
             <item>
-             <widget class="QCheckBox" name="asinhHumanWeighted">
+             <widget class="QPushButton" name="asinhAutostretchButton">
+              <property name="toolTip">
+               <string>Automatically estimate the black point and beta values from the current image.</string>
+              </property>
               <property name="text">
-               <string>Human-weighted luminance</string>
+               <string>Autostretch</string>
               </property>
              </widget>
             </item>
@@ -1005,7 +1018,7 @@ Right-click to change Autostretch parameters</string>
                <enum>Qt::TextFormat::PlainText</enum>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
              </widget>
             </item>
@@ -1061,7 +1074,7 @@ Right-click to change Autostretch parameters</string>
                <enum>Qt::TextFormat::PlainText</enum>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
              </widget>
             </item>
@@ -1260,19 +1273,6 @@ Right-click to change Autostretch parameters</string>
       <string notr="true"/>
      </property>
     </widget>
-   </item>
-   <item>
-    <spacer name="horizontalSpacer">
-     <property name="orientation">
-      <enum>Qt::Orientation::Horizontal</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>120</width>
-       <height>20</height>
-      </size>
-     </property>
-    </spacer>
    </item>
   </layout>
  </widget>

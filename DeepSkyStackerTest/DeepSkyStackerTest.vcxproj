@@ -38,13 +38,13 @@
     <Import Project="$(QtMsBuild)\qt_defaults.props" />
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
-    <QtInstall>6.10.0_msvc2022_64</QtInstall>
+    <QtInstall>6.12.1_msvc2022_64</QtInstall>
     <QtModules>core;gui</QtModules>
     <QtBuildConfig>debug</QtBuildConfig>
     <QtDeployPluginDir>@(_-->'%(OutDir)')/plugins</QtDeployPluginDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
-    <QtInstall>6.10.0_msvc2022_64</QtInstall>
+    <QtInstall>6.12.1_msvc2022_64</QtInstall>
     <QtModules>core;gui</QtModules>
     <QtBuildConfig>release</QtBuildConfig>
     <QtDeployPluginDir>@(_-->'%(OutDir)')/plugins</QtDeployPluginDir>
@@ -97,19 +97,24 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <PrecompiledHeader>Use</PrecompiledHeader>
-      <AdditionalIncludeDirectories>../zclass;./../DeepSkyStackerKernel</AdditionalIncludeDirectories>
-      <AdditionalOptions>/utf-8 /wd4828 /wd4702 %(AdditionalOptions)</AdditionalOptions>
-      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+      <AdditionalIncludeDirectories>../zclass;./../DeepSkyStackerKernel;C:\Program Files (x86)\Visual Leak Detector\include</AdditionalIncludeDirectories>
+      <AdditionalOptions>/openmp:experimental /utf-8 /wd4828 /wd4702 %(AdditionalOptions)</AdditionalOptions>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>ZClass.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>ZClass.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>../ZClass/x64/debug;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
+    <PostBuildEvent>
+      <Command>if exist "$(SolutionDir)vld.ini" copy /Y "$(SolutionDir)vld.ini" "$(OutDir)"</Command>
+      <Message>Copy vld.ini (VLD settings) to the output directory</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -122,10 +127,10 @@
       <LanguageStandard>stdcpp23</LanguageStandard>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <AdditionalIncludeDirectories>../zclass;./../DeepSkyStackerKernel</AdditionalIncludeDirectories>
-      <OpenMPSupport>true</OpenMPSupport>
-      <AdditionalOptions>/utf-8 /wd4828 /wd4702 %(AdditionalOptions)</AdditionalOptions>
-      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+      <AdditionalOptions>/openmp:experimental /utf-8 /wd4828 /wd4702 %(AdditionalOptions)</AdditionalOptions>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
       <TreatWarningAsError>false</TreatWarningAsError>
       <WholeProgramOptimization>false</WholeProgramOptimization>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -135,7 +140,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>ZClass.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>ZClass.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>../ZClass/x64/release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
     </Link>
@@ -146,12 +151,15 @@
     <ClCompile Include="AvxEntropyTest.cpp" />
     <ClCompile Include="AvxHistogramTest.cpp" />
     <ClCompile Include="AvxStackingTest.cpp" />
+    <ClCompile Include="BilinearParametersTest.cpp" />
     <ClCompile Include="BitMapFillerTest.cpp" />
     <ClCompile Include="catch_amalgamated.cpp" />
     <ClCompile Include="DeepSkyStackerTest.cpp" />
     <ClCompile Include="DssRectTest.cpp" />
+    <ClCompile Include="MatchingStarsTest.cpp" />
     <ClCompile Include="OpenMpTest.cpp" />
     <ClCompile Include="PixelIteratorTest.cpp" />
+    <ClCompile Include="ProgressTest.cpp" />
     <ClCompile Include="QtTests.cpp" />
     <ClCompile Include="RegisterTest.cpp" />
     <ClCompile Include="SkyBackGroupTest.cpp" />
@@ -160,6 +168,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="TimeStampTest.cpp" />
+    <ClCompile Include="WcsInfoTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AvxAccumulateTest.h" />
@@ -178,4 +187,4 @@
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-</Project>
+</Project>

@@ -1,9 +1,9 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "dssrect.h"
 #include "Stars.h"
 #include "Bayer.h"
 
-namespace DSS { class OldProgressBase; }
 
 /* ------------------------------------------------------------------- */
 
@@ -227,14 +227,14 @@ private :
 	void	GetValidNeighbors(int lX, int lY, HOTPIXELVECTOR & vPixels, int lRadius, BAYERCOLOR BayerColor = BAYER_UNKNOWN);
 
 protected :
-	void	ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemoryBitmap * pDark, double & fRatio, DSS::OldProgressBase * pProgress);
+	void	ComputeOptimalDistributionRatio(CMemoryBitmap * pBitmap, CMemoryBitmap * pDark, double & fRatio, QPromise<void>* pProgress);
 
-	void	ComputeDarkFactorFromMedian(CMemoryBitmap * pBitmap, double & fHotDark, double & fAmpGlow, DSS::OldProgressBase * pProgress);
-	void	ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars, double & fRedFactor, double & fGreenFactor, double & fBlueFactor, DSS::OldProgressBase * pProgress);
+	void	ComputeDarkFactorFromMedian(CMemoryBitmap * pBitmap, double & fHotDark, double & fAmpGlow, QPromise<void>* pProgress);
+	void	ComputeDarkFactor(CMemoryBitmap * pBitmap, STARVECTOR * pStars, double & fRedFactor, double & fGreenFactor, double & fBlueFactor, QPromise<void>* pProgress);
 	void	ComputeDarkFactorFromHotPixels(CMemoryBitmap * pBitmap, STARVECTOR * pStars, double & fRedFactor, double & fGreenFactor, double & fBlueFactor);
 	void	RemoveContiguousHotPixels(bool bCFA);
-	void	FindHotPixels(DSS::OldProgressBase* pProgress);
-	void	FindBadVerticalLines(DSS::OldProgressBase* pProgress);
+	void	FindHotPixels(QPromise<void>* pProgress);
+	void	FindBadVerticalLines(QPromise<void>* pProgress);
 
 public :
 	CDarkFrame(std::shared_ptr<CMemoryBitmap> pMaster = std::shared_ptr<CMemoryBitmap>{})
@@ -251,8 +251,8 @@ public :
 		//m_pMasterDark = pMaster; // pMaster.Addref(); m_pMasterDark.m_p->Release(); m_pMasterDark.m_p = pMaster;
 	}
 
-	bool Subtract(std::shared_ptr<CMemoryBitmap> pTarget, DSS::OldProgressBase* pProgress = nullptr);
-	void InterpolateHotPixels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::OldProgressBase* pProgress = nullptr);
+	bool Subtract(std::shared_ptr<CMemoryBitmap> pTarget, QPromise<void>* pProgress = nullptr);
+	void InterpolateHotPixels(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress = nullptr);
 
 	bool IsOk() const
 	{

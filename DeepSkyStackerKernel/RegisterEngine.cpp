@@ -1,3 +1,38 @@
+/****************************************************************************
+**
+** Copyright (C) 2026 David C. Partridge
+**
+** BSD License Usage
+** You may use this file under the terms of the BSD license as follows:
+**
+** "Redistribution and use in source and binary forms, with or without
+** modification, are permitted provided that the following conditions are
+** met:
+**   * Redistributions of source code must retain the above copyright
+**     notice, this list of conditions and the following disclaimer.
+**   * Redistributions in binary form must reproduce the above copyright
+**     notice, this list of conditions and the following disclaimer in
+**     the documentation and/or other materials provided with the
+**     distribution.
+**   * Neither the name of DeepSkyStacker nor the names of its
+**     contributors may be used to endorse or promote products derived
+**     from this software without specific prior written permission.
+**
+**
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+** "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+** LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+** A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+** OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+** SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+** LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+** DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+** THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+** (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+**
+**
+****************************************************************************/
 
 #include "pch.h"
 #include "RegisterEngine.h"
@@ -15,6 +50,17 @@
 #include "MasterFrames.h"
 #include "avx_bitmap_util.h"
 #include "avx_simd_check.h"
+
+#include "PlateSolveDirectory.h"
+#include "BitmapExt.h"
+#include "dssbase.h"
+
+#include <skyshot/hints.hpp>
+#include <skyshot/image_io.hpp>
+#include <skyshot/pipeline.hpp>
+
+#include <bitset>
+#include <numbers>
 
 CRegisteredFrame::CRegisteredFrame()
 {
@@ -41,6 +87,8 @@ void CRegisteredFrame::Reset()
 
 	m_fFWHM = 0;
 	quality = 0;
+	whiteBalance.clear();
+	solvedWcs_ = {};
 }
 
 //
@@ -104,7 +152,7 @@ double CRegisteredFrame::ComputeScore(const STARVECTOR& stars)
 	double sumWeights = 0;
 	double sum = 0;
 	// Sorted indexes -> get CStar -> filter out removed -> take max. 100 -> get circularity.
-	for (int ndx = 0; const double q : indexes | vs::transform(std::bind_front(Projector, std::identity{})) | Filter | vs::take(MaxNumberOfConsideredStars) | vs::transform(&CStar::m_fCircularity))
+	for (size_t ndx = 0; const double q : indexes | vs::transform(std::bind_front(Projector, std::identity{})) | Filter | vs::take(MaxNumberOfConsideredStars) | vs::transform(&CStar::m_fCircularity))
 	{
 		const double w = ndx < weights.size() ? weights[ndx] : (ndx < 40 ? 1.0 : 0.1); // Star 0..26 Gaussian weights, then 1.0, above 40 0.1.
 		sumWeights += w;
@@ -145,11 +193,40 @@ namespace {
 	constexpr char ThresholdParam[] = "ThresholdPercent";
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
+	constexpr char WhiteBalanceParam[] = "WhiteBalance";
+
+	// The RAW white balance setting, in the precedence used by RAWUtils
+	QString rawWhiteBalanceSetting()
+	{
+		const Workspace workspace;
+		if (workspace.value("RawDDP/NoWB", false).toBool())
+			return QStringLiteral("None");
+		if (workspace.value("RawDDP/CameraWB", false).toBool())
+			return QStringLiteral("Camera");
+		return QStringLiteral("Daylight");
+	}
 
 	const QString paramString(std::string_view param, std::string_view part2)
 	{
 		return QString{ param.data() } + QString{ part2.data() };
 	}
+
+	//
+	// The solved WCS is saved one value per line, using the names of the
+	// corresponding FITS keywords.  Note that the values are those of
+	// DSS::WCSInfo, so unlike in a FITS file CRPIXn are 0-based bitmap
+	// coordinates.
+	//
+	constexpr std::array<std::pair<const char*, double DSS::WCSInfo::*>, 8> wcsKeywords{ {
+		{ "CRVAL1", &DSS::WCSInfo::crval1 },
+		{ "CRVAL2", &DSS::WCSInfo::crval2 },
+		{ "CRPIX1", &DSS::WCSInfo::crpix1 },
+		{ "CRPIX2", &DSS::WCSInfo::crpix2 },
+		{ "CD1_1", &DSS::WCSInfo::cd11 },
+		{ "CD1_2", &DSS::WCSInfo::cd12 },
+		{ "CD2_1", &DSS::WCSInfo::cd21 },
+		{ "CD2_2", &DSS::WCSInfo::cd22 }
+	} };
 }
 
 bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
@@ -166,10 +243,17 @@ bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 	fileOut << "RedYShift = 0.0" << Qt::endl;
 	fileOut << "BlueXShift = 0.0" << Qt::endl;
 	fileOut << "BlueYShift = 0.0" << Qt::endl;
+	if (!whiteBalance.isEmpty())
+		fileOut << WhiteBalanceParam << " = " << whiteBalance << Qt::endl;
 	if (m_bComet)
 		fileOut << QString("Comet = %1, %2").arg(m_fXComet, 0, 'f', 2).arg(m_fYComet, 0, 'f', 2) << Qt::endl;
 	fileOut << QString("SkyBackground = %1").arg(m_SkyBackground.m_fLight, 0, 'f', 4) << Qt::endl;
 	fileOut << paramString(ThresholdParam, " = %1").arg(100.0 * this->usedDetectionThreshold, 0, 'f', 3) << Qt::endl;
+	if (solvedWcs_.ok)
+	{
+		for (const auto& [keyword, member] : wcsKeywords)
+			fileOut << keyword << " = " << QString::number(solvedWcs_.*member, 'g', 12) << Qt::endl;
+	}
 	fileOut << "NrStars = " << m_vStars.size() << Qt::endl;
 
 	for (int i = 0; const CStar& star : this->m_vStars)
@@ -212,6 +296,9 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 		return false;
 	};
 
+	solvedWcs_ = {};
+	whiteBalance.clear();
+
 	QFile data(szInfoFileName);
 	if (!data.open(QFile::ReadOnly | QIODeviceBase::Text))
 		return unsuccessfulReturn();
@@ -224,6 +311,9 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 	m_bComet = false;
 
+	DSS::WCSInfo savedWcs;
+	std::bitset<wcsKeywords.size()> wcsFound;
+
 	// Read overall quality
 	while (!bEnd)
 	{
@@ -232,6 +322,9 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 		if (0 == strVariable.compare(QualityParam, Qt::CaseInsensitive))
 			this->quality = strValue.toDouble();
+
+		if (0 == strVariable.compare(WhiteBalanceParam, Qt::CaseInsensitive))
+			whiteBalance = strValue;
 
 		if (0 == strVariable.compare("Comet", Qt::CaseInsensitive))
 		{
@@ -251,6 +344,24 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 			lNrStars = strValue.toInt();
 			bEnd = true;
 		}
+
+		for (size_t i = 0; i < wcsKeywords.size(); ++i)
+		{
+			if (0 == strVariable.compare(QLatin1StringView{ wcsKeywords[i].first }, Qt::CaseInsensitive))
+			{
+				bool valid = false;
+				savedWcs.*(wcsKeywords[i].second) = strValue.toDouble(&valid);
+				wcsFound.set(i, valid);
+			}
+		}
+	}
+
+	// A saved plate solution is only usable if all of its values are there
+	if (wcsFound.all())
+	{
+		savedWcs.matrixSource = DSS::WCSInfo::MatrixSource::CD;
+		savedWcs.ok = true;
+		solvedWcs_ = savedWcs;
 	}
 
 	// Jump to the first [Star#]
@@ -331,7 +442,7 @@ CLightFrameInfo::CLightFrameInfo(const CFrameInfo& cbi) : CFrameInfo{ cbi }, CRe
 	Reset();
 }
 
-CLightFrameInfo::CLightFrameInfo(DSS::OldProgressBase* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
+CLightFrameInfo::CLightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
 {
 	Reset();
 	SetProgress(pPrg);
@@ -340,6 +451,9 @@ CLightFrameInfo::CLightFrameInfo(DSS::OldProgressBase* const pPrg) : CFrameInfo{
 CLightFrameInfo& CLightFrameInfo::operator=(const CFrameInfo& cbi)
 {
 	CFrameInfo::operator=(cbi);
+	// A plate solve of this image supersedes any WCS read from the file
+	if (solvedWcs_.ok)
+		wcsInfo = solvedWcs_;
 	return *this;
 }
 
@@ -366,7 +480,7 @@ void CLightFrameInfo::SetHotPixelRemoval(const bool bHotPixels)
 	m_bRemoveHotPixels = bHotPixels;
 }
 
-void CLightFrameInfo::SetProgress(DSS::OldProgressBase* pProgress)
+void CLightFrameInfo::SetProgress(QPromise<void>* pProgress)
 {
 	m_pProgress = pProgress;
 }
@@ -376,6 +490,40 @@ double CLightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
 	return makeBackgroundCalibrator(BCI_LINEAR, BCM_PERCHANNEL, RBCM_MIDDLE, 256.0).calculateModelParameters(bitmap, false, nullptr) / 256.0;
 }
 
+namespace
+{
+	//
+	// Robust estimate of the pixel noise (sigma) of the bitmap, in the range [0, 1) like the detection threshold.
+	//
+	// We take the median absolute difference of horizontally adjacent pixels (on a subsample of rows and columns).
+	// Differencing neighbours cancels gradients, nebulosity and galaxies, so this measures the pixel-to-pixel noise
+	// rather than the image structure. For Gaussian noise sigma = 1.4826 * MAD, and the difference of two independent
+	// samples has sqrt(2) times the sigma of one sample.
+	//
+	// Returns 0 if the estimate is not possible (tiny image) or the data is so coarsely quantised that the median
+	// difference is 0, in which case the caller falls back to the fixed lowest threshold.
+	//
+	double estimateNoiseSigma(const CGrayBitmap& bitmap)
+	{
+		constexpr size_t RowStep = 8;
+		constexpr size_t ColumnStep = 2;
+		const size_t width = static_cast<size_t>(bitmap.Width());
+		const size_t height = static_cast<size_t>(bitmap.Height());
+		if (width < 2 || height < 1)
+			return 0.0;
+
+		std::vector<float> diffs;
+		diffs.reserve((height / RowStep + 1) * (width / ColumnStep + 1));
+		for (size_t y = 0; y < height; y += RowStep)
+			for (size_t x = 0; x + 1 < width; x += ColumnStep)
+				diffs.push_back(static_cast<float>(std::abs(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y))));
+
+		const auto median = diffs.begin() + diffs.size() / 2;
+		std::ranges::nth_element(diffs, median);
+		return 1.4826 * static_cast<double>(*median) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
+	}
+}
+
 //
 // MT, August 2024
 // New auto-threshold optimisation algorithm optionally available, if user ticked the checkbox in the GUI "Use automatic threshold".
@@ -383,7 +531,8 @@ double CLightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
 // 
 // IF auto-threshold enabled:
 // 'threshold' is used as starting point to iteratively find that threshold, where the number of found stars is >= 'numberOfWantedStars'.
-// The search algorithm is stopped, if EITHER the number of stars >= numberOfWantedStars OR the used threshold <= 0.075% (found out heuristically).
+// The search algorithm is stopped, if EITHER the number of stars >= numberOfWantedStars OR the used threshold has reached the minimum,
+// which is the larger of 0.05% and 3 x the noise sigma of the image (see minimumThreshold below).
 // 
 // If at the end of an iteration, the number of detected stars < numberOfWantedStars, the threshold is updated as follows:
 //   If no stars found yet: return lastThreshold * 0.5;
@@ -418,7 +567,8 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 		const int lNrSubRects = ((Bitmap.Width() - STARMAXSIZE * 2) / SubRectWidth * 2) * ((Bitmap.Height() - STARMAXSIZE * 2) / SubRectHeight * 2);
 		const QString strText(QCoreApplication::translate("RegisterEngine", "Registering %1", "IDS_REGISTERINGNAME").
 			arg(QString::fromStdU16String(filePath.generic_u16string())));
-		m_pProgress->Start2(strText, lNrSubRects * 2); // lNrSubRects * 2 -> assume we will be doing 2 iterations.
+		m_pProgress->setProgressRange(0, lNrSubRects * 2); // lNrSubRects * 2 -> assume we will be doing 2 iterations.
+		startProgressText(m_pProgress, strText);
 	}
 
 	m_vStars.clear();
@@ -435,18 +585,43 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 	const int nrEnabledThreads = Multitask::GetNrProcessors(); // Returns 1 if multithreading disabled by user, otherwise # HW threads.
 	constexpr double LowestPossibleThreshold = 0.00050;
 
+	//
+	// David Partridge, December 2026
+	//
+	// A star whose peak is less than a few sigma above the local background cannot be distinguished from noise.
+	// Lowering the threshold below that point only finds noise speckles, and is very expensive: a large fraction
+	// of all pixels then pass the threshold and are tested as star candidates. On an image that contains no stars
+	// (e.g. clouds) the auto-threshold search would otherwise descend all the way to LowestPossibleThreshold,
+	// taking a very long time and producing many false "stars" which then make Compute Offsets extremely slow.
+	// So the auto-threshold search never goes below NoiseSigmaFactor * sigma of this image.
+	//
+	constexpr double NoiseSigmaFactor = 3.0;
+	const double noiseSigma = estimateNoiseSigma(Bitmap);
+	const double minimumThreshold = std::max(LowestPossibleThreshold, NoiseSigmaFactor * noiseSigma);
+	ZTRACE_RUNTIME("Noise sigma = %f %%; minimum auto-threshold = %f %%.", noiseSigma * 100, minimumThreshold * 100);
+
+	// The starting value may come from a previous (less noisy) light-frame, so it may be below this frame's minimum.
+	if (optimizeThreshold)
+		threshold = std::max(threshold, minimumThreshold);
+
 	int oneMoreIteration = 0; // 0 = continue search; 1 = one more iteration please; 2 = last iteration was already the "one more", so stop now.
 
 	// Lambda for stopping criterion.
-	const auto Stop = [optimizeThreshold, &oneMoreIteration, numberOfWantedStars](const double thres, const size_t nStars) -> bool
+	// thres is the threshold that was used for the iteration just completed, so the search finishes with one pass at
+	// minimumThreshold (NewThreshold() never returns less than that) unless enough stars were found before.
+	// The iteration count is a safety net: because the threshold can no longer fall below minimumThreshold, a "one more
+	// iteration" pass (oneMoreIteration == 1) that finds no stars at the minimum would otherwise repeat forever.
+	constexpr int MaxIterations = 30;
+	auto Stop = [optimizeThreshold, &oneMoreIteration, numberOfWantedStars, minimumThreshold, iteration = 0](const double thres, const size_t nStars) mutable -> bool
 	{
 		return !optimizeThreshold // IF optimizeThreshold == false THEN return always true (=stop after the first iteration).
+			|| (++iteration >= MaxIterations)
 			|| (oneMoreIteration == 2)
-			|| (oneMoreIteration != 1 && (nStars >= numberOfWantedStars || thres <= LowestPossibleThreshold));
+			|| (oneMoreIteration != 1 && (nStars >= numberOfWantedStars || thres <= minimumThreshold));
 	};
 
 	// Lambda for threshold update.
-	auto NewThreshold = [&oneMoreIteration, n1 = size_t{ 0 }, n2 = size_t{ 0 }, previousThreshold = 1.0, numberOfWantedStars, optimizeThreshold](
+	auto NewThreshold = [&oneMoreIteration, n1 = size_t{ 0 }, n2 = size_t{ 0 }, previousThreshold = 1.0, numberOfWantedStars, optimizeThreshold, minimumThreshold](
 		const double lastThreshold, const size_t nStars) mutable -> double
 	{
 		if (!optimizeThreshold) // IF optimizeThreshold == false THEN return last threshold.
@@ -477,7 +652,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 				: std::sqrt((Offset - std::exp(-tau * nAvg)) * (Offset - std::exp(-tau * nDelta)));
 		}
 		previousThreshold = lastThreshold;
-		return lastThreshold * std::clamp(factor, 0.05, 2.0);
+		return std::max(minimumThreshold, lastThreshold * std::clamp(factor, 0.05, 2.0));
 	};
 
 	double usedThreshold = threshold;
@@ -508,7 +683,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 				const QString strText(QCoreApplication::translate("RegisterEngine", "Registering %1 (%2 stars)", "IDS_REGISTERINGNAMEPLUSTARS")
 					.arg(filePath.filename().generic_u8string().c_str())
 					.arg(nStars.load()));
-				m_pProgress->Progress2(strText, nrSubrects.load());
+				m_pProgress->setProgressValueAndText(nrSubrects.load(), strText);
 			}
 		};
 
@@ -600,16 +775,528 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 
 		usedThreshold = threshold;
 		threshold = NewThreshold(threshold, stars1.size());
-	} while (!Stop(threshold, stars1.size())); // loop over thresholds
+	} while (!Stop(usedThreshold, stars1.size())); // loop over thresholds
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 	m_vStars.assign(stars1.cbegin(), stars1.cend());
-	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
 	// We return the threshold of the last iteration. This can be used by the caller as starting value for the next light-frame.
 	return usedThreshold;
+}
+
+
+namespace
+{
+	//
+	// The index files are memory mapped, which is costly enough that they are
+	// opened once and kept for as long as the same directory is in use.
+	//
+	struct PlateSolveIndexes
+	{
+		QString directory;
+		std::shared_ptr<const skyshot::index::Index> main;
+		std::shared_ptr<const skyshot::index::Index> deep;	// Narrow fields
+		std::shared_ptr<const skyshot::index::Index> wide;	// Wide fields
+	};
+
+	// Throws skyshot::Error if the files can't be opened
+	PlateSolveIndexes plateSolveIndexes()
+	{
+		static std::mutex mutex;
+		static PlateSolveIndexes cache;
+
+		const std::scoped_lock lock{ mutex };
+		const QString directory = DSS::PlateSolveDirectory::current();
+		const fs::path path = fs::path{ directory.toStdU16String() } / "index";
+		// Also reopen if a companion has been downloaded since they were opened
+		if (cache.main == nullptr || cache.directory != directory ||
+			(cache.deep == nullptr && skyshot::index::companion_deep_dir(path)) ||
+			(cache.wide == nullptr && skyshot::index::companion_wide_dir(path)))
+		{
+			// As skyshot::Engine::open(), but we need the indexes themselves
+			PlateSolveIndexes indexes;
+			indexes.directory = directory;
+			indexes.main = skyshot::index::Index::open(path);
+			if (const auto deep = skyshot::index::companion_deep_dir(path))
+				indexes.deep = skyshot::index::Index::open(*deep);
+			if (const auto wide = skyshot::index::companion_wide_dir(path))
+				indexes.wide = skyshot::index::Index::open(*wide);
+			cache = std::move(indexes);
+		}
+		return cache;
+	}
+
+	// The last error reported, so that it isn't repeated for every frame
+	std::mutex plateSolveErrorMutex;
+	QString lastPlateSolveError;
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
+	void reportPlateSolveError(const QString& message, const DSSBase::Severity severity)
+	{
+		ZTRACE_RUNTIME("%s", message.toUtf8().constData());
+		{
+			const std::scoped_lock lock{ plateSolveErrorMutex };
+			if (message == lastPlateSolveError)
+				return;
+			lastPlateSolveError = message;
+		}
+		// Not while locked: this may show a message box and wait for the user
+		if (DSSBase::instance() != nullptr)
+			DSSBase::instance()->reportError(message, "", severity);
+	}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+
+	//
+	// Give the solver whatever the file says about where the telescope was
+	// pointing and the image scale.  It uses this to decide where to look
+	// first, but doesn't trust it.
+	//
+	// An existing WCS solution is the best source.  Otherwise the capture
+	// software may have recorded OBJCTRA/OBJCTDEC (or RA/DEC) and the focal
+	// length and pixel size (FOCALLEN, XPIXSZ).
+	//
+	// binning is the number of file pixels along each side of an image pixel.
+	//
+	std::optional<skyshot::SolveHint> plateSolveHint(const BitmapInfo& info, const double binning)
+	{
+		const auto fileWidth = static_cast<uint32_t>(info.m_lWidth);
+		const auto fileHeight = static_cast<uint32_t>(info.m_lHeight);
+
+		std::optional<skyshot::SolveHint> fromWcs;
+		if (info.wcsInfo.ok)
+		{
+			const auto [ra, dec] = info.wcsInfo.pixelToWorld((fileWidth - 1) / 2.0, (fileHeight - 1) / 2.0);
+			fromWcs.emplace();
+			fromWcs->position = skyshot::Vec2{ ra < 0 ? ra + 360.0 : ra, dec };
+			fromWcs->scale_arcsec = info.wcsInfo.pixelScale();
+		}
+
+		// The solver knows how to interpret the header keywords
+		skyshot::FitsHeader header;
+		for (const ExtraInfo& extra : info.m_ExtraInfo.m_vExtras)
+		{
+			QString value = extra.m_strValue.trimmed();
+			if (value.size() >= 2 && value.startsWith(u'\'') && value.endsWith(u'\''))
+				value = value.sliced(1, value.size() - 2).trimmed();
+			header.emplace(extra.m_strName.toStdString(), value.toStdString());
+		}
+
+		auto hint = skyshot::SolveHint::merge(fromWcs, skyshot::hint_from_fits(header, fileWidth, fileHeight));
+		if (hint && hint->scale_arcsec)
+			*hint->scale_arcsec *= binning;
+		return hint;
+	}
+
+	//
+	// Convert the solver's solution to the WCSInfo that DSS uses, which can
+	// only describe a TAN (gnomonic) projection without distortion terms.
+	// The solver's solution may use another projection and model distortion,
+	// so fit a TAN projection to it over a grid of points covering the image.
+	// If that doesn't fit well (e.g. a very wide field) ok is left false, and
+	// stacking will align the frame using its stars instead.
+	//
+	DSS::WCSInfo toWcsInfo(const skyshot::Wcs& solved, const uint32_t width, const uint32_t height, const double binning)
+	{
+		constexpr double MaxRmsPixels = 1.0;
+		constexpr int GridSize = 11;
+		constexpr double degToRad = std::numbers::pi / 180.0;
+
+		const double centreX = (width - 1) / 2.0;
+		const double centreY = (height - 1) / 2.0;
+		const auto centre = solved.pixel_to_sky(centreX, centreY);
+		const double ra0 = centre[0] * degToRad;
+		const double dec0 = centre[1] * degToRad;
+
+		struct Point { double x, y, ra, dec, xi, eta; };
+		std::vector<Point> points;
+		for (int j = 0; j < GridSize; ++j)
+		{
+			for (int i = 0; i < GridSize; ++i)
+			{
+				const double x = i * (width - 1.0) / (GridSize - 1);
+				const double y = j * (height - 1.0) / (GridSize - 1);
+				const auto sky = solved.pixel_to_sky(x, y);
+				const double ra = sky[0] * degToRad;
+				const double dec = sky[1] * degToRad;
+
+				// Project onto the plane tangent to the sky at the centre
+				const double d = std::sin(dec0) * std::sin(dec) + std::cos(dec0) * std::cos(dec) * std::cos(ra - ra0);
+				if (!(d > 0))
+					return {};
+				const double xi = std::cos(dec) * std::sin(ra - ra0) / d / degToRad;
+				const double eta = (std::cos(dec0) * std::sin(dec) - std::sin(dec0) * std::cos(dec) * std::cos(ra - ra0)) / d / degToRad;
+				points.push_back({ x, y, sky[0], sky[1], xi, eta });
+			}
+		}
+
+		//
+		// Least squares fit of xi = a + b.u + c.v (and the same for eta) where
+		// (u, v) is the offset from the centre.  The grid is symmetrical, so
+		// the terms are independent of each other.
+		//
+		double uu = 0, vv = 0, a = 0, b = 0, c = 0, e = 0, f = 0, g = 0;
+		for (const Point& p : points)
+		{
+			const double u = p.x - centreX;
+			const double v = p.y - centreY;
+			uu += u * u;
+			vv += v * v;
+			a += p.xi;
+			b += u * p.xi;
+			c += v * p.xi;
+			e += p.eta;
+			f += u * p.eta;
+			g += v * p.eta;
+		}
+		a /= static_cast<double>(points.size());
+		e /= static_cast<double>(points.size());
+		b /= uu;
+		c /= vv;
+		f /= uu;
+		g /= vv;
+		const double determinant = b * g - c * f;
+		if (!std::isfinite(determinant) || determinant == 0.0)
+			return {};
+
+		DSS::WCSInfo result;
+		result.crval1 = centre[0];
+		result.crval2 = centre[1];
+		result.cd11 = b;
+		result.cd12 = c;
+		result.cd21 = f;
+		result.cd22 = g;
+		// The reference pixel is where xi and eta are zero
+		result.crpix1 = centreX - (g * a - c * e) / determinant;
+		result.crpix2 = centreY - (b * e - f * a) / determinant;
+		result.matrixSource = DSS::WCSInfo::MatrixSource::CD;
+		result.ok = true;
+
+		double sumSquares = 0;
+		for (const Point& p : points)
+		{
+			const auto pixel = result.worldToPixel(p.ra, p.dec);
+			if (!pixel)
+				return {};
+			const auto [x, y] = *pixel;
+			sumSquares += (x - p.x) * (x - p.x) + (y - p.y) * (y - p.y);
+		}
+		const double rms = std::sqrt(sumSquares / static_cast<double>(points.size()));
+		ZTRACE_RUNTIME("TAN projection fitted to plate solve with rms error of %.3f pixels", rms);
+		if (!(rms <= MaxRmsPixels))
+			return {};
+
+		//
+		// WCSInfo describes the pixels of the image file, of which there are
+		// binning along each side of a pixel of the image that was solved.
+		//
+		result.crpix1 = binning * result.crpix1 + (binning - 1) / 2.0;
+		result.crpix2 = binning * result.crpix2 + (binning - 1) / 2.0;
+		result.cd11 /= binning;
+		result.cd12 /= binning;
+		result.cd21 /= binning;
+		result.cd22 /= binning;
+		result.creator = QStringLiteral("DeepSkyStacker");
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wnrvo"
+#endif
+
+		return result;
+
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+
+	}
+}
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
+bool DSS::preparePlateSolving()
+{
+	// This is a new run, so report any problem again
+	{
+		const std::scoped_lock lock{ plateSolveErrorMutex };
+		lastPlateSolveError.clear();
+	}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+
+	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
+		return true;
+
+	try
+	{
+		plateSolveIndexes();
+		return true;
+	}
+	catch (const std::exception& e)
+	{
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine",
+			"Plate solving is selected, but the star index files in %1 can't be used:\n%2\n\n"
+			"Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.")
+			.arg(QDir::toNativeSeparators(DSS::PlateSolveDirectory::current()), QString::fromUtf8(e.what())),
+			DSSBase::Severity::Critical);
+		return false;
+	}
+}
+
+DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, const std::function<double(int, int)>& luminance,
+	const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	// Longer than for a single frame: stacked images can be very large
+	// (drizzle, mosaics) and this is only done once.
+	constexpr double SolveDeadlineMs = 60'000.0;
+
+	if (width <= 0 || height <= 0)
+		return {};
+
+	const QString fileName = QString::fromStdU16String(file.generic_u16string());
+
+	PlateSolveIndexes indexes;
+	try
+	{
+		indexes = plateSolveIndexes();
+	}
+	catch (const std::exception& e)
+	{
+		// Not an error: the user may never have set up plate solving
+		ZTRACE_RUNTIME("Not plate solving %s, the index files can't be used: %s", fileName.toUtf8().constData(), e.what());
+		return {};
+	}
+
+	// The first progress line, as the dialog hides the second if it has no range
+	if (progress != nullptr)
+		progress->setProgressRange(0, 0);
+
+	DSS::TanSipSolution result;
+	try
+	{
+		skyshot::image_io::GrayImage grayImage{ static_cast<uint32_t>(width), static_cast<uint32_t>(height), {}, std::nullopt };
+		skyshot::image_io::SourceInfo sourceInfo{ skyshot::image_io::SourceFormat::Other, 16, 0.0f, std::nullopt };
+		grayImage.pixels.resize(static_cast<size_t>(width) * static_cast<size_t>(height));
+
+		const int nrProcessors = Multitask::GetNrProcessors();
+#pragma omp parallel for default(shared) schedule(static) if(nrProcessors > 1)
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+				grayImage.pixels[static_cast<size_t>(y) * width + x] = static_cast<float>(luminance(x, y) * 256.0);
+		}
+
+		BitmapInfo info;
+		info.m_lWidth = width;
+		info.m_lHeight = height;
+		info.m_ExtraInfo = extraInfo;
+		sourceInfo.hint = plateSolveHint(info, 1.0);
+
+		skyshot::solve::SolveConfig config;
+		config.deadline_ms = SolveDeadlineMs;
+		config.deep_index = indexes.deep;
+		config.wide_index = indexes.wide;
+
+		const auto solved = skyshot::pipeline::solve_gray(*indexes.main, grayImage, sourceInfo, config);
+		const auto& solution = solved.solution;
+		if (solution.status == "solved" && solution.wcs)
+		{
+			ZTRACE_RUNTIME("Plate solved %s: RA=%.6f Dec=%.6f scale=%.3f\"/pixel rotation=%.3f",
+				fileName.toUtf8().constData(), solution.ra, solution.dec, solution.scale_arcsec, solution.rotation_deg);
+			// The solver may use other projections and distortion models
+			result = DSS::fitTanSip(width, height, [&wcs = *solution.wcs](const double x, const double y)
+				{
+					const auto sky = wcs.pixel_to_sky(x, y);
+					return std::make_tuple(sky[0], sky[1]);
+				});
+		}
+		else
+			ZTRACE_RUNTIME("Plate solve of %s was not successful: %s", fileName.toUtf8().constData(), solution.status.c_str());
+	}
+	catch (const std::exception& e)
+	{
+		// The image must still be saved, so only warn
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine", "Plate solving failed: %1")
+			.arg(QString::fromUtf8(e.what())), DSSBase::Severity::Warning);
+	}
+
+	// Replace the plate solving message, the caller is about to save the image
+	if (progress != nullptr)
+		progress->setProgressRange(0, 0);
+
+	return result;
+}
+
+//
+// Register the picture by plate solving it.  The stars recorded are those that
+// the solver identified in its catalogue, so noise, hot pixels, satellite
+// trails and the like are left out.  Their positions and brightness are as
+// measured in this image.
+//
+// grayImage holds the luminance in the range [0, 65536).  If the image can't
+// be solved no stars are recorded.
+//
+void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	// The time allowed to solve one image
+	constexpr double SolveDeadlineMs = 15'000.0;
+
+	m_vStars.clear();
+	this->quality = 0;
+	m_fFWHM = 0;
+	this->usedDetectionThreshold = 0;
+
+	const QString fileName = QString::fromStdU16String(filePath.generic_u16string());
+
+	if (m_pProgress != nullptr)
+		m_pProgress->setProgressRange(0, 0);
+
+	// In super-pixel mode the image is half the size of that in the file
+	BitmapInfo info;
+	const bool haveInfo = GetPictureInfo(filePath, info) && info.m_lWidth > 0 && info.m_lHeight > 0;
+	const double binning = haveInfo && grayImage.width != 0
+		? std::max(1.0, std::round(static_cast<double>(info.m_lWidth) / grayImage.width))
+		: 1.0;
+
+	skyshot::pipeline::PipelineResult result;
+	try
+	{
+		const PlateSolveIndexes indexes = plateSolveIndexes();
+
+		skyshot::solve::SolveConfig config;
+		config.keep_matches = true;			// We want the identified stars
+		config.deadline_ms = SolveDeadlineMs;
+		config.deep_index = indexes.deep;
+		config.wide_index = indexes.wide;
+
+		if (haveInfo)
+			sourceInfo.hint = plateSolveHint(info, binning);
+		if (sourceInfo.hint)
+		{
+			const auto& hint = *sourceInfo.hint;
+			ZTRACE_RUNTIME("Plate solve hint: RA=%.4f Dec=%.4f scale=%.3f\"/pixel (-999 = not known)",
+				hint.position ? (*hint.position)[0] : -999.0, hint.position ? (*hint.position)[1] : -999.0,
+				hint.scale_arcsec.value_or(-999.0));
+		}
+
+		result = skyshot::pipeline::solve_gray(*indexes.main, grayImage, sourceInfo, config);
+	}
+	catch (const std::exception& e)
+	{
+		reportPlateSolveError(QCoreApplication::translate("RegisterEngine", "Plate solving failed: %1")
+			.arg(QString::fromUtf8(e.what())), DSSBase::Severity::Warning);
+	}
+
+
+	const auto& solution = result.solution;
+	if (solution.status != "solved" || !result.stars)
+	{
+		ZTRACE_RUNTIME("Plate solve of %s was not successful: %s", fileName.toUtf8().constData(), solution.status.c_str());
+		return;
+	}
+
+	ZTRACE_RUNTIME("Plate solved %s: RA=%.6f Dec=%.6f scale=%.3f\"/pixel rotation=%.3f matched stars=%zu rms=%.3f",
+		fileName.toUtf8().constData(), solution.ra, solution.dec, solution.scale_arcsec, solution.rotation_deg,
+		solution.matches.size(), solution.rms_px);
+
+	// Record the solution so that stacking can compute offsets from it
+	if (solution.wcs)
+	{
+		solvedWcs_ = toWcsInfo(*solution.wcs, grayImage.width, grayImage.height, binning);
+		if (solvedWcs_.ok)
+			wcsInfo = solvedWcs_;
+	}
+
+	//
+	// A match gives the position of a star and its place in the sky.  The
+	// measurements of its brightness and shape are in the list of detected
+	// stars, so find the detection at that position.
+	//
+	std::vector<const skyshot::Star*> detected;
+	detected.reserve(result.stars->stars.size());
+	for (const auto& star : result.stars->stars)
+		detected.push_back(&star);
+	std::ranges::sort(detected, {}, [](const skyshot::Star* star) { return star->x; });
+
+	const int width = static_cast<int>(grayImage.width);
+	const int height = static_cast<int>(grayImage.height);
+	const double background = m_fBackground;	// [0, 1)
+	STARSET stars;								// Ordered by position, no duplicates
+
+	for (const auto& match : solution.matches)
+	{
+		constexpr double Tolerance = 1.5;		// pixels
+		const skyshot::Star* found = nullptr;
+		double nearest = Tolerance;
+		for (auto it = std::ranges::lower_bound(detected, match.x - Tolerance, {}, [](const skyshot::Star* star) { return star->x; });
+			it != detected.end() && (*it)->x <= match.x + Tolerance; ++it)
+		{
+			const double distance = std::hypot((*it)->x - match.x, (*it)->y - match.y);
+			if (distance <= nearest)
+			{
+				nearest = distance;
+				found = *it;
+			}
+		}
+		if (found == nullptr)
+			continue;
+
+		const int x = std::clamp(static_cast<int>(std::lround(found->x)), 0, width - 1);
+		const int y = std::clamp(static_cast<int>(std::lround(found->y)), 0, height - 1);
+
+		CStar star{ found->x, found->y };
+
+		// As for normal detection: the value of the pixel at the star, [0, 1)
+		star.m_fIntensity = grayImage.pixels[static_cast<size_t>(y) * width + x] / 65536.0;
+
+		// m_fMeanRadius * RadiusFactor is taken to be the FWHM
+		star.m_fMeanRadius = found->fwhm / RadiusFactor;
+
+		//
+		// elongation is the ratio of the major to the minor axis
+		//
+		const double elongation = std::max(1.0, found->elongation);
+		const double semiMajor = star.m_fMeanRadius * std::sqrt(elongation);
+		const double semiMinor = star.m_fMeanRadius / std::sqrt(elongation);
+		star.m_fLargeMajorAxis = star.m_fSmallMajorAxis = semiMajor;
+		star.m_fLargeMinorAxis = star.m_fSmallMinorAxis = semiMinor;
+		star.m_fMajorAxisAngle = found->pa;
+		star.eccentricity = std::sqrt(1.0 - 1.0 / (elongation * elongation));
+
+		//
+		// The same measure as for normal detection: brightness above the
+		// background (on a scale of 256) divided by how far from round it is
+		//
+		star.m_fCircularity = 256.0 * (star.m_fIntensity - background) / (0.1 + (semiMajor - semiMinor));
+		star.m_fPercentage = 1.0;
+
+		const int size = static_cast<int>(std::ceil(2.0 * star.m_fMeanRadius));
+		star.m_rcStar = DSSRect{ std::max(x - size, 0), std::max(y - size, 0),
+			std::min(x + size, width - 1), std::min(y + size, height - 1) };
+
+		// Stars that couldn't be reloaded from the .info.txt file are no use
+		if (!star.IsValid())
+			continue;
+		if (m_bComet && star.IsInRadius(m_fXComet, m_fYComet))
+			continue;
+
+		stars.insert(std::move(star));
+	}
+
+	m_vStars.assign(stars.cbegin(), stars.cend());
+	this->quality = ComputeScore(m_vStars);
+	ComputeFWHM();
 }
 
 
@@ -618,10 +1305,10 @@ class CComputeLuminanceTask
 public:
 	CGrayBitmap* m_pGrayBitmap;
 	const CMemoryBitmap* m_pBitmap;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 
 public:
-	CComputeLuminanceTask(const CMemoryBitmap* pBm, CGrayBitmap* pGb, OldProgressBase* pPrg) :
+	CComputeLuminanceTask(const CMemoryBitmap* pBm, CGrayBitmap* pGb, QPromise<void>* pPrg) :
 		m_pGrayBitmap{ pGb },
 		m_pBitmap{ pBm },
 		m_pProgress{ pPrg }
@@ -648,7 +1335,7 @@ void CComputeLuminanceTask::process()
 	for (int row = 0; row < height; row += lineBlockSize)
 	{
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(progress += nrProcessors * lineBlockSize);
+			m_pProgress->setProgressValue(progress += nrProcessors * lineBlockSize);
 
 		const int endRow = std::min(row + lineBlockSize, height);
 		if (avxLuminance.computeLuminanceBitmap(row, endRow) != 0)
@@ -688,7 +1375,8 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 	{
 		const QString strText(QCoreApplication::translate("RegisterEngine", "Computing luminances %1", "IDS_COMPUTINGLUMINANCE")
 			.arg(QString::fromStdU16String(filePath.generic_u16string())));
-		m_pProgress->Start2(strText, m_lHeight);
+		m_pProgress->setProgressRange(0, m_lHeight);
+		startProgressText(m_pProgress, strText);
 	}
 
 	std::shared_ptr<CGrayBitmap> pGrayBitmap = std::make_shared<CGrayBitmap>();
@@ -697,8 +1385,6 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 
 	CComputeLuminanceTask{ pBitmap, pGrayBitmap.get(), m_pProgress }.process();
 
-	if (m_pProgress != nullptr)
-		m_pProgress->End2();
 
 	if (m_bApplyMedianFilter)
 	{
@@ -740,6 +1426,12 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 // 
 // The auto-threshold algorithm will be used if m_fMinLuminancy == 0 (read from the QSettings, which was set if the user ticked the checkbox in the GUI).
 //
+// David Partridge, December 2026
+// 
+// Add a new setting to the GUI that requests that the image be plate-solved to extract the star positions and magnitudes.
+// 
+// This will be used instead of the original star detection code in RegisterPicture, and will be used to register the image.
+// 
 void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -754,16 +1446,71 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 	// Changed on Oct-28-2025.
 	const size_t numberWantedStars = bitmapIndex <= 0 ? 80 : 65;
 
+	const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
+
+	// The median filter is for star detection, so isn't used when plate solving
+	if (plateSolve)
+		m_bApplyMedianFilter = false;
+
+	solvedWcs_ = {};
+
+	BitmapInfo pictureInfo;
+	const bool isRaw = GetPictureInfo(filePath, pictureInfo) && pictureInfo.m_strFileType == "RAW";
+	whiteBalance = isRaw ? rawWhiteBalanceSetting() : QString{};
+
 	const std::shared_ptr<const CGrayBitmap> pGrayBitmap = ComputeLuminanceBitmap(pBitmap);
+
 	if (static_cast<bool>(pGrayBitmap))
 	{
-		const double usedThres = RegisterPicture(*pGrayBitmap, threshold, numberWantedStars, thresholdOptimization);
-		// Save the optimum threshold in this member-variable, will be written to the .info.txt files.
-		this->usedDetectionThreshold = usedThres;
-		// IF auto-threshold: Take the threshold of the first lightframe (bitmapIndex == 0) as starting value for the following lightframes.
-		previousThreshold = bitmapIndex == 0 ? usedThres : previousThreshold;
-		ZTRACE_RUNTIME("Finished registering file # %d. Final threshold = %f; Found %zu stars; Quality=%f",
-			bitmapIndex, usedThres, m_vStars.size(), this->quality);
+		if (plateSolve)
+		{
+			//
+			// Convert our internal bitmap to a format that can be used by the plate-solve code.
+			//
+			skyshot::image_io::GrayImage grayImage{ static_cast<uint32_t>(pGrayBitmap->Width()), static_cast<uint32_t>(pGrayBitmap->Height()),{ }, std::nullopt };
+			skyshot::image_io::SourceInfo sourceInfo{ skyshot::image_io::SourceFormat::Other, 16, 0.0f, std::nullopt };
+
+			size_t imageSize = static_cast<size_t>(pGrayBitmap->Width()) * static_cast<size_t>(pGrayBitmap->Height());
+			grayImage.pixels.resize(imageSize);
+			auto multiplier = pGrayBitmap->GetMultiplier();
+			for (size_t i = 0; i < imageSize; ++i)
+			{
+				grayImage.pixels[i] = static_cast<float>(pGrayBitmap->m_vPixels[i]*multiplier);
+			}
+
+			ZTRACE_RUNTIME("Registering file # %d with plate-solve", bitmapIndex);
+
+			m_fBackground = ComputeMedianValue(*pGrayBitmap);
+			m_SkyBackground.m_fLight = m_fBackground;
+
+			PlateSolvePicture(grayImage, sourceInfo);
+
+			//
+			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value
+			// (0.01) to indicate that the registration was unsuccessful.
+			//
+			if (0.0 == quality) quality = 0.01f;
+
+			ZTRACE_RUNTIME("Finished registering file # %d. Found %zu stars; Quality=%f",
+				bitmapIndex, m_vStars.size(), this->quality);
+		}
+		else
+		{
+			const double usedThres = RegisterPicture(*pGrayBitmap, threshold, numberWantedStars, thresholdOptimization);
+			// Save the optimum threshold in this member-variable, will be written to the .info.txt files.
+			this->usedDetectionThreshold = usedThres;
+			// IF auto-threshold: Take the threshold of the first lightframe (bitmapIndex == 0) as starting value for the following lightframes.
+			previousThreshold = bitmapIndex == 0 ? usedThres : previousThreshold;
+
+			//
+			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value
+			// (0.01) to indicate that the registration was unsuccessful.
+			//
+			if (0.0 == quality) quality = 0.01f;
+
+			ZTRACE_RUNTIME("Finished registering file # %d. Final threshold = %f; Found %zu stars; Quality=%f",
+				bitmapIndex, usedThres, m_vStars.size(), this->quality);
+		}
 	}
 }
 
@@ -865,7 +1612,7 @@ bool CLightFrameInfo::ComputeStarShifts(CMemoryBitmap* pBitmap, CStar& star, dou
 // Public function to run a test registering of a light-frame using the path to the file.
 // Used in: RegisterSettings::on_computeDetectedStars_clicked().
 //
-void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, OldProgressBase* pProgress)
+void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	Reset();
@@ -896,14 +1643,12 @@ void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminan
 			.arg(QString::fromStdU16String(filePath.generic_u16string()));
 
 		if (m_pProgress != nullptr)
-			m_pProgress->Start2(strText, 0);
+			m_pProgress->setProgressRange(0, 0);
 
 		std::shared_ptr<CMemoryBitmap> pBitmap;
 		std::shared_ptr<QImage> pQImage;
 		bLoaded = ::FetchPicture(filePath, pBitmap, m_pProgress, pQImage);
 
-		if (m_pProgress != nullptr)
-			m_pProgress->End2();
 
 		if (bLoaded)
 		{
@@ -966,7 +1711,10 @@ void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminan
 
 bool CLightFrameInfo::ReadInfoFileName()
 {
-	return LoadRegisteringInfo(infoFile);
+	const bool result = LoadRegisteringInfo(infoFile);
+	if (solvedWcs_.ok)
+		wcsInfo = solvedWcs_;
+	return result;
 };
 
 /* ------------------------------------------------------------------- */
@@ -1003,7 +1751,7 @@ CRegisterEngine::CRegisterEngine()
 	m_bSaveCalibratedDebayered = CAllStackingTasks::GetSaveCalibratedDebayered();
 }
 
-bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase* pProgress, QString& strCalibratedFile)
+bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile)
 {
 	bool bResult = false;
 
@@ -1047,7 +1795,7 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 		if (pProgress)
 		{
 			const QString strText(QCoreApplication::translate("RegisterEngine", "Saving Calibrated image in %1", "IDS_SAVINGCALIBRATED").arg(strCalibratedFile));
-			pProgress->Start2(strText, 0);
+			pProgress->setProgressRange(0, 0);
 		}
 
 		const QString description("Calibrated light frame");
@@ -1059,8 +1807,6 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 		if (CFATransform == CFAT_SUPERPIXEL)
 			pCFABitmapInfo->UseSuperPixels(true);
 
-		if (pProgress)
-			pProgress->End2();
 	}
 
 	return bResult;
@@ -1070,13 +1816,13 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 // Register all light-frames of all the stacking tasks. 
 // Will call lfInfo->RegisterPicture(pBitmap.get(), successfulRegisteredPictures++); for all light-frames.
 //
-bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QString& referenceFrame, bool bForce, OldProgressBase* pProgress)
+bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QString& referenceFrame, bool bForce, DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	using ReadReturnType = std::tuple<std::shared_ptr<CMemoryBitmap>, bool, std::unique_ptr<CLightFrameInfo>, std::unique_ptr<BitmapInfo>>;
 	using FutureType = std::future<ReadReturnType>;
 
-	const auto ReadTask = [bForce](const FRAMEINFOVECTOR::const_pointer pBitmap, OldProgressBase* pTaskProgress) -> ReadReturnType
+	const auto ReadTask = [bForce](const FRAMEINFOVECTOR::const_pointer pBitmap, QPromise<void>* pTaskProgress) -> ReadReturnType
 	{
 		if (pBitmap == nullptr)
 			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
@@ -1096,6 +1842,27 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		return std::make_tuple(std::move(outputBitmap), success, std::move(lfInfo), std::move(bmpInfo));
 	};
 
+	//
+	// If plate solving is going to be needed, find out now whether it can be
+	// done, rather than registering every frame with no stars.  Nothing is
+	// checked if all the frames are already registered, so that they can still
+	// be stacked.
+	//
+	const bool needsRegistering = std::ranges::any_of(tasks.m_vStacks, [bForce](const auto& stack)
+	{
+		return stack.m_pLightTask != nullptr &&
+			std::ranges::any_of(stack.m_pLightTask->m_vBitmaps, [bForce](const CFrameInfo& frame)
+			{
+				if (bForce)
+					return true;
+				CLightFrameInfo info;
+				info.SetBitmap(frame.filePath);
+				return !info.IsRegistered();
+			});
+	});
+	if (needsRegistering && !DSS::preparePlateSolving())
+		return false;
+
 	int nrTotalImages = 0;
 	for (auto it = std::cbegin(tasks.m_vStacks); it != std::cend(tasks.m_vStacks); ++it)
 	{
@@ -1104,14 +1871,14 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 
 	const QString strText = QCoreApplication::translate("RegisterEngine", "Registering pictures", "IDS_REGISTERING");
 	if (pProgress != nullptr)
-		pProgress->Start1(strText, nrTotalImages, true);
+		pProgress->beginMain(strText, nrTotalImages, true);
 
 	if (!tasks.DoAllPreTasks(pProgress))
 		return false;
 
 	// Do it again in case pretasks change the progress.
 	if (pProgress != nullptr)
-		pProgress->Start1(strText, nrTotalImages, true);
+		pProgress->beginMain(strText, nrTotalImages, true);
 	//
 	// This lambda does the actual registering of the light frame.
 	//
@@ -1121,7 +1888,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (pProgress != nullptr)
 		{
 			const QString strText1 = QCoreApplication::translate("RegisterEngine", "Registering %1 of %2", "IDS_REGISTERINGPICTURE").arg(fileNumber).arg(nrTotalImages);
-			pProgress->Progress1(strText1, successfulRegisteredPictures);
+			pProgress->setMainProgress(successfulRegisteredPictures, strText1);
 		}
 
 		auto&& [pBitmap, success, lfInfo, bmpInfo] = std::move(data);
@@ -1134,18 +1901,8 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			return true; // Has already been registered.
 
 		ZTRACE_RUNTIME("Register %s file # %d: %s", isReferenceFrame ? "REFERENCE" : "", successfulRegisteredPictures, lfInfo->filePath.generic_u8string().c_str());
-		if (pProgress != nullptr)
-		{
-			QString strDescription;
-			bmpInfo->GetDescription(strDescription);
-			const bool isRGB = bmpInfo->m_lNrChannels == 3;
-			const char* info = isRGB ? "Loading %1 bit/ch %2 light frame\n%3" : "Loading %1 bits gray %2 light frame\n%3";
-			pProgress->Start2(QCoreApplication::translate("RegisterEngine", info, isRGB ? "IDS_LOADRGBLIGHT" : "IDS_LOADGRAYLIGHT")
-				.arg(bmpInfo->m_lBitsPerChannel).arg(strDescription).arg(lfInfo->filePath.c_str()), 0);
-		}
-
 		// Apply offset, dark and flat to lightframe
-		masterFrames.ApplyAllMasters(pBitmap, nullptr, pProgress);
+		masterFrames.ApplyAllMasters(pBitmap, nullptr, subBar(pProgress));
 
 		//
 		// Apply image scaling here.
@@ -1197,11 +1954,11 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (m_bSaveCalibrated &&
 			(stackingInfo.m_pDarkTask != nullptr || stackingInfo.m_pDarkFlatTask != nullptr || stackingInfo.m_pFlatTask != nullptr || stackingInfo.m_pOffsetTask != nullptr))
 		{
-			SaveCalibratedLightFrame(*lfInfo, pBitmap, pProgress, strCalibratedFile);
+			SaveCalibratedLightFrame(*lfInfo, pBitmap, subBar(pProgress), strCalibratedFile);
 		}
 
 		// Then register the light frame
-		lfInfo->SetProgress(pProgress);
+		lfInfo->SetProgress(subBar(pProgress));
 		lfInfo->RegisterPicture(pBitmap.get(), successfulRegisteredPictures++);
 		lfInfo->SaveRegisteringInfo();
 
@@ -1211,8 +1968,6 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			lfInfo->CRegisteredFrame::SaveRegisteringInfo(file.replace_extension(".info.txt"));
 		}
 
-		if (pProgress != nullptr)
-			pProgress->End2();
 
 		return true;
 	};
@@ -1230,8 +1985,8 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			if (referenceFrame.compare(frame.filePath.generic_u16string()) == 0)
 			{
 				CMasterFrames masterFrames;
-				masterFrames.LoadMasters(*it, pProgress);
-				DoRegister(ReadTask(&frame, pProgress), masterFrames, *it, 0, true); // true = this is the reference frame.
+				masterFrames.LoadMasters(*it, subBar(pProgress));
+				DoRegister(ReadTask(&frame, subBar(pProgress)), masterFrames, *it, 0, true); // true = this is the reference frame.
 				bResult = false;
 				break;
 			}
@@ -1245,10 +2000,10 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			continue;
 
 		CMasterFrames MasterFrames;
-		MasterFrames.LoadMasters(*it, pProgress);
+		MasterFrames.LoadMasters(*it, subBar(pProgress));
 
 		FRAMEINFOVECTOR::const_pointer pData = it->m_pLightTask->m_vBitmaps.data(); // m_vBitmaps is not empty!
-		FutureType future = std::async(std::launch::deferred, ReadTask, pData, pProgress);
+		FutureType future = std::async(std::launch::deferred, ReadTask, pData, subBar(pProgress));
 
 		int numberOfRegisteredLightframes = 0;
 		for (size_t j = 0; j < it->m_pLightTask->m_vBitmaps.size() && bResult; ++j)
@@ -1263,7 +2018,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 				++numberSeenFiles;
 			}
 
-			bResult = !pProgress->IsCanceled();
+			bResult = !pProgress->isCanceled();
 		}
 
 		//

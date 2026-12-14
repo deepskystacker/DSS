@@ -676,8 +676,12 @@ void DeepSkyStackerLive::writeToLog(const QString& message, bool addTS, bool bol
 
 /* ------------------------------------------------------------------- */
 
-void DeepSkyStackerLive::startMonitoring()
+bool DeepSkyStackerLive::startMonitoring()
 {
+	// Don't start if plate solving is selected but can't be done
+	if (!DSS::preparePlateSolving())
+		return false;
+
 	QSettings settings;
 	settings.beginGroup("DeepSkyStackerLive");
 
@@ -707,6 +711,7 @@ void DeepSkyStackerLive::startMonitoring()
 		true, true, false, Qt::green);
 
 	fileRegistrar->enableRegistration();
+	return true;
 }
 
 /* ------------------------------------------------------------------- */
@@ -874,6 +879,9 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 		if (startDir.isEmpty())
 			startDir = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).first();
 
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		QString dir = QFileDialog::getExistingDirectory(this,
 			tr("Select the folder to be monitored", "IDS_SELECTMONITOREDFOLDER"),
 			startDir,
@@ -886,6 +894,7 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 			| QFileDialog::DontUseNativeDialog
 #endif // Q_OS_LINUX
 			);
+		VLDGlobalEnable();
 
 		if (!dir.isEmpty())
 		{
@@ -968,10 +977,8 @@ void DeepSkyStackerLive::monitorPressed([[maybe_unused]] bool checked)
 	ZFUNCTRACE_RUNTIME();
 	if (checked )
 	{
-		if (checkRestartMonitor())
-		{
-			startMonitoring();
-		}
+		if (checkRestartMonitor() && !startMonitoring())
+			actionMonitor->setChecked(false);
 	}
 	else
 	{
@@ -1017,9 +1024,10 @@ void DeepSkyStackerLive::stackPressed(bool checked)
 			{
 				if (checkRestartMonitor())
 				{
-					actionMonitor->setChecked(true);
-					startMonitoring();
-					startStacker = true;
+					startStacker = startMonitoring();
+					actionMonitor->setChecked(startStacker);
+					if (!startStacker)
+						actionStack->setChecked(false);
 				}
 			}
 		}
@@ -1597,7 +1605,14 @@ int main(int argc, char* argv[])
 	setDssExceptionHandling();
 #endif
 
+	//
+	// The Qt Windows platform plugin's call to RoGetActivationFactory makes
+	// the Windows COM catalog (clbcatq.dll) allocate a couple of blocks it
+	// never frees, so VLD reports them as leaks.  Not ours to fix.
+	//
+	VLDDisable();		// Known leaks from QApplication
 	QApplication app(argc, argv);
+	VLDEnable();
 
 	//
 	// Set up organisation etc. for QSettings usage

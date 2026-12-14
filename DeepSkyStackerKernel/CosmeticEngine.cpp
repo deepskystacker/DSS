@@ -17,7 +17,7 @@ private:
 	std::shared_ptr<CMemoryBitmap> m_pBitmap;
 	std::shared_ptr<CMemoryBitmap> m_pMedian;
 	std::shared_ptr<CMemoryBitmap> m_pDelta;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	CCosmeticStats m_Stats;
 	double m_fThreshold;
 	bool m_bHot;
@@ -72,7 +72,7 @@ private:
 	}
 
 public:
-	CDetectCosmeticTask(std::shared_ptr<CMemoryBitmap> pB, std::shared_ptr<CMemoryBitmap> pM, std::shared_ptr<CMemoryBitmap> pD, bool bHot, double fThr, OldProgressBase* pPr) :
+	CDetectCosmeticTask(std::shared_ptr<CMemoryBitmap> pB, std::shared_ptr<CMemoryBitmap> pM, std::shared_ptr<CMemoryBitmap> pD, bool bHot, double fThr, QPromise<void>* pPr) :
 		m_pBitmap{ pB },
 		m_pMedian{ pM },
 		m_pDelta{ pD },
@@ -124,7 +124,7 @@ void CDetectCosmeticTask::doProcess()
 	for (int row = 0; row < height; ++row)
 	{
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(progress += nrProcessors);
+			m_pProgress->setProgressValue(progress += nrProcessors);
 
 		const auto countColdHotPixels = [&](const int acol, const int arow, const bool ischanged) -> void
 		{
@@ -176,7 +176,7 @@ private:
 	std::shared_ptr<CMemoryBitmap> m_pOutBitmap;
 	std::shared_ptr<CMemoryBitmap> m_pOrgBitmap;
 	std::shared_ptr<CMemoryBitmap> m_pDelta;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	CPostCalibrationSettings m_pcs;
 	int m_lWidth;
 	int m_lHeight;
@@ -230,7 +230,7 @@ private:
 	}
 
 public:
-    CCleanCosmeticTask(std::shared_ptr<CMemoryBitmap> pOut, std::shared_ptr<CMemoryBitmap> pOrg, std::shared_ptr<CMemoryBitmap> pD, const CPostCalibrationSettings& pcs, OldProgressBase* pPr) :
+    CCleanCosmeticTask(std::shared_ptr<CMemoryBitmap> pOut, std::shared_ptr<CMemoryBitmap> pOrg, std::shared_ptr<CMemoryBitmap> pD, const CPostCalibrationSettings& pcs, QPromise<void>* pPr) :
 		m_pOutBitmap{ pOut },
 		m_pOrgBitmap{ pOrg },
 		m_pDelta{ pD },
@@ -266,7 +266,7 @@ void CCleanCosmeticTask::process()
 	for (int row = 0; row < m_lHeight; ++row)
 	{
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(progress += nrProcessors);
+			m_pProgress->setProgressValue(progress += nrProcessors);
 
 		for (int col = 0; col < m_lWidth; ++col)
 		{
@@ -483,7 +483,7 @@ void CCleanCosmeticTask::ComputeGaussian(int x, int y, int lFilterSize, double& 
 }
 
 
-std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, OldProgressBase* const pProgress)
+std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, QPromise<void>* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -504,13 +504,16 @@ std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBit
 				if (pProgress != nullptr)
 				{
 					const QString strText(QString("%1 - %2").arg(strCorrection, QCoreApplication::translate("CosmeticEngine", "Creating Median Filtered Image", "IDS_CREATINGMEDIANIMAGE")));
-					pProgress->Start2(strText, 0);
+					pProgress->setProgressRange(0, 0);
 				}
 
 				pMedian = GetFilteredImage(pBitmap.get(), pcs.m_lHotFilter, pProgress);
 
 				if (pProgress != nullptr)
-					pProgress->Start2(strCorrection, lHeight);
+				{
+					pProgress->setProgressRange(0, lHeight);
+					startProgressText(pProgress, strCorrection);
+				}
 
 				CDetectCosmeticTask CosmeticTask{ pBitmap, pMedian, pDelta, true, pcs.m_fHotDetection / 100.0, pProgress };
 				CosmeticTask.SetInitDelta(true);
@@ -518,8 +521,6 @@ std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBit
 
 				CosmeticTask.FillStats(Stats);
 
-				if (pProgress != nullptr)
-					pProgress->End2();
 
 				if (pcs.m_lColdFilter != pcs.m_lHotFilter)
 					pMedian.reset();
@@ -533,13 +534,16 @@ std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBit
 					if (pProgress != nullptr)
 					{
 						const QString strText(QString("%1 - %2").arg(strCorrection, QCoreApplication::translate("CosmeticEngine", "Creating Median Filtered Image", "IDS_CREATINGMEDIANIMAGE")));
-						pProgress->Start2(strText, 0);
+						pProgress->setProgressRange(0, 0);
 					}
 					pMedian = GetFilteredImage(pBitmap.get(), pcs.m_lColdFilter, pProgress);
 				}
 
 				if (pProgress != nullptr)
-					pProgress->Start2(strCorrection, lHeight);
+				{
+					pProgress->setProgressRange(0, lHeight);
+					startProgressText(pProgress, strCorrection);
+				}
 
 				CDetectCosmeticTask CosmeticTask{ pBitmap, pMedian, pDelta, false, pcs.m_fColdDetection / 100.0, pProgress };
 				CosmeticTask.SetInitDelta(!pcs.m_bHot);
@@ -547,20 +551,16 @@ std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBit
 
 				CosmeticTask.FillStats(Stats);
 
-				if (pProgress != nullptr)
-					pProgress->End2();
 			}
 
 			if (Stats.m_lNrDetectedColdPixels || Stats.m_lNrDetectedHotPixels)
 			{
 				// Now fix it - Use pDelta to retrieve the pixels that need to be fixed
 				if (pProgress != nullptr)
-					pProgress->Start2(lHeight);
+					pProgress->setProgressRange(0, lHeight);
 
 				CCleanCosmeticTask{ pBitmap, pBitmap->Clone(), pDelta, pcs, pProgress }.process();
 
-				if (pProgress != nullptr)
-					pProgress->End2();
 			}
 
 			if (pcs.m_bSaveDeltaImage)
@@ -571,7 +571,7 @@ std::shared_ptr<CMemoryBitmap> ApplyCosmetic(std::shared_ptr<CMemoryBitmap> pBit
 }
 
 
-void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, CCosmeticStats& cs, OldProgressBase* const pProgress)
+void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibrationSettings& pcs, CCosmeticStats& cs, QPromise<void>* const pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -589,20 +589,21 @@ void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibra
 				if (pProgress != nullptr)
 				{
 					const QString strText(QString("%1 - %2").arg(strCorrection, QCoreApplication::translate("CosmeticEngine", "Creating Median Filtered Image", "IDS_CREATINGMEDIANIMAGE")));
-					pProgress->Start2(strText, 0);
+					pProgress->setProgressRange(0, 0);
 				}
 
 				pMedian = GetFilteredImage(pBitmap.get(), pcs.m_lHotFilter, pProgress);
 
 				if (pProgress != nullptr)
-					pProgress->Start2(strCorrection, lHeight);
+				{
+					pProgress->setProgressRange(0, lHeight);
+					startProgressText(pProgress, strCorrection);
+				}
 
 				CDetectCosmeticTask CosmeticTask{ pBitmap, pMedian, nullptr, true, pcs.m_fHotDetection / 100.0, pProgress };
 				CosmeticTask.SetSimulate(true);
 				CosmeticTask.process();
 
-				if (pProgress != nullptr)
-					pProgress->End2();
 
 				if (pcs.m_lColdFilter != pcs.m_lHotFilter)
 					pMedian.reset();
@@ -618,20 +619,21 @@ void SimulateCosmetic(std::shared_ptr<CMemoryBitmap> pBitmap, const CPostCalibra
 					if (pProgress != nullptr)
 					{
 						const QString strText(QString("%1 - %2").arg(strCorrection, QCoreApplication::translate("CosmeticEngine", "Creating Median Filtered Image", "IDS_CREATINGMEDIANIMAGE")));
-						pProgress->Start2(strText, 0);
+						pProgress->setProgressRange(0, 0);
 					}
 					pMedian = GetFilteredImage(pBitmap.get(), pcs.m_lColdFilter, pProgress);
 				}
 
 				if (pProgress != nullptr)
-					pProgress->Start2(strCorrection, lHeight);
+				{
+					pProgress->setProgressRange(0, lHeight);
+					startProgressText(pProgress, strCorrection);
+				}
 
 				CDetectCosmeticTask CosmeticTask{ pBitmap, pMedian, nullptr, false, pcs.m_fColdDetection / 100.0, pProgress };
 				CosmeticTask.SetSimulate(true);
 				CosmeticTask.process();
 
-				if (pProgress != nullptr)
-					pProgress->End2();
 
 				CosmeticTask.FillStats(cs);
 			}

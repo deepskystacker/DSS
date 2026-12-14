@@ -1,11 +1,11 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 class CMemoryBitmap;
 
 /* ------------------------------------------------------------------- */
 namespace DSS
 {
-	class OldProgressBase;
 	
 	typedef enum tagSTARMASKSTYLE
 	{
@@ -240,7 +240,7 @@ namespace DSS
 			m_bRemoveHotPixels = bHotPixels;
 		}
 
-		//	bool CreateStarMask(CMemoryBitmap* pBitmap, CMemoryBitmap ** ppBitmap, OldProgressBase * pProgress = nullptr);
-		std::shared_ptr<CMemoryBitmap> createStarMask(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress = nullptr);
+		//	bool CreateStarMask(CMemoryBitmap* pBitmap, CMemoryBitmap ** ppBitmap, QPromise<void>* pProgress = nullptr);
+		std::shared_ptr<CMemoryBitmap> createStarMask(CMemoryBitmap* pBitmap, QPromise<void>* pProgress = nullptr);
 	};
 }

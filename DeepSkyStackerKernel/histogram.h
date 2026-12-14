@@ -117,10 +117,10 @@ namespace DSS
 
 		void	AddValues(const Histogram& Histogram)
 		{
-			for (int i = 0; i < Histogram.values.size(); i++)
+			for (size_t i = 0; i < Histogram.values.size(); i++)
 			{
 				if (Histogram.values[i])
-					AddValue(i * step, Histogram.values[i]);
+					AddValue(step * static_cast<double>(i), Histogram.values[i]);
 			};
 		}
 

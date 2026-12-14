@@ -467,7 +467,7 @@ namespace DSS
 	{
 		ZFUNCTRACE_RUNTIME();
 
-		size_t index = ui->DSLRs->currentIndex();
+		int index = ui->DSLRs->currentIndex();
 		if (-1 != index)
 		{
 			CFATYPE type = static_cast<CFATYPE>(ui->DSLRs->currentData().toUInt());

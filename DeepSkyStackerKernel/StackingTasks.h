@@ -5,13 +5,12 @@
 #include "dssrect.h"
 #include "TaskInfo.h"
 
-namespace DSS { class OldProgressBase; }
 
 class CMemoryBitmap;
 class CFrameInfo;
 /* ------------------------------------------------------------------- */
 
-bool LoadFrame(const fs::path filePath, PICTURETYPE PictureType, DSS::OldProgressBase * pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
+bool LoadFrame(const fs::path filePath, PICTURETYPE PictureType, QPromise<void>* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 bool AreExposureEquals(double fExposure1, double fExposure2);
 
 /* ------------------------------------------------------------------- */
@@ -131,7 +130,7 @@ public:
 
 /* ------------------------------------------------------------------- */
 class CTaskInfo;
-bool GetTaskResult(const CTaskInfo* pTaskInfo, DSS::OldProgressBase* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
+bool GetTaskResult(const CTaskInfo* pTaskInfo, QPromise<void>* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 void ClearTaskCache();
 
 /* ------------------------------------------------------------------- */
@@ -146,6 +145,11 @@ public :
 	CTaskInfo *			m_pFlatTask;
 	CTaskInfo *			m_pLightTask;
 	CTaskInfo *			m_pDarkFlatTask;
+	// Bias applied to the flat and dark flat masters.  Flats, dark flats and
+	// their bias frames are assumed to share one ISO/gain, which may differ
+	// from the lights; m_pOffsetTask (matched to the lights) serves lights
+	// and darks.
+	CTaskInfo *			m_pFlatOffsetTask;
 
 private :
 	void	CopyFrom(const CStackingInfo & si)
@@ -155,10 +159,11 @@ private :
 		m_pFlatTask		= si.m_pFlatTask;
 		m_pLightTask	= si.m_pLightTask;
 		m_pDarkFlatTask = si.m_pDarkFlatTask;
+		m_pFlatOffsetTask = si.m_pFlatOffsetTask;
 	}
 
 private :
-	bool	CheckForExistingOffset(fs::path& strMasterFile);
+	bool	CheckForExistingOffset(CTaskInfo* pOffsetTask, fs::path& strMasterFile);
 	bool	CheckForExistingDark(fs::path& strMasterFile);
 	bool	CheckForExistingDarkFlat(fs::path& strMasterFile);
 	bool	CheckForExistingFlat(fs::path& strMasterFile);
@@ -171,6 +176,7 @@ public :
 		m_pFlatTask		= nullptr;
 		m_pLightTask	= nullptr;
 		m_pDarkFlatTask	= nullptr;
+		m_pFlatOffsetTask = nullptr;
 	}
 
 	CStackingInfo(const CStackingInfo & si)
@@ -188,10 +194,12 @@ public :
 		return (*this);
 	}
 
-	bool	DoOffsetTask(DSS::OldProgressBase* const pProgress);
-	bool	DoDarkTask(DSS::OldProgressBase* const pProgress);
-	bool	DoFlatTask(DSS::OldProgressBase* const pProgress);
-	bool	DoDarkFlatTask(DSS::OldProgressBase* const pProgress);
+	// Builds (or finds) the master for the given offset task, which is either
+	// m_pOffsetTask (lights, darks) or m_pFlatOffsetTask (flats, dark flats).
+	bool	DoOffsetTask(CTaskInfo* pOffsetTask, DSS::ProgressBars* const pProgress);
+	bool	DoDarkTask(DSS::ProgressBars* const pProgress);
+	bool	DoFlatTask(DSS::ProgressBars* const pProgress);
+	bool	DoDarkFlatTask(DSS::ProgressBars* const pProgress);
 };
 
 /* ------------------------------------------------------------------- */
@@ -353,11 +361,11 @@ public:
 
 	STACKINGMODE getStackingMode() const;
 
-	bool DoOffsetTasks(DSS::OldProgressBase* pProgress);
-	bool DoDarkTasks(DSS::OldProgressBase* pProgress);
-	bool DoFlatTasks(DSS::OldProgressBase* pProgress);
-	bool DoDarkFlatTasks(DSS::OldProgressBase* pProgress);
-	bool DoAllPreTasks(DSS::OldProgressBase* pProgress);
+	bool DoOffsetTasks(DSS::ProgressBars* pProgress);
+	bool DoDarkTasks(DSS::ProgressBars* pProgress);
+	bool DoFlatTasks(DSS::ProgressBars* pProgress);
+	bool DoDarkFlatTasks(DSS::ProgressBars* pProgress);
+	bool DoAllPreTasks(DSS::ProgressBars* pProgress);
 
 	std::uintmax_t computeNecessaryDiskSpace(const DSSRect& rcOutput);
 	std::uintmax_t computeNecessaryDiskSpace();

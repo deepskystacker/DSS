@@ -71,14 +71,7 @@ namespace DSS
 		size_t registeredImageCount();
 
 		void addFile(std::shared_ptr<CLightFrameInfo>& lfi);
-		inline void enableStacking(bool enable = true)
-		{
-			stackingEnabled = enable;
-			if (enable && !pending.empty())
-			{
-				condvar.wakeOne();
-			}
-		}
+		void enableStacking(bool enable = true);
 
 	public slots:
 		void dropPendingImages();
@@ -87,6 +80,7 @@ namespace DSS
 
 	private:
 		std::atomic_bool stackingEnabled;
+		std::atomic_bool closing{ false };
 		ProgressLive* pProgress;
 		LiveSettings* liveSettings;
 		QWaitCondition condvar;
@@ -97,7 +91,7 @@ namespace DSS
 		CRunningStackingEngine stackingEngine;
 		std::uint32_t unsavedImageCount;
 
-		void stackNextImage();
+		bool stackNextImage();
 		bool isImageStackable(const fs::path& file, double fdX, double fdY, double fAngle, QString& error);
 		bool imageWarning(const fs::path& file, double fdX, double fdY, double fAngle, QString& warning);
 		void emitStackedImage(const fs::path& file);

@@ -41,6 +41,9 @@
     <ClInclude Include="..\DeepSkyStackerKernel\dssbase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="progressconsole.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\DeepSkyStacker\res\ImageList_GrayScale.bmp">
@@ -292,9 +295,6 @@
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="DeepSkyStackerCL.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="progressconsole.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>

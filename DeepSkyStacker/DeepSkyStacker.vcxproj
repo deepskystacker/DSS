@@ -41,7 +41,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <Import Project="$(QtMsBuild)\qt_defaults.props" Condition="Exists('$(QtMsBuild)\qt_defaults.props')" />
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <QtInstall>6.10.0_msvc2022_64</QtInstall>
+    <QtInstall>6.12.1_msvc2022_64</QtInstall>
     <QtModules>core;gui;gui-private;widgets;network;charts;concurrent;printsupport</QtModules>
     <QtRunLUpdateOnBuild>true</QtRunLUpdateOnBuild>
     <QtLUpdateOptions>-no-obsolete</QtLUpdateOptions>
@@ -50,7 +50,7 @@
     <QtDeployPluginDir>@(_-->'%(OutDir)')/plugins</QtDeployPluginDir>
   </PropertyGroup>
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <QtInstall>6.10.0_msvc2022_64</QtInstall>
+    <QtInstall>6.12.1_msvc2022_64</QtInstall>
     <QtModules>core;gui;gui-private;widgets;network;charts;concurrent;printsupport</QtModules>
     <QtRunLUpdateOnBuild>true</QtRunLUpdateOnBuild>
     <QtLUpdateOptions>-no-obsolete</QtLUpdateOptions>
@@ -255,7 +255,8 @@ $(QtToolsPath)\windeployqt $(TargetPath)</Command>
     </Manifest>
     <CustomBuildStep />
     <PostBuildEvent>
-      <Command>call $(QtToolsPath)\qtenv2.bat
+      <Command>if exist "$(SolutionDir)vld.ini" copy /Y "$(SolutionDir)vld.ini" "$(OutDir)"
+call $(QtToolsPath)\qtenv2.bat
 call "$(VCInstallDir)Auxiliary\Build\vcvars64.bat"
 $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     </PostBuildEvent>
@@ -320,7 +321,6 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <ClCompile Include="picturelist.cpp" />
     <ClCompile Include="processingcontrols.cpp" />
     <ClCompile Include="ProcessingDlg.cpp" />
-    <ClCompile Include="oldprogressdlg.cpp" />
     <ClCompile Include="progressdlg.cpp" />
     <ClCompile Include="QualityChart.cpp" />
     <ClCompile Include="RenameGroup.cpp" />
@@ -345,6 +345,22 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="RawDDPSettings.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PlateSolveData.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloadDlg.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloader.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PlateSolveElevation.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
     </ClCompile>
@@ -427,7 +443,10 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtMoc Include="processingcontrols.h" />
     <QtMoc Include="MtfAutostretchSettings.h" />
     <QtMoc Include="RawDDPSettings.h" />
-    <QtMoc Include="oldprogressdlg.h" />
+    <ClInclude Include="PlateSolveData.h" />
+    <ClInclude Include="PlateSolveElevation.h" />
+    <QtMoc Include="PlateSolveDownloadDlg.h" />
+    <QtMoc Include="PlateSolveDownloader.h" />
     <QtMoc Include="RecommendedSettings.h" />
     <QtMoc Include="RegisterSettings.h" />
     <QtMoc Include="RenameGroup.h" />
@@ -578,11 +597,11 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtUic Include="ui\PostCalibration.ui" />
     <QtUic Include="ui\ProcessingControls.ui" />
     <QtUic Include="ui\ProcessingDlg.ui" />
-    <QtUic Include="ui\OldProgressDlg.ui" />
     <QtUic Include="ui\ProgressDlg.ui" />
     <QtUic Include="ui\QualityChart.ui" />
     <QtUic Include="ui\MtfAutostretchSettings.ui" />
     <QtUic Include="ui\RawDDPSettings.ui" />
+    <QtUic Include="ui\PlateSolveDownloadDlg.ui" />
     <QtUic Include="ui\RecommendedSettings.ui" />
     <QtUic Include="ui\RegisterSettings.ui" />
     <QtUic Include="ui\RenameGroup.ui" />

@@ -60,19 +60,14 @@ namespace DSS
 	FileRegistrar::~FileRegistrar()
 	{
 		ZFUNCTRACE_RUNTIME();
-		closing = true;
 		{
 			QMutexLocker lock(&mutex);
 
-			// Clear the work queue
-			if (!pending.empty())
-				pending.clear();
-
-			// Add a null entry to the work queue to show we're done
-			// and wake up the run() mf
-			ZTRACE_RUNTIME("Adding null entry to work queue to terminate run()");
-			pending.emplace_back(fs::path());
-			condvar.wakeOne();
+			// Set the flag under the mutex that run() waits on, so the wakeup
+			// cannot be lost if run() is busy registering an image.
+			pending.clear();
+			closing = true;
+			condvar.wakeAll();
 		}
 		
 		//
@@ -107,15 +102,16 @@ namespace DSS
 				//
 				// Wait for registration to be be enabled, and if enabled, for work to arrive
 				//
-				if (!registrationEnabled || pending.empty())
+				// A loop is required: wakeups can be spurious, and dropPendingImages()
+				// can empty the queue while we wait.
+				while (!closing && (!registrationEnabled || pending.empty()))
 					condvar.wait(&mutex);
 
-				//
-				// Something to do?
-				//
-				file = pending.front(); pending.pop_front();
+				if (closing)
+					break;
 
-				if (file.empty()) break;
+				file = pending.front();
+				pending.pop_front();
 			}
 
 			registerImage(file);
@@ -156,12 +152,12 @@ namespace DSS
 			else
 				strText = tr("Loading %1 bits gray %2 light frame\n%3", "IDS_LOADGRAYLIGHT").arg(bmpInfo.m_lBitsPerChannel).arg(strDescription).arg(name);
 
-			pProgress->Start2(strText, 0);
+			pProgress->registrarBar().begin(strText);
 			CAllDepthBitmap				adb;
 			adb.SetDontUseAHD(true);
 
-			result = LoadPicture(file, adb, pProgress);
-			pProgress->End2();
+			result = LoadPicture(file, adb, pProgress->registrarBar().promise());
+			pProgress->registrarBar().end();
 
 			if (result)
 			{
@@ -175,7 +171,7 @@ namespace DSS
 				// Now register the image
 
 				lfi->SetBitmap(file);
-				lfi->SetProgress(pProgress);
+				lfi->SetProgress(pProgress->registrarBar().promise());
 				lfi->RegisterPicture(adb.m_pBitmap.get(), -1);
 				lfi->SaveRegisteringInfo();
 				lfi->m_lBitsPerChannel = bmpInfo.m_lBitsPerChannel;

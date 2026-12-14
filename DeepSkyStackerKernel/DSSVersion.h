@@ -1,16 +1,16 @@
 #pragma once
 
-//#define DSSBETA
+// #define DSSBETA
 
 #ifdef DSSBETA
-#define DSSBETARELEASE 4
-constexpr int DSSBETAEXPIREYEAR = 2026;
-constexpr int DSSBETAEXPIREMONTH = 9;
+#define DSSBETARELEASE 2
+constexpr int DSSBETAEXPIREYEAR = 2027;
+constexpr int DSSBETAEXPIREMONTH = 03;
 #endif
 
 #define DSSVER_MAJOR			6
-#define DSSVER_MINOR			2
-#define DSSVER_SUB				2
+#define DSSVER_MINOR			3
+#define DSSVER_SUB				0
 
 #ifdef DSSBETA
 #define DSSVER_BUILD			DSSBETARELEASE

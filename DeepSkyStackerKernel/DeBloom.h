@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "GrayBitmap.h"
 
 /* ------------------------------------------------------------------- */
@@ -155,7 +156,6 @@ public:
 };
 
 /* ------------------------------------------------------------------- */
-namespace DSS { class OldProgressBase; }
 class CMemoryBitmap;
 class CDeBloom
 {
@@ -165,7 +165,7 @@ private:
 	int m_lWidth;
 	int m_lHeight;
 	std::shared_ptr<C8BitGrayBitmap> m_pMask;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	double m_fBackground;
 
 	bool	IsLeftEdge(CMemoryBitmap const* pBitmap, int x, int y) const;
@@ -202,6 +202,6 @@ public:
 
 	virtual ~CDeBloom() {}
 
-	void CreateBloomMask(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
-	void DeBloomImage(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
+	void CreateBloomMask(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
+	void DeBloomImage(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
 };

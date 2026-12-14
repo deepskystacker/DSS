@@ -132,6 +132,9 @@ namespace DSS
 
 	void OutputTab::on_outputFolder_pressed()
 	{
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		QString dir = QFileDialog::getExistingDirectory(this, tr("Select Output Folder", "IDS_SELECTOUTPUTFOLDER"),
 			QStandardPaths::standardLocations(QStandardPaths::HomeLocation).first(),
 			QFileDialog::ShowDirsOnly
@@ -143,6 +146,7 @@ namespace DSS
 			| QFileDialog::DontUseNativeDialog
 #endif // Q_OS_LINUX
 			);	// Always use non-native dialog for consistency
+		VLDGlobalEnable();
 
 		if (dir.length() > 0)
 		{

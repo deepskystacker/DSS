@@ -373,6 +373,9 @@ namespace DSS
 
 	void SettingsTab::setStackedOutputFolder([[maybe_unused]] const QString& link)
 	{
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		QString dir = QFileDialog::getExistingDirectory(this,
 			tr("Select Stacked Image Output Folder", "IDS_SELECTSTACKEDFOLDER"),
 			QStandardPaths::standardLocations(QStandardPaths::HomeLocation).first(),
@@ -385,6 +388,7 @@ namespace DSS
 			| QFileDialog::DontUseNativeDialog
 #endif // Q_OS_LINUX
 		);
+		VLDGlobalEnable();
 
 		if (!dir.isEmpty())
 		{

@@ -2,6 +2,7 @@
 #include "catch_amalgamated.hpp"
 
 #include "RegisterEngine.h"
+#include <QTemporaryDir>
 
 
 TEST_CASE("Register engine", "[Register][RegisterSubrect]")
@@ -379,4 +380,28 @@ TEST_CASE("Register engine", "[Register][RegisterSubrect]")
 		REQUIRE(star1.m_rcStar.top == star2.m_rcStar.top);
 		REQUIRE(star1.m_rcStar.bottom == star2.m_rcStar.bottom);
 	}
+}
+
+TEST_CASE("White balance is kept in the info file", "[Register][InfoFile]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path file = fs::path{ directory.path().toStdU16String() } / "frame.info.txt";
+
+	const auto saveAndReload = [&file](const QString& whiteBalance)
+	{
+		CRegisteredFrame frame;
+		frame.whiteBalance = whiteBalance;
+		REQUIRE(frame.SaveRegisteringInfo(file));
+
+		CRegisteredFrame loaded;
+		loaded.whiteBalance = "stale";
+		REQUIRE(loaded.LoadRegisteringInfo(file));
+		return loaded.whiteBalance;
+	};
+
+	REQUIRE(saveAndReload("Camera") == "Camera");
+	REQUIRE(saveAndReload("Daylight") == "Daylight");
+	// Not a RAW file: nothing is written, so nothing is read back
+	REQUIRE(saveAndReload(QString{}).isEmpty());
 }

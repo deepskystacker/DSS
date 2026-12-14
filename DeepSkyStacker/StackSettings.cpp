@@ -197,6 +197,9 @@ namespace DSS
 
 	void StackSettings::on_chooseFolder_clicked(bool)
 	{
+		// There are known memory leaks in the Windows file dialog, many of them
+		// on the shell's own threads, so disable VLD for all threads
+		VLDGlobalDisable();
 		QString dir =
 			QFileDialog::getExistingDirectory(this, tr("Select Temporary Files Folder", "IDS_RECAP_SELECTTEMPFOLDER"),
 				ui->tempFilesFolder->text(),
@@ -209,6 +212,7 @@ namespace DSS
 				| QFileDialog::DontUseNativeDialog
 #endif // Q_OS_LINUX
 				);
+		VLDGlobalEnable();
 
 		if (dir.length() > 0)
 		{

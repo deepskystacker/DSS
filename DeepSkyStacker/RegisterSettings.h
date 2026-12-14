@@ -84,13 +84,13 @@ namespace DSS
 		void reject() override;
 
 		void forceRegister_stateChanged(int);
+		void plateSolve_stateChanged(int);
 		void hotPixels_stateChanged(int);
 		void stackAfter_clicked();
 		void percentStack_editingFinished();
 
 		void recommendedSettings_clicked();
 		void stackingSettings_clicked();
-
 
 		void luminanceThreshold_valueChanged(int);
 		void autoThreshold_changed(const int);
@@ -102,6 +102,9 @@ namespace DSS
 	    std::unique_ptr<Workspace> workspace;
 
 		void connectSignalsToSlots();
+		void updateDetectionControls();
+		bool plateSolveDataAvailable();
+		void checkPlateSolveData();
 
 		bool					initialised;
 		bool					forceRegister;

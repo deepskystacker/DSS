@@ -5,8 +5,27 @@
 #include <format>
 
 #if !defined(Q_OS_MAC)
+namespace
+{
+	//
+	// utc_clock needs the leap second table, so its first use makes the MSVC
+	// STL load the entire time zone database (std::chrono::get_tzdb()).  The
+	// STL deliberately never frees that process-lifetime singleton, so VLD
+	// reports ~1000 bogus leaks (zone name strings, the leap second vector).
+	// Load it up front with VLD disabled so those allocations aren't tracked.
+	//
+	void preloadTzdb()
+	{
+		VLDDisable();
+		static_cast<void>(std::chrono::get_tzdb());
+		VLDEnable();
+	}
+}
+
 TEST_CASE("Chrono", "[Chrono]")
 {
+	preloadTzdb();
+
 	SECTION("TimeStamp")
 	{
 		constexpr char const expected[] = "2024-11-13 13:42:07.615";  // hh:mm:ss.mmm

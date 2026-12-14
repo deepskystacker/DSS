@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 #include "RegisterEngine.h"
 #include "PixelTransform.h"
@@ -105,7 +106,7 @@ class CStackingEngine final
 private:
 	LIGHTFRAMEINFOVECTOR bitmapsToStack;
 	CLightFramesStackingInfo m_StackingInfo;
-	DSS::OldProgressBase* m_pProgress;
+	DSS::ProgressBars* m_pProgress;
 	fs::path referenceFrame;
 	int m_lNrCurrentStackable;
 	std::atomic<int> m_lNrStackable;
@@ -238,8 +239,8 @@ public:
 		m_fKeptPercentage = fPercent;
 	}
 
-	void ComputeOffsets(CAllStackingTasks& tasks, DSS::OldProgressBase* pProgress);
-	bool StackLightFrames(CAllStackingTasks& tasks, DSS::OldProgressBase* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
+	void ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress);
+	bool StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 
 	LIGHTFRAMEINFOVECTOR& LightFrames()
 	{

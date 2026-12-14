@@ -68,12 +68,12 @@ namespace DSS
 		size_t result = 0;
 
 		// Iterate over all groups.
-		for (int i = 0; i != imageGroups.size(); ++i)
+		for (size_t i = 0; i != imageGroups.size(); ++i)
 		{
 			// If the group number passed in was -1 then want to count the number of
 			// checked images of the relevant type in ALL groups.  Otherwise only
 			// count checked images for the passed group number.
-			if (-1 == id || id == i)
+			if (-1 == id || static_cast<size_t>(id) == i)
 			{
 				for (auto it = imageGroups[i].pictures->cbegin(); it != imageGroups[i].pictures->cend(); ++it)
 				{
@@ -132,12 +132,6 @@ namespace DSS
 				++row;
 			}
 		}
-		//
-		// Tell the table view which columns have been impacted
-		//
-		imageGroups[index].pictures->emitChanged(0, imageGroups[index].pictures->rowCount(),
-			static_cast<int>(Column::dX),
-			static_cast<int>(Column::Angle));
 	}
 
 	void FrameList::clearOffset(fs::path file)
@@ -441,9 +435,9 @@ namespace DSS
 						// Zero index groupId must be same as count of groups when adding
 						// a group
 						//
-						if (groupId == imageGroups.size())
+						if (static_cast<size_t>(groupId) == imageGroups.size())
 							addGroup();
-						ZASSERTSTATE(groupId < (1 + imageGroups.size()));
+						ZASSERTSTATE(static_cast<size_t>(groupId) < (1 + imageGroups.size()));
 
 						setGroup(groupId);	// Select the group in question
 						if (!strGroupName.isEmpty())
@@ -707,11 +701,15 @@ namespace DSS
 			{
 				file.m_bChecked = checkState;
 			}
-			group.pictures->dataChanged(
-				group.pictures->createIndex(0, 0),
-				group.pictures->createIndex(group.pictures->rowCount(), 0), 
-				QList<int>{ Qt::CheckStateRole }
-			);
+			// The range is inclusive, and there's nothing to report if empty
+			if (const int rows = group.pictures->rowCount(); rows > 0)
+			{
+				group.pictures->dataChanged(
+					group.pictures->createIndex(0, 0),
+					group.pictures->createIndex(rows - 1, 0),
+					QList<int>{ Qt::CheckStateRole }
+				);
+			}
 			group.setDirty();
 		}
 	}
@@ -958,7 +956,7 @@ namespace DSS
 	// Change the name of the specified group
 	void FrameList::setGroupName(int id, const QString& name)
 	{
-		ZASSERTSTATE(id == -1 || id < imageGroups.size()); // MT, April 2024: Note: Be very careful with signed/unsigned comparisons! -1 < imageGroups.size() IS FALSE!
+		ZASSERTSTATE(id == -1 || static_cast<size_t>(id) < imageGroups.size()); // MT, April 2024: Note: Be very careful with signed/unsigned comparisons! -1 < imageGroups.size() IS FALSE!
 		if (-1 == id)
 			id = index;	// set to current group
 
@@ -985,9 +983,9 @@ namespace DSS
 
 	size_t FrameList::groupSize(const int id) const
 	{
-		ZASSERTSTATE(id < imageGroups.size());
+		ZASSERTSTATE(static_cast<size_t>(id) < imageGroups.size());
 		ZASSERTSTATE(id >= 0);
-		return imageGroups[id].size();
+		return imageGroups[static_cast<size_t>(id)].size();
 	}
 
 	bool FrameList::isLightFrame(const fs::path& name) const

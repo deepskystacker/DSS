@@ -335,7 +335,7 @@ bool CTIFFReader::Open()
 				{
 					ZTRACE_RUNTIME("TIFFTAG_CFAPATTERN read OK");
 					count = unionLong.Short1;
-					ZASSERT(count == patternSize && count <= sizeof(cfaDimPat.cfa));
+					ZASSERT(count == patternSize && count <= static_cast<int>(sizeof(cfaDimPat.cfa)));
 					memcpy(&cfaDimPat.cfa, pVoidArray, count);
 					decodeCfaDimPat(patternSize, "TIFFTAG_CFAPATTERN");
 				}
@@ -482,7 +482,7 @@ bool CTIFFReader::Read()
 	tmsize_t		scanLineSize;
 
 	if (m_pProgress)
-		m_pProgress->Start2(h);
+		m_pProgress->setProgressRange(0, h);
 
 	scanLineSize = TIFFScanlineSize(m_tiff);
 	ZTRACE_RUNTIME("TIFF Scan Line Size %zu", scanLineSize);
@@ -513,7 +513,7 @@ bool CTIFFReader::Read()
 		}
 		curr += count; // Increment current buffer pointer
 		if (m_pProgress != nullptr)
-			m_pProgress->Progress2((this->h / 2 * i) / stripCount);
+			m_pProgress->setProgressValue((this->h / 2 * i) / stripCount);
 	}
 
 	std::uint8_t* byteBuff = buffer.get();
@@ -523,22 +523,25 @@ bool CTIFFReader::Read()
 
 	std::atomic_bool stop { false };
 
+	//
+	// Lambda to normalize the data values to the range [0, 255] for floating point images.
+	//
 	const auto normalizeFloatValue = [sampleMin = this->samplemin, sampleMax = this->samplemax](const float value) -> double
 	{
-		constexpr double scaleFactor = (1.0 + std::numeric_limits<std::uint16_t>::max()) / 256.0;
+		constexpr double scaleFactor = 255.0;
 		const double normalizationFactor = scaleFactor / (sampleMax - sampleMin);
 		return (static_cast<double>(value) - sampleMin) * normalizationFactor;
 	};
 
-	const auto loopOverPixels = [height = this->h, width = this->w, progress = this->m_pProgress](const int row, std::predicate<int> auto const& function) -> void
+	const auto loopOverPixels = [height = this->h, width = this->w, progress = this->m_pProgress](const uint32_t row, std::predicate<int> auto const& function) -> void
 	{
-		for (int col = 0; col < width; ++col)
+		for (uint32_t col = 0; col < width; ++col)
 		{
 			if (!function(col))
 				return;
 		}
 		if (progress != nullptr && omp_get_thread_num() == 0)
-			progress->Progress2((height + row) / 2);
+			progress->setProgressValue(static_cast<int>(height + row) / 2);
 
 	};
 
@@ -548,7 +551,7 @@ bool CTIFFReader::Read()
 
 		if (spp == 1)
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1) // GetNrProcessors() returns 1, if user selected single-thread.
-			for (int y = 0; y < this->h; ++y)
+			for (int y = 0; y < static_cast<int>(this->h); ++y)
 			{
 				if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
 				loopOverPixels(y, [&](const int x) -> bool
@@ -567,10 +570,10 @@ bool CTIFFReader::Read()
 			}
 		else
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-			for (int y = 0; y < this->h; ++y)
+			for (int y = 0; y < static_cast<int>(this->h); ++y)
 			{
 				if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-				loopOverPixels(y, [&](const int x) -> bool
+				loopOverPixels(y, [&](const uint32_t x) -> bool
 				{
 					//
 					// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -596,10 +599,10 @@ bool CTIFFReader::Read()
 			case 8:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -619,10 +622,10 @@ bool CTIFFReader::Read()
 			case 16:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -641,10 +644,10 @@ bool CTIFFReader::Read()
 			case 32:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -669,10 +672,10 @@ bool CTIFFReader::Read()
 			case 8:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -694,10 +697,10 @@ bool CTIFFReader::Read()
 			case 16:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -719,10 +722,10 @@ bool CTIFFReader::Read()
 			case 32:
 				{
 #pragma omp parallel for default(shared) schedule(dynamic, 50) shared(stop) if(Multitask::GetNrProcessors() > 1)
-					for (int y = 0; y < this->h; ++y)
+					for (int y = 0; y < static_cast<int>(this->h); ++y)
 					{
 						if (stop.load()) continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-						loopOverPixels(y, [&](const int x) -> bool
+						loopOverPixels(y, [&](const uint32_t x) -> bool
 						{
 							//
 							// If another thread has set stop, return false to tell loopOverPixels to stop immediately
@@ -746,8 +749,6 @@ bool CTIFFReader::Read()
 			}
 	}
 
-	if (m_pProgress)
-		m_pProgress->End2();
 	if (stop.load()) return false;
 
 	return true;
@@ -774,7 +775,7 @@ bool CTIFFReader::Close()
 
 /* ------------------------------------------------------------------- */
 
-CTIFFWriter::CTIFFWriter(const fs::path& p, OldProgressBase* pProgress) :
+CTIFFWriter::CTIFFWriter(const fs::path& p, QPromise<void>* pProgress) :
 	m_tiff{ nullptr },
 	file{ p },
 	m_pProgress{ pProgress },
@@ -1159,7 +1160,7 @@ bool CTIFFWriter::Write()
 		{
 			const int nrProcessors = Multitask::GetNrProcessors();
 			if (m_pProgress != nullptr)
-				m_pProgress->Start2(h);
+				m_pProgress->setProgressRange(0, h);
 
 			auto* byteBuff = static_cast<std::uint8_t*>(buff);
 			auto* shortBuff = static_cast<std::uint16_t*>(buff);
@@ -1170,11 +1171,11 @@ bool CTIFFWriter::Write()
 
 			std::atomic_bool stop{ false };
 #pragma omp parallel for default(shared) if(nrProcessors > 1)
-			for (int row = 0; row < h; row++)
+			for (int row = 0; row <	static_cast<int>(h); row++)
 			{
 				if (stop.load())
 					continue; // This is the only way we can "escape" from OPENMP loops. An early break is impossible.
-				for (int col = 0; col < w; col++)
+				for (int col = 0; col < static_cast<int>(w); col++)
 				{
 					if (stop.load())
 						break;	// OK to break from inner loop
@@ -1275,7 +1276,7 @@ bool CTIFFWriter::Write()
 
 				}
 				if (m_pProgress != nullptr && 0 == omp_get_thread_num()) // Are we on the master thread? Without OPENMP omp_get_thread_num() returns always 0.
-					m_pProgress->Progress2( (row * nrProcessors) / 2);	// Half the progress on the conversion, the other below on the writing.
+					m_pProgress->setProgressValue((row * nrProcessors) / 2);	// Half the progress on the conversion, the other below on the writing.
 			}
 
 			if (false == result)
@@ -1320,12 +1321,10 @@ bool CTIFFWriter::Write()
 				bytesRemaining -= written;
 
 				if (m_pProgress != nullptr)
-					m_pProgress->Progress2((h/2) + ((percentStep * strip) / 2));
+					m_pProgress->setProgressValue((h/2) + ((percentStep * strip) / 2));
 			}
 
 			free(buff);
-			if (m_pProgress)
-				m_pProgress->End2();
 		}
 		result = (!error);
 	}
@@ -1373,7 +1372,7 @@ private :
 	TIFFFORMAT GetBestTiffFormat(const CMemoryBitmap* pBitmap);
 
 public :
-	CTIFFWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress) :
+	CTIFFWriteFromMemoryBitmap(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress) :
 		CTIFFWriter{ szFileName, pProgress },
 		m_pMemoryBitmap{ pBitmap }
 	{}
@@ -1439,9 +1438,9 @@ bool CTIFFWriteFromMemoryBitmap::OnOpen()
 			isospeed = m_pMemoryBitmap->GetISOSpeed();
 		if (gain < 0)
 			gain = m_pMemoryBitmap->GetGain();
-		if (0. != exposureTime)
+		if (0. == exposureTime)
 			exposureTime = static_cast<float>(m_pMemoryBitmap->GetExposure());
-		if (0. != aperture)
+		if (0. == aperture)
 			aperture = static_cast<float>(m_pMemoryBitmap->GetAperture());
 		if (!nrframes)
 			nrframes = m_pMemoryBitmap->GetNrFrames();
@@ -1506,7 +1505,7 @@ bool CTIFFWriteFromMemoryBitmap::OnClose()
 /* ------------------------------------------------------------------- */
 /* ------------------------------------------------------------------- */
 
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -1544,18 +1543,18 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 }
 
 /* ------------------------------------------------------------------- */
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, /*description*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase * pProgress, const QString& szDescription)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
 
 /* ------------------------------------------------------------------- */
 
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression,
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression,
 	const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -1596,11 +1595,11 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBa
 }
 
 /* ------------------------------------------------------------------- */
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, TIFFFormat, TIFFCompression, /*description*/"", /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription)
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription)
 {
 	return WriteTIFF(szFileName, pBitmap, pProgress, TIFFFormat, TIFFCompression, szDescription, /*lISOSpeed*/ 0, /*lGain*/ -1, /*fExposure*/ 0.0, /*fAperture*/ 0.0);
 }
@@ -1614,7 +1613,7 @@ private :
 	std::shared_ptr<CMemoryBitmap> m_pBitmap;
 
 public :
-	CTIFFReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress):
+	CTIFFReadInMemoryBitmap(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress):
 		CTIFFReader(szFileName, pProgress),
 		m_outBitmap{ rpBitmap }
 	{}
@@ -1774,7 +1773,7 @@ bool CTIFFReadInMemoryBitmap::OnClose()
 
 /* ------------------------------------------------------------------- */
 
-bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase *	pProgress)
+bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	CTIFFReadInMemoryBitmap	tiff(szFileName, rpBitmap, pProgress);
@@ -1827,7 +1826,7 @@ bool	IsTIFFPicture(const fs::path& szFileName, BitmapInfo & BitmapInfo)
 }
 
 
-int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress)
+int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	int result = -1;		// -1 means not a TIFF file.

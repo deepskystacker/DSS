@@ -1,13 +1,13 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "cfa.h"
 
-namespace DSS { class OldProgressBase; }
 class CMemoryBitmap;
 
 class BitmapFillerInterface
 {
 public:
-	static std::unique_ptr<BitmapFillerInterface> makeBitmapFiller(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress);
+	static std::unique_ptr<BitmapFillerInterface> makeBitmapFiller(CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
 	BitmapFillerInterface() = default;
 	virtual ~BitmapFillerInterface() {}
 
@@ -27,7 +27,7 @@ public:
 class BitmapFillerBase : public BitmapFillerInterface
 {
 protected:
-	DSS::OldProgressBase* pProgress;
+	QPromise<void>* pProgress;
 	CMemoryBitmap* pBitmap;
 	CFATYPE cfaType;
 	bool isGray;
@@ -39,7 +39,7 @@ protected:
 	std::vector<float> blueBuffer;
 	std::vector<float> cfaFactors;
 public:
-	BitmapFillerBase(CMemoryBitmap* pB, DSS::OldProgressBase* pP);
+	BitmapFillerBase(CMemoryBitmap* pB, QPromise<void>* pP);
 	virtual ~BitmapFillerBase() override {}
 
 	BitmapFillerBase(const BitmapFillerBase&) = default; // For cloning.

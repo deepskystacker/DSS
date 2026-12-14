@@ -22,15 +22,19 @@ set(Source_Files
     "AvxEntropyTest.h"
     "AvxHistogramTest.cpp"
     "AvxStackingTest.cpp"
+    "BilinearParametersTest.cpp"
     "BitMapFillerTest.cpp"
     "catch_amalgamated.cpp"
     "DeepSkyStackerTest.cpp"
     "DssRectTest.cpp"
+    "MatchingStarsTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
+    "ProgressTest.cpp"
     "RegisterTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"
+    "WcsInfoTest.cpp"
 )
 source_group("Source Files" FILES ${Source_Files})
 
@@ -85,6 +89,11 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     JPEG::JPEG
     ZLIB::ZLIB
 )
+if(WIN32)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    psapi
+)
+endif()
 if(LINUX)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     OpenMP::OpenMP_CXX

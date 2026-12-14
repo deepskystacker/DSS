@@ -13,48 +13,48 @@
 <context>
     <name>BitmapExt</name>
     <message>
-        <location filename="../BitmapExt.cpp" line="1066"/>
+        <location filename="../BitmapExt.cpp" line="1064"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 文件不存在或格式错误</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1423"/>
+        <location filename="../BitmapExt.cpp" line="1417"/>
         <source>Average</source>
         <comment>IDS_RECAP_AVERAGE</comment>
         <translation>平均值</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1426"/>
+        <location filename="../BitmapExt.cpp" line="1420"/>
         <source>Median</source>
         <comment>IDS_RECAP_MEDIAN</comment>
         <translation>中位数</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1429"/>
+        <location filename="../BitmapExt.cpp" line="1423"/>
         <source>Maximum</source>
         <comment>IDS_RECAP_MAXIMUM</comment>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1432"/>
+        <location filename="../BitmapExt.cpp" line="1426"/>
         <source>Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_KAPPASIGMA</comment>
         <translation>Kappa-Sigma (Kappa = %1, 迭代次数 = %2)</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1435"/>
+        <location filename="../BitmapExt.cpp" line="1429"/>
         <source>Auto Adaptive Weighted Average (Iterations = %1)</source>
         <comment>IDS_RECAP_AUTOADAPTIVE</comment>
         <translation>自适应加权平均 (迭代次数 = %1)</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1438"/>
+        <location filename="../BitmapExt.cpp" line="1432"/>
         <source>Entropy Weighted Average</source>
         <comment>IDS_RECAP_ENTROPYAVERAGE</comment>
         <translation>熵加权平均</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1441"/>
+        <location filename="../BitmapExt.cpp" line="1435"/>
         <source>Median Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_MEDIANSIGMACLIP</comment>
         <translation>中位数 Kappa-Sigma (Kappa = %1, 迭代次数 = %2)</translation>
@@ -79,16 +79,16 @@
     <name>CosmeticEngine</name>
     <message>
         <location filename="../CosmeticEngine.cpp" line="506"/>
-        <location filename="../CosmeticEngine.cpp" line="535"/>
+        <location filename="../CosmeticEngine.cpp" line="536"/>
         <location filename="../CosmeticEngine.cpp" line="591"/>
-        <location filename="../CosmeticEngine.cpp" line="620"/>
+        <location filename="../CosmeticEngine.cpp" line="621"/>
         <source>Creating Median Filtered Image</source>
         <comment>IDS_CREATINGMEDIANIMAGE</comment>
         <translation>创建中值滤波图像</translation>
     </message>
     <message>
-        <location filename="../CosmeticEngine.cpp" line="530"/>
-        <location filename="../CosmeticEngine.cpp" line="615"/>
+        <location filename="../CosmeticEngine.cpp" line="531"/>
+        <location filename="../CosmeticEngine.cpp" line="616"/>
         <source>Applying cosmetic - Cold Pixels</source>
         <comment>IDS_APPLYINGCOSMETIC_COLD</comment>
         <translation>应用修饰 - 冷噪点</translation>
@@ -103,40 +103,41 @@
 <context>
     <name>DSS::Group</name>
     <message>
+        <location filename="../StackingEngine.cpp" line="3059"/>
         <location filename="../group.cpp" line="109"/>
-        <location filename="../StackingEngine.cpp" line="3024"/>
         <location filename="../ImageListModel.cpp" line="684"/>
         <source>Master Dark</source>
         <comment>IDS_TYPE_MASTERDARK</comment>
         <translation>主暗场图像</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3081"/>
         <location filename="../group.cpp" line="111"/>
-        <location filename="../StackingEngine.cpp" line="3035"/>
         <location filename="../ImageListModel.cpp" line="686"/>
         <source>Master Dark Flat</source>
         <comment>IDS_TYPE_MASTERDARKFLAT</comment>
         <translation>主暗平场图像</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3092"/>
         <location filename="../group.cpp" line="113"/>
-        <location filename="../StackingEngine.cpp" line="3046"/>
         <location filename="../ImageListModel.cpp" line="688"/>
         <source>Master Flat</source>
         <comment>IDS_TYPE_MASTERFLAT</comment>
         <translation>主平场图像</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3048"/>
+        <location filename="../StackingEngine.cpp" line="3070"/>
         <location filename="../group.cpp" line="115"/>
-        <location filename="../StackingEngine.cpp" line="3013"/>
         <location filename="../ImageListModel.cpp" line="690"/>
         <source>Master Offset</source>
         <comment>IDS_TYPE_MASTEROFFSET</comment>
         <translation>主偏置场图像</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3057"/>
         <location filename="../group.cpp" line="120"/>
-        <location filename="../StackingEngine.cpp" line="3022"/>
         <location filename="../ImageListModel.cpp" line="444"/>
         <location filename="../ImageListModel.cpp" line="695"/>
         <source>Dark</source>
@@ -144,8 +145,8 @@
         <translation>暗场</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3079"/>
         <location filename="../group.cpp" line="122"/>
-        <location filename="../StackingEngine.cpp" line="3033"/>
         <location filename="../ImageListModel.cpp" line="454"/>
         <location filename="../ImageListModel.cpp" line="697"/>
         <source>Dark Flat</source>
@@ -153,8 +154,8 @@
         <translation>暗平场</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3090"/>
         <location filename="../group.cpp" line="124"/>
-        <location filename="../StackingEngine.cpp" line="3044"/>
         <location filename="../ImageListModel.cpp" line="449"/>
         <location filename="../ImageListModel.cpp" line="699"/>
         <source>Flat</source>
@@ -162,8 +163,8 @@
         <translation>平场</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3046"/>
         <location filename="../group.cpp" line="126"/>
-        <location filename="../StackingEngine.cpp" line="3011"/>
         <location filename="../ImageListModel.cpp" line="459"/>
         <location filename="../ImageListModel.cpp" line="701"/>
         <source>Bias/Offset</source>
@@ -171,8 +172,8 @@
         <translation>偏置场</translation>
     </message>
     <message>
+        <location filename="../StackingEngine.cpp" line="3038"/>
         <location filename="../group.cpp" line="128"/>
-        <location filename="../StackingEngine.cpp" line="3003"/>
         <location filename="../ImageListModel.cpp" line="440"/>
         <location filename="../ImageListModel.cpp" line="703"/>
         <source>Light</source>
@@ -206,6 +207,12 @@
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>不是</translation>
+    </message>
+    <message>
+        <location filename="../StackingEngine.cpp" line="3068"/>
+        <source>Flat Bias/Offset</source>
+        <comment>IDS_TYPE_FLATOFFSET</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -349,6 +356,40 @@
     </message>
 </context>
 <context>
+    <name>DSS::ProgressBase</name>
+    <message>
+        <location filename="../DSSProgress.cpp" line="45"/>
+        <location filename="../DSSProgress.cpp" line="108"/>
+        <source>Estimated remaining time: Unknown</source>
+        <comment>IDS_ESTIMATEDUNKNOWN</comment>
+        <translation>预估剩余时间: 未知</translation>
+    </message>
+    <message>
+        <location filename="../DSSProgress.cpp" line="123"/>
+        <source>Estimated remaining time: %1 hr %2 mn %3 s </source>
+        <comment>IDS_ESTIMATED3</comment>
+        <translation>预估剩余时间: %1 小时 %2 分钟 %3 秒</translation>
+    </message>
+    <message>
+        <location filename="../DSSProgress.cpp" line="125"/>
+        <source>Estimated remaining time: %1 mn %2 s </source>
+        <comment>IDS_ESTIMATED2</comment>
+        <translation>预估剩余时间: %1 分钟 %2 秒</translation>
+    </message>
+    <message>
+        <location filename="../DSSProgress.cpp" line="127"/>
+        <source>Estimated remaining time : %1 s </source>
+        <comment>IDS_ESTIMATED1</comment>
+        <translation>预估剩余时间: %1 秒</translation>
+    </message>
+    <message>
+        <location filename="../DSSProgress.cpp" line="129"/>
+        <source>Estimated remaining time: &lt; 1 s </source>
+        <comment>IDS_ESTIMATED0</comment>
+        <translation>预估剩余时间: &lt;1 秒</translation>
+    </message>
+</context>
+<context>
     <name>DSS::StackingDlg</name>
     <message>
         <location filename="../FrameInfo.cpp" line="80"/>
@@ -393,38 +434,38 @@
 <context>
     <name>DarkFrame</name>
     <message>
-        <location filename="../DarkFrame.cpp" line="588"/>
+        <location filename="../DarkFrame.cpp" line="586"/>
         <source>Computing Dark Optimization parameters</source>
         <comment>IDS_COMPUTINGDARKOPTIMIZATIONFACTOR</comment>
         <translation>计算暗场优化参数</translation>
     </message>
     <message>
-        <location filename="../DarkFrame.cpp" line="1328"/>
+        <location filename="../DarkFrame.cpp" line="1326"/>
         <source>Creating Median Filtered Image</source>
         <comment>IDS_CREATINGMEDIANIMAGE</comment>
         <translation>创建中值滤波图像</translation>
     </message>
     <message>
-        <location filename="../DarkFrame.cpp" line="1724"/>
+        <location filename="../DarkFrame.cpp" line="1722"/>
         <source>Detecting Hot Pixels (1/2)</source>
         <comment>IDS_DETECTINGHOTPIXELS1</comment>
         <translation>检测热噪点 (1/2)</translation>
     </message>
     <message>
-        <location filename="../DarkFrame.cpp" line="1734"/>
+        <location filename="../DarkFrame.cpp" line="1732"/>
         <source>Detecting Hot Pixels (2/2)</source>
         <comment>IDS_DETECTINGHOTPIXELS2</comment>
         <translation>检测热噪点 (2/2)</translation>
     </message>
     <message>
-        <location filename="../DarkFrame.cpp" line="1920"/>
+        <location filename="../DarkFrame.cpp" line="1917"/>
         <source>Optimizing Dark Matching</source>
         <comment>IDS_OPTIMIZINGDARKMATCHING</comment>
         <translation>优化暗场图像</translation>
     </message>
     <message>
-        <location filename="../DarkFrame.cpp" line="1927"/>
-        <location filename="../DarkFrame.cpp" line="1937"/>
+        <location filename="../DarkFrame.cpp" line="1924"/>
+        <location filename="../DarkFrame.cpp" line="1934"/>
         <source>Subtracting Dark Frame</source>
         <comment>IDS_SUBSTRACTINGDARK</comment>
         <translation>减去暗场</translation>
@@ -433,7 +474,7 @@
 <context>
     <name>FITSUtil</name>
     <message>
-        <location filename="../FITSUtil.cpp" line="228"/>
+        <location filename="../FITSUtil.cpp" line="229"/>
         <source>fits_open_diskfile %1
 returned a status of %2, error text is:
 &quot;%3&quot;</source>
@@ -447,7 +488,7 @@ returned a status of %2, error text is:
         <translation>文件 %1 的第二个 HDU 不包含压缩图像。</translation>
     </message>
     <message>
-        <location filename="../FITSUtil.cpp" line="754"/>
+        <location filename="../FITSUtil.cpp" line="819"/>
         <source>fits_read_pixll returned a status of %1, error text is &quot;%2&quot;
 reading file %3.
 The file will not be processed.</source>
@@ -456,7 +497,7 @@ The file will not be processed.</source>
 该文件将不会被处理。</translation>
     </message>
     <message>
-        <location filename="../FITSUtil.cpp" line="823"/>
+        <location filename="../FITSUtil.cpp" line="887"/>
         <source>Failed to read DATAMIN and DATAMAX keywords from the FITS header.
 Default values of DATAMIN = %L1 and DATAMAX = %L2 from the FITS/DDP
 settings will be used.</source>
@@ -464,13 +505,70 @@ settings will be used.</source>
 将使用 FITS/DDP 设置中的默认值 DATAMIN = %L1 和 DATAMAX = %L2。</translation>
     </message>
     <message>
-        <location filename="../FITSUtil.cpp" line="1051"/>
+        <location filename="../FITSUtil.cpp" line="1119"/>
+        <source>A pixel value in the FITS file:
+
+%1
+
+is outside the range [DATAMIN, DATAMAX],
+where DATAMIN = %L2 and DATAMAX = %L3.
+</source>
+        <translation>FITS 文件中的一个像素值：
+
+%1
+
+超出了范围 [DATAMIN, DATAMAX]，
+其中 DATAMIN = %L2，DATAMAX = %L3。
+</translation>
+    </message>
+    <message>
+        <location filename="../FITSUtil.cpp" line="1128"/>
+        <source>Minimum pixel value = %L4.
+Maximum pixel value = %L5.
+</source>
+        <translation>最小像素值 = %L4。
+最大像素值 = %L5。
+</translation>
+    </message>
+    <message>
+        <location filename="../FITSUtil.cpp" line="1135"/>
+        <source>Minimum pixel values = (%L4, %L5, %L6).
+Maximum pixel values = (%L7, %L8, %L9).
+</source>
+        <translation>最小像素值 = (%L4, %L5, %L6)。
+最大像素值 = (%L7, %L8, %L9)。
+</translation>
+    </message>
+    <message>
+        <location filename="../FITSUtil.cpp" line="1143"/>
+        <source>
+DATAMIN and DATAMAX were read from the FITS headers, so
+the file is not valid and cannot be processed.</source>
+        <translation>
+DATAMIN 和 DATAMAX 是从 FITS 头中读取的，因此
+该文件无效，无法进行处理。</translation>
+    </message>
+    <message>
+        <location filename="../FITSUtil.cpp" line="1151"/>
+        <source>
+DATAMIN and DATAMAX were taken from the DDP settings, and
+the file cannot be processed with the current settings.
+
+You can change the DATAMIN and DATAMAX settings in the FITS tab of the DDP settings, and try again.</source>
+        <translation>
+DATAMIN 和 DATAMAX 取自 DDP 设置，且
+使用当前设置无法处理该文件。
+
+您可以在 DDP 设置的“FITS”选项卡中更改 DATAMIN 和 DATAMAX 设置，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../FITSUtil.cpp" line="1318"/>
         <source>DeepSkyStacker will not de-Bayer 8 bit images</source>
         <comment>IDS_8BIT_FITS_NODEBAYER</comment>
         <translation>DeepSkyStacker 不会对 8 位图像进行解拜耳处理</translation>
     </message>
     <message>
-        <location filename="../FITSUtil.cpp" line="1413"/>
+        <location filename="../FITSUtil.cpp" line="1723"/>
         <source>fits_create_diskfile %1
 returned a status of %2, error text is:
 &quot;%3&quot;</source>
@@ -488,7 +586,7 @@ returned a status of %2, error text is:
         <translation>应用平场校正</translation>
     </message>
     <message>
-        <location filename="../FlatFrame.cpp" line="130"/>
+        <location filename="../FlatFrame.cpp" line="125"/>
         <source>Calibrating Master Flat</source>
         <comment>IDS_NORMALIZINGMASTERFLAT</comment>
         <translation>校准主平场</translation>
@@ -498,12 +596,12 @@ returned a status of %2, error text is:
     <name>Kernel</name>
     <message>
         <location filename="../BitmapExt.cpp" line="263"/>
-        <location filename="../FITSUtil.cpp" line="1106"/>
-        <location filename="../FITSUtil.cpp" line="1853"/>
-        <location filename="../MultiBitmapProcess.cpp" line="229"/>
-        <location filename="../StackingEngine.cpp" line="2385"/>
-        <location filename="../TIFFUtil.cpp" line="1478"/>
-        <location filename="../TIFFUtil.cpp" line="1740"/>
+        <location filename="../FITSUtil.cpp" line="1373"/>
+        <location filename="../FITSUtil.cpp" line="2174"/>
+        <location filename="../MultiBitmapProcess.cpp" line="227"/>
+        <location filename="../StackingEngine.cpp" line="2393"/>
+        <location filename="../TIFFUtil.cpp" line="1477"/>
+        <location filename="../TIFFUtil.cpp" line="1739"/>
         <source>Exception %1 thrown from %2 Function : %3() Line : %4
 
  %5</source>
@@ -511,12 +609,12 @@ returned a status of %2, error text is:
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="273"/>
-        <location filename="../FITSUtil.cpp" line="1115"/>
-        <location filename="../FITSUtil.cpp" line="1862"/>
-        <location filename="../MultiBitmapProcess.cpp" line="238"/>
-        <location filename="../StackingEngine.cpp" line="2394"/>
-        <location filename="../TIFFUtil.cpp" line="1487"/>
-        <location filename="../TIFFUtil.cpp" line="1749"/>
+        <location filename="../FITSUtil.cpp" line="1382"/>
+        <location filename="../FITSUtil.cpp" line="2183"/>
+        <location filename="../MultiBitmapProcess.cpp" line="236"/>
+        <location filename="../StackingEngine.cpp" line="2402"/>
+        <location filename="../TIFFUtil.cpp" line="1486"/>
+        <location filename="../TIFFUtil.cpp" line="1748"/>
         <source>Exception %1 thrown from an unknown Function.
 
 %2</source>
@@ -525,8 +623,8 @@ returned a status of %2, error text is:
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="286"/>
-        <location filename="../MultiBitmapProcess.cpp" line="247"/>
-        <location filename="../StackingEngine.cpp" line="2403"/>
+        <location filename="../MultiBitmapProcess.cpp" line="245"/>
+        <location filename="../StackingEngine.cpp" line="2411"/>
         <source>Unknown exception caught</source>
         <translation>未知异常</translation>
     </message>
@@ -558,25 +656,46 @@ returned a status of %2, error text is:
 <context>
     <name>RegisterEngine</name>
     <message>
-        <location filename="../RegisterEngine.cpp" line="419"/>
+        <location filename="../RegisterEngine.cpp" line="549"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>正在检测星点 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="508"/>
+        <location filename="../RegisterEngine.cpp" line="664"/>
         <source>Registering %1 (%2 stars)</source>
         <comment>IDS_REGISTERINGNAMEPLUSTARS</comment>
         <translation>正在检测星点 %1 (%2 个星点)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="689"/>
+        <location filename="../RegisterEngine.cpp" line="1026"/>
+        <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
+%2
+
+Use the register settings in DeepSkyStacker to download them, or to turn plate solving off.</source>
+        <translation>已选择天体测量解析，但无法使用 %1 中的星表索引文件：
+%2
+
+请在 DeepSkyStacker 的星点检测设置中下载这些文件，或关闭天体测量解析。</translation>
+    </message>
+    <message>
+        <source>Plate solving %1</source>
+        <translation type="vanished">正在进行天体测量解析 %1</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="1110"/>
+        <location filename="../RegisterEngine.cpp" line="1179"/>
+        <source>Plate solving failed: %1</source>
+        <translation>天体测量解析失败：%1</translation>
+    </message>
+    <message>
+        <location filename="../RegisterEngine.cpp" line="1358"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>计算明度 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="890"/>
+        <location filename="../RegisterEngine.cpp" line="1601"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -584,7 +703,7 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="894"/>
+        <location filename="../RegisterEngine.cpp" line="1605"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -592,19 +711,19 @@ returned a status of %2, error text is:
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1049"/>
+        <location filename="../RegisterEngine.cpp" line="1761"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>保存校正图像到 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1105"/>
+        <location filename="../RegisterEngine.cpp" line="1836"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>正在检测星点</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1123"/>
+        <location filename="../RegisterEngine.cpp" line="1854"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>正在检测星点 %1/%2</translation>
@@ -632,43 +751,43 @@ returned a status of %2, error text is:
 <context>
     <name>StackRecap</name>
     <message>
-        <location filename="../BitmapExt.cpp" line="1455"/>
+        <location filename="../BitmapExt.cpp" line="1449"/>
         <source>Average</source>
         <comment>IDS_RECAP_AVERAGE</comment>
         <translation>平均值</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1458"/>
+        <location filename="../BitmapExt.cpp" line="1452"/>
         <source>Median</source>
         <comment>IDS_RECAP_MEDIAN</comment>
         <translation>中位数</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1461"/>
+        <location filename="../BitmapExt.cpp" line="1455"/>
         <source>Maximum</source>
         <comment>IDS_RECAP_MAXIMUM</comment>
         <translation>最大值</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1464"/>
+        <location filename="../BitmapExt.cpp" line="1458"/>
         <source>Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_KAPPASIGMA</comment>
         <translation>Kappa-Sigma (Kappa = %1, 迭代次数 = %2)</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1470"/>
+        <location filename="../BitmapExt.cpp" line="1464"/>
         <source>Auto Adaptive Weighted Average (Iterations = %1)</source>
         <comment>IDS_RECAP_AUTOADAPTIVE</comment>
         <translation>自适应加权平均 (迭代次数 = %1)</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1476"/>
+        <location filename="../BitmapExt.cpp" line="1470"/>
         <source>Entropy Weighted Average</source>
         <comment>IDS_RECAP_ENTROPYAVERAGE</comment>
         <translation>熵加权平均</translation>
     </message>
     <message>
-        <location filename="../BitmapExt.cpp" line="1481"/>
+        <location filename="../BitmapExt.cpp" line="1475"/>
         <source>Median Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_MEDIANSIGMACLIP</comment>
         <translation>中位数 Kappa-Sigma (Kappa = %1, 迭代次数 = %2)</translation>
@@ -692,244 +811,251 @@ returned a status of %2, error text is:
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="663"/>
         <location filename="../FrameInfoSupport.h" line="37"/>
+        <location filename="../ImageListModel.cpp" line="663"/>
         <source>1/%1 s</source>
         <comment>IDS_EXPOSUREFORMAT_INF</comment>
         <translation>1/%1 秒</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2678"/>
+        <location filename="../StackingEngine.cpp" line="2686"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>堆栈方式: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2682"/>
+        <location filename="../StackingEngine.cpp" line="2690"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>标准</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2685"/>
+        <location filename="../StackingEngine.cpp" line="2693"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>马赛克</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2688"/>
+        <location filename="../StackingEngine.cpp" line="2696"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>交叉</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2691"/>
+        <location filename="../StackingEngine.cpp" line="2699"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>自定义矩形</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2699"/>
+        <location filename="../StackingEngine.cpp" line="2707"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>星点对齐方法: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2705"/>
+        <location filename="../StackingEngine.cpp" line="2713"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>自动模式</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2708"/>
+        <location filename="../StackingEngine.cpp" line="2716"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>双线性</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2711"/>
+        <location filename="../StackingEngine.cpp" line="2719"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>双二次方</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2714"/>
+        <location filename="../StackingEngine.cpp" line="2722"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>双三次方</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2717"/>
+        <location filename="../StackingEngine.cpp" line="2725"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>不进行星点对齐</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2727"/>
+        <location filename="../StackingEngine.cpp" line="2735"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>%1x Drizzle</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2737"/>
+        <location filename="../StackingEngine.cpp" line="2745"/>
         <source>Comet processing: </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>彗星处理: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2741"/>
+        <location filename="../StackingEngine.cpp" line="2749"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>星点对齐 (无特殊处理)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2744"/>
+        <location filename="../StackingEngine.cpp" line="2752"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>对齐彗星</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2747"/>
+        <location filename="../StackingEngine.cpp" line="2755"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>同时对齐星点与彗星</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2760"/>
+        <location filename="../StackingEngine.cpp" line="2768"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>热噪点修复 (滤波器 = %1 像素; 阈值 = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2765"/>
+        <location filename="../StackingEngine.cpp" line="2773"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>冷噪点修复 (滤波器 = %1 像素; 阈值 = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2788"/>
+        <location filename="../StackingEngine.cpp" line="2796"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2789"/>
+        <location filename="../StackingEngine.cpp" line="2797"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>增益</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2790"/>
+        <location filename="../StackingEngine.cpp" line="2798"/>
         <source>RGB Channels Background Calibration: %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>RGB 通道背景值已校正: %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2791"/>
+        <location filename="../StackingEngine.cpp" line="2799"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>各通道背景已校正: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2812"/>
+        <location filename="../StackingEngine.cpp" line="2820"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>堆栈步骤 %1&lt;br&gt;  -&gt;%2 幅图像 (%3: %4) - 总曝光: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2826"/>
-        <location filename="../StackingEngine.cpp" line="2853"/>
-        <location filename="../StackingEngine.cpp" line="2888"/>
-        <location filename="../StackingEngine.cpp" line="2926"/>
-        <location filename="../StackingEngine.cpp" line="2964"/>
+        <location filename="../StackingEngine.cpp" line="2834"/>
+        <location filename="../StackingEngine.cpp" line="2861"/>
+        <location filename="../StackingEngine.cpp" line="2896"/>
+        <location filename="../StackingEngine.cpp" line="2939"/>
+        <location filename="../StackingEngine.cpp" line="2969"/>
+        <location filename="../StackingEngine.cpp" line="3007"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>方法: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2831"/>
+        <location filename="../StackingEngine.cpp" line="2839"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>警告: 选择平均值以外的方法可能会导致 RAW DDP 设置中 Bayer Drizzle 产生异常结果。</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2844"/>
+        <location filename="../StackingEngine.cpp" line="2852"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>&gt; 偏置场: %1 (%2: %3) 曝光: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2861"/>
-        <location filename="../StackingEngine.cpp" line="2897"/>
-        <location filename="../StackingEngine.cpp" line="2972"/>
+        <location filename="../StackingEngine.cpp" line="2869"/>
+        <location filename="../StackingEngine.cpp" line="2905"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>警告: ISO 和亮场图像不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2866"/>
-        <location filename="../StackingEngine.cpp" line="2902"/>
-        <location filename="../StackingEngine.cpp" line="2977"/>
+        <location filename="../StackingEngine.cpp" line="2874"/>
+        <location filename="../StackingEngine.cpp" line="2910"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>警告: 增益和亮场图像不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2872"/>
+        <location filename="../StackingEngine.cpp" line="2880"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; 无偏置场</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2880"/>
+        <location filename="../StackingEngine.cpp" line="2888"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; 暗场: %1 (%2 : %3) 曝光: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2905"/>
+        <location filename="../StackingEngine.cpp" line="2913"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>警告: 曝光时间与亮场不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2910"/>
+        <location filename="../StackingEngine.cpp" line="2918"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; 无暗场</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2918"/>
+        <location filename="../StackingEngine.cpp" line="2930"/>
+        <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
+        <comment>IDS_RECAP_FLATOFFSET</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../StackingEngine.cpp" line="2961"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; 暗平场: %1 (%2 : %3) 曝光: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2936"/>
+        <location filename="../StackingEngine.cpp" line="2947"/>
+        <location filename="../StackingEngine.cpp" line="2979"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>警告: ISO 和平场图像不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2941"/>
+        <location filename="../StackingEngine.cpp" line="2952"/>
+        <location filename="../StackingEngine.cpp" line="2984"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>警告: 增益和平场图像不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2944"/>
+        <location filename="../StackingEngine.cpp" line="2987"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>警告: 曝光时间与平场不匹配</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2956"/>
+        <location filename="../StackingEngine.cpp" line="2999"/>
         <source>-&gt; Flat: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; 平场: %1 (%2 : %3) 曝光: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2983"/>
+        <location filename="../StackingEngine.cpp" line="3018"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>无平场</translation>
@@ -974,72 +1100,62 @@ returned a status of %2, error text is:
 <context>
     <name>StackedBitmap</name>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1122"/>
-        <location filename="../StackedBitmap.cpp" line="1237"/>
         <source>Loading %1</source>
         <comment>IDS_LOADPICTURE</comment>
-        <translation>载入 %1</translation>
+        <translation type="vanished">载入 %1</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="510"/>
+        <location filename="../StackedBitmap.cpp" line="512"/>
         <source>Processing Image...</source>
         <comment>IDS_PROCESSINGIMAGE</comment>
         <translation>图像处理中...</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="751"/>
         <source>Saving TIFF %1 bit</source>
         <comment>IDS_SAVINGTIFF</comment>
-        <translation>保存 %1 bit TIFF</translation>
+        <translation type="vanished">保存 %1 bit TIFF</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="754"/>
-        <location filename="../StackedBitmap.cpp" line="955"/>
         <source>Saving %1</source>
         <comment>IDS_SAVINGPICTURE</comment>
-        <translation>保存 %1</translation>
+        <translation type="vanished">保存 %1</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1005"/>
+        <location filename="../StackedBitmap.cpp" line="1008"/>
         <source>Picture saved with settings applied.</source>
         <comment>IDS_SAVEWITHSETTINGSAPPLIED</comment>
         <translation>应用设定并保存图像</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1007"/>
+        <location filename="../StackedBitmap.cpp" line="1010"/>
         <source>Picture saved with settings embedded.</source>
         <comment>IDS_SAVEWITHSETTINGSEMBEDDED</comment>
         <translation>嵌入设定并保存图像</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="952"/>
         <source>Saving FITS %1 bit</source>
         <comment>IDS_SAVINGFITS</comment>
-        <translation>保存 %1 bit FITS</translation>
+        <translation type="vanished">保存 %1 bit FITS</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1117"/>
         <source>Loading TIFF %1 bit monochrome</source>
         <comment>IDS_LOADGRAYTIFF</comment>
-        <translation>载入 %1 单色 TIFF</translation>
+        <translation type="vanished">载入 %1 单色 TIFF</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1119"/>
         <source>Loading TIFF %1 bit/ch</source>
         <comment>IDS_LOADRGBTIFF</comment>
-        <translation>载入 %1 位每通道 TIFF</translation>
+        <translation type="vanished">载入 %1 位每通道 TIFF</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1232"/>
         <source>Loading FITS %1 bit monochrome</source>
         <comment>IDS_LOADGRAYFITS</comment>
-        <translation>载入 %1 单色 FITS</translation>
+        <translation type="vanished">载入 %1 单色 FITS</translation>
     </message>
     <message>
-        <location filename="../StackedBitmap.cpp" line="1234"/>
         <source>Loading FITS %1 bit/ch</source>
         <comment>IDS_LOADRGBFITS</comment>
-        <translation>载入 %1 位每通道 FITS</translation>
+        <translation type="vanished">载入 %1 位每通道 FITS</translation>
     </message>
 </context>
 <context>
@@ -1054,81 +1170,81 @@ They should be smaller than %L3 pixels, so please check the defined comet centre
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="710"/>
-        <location filename="../StackingEngine.cpp" line="826"/>
+        <location filename="../StackingEngine.cpp" line="837"/>
         <source>Computing offsets</source>
         <comment>IDS_COMPUTINGOFFSETS</comment>
         <translation>计算偏移量</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1136"/>
+        <location filename="../StackingEngine.cpp" line="1147"/>
         <source>Computing Final Picture (%1)</source>
         <comment>IDS_COMPUTINGMEDIANLIGHT</comment>
         <translation>计算最终图像 (%1)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1246"/>
+        <location filename="../StackingEngine.cpp" line="1257"/>
         <source>Stacking - Adjust Bayer - Compute adjustment</source>
         <comment>IDS_STACKING_COMPUTINGADJUSTMENT</comment>
         <translation>堆栈 - 微调拜耳 - 计算调整量</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1262"/>
+        <location filename="../StackingEngine.cpp" line="1273"/>
         <source>Compute adjustment %1 of %2</source>
         <comment>IDS_COMPUTINGADJUSTMENT</comment>
         <translation>计算调整量 %1/%2</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1323"/>
+        <location filename="../StackingEngine.cpp" line="1334"/>
         <source>Stacking - Adjust Bayer - Apply adjustment</source>
         <comment>IDS_STACKING_APPLYINGADJUSTMENT</comment>
         <translation>堆栈 - 微调拜耳 - 应用调整量</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1325"/>
+        <location filename="../StackingEngine.cpp" line="1336"/>
         <source>Compute maximum adjustment</source>
         <comment>IDS_STACKING_COMPUTEMAXADJUSTMENT</comment>
         <translation>计算最大调整量</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1357"/>
+        <location filename="../StackingEngine.cpp" line="1369"/>
         <source>Applying adjustment</source>
         <comment>IDS_STACKING_APPLYADJUSTMENT</comment>
         <translation>应用调整</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1425"/>
+        <location filename="../StackingEngine.cpp" line="1438"/>
         <source>Saving Registered and Calibrated image in %1</source>
         <comment>IDS_SAVINGINTERMEDIATE</comment>
         <translation>保存已检测星点和校正的图像到 %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1473"/>
-        <location filename="../StackingEngine.cpp" line="1582"/>
-        <location filename="../StackingEngine.cpp" line="1621"/>
+        <location filename="../StackingEngine.cpp" line="1485"/>
+        <location filename="../StackingEngine.cpp" line="1593"/>
+        <location filename="../StackingEngine.cpp" line="1631"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>保存已校正的图像到 %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1760"/>
+        <location filename="../StackingEngine.cpp" line="1770"/>
         <source>Interpolating with Adaptive Homogeneity Directed (AHD)</source>
         <comment>IDS_AHDDEMOSAICING</comment>
         <translation>使用 AHD 插值</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1810"/>
+        <location filename="../StackingEngine.cpp" line="1820"/>
         <source>Computing Entropy</source>
         <comment>IDS_COMPUTINGENTROPY</comment>
         <translation>计算熵值</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1768"/>
+        <location filename="../StackingEngine.cpp" line="1778"/>
         <source>Computing Background Calibration parameters</source>
         <comment>IDS_COMPUTINGBACKGROUNDCALIBRATION</comment>
         <translation>计算背景校正参数</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2027"/>
+        <location filename="../StackingEngine.cpp" line="2037"/>
         <source>The process needs temporarily %1 of free space on the %2 drive.
 Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
@@ -1136,8 +1252,8 @@ Only %3 are available on this drive.</source>
 需要至少 %1 的剩余空间，但目前仅有 %3&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2028"/>
-        <location filename="../StackingEngine.cpp" line="2439"/>
+        <location filename="../StackingEngine.cpp" line="2038"/>
+        <location filename="../StackingEngine.cpp" line="2447"/>
         <source>
 Do you really want to continue?</source>
         <comment>IDS_WANTTOCONTINUE</comment>
@@ -1145,13 +1261,13 @@ Do you really want to continue?</source>
 确定继续？</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2232"/>
+        <location filename="../StackingEngine.cpp" line="2242"/>
         <source>Stacking %1 of %2 - Offset [%3,%4] - Angle : %5° </source>
         <comment>IDS_STACKING_PICTURE</comment>
         <translation>正在堆栈 %1/%2 - 偏移量 [%3, %4] - 旋转角: %5° </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2239"/>
+        <location filename="../StackingEngine.cpp" line="2249"/>
         <source>Stacking %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_STACKRGBLIGHT</comment>
@@ -1159,7 +1275,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2241"/>
+        <location filename="../StackingEngine.cpp" line="2251"/>
         <source>Stacking %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_STACKGRAYLIGHT</comment>
@@ -1167,7 +1283,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2438"/>
+        <location filename="../StackingEngine.cpp" line="2446"/>
         <source>Only one frame (out of %1) will be stacked.
 
 You should check/change the star detection threshold to detect more stars
@@ -1181,19 +1297,19 @@ and help DeepSkyStacker find a transformation between the reference frame and th
 </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2449"/>
+        <location filename="../StackingEngine.cpp" line="2457"/>
         <source>Stacking</source>
         <comment>IDS_STACKING</comment>
         <translation>正在堆栈</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2782"/>
+        <location filename="../StackingEngine.cpp" line="2790"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2783"/>
+        <location filename="../StackingEngine.cpp" line="2791"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>不是</translation>
@@ -1202,105 +1318,95 @@ and help DeepSkyStacker find a transformation between the reference frame and th
 <context>
     <name>StackingTasks</name>
     <message>
-        <location filename="../StackingTasks.cpp" line="79"/>
         <source>Loading %1 bit/ch %2 dark frame
 %3</source>
         <comment>IDS_LOADRGBDARK</comment>
-        <translation>载入 %1 位每通道 %2 暗场图像
+        <translation type="vanished">载入 %1 位每通道 %2 暗场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="81"/>
         <source>Loading %1 bits gray %2 dark frame
 %3</source>
         <comment>IDS_LOADGRAYDARK</comment>
-        <translation>载入 %1 位每通道 %2 灰阶暗场图像
+        <translation type="vanished">载入 %1 位每通道 %2 灰阶暗场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="85"/>
         <source>Loading %1 bit/ch %2 dark flat frame
 %3</source>
         <comment>IDS_LOADRGBDARKFLAT</comment>
-        <translation>载入 %1 位每通道 %2 暗平场图像
+        <translation type="vanished">载入 %1 位每通道 %2 暗平场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="87"/>
         <source>Loading %1 bits gray %2 dark flat frame
 %3</source>
         <comment>IDS_LOADGRAYDARKFLAT</comment>
-        <translation>载入 %1 位每通道 %2 灰阶暗平场图像
+        <translation type="vanished">载入 %1 位每通道 %2 灰阶暗平场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="91"/>
         <source>Loading %1 bit/ch %2 offset frame
 %3</source>
         <comment>IDS_LOADRGBOFFSET</comment>
-        <translation>载入 %1 位每通道 %2 偏置场图像
+        <translation type="vanished">载入 %1 位每通道 %2 偏置场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="93"/>
         <source>Loading %1 bits gray %2 offset frame
 %3</source>
         <comment>IDS_LOADGRAYOFFSET</comment>
-        <translation>载入 %1 位每通道 %2 灰阶偏置场图像
+        <translation type="vanished">载入 %1 位每通道 %2 灰阶偏置场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="97"/>
         <source>Loading %1 bit/ch %2 flat frame
 %3</source>
         <comment>IDS_LOADRGBFLAT</comment>
-        <translation>载入 %1 位每通道 %2 平场图像
+        <translation type="vanished">载入 %1 位每通道 %2 平场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="99"/>
         <source>Loading %1 bits gray %2 flat frame
 %3</source>
         <comment>IDS_LOADGRAYFLAT</comment>
-        <translation>载入 %1 位每通道 %2 灰阶平场图像
+        <translation type="vanished">载入 %1 位每通道 %2 灰阶平场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="104"/>
         <source>Loading %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_LOADRGBLIGHT</comment>
-        <translation>载入 %1 位每通道 %2 亮场图像
+        <translation type="vanished">载入 %1 位每通道 %2 亮场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="106"/>
         <source>Loading %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_LOADGRAYLIGHT</comment>
-        <translation>载入 %1 位每通道 %2 灰阶亮场图像
+        <translation type="vanished">载入 %1 位每通道 %2 灰阶亮场图像
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="317"/>
+        <location filename="../StackingTasks.cpp" line="287"/>
         <source>Create Master Offset Frame</source>
         <comment>IDS_CREATEMASTEROFFSET</comment>
         <translation>生成主偏置场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="342"/>
+        <location filename="../StackingTasks.cpp" line="312"/>
         <source>Adding Offset frame %1 of %2</source>
         <comment>IDS_ADDOFFSET</comment>
         <translation>添加偏置场 %1 到 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="368"/>
+        <location filename="../StackingTasks.cpp" line="338"/>
         <source>Computing master offset (%1)</source>
         <comment>IDS_COMPUTINGMEDIANOFFSET</comment>
         <translation>生成主偏置场 (%1)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="387"/>
+        <location filename="../StackingTasks.cpp" line="357"/>
         <source>Master Offset created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANOFFSETINFO</comment>
         <translation>
@@ -1308,39 +1414,39 @@ and help DeepSkyStacker find a transformation between the reference frame and th
         </translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="394"/>
+        <location filename="../StackingTasks.cpp" line="364"/>
         <source>Saving Master Offset</source>
         <comment>IDS_SAVINGMASTEROFFSET</comment>
         <translation>保存主偏置场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="481"/>
+        <location filename="../StackingTasks.cpp" line="450"/>
         <source>Create Master Dark Frame</source>
         <comment>IDS_CREATEMASTERDARK</comment>
         <translation>生成主暗场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="516"/>
+        <location filename="../StackingTasks.cpp" line="485"/>
         <source>Adding Dark frame %1 of %2</source>
         <comment>IDS_ADDDARK</comment>
         <translation>添加暗场 %1 到 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="535"/>
-        <location filename="../StackingTasks.cpp" line="716"/>
-        <location filename="../StackingTasks.cpp" line="1170"/>
+        <location filename="../StackingTasks.cpp" line="503"/>
+        <location filename="../StackingTasks.cpp" line="681"/>
+        <location filename="../StackingTasks.cpp" line="1115"/>
         <source>Subtracting Offset Frame</source>
         <comment>IDS_SUBSTRACTINGOFFSET</comment>
         <translation>减去偏置场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="560"/>
+        <location filename="../StackingTasks.cpp" line="527"/>
         <source>Computing master dark (%1)</source>
         <comment>IDS_COMPUTINGMEDIANDARK</comment>
         <translation>生成主暗场 (%1)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="579"/>
+        <location filename="../StackingTasks.cpp" line="545"/>
         <source>Master Dark created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKINFO</comment>
         <translation>
@@ -1348,31 +1454,31 @@ and help DeepSkyStacker find a transformation between the reference frame and th
         </translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="586"/>
+        <location filename="../StackingTasks.cpp" line="552"/>
         <source>Saving Master Dark</source>
         <comment>IDS_SAVINGMASTERDARK</comment>
         <translation>保存主暗场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="676"/>
+        <location filename="../StackingTasks.cpp" line="641"/>
         <source>Create Master Dark Flat Frame</source>
         <comment>IDS_CREATEMASTERDARKFLAT</comment>
         <translation>生成主暗平场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="696"/>
+        <location filename="../StackingTasks.cpp" line="661"/>
         <source>Adding Dark Flat frame %1 of %2</source>
         <comment>IDS_ADDDARKFLAT</comment>
         <translation>添加暗平场 %1 到 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="744"/>
+        <location filename="../StackingTasks.cpp" line="708"/>
         <source>Computing master dark flat (%1)</source>
         <comment>IDS_COMPUTINGMEDIANDARKFLAT</comment>
         <translation>生成主暗平场 (%1)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="763"/>
+        <location filename="../StackingTasks.cpp" line="726"/>
         <source>Master Dark Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKFLATINFO</comment>
         <translation>
@@ -1380,49 +1486,49 @@ and help DeepSkyStacker find a transformation between the reference frame and th
         </translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="769"/>
+        <location filename="../StackingTasks.cpp" line="732"/>
         <source>Saving Master Dark Flat</source>
         <comment>IDS_SAVINGMASTERDARKFLAT</comment>
         <translation>保存主暗平场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="933"/>
+        <location filename="../StackingTasks.cpp" line="892"/>
         <source>Computing Flat Calibration Parameters</source>
         <comment>IDS_COMPUTINGFLATCALIBRATION</comment>
         <translation>计算平场校正参数</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="985"/>
+        <location filename="../StackingTasks.cpp" line="936"/>
         <source>Applying Flat Calibration Parameters</source>
         <comment>IDS_APPLYINGFLATCALIBRATION</comment>
         <translation>应用平场校正参数</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1102"/>
+        <location filename="../StackingTasks.cpp" line="1047"/>
         <source>Create Master Flat Frame</source>
         <comment>IDS_CREATEMASTERFLAT</comment>
         <translation>生成主平场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1152"/>
+        <location filename="../StackingTasks.cpp" line="1097"/>
         <source>Adding Flat frame %1 of %2</source>
         <comment>IDS_ADDFLAT</comment>
         <translation>添加平场 %1 到 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1180"/>
+        <location filename="../StackingTasks.cpp" line="1123"/>
         <source>Subtracting Dark Frame</source>
         <comment>IDS_SUBSTRACTINGDARK</comment>
         <translation>减去暗场</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1227"/>
+        <location filename="../StackingTasks.cpp" line="1168"/>
         <source>Computing master flat (%1)</source>
         <comment>IDS_COMPUTINGMEDIANFLAT</comment>
         <translation>生成主平场 (%1)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="1249"/>
+        <location filename="../StackingTasks.cpp" line="1190"/>
         <source>Master Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANFLATINFO</comment>
         <translation>
@@ -1430,7 +1536,7 @@ and help DeepSkyStacker find a transformation between the reference frame and th
         </translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1255"/>
+        <location filename="../StackingTasks.cpp" line="1196"/>
         <source>Saving Master Flat</source>
         <comment>IDS_SAVINGMASTERFLAT</comment>
         <translation>保存主平场</translation>

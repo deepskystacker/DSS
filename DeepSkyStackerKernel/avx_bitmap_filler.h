@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 /****************************************************************************
 **
 ** Copyright (C) 2024, 2025 Martin Toeltsch
@@ -36,14 +37,13 @@
 ****************************************************************************/
 #include "BitMapFiller.h"
 
-namespace DSS { class OldProgressBase; }
 
 class AvxBitmapFiller : public BitmapFillerBase
 {
 private:
 	std::vector<std::uint8_t> sourceBuffer;
 public:
-	AvxBitmapFiller(CMemoryBitmap* pB, DSS::OldProgressBase* pP);
+	AvxBitmapFiller(CMemoryBitmap* pB, QPromise<void>* pP);
 	AvxBitmapFiller(const AvxBitmapFiller&) = default; // For cloning.
 	virtual ~AvxBitmapFiller() override {}
 
@@ -56,7 +56,7 @@ public:
 class NonAvxBitmapFiller : public BitmapFillerBase
 {
 public:
-	NonAvxBitmapFiller(CMemoryBitmap* pB, DSS::OldProgressBase* pP);
+	NonAvxBitmapFiller(CMemoryBitmap* pB, QPromise<void>* pP);
 	NonAvxBitmapFiller(const NonAvxBitmapFiller&) = default; // For cloning.
 	virtual ~NonAvxBitmapFiller() override {}
 

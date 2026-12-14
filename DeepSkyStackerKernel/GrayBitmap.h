@@ -1,8 +1,8 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "MemoryBitmap.h"
 #include "CFABitmapInfo.h"
 
-namespace DSS { class OldProgressDlg; }
 
 namespace {
 	template <typename TType>
@@ -61,7 +61,7 @@ private:
 	inline bool	IsXYOk(size_t x, size_t y) const
 	{
 		// Remove the test for >= 0 for size_t
-		return (x < m_lWidth && y < m_lHeight);
+		return (x < static_cast<size_t>(m_lWidth) && y < static_cast<size_t>(m_lHeight));
 	}
 
 	size_t GetOffset(const size_t x, const size_t y) const
@@ -188,7 +188,7 @@ public:
 	virtual bool SetScanLine(size_t j, void* pScanLine) override;
 	virtual std::shared_ptr<CMultiBitmap> CreateEmptyMultiBitmap() const override;
 
-	virtual void RemoveHotPixels(DSS::OldProgressBase* pProgress = nullptr) override;
+	virtual void RemoveHotPixels(QPromise<void>* pProgress = nullptr) override;
 
 	TType* GetGrayPixel(const int i, const int j)
 	{

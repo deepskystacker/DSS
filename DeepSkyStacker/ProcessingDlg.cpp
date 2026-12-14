@@ -38,7 +38,7 @@
 #include "DeepSkyStacker.h"
 #include "ProcessingDlg.h"
 #include "MtfAutostretchSettings.h"
-#include "oldprogressdlg.h"
+#include "progressdlg.h"
 #include "selectrect.h"
 #include "FrameInfoSupport.h"
 #include "SavePicture.h"
@@ -268,7 +268,7 @@ namespace DSS
 		controls->asinhStretchSlider->setValue(static_cast<int>(DefaultAsinhBeta * 10.0f));
 
 		controls->asinhBPSpinBox->setValue(DefaultAsinhBP);
-		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * 1000.0f));
+		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * AsinHBPSliderScale));
 
 		zeroColourBalanceControls();
 		zeroMtfControls();
@@ -399,6 +399,8 @@ namespace DSS
 
 		connect(controls->asinhHumanWeighted, &QCheckBox::checkStateChanged, this, &ProcessingDlg::asinhHumanWeightedChanged);
 
+		connect(controls->asinhAutostretchButton, &QPushButton::clicked, this, &ProcessingDlg::onAsinhAutostretch);
+
 		connect(controls->asinhApply, &QPushButton::pressed, this, &ProcessingDlg::asinhApplyPressed);
 
 		connect(controls->redSlider, &QSlider::valueChanged, this, [this]() { redSliderTimer.start(200);  });
@@ -461,27 +463,26 @@ namespace DSS
 
 			if (QDialog::Accepted == dlg.exec())
 			{
-				OldProgressDlg progress{ DeepSkyStacker::instance() };
 				StarMaskEngine starMaskEngine;
+				const fs::path file{ dlg.outputFile() };
+				const bool isFits{ dlg.outputIsFits() };
+				const QString description{ tr("Star Mask created by DeepSkyStacker", "IDS_STARMASKDESCRIPTION") };
+				const QString strText(tr("Saving the Star Mask in %1", "IDS_SAVINGSTARMASK").arg(file.generic_u16string()));
 
-				progress.SetJointProgress(true);
-				std::shared_ptr<CMemoryBitmap> pBitmap = dssApp->deepStack().GetStackedBitmap().GetBitmap(&progress);
-				if (std::shared_ptr<CMemoryBitmap> pStarMask = starMaskEngine.createStarMask(pBitmap.get(), &progress))
-				{
-					// Save the star mask to a file
-					fs::path file{ dlg.outputFile() };
-					bool isFits{ dlg.outputIsFits() };
-
-					const QString description{ tr("Star Mask created by DeepSkyStacker", "IDS_STARMASKDESCRIPTION") };
-
-					const QString strText(tr("Saving the Star Mask in %1", "IDS_SAVINGSTARMASK").arg(file.generic_u16string()));
-					progress.Start2(strText, 0);
-					if (isFits)
-						WriteFITS(file, pStarMask.get(), &progress, description);
-					else
-						WriteTIFF(file, pStarMask.get(), &progress, description);
-				}
-				progress.End2();
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						progress->setJointProgress(true);
+						std::shared_ptr<CMemoryBitmap> pBitmap = dssApp->deepStack().GetStackedBitmap().GetBitmap(subBar(progress));
+						if (std::shared_ptr<CMemoryBitmap> pStarMask = starMaskEngine.createStarMask(pBitmap.get(), subBar(progress)))
+						{
+							// Save the star mask to a file
+							if (isFits)
+								WriteFITS(file, pStarMask.get(), subBar(progress), description);
+							else
+								WriteTIFF(file, pStarMask.get(), subBar(progress), description);
+						}
+						progress->endSub();
+					});
 
 			}
 
@@ -499,7 +500,6 @@ namespace DSS
 		//
 		// Load the output file created at the end of the stacking process.
 		//
-		OldProgressDlg dlg{ DeepSkyStacker::instance() };
 		bool ok { false };
 
 		undoRedoStack.clear();
@@ -515,9 +515,12 @@ namespace DSS
 
 		QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 		dssApp->deepStack().reset();
-		dssApp->deepStack().SetProgress(&dlg);
-		ok = dssApp->deepStack().LoadStackedInfo(file);
-		dssApp->deepStack().SetProgress(nullptr);
+		runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+			{
+				dssApp->deepStack().SetProgress(subBar(progress));
+				ok = dssApp->deepStack().LoadStackedInfo(file);
+				dssApp->deepStack().SetProgress(nullptr);
+			});
 		QGuiApplication::restoreOverrideCursor();
 
 		if (ok)
@@ -571,8 +574,6 @@ namespace DSS
 			// 
 			fileDialog.setOption(QFileDialog::DontUseNativeDialog, true);
 
-			DSS::OldProgressDlg dlg{ DeepSkyStacker::instance() };
-
 			directory = settings.value("Folders/SaveDSIFolder").toString();
 			extension = settings.value("Folders/SavePictureExtension").toString();
 			if (extension.isEmpty()) extension = "tif";
@@ -584,7 +585,12 @@ namespace DSS
 			if (!directory.isEmpty())
 				fileDialog.setDirectory(directory);
 
-			if (QDialog::Accepted == fileDialog.exec())
+			// There are known memory leaks in QFileDialog::exec() on Windows,
+			// some on the shell's own threads, so disable VLD for all threads
+			VLDGlobalDisable();
+			const auto result = fileDialog.exec();
+			VLDGlobalEnable();
+			if (QDialog::Accepted == result)
 			{
 				QStringList files = fileDialog.selectedFiles();
 
@@ -619,9 +625,12 @@ namespace DSS
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 				dssApp->deepStack().reset();
-				dssApp->deepStack().SetProgress(&dlg);
-				ok = dssApp->deepStack().LoadStackedInfo(file);
-				dssApp->deepStack().SetProgress(nullptr);
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						dssApp->deepStack().SetProgress(subBar(progress));
+						ok = dssApp->deepStack().LoadStackedInfo(file);
+						dssApp->deepStack().SetProgress(nullptr);
+					});
 				QGuiApplication::restoreOverrideCursor();
 
 				if (ok)
@@ -716,8 +725,6 @@ namespace DSS
 				compression = dlg.compression();
 				bool useRect = dlg.useRect();
 				DSSRect rect;			// Empty rectangle
-				DSS::OldProgressDlg progress{ DeepSkyStacker::instance() };
-
 
 				//
 				// If only wish to save the selected rectangle, copy it
@@ -743,28 +750,31 @@ namespace DSS
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
-				switch (index)
-				{
-				case 0:		// TIFF 16 bit
-					stackedBitmap.SaveTIFF16Bitmap(file, rect, &progress, compression);
-					break;
-				case 1:		// TIFF 32 bit integer
-					stackedBitmap.SaveTIFF32Bitmap(file, rect, &progress, false, compression);
-					break;
-				case 2:		// TIFF 32 bit rational
-					stackedBitmap.SaveTIFF32Bitmap(file, rect, &progress, true, compression);
-					break;
-				case 3:		// FITS 16 bit
-					stackedBitmap.SaveFITS16Bitmap(file, rect, &progress);
-					break;
-				case 4:		// FITS 32 bit integer
-					stackedBitmap.SaveFITS32Bitmap(file, rect, &progress, false);
-					break;
-				case 5:		// FITS 32 bit rational
-					stackedBitmap.SaveFITS32Bitmap(file, rect, &progress, true);
-					break;
-				default: break;
-				}
+				runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
+					{
+						switch (index)
+						{
+						case 0:		// TIFF 16 bit
+							stackedBitmap.SaveTIFF16Bitmap(file, rect, subBar(progress), compression);
+							break;
+						case 1:		// TIFF 32 bit integer
+							stackedBitmap.SaveTIFF32Bitmap(file, rect, subBar(progress), false, compression);
+							break;
+						case 2:		// TIFF 32 bit rational
+							stackedBitmap.SaveTIFF32Bitmap(file, rect, subBar(progress), true, compression);
+							break;
+						case 3:		// FITS 16 bit
+							stackedBitmap.SaveFITS16Bitmap(file, rect, subBar(progress));
+							break;
+						case 4:		// FITS 32 bit integer
+							stackedBitmap.SaveFITS32Bitmap(file, rect, subBar(progress), false);
+							break;
+						case 5:		// FITS 32 bit rational
+							stackedBitmap.SaveFITS32Bitmap(file, rect, subBar(progress), true);
+							break;
+						default: break;
+						}
+					});
 
 				if (file.has_parent_path())
 					directory = QString::fromStdU16String(file.parent_path().generic_u16string());
@@ -979,11 +989,11 @@ namespace DSS
 			ColorOrder{qRgb(255, 0, 0), static_cast<size_t>(redCount)},
 			ColorOrder{qRgb(0, 255, 0), static_cast<size_t>(greenCount)},
 			ColorOrder{qRgb(0, 0, 255), static_cast<size_t>(blueCount)} }};
-		int lLastHeight = 0;
+		size_t lLastHeight = 0;
 
 		std::sort(vColors.begin(), vColors.end());
 
-		for (int i = 0; i < vColors.size(); i++)
+		for (size_t i = 0; i < vColors.size(); i++)
 		{
 			if (vColors[i].m_lSize > lLastHeight)
 			{
@@ -994,7 +1004,7 @@ namespace DSS
 				double fGreen = qGreen(vColors[i].m_crColor);	// Get the green component of the colour
 				double fBlue = qBlue(vColors[i].m_crColor);	// Get the blue component of the colour
 
-				for (int j = i + 1; j < vColors.size(); j++)
+				for (size_t j = i + 1; j < vColors.size(); j++)
 				{
 					fRed += qRed(vColors[j].m_crColor);		// Get the red component of the colour
 					fGreen += qGreen(vColors[j].m_crColor);	// Get the green component of the colour
@@ -1008,7 +1018,7 @@ namespace DSS
 #pragma warning(push)
 #pragma warning(disable: 4267)
 #endif
-				painter.drawLine(static_cast<int>(X), lHeight - lLastHeight, static_cast<int>(X), lHeight - static_cast<int>(vColors[i].m_lSize));
+				painter.drawLine(static_cast<int>(X), static_cast<int>(lHeight - lLastHeight), static_cast<int>(X), lHeight - static_cast<int>(vColors[i].m_lSize));
 
 				lLastHeight = static_cast<int>(vColors[i].m_lSize);
 #ifdef _MSC_VER
@@ -1028,7 +1038,7 @@ namespace DSS
 		double				fSum[3] = { 0, 0, 0 };
 		double				fSquareSum[3] = { 0, 0, 0 };
 		double				fTotalPixels[3] = { 0, 0, 0 };
-		int				i;
+		size_t				i;
 
 		binCount = histo.GetRedHistogram().GetNrValues();
 
@@ -1043,12 +1053,12 @@ namespace DSS
 
 				histo.GetValues(i, redCount, greenCount, blueCount);
 
-				fSum[0] += redCount * i;	
-				fSum[1] += greenCount * i;
-				fSum[2] += blueCount * i;
-				fTotalPixels[0] += redCount;
-				fTotalPixels[1] += greenCount;
-				fTotalPixels[2] += blueCount;
+				fSum[0] += static_cast<double>(redCount) * static_cast<double>(i);	
+				fSum[1] += static_cast<double>(greenCount) * static_cast<double>(i);
+				fSum[2] += static_cast<double>(blueCount) * static_cast<double>(i);
+				fTotalPixels[0] += static_cast<double>(redCount);
+				fTotalPixels[1] += static_cast<double>(greenCount);
+				fTotalPixels[2] += static_cast<double>(blueCount)	;
 			};
 
 			fAverage[0] = fSum[0] / fTotalPixels[0];
@@ -1063,9 +1073,9 @@ namespace DSS
 
 				histo.GetValues(i, redCount, greenCount, blueCount);
 
-				fSquareSum[0] += pow(i - fAverage[0], 2) * redCount;
-				fSquareSum[1] += pow(i - fAverage[1], 2) * greenCount;
-				fSquareSum[2] += pow(i - fAverage[2], 2) * blueCount;
+				fSquareSum[0] += pow(static_cast<double>(i) - fAverage[0], 2) * static_cast<double>(redCount);
+				fSquareSum[1] += pow(static_cast<double>(i) - fAverage[1], 2) * static_cast<double>(greenCount);
+				fSquareSum[2] += pow(static_cast<double>(i) - fAverage[2], 2) * static_cast<double>(blueCount);
 			};
 
 			fStdDev[0] = sqrt(fSquareSum[0] / fTotalPixels[0]);
@@ -1092,7 +1102,7 @@ namespace DSS
 			{
 				double		fX,
 					fY;
-				fX = i;
+				fX = static_cast<double>(i);
 
 				fY = exp(-(fX - fAverage[0]) * (fX - fAverage[0]) / (fStdDev[0] * fStdDev[0] * 2)) * lWidth / static_cast<double>(binCount);
 				fY = lHeight - fY * lHeight;
@@ -1643,6 +1653,46 @@ namespace DSS
 
 		if (preview) emit onPreview(ProcessingFunction::MtfStretch);
 		else controls->mtfApply->setEnabled(true);
+	}
+
+	void ProcessingDlg::onAsinhAutostretch()
+	{
+		if (!imageLoaded)
+			return;
+
+		//
+		// Work on a normalised temporary copy so the statistics are in the range [0, 1]
+		//
+		DeepStack tempStack = undoRedoStack.current();
+		StackedBitmap& tempBitmap = tempStack.GetStackedBitmap();
+		tempBitmap.normalise();
+
+		float beta{ 0.0f };
+		float blackPoint{ 0.0f };
+		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint);
+
+		//
+		// Round to the precision the controls can display, so that what is shown is what is applied
+		//
+		asinhBeta = std::round(beta * 10.0f) / 10.0f;
+		asinhBP = std::round(blackPoint * 100000.0f) / 100000.0f;
+
+		previewTimer.stop();	// Discard any pending slider/spin box change
+
+		{
+			const QSignalBlocker betaSpinBoxBlocker(controls->asinhStretchSpinBox);
+			const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
+			const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
+			const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+
+			controls->asinhStretchSpinBox->setValue(asinhBeta);
+			controls->asinhStretchSlider->setValue(static_cast<int>(asinhBeta * 10.0f));
+			controls->asinhBPSpinBox->setValue(asinhBP);
+			controls->asinhBPSlider->setValue(static_cast<int>(asinhBP * AsinHBPSliderScale));
+		}
+
+		if (preview) emit onPreview(ProcessingFunction::AsinhStretch);
+		else controls->asinhApply->setEnabled(true);
 	}
 
 	void ProcessingDlg::setSelectionRect(const QRectF& rect)

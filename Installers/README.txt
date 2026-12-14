@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.2.2
+Welcome to DeepSkyStacker 6.3.0
 ===============================
 
 Reporting problems:
@@ -13,6 +13,94 @@ Known problems:
    then the exposure is set to zero.   This would be a lot of work to fix as it would require us to implement our own
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
+
+Changes for DeepSkyStacker 6.3.0
+================================
+
+1.  Bug fix: MasterDark and MasterDarkFlat files were written without the TIFF EXIF Exposure tag, and the code that
+    constructed the filenames had a few problems.   The code has now been re-written so that:
+
+    If the exposure time is >= 0.1 second, MasterDark and MasterDarkFlat files are now written with a file name that
+    includes the exposure with varying decimal digits of precision:
+        >= 0.1s: two digits (e.g.: MasterDarkFlat_ISO800_0.25s.tif)
+        >= 1s:   one digit (e.g.: MasterDarkFlat_ISO800_6.5s.tif)
+        >= 10s:  zero digits (e.g.: MasterDarkFlat_ISO800_10s.tif)
+
+    If the exposure is < 0.1 second, then the file name is written as fractions of a second with the '/' replaced
+    by '-' with no decimal digits for the divisor (e.g. MasterDarkFlat_ISO800_1-15s.tif).
+
+2.  Bug fix: Crash attempting to use either the MTF or ASinH stretch when processing a monochrome image.
+
+3.  Bug fix: If a file list file in the Most Recently Used list of file lists is on a drive that isn't "ready", a
+    std::filesystem::filesystem_error exception was thrown when checking the file status.  This terminated DeepSkyStacker.
+    The code was changed to avoid raising an exception.    Inaccessible file list entries will be removed from the MRU list.
+
+4.  If a floating point FITS file is being read and the data values read are outside the range [DATAMIN, DATAMAX] 
+    specified in the FITS header or defaulted from the FITS/DDP settings, issue a warning reporting the data range in
+    use and the actual out of range pixel values and stop processing the file.
+
+5.  Bug fix: Correction to handling of data in FITS files with signed integer data.   For example, when reading a FITS
+    file with two byte signed integer data, the values need to be adjusted from a range of [-32768, 32767] to a range
+    of [0, 65535] prior to scaling to the range used internally by DeepSkyStacker of [0.0, 255.0]
+
+6.  Change the default for the use of WCS data in FITS light frames to false.  This was done as some applications use
+    stale WCS data from the last frame that they plate solved, which is no good for accurate image alignment.
+
+7.  Bug fix: Claude Code assisted fixes to the WCS code as it was neither complete, nor correct.
+
+8.  Update boost to 1.92.0, cfitsio to 4.7.0, exiv2 to 0.28.9, expat to 2.9.0, freeglut to 3.8.0, libraw to 0.22.3,
+    tiff to 4.7.2, and zlib to 1.3.2.
+
+9.  Change the code in FITSUtil.cpp to allow ADU values that are slightly smaller than DATAMIN, or slightly larger than
+    DATAMAX when reading FITS files containing floating point data.  This is necessary because the quantization of the
+    data by RICE compression can result in values that are slightly outside the range [DATAMIN, DATAMAX].
+
+10. Update Qt to 6.12.1 for all platforms
+
+11. Change the code in DeepSkyStackerLive to use qwt for the graphs, rather than QtCharts which is now deprecated.  QtGraphs
+    was not an option because it uses the GPL license.
+
+12. Test version of an enhancement to allow flats, dark-flats, and the related bias frames to be shot with a different
+    ISO or Gain value from the lights, darks, and related bias frames.   This was reported by Ray Butler in the following
+    mailing list post: <https://groups.io/g/DeepSkyStacker/message/34084>.
+
+13. Increase the acceptable epsilon value for DATAMIN and DATAMAX to 1.0e-3 from 1.0e-4.
+
+14. Report frame offset (dX, dY) as the shift of the image centre rather than the shift of pixel (0,0)
+    For small image rotations the results are similar, but with large rotations, the rotation moves pixel (0,0) by hundreds
+    of pixels.  That lever arm swamps the real translation.  Reporting the shift of the centre pixel aligns with other
+    software such as Maxim DL.
+	
+15. Add support for plate-solving all images for registration and stacking using a C++ port of skyshot-solver.
+
+16: Write the final output image with plate-solved WCS information if writing as a FITS file.
+
+17. Stop star registration hanging on star-less (noise only) images.  On an image containing only noise the auto-threshold
+    search descended to 0.05%, which could be below the noise level. A large fraction of all pixels then became star
+    candidates, making registration extremely slow and producing many false stars that made Compute Offsets appear to hang.
+
+	- Estimate the image's noise sigma (MAD of adjacent-pixel differences) and
+  	  never let the auto-threshold go below max(0.05%, 3 sigma).
+	- Limit the threshold search to 30 iterations as a safety net.
+
+    Co-Authored-By: Claude Sonnet 5.5
+
+18. Reject star alignments that too few distinct stars agree with.  With a reference frame containing only noise "stars",
+    triangle matching could accept a false alignment, which was then stacked with no warnings.
+
+19. Bug fix: Incorrect star matching resulting in the wrong candidate pairs being rejected.
+
+20. Major code re-factoring so that long running code is no longer run on the UI thread.
+    The old progress dialogue is replaced with a completely new design that that actually runs that work in its own
+    thread pool and makes use of QPromise::setProgressRange() and QPromise::setProgressValue() to update the progress
+    bars.  This is something I've wanted to do for ages.
+    Claude Sonnet 5.5 was able to do a lot of the hard work for me with a fair amount of guidance.
+
+21. Add an Autostretch button to the AsinH stretch tab that automatically determines the black point and beta values
+    for the stretch.   The black point is set to 2.5 sigma below the median (or background) level.
+
+22. Add a line to the info.txt files when registering camera raw files reporting the White Balance setting that
+    DeepSkyStacker is using (None, Daylight or Camera)
 
 Changes for DeepSkyStacker 6.2.2
 ================================
@@ -42,7 +130,7 @@ Changes for DeepSkyStacker 6.2.2
     Write FITS files with the ROWORDER keyword set to TOP-DOWN.
 
 8.  Implement a Saturation tab for the processing pane.   It provides controls to adjust both saturation and
-    vibrance.  The vibrance control lets you to selectively boost the intensity of muted, less saturated colours.
+    vibrance.  The vibrance control lets you selectively boost the intensity of muted, less saturated colours.
     You would typically use this after Applying an MTF stretch, as that tends to desaturate colours in the image.
 
 9.  Fix some problems with the handling of the Apply buttons of the Processing tabs.

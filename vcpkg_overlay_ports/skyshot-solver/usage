@@ -1,0 +1,18 @@
+skyshot-solver provides CMake targets:
+
+Basic usage is:
+
+	find_package(skyshot CONFIG REQUIRED)
+	target_link_libraries(${PROJECT_NAME} PRIVATE skyshot::skyshot)
+
+and in code:
+
+	#include <skyshot/engine.hpp>
+
+	auto engine = skyshot::Engine::open("data/index");
+	skyshot::solve::SolveConfig cfg;
+	auto out = engine.solve_path("frame.fits", cfg);
+
+Notes:
+	This is a C++23 static library; the command-line tool, tests and examples are not built.
+	On MSVC the target adds /utf-8 /permissive- /EHsc /fp:precise to its consumers.

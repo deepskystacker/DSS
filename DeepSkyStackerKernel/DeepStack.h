@@ -1,5 +1,6 @@
 
 #pragma once
+#include "DSSProgressFwd.h"
 #include <zexcept.h>
 #include <filesystem>
 #include <QImage>
@@ -9,7 +10,6 @@ namespace fs = std::filesystem;
 #include "StackedBitmap.h"
 #include "BitmapExt.h"
 
-namespace DSS { class OldProgressBase; }
 class DeepStack
 {
 private :
@@ -17,7 +17,7 @@ private :
 	DSS::RGBHistogram histogram;
 	QVector<uchar> imageData_;
 	std::unique_ptr<QImage> image_;
-	DSS::OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	QString description_;
 
 public :
@@ -79,7 +79,7 @@ private :
 	void computeHistogram(DSS::RGBHistogram& Histo);
 
 public :
-	void	SetProgress(DSS::OldProgressBase *	pProgress)
+	void	SetProgress(QPromise<void>* pProgress)
 	{
 		m_pProgress = pProgress;
 	}

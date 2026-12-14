@@ -73,6 +73,6 @@ public:
 template <class T> inline
 void	FillDynamicStat(const std::vector<T>& vValues, CDynamicStats& DynStats)
 {
-	for (int i = 0; i < vValues.size(); i++)
+	for (size_t i = 0; i < vValues.size(); i++)
 		DynStats.AddValue(vValues[i]);
 }

@@ -1,8 +1,8 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "DSSCommon.h"
 #include "BitmapPartFile.h"
 
-namespace DSS { class OldProgressBase; }
 class CMemoryBitmap;
 class CMultiBitmap
 {
@@ -25,7 +25,7 @@ protected:
 private:
 	void	removeTempFiles();
 	void	InitParts();
-	std::shared_ptr<CMemoryBitmap> SmoothOut(CMemoryBitmap* pBitmap, DSS::OldProgressBase* const pProgress) const;
+	std::shared_ptr<CMemoryBitmap> SmoothOut(CMemoryBitmap* pBitmap, QPromise<void>* const pProgress) const;
 
 public:
 	CMultiBitmap() :
@@ -77,8 +77,8 @@ public:
 		return this->m_vImageOrder;
 	}
 
-	virtual bool AddBitmap(CMemoryBitmap* pMemoryBitmap, DSS::OldProgressBase* pProgress = nullptr);
-	virtual std::shared_ptr<CMemoryBitmap> GetResult(DSS::OldProgressBase* pProgress = nullptr);
+	virtual bool AddBitmap(CMemoryBitmap* pMemoryBitmap, QPromise<void>* pProgress = nullptr);
+	virtual std::shared_ptr<CMemoryBitmap> GetResult(QPromise<void>* pProgress = nullptr);
 	virtual int GetNrChannels() const = 0;
 	virtual int GetNrBytesPerChannel() const = 0;
 

@@ -271,8 +271,8 @@ int Multitask::GetNrCurrentOmpThreads() { return 1; } // Placeholder!!!
 
 void CMultiBitmap::removeTempFiles() {}
 void CMultiBitmap::SetBitmapModel(const CMemoryBitmap*) {}
-bool CMultiBitmap::AddBitmap(CMemoryBitmap*, OldProgressBase*) { return true; }
-std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(OldProgressBase*) { return std::shared_ptr<CMemoryBitmap>{}; }
+bool CMultiBitmap::AddBitmap(CMemoryBitmap*, QPromise<void>*) { return true; }
+std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(QPromise<void>*) { return std::shared_ptr<CMemoryBitmap>{}; }
 
 //void CYMGToRGB(double, double, double, double, double&, double&, double&) {}
 std::shared_ptr<CMemoryBitmap> CreateBitmap(const CBitmapCharacteristics&) { return std::shared_ptr<CMemoryBitmap>{}; }

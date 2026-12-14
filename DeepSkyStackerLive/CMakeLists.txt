@@ -8,6 +8,8 @@ set(COMPILE_WARNING_AS_ERROR YES)
 ################################################################################
 set(Header_Files
     "dssliveenums.h"
+	"ChartPage.h"
+	"ChartTab.h"
     "DeepSkyStackerLive.h"
     "EmailSettings.h"
     "LiveSettings.h"
@@ -20,6 +22,7 @@ set(Header_Files
 source_group("Header Files" FILES ${Header_Files})
 
 set(Source_Files
+    "ChartPage.cpp"
     "ChartTab.cpp"
     "DeepSkyStackerLive.cpp"
     "EmailSettings.cpp"
@@ -133,7 +136,7 @@ if(APPLE)
         MACOSX_BUNDLE_BUNDLE_NAME "DeepSkyStackerLive"
         MACOSX_BUNDLE_ICON_FILE "DSSLive.icns"
         MACOSX_BUNDLE_GUI_IDENTIFIER "com.github.deepskystacker.deepskystackerlive"
-        MACOSX_BUNDLE_COPYRIGHT "Copyright © 2018-2025, David C. Partridge; Copyright © 2006-2019, Luc Coiffier"
+        MACOSX_BUNDLE_COPYRIGHT "Copyright © 2018-2026, David C. Partridge; Copyright © 2006-2019, Luc Coiffier"
         INSTALL_RPATH "@executable_path/../Frameworks"
 )
 endif()
@@ -155,6 +158,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     ../DeepSkyStackerKernel
     ../ZClass
     ../Tools
+    ../qwt
   )
 
 if(WIN32)
@@ -192,7 +196,7 @@ if(MSVC)
             /Zi;
             /GS-
         >
-	    -W4 /wd4652 /wd4702 /wd4828 
+	    -W4 /wd4652 /wd4702 /wd4828 /wd4995 /wd4244 
 		-Zc:__cplusplus /openmp:experimental
         /MP;
         /utf-8;
@@ -246,10 +250,12 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Gui
     Qt6::Widgets
     Qt6::Network
-    Qt6::Charts
+    Qt6::Svg
+    Qt6::PrintSupport
 	DeepSkyStackerKernel
     DeepSkyStackerAVX
     ZClass
+    qwt
 )
 target_link_libraries(${PROJECT_NAME} PRIVATE Boost::container)
 target_link_libraries(${PROJECT_NAME} PRIVATE Exiv2::exiv2lib)

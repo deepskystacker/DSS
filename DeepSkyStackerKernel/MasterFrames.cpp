@@ -16,7 +16,7 @@ CMasterFrames::CMasterFrames() :
 	m_fDebloom{ Workspace{}.value("Stacking/Debloom", false).toBool() }
 {}
 
-bool CMasterFrames::LoadMasters(const CStackingInfo& stackingInfo, OldProgressBase* pProgress)
+bool CMasterFrames::LoadMasters(const CStackingInfo& stackingInfo, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	// If LoadMasters has already been called with this stackingInfo object, we return here.
@@ -56,7 +56,7 @@ bool CMasterFrames::LoadMasters(const CStackingInfo& stackingInfo, OldProgressBa
 
 /* ------------------------------------------------------------------- */
 
-void	CMasterFrames::ApplyMasterOffset(std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase * pProgress)
+void	CMasterFrames::ApplyMasterOffset(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	ZTRACE_RUNTIME("Subtracting Offset Frame");
@@ -66,13 +66,13 @@ void	CMasterFrames::ApplyMasterOffset(std::shared_ptr<CMemoryBitmap> pBitmap, Ol
 		if (pProgress)
 		{
 			const QString strText(QCoreApplication::translate("MasterFrame", "Subtracting Offset Frame", "IDS_SUBSTRACTINGOFFSET"));
-			pProgress->Start2(strText, 0);
+			pProgress->setProgressRange(0, 0);
 		};
 		Subtract(pBitmap, m_pMasterOffset, pProgress);
 	};
 }
 
-void CMasterFrames::ApplyMasterDark(std::shared_ptr<CMemoryBitmap> pBitmap, const STARVECTOR*, OldProgressBase * pProgress)
+void CMasterFrames::ApplyMasterDark(std::shared_ptr<CMemoryBitmap> pBitmap, const STARVECTOR*, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	ZTRACE_RUNTIME("Subtracting Dark Frame");
@@ -81,7 +81,7 @@ void CMasterFrames::ApplyMasterDark(std::shared_ptr<CMemoryBitmap> pBitmap, cons
 		m_MasterDark.Subtract(pBitmap, pProgress);
 }
 
-void	CMasterFrames::ApplyMasterFlat(std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase * pProgress)
+void	CMasterFrames::ApplyMasterFlat(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	if (m_MasterFlat.IsOk())
@@ -90,20 +90,20 @@ void	CMasterFrames::ApplyMasterFlat(std::shared_ptr<CMemoryBitmap> pBitmap, OldP
 		if (pProgress)
 		{
 			const QString strText(QCoreApplication::translate("MasterFrame", "Applying Flat Frame", "IDS_APPLYINGFLAT"));
-			pProgress->Start2(strText, 0);
+			pProgress->setProgressRange(0, 0);
 		};
 		m_MasterFlat.ApplyFlat(pBitmap, pProgress);
 	}
 }
 
-void	CMasterFrames::ApplyHotPixelInterpolation(std::shared_ptr<CMemoryBitmap> pBitmap, OldProgressBase * pProgress)
+void	CMasterFrames::ApplyHotPixelInterpolation(std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	if (m_MasterDark.IsOk())
 		m_MasterDark.InterpolateHotPixels(pBitmap, pProgress);
 }
 
-void CMasterFrames::ApplyAllMasters(std::shared_ptr<CMemoryBitmap> pBitmap, const STARVECTOR*, OldProgressBase* pProgress)
+void CMasterFrames::ApplyAllMasters(std::shared_ptr<CMemoryBitmap> pBitmap, const STARVECTOR*, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	CDeBloom debloom;

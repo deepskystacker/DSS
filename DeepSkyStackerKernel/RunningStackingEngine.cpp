@@ -56,7 +56,7 @@ void CRunningStackingEngine::CreatePublicBitmap()
 }
 
 
-bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, OldProgressBase* pProgress)
+bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -102,7 +102,10 @@ bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, OldProgressBase* pPr
 			strText = QCoreApplication::translate("RunningStackingEngine", "Stacking %1 bits gray %2 light frame\n%3", "IDS_STACKGRAYLIGHT").arg(lfi.m_lBitsPerChannel).arg(lfi.m_strInfos).arg(name);
 		
 		if (pProgress != nullptr)
-			pProgress->Start2(strText, lHeight);
+		{
+			pProgress->setProgressRange(0, lHeight);
+			startProgressText(pProgress, strText);
+		}
 
 		for (int j = 0; j < lHeight; j++)
 		{
@@ -136,11 +139,9 @@ bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, OldProgressBase* pPr
 				}
 			}
 			if (pProgress != nullptr)
-				pProgress->Progress2(j+1);
+				pProgress->setProgressValue(j+1);
 		}
 
-		if (pProgress != nullptr)
-			pProgress->End2();
 		m_lNrStacked++;
 		m_fTotalExposure += lfi.m_fExposure;
 		bResult = true;
@@ -175,7 +176,7 @@ bool	CRunningStackingEngine::ComputeOffset(CLightFrameInfo & lfi)
 
 		std::sort(vStarsDst.begin(), vStarsDst.end(), CompareStarLuminancy);
 
-		for (int i = 0;i<min(vStarsDst.size(), MaxNumberOfConsideredStars);i++)
+		for (size_t i = 0;i<min(vStarsDst.size(), MaxNumberOfConsideredStars);i++)
 			m_MatchingStars.AddTargetedStar(vStarsDst[i].m_fX, vStarsDst[i].m_fY);
 
 		m_MatchingStars.SetSizes(lfi.RenderedWidth(), lfi.RenderedHeight());

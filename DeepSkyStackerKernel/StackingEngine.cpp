@@ -700,7 +700,7 @@ namespace
 	// Returns:
 	//   true:  offsets have been computed.
 	//   false: offset calculation was stopped by pressing "Cancel".
-	bool computeOffsets(CStackingEngine* const pStackingEngine, OldProgressBase* const pProg, const int nrBitmaps)
+	bool computeOffsets(CStackingEngine* const pStackingEngine, DSS::ProgressBars* const pProg, const int nrBitmaps)
 	{
 		ZFUNCTRACE_RUNTIME();
 		const int nrProcessors = Multitask::GetNrProcessors();
@@ -726,10 +726,10 @@ namespace
 		bool useWCS = workspace.value("Stacking/UseWCS", true).toBool();
 
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
-		DSS::WCSInfo referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
+		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
 
 		if (pProg != nullptr)
-			pProg->Progress1(strText, 0);
+			pProg->setMainProgress(0, strText);
 
 	#pragma omp parallel for schedule(dynamic) default(shared) shared(stop, nLoopCount, strText) if(nrProcessors > 1 && !(haveWCS && useWCS))
 		for (int i = 1; i < nrBitmaps; ++i)
@@ -740,7 +740,7 @@ namespace
 				continue;
 
 			if (omp_get_thread_num() == 0 && pProg != nullptr)
-				pProg->Progress1(strText, nLoopCount.load());
+				pProg->setMainProgress(nLoopCount.load(), strText);
 
 			bool offsetComputed = false;
 			
@@ -751,22 +751,33 @@ namespace
 				// Get a const reference to the WCS info of this bitmap
 				const DSS::WCSInfo& wcsInfo = frameInfo.wcsInfo;
 
-				// Compute the offset using the WCS information of this frame and the reference frame.
-				auto [xOffset, yOffset] = wcsInfo.offsetXY(referenceWCSInfo);
-				ZTRACE_RUNTIME("Frame %d WCS offset to reference frame: x=%.3f, y=%.3f", i, xOffset, yOffset);
+				// Compute the transformation that maps this frame onto the
+				// reference frame from the WCS information of the two frames.
+				// There is none if e.g. a matrix is singular, or one frame is
+				// a mirror image of the other.
+				const auto wcsTransformation = wcsInfo.transformationTo(referenceWCSInfo,
+					frameInfo.RenderedWidth(), frameInfo.RenderedHeight(),
+					frameInfo.IsSuperPixel() ? 2 : 1, lightFrames[0].IsSuperPixel() ? 2 : 1);
+				const bool wcsUsable = wcsTransformation.has_value();
 
-				// Compute the angle (rotation) of this frame with respect to the reference frame using the WCS information.
-				auto angle = wcsInfo.rotationFrom(referenceWCSInfo);
-				ZTRACE_RUNTIME("Frame %d WCS rotation to reference frame: %.3f deg", i, angle);
+				if (wcsUsable)
+				{
+					//
+					// Set the transformation, and derive the offsets and the
+					// angle (radians) from it exactly as is done for the
+					// transformation that star matching produces.
+					//
+					frameInfo.m_BilinearParameters = *wcsTransformation;
+					wcsTransformation->Offsets(frameInfo.m_fXOffset, frameInfo.m_fYOffset);
+					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.RenderedWidth());
+					ZTRACE_RUNTIME("Frame %d WCS offset to reference frame: x=%.3f, y=%.3f, rotation: %.3f deg",
+						i, frameInfo.m_fXOffset, frameInfo.m_fYOffset, frameInfo.m_fAngle * 180.0 / std::numbers::pi);
+				}
+				else
+					ZTRACE_RUNTIME("Frame %d: no usable transformation from WCS information, using star matching", i);
 
-				//
-				// We now have what we need from the WCS information, so we can set the offsets and rotation for this bitmap.
-				//
-				frameInfo.m_fXOffset = xOffset;
-				frameInfo.m_fYOffset = yOffset;
-				frameInfo.m_fAngle = angle;	
-
-				offsetComputed = true;
+				// If the WCS was unusable, fall back to star matching.
+				offsetComputed = wcsUsable || pStackingEngine->ComputeLightFrameOffset(i);
 			}
 			else
 			{
@@ -781,16 +792,16 @@ namespace
 
  				if (omp_get_thread_num() == 0 && pProg != nullptr)
  				{
-					pProg->Progress1(strText, nLoopCount.load());
- 					stop = pProg->IsCanceled();
+					pProg->setMainProgress(nLoopCount.load(), strText);
+ 					stop = pProg->isCanceled();
  				}
 			}
 			else
 			{
 				if (omp_get_thread_num() == 0 && pProg != nullptr)
 				{
-					pProg->Progress1(strText, nLoopCount.load());
-					stop = pProg->IsCanceled();
+					pProg->setMainProgress(nLoopCount.load(), strText);
+					stop = pProg->isCanceled();
 				}
 				pStackingEngine->getBitmap(i).m_bDisabled = true;			
 			}
@@ -828,7 +839,7 @@ void CStackingEngine::ComputeOffsets()
 	const int lLast = static_cast<int>(static_cast<double>(bitmapsToStack.size()) * m_fKeptPercentage / 100.0);
 
 	if (m_pProgress)
-		m_pProgress->Start1(strText, lLast, true);
+		m_pProgress->beginMain(strText, lLast, true);
 
 	// The first bitmap is the best one
 	if (bitmapsToStack.size() > 1)
@@ -1135,9 +1146,9 @@ void CStackingEngine::ComputeBitmap()
 
 			const QString strText(QCoreApplication::translate("StackingEngine", "Computing Final Picture (%1)", "IDS_COMPUTINGMEDIANLIGHT").arg(strMethod));
 
-			m_pProgress->Start1(strText, 1, true);
-			m_pProgress->Progress1(strText, 0);
-			m_pProgress->SetJointProgress(true);
+			m_pProgress->beginMain(strText, 1, true);
+			m_pProgress->setMainProgress(0, strText);
+			m_pProgress->setJointProgress(true);
 		}
 
 #if defined(Q_CC_CLANG)
@@ -1169,11 +1180,11 @@ void CStackingEngine::ComputeBitmap()
 			m_fStarTrailsAngle = std::atan2(fY2 - fY1, fX2 - fX1);
 		}
 
-		m_pOutput = m_pMasterLight->GetResult(m_pProgress);
+		m_pOutput = m_pMasterLight->GetResult(subBar(m_pProgress));
 		m_pMasterLight.reset();
 
 		if (m_pProgress)
-			m_pProgress->SetJointProgress(false);
+			m_pProgress->setJointProgress(false);
 	}
 }
 
@@ -1245,7 +1256,7 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 
 	QString strText = QCoreApplication::translate("StackingEngine", "Stacking - Adjust Bayer - Compute adjustment", "IDS_STACKING_COMPUTINGADJUSTMENT");
 	if (m_pProgress != nullptr)
-		m_pProgress->Start1(strText, static_cast<int>(m_vPixelTransforms.size()), false);
+		m_pProgress->beginMain(strText, static_cast<int>(m_vPixelTransforms.size()), false);
 
 	float* const pRed = pCover->GetRedPixel(0, 0);
 	float* const pGreen = pCover->GetGreenPixel(0, 0);
@@ -1260,8 +1271,8 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 		if (m_pProgress != nullptr)
 		{
 			strText = QCoreApplication::translate("StackingEngine", "Compute adjustment %1 of %2", "IDS_COMPUTINGADJUSTMENT").arg(lNrBitmaps).arg(m_vPixelTransforms.size());
-			m_pProgress->Progress1(strText, lNrBitmaps);
-			m_pProgress->Start2(QString(" "), m_rcResult.width() * m_rcResult.height());
+			m_pProgress->setMainProgress(lNrBitmaps, strText);
+			subBar(m_pProgress)->setProgressRange(0, m_rcResult.width() * m_rcResult.height());
 		}
 
 #pragma omp parallel for schedule(static, 250) default(shared) shared(PixTransform) if(Multitask::GetNrProcessors() > 1)
@@ -1308,11 +1319,11 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 				}
 			}
 			if (m_pProgress != nullptr && omp_get_thread_num() == 0)
-				m_pProgress->Progress2(j * m_rcResult.width());
+				subBar(m_pProgress)->setProgressValue(j * m_rcResult.width());
 		}
 
 		if (m_pProgress != nullptr && omp_get_thread_num() == 0)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 		++lNrBitmaps;
 	}
 
@@ -1321,9 +1332,10 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 	if (m_pProgress != nullptr)
 	{
 		strText = QCoreApplication::translate("StackingEngine", "Stacking - Adjust Bayer - Apply adjustment", "IDS_STACKING_APPLYINGADJUSTMENT");
-		m_pProgress->Start1(strText, 2, false);
+		m_pProgress->beginMain(strText, 2, false);
 		strText = QCoreApplication::translate("StackingEngine", "Compute maximum adjustment", "IDS_STACKING_COMPUTEMAXADJUSTMENT");
-		m_pProgress->Start2(strText, m_rcResult.width() * m_rcResult.height());
+		subBar(m_pProgress)->setProgressRange(0, m_rcResult.width() * m_rcResult.height());
+		startProgressText(subBar(m_pProgress), strText);
 	}
 
 	//
@@ -1347,15 +1359,16 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 		}
 
 		if (m_pProgress != nullptr)
-			m_pProgress->Progress2(j * m_rcResult.width());
+			subBar(m_pProgress)->setProgressValue(j * m_rcResult.width());
 	}
 
 	if (m_pProgress != nullptr)
 	{
-		m_pProgress->End2();
-		m_pProgress->Progress1(1);
+		m_pProgress->endSub();
+		m_pProgress->mainBar().setProgressValue(1);
 		strText = QCoreApplication::translate("StackingEngine", "Applying adjustment", "IDS_STACKING_APPLYADJUSTMENT");
-		m_pProgress->Start2(strText, m_rcResult.width() * m_rcResult.height());
+		subBar(m_pProgress)->setProgressRange(0, m_rcResult.width() * m_rcResult.height());
+		startProgressText(subBar(m_pProgress), strText);
 	}
 
 	//
@@ -1388,11 +1401,11 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 		}
 
 		if (m_pProgress != nullptr)
-			m_pProgress->Progress2(j * m_rcResult.width());
+			subBar(m_pProgress)->setProgressValue(j * m_rcResult.width());
 	}
 
 	if (m_pProgress != nullptr)
-		m_pProgress->End2();
+		m_pProgress->endSub();
 
 	return true;
 }
@@ -1423,24 +1436,23 @@ bool CStackingEngine::SaveCalibratedAndRegisteredLightFrame(CMemoryBitmap* pBitm
 		if (m_pProgress)
 		{
 			const QString strText(QCoreApplication::translate("StackingEngine", "Saving Registered and Calibrated image in %1", "IDS_SAVINGINTERMEDIATE").arg(strOutputFile));
-			m_pProgress->Start2(strText, 0);
 		}
 		const QString description("Registered and Calibrated light frame");
 		if (m_IntermediateFileFormat == IFF_TIFF)
 		{
-			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, m_pProgress, TF_UNKNOWN, TC_NONE, description,
+			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), TF_UNKNOWN, TC_NONE, description,
 				pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure, pTaskInfo->m_fAperture
 			);
 		}
 		else
 		{
-			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description,
+			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description,
 				pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure
 			);
 		}
 
 		if (m_pProgress)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return bResult;
@@ -1471,7 +1483,6 @@ bool CStackingEngine::SaveCalibratedLightFrame(std::shared_ptr<CMemoryBitmap> pB
 		if (m_pProgress)
 		{
 			const QString strText(QCoreApplication::translate("StackingEngine", "Saving Calibrated image in %1", "IDS_SAVINGCALIBRATED").arg(strOutputFile));
-			m_pProgress->Start2(strText, 0);
 		}
 
 		std::shared_ptr<CMemoryBitmap> pOutBitmap;
@@ -1479,7 +1490,7 @@ bool CStackingEngine::SaveCalibratedLightFrame(std::shared_ptr<CMemoryBitmap> pB
 		if (m_bSaveCalibratedDebayered)
 		{
 			// Debayer the image
-			if (!DebayerPicture(pBitmap.get(), pOutBitmap, m_pProgress))
+			if (!DebayerPicture(pBitmap.get(), pOutBitmap, subBar(m_pProgress)))
 				pOutBitmap = pBitmap;
 		}
 		else
@@ -1497,13 +1508,13 @@ bool CStackingEngine::SaveCalibratedLightFrame(std::shared_ptr<CMemoryBitmap> pB
 		const QString description("Calibrated light frame");
 		if (m_IntermediateFileFormat == IFF_TIFF)
 		{
-			bResult = WriteTIFF(strOutputFile.toStdU16String(), pOutBitmap.get(), m_pProgress, TF_UNKNOWN, TC_NONE, description,
+			bResult = WriteTIFF(strOutputFile.toStdU16String(), pOutBitmap.get(), subBar(m_pProgress), TF_UNKNOWN, TC_NONE, description,
 				pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure, pTaskInfo->m_fAperture
 			);
 		}
 		else
 		{
-			bResult = WriteFITS(strOutputFile.toStdU16String(), pOutBitmap.get(), m_pProgress, description,
+			bResult = WriteFITS(strOutputFile.toStdU16String(), pOutBitmap.get(), subBar(m_pProgress), description,
 				pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure
 			);
 		}
@@ -1512,7 +1523,7 @@ bool CStackingEngine::SaveCalibratedLightFrame(std::shared_ptr<CMemoryBitmap> pB
 			pCFABitmapInfo->UseSuperPixels(true);
 	
 		if (m_pProgress)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return bResult;
@@ -1541,15 +1552,15 @@ bool CStackingEngine::SaveDeltaImage( CMemoryBitmap* pBitmap) const
 		strOutputFile = QDir::toNativeSeparators(strOutputFile);
 
 		if (m_pProgress)
-			m_pProgress->Start2(0);
+			subBar(m_pProgress)->setProgressRange(0, 0);
 		
 		const QString description("Delta Cosmetic Image");
 		if (m_IntermediateFileFormat == IFF_TIFF)
-			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, m_pProgress, TF_UNKNOWN, TC_NONE, description);
+			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), TF_UNKNOWN, TC_NONE, description);
 		else
-			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description);
+			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description);
 		if (m_pProgress)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return bResult;
@@ -1580,15 +1591,14 @@ bool CStackingEngine::SaveCometImage(CMemoryBitmap* pBitmap) const
 		if (m_pProgress)
 		{
 			const QString strText(QCoreApplication::translate("StackingEngine", "Saving Calibrated image in %1", "IDS_SAVINGCALIBRATED").arg(strOutputFile));
-			m_pProgress->Start2(strText, 0);
 		}
 		const QString description("Comet alone");
 		if (m_IntermediateFileFormat == IFF_TIFF)
-			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description);
+			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description);
 		else
-			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description);
+			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description);
 		if (m_pProgress)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return bResult;
@@ -1619,17 +1629,16 @@ bool CStackingEngine::SaveCometlessImage(CMemoryBitmap* pBitmap) const
 		if (m_pProgress)
 		{
 			const QString strText(QCoreApplication::translate("StackingEngine", "Saving Calibrated image in %1", "IDS_SAVINGCALIBRATED").arg(strOutputFile));
-			m_pProgress->Start2(strText, 0);
 		}
 
 		const QString description("Cometless image");
 		if (m_IntermediateFileFormat == IFF_TIFF)
-			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description);
+			bResult = WriteTIFF(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description);
 		else
-			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, m_pProgress, description);
+			bResult = WriteFITS(strOutputFile.toStdU16String(), pBitmap, subBar(m_pProgress), description);
 
 		if (m_pProgress)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return bResult;
@@ -1644,7 +1653,7 @@ namespace
 		CEntropyInfo m_EntropyWindow{};
 		std::shared_ptr<CMemoryBitmap> m_pTempBitmap{};
 	private:
-		OldProgressBase* m_pProgress;
+		QPromise<void>* m_pProgress;
 		std::shared_ptr<CMemoryBitmap> m_pBitmap;
 		CPixelTransform m_PixTransform{};
 		CTaskInfo* pStackTaskInfo{ nullptr };
@@ -1658,7 +1667,7 @@ namespace
 		CStackTask() = delete;
 		~CStackTask() = default;
 		// Note: pBitmap and bgc are by-value and will be moved into the member variables.
-		explicit CStackTask(std::shared_ptr<CMemoryBitmap> pBitmap, BackgroundCalibrator const& bgc, OldProgressBase* pProgress) :
+		explicit CStackTask(std::shared_ptr<CMemoryBitmap> pBitmap, BackgroundCalibrator const& bgc, QPromise<void>* pProgress) :
 			m_pProgress{ pProgress },
 			m_pBitmap{ std::move(pBitmap) },
 			bgCal{ bgc }
@@ -1702,7 +1711,7 @@ namespace
 				ZTRACE_RUNTIME("AvxStacking::stack %d rows in chunks of size %d", height, lineBlockSize);
 
 			if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-				m_pProgress->Progress2(progress += nrProcessors * lineBlockSize);
+				m_pProgress->setProgressValue(progress += nrProcessors * lineBlockSize);
 		}
 	}
 
@@ -1740,7 +1749,10 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 	{
 		if (pPrg == nullptr)
 			return;
-		pPrg->Start2(std::invoke(std::forward<decltype(textGenerator)>(textGenerator)), hundredPercent);
+		subBar(pPrg)->setProgressRange(0, hundredPercent);
+		if (hundredPercent > 1)
+			if (const QString text = std::invoke(textGenerator); !text.isEmpty())
+				startProgressText(subBar(pPrg), text);
 	};
 
 	bool bResult = false;
@@ -1751,14 +1763,12 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 	// Two cases : Bayer Drizzle or not Bayer Drizzle - that is the question
 	if (static_cast<bool>(pInBitmap) && pTaskInfo != nullptr)
 	{
-		const QString previousStart2Text = m_pProgress != nullptr ? m_pProgress->GetStart2Text() : QString{};
-
 		C16BitGrayBitmap* pGrayBitmap = dynamic_cast<C16BitGrayBitmap*>(pInBitmap.get());
 		if (pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_AHD)
 		{
 			// Start by demosaicing the input bitmap
 			ProgressStart2([] { return QCoreApplication::translate("StackingEngine", "Interpolating with Adaptive Homogeneity Directed (AHD)", "IDS_AHDDEMOSAICING"); }, 0);
-			AHDDemosaicing<std::uint16_t>(pGrayBitmap, pBitmap, m_pProgress);
+			AHDDemosaicing<std::uint16_t>(pGrayBitmap, pBitmap, subBar(m_pProgress));
 		}
 		else
 			pBitmap = pInBitmap;
@@ -1774,7 +1784,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		}
 		backgroundCalib->calculateModelParameters(*pBitmap, isFirstLightframe, isFirstLightframe ? currentLightFrame.generic_u8string().c_str() : nullptr);
 
-		CStackTask StackTask{ pBitmap, *backgroundCalib, m_pProgress };
+		CStackTask StackTask{ pBitmap, *backgroundCalib, subBar(m_pProgress) };
 
 		// Create the output bitmap
 		const int lHeight = pBitmap->Height();
@@ -1808,7 +1818,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		if (pTaskInfo->m_Method == MBP_ENTROPYAVERAGE)
 		{
 			ProgressStart2([] { return QCoreApplication::translate("StackingEngine", "Computing Entropy", "IDS_COMPUTINGENTROPY"); }, 0);
-			StackTask.m_EntropyWindow.Init(pBitmap, 10, m_pProgress);
+			StackTask.m_EntropyWindow.Init(pBitmap, 10, subBar(m_pProgress));
 		}
 
 		// Create a master light to enable stacking
@@ -1856,7 +1866,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 		if (static_cast<bool>(StackTask.m_pTempBitmap))
 		{
-			ProgressStart2([&previousStart2Text] { return previousStart2Text; }, lHeight);
+			ProgressStart2([] { return QString{}; }, lHeight);
 
 			AvxEntropy avxEntropy(*pBitmap, StackTask.m_EntropyWindow, m_pEntropyCoverage.get());
 
@@ -1871,7 +1881,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			else if (static_cast<bool>(m_pComet) && bComet)
 			{
 				// Subtract the comet from the light frame
-				ShiftAndSubtract(StackTask.m_pTempBitmap, m_pComet, m_pProgress, -PixTransform.m_fXCometShift, -PixTransform.m_fYCometShift);
+				ShiftAndSubtract(StackTask.m_pTempBitmap, m_pComet, subBar(m_pProgress), -PixTransform.m_fXCometShift, -PixTransform.m_fYCometShift);
 			}
 
 			// First try AVX accelerated code, if not supported -> run conventional code.
@@ -1951,11 +1961,11 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			else if ((pTaskInfo->m_Method != MBP_ENTROPYAVERAGE) && static_cast<bool>(m_pMasterLight) && static_cast<bool>(StackTask.m_pTempBitmap))
 			{
 				if (futureForWrite.valid())
-					futureForWrite.get();
+					std::ignore = futureForWrite.get();
 				const auto writeTask = [masterLight = this->m_pMasterLight](std::shared_ptr<CMemoryBitmap> tempBitmap) -> bool {
 					return masterLight->AddBitmap(tempBitmap.get(), nullptr);
 				};
-//				m_pMasterLight->AddBitmap(StackTask.m_pTempBitmap.get(), m_pProgress);
+//				m_pMasterLight->AddBitmap(StackTask.m_pTempBitmap.get(), subBar(m_pProgress));
 				futureForWrite = std::async(std::launch::async, writeTask, StackTask.m_pTempBitmap);
 			}
 
@@ -1977,7 +1987,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		}
 
 		if (m_pProgress != nullptr)
-			m_pProgress->End2();
+			m_pProgress->endSub();
 	}
 
 	return std::make_pair(bResult, std::move(futureForWrite));
@@ -2026,7 +2036,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 				const QString strText(QCoreApplication::translate("StackingEngine", "The process needs temporarily %1 of free space on the %2 drive.\nOnly %3 are available on this drive.", "IDS_RECAP_WARNINGDISKSPACE").arg(strNeededSpace).arg(QString::fromWCharArray(strDrive.wstring().c_str())).arg(strFreeSpace) +
 									  QCoreApplication::translate("StackingEngine", "\nDo you really want to continue?", "IDS_WANTTOCONTINUE"));
-				bContinue = m_pProgress->Warning(strText);
+				bContinue = m_pProgress->warning(strText);
 			}
 		} break;
 
@@ -2112,7 +2122,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 				{
 					// Do stack these
 					CMasterFrames MasterFrames;
-					MasterFrames.LoadMasters(*pStackingInfo, m_pProgress);
+					MasterFrames.LoadMasters(*pStackingInfo, subBar(m_pProgress));
 
 					this->pTaskInfo = pStackingInfo->m_pLightTask;
 
@@ -2144,7 +2154,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 					};
 
 					const auto ReadTask = [this, lightFrameIndexes = GetLightframeInfoIndexes(pStackingInfo->m_pLightTask->m_vBitmaps)](
-						const size_t lightFrameNdx, OldProgressBase* pProgress
+						const size_t lightFrameNdx, QPromise<void>* pProgress
 					) -> std::pair<std::shared_ptr<CMemoryBitmap>, int>
 					{
 						if (lightFrameNdx >= lightFrameIndexes.size())
@@ -2165,7 +2175,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 							return { {}, -1 };
 					};
 
-					auto futureForRead = std::async(std::launch::deferred, ReadTask, 0, m_pProgress); // Load first lightframe synchronously.
+					auto futureForRead = std::async(std::launch::deferred, ReadTask, 0, subBar(m_pProgress)); // Load first lightframe synchronously.
 					const auto firstBitmap = bitmapsToStack.cbegin();
 
 					using T = std::future<bool>;
@@ -2229,10 +2239,10 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 						if (m_pProgress != nullptr)
 						{
-							m_pProgress->Progress1(QCoreApplication::translate(
+							m_pProgress->setMainProgress(m_lNrStacked + 1, QCoreApplication::translate(
 								"StackingEngine", "Stacking %1 of %2 - Offset [%3,%4] - Angle : %5\xc2\xb0 ", "IDS_STACKING_PICTURE")
 								.arg(m_lNrStacked + 1).arg(m_lNrCurrentStackable).arg(lightframeInfo.m_fXOffset, 0, 'f', 1).arg(lightframeInfo.m_fYOffset, 0, 'f', 1)
-								.arg(lightframeInfo.m_fAngle * 180 / std::numbers::pi, 0, 'f', 1), m_lNrStacked + 1);
+								.arg(lightframeInfo.m_fAngle * 180 / std::numbers::pi, 0, 'f', 1));
 						}
 
 						if (lightframeInfo.m_lNrChannels == 3)
@@ -2242,7 +2252,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 						ZTRACE_RUNTIME(strText);
 						// First apply transformations
-						MasterFrames.ApplyAllMasters(pBitmap, std::addressof(lightframeInfo.m_vStars), m_pProgress);
+						MasterFrames.ApplyAllMasters(pBitmap, std::addressof(lightframeInfo.m_vStars), subBar(m_pProgress));
 
 						//
 						// Apply image scaling here.
@@ -2292,7 +2302,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						// Here save the calibrated light frame if needed
 						currentLightFrame = lightframeInfo.filePath;
 
-						std::shared_ptr<CMemoryBitmap> pDelta = ApplyCosmetic(pBitmap, m_PostCalibrationSettings, m_pProgress);
+						std::shared_ptr<CMemoryBitmap> pDelta = ApplyCosmetic(pBitmap, m_PostCalibrationSettings, subBar(m_pProgress));
 						if (m_bSaveCalibrated)
 							SaveCalibratedLightFrame(pBitmap);
 						if (static_cast<bool>(pDelta))
@@ -2317,8 +2327,6 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						}
 #endif
 
-						if (m_pProgress != nullptr)
-							m_pProgress->Start2(strText, 0);
 
 						// Stack
 						auto [stackSuccess, f] = StackLightFrame<T>(pBitmap, PixTransform, lightframeInfo.m_fExposure, lightframeInfo.m_bComet, std::move(futureForWriteTempFile));
@@ -2331,12 +2339,12 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 						if (m_pProgress != nullptr)
 						{
-							m_pProgress->End2();
-							bStop = bStop || m_pProgress->IsCanceled();
+							m_pProgress->endSub();
+							bStop = bStop || m_pProgress->isCanceled();
 						}
 					}
 					if (futureForWriteTempFile.valid())
-						futureForWriteTempFile.get(); // Wait for last temp file to be written.
+						std::ignore = futureForWriteTempFile.get(); // Wait for last temp file to be written.
 					pStackingInfo->m_pLightTask->m_bDone = true;
 					bEnd = bStop;
 				}
@@ -2416,7 +2424,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 /* ------------------------------------------------------------------- */
 
-bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -2437,7 +2445,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase
 	{
 		const QString strText(QCoreApplication::translate("StackingEngine", "Only one frame (out of %1) will be stacked.\n\nYou should check/change the star detection threshold to detect more stars\nand help DeepSkyStacker find a transformation between the reference frame and the others.\n", "IDS_WARNING_ONLYONEFRAME").arg(tasks.GetNrLightFrames()) +
 							  QCoreApplication::translate("StackingEngine", "\nDo you really want to continue?", "IDS_WANTTOCONTINUE"));
-		bContinue = m_pProgress->Warning(strText);
+		bContinue = m_pProgress->warning(strText);
 	}
 
 	if (bContinue)
@@ -2448,14 +2456,14 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase
 
 		const QString strText(QCoreApplication::translate("StackingEngine", "Stacking", "IDS_STACKING"));
 		if (pProgress != nullptr)
-			pProgress->Start1(strText, m_lNrCurrentStackable, true);
+			pProgress->beginMain(strText, m_lNrCurrentStackable, true);
 
 		// 3. do all pre-tasks (the one not already done by the registering process)
 		bResult = m_lNrStackable != 0 && tasks.DoAllPreTasks(pProgress);
 
 		// Again - in case pretasks change the progress settings
 		if (pProgress != nullptr)
-			pProgress->Start1(strText, m_lNrCurrentStackable+1, true);	// SCS: Add one so we don't sit at 100% whilst processing the last one.
+			pProgress->beginMain(strText, m_lNrCurrentStackable+1, true);	// SCS: Add one so we don't sit at 100% whilst processing the last one.
 
 		// 4. Stack everything
 		if (bResult)
@@ -2478,13 +2486,13 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase
 				ZTRACE_RUNTIME("Doing Comet and Star");
 				if (m_bApplyFilterToCometImage)
 				{
-					auto p = GetFilteredImage(pBitmap.get(), 1, pProgress);
+					auto p = GetFilteredImage(pBitmap.get(), 1, subBar(pProgress));
 					pBitmap = p;
 
 					CDirectionalImageFilter Filter;
 					Filter.SetAngle(m_fStarTrailsAngle + std::numbers::pi / 2.0, 2);
 					ZTRACE_RUNTIME("Applying Comet Angle filter");
-					m_pComet = Filter.ApplyFilter(pBitmap.get(), pProgress);
+					m_pComet = Filter.ApplyFilter(pBitmap.get(), subBar(pProgress));
 				}
 				else
 					m_pComet = pBitmap;
@@ -2497,7 +2505,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase
 				m_lNrCurrentStackable = m_lNrStackable;
 
 				if (pProgress != nullptr)
-					pProgress->Start1(strText, m_lNrCurrentStackable, true);
+					pProgress->beginMain(strText, m_lNrCurrentStackable, true);
 
 				// Stack again but remove the comet before stacking
 				tasks.ResetTasksStatus();
@@ -2529,7 +2537,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, OldProgressBase
 
 /* ------------------------------------------------------------------- */
 
-void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, OldProgressBase* pProgress)
+void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -2790,7 +2798,7 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 	strBackgroundCalibration = QCoreApplication::translate("StackRecap", "RGB Channels Background Calibration: %1", "IDS_RECAP_BACKGROUNDCALIBRATION").arg((CalibrationMode == BCM_RGB) ? strYes : strNo);
 	strPerChannelBackgroundCalibration = QCoreApplication::translate("StackRecap", "Per Channel Background Calibration: %1", "IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION").arg((CalibrationMode == BCM_PERCHANNEL) ? strYes : strNo);
 
-	for (int i = 0; i < tasks.m_vStacks.size(); i++)
+	for (size_t i = 0; i < tasks.m_vStacks.size(); i++)
 	{
 		CStackingInfo& si = tasks.m_vStacks[i];
 
@@ -2910,6 +2918,41 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 				stream << QCoreApplication::translate("StackRecap", "-> No Dark", "IDS_RECAP_NODARK");
 			}
 
+			// The flat and dark flat are calibrated with their own bias if it
+			// is not the one used for the lights (different ISO/gain).
+			if (si.m_pFlatOffsetTask && si.m_pFlatOffsetTask != si.m_pOffsetTask)
+			{
+				const CTaskInfo& flatReference = si.m_pFlatTask ? *si.m_pFlatTask : *si.m_pDarkFlatTask;
+
+				strExposure = exposureToString(si.m_pFlatOffsetTask->m_fExposure);
+				GetISOGainStrings(si.m_pFlatOffsetTask, strISOText, strGainText, strISOGainText, strISOGainValue);
+
+				stream << QCoreApplication::translate("StackRecap", "-> Flat Offset: %1 frames (%2: %3) exposure: %4", "IDS_RECAP_FLATOFFSET")
+							.arg(si.m_pFlatOffsetTask->m_vBitmaps.size())
+							.arg(strISOGainText)
+							.arg(strISOGainValue)
+							.arg(strExposure);
+
+				if (si.m_pFlatOffsetTask->m_vBitmaps.size()>1)
+				{
+					FormatFromMethod(strTempText, si.m_pFlatOffsetTask->m_Method, si.m_pFlatOffsetTask->m_fKappa, si.m_pFlatOffsetTask->m_lNrIterations);
+					stream << "<ul>" << QCoreApplication::translate("StackRecap", "Method: ", "IDS_RECAP_METHOD") << strTempText << "</ul>";
+				}
+				else
+					stream << "<br>";
+
+				if (si.m_pFlatOffsetTask->HasISOSpeed())
+				{
+					if (si.m_pFlatOffsetTask->m_lISOSpeed != flatReference.m_lISOSpeed)
+						stream << QCoreApplication::translate("StackRecap", "Warning: ISO speed does not match that of the flat frames", "IDS_RECAP_ISOWARNINGDARKFLAT");
+				}
+				else
+				{
+					if (si.m_pFlatOffsetTask->m_lGain != flatReference.m_lGain)
+						stream << QCoreApplication::translate("StackRecap", "Warning: Gain does not match that of the flat frames", "IDS_RECAP_GAINWARNINGDARKFLAT");
+				}
+			}
+
 			if (si.m_pDarkFlatTask && si.m_pFlatTask)
 			{
 				strExposure = exposureToString(si.m_pDarkFlatTask->m_fExposure);
@@ -2966,16 +3009,8 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 					stream << strTempText << "</ul>";
 				}
 
-				if (si.m_pFlatTask->HasISOSpeed())
-				{
-					if (si.m_pFlatTask->m_lISOSpeed != si.m_pLightTask->m_lISOSpeed)
-						stream << QCoreApplication::translate("StackRecap", "Warning: ISO speed does not match that of the light frames", "IDS_RECAP_ISOWARNING");
-				}
-				else
-				{
-					if (si.m_pFlatTask->m_lGain != si.m_pLightTask->m_lGain)
-						stream << QCoreApplication::translate("StackRecap", "Warning: Gain does not match that of the light frames", "IDS_RECAP_GAINWARNING");
-				}
+				// No ISO/gain check against the lights: flats (and their
+				// bias) may legitimately be taken at a different ISO/gain.
 				stream << "</ul>";
 			}
 			else
@@ -2991,7 +3026,7 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 
 	if (!bitmapsToStack.empty())
 	{
-		for (int i = 0; i < tasks.m_vStacks.size(); i++)
+		for (size_t i = 0; i < tasks.m_vStacks.size(); i++)
 		{
 			CStackingInfo& si = tasks.m_vStacks[i];
 
@@ -3025,6 +3060,17 @@ void CStackingEngine::WriteDescription(CAllStackingTasks& tasks, const fs::path&
 					for (size_t j = 0; j < si.m_pDarkTask->m_vBitmaps.size(); j++)
 					{
 						stream << si.m_pDarkTask->m_vBitmaps[j].filePath.string().c_str() << "<br>";
+					}
+				}
+
+				if (si.m_pFlatOffsetTask && si.m_pFlatOffsetTask != si.m_pOffsetTask && si.m_pFlatOffsetTask->m_vBitmaps.size())
+				{
+					stream << "<b>" << QCoreApplication::translate("DSS::Group", "Flat Bias/Offset", "IDS_TYPE_FLATOFFSET") << "</b><br>\n";
+					if (si.m_pFlatOffsetTask->m_strOutputFile != si.m_pFlatOffsetTask->m_vBitmaps[0].filePath)
+						stream << QCoreApplication::translate("DSS::Group", "Master Offset", "IDS_TYPE_MASTEROFFSET") << " -> " << si.m_pFlatOffsetTask->m_strOutputFile.string().c_str() << "<br>";
+					for (size_t j = 0; j < si.m_pFlatOffsetTask->m_vBitmaps.size(); j++)
+					{
+						stream << si.m_pFlatOffsetTask->m_vBitmaps[j].filePath.string().c_str() << "<br>";
 					}
 				}
 

@@ -63,9 +63,6 @@
     <ClCompile Include="AskRegistering.cpp">
       <Filter>Dialogs\Registering</Filter>
     </ClCompile>
-    <ClCompile Include="RegisterSettings.cpp">
-      <Filter>Dialogs\Registering</Filter>
-    </ClCompile>
     <ClCompile Include="SavePicture.cpp">
       <Filter>Dialogs\Processing</Filter>
     </ClCompile>
@@ -73,6 +70,18 @@
       <Filter>Dialogs\Processing</Filter>
     </ClCompile>
     <ClCompile Include="RawDDPSettings.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveData.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloadDlg.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveDownloader.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="PlateSolveElevation.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
     <ClCompile Include="RecommendedSettings.cpp">
@@ -171,14 +180,14 @@
     <ClCompile Include="progressdlg.cpp">
       <Filter>Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="oldprogressdlg.cpp">
-      <Filter>Dialogs</Filter>
-    </ClCompile>
     <ClCompile Include="QMTFSlider.cpp">
       <Filter>Tools</Filter>
     </ClCompile>
     <ClCompile Include="MtfAutostretchSettings.cpp">
       <Filter>Dialogs\Processing</Filter>
+    </ClCompile>
+    <ClCompile Include="RegisterSettings.cpp">
+      <Filter>Dialogs\Settings</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -575,6 +584,9 @@
     <QtUic Include="ui\StackRecap.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
+    <QtUic Include="ui\PlateSolveDownloadDlg.ui">
+      <Filter>Qt\ui</Filter>
+    </QtUic>
     <QtUic Include="ui\RecommendedSettings.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
@@ -582,9 +594,6 @@
       <Filter>Qt\ui</Filter>
     </QtUic>
     <QtUic Include="ui\RenameGroup.ui">
-      <Filter>Qt\ui</Filter>
-    </QtUic>
-    <QtUic Include="ui\OldProgressDlg.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
     <QtUic Include="ui\SaveEditChanges.ui">
@@ -625,12 +634,21 @@
     <QtMoc Include="StackRecap.h">
       <Filter>Dialogs\Stacking</Filter>
     </QtMoc>
-    <QtMoc Include="RegisterSettings.h">
-      <Filter>Dialogs\Registering</Filter>
-    </QtMoc>
     <QtMoc Include="RawDDPSettings.h">
       <Filter>Dialogs\Settings</Filter>
     </QtMoc>
+    <ClInclude Include="PlateSolveData.h">
+      <Filter>Dialogs\Settings</Filter>
+    </ClInclude>
+    <QtMoc Include="PlateSolveDownloadDlg.h">
+      <Filter>Dialogs\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="PlateSolveDownloader.h">
+      <Filter>Dialogs\Settings</Filter>
+    </QtMoc>
+    <ClInclude Include="PlateSolveElevation.h">
+      <Filter>Dialogs\Settings</Filter>
+    </ClInclude>
     <QtMoc Include="RecommendedSettings.h">
       <Filter>Dialogs\Stacking</Filter>
     </QtMoc>
@@ -739,14 +757,14 @@
     <QtMoc Include="progressdlg.h">
       <Filter>Dialogs</Filter>
     </QtMoc>
-    <QtMoc Include="oldprogressdlg.h">
-      <Filter>Dialogs</Filter>
-    </QtMoc>
     <QtMoc Include="QMTFSlider.h">
       <Filter>Tools</Filter>
     </QtMoc>
     <QtMoc Include="MtfAutostretchSettings.h">
       <Filter>Dialogs\Processing</Filter>
+    </QtMoc>
+    <QtMoc Include="RegisterSettings.h">
+      <Filter>Dialogs\Settings</Filter>
     </QtMoc>
   </ItemGroup>
   <ItemGroup>

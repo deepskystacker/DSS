@@ -326,7 +326,7 @@ namespace DSS
     {
         double wi, nt;
 
-        if (knn_order > KNN_MAX_ORDER)
+        if (knn_order > static_cast<int>(KNN_MAX_ORDER))
         {
             ZInvalidParameter invParm("GridData: GRID_NNIDW: knn_order too big",
                 7,
@@ -444,12 +444,12 @@ namespace DSS
         {
             if (promise.isCanceled()) continue;       // Only way to break out of an openMP parallel for loop
 
-            for (int j = 0; j < yg.size(); j++)
+            for (size_t j = 0; j < yg.size(); j++)
             {
                 dist1(xg[i], yg[j], x, y, 3);
 
                 // see if the triangle is a thin one
-                for (int ii = 0; ii < 3; ii++)
+                for (size_t ii = 0; ii < 3; ii++)
                 {
                     xx[ii] = x[items[ii].item];
                     yy[ii] = y[items[ii].item];
@@ -513,7 +513,7 @@ namespace DSS
         {
             if (promise.isCanceled()) continue;       // Only way to break out of an openMP parallel for loop
 
-            for (int j = 0; j < yg.size(); j++)
+            for (size_t j = 0; j < yg.size(); j++)
             {
                 if (std::isnan(zg[i + j * xg.size()]))
                 {
@@ -629,7 +629,7 @@ namespace DSS
         {
             if (promise.isCanceled()) continue;       // Only way to break out of an openMP parallel for loop
 
-            for (int j = 0; j < yg.size(); j++)
+            for (size_t j = 0; j < yg.size(); j++)
             {
                 dist2(xg[i], yg[j], x, y);
 				// zops->set(zgp, i, j, 0.); No need, was set to 0.0 at initialization
@@ -798,7 +798,7 @@ namespace DSS
         max_dist = std::numeric_limits<double>::max();
         max_slot = 0;
 
-        for (i = 0; i < knn_order; i++)
+        for (i = 0; i < static_cast<size_t>(knn_order); i++)
         {
             items[i].dist = std::numeric_limits<double>::max();
             items[i].item = -1;
@@ -820,7 +820,7 @@ namespace DSS
                 // find new maximum distance
                 max_dist = items[0].dist;
                 max_slot = 0;
-                for (j = 1; j < knn_order; j++)
+                for (j = 1; j < static_cast<size_t>(knn_order); j++)
                 {
                     if (items[j].dist > max_dist)
                     {
@@ -830,7 +830,7 @@ namespace DSS
                 }
             }
         }
-        for (j = 0; j < knn_order; j++)
+        for (j = 0; j < static_cast<size_t>(knn_order); j++)
             items[j].dist = std::sqrt(items[j].dist); // now calculate the distance
     }
 

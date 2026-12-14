@@ -24,7 +24,7 @@ void CInternalMedianFilterEngineT<T>::CFilterTask::process()
 	for (int row = 0; row < height; row += lineBlockSize)
 	{
 		if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
-			m_pProgress->Progress2(progress += nrProcessors * lineBlockSize);
+			m_pProgress->setProgressValue(progress += nrProcessors * lineBlockSize);
 
 		const int endRow = std::min(row + lineBlockSize, height);
 		if (avxFilter.filter(row, endRow) != 0)
@@ -111,20 +111,18 @@ void CInternalMedianFilterEngineT<T>::CFilterTask::processNonAvx(const int lineS
 }
 
 template <typename TType>
-void CInternalMedianFilterEngineT<TType>::ApplyFilter(OldProgressBase* pProgress)
+void CInternalMedianFilterEngineT<TType>::ApplyFilter(QPromise<void>* pProgress)
 {
 	if (pProgress != nullptr)
-		pProgress->Start2(m_lHeight);
+		pProgress->setProgressRange(0, m_lHeight);
 
 	CFilterTask{ this, pProgress }.process();
 
-	if (pProgress != nullptr)
-		pProgress->End2();
 }
 
 
-template void CInternalMedianFilterEngineT<unsigned char>::ApplyFilter(OldProgressBase*);
-template void CInternalMedianFilterEngineT<unsigned short>::ApplyFilter(OldProgressBase*);
-template void CInternalMedianFilterEngineT<unsigned int>::ApplyFilter(OldProgressBase*);
-template void CInternalMedianFilterEngineT<float>::ApplyFilter(OldProgressBase*);
-template void CInternalMedianFilterEngineT<double>::ApplyFilter(OldProgressBase*);
+template void CInternalMedianFilterEngineT<unsigned char>::ApplyFilter(QPromise<void>*);
+template void CInternalMedianFilterEngineT<unsigned short>::ApplyFilter(QPromise<void>*);
+template void CInternalMedianFilterEngineT<unsigned int>::ApplyFilter(QPromise<void>*);
+template void CInternalMedianFilterEngineT<float>::ApplyFilter(QPromise<void>*);
+template void CInternalMedianFilterEngineT<double>::ApplyFilter(QPromise<void>*);

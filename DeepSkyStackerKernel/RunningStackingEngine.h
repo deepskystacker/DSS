@@ -1,8 +1,8 @@
 #pragma once
+#include "DSSProgressFwd.h"
 #include "BackgroundCalibration.h"
 #include "MatchingStars.h"
 
-namespace DSS { class OldProgressBase; }
 
 class CMemoryBitmap;
 class CLightFrameInfo;
@@ -25,7 +25,7 @@ public:
 	~CRunningStackingEngine() = default;
 
 	bool ComputeOffset(CLightFrameInfo& lfi);
-	bool AddImage(CLightFrameInfo& lfi, DSS::OldProgressBase* pProgress);
+	bool AddImage(CLightFrameInfo& lfi, QPromise<void>* pProgress);
 	std::shared_ptr<CMemoryBitmap> getStackedImage()
 	{
 		return m_pPublicBitmap;

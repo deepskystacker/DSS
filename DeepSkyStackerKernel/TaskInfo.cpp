@@ -21,13 +21,13 @@ void CTaskInfo::CreateEmptyMaster(const CMemoryBitmap* pBitmap)
 	m_pMaster->SetProcessingMethod(m_Method, m_fKappa, m_lNrIterations);
 }
 
-void CTaskInfo::AddToMaster(CMemoryBitmap* pBitmap, OldProgressBase* pProgress)
+void CTaskInfo::AddToMaster(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	if (static_cast<bool>(m_pMaster))
 		m_pMaster->AddBitmap(pBitmap, pProgress);
 }
 
-std::shared_ptr<CMemoryBitmap> CTaskInfo::GetMaster(OldProgressBase* const pProgress)
+std::shared_ptr<CMemoryBitmap> CTaskInfo::GetMaster(QPromise<void>* const pProgress)
 {
 	std::shared_ptr<CMemoryBitmap> pBitmap;
 

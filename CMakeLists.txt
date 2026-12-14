@@ -36,7 +36,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 
-project(DeepSkyStacker VERSION 6.1.3 LANGUAGES C CXX)
+project(DeepSkyStacker VERSION 6.2.3 LANGUAGES C CXX)
 
 message ("System Name is: " ${CMAKE_SYSTEM_NAME})
 message ("Prefix path: " ${CMAKE_PREFIX_PATH})
@@ -73,7 +73,11 @@ set(CMAKE_INSTALL_LIBDIR "." CACHE STRING "" FORCE)
 set(CMAKE_INSTALL_LIBEXECDIR "." CACHE STRING "" FORCE)
 set(CMAKE_INSTALL_PLUGINSDIR "." CACHE STRING "" FORCE)
 
-find_package(Qt6 6.10.0 REQUIRED COMPONENTS Core Gui Widgets Network Charts DBus OpenGLWidgets Concurrent LinguistTools Svg PrintSupport)
+# if (APPLE)
+# find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core Gui Widgets Network DBus OpenGLWidgets Concurrent LinguistTools Svg PrintSupport)
+# else()
+find_package(Qt6 6.12.1 REQUIRED COMPONENTS Core Gui Widgets Network DBus OpenGLWidgets Concurrent LinguistTools Svg PrintSupport)
+# endif()
 
 #set(CMAKE_FIND_DEBUG_MODE 1)
 find_package(cfitsio REQUIRED)
@@ -87,7 +91,7 @@ find_package(CURL REQUIRED)
 endif()
 find_package(exiv2 CONFIG REQUIRED)
 find_package(expat CONFIG REQUIRED)
-find_package(TIFF 4.7.1 REQUIRED)
+find_package(TIFF 4.7.2 REQUIRED)
 find_package(libraw CONFIG REQUIRED)
 find_package(SmtpMime 2.0 REQUIRED)
 if(NOT WIN32)
@@ -95,6 +99,7 @@ find_package(OpenMP REQUIRED)
 find_package (Threads REQUIRED)
 endif()
 find_package(ZLIB REQUIRED)
+find_package(skyshot CONFIG REQUIRED)
 
 set(CMAKE_AUTOUIC_SEARCH_PATHS
 	"./ui"

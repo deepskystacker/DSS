@@ -142,7 +142,7 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/Offset_Iteration", QVariant(static_cast<uint>(5))));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/Offset_Kappa", QVariant(2.0)));
 
-	vSettings.emplace_back(WorkspaceSetting("Stacking/UseWCS", QVariant(true))); 
+	vSettings.emplace_back(WorkspaceSetting("Stacking/UseWCS", QVariant(false))); 
 
 	vSettings.emplace_back(WorkspaceSetting("Stacking/BackgroundCalibration", QVariant(false)));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PerChannelBackgroundCalibration", QVariant(true)));
@@ -190,9 +190,10 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_ReplaceMethod", (static_cast<uint>(1))));
 
 	vSettings.emplace_back(WorkspaceSetting("Register/PercentStack", QVariant(static_cast<uint>(80))));
-  	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));
-  	vSettings.emplace_back(WorkspaceSetting("Register/DetectHotPixels", QVariant(false)));
-  	vSettings.emplace_back(WorkspaceSetting("Register/DetectionThreshold", QVariant(static_cast<uint>(0))));
+	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));
+	vSettings.emplace_back(WorkspaceSetting("Register/DetectHotPixels", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Register/PlateSolve", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Register/DetectionThreshold", QVariant(static_cast<uint>(0))));
 	vSettings.emplace_back(WorkspaceSetting("Register/UseAutoThreshold", QVariant(true)));
 	vSettings.emplace_back(WorkspaceSetting("Register/ApplyMedianFilter", QVariant(false)));
 

@@ -95,7 +95,7 @@ void CMultiBitmap::InitParts()
 
 
 // Save the bitmap to the temporary file
-bool CMultiBitmap::AddBitmap(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProgress)
+bool CMultiBitmap::AddBitmap(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 {
 	static std::mutex initMutex{};
 
@@ -118,7 +118,7 @@ bool CMultiBitmap::AddBitmap(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProg
 	std::vector<std::uint8_t> scanLineBuffer(lScanLineSize);
 
 	if (pProgress)
-		pProgress->Start2(m_lHeight);
+		pProgress->setProgressRange(0, m_lHeight);
 
 	for (const auto& partFile : m_vFiles)
 	{
@@ -143,12 +143,10 @@ bool CMultiBitmap::AddBitmap(CMemoryBitmap* pBitmap, DSS::OldProgressBase* pProg
 				return false;
 
 			if (pProgress)
-				pProgress->Progress2(j + 1);
+				pProgress->setProgressValue(j + 1);
 		}
 	}
 
-	if (pProgress)
-		pProgress->End2();
 
 	m_lNrAddedBitmaps++;
 
@@ -163,13 +161,13 @@ private:
 	int							m_lStartRow;
 	int							m_lEndRow;
 	size_t						m_lScanLineSize;
-	DSS::OldProgressBase*		m_pProgress;
+	QPromise<void>* m_pProgress;
 	CMultiBitmap*				m_pMultiBitmap;
 	void*						m_pBuffer;
 	CMemoryBitmap* m_pBitmap;
 
 public:
-    CCombineTask(int startRow, int endRow, size_t scanLineSize, void* pBuffer, DSS::OldProgressBase* pProgress, CMultiBitmap* pMultiBitmap, CMemoryBitmap* pBitmap) :
+    CCombineTask(int startRow, int endRow, size_t scanLineSize, void* pBuffer, QPromise<void>* pProgress, CMultiBitmap* pMultiBitmap, CMemoryBitmap* pBitmap) :
 		m_lStartRow{ startRow },
 		m_lEndRow{ endRow },
 		m_lScanLineSize{ scanLineSize },
@@ -205,8 +203,8 @@ void CCombineTask::process()
 		{
 			if (omp_get_thread_num() == 0 && m_pProgress != nullptr)
 			{
-				stop = m_pProgress->IsCanceled();
-				m_pProgress->Progress2(progress += nrProcessors);
+				stop = m_pProgress->isCanceled();
+				m_pProgress->setProgressValue(progress += nrProcessors);
 			}
 
 			for (size_t k = 0, offset = (row - m_lStartRow) * m_lScanLineSize; k < nrBitmaps; ++k, offset += nrRows * m_lScanLineSize)
@@ -317,19 +315,19 @@ static void ComputeWeightedAverage(int x, int y, CMemoryBitmap* pBitmap, CMemory
 	};
 };
 
-std::shared_ptr<CMemoryBitmap> CMultiBitmap::SmoothOut(CMemoryBitmap* pBitmap, DSS::OldProgressBase* const pProgress) const
+std::shared_ptr<CMemoryBitmap> CMultiBitmap::SmoothOut(CMemoryBitmap* pBitmap, QPromise<void>* const pProgress) const
 {
 	if (static_cast<bool>(m_pHomBitmap))
 	{
 		std::shared_ptr<CMemoryBitmap> pOutBitmap{ pBitmap->Clone() };
 
 		if (pProgress != nullptr)
-			pProgress->Start2(m_lWidth);
+			pProgress->setProgressRange(0, m_lWidth);
 
 		for (int i = 0; i < m_lWidth; ++i)
 		{
 			if (pProgress != nullptr)
-				pProgress->Progress2(i);
+				pProgress->setProgressValue(i);
 
 			for (int j = 0; j < m_lHeight; ++j)
 			{
@@ -339,8 +337,6 @@ std::shared_ptr<CMemoryBitmap> CMultiBitmap::SmoothOut(CMemoryBitmap* pBitmap, D
 			}
 		}
 
-		if (pProgress != nullptr)
-			pProgress->End2();
 
 		return pOutBitmap;
 	}
@@ -363,7 +359,7 @@ std::string CMultiBitmap::GetProcessingMethodName() const
 	}
 }
 
-std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(DSS::OldProgressBase* pProgress)
+std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	std::shared_ptr<CMemoryBitmap> pBitmap;
@@ -389,7 +385,7 @@ std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(DSS::OldProgressBase* pPr
 		}
 
 		if (pProgress != nullptr && bResult)
-			pProgress->Start2(m_lHeight);
+			pProgress->setProgressRange(0, m_lHeight);
 
 		const size_t lScanLineSize = static_cast<size_t>(m_lWidth) * GetNrBytesPerChannel() * GetNrChannels();
 		std::vector<std::uint8_t> buffer;
@@ -444,8 +440,7 @@ std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(DSS::OldProgressBase* pPr
 
 			if (pProgress != nullptr)
 			{
-				pProgress->End2();
-				bResult = !pProgress->IsCanceled();
+				bResult = !pProgress->isCanceled();
 			}
 
 			fileReadTime += t1 - t0;

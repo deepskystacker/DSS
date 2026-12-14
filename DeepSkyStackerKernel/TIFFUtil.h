@@ -1,4 +1,5 @@
 #pragma once
+#include "DSSProgressFwd.h"
 
 /* ------------------------------------------------------------------- */
 #include "cfa.h"
@@ -165,8 +166,6 @@ public:
 	}
 };
 
-namespace DSS { class OldProgressBase; }
-using OldProgressBase = DSS::OldProgressBase;
 using TIFF = struct tiff;
 
 class CTIFFReader : public CTIFFHeader
@@ -175,14 +174,14 @@ public:
 	TIFF* m_tiff;
 protected:
 	fs::path file;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	double					m_fGreenRatio;
 	double					m_fRedRatio;
 	double					m_fBlueRatio;
 	double					m_fBrightnessRatio;
 
 public:
-	CTIFFReader(const fs::path& path, OldProgressBase* pProgress) :
+	CTIFFReader(const fs::path& path, QPromise<void>* pProgress) :
 		CTIFFHeader(),
 		m_tiff{ nullptr },
 		file{ path },
@@ -222,7 +221,7 @@ public:
 	TIFF* m_tiff;
 protected:
 	fs::path file;
-	OldProgressBase* m_pProgress;
+	QPromise<void>* m_pProgress;
 	QString m_strDescription;
 	TIFFFORMAT m_Format;
 
@@ -231,7 +230,7 @@ protected:
 	void SetCompression(TIFFCOMPRESSION tiffcomp);
 
 public:
-	CTIFFWriter(const fs::path& szFileName, OldProgressBase* pProgress);
+	CTIFFWriter(const fs::path& szFileName, QPromise<void>* pProgress);
 	CTIFFWriter(const CTIFFWriter&) = delete;
 	CTIFFWriter& operator=(const CTIFFWriter&) = delete;
 	CTIFFWriter(CTIFFWriter&&) = delete;
@@ -264,16 +263,16 @@ class BitmapInfo;
 class CMemoryBitmap;
 
 bool GetTIFFInfo(const fs::path& szFileName, BitmapInfo & BitmapInfo);
-bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase *	pProgress);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase * pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, const QString& szDescription);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase * pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase * pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription);
-bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, OldProgressBase* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression);
+bool ReadTIFF(const fs::path& szFileName, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, const QString& szDescription);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription, int lISOSpeed, int lGain, double fExposure, double fAperture);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression, const QString& szDescription);
+bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void>* pProgress, TIFFFORMAT TIFFFormat, TIFFCOMPRESSION TIFFCompression);
 
 bool IsTIFFPicture(const fs::path& szFileName, BitmapInfo & BitmapInfo);
-int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, OldProgressBase* pProgress);
+int LoadTIFFPicture(const fs::path& szFileName, BitmapInfo& BitmapInfo, std::shared_ptr<CMemoryBitmap>& rpBitmap, QPromise<void>* pProgress);
 
 /* ------------------------------------------------------------------- */
 

@@ -52,7 +52,7 @@
 // AVX Bitmap Filler
 // ---------------------------------
 
-AvxBitmapFiller::AvxBitmapFiller(CMemoryBitmap* pB, DSS::OldProgressBase* pP) :
+AvxBitmapFiller::AvxBitmapFiller(CMemoryBitmap* pB, QPromise<void>* pP) :
 	BitmapFillerBase{ pB, pP},
 	sourceBuffer{}
 {}
@@ -211,7 +211,7 @@ size_t AvxBitmapFiller::Write(const void* source, const size_t bytesPerPixel, co
 	}
 
 	//if (((rowIndex + 1) % 32) == 0 && this->pProgress != nullptr)
-	//	this->pProgress->Progress2(static_cast<int>(rowIndex + 1));
+	//	this->pProgress->setProgressValue(static_cast<int>(rowIndex + 1));
 
 	return AvxSupport::zeroUpper(nrPixels);
 }

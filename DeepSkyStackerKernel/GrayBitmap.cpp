@@ -132,7 +132,7 @@ double CGrayBitmapT<T>::InterpolateGreen(size_t x, size_t y, const T* pValue/*=n
 		fResult += *(pValue - 1);
 		lNrValues++;
 	}
-	if (x < m_lWidth - 1)
+	if (x < static_cast<size_t>(m_lWidth - 1))
 	{
 		fResult += *(pValue + 1);
 		lNrValues++;
@@ -142,7 +142,7 @@ double CGrayBitmapT<T>::InterpolateGreen(size_t x, size_t y, const T* pValue/*=n
 		fResult += *(pValue - m_lWidth);
 		lNrValues++;
 	}
-	if (y < m_lHeight - 1)
+	if (y < static_cast<size_t>(m_lHeight - 1))
 	{
 		fResult += *(pValue + m_lWidth);
 		lNrValues++;
@@ -168,7 +168,7 @@ double CGrayBitmapT<T>::InterpolateBlue(size_t x, size_t y, const T* pValue/*=nu
 			fResult += *(pValue - 1);
 			lNrValues++;
 		}
-		if (x < m_lWidth - 1)
+		if (x < static_cast<size_t>(m_lWidth - 1))
 		{
 			fResult += *(pValue + 1);
 			lNrValues++;
@@ -182,7 +182,7 @@ double CGrayBitmapT<T>::InterpolateBlue(size_t x, size_t y, const T* pValue/*=nu
 			fResult += *(pValue - m_lWidth);
 			lNrValues++;
 		}
-		if (y < m_lHeight - 1)
+		if (y < static_cast<size_t>(m_lHeight - 1))
 		{
 			fResult += *(pValue + m_lWidth);
 			lNrValues++;
@@ -196,17 +196,17 @@ double CGrayBitmapT<T>::InterpolateBlue(size_t x, size_t y, const T* pValue/*=nu
 			fResult += *(pValue - 1 - m_lWidth);
 			lNrValues++;
 		}
-		if ((x > 0) && (y < m_lHeight - 1))
+		if ((x > 0) && (y < static_cast<size_t>(m_lHeight - 1)))
 		{
 			fResult += *(pValue - 1 + m_lWidth);
 			lNrValues++;
 		}
-		if ((x < m_lWidth - 1) && (y < m_lHeight - 1))
+		if ((x < static_cast<size_t>(m_lWidth - 1)) && (y < static_cast<size_t>(m_lHeight - 1)))
 		{
 			fResult += *(pValue + 1 + m_lWidth);
 			lNrValues++;
 		}
-		if ((x < m_lWidth - 1) && (y > 0))
+		if ((x < static_cast<size_t>(m_lWidth - 1)) && (y > 0))
 		{
 			fResult += *(pValue + 1 - m_lWidth);
 			lNrValues++;
@@ -233,7 +233,7 @@ double CGrayBitmapT<T>::InterpolateRed(size_t x, size_t y, const T* pValue/*=nul
 			fResult += *(pValue - 1);
 			lNrValues++;
 		}
-		if (x < m_lWidth - 1)
+		if (x < static_cast<size_t>(m_lWidth - 1))
 		{
 			fResult += *(pValue + 1);
 			lNrValues++;
@@ -247,7 +247,7 @@ double CGrayBitmapT<T>::InterpolateRed(size_t x, size_t y, const T* pValue/*=nul
 			fResult += *(pValue - m_lWidth);
 			lNrValues++;
 		}
-		if (y < m_lHeight - 1)
+		if (y < static_cast<size_t>(m_lHeight - 1))
 		{
 			fResult += *(pValue + m_lWidth);
 			lNrValues++;
@@ -261,17 +261,17 @@ double CGrayBitmapT<T>::InterpolateRed(size_t x, size_t y, const T* pValue/*=nul
 			fResult += *(pValue - 1 - m_lWidth);
 			lNrValues++;
 		}
-		if ((x > 0) && (y < m_lHeight - 1))
+		if ((x > 0) && (y < static_cast<size_t>(m_lHeight - 1)))
 		{
 			fResult += *(pValue - 1 + m_lWidth);
 			lNrValues++;
 		}
-		if ((x < m_lWidth - 1) && (y < m_lHeight - 1))
+		if ((x < static_cast<size_t>(m_lWidth - 1)) && (y < static_cast<size_t>(m_lHeight - 1)))
 		{
 			fResult += *(pValue + 1 + m_lWidth);
 			lNrValues++;
 		}
-		if ((x < m_lWidth - 1) && (y > 0))
+		if ((x < static_cast<size_t>(m_lWidth - 1)) && (y > 0))
 		{
 			fResult += *(pValue + 1 - m_lWidth);
 			lNrValues++;
@@ -462,7 +462,7 @@ bool CGrayBitmapT<T>::GetScanLine(size_t j, void* pScanLine) const
 {
 	bool bResult = false;
 
-	if (j < m_lHeight)
+	if (j < static_cast<size_t>(m_lHeight))
 	{
 		memcpy(pScanLine, &(m_vPixels[j * m_lWidth]), sizeof(T) * m_lWidth);
 		bResult = true;
@@ -476,7 +476,7 @@ bool CGrayBitmapT<T>::SetScanLine(size_t j, void* pScanLine)
 {
 	bool bResult = false;
 
-	if (j < m_lHeight)
+	if (j < static_cast<size_t>(m_lHeight))
 	{
 		memcpy(&(m_vPixels[j * m_lWidth]), pScanLine, sizeof(T) * m_lWidth);
 		bResult = true;
@@ -543,14 +543,15 @@ void CGrayBitmapT<T>::GetCharacteristics(CBitmapCharacteristics& bc) const
 #endif
 
 template <typename T>
-void CGrayBitmapT<T>::RemoveHotPixels(OldProgressBase* pProgress)
+void CGrayBitmapT<T>::RemoveHotPixels(QPromise<void>* pProgress)
 {
 	const int nrProcessors = Multitask::GetNrProcessors();
 
 	if (pProgress != nullptr)
 	{
 		const QString strText(QCoreApplication::translate("BitmapBase", "Detecting hot pixels", "IDS_REMOVINGHOTPIXELS"));
-		pProgress->Start2(strText, m_lHeight);
+		pProgress->setProgressRange(0, m_lHeight);
+		startProgressText(pProgress, strText);
 	}
 
 	const int height = this->Height();
@@ -588,8 +589,6 @@ void CGrayBitmapT<T>::RemoveHotPixels(OldProgressBase* pProgress)
 	for (const auto hotOffset : hotOffsets)
 		this->m_vPixels[hotOffset] = 0;
 
-	if (pProgress != nullptr)
-		pProgress->End2();
 }
 
 #if defined(_MSC_VER)
