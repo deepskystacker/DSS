@@ -252,6 +252,21 @@ namespace DSS
 					if (error.isEmpty())
 						error = QCoreApplication::translate("DSS::ProgressDlg", "Unknown error");
 				}
+				catch (ZException& ze)
+				{
+					QString name(ze.name());
+					QString fileName(ze.locationAtIndex(0)->fileName());
+					QString functionName(ze.locationAtIndex(0)->functionName());
+					QString text(ze.text(0));
+
+					error = QString("Exception %1 thrown from %2 Function: %3() Line: %4\n\n%5")
+						.arg(name)
+						.arg(fileName)
+						.arg(functionName)
+						.arg(ze.locationAtIndex(0)->lineNumber())
+						.arg(text);
+
+				}
 				catch (...)
 				{
 					error = QCoreApplication::translate("DSS::ProgressDlg", "Unknown error");
