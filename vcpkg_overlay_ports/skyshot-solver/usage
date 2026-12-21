@@ -15,4 +15,3 @@ and in code:
 
 Notes:
 	This is a C++23 static library; the command-line tool, tests and examples are not built.
-	On MSVC the target adds /utf-8 /permissive- /EHsc /fp:precise to its consumers.
