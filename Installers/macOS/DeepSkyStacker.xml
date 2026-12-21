@@ -4,41 +4,30 @@
     <version>6.3.1-Beta-1</version>
     <licenseFile>LICENSE</licenseFile>
     <componentList>
-        <component>
-            <name>default</name>
+        <component name="default">
             <description>Default Component</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
             <folderList>
-                <folder>
+                <folder destination="${installdir}" name="programfiles">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfiles</name>
                     <platforms>windows-x64</platforms>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfileslinux">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfileslinux</name>
                     <platforms>linux</platforms>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfileslinux64">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfileslinux64</name>
                     <platforms>linux-x64</platforms>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfileswindows64">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfileswindows64</name>
                     <platforms>windows-x64</platforms>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfilesosx">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfilesosx</name>
                     <platforms>osx</platforms>
                     <distributionFileList>
                         <distributionFile>
@@ -46,10 +35,8 @@
                         </distributionFile>
                     </distributionFileList>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfilesosxarm64">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfilesosxarm64</name>
                     <platforms>osx</platforms>
                     <distributionFileList>
                         <distributionFile>
@@ -63,10 +50,8 @@
                         <platformTest type="osx-arm64"/>
                     </ruleList>
                 </folder>
-                <folder>
+                <folder destination="${installdir}" name="programfilesosxx86_64">
                     <description>Program Files</description>
-                    <destination>${installdir}</destination>
-                    <name>programfilesosxx86_64</name>
                     <platforms>osx</platforms>
                     <distributionFileList>
                         <distributionFile>
@@ -108,6 +93,32 @@
             <programArguments>-a -vvvv -t install ${build_project_directory}/Darwin/x64/RelWithDebInfo/DeepSkyStacker.app</programArguments>
         </runProgram>
     </preBuildActionList>
+    <preInstallationActionList>
+        <!-- 1. Automatically run sw_vers and strip trailing newlines -->
+
+        <setInstallerVariableFromScriptOutput>
+            <exec>/usr/bin/sw_vers</exec>
+            <execArgs>-productVersion</execArgs>
+            <name>macos_version</name>
+            <ruleList>
+                <platformTest type="osx"/>
+            </ruleList>
+        </setInstallerVariableFromScriptOutput>
+
+        <!--  2. Abort if macOS version is older than 14.4 -->
+
+        <throwError>
+            <text>This application requires macOS 14.4 or later (detected ${macos_version}).</text>
+            <ruleList>
+                <platformTest type="osx"/>
+                <compareVersions>
+                    <logic>less</logic>
+                    <version1>${macos_version}</version1>
+                    <version2>14.4</version2>
+                </compareVersions>
+            </ruleList>
+        </throwError>
+    </preInstallationActionList>
     <postInstallationActionList>
         <changePermissions files="${installer_installation_log}" permissions="0744">
             <ruleList>
