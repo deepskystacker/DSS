@@ -112,7 +112,11 @@ namespace DSS
 		// height doesn't hide a column behind it, or bring up a horizontal scroll bar
 		matrix->setFixedWidth(tableWidth + matrix->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 
-		// The permitted range of each coefficient is its default +/- 30%
+		// The permitted range of each coefficient is its default +/- 30%.  The spin boxes start
+		// at 0, which setRange() moves to the lowest permitted value and signals.  That must not
+		// be taken as the user's choice and saved, as it would replace the saved settings (which
+		// haven't been loaded yet) with the defaults and the lowest coefficients.
+		loading_ = true;
 		const std::array<QDoubleSpinBox*, 3> spinBoxes{ coefficientRed, coefficientGreen, coefficientBlue };
 		for (size_t channel = 0; channel < spinBoxes.size(); ++channel)
 		{
@@ -123,6 +127,7 @@ namespace DSS
 				.arg(ChannelCombinationSettings::minimumCoefficient(channel), 0, 'f', 4)
 				.arg(ChannelCombinationSettings::maximumCoefficient(channel), 0, 'f', 4));
 		}
+		loading_ = false;
 	}
 
 	void ChannelCombination::setKnownFilters(const QStringList& filters)
