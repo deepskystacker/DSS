@@ -34,6 +34,7 @@ set(Source_Files
     "RegisterTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"
+    "ChannelCombinationTest.cpp"
     "WcsInfoTest.cpp"
 )
 source_group("Source Files" FILES ${Source_Files})
