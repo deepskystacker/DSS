@@ -111,6 +111,7 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		StackingEngine.OverrideIntermediateFileFormat(bUseFits ? IFF_FITS : IFF_TIFF);
 		progress.run([&](DSS::ProgressBars* bars)
 			{
+				StackingEngine.SetFileList(stackingParams.GetFileList().toStdU16String().c_str());
 				bContinue = StackingEngine.StackLightFrames(tasks, bars, pBitmap);
 			});
 		if (bContinue)

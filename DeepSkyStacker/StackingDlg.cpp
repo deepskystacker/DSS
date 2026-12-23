@@ -2548,6 +2548,7 @@ namespace DSS
 
 			const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
 				{
+					StackingEngine.SetFileList(fileList);
 					bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
 					const auto now{ std::chrono::steady_clock::now() };
 					std::chrono::duration<double> elapsed{ now - start };

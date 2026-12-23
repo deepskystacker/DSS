@@ -96,6 +96,7 @@ namespace DSS
 							StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
 
 						std::shared_ptr<CMemoryBitmap> pBitmap;
+						StackingEngine.SetFileList(fileList);
 						bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
 						if (bContinue)
 						{

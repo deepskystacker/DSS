@@ -11,6 +11,7 @@
 #include "IntermediateFiles.h"
 #include "PostCalibration.h"
 #include "OutputTab.h"
+#include "ChannelCombination.h"
 #include "StackingParameters.h"
 
 namespace DSS
@@ -40,6 +41,7 @@ namespace DSS
 		m_intermediateFiles = new IntermediateFiles(this, registeringOnly);
 		m_postCalibration = new PostCalibration(this);
 		m_outputTab = new OutputTab(this);
+		m_channelCombination = new ChannelCombination(this);
 
 		m_lightFrames = new StackingParameters(this, PICTURETYPE_LIGHTFRAME);
 		m_darkFrames = new StackingParameters(this, PICTURETYPE_DARKFRAME);
@@ -49,6 +51,12 @@ namespace DSS
 		resultTab = ui->tabWidget->addTab(m_resultParameters, m_resultParameters->windowTitle());
 		cometTab = ui->tabWidget->addTab(m_cometStacking, m_cometStacking->windowTitle());;
 		lightTab = ui->tabWidget->addTab(m_lightFrames, tr("Light", "IDS_TYPE_LIGHT"));;
+		channelTab = ui->tabWidget->addTab(m_channelCombination, tr("Channel Combination", "IDS_CHANNELCOMBINATION"));
+		// The changes can't be accepted while the channel combination settings are contradictory
+		connect(m_channelCombination, &ChannelCombination::validityChanged, this, [this](const bool valid)
+			{
+				ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(valid || !ui->tabWidget->isTabEnabled(channelTab));
+			});
 		darkTab = ui->tabWidget->addTab(m_darkFrames, tr("Dark", "IDS_TYPE_DARK"));;
 		flatTab = ui->tabWidget->addTab(m_flatFrames, tr("Flat", "IDS_TYPE_FLAT"));;
 		biasTab = ui->tabWidget->addTab(m_biasFrames, tr("Bias/Offset", "IDS_TYPE_OFFSET"));
@@ -59,6 +67,7 @@ namespace DSS
 
 		ui->tabWidget->setTabEnabled(resultTab, false);
 		ui->tabWidget->setTabEnabled(cometTab, false);
+		ui->tabWidget->setTabEnabled(channelTab, false);
 		ui->tabWidget->setTabEnabled(darkTab, false);
 		ui->tabWidget->setTabEnabled(flatTab, false);
 		ui->tabWidget->setTabEnabled(biasTab, false);
@@ -173,6 +182,7 @@ namespace DSS
 		else
 		{
 			ui->tabWidget->setTabEnabled(resultTab, true);
+			ui->tabWidget->setTabEnabled(channelTab, true);
 			if (cometStacking || enableAll)
 				ui->tabWidget->setTabEnabled(cometTab, true);
 			if (enableDark || enableAll)
@@ -223,6 +233,13 @@ namespace DSS
 
 	void StackSettings::accept()
 	{
+		// The OK button is disabled in this case, but Enter could still get here
+		if (ui->tabWidget->isTabEnabled(channelTab) && !m_channelCombination->problem().isEmpty())
+		{
+			ui->tabWidget->setCurrentIndex(channelTab);
+			return;
+		}
+
 		QSettings settings;
 		Workspace workspace;
 
@@ -302,6 +319,7 @@ namespace DSS
 	{
 		pStackingTasks = tasks;
 		m_resultParameters->setStackingTasks(pStackingTasks);
+		m_channelCombination->setStackingTasks(pStackingTasks);
 		return *this;
 	}
 }

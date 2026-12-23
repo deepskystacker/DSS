@@ -1,6 +1,7 @@
 // StackRecap.cpp : implementation file
 //
 #include "pch.h"
+#include "ChannelStackingEngine.h"
 #include "StackRecap.h"
 #include "ui/ui_StackRecap.h"
 #include "DeepSkyStacker.h"
@@ -18,11 +19,12 @@ extern bool	g_bShowRefStars;
 constexpr int SSTAB_RESULT = 0;
 constexpr int SSTAB_COMET = 1;
 constexpr int SSTAB_LIGHT = 2;
-constexpr int SSTAB_DARK = 3;
-constexpr int SSTAB_FLAT = 4;
-constexpr int SSTAB_OFFSET = 5;
-constexpr int SSTAB_ALIGNMENT = 6;
-//constexpr int SSTAB_INTERMEDIATE = 7;
+constexpr int SSTAB_CHANNEL = 3;
+constexpr int SSTAB_DARK = 4;
+constexpr int SSTAB_FLAT = 5;
+constexpr int SSTAB_OFFSET = 6;
+constexpr int SSTAB_ALIGNMENT = 7;
+//constexpr int SSTAB_INTERMEDIATE = 8;
 constexpr int SSTAB_POSTCALIBRATION = 9;
 //constexpr int SSTAB_OUTPUT = 10;
 
@@ -273,6 +275,27 @@ namespace DSS
 				insertHTML(strHTML, strText, QColorConstants::Red, true, false);
 				strHTML += "</td></tr></table>";
 			};
+
+			if (pStackingTasks->isChannelCombining())
+			{
+				const QStringList problems = DSS::validateChannelCombination(*pStackingTasks);
+				if (!problems.isEmpty())
+				{
+					strHTML +=
+						"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+						"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
+					insertHTML(strHTML, problems.join("<br>"), QColorConstants::Red, true, false);
+					strHTML += "</td></tr></table>";
+				}
+
+				const QStringList lines = DSS::describeChannelCombination(*pStackingTasks);
+				for (const QString& line : lines)
+				{
+					insertHTML(strHTML, line, windowTextColour, false, false, SSTAB_CHANNEL);
+					strHTML += "<br>";
+				}
+				strHTML += "<br>";
+			}
 
 			strHTML += "<table border=0 valign=middle cellspacing=0 width='100%'><tr>";
 			strHTML += "<td width='48%'>";

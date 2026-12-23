@@ -51,6 +51,8 @@ source_group("Dialogs\\Registering" FILES ${Dialogs__Registering})
 set(Dialogs__Settings
     "AlignmentParameters.cpp"
     "AlignmentParameters.h"
+    "ChannelCombination.cpp"
+    "ChannelCombination.h"
     "CometStacking.cpp"
     "CometStacking.h"
     "IntermediateFiles.cpp"
@@ -143,6 +145,7 @@ set(Ui_Files
 	"ui/BackgroundOptions.ui"
 	"ui/BatchStacking.ui"
 	"ui/CheckAbove.ui"
+	"ui/ChannelCombination.ui"
 	"ui/CometStacking.ui"
 	"ui/DropFilesDlg.ui"
 	"ui/ExplorerBar.ui"

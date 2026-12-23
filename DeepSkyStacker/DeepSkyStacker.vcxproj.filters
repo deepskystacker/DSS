@@ -135,6 +135,9 @@
     <ClCompile Include="StackSettings.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
+    <ClCompile Include="ChannelCombination.cpp">
+      <Filter>Dialogs\Settings</Filter>
+    </ClCompile>
     <ClCompile Include="CometStacking.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
@@ -548,6 +551,9 @@
     <QtUic Include="ui\CheckAbove.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
+    <QtUic Include="ui\ChannelCombination.ui">
+      <Filter>Qt\ui</Filter>
+    </QtUic>
     <QtUic Include="ui\CometStacking.ui">
       <Filter>Qt\ui</Filter>
     </QtUic>
@@ -710,6 +716,9 @@
       <Filter>Dialogs\Settings</Filter>
     </QtMoc>
     <QtMoc Include="StackSettings.h">
+      <Filter>Dialogs\Settings</Filter>
+    </QtMoc>
+    <QtMoc Include="ChannelCombination.h">
       <Filter>Dialogs\Settings</Filter>
     </QtMoc>
     <QtMoc Include="CometStacking.h">
