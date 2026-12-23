@@ -95,10 +95,11 @@ namespace DSS
 		}
 		matrix->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-		// Tall enough for the default filters without a vertical scroll bar.  Worked out from
-		// the header and row heights, as these depend on the font and the screen.
+		// Tall enough for the default filters without a vertical scroll bar, and no taller: more
+		// rows are reached with the scroll bar.  Worked out from the header and row heights, as
+		// these depend on the font and the screen.
 		const int defaultRows = static_cast<int>(ChannelCombinationSettings::defaultMatrix().size());
-		matrix->setMinimumHeight(header->sizeHint().height() + defaultRows * matrix->verticalHeader()->defaultSectionSize() + 2 * matrix->frameWidth());
+		matrix->setFixedHeight(header->sizeHint().height() + defaultRows * matrix->verticalHeader()->defaultSectionSize() + 2 * matrix->frameWidth());
 		matrix->setFixedWidth(tableWidth + matrix->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 
 		// The permitted range of each coefficient is its default +/- 30%
@@ -179,6 +180,9 @@ namespace DSS
 
 	void ChannelCombination::addRow(const FilterMapping& row)
 	{
+		// Each cell changed signals cellChanged(), but the row isn't complete until all of them are in
+		const QSignalBlocker blocker{ matrix };
+
 		const int r = matrix->rowCount();
 		matrix->insertRow(r);
 
@@ -199,8 +203,10 @@ namespace DSS
 		settings_.matrix.clear();
 		for (int r = 0; r < matrix->rowCount(); ++r)
 		{
-			const auto value = [&](const int col) { return std::max(0.0, matrix->item(r, col)->data(Qt::EditRole).toDouble()); };
-			settings_.matrix.push_back({ matrix->item(r, FilterCol)->text().simplified(), value(RedCol), value(GreenCol), value(BlueCol) });
+			// A cell may not have been created yet if a row is only partly built
+			const auto value = [&](const int col) { const auto* const item = matrix->item(r, col); return item ? std::max(0.0, item->data(Qt::EditRole).toDouble()) : 0.0; };
+			const auto* const name = matrix->item(r, FilterCol);
+			settings_.matrix.push_back({ name ? name->text().simplified() : QString{}, value(RedCol), value(GreenCol), value(BlueCol) });
 		}
 	}
 
@@ -228,6 +234,8 @@ namespace DSS
 	void ChannelCombination::on_addFilter_clicked()
 	{
 		addRow(FilterMapping{});
+		readMatrix();
+		store();
 		matrix->editItem(matrix->item(matrix->rowCount() - 1, FilterCol));
 	}
 
