@@ -94,6 +94,11 @@ namespace DSS
 			tableWidth += widths[static_cast<size_t>(col)];
 		}
 		matrix->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+		// Tall enough for the default filters without a vertical scroll bar.  Worked out from
+		// the header and row heights, as these depend on the font and the screen.
+		const int defaultRows = static_cast<int>(ChannelCombinationSettings::defaultMatrix().size());
+		matrix->setMinimumHeight(header->sizeHint().height() + defaultRows * matrix->verticalHeader()->defaultSectionSize() + 2 * matrix->frameWidth());
 		matrix->setFixedWidth(tableWidth + matrix->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 
 		// The permitted range of each coefficient is its default +/- 30%
