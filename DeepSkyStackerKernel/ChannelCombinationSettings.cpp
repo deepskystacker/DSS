@@ -24,8 +24,8 @@ namespace DSS
 	{
 		return {
 			{ QStringLiteral("R"), 1.0, 0.0, 0.0 },
-			{ QStringLiteral("SII"), 1.5, 0.0, 0.0 },
 			{ QStringLiteral("Ha"), 1.0, 0.0, 0.0 },
+			{ QStringLiteral("SII"), 1.5, 0.0, 0.0 },
 			{ QStringLiteral("G"), 0.0, 1.0, 0.0 },
 			{ QStringLiteral("B"), 0.0, 0.0, 1.0 },
 			{ QStringLiteral("OIII"), 0.0, 0.0, 1.0 }
