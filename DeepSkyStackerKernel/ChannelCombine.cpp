@@ -1,0 +1,369 @@
+#include "pch.h"
+#include "ChannelCombine.h"
+#include "MemoryBitmap.h"
+#include "GrayBitmap.h"
+#include "ColorBitmap.h"
+#include "AHDDemosaicing.h"
+#include "ztrace.h"
+
+namespace DSS
+{
+	namespace
+	{
+		// Statistics are estimated from about this many pixels
+		constexpr size_t MaxSamples = 1u << 20;
+
+		std::vector<float> sample(std::span<const float> plane)
+		{
+			const size_t step = std::max<size_t>(1, plane.size() / MaxSamples);
+			std::vector<float> result;
+			result.reserve(plane.size() / step + 1);
+			for (size_t i = 0; i < plane.size(); i += step)
+				result.push_back(plane[i]);
+			return result;
+		}
+
+		double median(std::vector<float>& values)
+		{
+			if (values.empty())
+				return 0.0;
+			const auto middle = values.begin() + static_cast<std::ptrdiff_t>(values.size() / 2);
+			std::nth_element(values.begin(), middle, values.end());
+			return *middle;
+		}
+
+		// Catmull-Rom weights for the four pixels around a position that is t after the second one
+		std::array<double, 4> catmullRom(const double t)
+		{
+			const double t2 = t * t;
+			const double t3 = t2 * t;
+			return {
+				-0.5 * t3 + t2 - 0.5 * t,
+				1.5 * t3 - 2.5 * t2 + 1.0,
+				-1.5 * t3 + 2.0 * t2 + 0.5 * t,
+				0.5 * t3 - 0.5 * t2
+			};
+		}
+
+		std::vector<float> readPlane(const CMemoryBitmap& bitmap)
+		{
+			const int width = bitmap.Width();
+			const int height = bitmap.Height();
+			std::vector<float> plane(static_cast<size_t>(width) * height);
+
+#pragma omp parallel for schedule(static) default(shared)
+			for (int y = 0; y < height; ++y)
+			{
+				for (int x = 0; x < width; ++x)
+				{
+					double value = 0.0;
+					bitmap.GetPixel(x, y, value);
+					plane[static_cast<size_t>(y) * width + x] = static_cast<float>(value);
+				}
+			}
+			return plane;
+		}
+	}
+
+	std::vector<float> resamplePlane(const std::span<const float> source, const int width, const int height, const int newWidth, const int newHeight)
+	{
+		std::vector<float> result(static_cast<size_t>(newWidth) * newHeight);
+		if (width <= 0 || height <= 0 || newWidth <= 0 || newHeight <= 0)
+			return result;
+
+		const double xScale = static_cast<double>(width) / newWidth;
+		const double yScale = static_cast<double>(height) / newHeight;
+		const auto at = [&](const int x, const int y) -> double
+		{
+			return source[static_cast<size_t>(std::clamp(y, 0, height - 1)) * width + std::clamp(x, 0, width - 1)];
+		};
+
+#pragma omp parallel for schedule(static) default(shared)
+		for (int y = 0; y < newHeight; ++y)
+		{
+			// Centre of the new pixel in the coordinates of the source pixels (whose centres are at integers)
+			const double sy = (y + 0.5) * yScale - 0.5;
+			const int y1 = static_cast<int>(std::floor(sy));
+			const auto wy = catmullRom(sy - y1);
+
+			for (int x = 0; x < newWidth; ++x)
+			{
+				const double sx = (x + 0.5) * xScale - 0.5;
+				const int x1 = static_cast<int>(std::floor(sx));
+				const auto wx = catmullRom(sx - x1);
+
+				double sum = 0.0;
+				for (int j = 0; j < 4; ++j)
+					for (int i = 0; i < 4; ++i)
+						sum += wx[i] * wy[j] * at(x1 - 1 + i, y1 - 1 + j);
+
+				const double nearest[4]{ at(x1, y1), at(x1 + 1, y1), at(x1, y1 + 1), at(x1 + 1, y1 + 1) };
+				const auto [lowest, highest] = std::minmax_element(std::begin(nearest), std::end(nearest));
+				result[static_cast<size_t>(y) * newWidth + x] = static_cast<float>(std::clamp(sum, *lowest, *highest));
+			}
+		}
+		return result;
+	}
+
+	std::shared_ptr<CMemoryBitmap> makeStackingGrey(const std::shared_ptr<CMemoryBitmap>& light, const int newWidth, const int newHeight, QPromise<void>* progress)
+	{
+		std::shared_ptr<CMemoryBitmap> demosaiced;
+		const CMemoryBitmap* source = light.get();
+
+		if (light->IsCFA())
+		{
+			// Bayer drizzle gives one colour per pixel, which can't be made grey: interpolate instead.
+			if (auto* const cfa = dynamic_cast<CCFABitmapInfo*>(light.get()); cfa != nullptr && cfa->GetCFATransformation() == CFAT_RAWBAYER)
+				cfa->UseBilinear(true);
+
+			if (auto* const gray16 = dynamic_cast<C16BitGrayBitmap*>(light.get());
+				gray16 != nullptr && gray16->GetCFATransformation() == CFAT_AHD)
+			{
+				if (AHDDemosaicing<std::uint16_t>(gray16, demosaiced, progress) && demosaiced)
+					source = demosaiced.get();
+			}
+		}
+
+		const int width = source->Width();
+		const int height = source->Height();
+		std::vector<float> plane(static_cast<size_t>(width) * height);
+
+#pragma omp parallel for schedule(static) default(shared)
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+			{
+				double red = 0.0, green = 0.0, blue = 0.0;
+				source->GetPixel(x, y, red, green, blue);
+				plane[static_cast<size_t>(y) * width + x] = static_cast<float>((red + green + blue) / 3.0);
+			}
+		}
+
+		int outWidth = width;
+		int outHeight = height;
+		if (newWidth > 0 && newHeight > 0 && (newWidth != width || newHeight != height))
+		{
+			plane = resamplePlane(plane, width, height, newWidth, newHeight);
+			outWidth = newWidth;
+			outHeight = newHeight;
+		}
+
+		auto result = std::make_shared<C32BitFloatGrayBitmap>();
+		result->Init(outWidth, outHeight);
+		for (int y = 0; y < outHeight; ++y)
+			for (int x = 0; x < outWidth; ++x)
+				result->SetPixel(x, y, static_cast<double>(plane[static_cast<size_t>(y) * outWidth + x]));
+
+		result->SetISOSpeed(light->GetISOSpeed());
+		result->SetGain(light->GetGain());
+		result->SetExposure(light->GetExposure());
+		result->SetNrFrames(light->GetNrFrames());
+		result->setFilterName(light->filterName());
+		result->m_ExtraInfo = light->m_ExtraInfo;
+		result->m_DateTime = light->m_DateTime;
+		return result;
+	}
+
+	double skyLevel(const std::span<const float> plane)
+	{
+		auto values = sample(plane);
+		return median(values);
+	}
+
+	double skyNoise(const std::span<const float> plane, const double level)
+	{
+		auto deviations = sample(plane);
+		for (float& value : deviations)
+			value = std::fabs(value - static_cast<float>(level));
+		return 1.4826 * median(deviations);
+	}
+
+	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes)
+	{
+		if (planes.empty())
+			return {};
+
+		const size_t count = planes.front().size();
+		const double referenceNoise = skyNoise(planes.front(), 0.0);
+
+		// Scale each plane to the signal level of the first by least squares over the pixels
+		// that are clearly above the noise in both, and weight it by 1 / noise^2 (after scaling).
+		std::vector<double> factors(planes.size(), 0.0);
+		std::vector<double> weights(planes.size(), 0.0);
+		for (size_t p = 0; p < planes.size(); ++p)
+		{
+			const auto& plane = planes[p];
+			if (plane.size() != count)
+				continue;
+
+			double factor = 1.0;
+			const double noise = skyNoise(plane, 0.0);
+			if (p > 0)
+			{
+				const size_t step = std::max<size_t>(1, count / MaxSamples);
+				double numerator = 0.0, denominator = 0.0;
+				for (size_t i = 0; i < count; i += step)
+				{
+					if (planes.front()[i] > 2 * referenceNoise && plane[i] > 2 * noise)
+					{
+						numerator += static_cast<double>(planes.front()[i]) * plane[i];
+						denominator += static_cast<double>(plane[i]) * plane[i];
+					}
+				}
+				factor = denominator > 0.0 ? numerator / denominator : 0.0;
+			}
+			if (factor > 0.0 && noise > 0.0)
+			{
+				factors[p] = factor;
+				weights[p] = 1.0 / (factor * factor * noise * noise);
+			}
+		}
+
+		const double totalWeight = std::accumulate(weights.begin(), weights.end(), 0.0);
+		std::vector<float> result(count, 0.0f);
+		if (totalWeight <= 0.0)
+			return result;
+
+		for (size_t p = 0; p < planes.size(); ++p)
+		{
+			if (weights[p] <= 0.0)
+				continue;
+			const double scale = factors[p] * weights[p] / totalWeight;
+			for (size_t i = 0; i < count; ++i)
+				result[i] += static_cast<float>(scale * planes[p][i]);
+		}
+		return result;
+	}
+
+	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
+		bool& usedSyntheticLuminance, QPromise<void>*)
+	{
+		usedSyntheticLuminance = false;
+		if (masters.empty() || !masters.front().bitmap)
+			return {};
+
+		const int width = masters.front().bitmap->Width();
+		const int height = masters.front().bitmap->Height();
+		const size_t count = static_cast<size_t>(width) * height;
+
+		const bool wantLuminance = settings.useLuminance;
+		const bool haveLuminance = std::ranges::any_of(masters, [&](const ChannelMaster& m) { return settings.isLuminance(m.filter); });
+		const bool needSynthetic = wantLuminance && !haveLuminance;
+
+		std::array<std::vector<float>, 3> colour;
+		for (auto& plane : colour)
+			plane.assign(count, 0.0f);
+		std::vector<float> luminance;
+		int luminanceMasters = 0;
+		std::vector<std::vector<float>> syntheticSources;
+
+		for (const auto& master : masters)
+		{
+			if (!master.bitmap || master.bitmap->Width() != width || master.bitmap->Height() != height)
+			{
+				ZTRACE_RUNTIME("Master for filter %s has the wrong size, ignored", master.filter.toUtf8().constData());
+				continue;
+			}
+
+			auto plane = readPlane(*master.bitmap);
+			const double sky = skyLevel(plane);
+			for (float& value : plane)
+				value -= static_cast<float>(sky);
+
+			if (wantLuminance && settings.isLuminance(master.filter))
+			{
+				// Several luminance filters contribute equally, as each is a master of its own
+				if (luminance.empty())
+					luminance.assign(count, 0.0f);
+				for (size_t i = 0; i < count; ++i)
+					luminance[i] += plane[i];
+				++luminanceMasters;
+			}
+
+			if (const auto* const mapping = settings.mappingFor(master.filter); mapping != nullptr)
+			{
+				const std::array<double, 3> multipliers{ mapping->red, mapping->green, mapping->blue };
+				for (size_t c = 0; c < 3; ++c)
+				{
+					if (multipliers[c] == 0.0)
+						continue;
+					const auto multiplier = static_cast<float>(multipliers[c]);
+					for (size_t i = 0; i < count; ++i)
+						colour[c][i] += multiplier * plane[i];
+				}
+				if (needSynthetic && (multipliers[0] != 0.0 || multipliers[1] != 0.0 || multipliers[2] != 0.0))
+					syntheticSources.push_back(std::move(plane));
+			}
+		}
+
+		if (luminanceMasters > 1)
+			for (float& value : luminance)
+				value /= static_cast<float>(luminanceMasters);
+
+		if (needSynthetic && !syntheticSources.empty())
+		{
+			luminance = syntheticLuminance(syntheticSources);
+			usedSyntheticLuminance = true;
+		}
+		syntheticSources.clear();
+
+		// Keep the noise of the background from being clipped to zero
+		const double pedestal = 3.0 * (skyNoise(colour[0], 0.0) + skyNoise(colour[1], 0.0) + skyNoise(colour[2], 0.0)) / 3.0;
+
+		if (wantLuminance && luminance.size() == count)
+		{
+			const auto& [cr, cg, cb] = settings.luminanceCoefficients;
+
+			const auto brightness = [&](const size_t i) { return cr * colour[0][i] + cg * colour[1][i] + cb * colour[2][i]; };
+
+			// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale
+			const size_t step = std::max<size_t>(1, count / MaxSamples);
+			double sumL = 0, sumY = 0, sumLL = 0, sumLY = 0, n = 0;
+			for (size_t i = 0; i < count; i += step)
+			{
+				const double l = luminance[i];
+				const double y = brightness(i);
+				sumL += l; sumY += y; sumLL += l * l; sumLY += l * y; n += 1;
+			}
+			const double variance = sumLL - sumL * sumL / n;
+			const double slope = variance > 0.0 ? (sumLY - sumL * sumY / n) / variance : 1.0;
+			const double offset = (sumY - slope * sumL) / n;
+
+			std::vector<float> yPlane(count);
+			for (size_t i = 0; i < count; ++i)
+				yPlane[i] = static_cast<float>(brightness(i));
+			const double floorValue = std::max(skyNoise(yPlane, 0.0), 1e-3);
+			const double blend = settings.luminanceBlend;
+
+			for (size_t i = 0; i < count; ++i)
+			{
+				const double y = yPlane[i];
+				const double newY = (1.0 - blend) * y + blend * (slope * luminance[i] + offset);
+				const double ratio = std::clamp(newY / std::max(y, floorValue), 0.0, 20.0);
+				// Leave the faint background alone, as the ratio of two noisy numbers is just noise
+				const double t = std::clamp((y - floorValue) / (2.0 * floorValue), 0.0, 1.0);
+				const double factor = 1.0 + t * (ratio - 1.0);
+				for (auto& plane : colour)
+					plane[i] = static_cast<float>(plane[i] * factor);
+			}
+		}
+
+		auto result = std::make_shared<C96BitFloatColorBitmap>();
+		result->Init(width, height);
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+			{
+				const size_t i = static_cast<size_t>(y) * width + x;
+				result->SetPixel(x, y, colour[0][i] + pedestal, colour[1][i] + pedestal, colour[2][i] + pedestal);
+			}
+		}
+
+		const auto& first = *masters.front().bitmap;
+		result->SetISOSpeed(first.GetISOSpeed());
+		result->SetGain(first.GetGain());
+		result->m_ExtraInfo = first.m_ExtraInfo;
+		result->m_DateTime = first.m_DateTime;
+		return result;
+	}
+}

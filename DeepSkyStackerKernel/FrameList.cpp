@@ -240,6 +240,9 @@ namespace DSS
 		bool				bReferenceFrameSet = false;
 		double				fMaxScore = std::numeric_limits<double>::min();
 
+		// Must be set before any file is added: it changes how the tasks are keyed.
+		tasks.setChannelSettings(ChannelCombinationSettings::load());
+
 		// Iterate over all groups.
 		for (std::uint32_t group = 0; group != imageGroups.size(); ++group)
 		{
@@ -541,6 +544,9 @@ namespace DSS
 
 	bool FrameList::areCheckedImagesCompatible(QString& reason) const
 	{
+		if (ChannelCombinationSettings::load().enabled)
+			return areCheckedImagesCompatibleForChannels(reason);
+
 		bool				bResult = true;
 		bool				bFirst = true;
 		DSS::ImageListModel::const_iterator lb;
@@ -572,6 +578,53 @@ namespace DSS
 		}
 
 		return bResult;
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	//
+	// When channel combining each filter is stacked on its own, and the filters may
+	// have different image sizes (e.g. binned colour frames with an unbinned luminance),
+	// so lights only have to match the other lights of their filter.  Every
+	// calibration frame has to match at least one light.
+	//
+	bool FrameList::areCheckedImagesCompatibleForChannels(QString& reason) const
+	{
+		std::vector<const ListBitMap*> filterReferences;		// the first light of each filter
+		std::vector<const ListBitMap*> calibrationFrames;
+
+		for (const auto& group : imageGroups)
+		{
+			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
+			{
+				if (it->m_bChecked != Qt::Checked)
+					continue;
+				if (it->IsLightFrame())
+				{
+					const auto reference = std::ranges::find_if(filterReferences, [&](const ListBitMap* lb) { return ChannelCombinationSettings::sameFilter(lb->m_filterName, it->m_filterName); });
+					if (reference == filterReferences.end())
+						filterReferences.push_back(std::addressof(*it));
+					else if (!(*reference)->IsCompatible(*it))
+					{
+						reason = (*reference)->incompatibilityReason;
+						return false;
+					}
+				}
+				else
+					calibrationFrames.push_back(std::addressof(*it));
+			}
+		}
+
+		for (const auto* frame : calibrationFrames)
+		{
+			const bool matchesALight = std::ranges::any_of(filterReferences, [&](const ListBitMap* lb) { return lb->IsCompatible(*frame); });
+			if (!matchesALight && !filterReferences.empty())
+			{
+				reason = filterReferences.front()->incompatibilityReason;
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/* ------------------------------------------------------------------- */

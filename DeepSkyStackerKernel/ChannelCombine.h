@@ -1,0 +1,85 @@
+#pragma once
+/****************************************************************************
+**
+** Copyright (C) 2026 David C. Partridge
+**
+** BSD License Usage
+** You may use this file under the terms of the BSD license as follows:
+**
+** "Redistribution and use in source and binary forms, with or without
+** modification, are permitted provided that the following conditions are
+** met:
+**   * Redistributions of source code must retain the above copyright
+**     notice, this list of conditions and the following disclaimer.
+**   * Redistributions in binary form must reproduce the above copyright
+**     notice, this list of conditions and the following disclaimer in
+**     the documentation and/or other materials provided with the
+**     distribution.
+**   * Neither the name of DeepSkyStacker nor the names of its
+**     contributors may be used to endorse or promote products derived
+**     from this software without specific prior written permission.
+**
+**
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+** "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+** LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+** A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+** OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+** SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+** LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+** DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+** THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+** (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+**
+**
+****************************************************************************/
+#include "ChannelCombinationSettings.h"
+#include "DSSProgressFwd.h"
+
+class CMemoryBitmap;
+
+namespace DSS
+{
+	// The stacked, grey image of all the frames taken through one filter.
+	struct ChannelMaster
+	{
+		QString filter;
+		std::shared_ptr<CMemoryBitmap> bitmap;
+	};
+
+	//
+	// Bicubic (Catmull-Rom) resampling of one plane of pixels.  Every result is
+	// limited to the range of the four source pixels nearest to it, so that
+	// the resampling can't produce ringing around stars.
+	//
+	std::vector<float> resamplePlane(std::span<const float> source, int width, int height, int newWidth, int newHeight);
+
+	//
+	// Turns a calibrated light frame into the grey float bitmap that is stacked
+	// when combining colours.  Bayer (CFA) frames are demosaiced with the
+	// method that was selected and every pixel becomes (R + G + B) / 3.
+	// If newWidth is not the width of the frame, the result is resampled to
+	// newWidth x newHeight (used to bring binned frames to the reference scale).
+	//
+	std::shared_ptr<CMemoryBitmap> makeStackingGrey(const std::shared_ptr<CMemoryBitmap>& light, int newWidth, int newHeight, QPromise<void>* progress);
+
+	// The sky background of an image (its median), and its noise (1.4826 * MAD)
+	double skyLevel(std::span<const float> plane);
+	double skyNoise(std::span<const float> plane, double level);
+
+	//
+	// Luminance made from the (sky subtracted) masters when there are no luminance frames.
+	// Each master is scaled to the signal level of the first, then weighted by 1 / noise^2
+	// so that the result has the best signal to noise ratio.
+	//
+	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes);
+
+	//
+	// Combines the masters as the settings say.  The result is a colour bitmap.
+	// usedSyntheticLuminance is set if there were no luminance masters, but luminance
+	// was wanted.  Returns an empty pointer if there is nothing to combine.
+	//
+	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
+		bool& usedSyntheticLuminance, QPromise<void>* progress = nullptr);
+}

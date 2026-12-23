@@ -129,7 +129,7 @@ namespace DSS
 		// Returns nullopt if there is no usable transformation, including
 		// when one frame is a mirror image of the other.
 		std::optional<CBilinearParameters> transformationTo(const WCSInfo& referenceWCSInfo,
-			int renderedWidth, int renderedHeight, int binning = 1, int referenceBinning = 1) const;
+			int renderedWidth, int renderedHeight, double binning = 1.0, int referenceBinning = 1) const;
 	};
 
 	// One term, coefficient * u^p * v^q, of a SIP distortion polynomial

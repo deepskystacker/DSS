@@ -25,6 +25,7 @@
 #include "AHDDemosaicing.h"
 #include "BitmapIterator.h"
 #include "wcsinfo.h"
+#include "ChannelCombine.h"
 
 #if !defined(__cpp_lib_atomic_ref)
 #include <boost/atomic/atomic_ref.hpp>
@@ -697,6 +698,21 @@ namespace
 		return true;
 	}
 
+	// How many times bigger the pixels of the frame must be made to match the pixel scale of the
+	// reference.  The scale of a rendered pixel is the WCS pixel scale times the super-pixel binning.
+	double resampleFactorFor(const CLightFrameInfo& frame, const CLightFrameInfo& reference)
+	{
+		if (!frame.wcsInfo.ok || !reference.wcsInfo.ok)
+			return 1.0;
+		const double frameScale = frame.wcsInfo.pixelScale() * (frame.IsSuperPixel() ? 2 : 1);
+		const double referenceScale = reference.wcsInfo.pixelScale() * (reference.IsSuperPixel() ? 2 : 1);
+		if (referenceScale <= 0.0 || frameScale <= 0.0)
+			return 1.0;
+		const double factor = frameScale / referenceScale;
+		// Within 1 % is the same scale
+		return std::fabs(factor - 1.0) < 0.01 ? 1.0 : factor;
+	}
+
 	// Returns:
 	//   true:  offsets have been computed.
 	//   false: offset calculation was stopped by pressing "Cancel".
@@ -723,7 +739,8 @@ namespace
 			}
 		}
 		Workspace workspace;
-		bool useWCS = workspace.value("Stacking/UseWCS", true).toBool();
+		// Channel combination aligns everything on the one reference frame by WCS, always
+		bool useWCS = pStackingEngine->channelMode() || workspace.value("Stacking/UseWCS", true).toBool();
 
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
 		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
@@ -755,9 +772,14 @@ namespace
 				// reference frame from the WCS information of the two frames.
 				// There is none if e.g. a matrix is singular, or one frame is
 				// a mirror image of the other.
+				// With channel combination frames of a different scale to the reference
+				// are resampled to it before stacking, so the transformation is for the
+				// resampled image: its pixels are 1 / resampleFactor of a rendered pixel.
+				if (pStackingEngine->channelMode())
+					frameInfo.resampleFactor = resampleFactorFor(frameInfo, lightFrames[0]);
 				const auto wcsTransformation = wcsInfo.transformationTo(referenceWCSInfo,
-					frameInfo.RenderedWidth(), frameInfo.RenderedHeight(),
-					frameInfo.IsSuperPixel() ? 2 : 1, lightFrames[0].IsSuperPixel() ? 2 : 1);
+					frameInfo.StackedWidth(), frameInfo.StackedHeight(),
+					(frameInfo.IsSuperPixel() ? 2.0 : 1.0) / frameInfo.resampleFactor, lightFrames[0].IsSuperPixel() ? 2 : 1);
 				const bool wcsUsable = wcsTransformation.has_value();
 
 				if (wcsUsable)
@@ -769,7 +791,7 @@ namespace
 					//
 					frameInfo.m_BilinearParameters = *wcsTransformation;
 					wcsTransformation->Offsets(frameInfo.m_fXOffset, frameInfo.m_fYOffset);
-					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.RenderedWidth());
+					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.StackedWidth());
 					ZTRACE_RUNTIME("Frame %d WCS offset to reference frame: x=%.3f, y=%.3f, rotation: %.3f deg",
 						i, frameInfo.m_fXOffset, frameInfo.m_fYOffset, frameInfo.m_fAngle * 180.0 / std::numbers::pi);
 				}
@@ -992,13 +1014,13 @@ DSSRect CStackingEngine::computeLargestRectangle()
 		if (!bitmap.m_bDisabled)
 		{
 			QPointF pt1(0, 0);
-			QPointF pt2(0, bitmap.RenderedHeight());
-			QPointF pt3(bitmap.RenderedWidth(), 0);
-			QPointF pt4(bitmap.RenderedWidth(), bitmap.RenderedHeight());
-			QPointF pt5(0, bitmap.RenderedHeight() / 2);
-			QPointF pt6(bitmap.RenderedWidth(), bitmap.RenderedHeight() / 2);
-			QPointF pt7(bitmap.RenderedWidth() / 2, 0);
-			QPointF pt8(bitmap.RenderedWidth()/2, bitmap.RenderedHeight());
+			QPointF pt2(0, bitmap.StackedHeight());
+			QPointF pt3(bitmap.StackedWidth(), 0);
+			QPointF pt4(bitmap.StackedWidth(), bitmap.StackedHeight());
+			QPointF pt5(0, bitmap.StackedHeight() / 2);
+			QPointF pt6(bitmap.StackedWidth(), bitmap.StackedHeight() / 2);
+			QPointF pt7(bitmap.StackedWidth() / 2, 0);
+			QPointF pt8(bitmap.StackedWidth()/2, bitmap.StackedHeight());
 
 			CPixelTransform PixTransform(bitmap.m_BilinearParameters);
 
@@ -1055,9 +1077,9 @@ bool CStackingEngine::computeSmallestRectangle(DSSRect& rc)
 		if (!bitmap.m_bDisabled)
 		{
 			QPointF pt1(0, 0);
-			QPointF pt2(0, bitmap.RenderedHeight());
-			QPointF pt3(bitmap.RenderedWidth(), 0);
-			QPointF pt4(bitmap.RenderedWidth(), bitmap.RenderedHeight());
+			QPointF pt2(0, bitmap.StackedHeight());
+			QPointF pt3(bitmap.StackedWidth(), 0);
+			QPointF pt4(bitmap.StackedWidth(), bitmap.StackedHeight());
 
 			CPixelTransform PixTransform(bitmap.m_BilinearParameters);
 
@@ -1993,20 +2015,9 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 	return std::make_pair(bResult, std::move(futureForWrite));
 }
 
-bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 {
-	ZFUNCTRACE_RUNTIME();
-	bool bResult = false;
 	bool bContinue = true;
-
-	m_lNrStacked = 0;
-	GetResultISOSpeed();
-	GetResultGain();
-	GetResultDateTime();
-	GetResultExtraInfo();
-
-	m_vCometShifts.clear();
-	try
 	{
 		STACKINGMODE stackingMode = tasks.getStackingMode();
 
@@ -2045,7 +2056,8 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 			if (!computeSmallestRectangle(m_rcResult))
 			{
 				// Fall back to normal rectangle
-				const size_t lBitmapIndice = bitmapsToStack[0].m_bDisabled ? 1 : 0;
+				// In colour mode the reference frame (always first) sets the size, even if it is not stacked
+				const size_t lBitmapIndice = (!m_bChannelMode && bitmapsToStack[0].m_bDisabled) ? 1 : 0;
 				
 				m_rcResult.setCoords(0, 0,
 					bitmapsToStack[lBitmapIndice].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2067,7 +2079,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 		case SM_NORMAL:
 		{
-			const size_t lBitmapIndex = bitmapsToStack.cbegin()->m_bDisabled ? 1 : 0;
+			const size_t lBitmapIndex = (!m_bChannelMode && bitmapsToStack.cbegin()->m_bDisabled) ? 1 : 0;
 
 			m_rcResult.setCoords(0, 0,
 				bitmapsToStack[lBitmapIndex].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2082,6 +2094,29 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 		ZTRACE_RUNTIME("Computed image rectangle m_rcResult. left = %ld, top = %ld, right = %ld, bottom = %ld",
 			m_rcResult.left, m_rcResult.top, m_rcResult.right, m_rcResult.bottom);
+	}
+	return bContinue;
+}
+
+bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+{
+	ZFUNCTRACE_RUNTIME();
+	bool bResult = false;
+	bool bContinue = true;
+
+	m_lNrStacked = 0;
+	GetResultISOSpeed();
+	GetResultGain();
+	GetResultDateTime();
+	GetResultExtraInfo();
+
+	m_vCometShifts.clear();
+	try
+	{
+		if (m_hasFixedRect)
+			m_rcResult = m_rcFixed;
+		else
+			bContinue = computeResultRectangle(tasks);
 
 		if (bContinue)
 		{
@@ -2308,6 +2343,11 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						if (static_cast<bool>(pDelta))
 							SaveDeltaImage(pDelta.get());
 
+						// Every light is stacked as a grey image when combining colours,
+						// at the pixel scale of the reference frame.
+						if (m_bChannelMode)
+							pBitmap = DSS::makeStackingGrey(pBitmap, lightframeInfo.StackedWidth(), lightframeInfo.StackedHeight(), subBar(m_pProgress));
+
 #if (0)
 						qDebug() << "Calibrated light:";
 						if (pBitmap->IsMonochrome())
@@ -2427,6 +2467,10 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
+	// Channel combination stacks each filter by itself, using this function for the stacking
+	if (tasks.isChannelCombining() && !m_bChannelMode)
+		return stackChannels(tasks, pProgress, rpBitmap);
+
 	bool bResult = false;
 	bool bContinue = true;
 
@@ -2547,6 +2591,19 @@ void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars
 	ComputeOffsets();
 
 	m_pProgress = nullptr;
+}
+
+
+bool CStackingEngine::ComputeRectangle(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, DSSRect& rc)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	ComputeOffsets(tasks, pProgress);
+	m_pProgress = pProgress;
+	const bool ok = !bitmapsToStack.empty() && !bitmapsToStack.front().m_bDisabled && computeResultRectangle(tasks);
+	m_pProgress = nullptr;
+	rc = m_rcResult;
+	return ok;
 }
 
 

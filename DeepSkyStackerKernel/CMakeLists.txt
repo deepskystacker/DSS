@@ -98,6 +98,9 @@ set(Header_Files
     "tracecontrol.h"
     "wcsinfo.h"
     "Workspace.h"
+    "ChannelCombinationSettings.h"
+    "ChannelCombine.h"
+    "ChannelStackingEngine.h"
 )
 if(WIN32)
 set(Header_Files
@@ -222,6 +225,9 @@ set(Source_Files
     "tracecontrol.cpp"
     "wcsinfo.cpp"
     "Workspace.cpp"
+    "ChannelCombinationSettings.cpp"
+    "ChannelCombine.cpp"
+    "ChannelStackingEngine.cpp"
 )
 if(WIN32)
     set (Source_Files

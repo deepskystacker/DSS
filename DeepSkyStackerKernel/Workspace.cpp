@@ -2,6 +2,7 @@
 #include "Workspace.h"
 #include "DSSCommon.h"
 #include "zexcbase.h"
+#include "ChannelCombinationSettings.h"
 class WorkspaceSettings
 {
 public:
@@ -188,6 +189,17 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_ColdDetection", QVariant(static_cast<uint>(500))));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_SaveDeltaImage", QVariant(false)));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_ReplaceMethod", (static_cast<uint>(1))));
+
+	// Channel combination (RGB / LRGB) of the stacks of several filters
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_Enabled", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_UseLuminance", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_Matrix", QVariant(DSS::ChannelCombinationSettings::matrixToString(DSS::ChannelCombinationSettings::defaultMatrix()))));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceFilter1", QVariant(QString("L"))));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceFilter2", QVariant(QString())));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceBlend", QVariant(1.0)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceRed", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[0])));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceGreen", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[1])));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceBlue", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[2])));
 
 	vSettings.emplace_back(WorkspaceSetting("Register/PercentStack", QVariant(static_cast<uint>(80))));
 	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));

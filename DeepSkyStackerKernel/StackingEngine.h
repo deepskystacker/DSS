@@ -142,6 +142,10 @@ private:
 	bool m_bApplyFilterToCometImage;
 	CPostCalibrationSettings m_PostCalibrationSettings;
 	bool m_bChannelAlign;
+	fs::path m_fileList{};
+	bool m_bChannelMode{ false };
+	bool m_hasFixedRect{ false };
+	DSSRect m_rcFixed{};
 
 	std::mutex mutex;
 
@@ -196,6 +200,9 @@ private:
 	void	GetResultGain();
 	void	GetResultDateTime();
 	void	GetResultExtraInfo();
+	bool	computeResultRectangle(CAllStackingTasks& tasks);
+	// Channel combination: stacks each filter separately and combines them (ChannelStackingEngine.cpp)
+	bool	stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 	DSSRect	computeLargestRectangle();
 	bool	computeSmallestRectangle(DSSRect & rc);
 	int	findBitmapIndex(const fs::path& file) const;
@@ -223,6 +230,36 @@ public:
 	{
 		referenceFrame = path;
 	}
+
+	// Channel combination: every light is stacked as a grey image, scaled to the
+	// pixel scale of the reference frame and aligned to it using WCS.
+	void SetChannelMode(bool on)
+	{
+		m_bChannelMode = on;
+		if (on)
+			m_bChannelAlign = false; // There is only one channel
+	}
+
+	// The file list being stacked, used to name the output files
+	void SetFileList(const fs::path& fileList)
+	{
+		m_fileList = fileList;
+	}
+
+	bool channelMode() const noexcept
+	{
+		return m_bChannelMode;
+	}
+
+	// All the filters must give images of the same size, so the rectangle is worked out once for them all
+	void SetFixedRectangle(const DSSRect& rc)
+	{
+		m_rcFixed = rc;
+		m_hasFixedRect = true;
+	}
+
+	// Registers all the lights in the tasks and works out the rectangle of the result
+	bool ComputeRectangle(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, DSSRect& rc);
 
 	void SetSaveIntermediate(bool bSaveIntermediate)
 	{

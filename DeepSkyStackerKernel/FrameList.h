@@ -42,6 +42,7 @@ namespace DSS
 		template <auto Selector, bool, typename... Args>
 		requires (std::invocable<decltype(Selector), ListBitMap&, bool, const Args&...>)
 		void checkSelective(const bool check, const Args&... args);
+		bool areCheckedImagesCompatibleForChannels(QString& reason) const;
 	public:
 		void checkAbove(double threshold);
 

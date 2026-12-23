@@ -4,6 +4,7 @@
 #include "DSSProgress.h"
 #include "dssrect.h"
 #include "TaskInfo.h"
+#include "ChannelCombinationSettings.h"
 
 
 class CMemoryBitmap;
@@ -224,6 +225,7 @@ private:
 	int		m_lNrDarkFlatFrames{ 0 };
 	int		m_lNrFlatFrames{ 0 };
 	double	m_fMaxExposureTime{ 0.0 };
+	DSS::ChannelCombinationSettings channel_{};
 
 public:
 	std::vector<CTaskInfo>		m_vTasks{};
@@ -231,6 +233,8 @@ public:
 
 private:
 	CTaskInfo* FindBestMatchingTask(const CTaskInfo& ti, PICTURETYPE TaskType);
+	// Group rules, and when channel combining also the filter, size and CFA rules
+	bool IsTaskCompatible(const CTaskInfo& baseTask, const CTaskInfo* pCurrentTask, const CTaskInfo* pNewTask) const;
 
 public:
 	CAllStackingTasks() = default;
@@ -329,6 +333,22 @@ public:
 
 	void AddFileToTask(const CFrameInfo& frameInfo, const std::uint32_t dwGroupID);
 
+	void setChannelSettings(const DSS::ChannelCombinationSettings& settings)
+	{
+		channel_ = settings;
+	}
+
+	const DSS::ChannelCombinationSettings& channelSettings() const
+	{
+		return channel_;
+	}
+
+	// True if channel combination is on, so that filters are stacked separately
+	bool isChannelCombining() const
+	{
+		return channel_.enabled;
+	}
+
 	void setCustomRectangle(const DSSRect& rcCustom)
 	{
 		if (rcCustom.isEmpty())
@@ -358,6 +378,12 @@ public:
 	void UpdateTasksMethods();
 
 	int FindStackID(const fs::path& szLightFrame);
+
+	// A copy that has only the light frames taken through the filter (channel combination).
+	// The calibration tasks are all kept, and matched again to the lights that are left.
+	CAllStackingTasks subsetForFilter(const QString& filter) const;
+	// The filters (in order of first appearance) that the light frames were taken through
+	std::vector<QString> lightFilters() const;
 
 	STACKINGMODE getStackingMode() const;
 

@@ -217,6 +217,8 @@ static void BuildMasterFileNames(CTaskInfo* pTaskInfo, const QString& type, bool
 	}
 	else
 		fileName = QString("%1_%2%3.tif").arg(type).arg(ISOGain).arg(lISOGain);
+	if (!pTaskInfo->m_masterSuffix.isEmpty())
+		fileName.insert(fileName.size() - 4, pTaskInfo->m_masterSuffix);	// before ".tif"
 	fs::path name{ fileName.toStdU16String() };
 
 	masterFile = dir; masterFile.replace_filename(name);
@@ -1249,14 +1251,52 @@ inline bool	IsTaskGroupOk(const CTaskInfo & BaseTask, CTaskInfo * pCurrentTask, 
 
 /* ------------------------------------------------------------------- */
 
+namespace
+{
+	// When channel combining, lights and flats are per filter.  Dark flats may carry a
+	// filter name, but it is ignored so that they apply to every flat.
+	bool isFilterSpecific(const PICTURETYPE type) noexcept
+	{
+		return type == PICTURETYPE_LIGHTFRAME || type == PICTURETYPE_FLATFRAME;
+	}
+
+	QString sanitisedFileNamePart(const QString& text)
+	{
+		QString result{ text.simplified() };
+		for (QChar& c : result)
+			if (!c.isLetterOrNumber() && c != QLatin1Char('-'))
+				c = QLatin1Char('_');
+		return result;
+	}
+}
+
+bool CAllStackingTasks::IsTaskCompatible(const CTaskInfo& baseTask, const CTaskInfo* pCurrentTask, const CTaskInfo* pNewTask) const
+{
+	if (!IsTaskGroupOk(baseTask, const_cast<CTaskInfo*>(pCurrentTask), const_cast<CTaskInfo*>(pNewTask)))
+		return false;
+	if (!channel_.enabled)
+		return true;
+
+	// Binned and unbinned frames (and mono and CFA ones) can't be calibrated by each other
+	if (pNewTask->m_width != baseTask.m_width || pNewTask->m_height != baseTask.m_height || pNewTask->m_cfaType != baseTask.m_cfaType)
+		return false;
+	// A flat has to be taken through the filter of the light it calibrates
+	if (pNewTask->m_TaskType == PICTURETYPE_FLATFRAME && !DSS::ChannelCombinationSettings::sameFilter(pNewTask->m_filterName, baseTask.m_filterName))
+		return false;
+	return true;
+}
+
 void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::uint32_t dwGroupID)
 {
 	bool bFound = false;
+	const bool colour = channel_.enabled;
 
 	// Add this frame to an already existing task, IF (1) same picture type, (2) same file group, (3) same ISO or gain, (4) same exposure.
 	for (CTaskInfo& task : m_vTasks)
 	{
-		if (task.m_TaskType == frameInfo.m_PictureType && task.m_groupID == dwGroupID)
+		if (task.m_TaskType == frameInfo.m_PictureType && task.m_groupID == dwGroupID &&
+			(!colour || (task.m_width == frameInfo.m_lWidth && task.m_height == frameInfo.m_lHeight && task.m_cfaType == frameInfo.GetCFAType() &&
+				(!isFilterSpecific(task.m_TaskType) || DSS::ChannelCombinationSettings::sameFilter(task.m_filterName, frameInfo.m_filterName)))))
 		{
 			// Check ISO, gain and exposure time
 			if ((task.HasISOSpeed() ? (task.m_lISOSpeed == frameInfo.m_lISOSpeed) : (task.m_lGain == frameInfo.m_lGain)) &&
@@ -1292,6 +1332,21 @@ void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::ui
 			.m_fAperture = frameInfo.m_fAperture,
 			.m_vBitmaps{ frameInfo }
 		});
+
+		if (colour)
+		{
+			CTaskInfo& task = m_vTasks.back();
+			task.m_width = frameInfo.m_lWidth;
+			task.m_height = frameInfo.m_lHeight;
+			task.m_cfaType = frameInfo.GetCFAType();
+			if (isFilterSpecific(task.m_TaskType))
+				task.m_filterName = frameInfo.m_filterName.simplified();
+
+			// Keep the master files of different filters and sizes apart
+			if (task.m_TaskType == PICTURETYPE_FLATFRAME && !task.m_filterName.isEmpty())
+				task.m_masterSuffix = "_" + sanitisedFileNamePart(task.m_filterName);
+			task.m_masterSuffix += QString("_%1x%2").arg(task.m_width).arg(task.m_height);
+		}
 	}
 
 	if (!m_bUsingJPEG && (frameInfo.m_strInfos.left(4) == "JPEG"))
@@ -1353,7 +1408,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 		{
 			if (m_vTasks[j].m_TaskType == TaskType)
 			{
-				if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+				if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 				{
 					if ((BaseTask.HasISOSpeed() ? (BaseTask.m_lISOSpeed == m_vTasks[j].m_lISOSpeed) : (BaseTask.m_lGain == m_vTasks[j].m_lGain)) &&
 						AreExposureEquals(BaseTask.m_fExposure, m_vTasks[j].m_fExposure))
@@ -1378,7 +1433,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 			{
 				if (m_vTasks[j].m_TaskType == TaskType)
 				{
-					if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+					if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 					{
 						if (BaseTask.HasISOSpeed() ? (BaseTask.m_lISOSpeed == m_vTasks[j].m_lISOSpeed) : (BaseTask.m_lGain == m_vTasks[j].m_lGain))
 						{
@@ -1407,7 +1462,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 			{
 				if (m_vTasks[j].m_TaskType == TaskType)
 				{
-					if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+					if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 					{
 						if (pResult)
 						{
@@ -1433,7 +1488,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 		{
 			if (m_vTasks[j].m_TaskType == TaskType)
 			{
-				if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+				if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 				{
 					if (BaseTask.HasISOSpeed() ? (BaseTask.m_lISOSpeed == m_vTasks[j].m_lISOSpeed) : (BaseTask.m_lGain == m_vTasks[j].m_lGain))
 					{
@@ -1456,7 +1511,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 			{
 				if (m_vTasks[j].m_TaskType == TaskType)
 				{
-					if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+					if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 					{
 						if (BaseTask.HasISOSpeed())
 						{
@@ -1506,7 +1561,7 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 			{
 				if (m_vTasks[j].m_TaskType == TaskType)
 				{
-					if (IsTaskGroupOk(BaseTask, pResult, &m_vTasks[j]))
+					if (IsTaskCompatible(BaseTask, pResult, &m_vTasks[j]))
 					{
 						if (pResult)
 						{
@@ -1591,6 +1646,39 @@ void CAllStackingTasks::ResolveTasks()
 }
 
 /* ------------------------------------------------------------------- */
+
+CAllStackingTasks CAllStackingTasks::subsetForFilter(const QString& filter) const
+{
+	// A copy has m_vStacks pointing into the original's m_vTasks, so they are made again below
+	CAllStackingTasks result{ *this };
+	result.m_vStacks.clear();
+
+	std::erase_if(result.m_vTasks, [&](const CTaskInfo& task)
+	{
+		return task.m_TaskType == PICTURETYPE_LIGHTFRAME && !DSS::ChannelCombinationSettings::sameFilter(task.m_filterName, filter);
+	});
+
+	result.m_lNrLightFrames = 0;
+	for (const auto& task : result.m_vTasks)
+		if (task.m_TaskType == PICTURETYPE_LIGHTFRAME)
+			result.m_lNrLightFrames += static_cast<int>(task.m_vBitmaps.size());
+
+	result.ResolveTasks();
+	return result;
+}
+
+std::vector<QString> CAllStackingTasks::lightFilters() const
+{
+	std::vector<QString> filters;
+	for (const auto& task : m_vTasks)
+	{
+		if (task.m_TaskType != PICTURETYPE_LIGHTFRAME || task.m_vBitmaps.empty())
+			continue;
+		if (std::ranges::none_of(filters, [&](const QString& f) { return DSS::ChannelCombinationSettings::sameFilter(f, task.m_filterName); }))
+			filters.push_back(task.m_filterName);
+	}
+	return filters;
+}
 
 void CAllStackingTasks::ResetTasksStatus()
 {

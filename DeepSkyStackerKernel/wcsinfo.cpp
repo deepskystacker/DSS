@@ -538,7 +538,7 @@ namespace DSS
 	// the image the WCS solution describes.  Rendered pixel r is centred
 	// on WCS pixel binning * r + (binning - 1) / 2.
 	std::optional<CBilinearParameters> WCSInfo::transformationTo(const WCSInfo& referenceWCSInfo,
-		int renderedWidth, int renderedHeight, int binning, int referenceBinning) const
+		int renderedWidth, int renderedHeight, double binning, int referenceBinning) const
 	{
 		ZASSERT(ok);
 		ZASSERT(referenceWCSInfo.ok);

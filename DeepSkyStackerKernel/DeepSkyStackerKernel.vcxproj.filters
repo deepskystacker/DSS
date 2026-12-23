@@ -89,6 +89,15 @@
     <ClCompile Include=".\Workspace.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\ChannelCombinationSettings.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\ChannelCombine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\ChannelStackingEngine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\avx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -326,6 +335,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\Workspace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelCombinationSettings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelCombine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelStackingEngine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\avx.h">
