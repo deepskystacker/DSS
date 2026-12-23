@@ -42,16 +42,23 @@ class CMemoryBitmap;
 namespace DSS
 {
 	// The stacked, grey image of all the frames taken through one filter.
+	// All the masters that are combined must be the same size and already
+	// aligned with each other, as they are stacked onto one reference frame.
 	struct ChannelMaster
 	{
-		QString filter;
+		QString filter;		// As in the frames, matched with ChannelCombinationSettings
 		std::shared_ptr<CMemoryBitmap> bitmap;
 	};
 
 	//
-	// Bicubic (Catmull-Rom) resampling of one plane of pixels.  Every result is
-	// limited to the range of the four source pixels nearest to it, so that
-	// the resampling can't produce ringing around stars.
+	// Bicubic (Catmull-Rom) resampling of one plane of pixels, stored a row at
+	// a time.  Every result is limited to the range of the four source pixels
+	// nearest to it: Catmull-Rom overshoots beside sharp edges, which would
+	// show as dark rings round stars (and could go negative).
+	//
+	// This is used to bring binned frames up to the pixel scale of the
+	// reference frame.  Pixel centres are used, so a 2x enlargement doesn't
+	// shift the picture by half a pixel.
 	//
 	std::vector<float> resamplePlane(std::span<const float> source, int width, int height, int newWidth, int newHeight);
 
@@ -64,14 +71,20 @@ namespace DSS
 	//
 	std::shared_ptr<CMemoryBitmap> makeStackingGrey(const std::shared_ptr<CMemoryBitmap>& light, int newWidth, int newHeight, QPromise<void>* progress);
 
-	// The sky background of an image (its median), and its noise (1.4826 * MAD)
+	// The sky background of an image (its median), and its noise (1.4826 * MAD:
+	// the median absolute deviation, scaled so it equals the standard deviation
+	// for Gaussian noise).  Both are robust: stars and nebulae cover too few
+	// pixels to move a median, which a mean or standard deviation would not be.
+	// Only a sample of about a million pixels is used, to be quick.
 	double skyLevel(std::span<const float> plane);
 	double skyNoise(std::span<const float> plane, double level);
 
 	//
 	// Luminance made from the (sky subtracted) masters when there are no luminance frames.
 	// Each master is scaled to the signal level of the first, then weighted by 1 / noise^2
-	// so that the result has the best signal to noise ratio.
+	// so that the result has the best signal to noise ratio.  (An unweighted average
+	// would let a noisy narrowband master spoil the result.)  The planes must be
+	// the same size, any that aren't are ignored.
 	//
 	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes);
 
@@ -79,6 +92,15 @@ namespace DSS
 	// Combines the masters as the settings say.  The result is a colour bitmap.
 	// usedSyntheticLuminance is set if there were no luminance masters, but luminance
 	// was wanted.  Returns an empty pointer if there is nothing to combine.
+	//
+	// The steps are:
+	//   1. subtract the sky level from every master,
+	//   2. add each master into the output channels it maps to (a weighted sum),
+	//   3. with luminance, scale the colour so that its brightness follows the
+	//      luminance (see the .cpp file),
+	//   4. add the same pedestal to all channels, so that noise in the background
+	//      isn't cut off at zero.
+	// Masters that aren't the size of the first are ignored.
 	//
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
 		bool& usedSyntheticLuminance, QPromise<void>* progress = nullptr);

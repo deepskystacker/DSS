@@ -44,12 +44,18 @@ namespace DSS
 	// One row of the filter matrix: the multipliers that say how much of the
 	// master stacked from this filter goes into each of the output channels.
 	//
+	// The output channels are plain weighted sums of the masters, so with
+	// {"Ha", 1, 0, 0} and {"R", 1, 0, 0} the red channel is Ha + R, not their
+	// average.  A multiplier of zero means "this filter doesn't contribute to
+	// that channel"; a row with all three zero is allowed and is ignored (it
+	// is how a filter can be kept in the table, but not used).
+	//
 	struct FilterMapping
 	{
-		QString filterName;
-		double red{ 0.0 };
-		double green{ 0.0 };
-		double blue{ 0.0 };
+		QString filterName;		// As the user typed it, compared with sameFilter()
+		double red{ 0.0 };		// Multiplier for the red output channel
+		double green{ 0.0 };	// ... green
+		double blue{ 0.0 };		// ... blue
 
 		bool operator==(const FilterMapping&) const = default;
 	};
@@ -58,22 +64,43 @@ namespace DSS
 	// The user's choices for combining the stacks of several filters into
 	// one colour image (RGB), or into a luminance + colour image (LRGB).
 	//
-	// They live in the Workspace (as Stacking/Channel_*) so that they are
-	// saved in file lists and are seen by the command line program.
+	// They live in the Workspace (as Stacking/Channel_*) rather than in the
+	// QSettings, so that they are saved in file lists with the other stacking
+	// settings, and are seen by the command line program, which has no GUI to
+	// set them from.  Use load() to read them and save() to write them back.
+	//
+	// RGB: every master that has a non-zero multiplier is stacked and added
+	// into the output channels it maps to.
+	// LRGB: the same, then the luminance (the master of the luminance filters,
+	// or one made from the colour masters if there are none) replaces the
+	// brightness of the RGB image, to the extent given by luminanceBlend.
 	//
 	struct ChannelCombinationSettings
 	{
-		// The luminance coefficients may only differ from these by +/- 30%.
+		// How red, green and blue add up to the brightness of a pixel (Rec. 709).
+		// The user may change them, but only by +/- 30%, which stops a typing
+		// slip such as all three being zero (no brightness, so nothing to scale).
 		static constexpr std::array<double, 3> defaultCoefficients{ 0.2126, 0.7152, 0.0722 };
 		static constexpr double coefficientVariation{ 0.30 };
 
-		bool enabled{ false };
+		bool enabled{ false };			// Combine the filters at all
 		bool useLuminance{ false };		// false: RGB, true: LRGB
+		// Which filters go into which output channels
 		std::vector<FilterMapping> matrix{ defaultMatrix() };
+		// The filter names of luminance frames.  The second is optional: if
+		// both are given their stacks are averaged, so each counts equally
+		// whatever the number of frames.  Frames with no filter name are also
+		// treated as luminance when useLuminance is set.
 		std::array<QString, 2> luminanceFilter{ QStringLiteral("L"), QString{} };
+		// How much of the luminance replaces the brightness of the RGB image:
+		// 0 leaves the RGB image as it was, 1 uses the luminance fully.
 		double luminanceBlend{ 1.0 };	// 0..1, only used if useLuminance
+		// The weights of R, G and B in the brightness of the RGB image, which
+		// is what the luminance is matched to
 		std::array<double, 3> luminanceCoefficients{ defaultCoefficients };	// R, G, B
 
+		// The filters of a typical set: broadband R, G and B, with Ha and SII
+		// (in the red) and OIII (in the blue) for narrowband data
 		static std::vector<FilterMapping> defaultMatrix();
 
 		static double minimumCoefficient(const size_t channel) noexcept
@@ -85,25 +112,38 @@ namespace DSS
 			return defaultCoefficients[channel] * (1.0 + coefficientVariation);
 		}
 
-		// Filter names are compared ignoring case and surrounding white space.
+		// Filter names are compared ignoring case and surrounding white space,
+		// as FITS files and users are not consistent about either.
 		static bool sameFilter(const QString& a, const QString& b);
 
+		// Read the settings from the Workspace, with out of range values
+		// forced into range, and save them back.
 		static ChannelCombinationSettings load();
 		void save() const;
 
 		// Force the coefficients and the blend into their permitted ranges
 		void clamp() noexcept;
 
-		// An empty filter name is luminance when luminance is being used.
+		// Is this the filter of luminance frames?  Always false if luminance
+		// isn't used.  An empty filter name counts as luminance, so that
+		// unfiltered frames taken for luminance don't need a name.
 		bool isLuminance(const QString& filter) const;
+		// The row of the matrix for the filter, or null if it has none
 		const FilterMapping* mappingFor(const QString& filter) const;
-		// Luminance, or has a non-zero multiplier
+		// Do the frames of this filter go into the picture at all?  True if
+		// it is luminance or has a non-zero multiplier.  Frames of other
+		// filters are not stacked.
 		bool isUsed(const QString& filter) const;
-		// The luminance filters that are also rows of the matrix with a non-zero multiplier, which would use
-		// their frames twice.  A row with all multipliers zero is allowed.
+		// The luminance filters that are also rows of the matrix with a
+		// non-zero multiplier: their frames would be used twice, as luminance
+		// and as colour, so the user has to remove them from the matrix.  A row
+		// with all multipliers zero is allowed.
 		QStringList luminanceFiltersInMatrix() const;
 
-		// The matrix as a single line of JSON, for the Workspace
+		// The matrix as a single line of JSON, for the Workspace, whose values
+		// are single items.  JSON also writes numbers the same way whatever the
+		// locale of the user.  A string that isn't a valid matrix gives an
+		// empty one.
 		static QString matrixToString(const std::vector<FilterMapping>& matrix);
 		static std::vector<FilterMapping> matrixFromString(const QString& string);
 	};

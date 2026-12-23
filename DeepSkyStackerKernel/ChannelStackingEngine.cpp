@@ -17,7 +17,9 @@ namespace DSS
 		const ChannelCombinationSettings& settings = tasks.channelSettings();
 		QStringList problems;
 
-		// Which filters have lights, and are they ones that matter?
+		// Which filters have lights, and are they ones that matter?  A row of the table
+		// for a filter that has no frames doesn't matter, and nor do frames of a filter
+		// that isn't in the table (they are left out of the stack, and the recap says so)
 		std::vector<const FilterMapping*> channelSources[3];
 		bool anyUsed = false;
 		for (const auto& task : tasks.m_vTasks)
@@ -40,12 +42,16 @@ namespace DSS
 		if (!anyUsed)
 			problems << tr("None of the light frames was taken through a filter used by the Channel Combination settings.", "IDS_CHANNEL_NOFILTERS");
 
+		// Each output channel needs something to be made from, or it would be black.
+		// Luminance doesn't count: it has no colour.
 		constexpr const char* channelNames[3]{ "red", "green", "blue" };
 		for (int c = 0; c < 3 && anyUsed; ++c)
 			if (channelSources[c].empty())
 				problems << tr("No light frames are assigned to the %1 channel.", "IDS_CHANNEL_NOCHANNEL").arg(channelNames[c]);
 
-		// Frames that are neither mono nor Bayer can't be combined
+		// Frames that are neither mono nor Bayer can't be combined: a filter is a
+		// single band of light, so a colour frame through one can only be a mistake
+		// (or a one shot colour camera, whose colour can't be assigned to a filter)
 		for (const auto& task : tasks.m_vTasks)
 		{
 			if (task.m_TaskType != PICTURETYPE_LIGHTFRAME || !settings.isUsed(task.m_filterName))
@@ -61,7 +67,8 @@ namespace DSS
 			}
 		}
 
-		// If any flats are used, every filter has to have its own
+		// If any flats are used, every filter has to have its own, because the vignetting
+		// and dust shadows differ with the filter.  Not using flats at all is allowed.
 		const bool anyFlats = std::ranges::any_of(tasks.m_vTasks, [](const CTaskInfo& t) { return t.m_TaskType == PICTURETYPE_FLATFRAME && !t.m_vBitmaps.empty(); });
 		if (anyFlats)
 		{
@@ -76,9 +83,12 @@ namespace DSS
 			}
 		}
 
+		// The comet is in a different place in every frame, so the stars and the comet can't
+		// both be aligned in the one stack, and each filter is stacked on its own here
 		if (tasks.IsCometAvailable() && CAllStackingTasks::GetCometStackingMode() != CSM_STANDARD)
 			problems << tr("Comet stacking can't be used with channel combination.", "IDS_CHANNEL_NOCOMET");
 
+		// Several light tasks (of different groups, say) can give the same problem
 		problems.removeDuplicates();
 		return problems;
 	}
@@ -108,6 +118,7 @@ namespace DSS
 				const QLocale locale;
 				what += QString("R x%1, G x%2, B x%3").arg(locale.toString(mapping->red, 'f', 1), locale.toString(mapping->green, 'f', 1), locale.toString(mapping->blue, 'f', 1));
 			}
+			// The filter name is not translated, as it is whatever the user called it
 			lines << QString("%1: %2 - %3").arg(filter.isEmpty() ? QStringLiteral("-") : filter).arg(frames).arg(what);
 		}
 		return lines;
@@ -118,6 +129,19 @@ namespace DSS
 // Channel combination.  Every filter is stacked on its own, all of them onto the
 // one reference frame, so that the stacks are the same size and already aligned.
 // The stacks are then combined as the channel combination settings say.
+//
+// The steps are:
+//   1. check the settings and the frames, and that plate solving was used,
+//   2. pick the reference frame,
+//   3. build the calibration masters once (they are shared by all the filters),
+//   4. work out the size of the result from all the frames,
+//   5. stack each filter into a master the size of the result, and save it,
+//   6. combine the masters (ChannelCombine.cpp).
+//
+// The stacks are made by CStackingEngine objects of their own, in "channel mode"
+// (frames become grey and are resampled to the scale of the reference), so that
+// everything else (rejection, drizzle, background calibration) is as for a normal
+// stack.  This engine only collects what is needed to describe the result.
 //
 bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
@@ -136,7 +160,9 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	if (const QStringList problems = DSS::validateChannelCombination(tasks); !problems.isEmpty())
 		return fail(problems.join('\n'));
 
-	// Only the filters that go into the picture are stacked
+	// Only the filters that go into the picture are stacked.  The others are
+	// ignored rather than being an error, so that a night's lights can all be
+	// added to the list whatever filters were used.
 	std::vector<QString> filters;
 	for (const QString& filter : tasks.lightFilters())
 		if (settings.isUsed(filter))
@@ -144,14 +170,20 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	// Frames of different scales and orientations are aligned using plate solving only, so
 	// it must have been on when the lights were registered and every light must be solved.
+	// Star matching can't be used: the filters show different stars (narrowband and
+	// broadband), and the scales differ for binned frames.
 	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
 		return fail(QCoreApplication::translate("StackingEngine",
 			"Channel combination needs plate solving.\n\nEnable \"Plate solve\" in the Register settings and register the light frames again.", "IDS_CHANNEL_PLATESOLVEOFF"));
 
+	// A copy is used, as stacking changes the tasks, and the m_vStacks of a copy point
+	// into the original's m_vTasks until ResolveTasks() is called
 	CAllStackingTasks work{ tasks };
 	work.ResolveTasks();
 	AddLightFramesToList(work);
 
+	// bitmapsToStack now has every light, with its registration data, so the plate solving
+	// can be checked
 	const auto filterOf = [&](const CLightFrameInfo& lfi) -> const QString& { return lfi.m_filterName; };
 	QStringList unsolved;
 	for (const auto& lfi : bitmapsToStack)
@@ -167,6 +199,11 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	// One reference frame for everything: the one chosen, else the best luminance frame,
 	// or if there is no luminance the best frame of the filter that matters most to green.
+	// Luminance has the finest detail, and the scale of the picture is its scale.  Green
+	// is the colour the eye sees most detail in, so the best second choice.  The quality
+	// scores of different filters aren't comparable, so luminance always wins, then
+	// the filter with the biggest multiplier, and the quality only decides between
+	// frames of the same filter.
 	if (referenceFrame.empty())
 	{
 		const CLightFrameInfo* best = nullptr;
@@ -194,7 +231,12 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	}
 	ZTRACE_RUNTIME("Channel combination reference frame: %s", referenceFrame.generic_u8string().c_str());
 
-	// The frames must not be coarser than the reference, or detail would be lost
+	// The reference sets the scale of the picture, so any frame with a finer scale
+	// (smaller arc seconds per pixel) than it would lose detail.  Binned frames
+	// (coarser) are the expected case, and are resampled up.  The user is
+	// asked rather than refused, as it may be what they want (a wide field L).
+	// Super-pixel demosaicing halves the size, so doubles the scale.
+	// The 1% allows for the error in the solved scale.
 	if (const auto ref = std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath);
 		ref != bitmapsToStack.end() && ref->wcsInfo.ok && pProgress != nullptr)
 	{
@@ -213,13 +255,15 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		}
 	}
 
-	// Build every calibration master once
+	// Build every calibration master once, rather than once per filter.  The
+	// flats of each filter are built here, and found again by each filter's stack.
 	if (!work.DoAllPreTasks(pProgress))
 	{
 		m_pProgress = nullptr;
 		return false;
 	}
 
+	// The engines for the individual stacks are set up in the same way as this one
 	const auto configure = [&](CStackingEngine& engine)
 	{
 		engine.SetChannelMode(true);
@@ -229,7 +273,9 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		engine.SetSaveIntermediate(m_bSaveIntermediate);
 	};
 
-	// All the stacks must be the same size: find the size once, from every frame of every filter
+	// All the stacks must be the same size: find the size once, from every frame of every filter,
+	// as a rectangle in the coordinates of the reference frame.  Each stack takes its size from
+	// the same rectangle, whichever frames it has (in a mosaic it may only have some of the area).
 	DSSRect rect;
 	{
 		CStackingEngine sizing;
@@ -241,24 +287,31 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	}
 	m_rcResult = rect;
 
+	// Where the stacks of the filters are saved: the name of the result with the filter added,
+	// in the same folder.  If there is no usable name the stacks are only kept in memory.
 	fs::path masterBase;
 	const bool saveMasters = GetDefaultOutputFileName(masterBase, m_fileList, true);
 
 	std::vector<DSS::ChannelMaster> masters;
 	bool ok = true;
 	bool first = true;
+	// The frames of all the filters, for the recap and for the description of the result
 	std::vector<CLightFrameInfo> allFrames;
 	m_fTotalExposure = 0;
 	m_lNrStacked = 0;
 
 	for (const QString& filter : filters)
 	{
+		// The tasks with only this filter's lights.  The calibration tasks are all kept, and
+		// ResolveTasks() (in subsetForFilter) matches them to the lights again.
 		CAllStackingTasks filterTasks = work.subsetForFilter(filter);
 		if (filterTasks.GetNrLightFrames() == 0)
 			continue;
 
 		CStackingEngine engine;
 		configure(engine);
+		// The percentage kept applies to each filter in turn, as the quality scores
+		// can only be compared between frames of the same filter
 		engine.SetKeptPercentage(m_fKeptPercentage);
 		engine.SetFixedRectangle(rect);
 
@@ -271,7 +324,8 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		}
 		master->setFilterName(filter);
 
-		// What the combined image reports comes from the stacks of all the filters
+		// What the combined image reports comes from the stacks of all the filters.  The
+		// ISO and gain are only reported if they were the same for all of them.
 		m_fTotalExposure += engine.m_fTotalExposure;
 		m_lNrStacked += engine.m_lNrStacked;
 		m_lNrStackable += engine.m_lNrStackable.load();
@@ -291,7 +345,8 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 				m_lGain = -1;
 		}
 
-		// The reference is in every filter's list, but only as a stacked frame in its own filter's
+		// The reference is in every filter's list, but only as a stacked frame in its own filter's,
+		// so a frame that is disabled in one list may be stacked in another
 		for (auto& lfi : engine.bitmapsToStack)
 		{
 			auto existing = std::ranges::find(allFrames, lfi.filePath, &CLightFrameInfo::filePath);
@@ -301,7 +356,10 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 				*existing = lfi;
 		}
 
-		// Keep each filter's stack, so that a later failure doesn't lose it
+		// Keep each filter's stack, so that a later failure doesn't lose it, and so that the user can
+		// process (or re-combine) them in other software.  They are 32 bit float, so lose nothing.
+		// The name has anything but letters, digits, _ and - replaced, as filters may be called
+		// things like "Ha 7nm" or "O/III".
 		if (saveMasters && !masterBase.empty())
 		{
 			QString name = filter.isEmpty() ? QStringLiteral("L") : filter;
@@ -316,6 +374,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	if (ok)
 	{
+		// So that the description of the result lists all the frames of all the filters
 		bitmapsToStack = std::move(allFrames);
 		bool synthetic = false;
 		auto result = DSS::combineChannels(settings, masters, synthetic, nullptr);

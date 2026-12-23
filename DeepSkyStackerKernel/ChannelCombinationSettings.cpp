@@ -10,6 +10,10 @@ namespace DSS
 {
 	namespace
 	{
+		// The Workspace keys.  They are in the Stacking group, with the other
+		// stacking settings, and must also be given defaults in
+		// WorkspaceSettings::InitToDefault (Workspace.cpp), or they wouldn't
+		// be saved in file lists.
 		constexpr auto EnabledKey = "Stacking/Channel_Enabled";
 		constexpr auto UseLuminanceKey = "Stacking/Channel_UseLuminance";
 		constexpr auto MatrixKey = "Stacking/Channel_Matrix";
@@ -22,6 +26,9 @@ namespace DSS
 
 	std::vector<FilterMapping> ChannelCombinationSettings::defaultMatrix()
 	{
+		// Ha and SII are both deep red: they are used for the red channel, and SII
+		// is weighted up as it is usually much fainter than Ha.  OIII is blue-green,
+		// so it is used for blue.  Green only has the broadband G filter.
 		return {
 			{ QStringLiteral("R"), 1.0, 0.0, 0.0 },
 			{ QStringLiteral("Ha"), 1.0, 0.0, 0.0 },
@@ -37,6 +44,8 @@ namespace DSS
 		return 0 == a.simplified().compare(b.simplified(), Qt::CaseInsensitive);
 	}
 
+	// Each row is {"f": name, "r": red, "g": green, "b": blue}.  Compact JSON is
+	// a single line, which is what the "#V5WS#key#value" file list format needs.
 	QString ChannelCombinationSettings::matrixToString(const std::vector<FilterMapping>& matrix)
 	{
 		QJsonArray rows;
@@ -47,6 +56,9 @@ namespace DSS
 
 	std::vector<FilterMapping> ChannelCombinationSettings::matrixFromString(const QString& string)
 	{
+		// A parse failure gives an empty array, and so an empty matrix: that's better
+		// than failing, as a file list written by a newer version may have a matrix
+		// this one can't read.  Rows with missing members have zeros for them.
 		std::vector<FilterMapping> result;
 		const auto document = QJsonDocument::fromJson(string.toUtf8());
 		for (const auto& value : document.array())
@@ -59,6 +71,8 @@ namespace DSS
 
 	void ChannelCombinationSettings::clamp() noexcept
 	{
+		// The coefficients and blend come from files that anybody can edit, as
+		// well as from the GUI, whose spin boxes limit them already.
 		for (size_t channel = 0; channel < luminanceCoefficients.size(); ++channel)
 			luminanceCoefficients[channel] = std::clamp(luminanceCoefficients[channel], minimumCoefficient(channel), maximumCoefficient(channel));
 		luminanceBlend = std::clamp(luminanceBlend, 0.0, 1.0);
@@ -98,10 +112,13 @@ namespace DSS
 
 	bool ChannelCombinationSettings::isLuminance(const QString& filter) const
 	{
+		// Without luminance the frames with no filter name are not luminance, and
+		// aren't used at all: they have no row in the matrix to say where they go.
 		if (!useLuminance)
 			return false;
 		if (filter.simplified().isEmpty())
 			return true;
+		// An empty second filter name means there isn't one, so mustn't match
 		return std::ranges::any_of(luminanceFilter, [&](const QString& name) { return !name.simplified().isEmpty() && sameFilter(name, filter); });
 	}
 
@@ -113,6 +130,8 @@ namespace DSS
 
 	QStringList ChannelCombinationSettings::luminanceFiltersInMatrix() const
 	{
+		// Only luminance filters can be in the wrong place, and only if the
+		// luminance is being used.
 		QStringList result;
 		if (!useLuminance)
 			return result;

@@ -10,9 +10,14 @@ namespace DSS
 {
 	namespace
 	{
-		// Statistics are estimated from about this many pixels
-		constexpr size_t MaxSamples = 1u << 20;
+		// Statistics (medians and fits) are estimated from about this many
+		// pixels: 2^20 is plenty for a robust median, and a full size master
+		// can have 100 million.  The pixels are taken at an even spacing, which
+		// is fine as pixels beside each other aren't correlated in the sky.
+		constexpr size_t MaxSamples = 1'048'576u;
 
+		// Every step'th pixel, so there are at most about MaxSamples (a copy, as
+		// the median then reorders it)
 		std::vector<float> sample(std::span<const float> plane)
 		{
 			const size_t step = std::max<size_t>(1, plane.size() / MaxSamples);
@@ -23,6 +28,8 @@ namespace DSS
 			return result;
 		}
 
+		// Reorders the values.  nth_element is linear, where a sort is not.  For an
+		// even count this is the upper of the middle two, which is good enough.
 		double median(std::vector<float>& values)
 		{
 			if (values.empty())
@@ -32,7 +39,10 @@ namespace DSS
 			return *middle;
 		}
 
-		// Catmull-Rom weights for the four pixels around a position that is t after the second one
+		// Catmull-Rom weights for the four pixels around a position that is t
+		// after the second one (so t is 0..1, and the weights add up to 1).  It is
+		// a cubic through the pixel values, which keeps stars sharper than
+		// bilinear interpolation does.
 		std::array<double, 4> catmullRom(const double t)
 		{
 			const double t2 = t * t;
@@ -45,6 +55,9 @@ namespace DSS
 			};
 		}
 
+		// The pixel values as floats in rows of Width(), for the grey bitmaps
+		// of the masters.  Values are in the range of the bitmap's GetPixel
+		// (so for a 16 bit bitmap 0..256).
 		std::vector<float> readPlane(const CMemoryBitmap& bitmap)
 		{
 			const int width = bitmap.Width();
@@ -81,7 +94,8 @@ namespace DSS
 #pragma omp parallel for schedule(static) default(shared)
 		for (int y = 0; y < newHeight; ++y)
 		{
-			// Centre of the new pixel in the coordinates of the source pixels (whose centres are at integers)
+			// Centre of the new pixel in the coordinates of the source pixels (whose centres are at integers).
+			// The +/-0.5 puts the edges of the picture in the same place, whatever the scale.
 			const double sy = (y + 0.5) * yScale - 0.5;
 			const int y1 = static_cast<int>(std::floor(sy));
 			const auto wy = catmullRom(sy - y1);
@@ -97,6 +111,8 @@ namespace DSS
 					for (int i = 0; i < 4; ++i)
 						sum += wx[i] * wy[j] * at(x1 - 1 + i, y1 - 1 + j);
 
+				// The clamp is what stops the ringing.  The four pixels are the ones either
+				// side of the position, as the sum is a cubic through them.
 				const double nearest[4]{ at(x1, y1), at(x1 + 1, y1), at(x1, y1 + 1), at(x1 + 1, y1 + 1) };
 				const auto [lowest, highest] = std::minmax_element(std::begin(nearest), std::end(nearest));
 				result[static_cast<size_t>(y) * newWidth + x] = static_cast<float>(std::clamp(sum, *lowest, *highest));
@@ -107,6 +123,10 @@ namespace DSS
 
 	std::shared_ptr<CMemoryBitmap> makeStackingGrey(const std::shared_ptr<CMemoryBitmap>& light, const int newWidth, const int newHeight, QPromise<void>* progress)
 	{
+		// The calibrated light is mono or CFA (Bayer).  Each pixel becomes
+		// (R + G + B) / 3.  Equal weights are deliberate: luminance weights such
+		// as 0.2126/0.7152/0.0722 would cut the signal from a blue filter (which
+		// only the blue pixels see) to about 7%.  A mono frame has R = G = B.
 		std::shared_ptr<CMemoryBitmap> demosaiced;
 		const CMemoryBitmap* source = light.get();
 
@@ -116,6 +136,7 @@ namespace DSS
 			if (auto* const cfa = dynamic_cast<CCFABitmapInfo*>(light.get()); cfa != nullptr && cfa->GetCFATransformation() == CFAT_RAWBAYER)
 				cfa->UseBilinear(true);
 
+			// AHD can't be done pixel by pixel as the others are by GetPixel, so is done here
 			if (auto* const gray16 = dynamic_cast<C16BitGrayBitmap*>(light.get());
 				gray16 != nullptr && gray16->GetCFATransformation() == CFAT_AHD)
 			{
@@ -139,6 +160,8 @@ namespace DSS
 			}
 		}
 
+		// Super-pixel demosaicing halves the size, so the size of the result can
+		// differ from the frame's, and the caller says what size is wanted.
 		int outWidth = width;
 		int outHeight = height;
 		if (newWidth > 0 && newHeight > 0 && (newWidth != width || newHeight != height))
@@ -154,6 +177,7 @@ namespace DSS
 			for (int x = 0; x < outWidth; ++x)
 				result->SetPixel(x, y, static_cast<double>(plane[static_cast<size_t>(y) * outWidth + x]));
 
+		// The stacker uses these for the description and for matching calibration
 		result->SetISOSpeed(light->GetISOSpeed());
 		result->SetGain(light->GetGain());
 		result->SetExposure(light->GetExposure());
@@ -183,6 +207,8 @@ namespace DSS
 		if (planes.empty())
 			return {};
 
+		// The first plane is the reference: it sets the signal level, the others
+		// are scaled to it
 		const size_t count = planes.front().size();
 		const double referenceNoise = skyNoise(planes.front(), 0.0);
 
@@ -196,6 +222,7 @@ namespace DSS
 			if (plane.size() != count)
 				continue;
 
+			// The sky has been subtracted already, so the level is 0 and only the noise is measured
 			double factor = 1.0;
 			const double noise = skyNoise(plane, 0.0);
 			if (p > 0)
@@ -210,8 +237,12 @@ namespace DSS
 						denominator += static_cast<double>(plane[i]) * plane[i];
 					}
 				}
+				// Least squares through the origin: minimises sum((first - factor * plane)^2).
+				// Only pixels well above the noise in both are used, as the noise would bias it
 				factor = denominator > 0.0 ? numerator / denominator : 0.0;
 			}
+			// A plane with no signal in common with the first, or no noise (it is empty), is left out.
+			// Scaling the plane by factor scales its noise by the same, hence factor^2 * noise^2.
 			if (factor > 0.0 && noise > 0.0)
 			{
 				factors[p] = factor;
@@ -219,6 +250,7 @@ namespace DSS
 			}
 		}
 
+		// The weights add up to 1, so that the luminance is at the level of the first
 		const double totalWeight = std::accumulate(weights.begin(), weights.end(), 0.0);
 		std::vector<float> result(count, 0.0f);
 		if (totalWeight <= 0.0)
@@ -238,6 +270,8 @@ namespace DSS
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
 		bool& usedSyntheticLuminance, QPromise<void>*)
 	{
+		// The first master sets the size of the result (all must be the same, as
+		// they were stacked onto the one reference frame)
 		usedSyntheticLuminance = false;
 		if (masters.empty() || !masters.front().bitmap)
 			return {};
@@ -250,6 +284,7 @@ namespace DSS
 		const bool haveLuminance = std::ranges::any_of(masters, [&](const ChannelMaster& m) { return settings.isLuminance(m.filter); });
 		const bool needSynthetic = wantLuminance && !haveLuminance;
 
+		// Luminance is only available if one of the masters is of a luminance filter
 		std::array<std::vector<float>, 3> colour;
 		for (auto& plane : colour)
 			plane.assign(count, 0.0f);
@@ -265,6 +300,9 @@ namespace DSS
 				continue;
 			}
 
+			// Take the sky out of every master first.  The sky is different for each
+			// filter, and a weighted sum of the skies would give a coloured background.
+			// A common pedestal is added back at the end.
 			auto plane = readPlane(*master.bitmap);
 			const double sky = skyLevel(plane);
 			for (float& value : plane)
@@ -280,6 +318,9 @@ namespace DSS
 				++luminanceMasters;
 			}
 
+			// A plain weighted sum, not divided by the total weight, so a multiplier of
+			// 1.5 for SII really does give 1.5 times as much red.  Luminance filters have
+			// no mapping (it is an error for them to have one), so aren't added in here.
 			if (const auto* const mapping = settings.mappingFor(master.filter); mapping != nullptr)
 			{
 				const std::array<double, 3> multipliers{ mapping->red, mapping->green, mapping->blue };
@@ -291,11 +332,13 @@ namespace DSS
 					for (size_t i = 0; i < count; ++i)
 						colour[c][i] += multiplier * plane[i];
 				}
+				// Only filters that go into the picture can be part of a synthetic luminance
 				if (needSynthetic && (multipliers[0] != 0.0 || multipliers[1] != 0.0 || multipliers[2] != 0.0))
 					syntheticSources.push_back(std::move(plane));
 			}
 		}
 
+		// The luminance filters are averaged, whatever the number of frames in each
 		if (luminanceMasters > 1)
 			for (float& value : luminance)
 				value /= static_cast<float>(luminanceMasters);
@@ -307,16 +350,22 @@ namespace DSS
 		}
 		syntheticSources.clear();
 
-		// Keep the noise of the background from being clipped to zero
+		// With the sky subtracted half of the background is negative, which would be
+		// clipped to zero by the output formats.  Adding 3 sigma (the mean of the three
+		// channels, so that the background stays neutral) keeps nearly all of it.
 		const double pedestal = 3.0 * (skyNoise(colour[0], 0.0) + skyNoise(colour[1], 0.0) + skyNoise(colour[2], 0.0)) / 3.0;
 
 		if (wantLuminance && luminance.size() == count)
 		{
+			// LRGB: keep the colour (the ratios between R, G and B) of the colour image, but
+			// take the brightness from the luminance, which usually has more signal as it is
+			// taken without a filter, and often at a better resolution.
 			const auto& [cr, cg, cb] = settings.luminanceCoefficients;
 
 			const auto brightness = [&](const size_t i) { return cr * colour[0][i] + cg * colour[1][i] + cb * colour[2][i]; };
 
-			// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale
+			// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale.
+			// The L filter passes much more light than R, G or B, so is nowhere near the same level.
 			const size_t step = std::max<size_t>(1, count / MaxSamples);
 			double sumL = 0, sumY = 0, sumLL = 0, sumLY = 0, n = 0;
 			for (size_t i = 0; i < count; i += step)
@@ -332,13 +381,18 @@ namespace DSS
 			std::vector<float> yPlane(count);
 			for (size_t i = 0; i < count; ++i)
 				yPlane[i] = static_cast<float>(brightness(i));
+			// Below the floor the brightness is just noise, and the ratio of two noisy numbers is
+			// meaningless (or infinite when the brightness is 0).  The 1e-3 is for an empty picture.
 			const double floorValue = std::max(skyNoise(yPlane, 0.0), 1e-3);
 			const double blend = settings.luminanceBlend;
 
 			for (size_t i = 0; i < count; ++i)
 			{
 				const double y = yPlane[i];
+				// New brightness, and the factor that takes the colour from the old one to it
 				const double newY = (1.0 - blend) * y + blend * (slope * luminance[i] + offset);
+				// The cap stops a star that is bright in L but nearly black in the colour from
+				// being scaled up into a bright, noisy dot
 				const double ratio = std::clamp(newY / std::max(y, floorValue), 0.0, 20.0);
 				// Leave the faint background alone, as the ratio of two noisy numbers is just noise
 				const double t = std::clamp((y - floorValue) / (2.0 * floorValue), 0.0, 1.0);
@@ -348,6 +402,7 @@ namespace DSS
 			}
 		}
 
+		// Float, so nothing is clipped or rounded until the user saves the picture
 		auto result = std::make_shared<C96BitFloatColorBitmap>();
 		result->Init(width, height);
 		for (int y = 0; y < height; ++y)
@@ -359,6 +414,7 @@ namespace DSS
 			}
 		}
 
+		// The properties of the picture are those of the first master
 		const auto& first = *masters.front().bitmap;
 		result->SetISOSpeed(first.GetISOSpeed());
 		result->SetGain(first.GetGain());

@@ -11,6 +11,15 @@ namespace DSS
 	// of several filters are combined into one colour image, how each filter
 	// contributes to the red, green and blue outputs, and how luminance is used.
 	//
+	// Like the other tabs, it works on the Workspace: onSetActive() loads the
+	// settings and every change is saved at once.  StackSettings pushes the
+	// Workspace when it opens, and pops it if the user cancels, which is how
+	// Cancel undoes the changes made here.
+	//
+	// The widgets come from ui/ChannelCombination.ui, through Ui_ChannelCombination
+	// (which this class inherits, so they are members), and the on_<widget>_<signal>
+	// slots are connected to them by name by setupUi().
+	//
 	class ChannelCombination : public QWidget, public Ui_ChannelCombination
 	{
 		Q_OBJECT
@@ -21,31 +30,40 @@ namespace DSS
 	public:
 		explicit ChannelCombination(QWidget* parent = nullptr);
 
-		// The filter names of the frames that are loaded, offered when editing.
+		// The filter names of the frames that are loaded, offered when editing
+		// (in the table, and as completions of the luminance filter names).
+		// setStackingTasks() collects them from the light and flat frames.
 		void setKnownFilters(const QStringList& filters);
 		void setStackingTasks(const CAllStackingTasks* tasks);
 
-		// Why the settings can't be accepted as they are, or empty if they can
+		// Why the settings can't be accepted as they are, or empty if they can.
+		// The same text is shown in red on the tab.
 		QString problem() const;
 
 	signals:
-		// Emitted when the settings become acceptable (true) or not
+		// Emitted when the settings become acceptable (true) or not, so that
+		// StackSettings can disable its OK button until they are
 		void validityChanged(bool valid);
 
 	public slots:
 		void onSetActive();
 
 	private:
+		// A copy of what is in the Workspace, kept up to date as the controls change
 		ChannelCombinationSettings settings_;
+		// Referred to (not copied) by the delegate of the filter column, so this
+		// can be changed after the delegate has been made
 		QStringList knownFilters_;
-		bool loading_{ false };		// true while the controls are being filled in
+		// True while the controls are being filled in from settings_, when their
+		// signals must not be taken as changes by the user (and saved)
+		bool loading_{ false };
 
-		void fillControls();
-		void updateEnabled();
-		void addRow(const FilterMapping& row);
-		void readMatrix();
-		void store();
-		void updateProblem();
+		void fillControls();		// settings_ to the controls
+		void updateEnabled();		// Greys out what doesn't apply to the choices made
+		void addRow(const FilterMapping& row);		// Doesn't change settings_
+		void readMatrix();			// The table to settings_.matrix
+		void store();				// Save settings_, and check them
+		void updateProblem();		// Show or hide the message, and say if the settings are valid
 
 	private slots:
 		void on_enableChannel_clicked(bool);

@@ -6,14 +6,18 @@ namespace DSS
 {
 	namespace
 	{
+		// The columns of the table, which is one row of the matrix per filter
 		enum Col : int { FilterCol = 0, RedCol, GreenCol, BlueCol, NrCols };
 
 		//
 		// Edits the name of a filter with an editable combo box, from which the
-		// names of the filters of the loaded frames can be chosen.
+		// names of the filters of the loaded frames can be chosen (but any name can
+		// be typed, as the frames may not have been added yet).
 		//
 		class FilterNameDelegate final : public QStyledItemDelegate
 		{
+			// A reference, as the names are only known after the table was made.
+			// It is the owner's member, which lives as long as the table does.
 			const QStringList& names;
 		public:
 			FilterNameDelegate(const QStringList& knownNames, QObject* parent) :
@@ -39,7 +43,11 @@ namespace DSS
 		};
 
 		//
-		// Multipliers are shown, and edited, with one decimal place.
+		// Multipliers are shown, and edited, with one decimal place.  The value in
+		// the item stays a double, and only the display is rounded.  displayText()
+		// is given the locale of the widget, so the decimal point is the user's.
+		// The range is 0 to 100: nobody needs a negative multiplier (a filter is
+		// either added or not used), and 100 is more than enough for a weight.
 		//
 		class MultiplierDelegate final : public QStyledItemDelegate
 		{
@@ -82,7 +90,7 @@ namespace DSS
 		for (const int col : { RedCol, GreenCol, BlueCol })
 			matrix->setItemDelegateForColumn(col, new MultiplierDelegate{ this });
 
-		// The table needs no more room than its columns: a filter name and four narrow numbers
+		// The table needs no more room than its columns: a filter name and three narrow numbers
 		auto* const header = matrix->horizontalHeader();
 		header->setSectionResizeMode(QHeaderView::Fixed);
 		header->setStretchLastSection(false);
@@ -100,6 +108,8 @@ namespace DSS
 		// these depend on the font and the screen.
 		const int defaultRows = static_cast<int>(ChannelCombinationSettings::defaultMatrix().size());
 		matrix->setFixedHeight(header->sizeHint().height() + defaultRows * matrix->verticalHeader()->defaultSectionSize() + 2 * matrix->frameWidth());
+		// The width includes room for the vertical scroll bar, so that adding rows beyond the
+		// height doesn't hide a column behind it, or bring up a horizontal scroll bar
 		matrix->setFixedWidth(tableWidth + matrix->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 
 		// The permitted range of each coefficient is its default +/- 30%
@@ -107,6 +117,7 @@ namespace DSS
 		for (size_t channel = 0; channel < spinBoxes.size(); ++channel)
 		{
 			spinBoxes[channel]->setRange(ChannelCombinationSettings::minimumCoefficient(channel), ChannelCombinationSettings::maximumCoefficient(channel));
+			// %L1 etc. format the numbers in the user's locale (QString::arg(double) does not)
 			spinBoxes[channel]->setToolTip(tr("Default %L1 (permitted range %L2 to %L3)", "IDS_CHANNEL_COEFFICIENTTIP")
 				.arg(ChannelCombinationSettings::defaultCoefficients[channel], 0, 'f', 4)
 				.arg(ChannelCombinationSettings::minimumCoefficient(channel), 0, 'f', 4)
@@ -116,6 +127,7 @@ namespace DSS
 
 	void ChannelCombination::setKnownFilters(const QStringList& filters)
 	{
+		// The delegate sees the new names, as it refers to knownFilters_
 		knownFilters_ = filters;
 		auto* const completer = new QCompleter{ knownFilters_, this };
 		completer->setCaseSensitivity(Qt::CaseInsensitive);
@@ -125,6 +137,8 @@ namespace DSS
 
 	void ChannelCombination::setStackingTasks(const CAllStackingTasks* tasks)
 	{
+		// Flats are included as well as lights, as a flat may have been taken for a
+		// filter whose lights aren't loaded yet, and the user may want to set it up
 		QStringList filters;
 		if (tasks != nullptr)
 		{
@@ -140,6 +154,8 @@ namespace DSS
 
 	void ChannelCombination::onSetActive()
 	{
+		// Called each time the tab is shown, not just the first, as the Workspace may have been
+		// changed (by loading a file list) since
 		settings_ = ChannelCombinationSettings::load();
 		fillControls();
 		updateProblem();
@@ -147,6 +163,7 @@ namespace DSS
 
 	void ChannelCombination::fillControls()
 	{
+		// The table signals cellChanged() for every cell, which would read a half filled table
 		const QSignalBlocker blockMatrix{ matrix };
 		loading_ = true;
 
@@ -170,6 +187,8 @@ namespace DSS
 
 	void ChannelCombination::updateEnabled()
 	{
+		// Controls that have no effect are disabled rather than hidden, so the user can see
+		// what is there to be used
 		const bool enabled = enableChannel->isChecked();
 		const bool luminance = enabled && useLuminance->isChecked();
 
@@ -198,6 +217,7 @@ namespace DSS
 		}
 	}
 
+	// The table is the only place the user's edits are held, so settings_.matrix is made from it
 	void ChannelCombination::readMatrix()
 	{
 		settings_.matrix.clear();
@@ -210,6 +230,8 @@ namespace DSS
 		}
 	}
 
+	// Every change is saved at once, as the stacking settings dialog works that way.  It
+	// pushes the Workspace before it is shown, and pops it if the user presses Cancel.
 	void ChannelCombination::store()
 	{
 		if (!loading_)
@@ -233,6 +255,8 @@ namespace DSS
 
 	void ChannelCombination::on_addFilter_clicked()
 	{
+		// The new row has an empty name, and zero multipliers, which makes it unused, so is
+		// harmless until the user has typed a name.  It is saved at once so that it is kept.
 		addRow(FilterMapping{});
 		readMatrix();
 		store();
@@ -241,6 +265,7 @@ namespace DSS
 
 	void ChannelCombination::on_removeFilter_clicked()
 	{
+		// Nothing is selected if the table is empty
 		if (const int row = matrix->currentRow(); row >= 0)
 		{
 			matrix->removeRow(row);
@@ -258,9 +283,13 @@ namespace DSS
 		}
 	}
 
+	// This is the one thing that stops the settings being accepted.  Everything else that can be
+	// wrong depends on the frames, so is checked by validateChannelCombination() when stacking.
 	QString ChannelCombination::problem() const
 	{
 		// A luminance filter must not also be a row of the matrix, or its frames would be used twice
+		// (as luminance, and as colour).  Only the first is reported, as one at a time is
+		// easier to put right.
 		if (settings_.enabled)
 			for (const QString& name : settings_.luminanceFiltersInMatrix())
 				return tr("The filter \"%1\" is a luminance filter and is also in the output channel table.\n"
@@ -270,12 +299,15 @@ namespace DSS
 
 	void ChannelCombination::updateProblem()
 	{
+		// The label is hidden when there is nothing to say, so doesn't take room
 		const QString text = problem();
 		problemLabel->setText(text);
 		problemLabel->setVisible(!text.isEmpty());
 		emit validityChanged(text.isEmpty());
 	}
 
+	// The luminance filter names are saved when editing is finished (return, or leaving the
+	// field), not on every key, so a half typed name is never seen by the check for a problem
 	void ChannelCombination::on_luminanceFilter1_editingFinished()
 	{
 		settings_.luminanceFilter[0] = luminanceFilter1->text().simplified();
@@ -290,6 +322,7 @@ namespace DSS
 
 	void ChannelCombination::on_luminanceBlend_valueChanged(int value)
 	{
+		// The spin box is in percent
 		settings_.luminanceBlend = value / 100.0;
 		store();
 	}

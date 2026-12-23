@@ -7,10 +7,19 @@
 #include "GrayBitmap.h"
 #include "ColorBitmap.h"
 
+// Tests of channel combination (RGB and LRGB):
+//   - the settings: filter name matching, the matrix and its storage;
+//   - the image maths: resampling, sky statistics and combining masters,
+//     with small synthetic images whose right answers are known;
+//   - the matching of calibration frames to the filters of the lights.
+// Nothing here reads a file or needs the GUI.  The end to end stacking of real
+// frames isn't covered, as it needs plate solved images.
+
 using namespace DSS;
 
 namespace
 {
+	// A grey master with the given filter, whose pixels come from value(x, y)
 	std::shared_ptr<CMemoryBitmap> makeMaster(const QString& filter, const int width, const int height, const std::function<double(int, int)>& value)
 	{
 		auto bitmap = std::make_shared<C32BitFloatGrayBitmap>();
@@ -22,13 +31,15 @@ namespace
 		return bitmap;
 	}
 
-	// Deterministic noise, so the tests don't vary
+	// Deterministic noise, so the tests don't vary (a hash of x and y, scaled to +/- amplitude / 2)
 	double noise(const int x, const int y, const double amplitude)
 	{
 		const unsigned int h = static_cast<unsigned int>(x) * 73856093u ^ static_cast<unsigned int>(y) * 19349663u;
 		return amplitude * (static_cast<double>((h * 2654435761u) >> 8 & 0xffff) / 65535.0 - 0.5);
 	}
 
+	// The description of a frame as the file list would give it, as it is added to the
+	// tasks.  Everything but the type, filter and size is the same, so frames match.
 	CFrameInfo makeFrame(const PICTURETYPE type, const QString& filter, const int width = 100, const int height = 100)
 	{
 		CFrameInfo frame;
@@ -44,6 +55,7 @@ namespace
 		return frame;
 	}
 
+	// The colour of a pixel of a result, in the range of the masters
 	std::array<float, 3> pixel(const CMemoryBitmap& bitmap, const int x, const int y)
 	{
 		double r = 0, g = 0, b = 0;
@@ -52,6 +64,7 @@ namespace
 	}
 }
 
+// FITS headers and users are not consistent about case or spaces, so "red" and " RED " are one filter.
 TEST_CASE("Filter names are matched ignoring case and spaces", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -62,6 +75,7 @@ TEST_CASE("Filter names are matched ignoring case and spaces", "[Channel]")
 	CHECK(settings.mappingFor("H-beta") == nullptr);
 }
 
+// Unfiltered frames are luminance, but only if luminance is wanted: otherwise they are not used.
 TEST_CASE("An empty filter name is luminance only when luminance is used", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -82,6 +96,7 @@ TEST_CASE("An empty filter name is luminance only when luminance is used", "[Cha
 	CHECK_FALSE(settings.isUsed("H-beta"));
 }
 
+// This is the mistake the tab refuses to accept: frames would be used as luminance and colour.
 TEST_CASE("A luminance filter that is also in the matrix is found", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -108,6 +123,7 @@ TEST_CASE("A luminance filter that is also in the matrix is found", "[Channel]")
 	CHECK(settings.luminanceFiltersInMatrix().isEmpty());
 }
 
+// The matrix is stored as JSON in the Workspace, so names with quotes and commas must round trip.
 TEST_CASE("The filter matrix survives being turned into a string", "[Channel]")
 {
 	auto matrix = ChannelCombinationSettings::defaultMatrix();
@@ -118,6 +134,7 @@ TEST_CASE("The filter matrix survives being turned into a string", "[Channel]")
 	CHECK(ChannelCombinationSettings::matrixFromString("not json").empty());
 }
 
+// Values from a hand edited file list are forced into range, as the GUI would not allow them.
 TEST_CASE("Luminance coefficients are limited to 30% of their defaults", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -130,6 +147,7 @@ TEST_CASE("Luminance coefficients are limited to 30% of their defaults", "[Chann
 	CHECK(settings.luminanceBlend == Catch::Approx(1.0));
 }
 
+// A flat image must stay flat, and a straight ramp stay straight (so the pixel centres line up and nothing is shifted).
 TEST_CASE("Resampling keeps constants and ramps", "[Channel]")
 {
 	constexpr int w = 8, h = 6;
@@ -149,6 +167,7 @@ TEST_CASE("Resampling keeps constants and ramps", "[Channel]")
 		CHECK(bigRamp[static_cast<size_t>(5) * 16 + x] == Catch::Approx(x / 2.0 - 0.25).margin(1e-4));
 }
 
+// Catmull-Rom alone overshoots beside a star, giving negative pixels: the clamp must stop that.
 TEST_CASE("Resampling does not ring around a star", "[Channel]")
 {
 	constexpr int w = 16, h = 16;
@@ -160,6 +179,7 @@ TEST_CASE("Resampling does not ring around a star", "[Channel]")
 	CHECK(*highest <= 100.0f);
 }
 
+// Stars at 60000 on a sky of 500 must not move the median, or the MAD noise.
 TEST_CASE("Sky level and noise are robust to stars", "[Channel]")
 {
 	std::vector<float> plane(100u * 100u);
@@ -175,6 +195,8 @@ TEST_CASE("Sky level and noise are robust to stars", "[Channel]")
 	CHECK(sigma < 10.0);
 }
 
+// Two copies of one signal, one half as bright and ten times as noisy: the result is at the level of
+// the first, and no noisier than it, which a plain average would be.
 TEST_CASE("Synthetic luminance favours the cleaner master", "[Channel]")
 {
 	constexpr int w = 200, h = 200;
@@ -199,6 +221,8 @@ TEST_CASE("Synthetic luminance favours the cleaner master", "[Channel]")
 	CHECK(resultNoise <= cleanNoise * 1.05);
 }
 
+// Each output is the sum of multiplier x master, whatever the sky of each master was, with the
+// blue made of two filters with different multipliers (1 and 2).
 TEST_CASE("RGB combination is a weighted sum with the sky removed", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -231,6 +255,8 @@ TEST_CASE("RGB combination is a weighted sum with the sky removed", "[Channel]")
 	CHECK(peak[2] - sky[2] == Catch::Approx(140.0).margin(0.5));
 }
 
+// A blend of 0 uses none of the luminance, so LRGB must give the RGB result, even if L is on a
+// quite different scale.
 TEST_CASE("Luminance with a blend of zero leaves the colour as it was", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -263,6 +289,7 @@ TEST_CASE("Luminance with a blend of zero leaves the colour as it was", "[Channe
 	}
 }
 
+// If L is wanted but not supplied it is made from the colours, and equal colours stay equal.
 TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -285,6 +312,8 @@ TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 	CHECK(peak[1] == Catch::Approx(peak[2]).epsilon(0.05));
 }
 
+// Super pixel data of known colours (R 3000, G 1500 and 900, B 600) gives (R + G + B) / 3, with G the mean
+// of its two pixels, at half the size.
 TEST_CASE("A Bayer frame becomes grey as the mean of its colours", "[Channel]")
 {
 	auto frame = std::make_shared<C16BitGrayBitmap>();
@@ -313,6 +342,8 @@ TEST_CASE("A Bayer frame becomes grey as the mean of its colours", "[Channel]")
 	CHECK(value == Catch::Approx((3000.0 + 1200.0 + 600.0) / 3.0 / 256.0).epsilon(0.01));
 }
 
+// A frame can be brought to the size of the reference (for binned colour with unbinned luminance), and
+// keeps its filter name, which is how the stacks are told apart.
 TEST_CASE("A binned frame is resampled to the size of the reference", "[Channel]")
 {
 	auto frame = makeMaster("R", 10, 10, [](int, int) { return 1.0; });
@@ -323,6 +354,8 @@ TEST_CASE("A binned frame is resampled to the size of the reference", "[Channel]
 	CHECK(grey->filterName() == "R");
 }
 
+// Flats are per filter: with flats for some filters but not all, the missing ones are reported,
+// and only those.
 TEST_CASE("Flats are matched to the lights of their own filter", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -349,6 +382,8 @@ TEST_CASE("Flats are matched to the lights of their own filter", "[Channel]")
 	CHECK_FALSE(std::ranges::any_of(fixed, [](const QString& p) { return p.contains("flat"); }));
 }
 
+// Dark flats are made without a filter in mind, so serve every filter's flats, but must be the same
+// size as the flat.
 TEST_CASE("A dark flat is used for the flats of every filter", "[Channel]")
 {
 	ChannelCombinationSettings settings;
@@ -381,6 +416,8 @@ TEST_CASE("A dark flat is used for the flats of every filter", "[Channel]")
 	CHECK(other.m_vStacks[0].m_pDarkFlatTask == nullptr);
 }
 
+// The copy for a filter has only its lights, still finds its flats, and (the m_vStacks pointers) refers
+// to its own tasks, not the original's.
 TEST_CASE("Only the lights of one filter are kept in a subset", "[Channel]")
 {
 	ChannelCombinationSettings settings;
