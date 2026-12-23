@@ -251,6 +251,12 @@ bool loadTranslations()
 	loadTranslationUnit(*qApp, theAppTranslator, "DeepSkyStacker_", ":/i18n/", language);
 	loadTranslationUnit(*qApp, theKernelTranslator, "DeepSkyStackerKernel_", ":/i18n/", language);
 
+	//
+	// The translators only change the text.  The way numbers (and dates) are shown and read comes from
+	// the default locale, which must follow the language chosen, or the system's if none was.
+	//
+	QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale{ language });
+
 	return true;
 }
 
