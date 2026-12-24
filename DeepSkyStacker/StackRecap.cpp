@@ -452,12 +452,21 @@ namespace DSS
 					strExposure = exposureToString(lTaskExposure);
 					GetISOGainStrings(si.m_pLightTask, strISOText, strGainText, strISOGainText, strISOGainValue);
 
+					// With channel combination there is a step for each filter (and size), so say which
+					// this is, or the user couldn't tell what e.g. "No Dark" below applies to.
+					QString step = QString::number(i + 1);
+					if (pStackingTasks->isChannelCombining())
+					{
+						const QString& filter = si.m_pLightTask->m_filterName;
+						step += QString(" - %1, %2 x %3").arg(
+							filter.isEmpty() ? tr("no filter") : filter.toHtmlEscaped(),
+							QString::number(si.m_pLightTask->m_width),
+							QString::number(si.m_pLightTask->m_height));
+					}
+					// All the arguments are given at once, as a filter name might have a % in it
 					strText = tr("Stacking step %1<br>  ->%2 frames (%3: %4) - total exposure: ",
 						"IDS_RECAP_STEP")
-						.arg(i + 1)
-						.arg(si.m_pLightTask->m_vBitmaps.size())
-						.arg(strISOGainText)
-						.arg(strISOGainValue);
+						.arg(step, QString::number(si.m_pLightTask->m_vBitmaps.size()), strISOGainText, strISOGainValue);
 					insertHTML(strHTML, strText, windowTextColour, true);
 					insertHTML(strHTML, strExposure, QColorConstants::DarkGreen, true);
 					strHTML += "<ul style=\"list-style: none; \">";
