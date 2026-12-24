@@ -229,6 +229,12 @@ static void BuildMasterFileNames(CTaskInfo* pTaskInfo, const QString& type, bool
 
 static void WriteMasterTIFF(fs::path szFileName, CMemoryBitmap* pMasterBitmap, QPromise<void>* pProgress, const QString& szDescription, CTaskInfo* pTaskInfo)
 {
+	// A TIFF can't be told apart by its name, so the filter is kept in the file.  Without
+	// it a master flat added in a later session would have no filter, and could never be
+	// matched to the lights of a filter when channel combination is on.  Only tasks that are
+	// per filter have a name, so this changes nothing when channel combination is off.
+	if (!pTaskInfo->m_filterName.isEmpty())
+		pMasterBitmap->setFilterName(pTaskInfo->m_filterName);
     WriteTIFF(szFileName, pMasterBitmap, pProgress, szDescription,
 		pTaskInfo->m_lISOSpeed, pTaskInfo->m_lGain, pTaskInfo->m_fExposure, pTaskInfo->m_fAperture);
 };
@@ -1260,14 +1266,6 @@ namespace
 		return type == PICTURETYPE_LIGHTFRAME || type == PICTURETYPE_FLATFRAME;
 	}
 
-	QString sanitisedFileNamePart(const QString& text)
-	{
-		QString result{ text.simplified() };
-		for (QChar& c : result)
-			if (!c.isLetterOrNumber() && c != QLatin1Char('-'))
-				c = QLatin1Char('_');
-		return result;
-	}
 }
 
 bool CAllStackingTasks::IsTaskCompatible(const CTaskInfo& baseTask, const CTaskInfo* pCurrentTask, const CTaskInfo* pNewTask) const
@@ -1344,7 +1342,7 @@ void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::ui
 
 			// Keep the master files of different filters and sizes apart
 			if (task.m_TaskType == PICTURETYPE_FLATFRAME && !task.m_filterName.isEmpty())
-				task.m_masterSuffix = "_" + sanitisedFileNamePart(task.m_filterName);
+				task.m_masterSuffix = "_" + DSS::ChannelCombinationSettings::fileNamePart(task.m_filterName);
 			task.m_masterSuffix += QString("_%1x%2").arg(task.m_width).arg(task.m_height);
 		}
 	}
@@ -1649,13 +1647,19 @@ void CAllStackingTasks::ResolveTasks()
 
 CAllStackingTasks CAllStackingTasks::subsetForFilter(const QString& filter) const
 {
+	return subsetForFilters({ filter });
+}
+
+CAllStackingTasks CAllStackingTasks::subsetForFilters(const std::vector<QString>& filters) const
+{
 	// A copy has m_vStacks pointing into the original's m_vTasks, so they are made again below
 	CAllStackingTasks result{ *this };
 	result.m_vStacks.clear();
 
 	std::erase_if(result.m_vTasks, [&](const CTaskInfo& task)
 	{
-		return task.m_TaskType == PICTURETYPE_LIGHTFRAME && !DSS::ChannelCombinationSettings::sameFilter(task.m_filterName, filter);
+		return task.m_TaskType == PICTURETYPE_LIGHTFRAME && std::ranges::none_of(filters,
+			[&](const QString& filter) { return DSS::ChannelCombinationSettings::sameFilter(task.m_filterName, filter); });
 	});
 
 	result.m_lNrLightFrames = 0;

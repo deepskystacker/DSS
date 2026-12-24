@@ -382,6 +382,9 @@ public:
 	// A copy that has only the light frames taken through the filter (channel combination).
 	// The calibration tasks are all kept, and matched again to the lights that are left.
 	CAllStackingTasks subsetForFilter(const QString& filter) const;
+	// The same, for the lights of any of the filters (the others are left out, whatever
+	// they are, so that frames that won't be stacked don't affect anything else)
+	CAllStackingTasks subsetForFilters(const std::vector<QString>& filters) const;
 	// The filters (in order of first appearance) that the light frames were taken through
 	std::vector<QString> lightFilters() const;
 

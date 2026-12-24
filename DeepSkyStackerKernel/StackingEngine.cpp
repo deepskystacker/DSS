@@ -761,7 +761,10 @@ namespace
 
 			bool offsetComputed = false;
 			
-			if (haveWCS && useWCS)
+			// In channel mode the WCS is the only way: star matching can't match frames of
+			// different filters, or scales, and what it found would be for the frame before
+			// it was resampled.  A frame the WCS can't place is left out instead.
+			if ((haveWCS && useWCS) || pStackingEngine->channelMode())
 			{
 				// Get a reference to the current Frameinfo of this bitmap
 				CLightFrameInfo& frameInfo = lightFrames[i];
@@ -777,9 +780,10 @@ namespace
 				// resampled image: its pixels are 1 / resampleFactor of a rendered pixel.
 				if (pStackingEngine->channelMode())
 					frameInfo.resampleFactor = resampleFactorFor(frameInfo, lightFrames[0]);
-				const auto wcsTransformation = wcsInfo.transformationTo(referenceWCSInfo,
+				const auto wcsTransformation = haveWCS ? wcsInfo.transformationTo(referenceWCSInfo,
 					frameInfo.StackedWidth(), frameInfo.StackedHeight(),
-					(frameInfo.IsSuperPixel() ? 2.0 : 1.0) / frameInfo.resampleFactor, lightFrames[0].IsSuperPixel() ? 2 : 1);
+					(frameInfo.IsSuperPixel() ? 2.0 : 1.0) / frameInfo.resampleFactor, lightFrames[0].IsSuperPixel() ? 2 : 1)
+					: std::nullopt;
 				const bool wcsUsable = wcsTransformation.has_value();
 
 				if (wcsUsable)
@@ -796,10 +800,10 @@ namespace
 						i, frameInfo.m_fXOffset, frameInfo.m_fYOffset, frameInfo.m_fAngle * 180.0 / std::numbers::pi);
 				}
 				else
-					ZTRACE_RUNTIME("Frame %d: no usable transformation from WCS information, using star matching", i);
+					ZTRACE_RUNTIME("Frame %d: no usable transformation from WCS information", i);
 
-				// If the WCS was unusable, fall back to star matching.
-				offsetComputed = wcsUsable || pStackingEngine->ComputeLightFrameOffset(i);
+				// If the WCS was unusable, fall back to star matching (but not in channel mode).
+				offsetComputed = wcsUsable || (!pStackingEngine->channelMode() && pStackingEngine->ComputeLightFrameOffset(i));
 			}
 			else
 			{
@@ -858,7 +862,18 @@ void CStackingEngine::ComputeOffsets()
 
 	const QString strText(QCoreApplication::translate("StackingEngine", "Computing offsets", "IDS_COMPUTINGOFFSETS"));
 
-	const int lLast = static_cast<int>(static_cast<double>(bitmapsToStack.size()) * m_fKeptPercentage / 100.0);
+	// In channel mode the reference frame is the first, but if it is of another filter it is only
+	// there to be aligned to and isn't stacked.  It mustn't count towards the percentage kept (or a
+	// filter with few frames would have none, and the whole stack would fail), so the percentage
+	// is of the frames of this filter, with at least one kept.
+	int lLast;
+	if (m_bChannelMode && bitmapsToStack[0].m_bDisabled)
+	{
+		const double ownFrames = static_cast<double>(bitmapsToStack.size() - 1);
+		lLast = 1 + std::max(1, static_cast<int>(ownFrames * m_fKeptPercentage / 100.0));
+	}
+	else
+		lLast = static_cast<int>(static_cast<double>(bitmapsToStack.size()) * m_fKeptPercentage / 100.0);
 
 	if (m_pProgress)
 		m_pProgress->beginMain(strText, lLast, true);

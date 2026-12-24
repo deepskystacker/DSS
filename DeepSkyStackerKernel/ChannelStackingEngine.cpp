@@ -13,7 +13,6 @@ namespace DSS
 {
 	QStringList validateChannelCombination(const CAllStackingTasks& tasks)
 	{
-		const auto tr = [](const char* text, const char* id) { return QCoreApplication::translate("StackingEngine", text, id); };
 		const ChannelCombinationSettings& settings = tasks.channelSettings();
 		QStringList problems;
 
@@ -40,14 +39,14 @@ namespace DSS
 			}
 		}
 		if (!anyUsed)
-			problems << tr("None of the light frames was taken through a filter used by the Channel Combination settings.", "IDS_CHANNEL_NOFILTERS");
+			problems << QCoreApplication::translate("StackingEngine", "None of the light frames was taken through a filter used by the Channel Combination settings.");
 
 		// Each output channel needs something to be made from, or it would be black.
 		// Luminance doesn't count: it has no colour.
 		constexpr const char* channelNames[3]{ "red", "green", "blue" };
 		for (int c = 0; c < 3 && anyUsed; ++c)
 			if (channelSources[c].empty())
-				problems << tr("No light frames are assigned to the %1 channel.", "IDS_CHANNEL_NOCHANNEL").arg(channelNames[c]);
+				problems << QCoreApplication::translate("StackingEngine", "No light frames are assigned to the %1 channel.").arg(channelNames[c]);
 
 		// Frames that are neither mono nor Bayer can't be combined: a filter is a
 		// single band of light, so a colour frame through one can only be a mistake
@@ -60,7 +59,7 @@ namespace DSS
 			{
 				if (frame.m_lNrChannels == 3 && frame.GetCFAType() == CFATYPE_NONE)
 				{
-					problems << tr("%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.", "IDS_CHANNEL_COLOURLIGHT")
+					problems << QCoreApplication::translate("StackingEngine", "%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.")
 						.arg(QString::fromStdU16String(frame.filePath.filename().generic_u16string()));
 					break; // One is enough
 				}
@@ -78,7 +77,7 @@ namespace DSS
 					&& settings.isUsed(stack.m_pLightTask->m_filterName) && stack.m_pFlatTask == nullptr)
 				{
 					const QString& filter = stack.m_pLightTask->m_filterName;
-					problems << tr("There are no flat frames for the filter \"%1\".", "IDS_CHANNEL_NOFLAT").arg(filter.isEmpty() ? tr("(none)", "IDS_CHANNEL_NOFILTER") : filter);
+					problems << QCoreApplication::translate("StackingEngine", "There are no flat frames for the filter \"%1\".").arg(filter.isEmpty() ? QCoreApplication::translate("StackingEngine", "(none)") : filter);
 				}
 			}
 		}
@@ -86,7 +85,12 @@ namespace DSS
 		// The comet is in a different place in every frame, so the stars and the comet can't
 		// both be aligned in the one stack, and each filter is stacked on its own here
 		if (tasks.IsCometAvailable() && CAllStackingTasks::GetCometStackingMode() != CSM_STANDARD)
-			problems << tr("Comet stacking can't be used with channel combination.", "IDS_CHANNEL_NOCOMET");
+			problems << QCoreApplication::translate("StackingEngine", "Comet stacking can't be used with channel combination.");
+
+		// A luminance filter that is also in the table would be used twice.  The tab won't let the
+		// user accept that, but the settings can come from a file list or the command line.
+		for (const QString& name : settings.luminanceFiltersInMatrix())
+			problems << QCoreApplication::translate("StackingEngine", "The filter \"%1\" is a luminance filter and is also in the output channel table.").arg(name);
 
 		// Several light tasks (of different groups, say) can give the same problem
 		problems.removeDuplicates();
@@ -97,7 +101,9 @@ namespace DSS
 	{
 		const ChannelCombinationSettings& settings = tasks.channelSettings();
 		QStringList lines;
-		lines << QCoreApplication::translate("StackingEngine", settings.useLuminance ? "Channel combination: LRGB" : "Channel combination: RGB", "IDS_CHANNEL_MODE");
+		// Each string is given to translate() whole, as lupdate can only find literals
+		lines << (settings.useLuminance ? QCoreApplication::translate("StackingEngine", "Channel combination: LRGB")
+			: QCoreApplication::translate("StackingEngine", "Channel combination: RGB"));
 		for (const auto& filter : tasks.lightFilters())
 		{
 			if (!settings.isUsed(filter))
@@ -109,7 +115,7 @@ namespace DSS
 
 			QString what;
 			if (settings.isLuminance(filter))
-				what = QCoreApplication::translate("StackingEngine", "luminance", "IDS_CHANNEL_LUMINANCE");
+				what = QCoreApplication::translate("StackingEngine", "luminance");
 			if (const auto* mapping = settings.mappingFor(filter))
 			{
 				if (!what.isEmpty())
@@ -174,12 +180,12 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// broadband), and the scales differ for binned frames.
 	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
 		return fail(QCoreApplication::translate("StackingEngine",
-			"Channel combination needs plate solving.\n\nEnable \"Plate solve\" in the Register settings and register the light frames again.", "IDS_CHANNEL_PLATESOLVEOFF"));
+			"Channel combination needs plate solving.\n\nEnable \"Plate solve\" in the Register settings and register the light frames again."));
 
-	// A copy is used, as stacking changes the tasks, and the m_vStacks of a copy point
-	// into the original's m_vTasks until ResolveTasks() is called
-	CAllStackingTasks work{ tasks };
-	work.ResolveTasks();
+	// A copy is used, as stacking changes the tasks.  It has only the lights of the filters that
+	// are used, so that the others (which may not be plate solved, or be of another scale or
+	// field) have no effect on the size of the result or the checks that follow.
+	CAllStackingTasks work = tasks.subsetForFilters(filters);
 	AddLightFramesToList(work);
 
 	// bitmapsToStack now has every light, with its registration data, so the plate solving
@@ -194,7 +200,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	}
 	if (!unsolved.isEmpty())
 		return fail(QCoreApplication::translate("StackingEngine",
-			"Channel combination needs every light frame to be plate solved.  These were not:\n%1\n\nRegister the light frames again with plate solving enabled.", "IDS_CHANNEL_NOTSOLVED")
+			"Channel combination needs every light frame to be plate solved.  These were not:\n%1\n\nRegister the light frames again with plate solving enabled.")
 			.arg(unsolved.join('\n')));
 
 	// One reference frame for everything: the one chosen, else the best luminance frame,
@@ -226,9 +232,15 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 			}
 		}
 		if (best == nullptr)
-			return fail(QCoreApplication::translate("StackingEngine", "No suitable reference frame was found for channel combination.", "IDS_CHANNEL_NOREFERENCE"));
+			return fail(QCoreApplication::translate("StackingEngine", "No suitable reference frame was found for channel combination."));
 		referenceFrame = best->filePath;
 	}
+	// A reference the user chose may be a frame of a filter that isn't used (or not a checked
+	// light at all).  It would not have been checked for plate solving above, and every stack
+	// is aligned to it, so refuse rather than align on something unchecked.
+	if (std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath) == bitmapsToStack.end())
+		return fail(QCoreApplication::translate("StackingEngine",
+			"The reference frame must be a light frame taken through one of the filters used by channel combination."));
 	ZTRACE_RUNTIME("Channel combination reference frame: %s", referenceFrame.generic_u8string().c_str());
 
 	// The reference sets the scale of the picture, so any frame with a finer scale
@@ -246,7 +258,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		if (finer)
 		{
 			const QString text = QCoreApplication::translate("StackingEngine",
-				"Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.\n\nDo you want to continue?", "IDS_CHANNEL_COARSEREFERENCE");
+				"Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.\n\nDo you want to continue?");
 			if (!pProgress->warning(text))
 			{
 				m_pProgress = nullptr;
@@ -283,7 +295,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		CAllStackingTasks everything{ work };
 		everything.ResolveTasks();
 		if (!sizing.ComputeRectangle(everything, pProgress, rect))
-			return fail(QCoreApplication::translate("StackingEngine", "The size of the colour image could not be worked out.", "IDS_CHANNEL_NORECT"));
+			return fail(QCoreApplication::translate("StackingEngine", "The size of the colour image could not be worked out."));
 	}
 	m_rcResult = rect;
 
@@ -295,6 +307,9 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	std::vector<DSS::ChannelMaster> masters;
 	bool ok = true;
 	bool first = true;
+	// The names used so far for the saved stacks of the filters, so that no two are the same
+	QStringList savedNames;
+
 	// The frames of all the filters, for the recap and for the description of the result
 	std::vector<CLightFrameInfo> allFrames;
 	m_fTotalExposure = 0;
@@ -358,12 +373,17 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 		// Keep each filter's stack, so that a later failure doesn't lose it, and so that the user can
 		// process (or re-combine) them in other software.  They are 32 bit float, so lose nothing.
-		// The name has anything but letters, digits, _ and - replaced, as filters may be called
-		// things like "Ha 7nm" or "O/III".
+		// Characters that can't be in a file name are replaced, as filters may be called things
+		// like "Ha 7nm" or "O/III".  That can make two filters ("Ha 7nm" and "Ha_7nm") one name, and
+		// an unfiltered frame has no name at all, so the names are made different, as the second
+		// stack would overwrite the first (they are compared ignoring case, as Windows does).
 		if (saveMasters && !masterBase.empty())
 		{
-			QString name = filter.isEmpty() ? QStringLiteral("L") : filter;
-			name.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9_-]+")), QStringLiteral("_"));
+			const QString base = filter.simplified().isEmpty() ? QStringLiteral("NoFilter") : DSS::ChannelCombinationSettings::fileNamePart(filter);
+			QString name = base;
+			for (int n = 2; std::ranges::any_of(savedNames, [&](const QString& used) { return 0 == used.compare(name, Qt::CaseInsensitive); }); ++n)
+				name = QString("%1_%2").arg(base).arg(n);
+			savedNames.push_back(name);
 			fs::path file = masterBase;
 			file.replace_filename(masterBase.stem().native() + fs::path{ QString("_%1").arg(name).toStdU16String() }.native() + masterBase.extension().native());
 			WriteTIFF(file, master.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);

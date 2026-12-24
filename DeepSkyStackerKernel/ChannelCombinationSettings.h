@@ -83,6 +83,8 @@ namespace DSS
 		static constexpr std::array<double, 3> defaultCoefficients{ 0.2126, 0.7152, 0.0722 };
 		static constexpr double coefficientVariation{ 0.30 };
 
+		bool operator==(const ChannelCombinationSettings&) const = default;
+
 		bool enabled{ false };			// Combine the filters at all
 		bool useLuminance{ false };		// false: RGB, true: LRGB
 		// Which filters go into which output channels
@@ -111,6 +113,11 @@ namespace DSS
 		{
 			return defaultCoefficients[channel] * (1.0 + coefficientVariation);
 		}
+
+		// A filter name made safe to use as part of a file name: letters (of any
+		// alphabet), digits and '-' are kept and anything else (spaces, '/', ...)
+		// becomes '_'.  Used for the master flats and for the stack of each filter.
+		static QString fileNamePart(const QString& filter);
 
 		// Filter names are compared ignoring case and surrounding white space,
 		// as FITS files and users are not consistent about either.

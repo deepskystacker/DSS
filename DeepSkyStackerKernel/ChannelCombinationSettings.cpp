@@ -46,6 +46,15 @@ namespace DSS
 
 	// Each row is {"f": name, "r": red, "g": green, "b": blue}.  Compact JSON is
 	// a single line, which is what the "#V5WS#key#value" file list format needs.
+	QString ChannelCombinationSettings::fileNamePart(const QString& filter)
+	{
+		QString result{ filter.simplified() };
+		for (QChar& c : result)
+			if (!c.isLetterOrNumber() && c != QLatin1Char('-'))
+				c = QLatin1Char('_');
+		return result;
+	}
+
 	QString ChannelCombinationSettings::matrixToString(const std::vector<FilterMapping>& matrix)
 	{
 		QJsonArray rows;

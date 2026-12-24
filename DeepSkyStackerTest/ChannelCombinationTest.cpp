@@ -6,6 +6,8 @@
 #include "StackingTasks.h"
 #include "GrayBitmap.h"
 #include "ColorBitmap.h"
+#include "TIFFUtil.h"
+#include "BitmapInfo.h"
 
 // Tests of channel combination (RGB and LRGB):
 //   - the settings: filter name matching, the matrix and its storage;
@@ -442,4 +444,72 @@ TEST_CASE("Only the lights of one filter are kept in a subset", "[Channel]")
 	const auto blue = tasks.subsetForFilter("B");
 	CHECK(blue.GetNrLightFrames() == 1);
 	CHECK(blue.m_vStacks[0].m_pFlatTask == nullptr);
+}
+
+// File names must be safe, keep other alphabets, and not hide a difference the user made.
+TEST_CASE("A filter name is made safe to use in a file name", "[Channel]")
+{
+	CHECK(ChannelCombinationSettings::fileNamePart("Ha 7nm") == "Ha_7nm");
+	CHECK(ChannelCombinationSettings::fileNamePart("  O/III  ") == "O_III");
+	CHECK(ChannelCombinationSettings::fileNamePart("H-alpha") == "H-alpha");
+	// Letters of any alphabet are kept
+	CHECK(ChannelCombinationSettings::fileNamePart(QString::fromUtf8("H\xce\xb1")) == QString::fromUtf8("H\xce\xb1"));
+}
+
+// Settings come from file lists and the command line as well as the tab, so the check for
+// a luminance filter in the table has to be made when stacking too.
+TEST_CASE("A luminance filter in the matrix is a problem when stacking", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	settings.useLuminance = true;
+	settings.matrix.push_back({ "L", 1.0, 0.0, 0.0 });
+
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	for (const char* filter : { "R", "G", "B", "L" })
+		tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, filter), 0);
+	tasks.ResolveTasks();
+
+	const auto problems = validateChannelCombination(tasks);
+	CHECK(std::ranges::any_of(problems, [](const QString& p) { return p.contains("luminance filter"); }));
+}
+
+// The frames of filters that aren't used must not be in what is stacked, as they would have
+// an effect on the size of the result and on the checks.
+TEST_CASE("A subset can have the lights of several filters", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "R"), 0);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "G"), 0);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "Ha"), 0);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "Ha"), 0);
+	tasks.ResolveTasks();
+
+	const auto subset = tasks.subsetForFilters({ "r", "G" });
+	CHECK(subset.GetNrLightFrames() == 2);
+	CHECK(subset.lightFilters().size() == 2u);
+	CHECK(tasks.subsetForFilters({}).GetNrLightFrames() == 0);
+}
+
+// A TIFF has no FILTER keyword, so without this a master flat made by DSS could never be
+// matched to the lights of its filter in a later session.
+TEST_CASE("The filter of a master is kept in a TIFF", "[Channel]")
+{
+	const auto path = std::filesystem::temp_directory_path() / L"dss_channel_filter_test.tif";
+
+	for (const QString& filter : { QStringLiteral("Ha 7nm"), QString{} })
+	{
+		auto master = makeMaster(filter, 16, 16, [](int x, int y) { return 0.5 + 0.001 * (x + y); });
+		REQUIRE(WriteTIFF(path, master.get(), nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+		BitmapInfo info;
+		REQUIRE(GetTIFFInfo(path, info));
+		CHECK(info.m_filterName == filter);
+	}
+	std::filesystem::remove(path);
 }
