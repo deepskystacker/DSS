@@ -9,6 +9,7 @@
 #include "FrameList.h"
 #include "progressdlg.h"
 #include "StackingEngine.h"
+#include "ChannelStackingEngine.h"
 #include "TIFFUtil.h"
 #include "FITSUtil.h"
 #include "DeepSkyStacker.h"
@@ -70,6 +71,20 @@ namespace DSS
 		stackingDlg->frameList.loadFilesFromList(fileList);
 		stackingDlg->frameList.fillTasks(tasks);
 		tasks.ResolveTasks();
+
+		// Registering can take a long time, so first check for anything that would only stop
+		// the stacking afterwards.  The check uses the settings from the file list, so has to
+		// be before Pop().  There can be many lists, so the message says which one it is.
+		if (!tasks.m_vStacks.empty() && tasks.isChannelCombining())
+		{
+			if (const QStringList problems = validateChannelCombination(tasks); !problems.isEmpty())
+			{
+				workspace.Pop();
+				DSSBase::instance()->reportError(tr("The file list %1 can't be stacked:\n\n%2")
+					.arg(QString::fromStdU16String(fileList.generic_u16string()), problems.join('\n')), "");
+				return false;
+			}
+		}
 
 		if (!tasks.m_vStacks.empty())
 		{
