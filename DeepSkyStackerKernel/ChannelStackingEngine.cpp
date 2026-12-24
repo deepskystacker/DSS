@@ -5,6 +5,7 @@
 #include "ChannelCombinationSettings.h"
 #include "DSSProgress.h"
 #include "MemoryBitmap.h"
+#include "FITSUtil.h"
 #include "TIFFUtil.h"
 #include "ztrace.h"
 #include "Workspace.h"
@@ -299,8 +300,12 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	// Where the stacks of the filters are saved: the name of the result with the filter added,
 	// in the same folder.  If there is no usable name the stacks are only kept in memory.
+	// They have the same format as the result, not just to match it: if the user wants a number
+	// added to the name rather than a file replaced, the number is found by looking for a result
+	// with that extension, so with another one the stacks of the last run would be replaced.
 	fs::path masterBase;
-	const bool saveMasters = GetDefaultOutputFileName(masterBase, m_fileList, true);
+	const bool saveAsTIFF = m_IntermediateFileFormat == IFF_TIFF;
+	const bool saveMasters = GetDefaultOutputFileName(masterBase, m_fileList, saveAsTIFF);
 
 	std::vector<DSS::ChannelMaster> masters;
 	bool ok = true;
@@ -384,7 +389,14 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 			savedNames.push_back(name);
 			fs::path file = masterBase;
 			file.replace_filename(masterBase.stem().native() + fs::path{ QString("_%1").arg(name).toStdU16String() }.native() + masterBase.extension().native());
-			WriteTIFF(file, master.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+			if (saveAsTIFF)
+				WriteTIFF(file, master.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+			else
+			{
+				// Written like the result, because WriteFITS() would copy the position keywords (WCS)
+				// of a light frame, which aren't right for the stack.  This solves the stack instead.
+				WriteFinalFITS(file, master.get(), subBar(pProgress), FF_32BITGRAYFLOAT);
+			}
 		}
 
 		masters.push_back({ filter, std::move(master) });
