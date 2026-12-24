@@ -90,6 +90,9 @@ Changes for DeepSkyStacker 6.3.1 Beta 1
 12. macOS 14.4 or later is now required, as that is the oldest version that Qt 6.12.1 supports.   The installer displays
     an error message and stops if the version of macOS is older than that.
 
+13. Bug fix: The "Black Point" slider on the ASinH stretch tab only went up to 0.02, although values of up to 0.2 could
+    be typed in the box beside it.   It now covers the whole range.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
