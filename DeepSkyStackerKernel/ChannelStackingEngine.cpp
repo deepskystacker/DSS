@@ -278,6 +278,9 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		engine.SetFileList(m_fileList);
 		engine.SetSaveCalibrated(m_bSaveCalibrated);
 		engine.SetSaveIntermediate(m_bSaveIntermediate);
+		// The command line can choose a format (/FITS) that isn't the one in the settings, which
+		// is where a new engine gets it from
+		engine.OverrideIntermediateFileFormat(m_IntermediateFileFormat);
 	};
 
 	// All the stacks must be the same size: find the size once, from every frame of every filter,
