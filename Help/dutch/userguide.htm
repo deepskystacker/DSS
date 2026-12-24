@@ -216,7 +216,11 @@ is greater than or equal to the given threshold value. </font></P>
     <p class="Standard"><font face="Arial" size="2">From this dialog you can also change the 
     stacking methods for each type of picture by clicking directly on the link 
     or on the "Stacking Parameters" button.</font></p>
-    </td>
+    <p class="Standard"><font face="Arial" size="2">When <A href="#channeltab">Channel 
+Combination</A> is enabled, this screen also lists the filters that will be used and how 
+many light frames there are for each of them. Anything that would prevent the frames 
+from being stacked is displayed in red.</font></p>
+</td>
     <td width="66%" align="center">
     &nbsp;
     <IMG border=0 alt="DeepSkyStacker - Stacking steps" src ="../images/dutch/StackingSteps.jpg" width=537 height=437 ><p>&nbsp;&nbsp;&nbsp;</p> </td>
@@ -255,7 +259,7 @@ is greater than or equal to the given threshold value. </font></P>
     <td width="66%" align="center" valign="top">
     &nbsp;&nbsp;&nbsp;
     <a name="stackingmode"></a>
-    <IMG border=0 alt="" src="../images/dutch/StackingMode.jpg" width=491 height=403 ><p>&nbsp;</p></td>
+    <IMG border=0 alt="" src="../images/dutch/StackingMode.jpg" width=592 height=534 ><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
@@ -269,7 +273,48 @@ is greater than or equal to the given threshold value. </font></P>
     removal</A> 
     for the dark frames.</font></p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src ="../images/dutch/StackingSettings.jpg" width=491 height=403 ><p>&nbsp;</p></td>
+    <IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src ="../images/dutch/StackingSettings.jpg" width=592 height=534 ><p>&nbsp;</p></td>
+  </tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>The 
+    Channel Combination tab is used to stack the light frames taken through 
+    each filter separately, and then combine the stacks into one colour image, 
+    either RGB or LRGB.</font></p>
+    <ul>
+      <li><font face="Arial" size="2"><b>Enable channel combination</b> turns 
+      it on. This also turns on plate-solving, because that is how the images 
+      taken through the different filters are aligned. Light frames that were 
+      registered without plate-solving must be registered again.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Use luminance frames</b> creates an 
+      LRGB image. If it is not checked, an RGB image is created.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Filter multipliers for each output 
+      channel</b> is a table with a row for each filter. The three values in the 
+      row set how much the stack for that filter contributes to the red (R-Out), 
+      green (G-Out) and blue (B-Out) channels of the image. Use "Add filter" and 
+      "Remove filter" to change which filters are in the table. The filter names 
+      can be edited, and must be the same as the names in the FITS files, 
+      ignoring case.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminance filter</b> and <b>Second 
+      luminance filter (optional)</b> are the names of the filters used for the 
+      luminance frames. Frames with no filter name are also treated as luminance.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminance blend</b> sets how much the 
+      luminance replaces the brightness of the RGB image. At 100% the brightness 
+      is taken from the luminance, and at 0% the luminance has no effect.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminance coefficients (R, G, B)</b> 
+      are the weights used to calculate the brightness of the RGB image. You 
+      will not normally need to change them, and "Reset to defaults" restores 
+      the original values.</font></li>
+    </ul>
+    <p class="Standard"><font face="Arial" size="2">A luminance filter 
+    can't also be used in the table. If it is, a message is displayed and the 
+    changes can't be accepted until you have corrected it.</font></p>
+    <p class="Standard"><font face="Arial" size="2">For more information 
+    see <A href="technical.htm#channelcombination">Channel Combination</A> in the 
+    Technical Details.</font></p>
+    <p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Channel Combination" src="../images/dutch/ChannelCombination.png" width=592 height=534><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top"><p class="Standard">
@@ -279,7 +324,7 @@ is greater than or equal to the given threshold value. </font></P>
     transformation or you can DeepSkyStacker select the best transformation 
     based on the number of available stars.</font><p>&nbsp;</p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="" src="../images/dutch/StackingAlignment.jpg" width=491 height=403 ><p>&nbsp;</p></td>
+    <IMG border=0 alt="" src="../images/dutch/StackingAlignment.jpg" width=592 height=534 ><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
@@ -320,7 +365,7 @@ is greater than or equal to the given threshold value. </font></P>
     </div>
     </td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="" src="../images/dutch/StackingFiles.jpg" width=491 height=403 ></td>
+    <IMG border=0 alt="" src="../images/dutch/StackingFiles.jpg" width=592 height=534 ></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
@@ -350,7 +395,7 @@ is greater than or equal to the given threshold value. </font></P>
     <p class="Standard"><font face="Arial" size="2"> <br>
 &nbsp;</font></p></td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="" src="../images/dutch/CosmeticTab.jpg" width=491 height=403 ></td>
+    <IMG border=0 alt="" src="../images/dutch/CosmeticTab.jpg" width=592 height=534 ></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
@@ -365,7 +410,7 @@ is greater than or equal to the given threshold value. </font></P>
     See the <A href="technical.htm#cometstacking">Comet Stacking</A> topic in 
     the Technical Details for information on how to use Comet Stacking.</font></p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="" src="../images/dutch/CometTab.jpg" width=491 height=403 ></td>
+    <IMG border=0 alt="" src="../images/dutch/CometTab.jpg" width=592 height=534 ></td>
   </tr>
 </table>
 <p><font face="Arial" size="2"> <br>
@@ -381,25 +426,33 @@ create resulting images from more than one stack.</font></p>
 <table border="0" cellspacing="0" width="93%" id="AutoNumber23" cellpadding="0">
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">For example it may be used 
-    to create the resulting images from the red, green, blue and luminance 
-    images without the need to load each list then start manually the stacking 
-    process for each one.<br>
-    <br>
-    Of course it also may be used to stack any existing list.<br>
-    <br>
-    You just need to add the file lists previously created by the Save File List 
+    <p class="Standard"><font face="Arial" size="2">For example it may be used to stack the images of several targets without the need to 
+load each list then start manually the stacking process for each one.<br>
+<br>
+To combine red, green, blue and luminance images of the same target, put them all in one 
+file list and use <A href="#channeltab">Channel Combination</A>.<br>
+<br>
+You just need to add the file lists previously created by the Save File List 
     command to the list.<br>
     Each File List that is checked will be processed.</font></p>
     <p class="Standard"><font face="Arial" size="2">At the end of the stacking 
     process, the output file name replaces the list name for each processed file 
     list.</font></p>
-    <p class="Standard"><u><b><font face="Arial" size="2">Notes:</font></b></u></p>
+    <p class="Standard"><font face="Arial" size="2">If a file list can't be stacked, the 
+remaining file lists are still processed. A message at the end names the file lists that 
+failed, and its details give the reasons and the names of any light frames that could 
+not be stacked. If you cancel the stacking process, the file lists that were not 
+completed stay checked.</font></p>
+<p class="Standard"><u><b><font face="Arial" size="2">Notes:</font></b></u></p>
     <ul>
       <li>
       <p class="Standard"><font face="Arial" size="2">It is not possible to 
       define a custom rectangle for batch stacking. </font></p></li>
-    </ul>
+      <li>
+<p class="Standard"><font face="Arial" size="2">Batch stacking doesn't wait for an 
+answer to questions such as whether to continue when only one light frame can be 
+stacked. The answer is taken to be No, so that file list fails.</font></p></li>
+</ul>
     </td>
     <td width="56%">
     <p align="center"><IMG border=0 alt="" src="../images/dutch/BatchStacking.jpg" width=396 height=323 ></p></td>
@@ -637,7 +690,7 @@ The list contains the following columns:</font></p>
     registering process or <br>
     N/A for dark, flat and bias/offsets frames.<br>
     When you have selected a frame as the reference frame using the
-    <A href="#contextmenu">context menu</A>, the score is preceded by (*).</font></td>
+    <A href="#contextmenu">context menu</A>, the score is preceded by (*). If it has not been registered yet, (*) NC is displayed.</font></td>
   </tr>
   <tr>
     <td width="17%"><font face="Arial" size="2">dX</font></td>
@@ -736,7 +789,10 @@ decode the RAW file before previewing it.</font></p>
            >
           <font face="Arial" size="2">If you select a reference frame that is 
           not checked, the offsets will be computed from this reference frame 
-          even if the reference frame will not be stacked.</font></p></td>
+          even if the reference frame will not be stacked. This is not possible when <A href="#channeltab">Channel Combination</A> is enabled.<br>
+<br>
+There can only be one reference frame, whichever groups the frames are in. Selecting 
+another one replaces it.</font></p></td>
         </tr>
       </table>
       </center>

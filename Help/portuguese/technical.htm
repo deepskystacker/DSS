@@ -31,6 +31,7 @@
 <A href="#Stacking">Integração</A><br>
 <A href="#stackingmethods">Métodos de Integração</A><br>
 <A href="#Drizzle">Método de Drizzle</A><br>
+<A href="#channelcombination">Combinação de canais</A><br>
 <A href="#cometstacking">Integração de Cometas</A><br>
 <A href="#rawdecod">Processo de desenvolvimento de imagens RAW</A></span></b></p>
 </blockquote>
@@ -578,6 +579,78 @@ Embora haja quem use as duas funcionalidades no método Drizzle, a verdade é qu
 recomendável o seu uso. O DeepSkyStacker emite um aviso ao se tentar usar esta dupla funcionalidade.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="channelcombination"></a>Combinação de canais</font></b><br>
+<font face="Arial" size="2">A Combinação de canais cria uma imagem colorida a partir de fotografias obtidas com 
+filtros diferentes. Você adiciona todas as fotografias à mesma lista de arquivos, e o 
+DeepSkyStacker integra separadamente as de cada filtro. Todas as integrações são 
+alinhadas com a mesma fotografia de referência e depois combinadas em uma única imagem 
+RGB ou LRGB.<br>
+Ela é ativada na <A href="userguide.htm#channeltab">aba Combinação de canais</A> das configurações de integração.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>O que é necessário</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Fotografias que tenham o nome do filtro no arquivo. O 
+DeepSkyStacker o lê na palavra-chave FILTER do cabeçalho dos arquivos FITS e o exibe na 
+lista de imagens. Não há como definir o filtro para outros tipos de arquivo, portanto a 
+Combinação de canais destina-se a arquivos FITS.</font></li>
+  <li><font face="Arial" size="2">Imagens monocromáticas, ou imagens de uma câmera com matriz 
+de Bayer (CFA), que são convertidas em tons de cinza. Imagens que já são coloridas não 
+podem ser usadas.</font></li>
+  <li><font face="Arial" size="2">Todas as fotografias devem ter sido registradas com a 
+<A href="#Registering">resolução astrométrica (plate-solving)</A>. Se alguma não pôde ser resolvida, uma 
+mensagem mostra a lista delas e nada é integrado. Remova-as ou desmarque-as para 
+continuar sem elas.</font></li>
+  <li><font face="Arial" size="2">Fotografias para cada um dos canais de saída vermelho, verde 
+e azul.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2">A integração de cometas não pode ser 
+usada com a Combinação de canais.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Imagens de calibração</b><br>
+Se você usar flats, deve haver alguns para cada filtro usado, e eles são associados às 
+fotografias obtidas com o mesmo filtro. Os dark flats são usados para os flats de todos 
+os filtros, qualquer que seja o nome de filtro que tenham.<br>
+As imagens de calibração devem ter o mesmo tamanho das imagens com que são usadas. 
+Assim, se você usar um binning diferente para alguns dos filtros, precisará de imagens 
+de calibração para cada binning.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Fotografia de referência e binning</b><br>
+Uma única fotografia de referência é usada para todos os filtros, e ela define a escala 
+de pixels do resultado. Se você não escolher nenhuma, é usada a melhor fotografia de 
+luminância ou, se não houver fotografias de luminância, a melhor do filtro que mais 
+contribui para o canal verde. Se você escolher uma, ela deve estar marcada e ter sido 
+obtida com um dos filtros usados.<br>
+As imagens podem ter binning diferente (por exemplo, 1x1 para a luminância e 2x2 para as 
+cores). As que têm uma escala mais grosseira que a da fotografia de referência são 
+ampliadas para corresponder a ela. Você será avisado se alguma tiver uma escala mais 
+fina, pois seus detalhes seriam perdidos.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Combinação das integrações</b><br>
+O fundo do céu é removido de cada integração. Cada canal de saída é então a soma das 
+integrações multiplicadas pelos valores da tabela. Com os valores padrão, os filtros R, 
+G e B vão para os canais vermelho, verde e azul, Ha e SII são somados ao canal vermelho 
+(SII é multiplicado por 1,5, pois geralmente é mais fraco) e OIII é somado ao canal 
+azul. Os filtros que não estão na tabela, ou que só têm valores zero, não são 
+integrados.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminância</b><br>
+Se "Usar fotogramas de luminância" estiver marcado, as cores vêm da imagem RGB e o 
+brilho vem da integração dos fotogramas de luminância. Se você usar dois filtros de 
+luminância, é usada a média das duas integrações.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Luminância sintética</b><br>
+Se "Usar fotogramas de luminância" estiver marcado, mas não houver fotogramas de 
+luminância, uma luminância sintética é criada a partir das integrações de todos os 
+filtros que contribuem para os canais vermelho, verde ou azul. As integrações são 
+ajustadas ao mesmo brilho e é calculada a média, com maior peso para as que têm menos 
+ruído. O resultado tem menos ruído que uma única integração e é usado da mesma forma que 
+uma luminância real.<br>
+A tela exibida antes da integração informa quando isso vai acontecer. Se você tiver 
+fotogramas de luminância, verifique se o nome do filtro de luminância nas configurações 
+é o mesmo que está nos arquivos. Se não quiser usar nenhuma luminância, desmarque "Usar 
+fotogramas de luminância".</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Arquivos criados</b><br>
+A integração de cada filtro é salva na mesma pasta do resultado, com o nome do filtro 
+acrescentado ao nome do arquivo. Por exemplo, se o resultado for M31.tif, a integração 
+do filtro Ha é M31_Ha.tif. Uma luminância sintética é salva da mesma forma, como 
+M31_SyntheticL.tif. Você pode usar esses arquivos para combinar as integrações em outro 
+programa.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Integração de Cometas</font></b><br>
 <font face="Arial" size="2">Os cometas são objetos que se movem rapidamente e quando
 as imagens sao integradas em conjunto duas coisas podem acontecer:<br>
@@ -836,7 +909,11 @@ usando a Matriz de Bayer - <font color="#0000ff">Bayer Drizzle</font></b></font>
     <br>
     O método de Bayer Drizzle oferece excelentes resultados quando usado com um grande número de
     fotografias obtidas e quando em condição de guiagem oscilando para mais de um
-    pixel na imagem (o que é quase sempre o caso).</font></p></td>
+    pixel na imagem (o que é quase sempre o caso).<br>
+<br>
+Se houver poucas fotografias, alguns pixels da imagem resultante podem não ter nenhum 
+dado de vermelho ou de azul, e terão valor zero nessa cor. Isso é mais provável quando o 
+método é usado com a opção Drizzle 2x ou 3x.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

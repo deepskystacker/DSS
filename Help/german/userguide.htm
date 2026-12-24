@@ -175,7 +175,11 @@ Wert haben, als der eingegebene Wert.</font></p>
       </center>
     </div>
     <p class="Standard"><font face="Arial" size="2">In diesem eingeblendeten Dialog können Sie auch die Stacking-Methode direkt für jeden Bildertyp, mit Klick auf den Link oder den "Stacking Parameter" Button ändern.</font></p>
-    </td>
+    <p class="Standard"><font face="Arial" size="2">Wenn die <A 
+href="#channeltab">Kanalkombination</A> aktiviert ist, zeigt dieser Dialog außerdem die 
+Filter an, die verwendet werden, und wie viele Lightframes es für jeden davon gibt. 
+Alles, was das Stacken der Bilder verhindern würde, wird rot angezeigt.</font></p>
+</td>
     <td width="66%" align="center">&nbsp; <IMG border=0 alt="DeepSkyStacker - Stacking steps" src="../images/german/StackingSteps.jpg" width=537 height=437 >
       <p>&nbsp;&nbsp;&nbsp;</p> </td>
   </tr>
@@ -218,7 +222,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       <p style="MARGIN-BOTTOM: 0px" 
       >&nbsp;</p></center></div></td>
     <td vAlign=top width="66%" align=center       >&nbsp;&nbsp;&nbsp; <a name=stackingmode 
-      ></a><IMG style="HEIGHT: 441px; WIDTH: 567px" border=0 alt="" src="../images/german/StackingMode.jpg" width=491 height=403 > 
+      ></a><IMG border=0 alt="" src="../images/german/StackingMode.jpg" width=571 height=534 > 
       <p></p></td></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -242,8 +246,49 @@ Wert haben, als der eingegebene Wert.</font></p>
       Positionen der Sterne im Referenzrahmen und im aktuellen Bild berechnet, 
       was wesentlich langsamer ist.</FONT></p>
       <p class=Standard><FONT size=2 face=Arial       ></FONT></p></FONT></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 439px; WIDTH: 555px" border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/german/StackingSettings.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/german/StackingSettings.jpg" width=571 height=534 > 
       <p></p></td></tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>Das Register 
+"Kanalkombination" dient dazu, die mit den einzelnen Filtern aufgenommenen Lightframes 
+getrennt zu stacken und die Stacks anschließend zu einem Farbbild (RGB oder LRGB) zu 
+kombinieren.</font></p>
+<ul>
+  <li><font face="Arial" size="2"><b>Kanalkombination aktivieren</b> schaltet die Funktion 
+ein. Dabei wird auch das Plate-Solving eingeschaltet, weil die mit verschiedenen Filtern 
+aufgenommenen Bilder damit ausgerichtet werden. Lightframes, die ohne Plate-Solving 
+registriert wurden, müssen erneut registriert werden.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzframes verwenden</b> erstellt ein LRGB-Bild. Ist 
+dies nicht angehakt, wird ein RGB-Bild erstellt.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Filtermultiplikatoren für jeden Ausgabekanal</b> ist eine 
+Tabelle mit einer Zeile für jeden Filter. Die drei Werte der Zeile legen fest, wie stark 
+der Stack dieses Filters zum roten (R-Aus), grünen (G-Aus) und blauen (B-Aus) Kanal des 
+Bildes beiträgt. Mit "Filter hinzufügen" und "Filter entfernen" ändern Sie, welche 
+Filter in der Tabelle stehen. Die Filternamen können bearbeitet werden und müssen mit 
+den Namen in den FITS-Dateien übereinstimmen; Groß- und Kleinschreibung spielt keine 
+Rolle.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzfilter</b> und <b>Zweiter Luminanzfilter 
+(optional)</b> sind die Namen der Filter, die für die Luminanzframes verwendet wurden. 
+Frames ohne Filternamen werden ebenfalls als Luminanz behandelt.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzanteil</b> legt fest, wie stark die Luminanz die 
+Helligkeit des RGB-Bildes ersetzt. Bei 100 % stammt die Helligkeit aus der Luminanz, bei 
+0 % hat die Luminanz keine Wirkung.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzkoeffizienten (R, G, B)</b> sind die Gewichte, 
+mit denen die Helligkeit des RGB-Bildes berechnet wird. Normalerweise müssen Sie diese 
+nicht ändern; "Auf Standardwerte zurücksetzen" stellt die ursprünglichen Werte wieder 
+her.</font><br>&nbsp;</li>
+</ul>
+<p class="Standard"><font face="Arial" size="2">Ein Luminanzfilter darf nicht zugleich 
+in der Tabelle stehen. Ist das der Fall, wird eine Meldung angezeigt, und die Änderungen 
+können erst übernommen werden, wenn Sie dies korrigiert haben.</font></p>
+<p class="Standard"><font face="Arial" size="2">Weitere Informationen finden Sie unter 
+<A href="technical.htm#channelcombination">Kanalkombination</A> in den technischen 
+Details.</font></p>
+<p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Kanalkombination" src="../images/german/ChannelCombination.png" width=571 height=534><p>&nbsp;</p></td>
+  </tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=stackingalignment></a>Im 
@@ -257,7 +302,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       sie "Automatisch" anklicken. In Abhängigkeit der Sternanzahl wird die 
       beste Methode automatisch ermittelt.</font> 
       <p></p></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 428px; WIDTH: 563px" border=0 src="../images/german/StackingAlignment.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 src="../images/german/StackingAlignment.jpg" width=571 height=534 > 
       <p></p></td></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -291,7 +336,7 @@ Wert haben, als der eingegebene Wert.</font></p>
             Menge an Bildern zu speichern.</FONT></P></TD></TR></table>
       <p style="MARGIN-BOTTOM: 0px"><br 
       >&nbsp;</P></center></div></td>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 448px; WIDTH: 567px" border=0 src="../images/german/StackingFiles.jpg" width=491 height=403 ></TD></tr>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/german/StackingFiles.jpg" width=571 height=534 ></TD></tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=cosmetictab></A>In 
@@ -320,7 +365,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       gleichen Namen und Speicherort wie das gewählte Lightframe mit einer 
       .cosmetic.tif oder .cosmetic.fts-Endung. </FONT>
       <p class=Standard><font size=2 face=Arial       ><br>&nbsp;</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 437px; WIDTH: 565px" border=0 src="../images/german/CosmeticTab.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/german/CosmeticTab.jpg" width=571 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=comettab></A>Das 
@@ -332,7 +377,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       ><br>Mehr Info darüber im Thema 
       <A href="technical.htm#cometstacking" >Komet Stacking</A> in den 
       "Technischen Details.</FONT></P></TD>
-    <td width="66%" align=center><IMG style="HEIGHT: 405px; WIDTH: 565px" border=0 src="../images/german/CometTab.jpg" width=491 height=403 ></TD></TR>
+    <td width="66%" align=center><IMG border=0 src="../images/german/CometTab.jpg" width=571 height=534 ></TD></TR>
 </table>
 <p><font size=2 face=Arial><br>Nach dem Stacking-Prozess wird das fertige Bild in einer 
 AutoSave.tif&nbsp; Datei gespeichert, die sich im gleichen Ordner wie das 
@@ -348,24 +393,35 @@ mehr als einem Stack erstellen möchte.</FONT></P>
   
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >Wenn Sie zum Beispiel ein Bild aus den gestackten 
-      Bildern einzelner Kanäle (CCD-Filteraufnahmen - Rot, Grün, Blau und 
-      Luminanz) erstellen wollen und keine Stapelverarbeitung wählen können, 
-      müssten Sie jeden Stackvorgang einzeln starten.<br 
-      ><br>Natürlich kann diese 
-      Funktion auch dazu benutzt werden, vorhandene Datei-Listen zu stacken.<br 
-      ><br>Sie müssen nur Dateilisten, 
+      <p class=Standard><font size=2 face=Arial       >Sie können damit zum Beispiel die Bilder mehrerer Objekte stacken, ohne jede Liste 
+einzeln laden und jeden Stackvorgang von Hand starten zu müssen.<br>
+<br>
+Um die Rot-, Grün-, Blau- und Luminanzbilder desselben Objekts zu kombinieren, nehmen 
+Sie alle in eine einzige Dateiliste auf und verwenden die <A 
+href="#channeltab">Kanalkombination</A>.<br>
+<br>
+Sie müssen nur Dateilisten, 
       die Sie vorher erstellt und abgespeichert haben, zu dieser Batch-Liste 
       hinzufügen. Alle ausgewählten (angeklickten) Datei-Listen werden dann in 
       die Bearbeitung mit einbezogen.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >Am Ende des Stacking-Prozesses wird der Name jeder 
       gestackten Datei-Liste durch den Dateinamen der Ausgabedatei 
       ersetzt.</FONT></P>
-      <p class=Standard style="MARGIN-BOTTOM: 0px"><u 
+      <p class="Standard"><font face="Arial" size="2">Wenn eine Dateiliste nicht gestackt 
+werden kann, werden die übrigen Dateilisten trotzdem verarbeitet. Eine Meldung am Ende 
+nennt die fehlgeschlagenen Dateilisten; die Details enthalten die Gründe und die Namen 
+der Lightframes, die nicht gestackt werden konnten. Wenn Sie den Stacking-Prozess 
+abbrechen, bleiben die nicht abgeschlossenen Dateilisten angehakt.</font></p>
+<p class=Standard style="MARGIN-BOTTOM: 0px"><u 
       ><b><font size=2 face=Arial       >Anmerkung:</FONT></B></U></P>
       <ul style="MARGIN-TOP: 0px">
         <li><font size=2 face=Arial         >Ausserdem ist es nicht möglich ein Auswahlrechteck 
-        in der Stapelverarbeitung zu verwenden.</FONT> </LI></UL></TD>
+        in der Stapelverarbeitung zu verwenden.</FONT> </LI>  <li>
+<p class="Standard"><font face="Arial" size="2">Die Stapelverarbeitung wartet nicht auf 
+eine Antwort auf Fragen wie die, ob fortgefahren werden soll, wenn nur ein Lightframe 
+gestackt werden kann. Als Antwort wird Nein angenommen, so dass diese Dateiliste 
+fehlschlägt.</font></p></li>
+</UL></TD>
     <td width="56%">
       <p align=center><IMG style="HEIGHT: 434px; WIDTH: 575px" border=0 src="../images/german/BatchStacking.jpg" width=396 height=323 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
@@ -1376,7 +1432,7 @@ unterteilt:</FONT></P>
       Registrierungs-Prozess oder <br>keine Angabe bei 
       Dark-, Flat- und Bias/Offsetframes.<br>Wenn Sie ein 
       Bild als Referenz-Lightframe mit dem <A href="#contextmenu" >Kontextmenü</A> 
-      ausswählen, steht vor dem Score-Wert dieses Zeichen (*).</FONT></TD></TR>
+      ausswählen, steht vor dem Score-Wert dieses Zeichen (*). Wenn es noch nicht registriert wurde, wird (*) NC angezeigt.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >X Offset (Versatz in Pixel) aus dem Stacking-Prozess 
@@ -1465,7 +1521,10 @@ cellSpacing=0 cellPadding=0 width="94%" border=0>
             ><font size=2 face=Arial             >Wenn Sie ein Referenz-Frame auswählen, das zum 
             Stacking-Prozess nicht abgehakt ist, wird von diesem Referenz-Frame 
             trotzdem der Offset berechnet, obwohl dieses Frame nicht gestackt 
-            wird.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+            wird. Dies ist nicht möglich, wenn die <A href="#channeltab">Kanalkombination</A> aktiviert ist.<br>
+<br>
+Es kann nur ein Referenz-Frame geben, unabhängig davon, in welchen Gruppen sich die 
+Frames befinden. Wenn Sie ein anderes auswählen, ersetzt es das bisherige.</FONT></P></TD></TR></TABLE></CENTER></DIV>
       <p></P></TD>
     <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Context menu" src="../images/german/ContextMenu.jpg" width=196 height=264 ><br 
     >&nbsp;</TD></TR>

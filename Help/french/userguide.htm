@@ -220,7 +220,11 @@ score</a> est supérieur à une valeur donnée. </font></p>
       <p class=Standard align=justify><font size=2                         face=Arial><br>Cet écran permet 
       également de modifier la méthode d'empilement pour chaque type d'image, 
       soit en cliquant directement sur le lien (en bleu) ou sur le bouton 
-      "Paramètres d'empilement".<br>&nbsp;</font></p></td>
+      "Paramètres d'empilement".<br>&nbsp;</font></p><p class="Standard"><font face="Arial" size="2">Lorsque la <A 
+href="#channeltab">Combinaison des canaux</A> est activée, cet écran indique également 
+les filtres qui seront utilisés et le nombre d'images pour chacun d'eux. Tout ce qui 
+empêcherait l'empilement des images est affiché en rouge.</font></p>
+</td>
     <td vAlign=top width="65%" align=center><IMG style="HEIGHT: 489px; WIDTH: 599px" border=0 alt="DeepSkyStacker - Récapitulation des étapes de l'empilement" src="../images/french/StackingSteps.jpg" width=537 height=437 ><br 
       >&nbsp;</td></tr>
   <tr>
@@ -259,7 +263,7 @@ score</a> est supérieur à une valeur donnée. </font></p>
       <p>&nbsp;</p>
       <p>&nbsp;</p></center></div></td>
     <td vAlign=top width="65%" align=center><a 
-      name=stackingmode></a><IMG style="HEIGHT: 485px; WIDTH: 603px" border=0 alt="" src="../images/french/StackingMode.jpg" width=491 height=403 > 
+      name=stackingmode></a><IMG border=0 alt="" src="../images/french/StackingMode.jpg" width=621 height=534 > 
       <p>&nbsp;</p></td></tr>
   <tr>
     <td vAlign=top width="35%">
@@ -290,8 +294,51 @@ score</a> est supérieur à une valeur donnée. </font></p>
       décalages et la rotation seront calculés en comparant la position des 
       étoiles dans le cadre de référence et dans l'image actuelle, ce qui est 
       beaucoup plus lent.</FONT></p></td>
-    <td width="65%" align=center><IMG style="HEIGHT: 485px; WIDTH: 624px" border=0 alt="DeepSkyStacker - Paramètres d'empilement" src="../images/french/StackingSettings.jpg" width=491 height=403 > 
+    <td width="65%" align=center><IMG border=0 alt="DeepSkyStacker - Paramètres d'empilement" src="../images/french/StackingSettings.jpg" width=621 height=534 > 
       <p>&nbsp;</p></td></tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>L'onglet 
+Combinaison des canaux permet d'empiler séparément les images prises avec chaque filtre, 
+puis de combiner les piles en une seule image couleur, RGB ou LRGB.</font></p>
+<ul>
+  <li><font face="Arial" size="2"><b>Activer la combinaison des canaux</b> met cette fonction 
+en service. La résolution astrométrique (plate-solving) est activée en même temps, car 
+c'est elle qui permet d'aligner les images prises avec les différents filtres. Les 
+images enregistrées sans résolution astrométrique doivent être enregistrées de 
+nouveau.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Utiliser les images de luminance</b> crée une image LRGB. 
+Si cette case n'est pas cochée, une image RGB est créée.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Multiplicateurs des filtres pour chaque canal de 
+sortie</b> est un tableau comportant une ligne par filtre. Les trois valeurs de la ligne 
+fixent la contribution de la pile de ce filtre aux canaux rouge (Sortie R), vert (Sortie 
+G) et bleu (Sortie B) de l'image. Utilisez « Ajouter un filtre » et « Supprimer le 
+filtre » pour modifier la liste des filtres. Les noms des filtres sont modifiables et 
+doivent être identiques à ceux des fichiers FITS, sans tenir compte des majuscules et 
+minuscules.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Filtre de luminance</b> et <b>Second filtre de luminance 
+(facultatif)</b> sont les noms des filtres utilisés pour les images de luminance. Les 
+images sans nom de filtre sont également traitées comme des images de 
+luminance.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Mélange de luminance</b> détermine dans quelle mesure la 
+luminance remplace la luminosité de l'image RGB. À 100 % la luminosité provient de la 
+luminance, à 0 % la luminance n'a aucun effet.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Coefficients de luminance (R, G, B)</b> sont les poids 
+utilisés pour calculer la luminosité de l'image RGB. Il n'est normalement pas nécessaire 
+de les modifier, et « Rétablir les valeurs par défaut » restaure les valeurs 
+d'origine.</font><br>&nbsp;</li>
+</ul>
+<p class="Standard"><font face="Arial" size="2">Un filtre de luminance ne peut pas 
+figurer aussi dans le tableau. Si c'est le cas, un message est affiché et les 
+modifications ne peuvent pas être acceptées tant que vous ne l'avez pas 
+corrigé.</font></p>
+<p class="Standard"><font face="Arial" size="2">Pour plus d'informations, voir <A 
+href="technical.htm#channelcombination">Combinaison des canaux</A> dans les détails 
+techniques.</font></p>
+<p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Combinaison des canaux" src="../images/french/ChannelCombination.png" width=621 height=534><p>&nbsp;</p></td>
+  </tr>
   <tr>
     <td vAlign=top width="35%">
       <p class=Standard align=justify><font size=2                   face=Arial><a name=stackingalignment 
@@ -301,7 +348,7 @@ score</a> est supérieur à une valeur donnée. </font></p>
       bicarrée et bicubique ou laisser DeepSkyStacker choisir la meilleure 
       méthode en fonction du nombre d'étoiles disponibles.</FONT></P>
       <p>&nbsp;</P></td>
-    <td width="65%" align=center><IMG style="HEIGHT: 460px; WIDTH: 636px" border=0 alt="" src="../images/french/StackingAlignment.jpg" width=491 height=403 > 
+    <td width="65%" align=center><IMG border=0 alt="" src="../images/french/StackingAlignment.jpg" width=621 height=534 > 
       <p>&nbsp;</P></TD></tr>
   <tr>
     <td vAlign=top width="35%">
@@ -335,7 +382,7 @@ score</a> est supérieur à une valeur donnée. </font></p>
       créés.</FONT></P></TD></TR></TBODY></TABLE>
       <p><br 
     >&nbsp;</P></CENTER></DIV></TD>
-    <td vAlign=top width="65%" align=center><IMG style="HEIGHT: 492px; WIDTH: 637px" border=0 alt="" src="../images/french/StackingFiles.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="65%" align=center><IMG border=0 alt="" src="../images/french/StackingFiles.jpg" width=621 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=cosmetictab></A>Cet 
@@ -363,7 +410,7 @@ score</a> est supérieur à une valeur donnée. </font></p>
       nom de l'image brute avec une extension .cosmetic.tif ou .cosmetic.fts en 
       fonction de l'option sélectionnée dans l'onglet précédent.</FONT></P>
       <p class=Standard>&nbsp;</P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 469px; WIDTH: 632px" border=0 alt="" src="../images/french/CosmeticTab.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 alt="" src="../images/french/CosmeticTab.jpg" width=621 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=comettab></A>L'onglet 
@@ -376,7 +423,7 @@ score</a> est supérieur à une valeur donnée. </font></p>
       >empilement d'images de comète</A> dans les détails 
       techniques pour des informations complémentaires sur l'empilement d'images 
       de comète.</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 461px; WIDTH: 633px" border=0 alt="" src="../images/french/CometTab.jpg" width=491 height=403 ></TD></TR></tbody></table>
+    <td vAlign=top width="66%" align=center><IMG border=0 alt="" src="../images/french/CometTab.jpg" width=621 height=534 ></TD></TR></tbody></table>
 <p><font size=2 face=Arial>A l'issue 
 du processus d'empilement, le résultat est enregistré dans un fichier 
 AutoSave.tif dans le répertoire de l'image de référence.<br>Si un fichier Autosave.tif existe déjà, un fichier 
@@ -389,24 +436,36 @@ résultantes de plusieurs piles en une seule opération.</FONT></P>
   <tbody>
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >Par exemple il peut être utilisé pour créer les 
-      images résultantes des couches rouge, verte, bleue et luminance sans qu'il 
-      soit nécessaire de charger les listes et lancer les traitements un par 
-      un.<br><br>Bien entendu il peut 
-      être également utilisé pour créer l'image résultante à partir de n'importe 
-      quelle liste.<br><br>Vous avez 
+      <p class=Standard><font size=2 face=Arial       >Par exemple il peut être utilisé pour empiler les images de plusieurs cibles sans qu'il 
+soit nécessaire de charger les listes et de lancer les traitements un par un.<br>
+<br>
+Pour combiner les images rouge, verte, bleue et de luminance d'une même cible, 
+mettez-les toutes dans une seule liste de fichiers et utilisez la <A 
+href="#channeltab">Combinaison des canaux</A>.<br>
+<br>
+Vous avez 
       juste besoin d'ajouter des listes de fichiers préalablement&nbsp; créées à 
       la liste.<br>L'image résultante correspondant à 
       chaque liste de fichier sera créée.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >A la fin du processus d'empilement le nom du fichier 
       contenant l'image résultat remplace le nom de la liste de fichier 
       correspondante.</FONT></P>
-      <p class=Standard><u><b 
+      <p class="Standard"><font face="Arial" size="2">Si une liste de fichiers ne peut pas 
+être empilée, les listes restantes sont tout de même traitées. Un message affiché à la 
+fin nomme les listes qui ont échoué, et ses détails donnent les raisons ainsi que les 
+noms des images qui n'ont pas pu être empilées. Si vous annulez l'empilement, les listes 
+qui n'ont pas été terminées restent cochées.</font></p>
+<p class=Standard><u><b 
       ><font size=2 face=Arial       >Notes:</FONT></B></U></P>
       <ul>
         <li>
         <p class=Standard><font size=2 face=Arial         >Il n'est pas possible de définir un rectangle 
-        personnalisé pour l'empilement par lot. </FONT></P></LI></UL></TD>
+        personnalisé pour l'empilement par lot. </FONT></P></LI>  <li>
+<p class="Standard"><font face="Arial" size="2">L'empilement par lot n'attend pas de 
+réponse aux questions telles que celle de savoir s'il faut continuer lorsqu'une seule 
+image peut être empilée. La réponse est supposée être Non, et cette liste de fichiers 
+échoue donc.</font></p></li>
+</UL></TD>
     <td width="56%">
       <p align=center><IMG style="HEIGHT: 446px; WIDTH: 628px" border=0 alt="" src="../images/french/BatchStacking.jpg" width=396 height=323 ></P></TD></TR></TBODY></TABLE>
 <hr color=#0000ff>
@@ -2186,7 +2245,7 @@ d'enregistrement et d'empilement.<br><br>Les colonnes affichées sont les suivan
       l'enregistrement.<br>ou N/A pour les darks, flats et 
       offsets.<br>Lorsque le score est précédé de (*) cela 
       signifie que vous avez choisi cette image comme image de départ de 
-      l'empilement à l'aide du <A href="#contextmenu" >menu contextuel</A>.</FONT></TD></TR>
+      l'empilement à l'aide du <A href="#contextmenu" >menu contextuel</A>. Si elle n'a pas encore été enregistrée, (*) NC est affiché.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >Décalage en X (valeur en pixels) calculé pour 
@@ -2277,7 +2336,11 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
             ><font size=2 face=Arial>Si 
             vous choisissez une image de référence qui n'est pas cochée, les 
             décalages seront calculés à partir de cette image de référence même 
-            si celle-ci n'est pas empilée.</FONT></P></TD></TR></TBODY></TABLE>
+            si celle-ci n'est pas empilée. Cela n'est pas possible lorsque la <A href="#channeltab">Combinaison des canaux</A> est activée.<br>
+<br>
+Il ne peut y avoir qu'une seule image de référence, quels que soient les groupes 
+auxquels appartiennent les images. Si vous en choisissez une autre, elle remplace la 
+précédente.</FONT></P></TD></TR></TBODY></TABLE>
       <p>&nbsp;</P></CENTER></DIV></TD>
     <td width="62%" align=center><IMG style="HEIGHT: 200px; WIDTH: 285px" border=0 alt="DeepSkyStacker - Menu contextuel" src="../images/french/ContextMenu.jpg" width=208 height=247 ><br 
       >&nbsp;</TD></TR>

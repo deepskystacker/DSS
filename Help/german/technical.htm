@@ -32,6 +32,7 @@ Details</span></b></p>
 <A href="#Stacking">Stacking</A><br>
 <A href="#stackingmethods">Stacking Methoden</A><br>
 <A href="#Drizzle">Drizzle</A><br>
+<A href="#channelcombination">Kanalkombination</A><br>
 <A href="#cometstacking">Kometen Stacking</A><br>
 <A href="#rawdecod">RAW Bilder Entwicklungsprozess</A></span></b></p>
 </blockquote>
@@ -472,7 +473,80 @@ Obwohl es zwei Drizze-Methoden in DeepSkyStacker gibt (Drizzle + Bayer-Drizzle),
 Wenn Sie versehentlich doch einmal beide Methoden ausgewählt haben, wird Ihnen DeepSkyStacker eine Warnmeldung einblenden.</font></span></p>
   <span lang="EN-US"></span><span lang="EN-US"><hr size="2" width="100%" noshade color="blue" align="center">
 </span>
-  <p align="justify" style="MARGIN-BOTTOM: 0px; MARGIN-TOP: 0px"><span lang="EN-US"><b><font face="Arial" size="4" color="#ff0000">
+  <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="channelcombination"></a>Kanalkombination</font></b><br>
+<font face="Arial" size="2">Die Kanalkombination erstellt ein Farbbild aus Lightframes, die mit verschiedenen 
+Filtern aufgenommen wurden. Sie fügen alle Lightframes derselben Dateiliste hinzu, und 
+DeepSkyStacker stackt die Bilder jedes Filters getrennt. Alle Stacks werden an demselben 
+Referenz-Frame ausgerichtet und anschließend zu einem RGB- oder LRGB-Bild kombiniert.<br>
+Sie wird im <A href="userguide.htm#channeltab">Register "Kanalkombination"</A> der Stacking-Einstellungen aktiviert.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Was Sie benötigen</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Lightframes, deren Datei den Namen des Filters enthält. 
+DeepSkyStacker liest ihn aus dem Schlüsselwort FILTER im Header von FITS-Dateien und 
+zeigt ihn in der Bilderliste an. Für andere Dateitypen kann der Filter nicht angegeben 
+werden; die Kanalkombination ist daher für FITS-Dateien gedacht.</font></li>
+  <li><font face="Arial" size="2">Monochrome Bilder oder Bilder einer Kamera mit Bayer-Matrix 
+(CFA), die in Graustufen umgewandelt werden. Bilder, die bereits farbig sind, können 
+nicht verwendet werden.</font></li>
+  <li><font face="Arial" size="2">Alle Lightframes müssen mit <A href="#Registering">Plate-Solving</A> registriert 
+worden sein. Konnten einige davon nicht gelöst werden, werden sie in einer Meldung aufgelistet, und 
+es wird nichts gestackt. Entfernen Sie diese Bilder aus der Liste oder entfernen Sie ihr 
+Häkchen, um ohne sie fortzufahren.</font></li>
+  <li><font face="Arial" size="2">Lightframes für jeden der Ausgabekanäle Rot, Grün und 
+Blau.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2">Das Kometen-Stacking kann nicht zusammen 
+mit der Kanalkombination verwendet werden.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Kalibrierungsframes</b><br>
+Wenn Sie Flatframes verwenden, muss es für jeden verwendeten Filter welche geben; sie 
+werden den mit demselben Filter aufgenommenen Lightframes zugeordnet. Dark-Flatframes 
+werden für die Flatframes aller Filter verwendet, unabhängig davon, welchen Filternamen 
+sie haben.<br>
+Kalibrierungsframes müssen dieselbe Größe haben wie die Frames, für die sie verwendet 
+werden. Wenn Sie für einige Filter ein anderes Binning verwenden, benötigen Sie also 
+Kalibrierungsframes für jedes Binning.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Referenz-Frame und Binning</b><br>
+Für alle Filter wird ein einziges Referenz-Frame verwendet, das auch den 
+Abbildungsmaßstab des Ergebnisses bestimmt. Wenn Sie keines auswählen, wird das beste 
+Luminanzframe verwendet oder, wenn es keine Luminanzframes gibt, das beste Frame des 
+Filters, der am meisten zum grünen Kanal beiträgt. Wenn Sie eines auswählen, muss es 
+angehakt und mit einem der verwendeten Filter aufgenommen sein.<br>
+Die Bilder können ein unterschiedliches Binning haben (zum Beispiel 1x1 für die Luminanz 
+und 2x2 für die Farben). Bilder mit einem gröberen Maßstab als das Referenz-Frame werden 
+passend vergrößert. Sie werden gewarnt, wenn Bilder einen feineren Maßstab haben, da 
+dabei Details verloren gingen.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Kombinieren der Stacks</b><br>
+Der Himmelshintergrund wird aus jedem Stack entfernt. Jeder Ausgabekanal ist dann die 
+Summe der Stacks, multipliziert mit den Werten in der Tabelle. Mit den Standardwerten 
+gehen die Filter R, G und B in den roten, grünen und blauen Kanal; Ha und SII werden zum 
+roten Kanal addiert (SII wird mit 1,5 multipliziert, da es meist schwächer ist) und OIII 
+zum blauen Kanal. Filter, die nicht in der Tabelle stehen oder nur Nullwerte haben, 
+werden nicht gestackt.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminanz</b><br>
+Wenn "Luminanzframes verwenden" angehakt ist, stammen die Farben aus dem RGB-Bild und 
+die Helligkeit aus dem Stack der Luminanzframes. Wenn Sie zwei Luminanzfilter verwenden, 
+wird der Mittelwert ihrer beiden Stacks verwendet.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Synthetische Luminanz</b><br>
+Wenn "Luminanzframes verwenden" angehakt ist, aber keine Luminanzframes vorhanden sind, 
+wird aus den Stacks aller Filter, die zum roten, grünen oder blauen Kanal beitragen, 
+eine synthetische Luminanz erstellt. Die Stacks werden auf dieselbe Helligkeit skaliert 
+und gemittelt, wobei Stacks mit weniger Rauschen stärker gewichtet werden. Das Ergebnis 
+rauscht weniger als ein einzelner Stack und wird genauso verwendet wie eine echte 
+Luminanz.<br>
+Der Dialog, der vor dem Stacken angezeigt wird, weist Sie darauf hin, wenn dies 
+geschehen wird. Wenn Sie doch Luminanzframes haben, prüfen Sie, ob der Name des 
+Luminanzfilters in den Einstellungen mit dem in den Dateien übereinstimmt. Wenn keine 
+Luminanz verwendet werden soll, entfernen Sie das Häkchen bei "Luminanzframes 
+verwenden".</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Erstellte Dateien</b><br>
+Der Stack jedes Filters wird im selben Ordner wie das Ergebnis gespeichert, wobei der 
+Name des Filters an den Dateinamen angehängt wird. Heißt das Ergebnis zum Beispiel 
+M31.tif, so heißt der Stack des Ha-Filters M31_Ha.tif. Eine synthetische Luminanz wird 
+ebenso als M31_SyntheticL.tif gespeichert. Mit diesen Dateien können Sie die Stacks in 
+einem anderen Programm kombinieren.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify" style="MARGIN-BOTTOM: 0px; MARGIN-TOP: 0px"><span lang="EN-US"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Kometen Stacking</font></b><br>
 <font face="Arial" size="2">Kometen sind sehr schnelle Objekte. Wenn sie eine Serie Kometenbilder stacken, können zwei Dinge passieren:<br>
 - Wenn die Ausrichtung zwischen den Bildern sich an den Sternen orientiert, wird der Komet neben den punktförmigen Sternen sehr unscharf abgebildet.<br>
@@ -721,7 +795,12 @@ Super-Pixel</font></b></font></p>
 &nbsp;<br>
     Nach dem Stacking-Prozess sorgt ein anderer Algorithmus für eine Normalisierung der RGB Werte, um Fehlstellen in der Information zu vermeiden.<br>
     <br>
-    Die  Bayer Drizzle-Methode führt zu hervorragenden Ergebnissen, wenn eine große Anzahl von Lightframes zur Verfügung steht und wenn die Guiding-Präzision über einem Pixel liegt (was eigentlich immer der Fall ist).</font></p></td>
+    Die  Bayer Drizzle-Methode führt zu hervorragenden Ergebnissen, wenn eine große Anzahl von Lightframes zur Verfügung steht und wenn die Guiding-Präzision über einem Pixel liegt (was eigentlich immer der Fall ist).<br>
+<br>
+Wenn nur wenige Lightframes vorhanden sind, können einige Pixel des fertigen Bildes gar 
+keine Rot- oder Blaudaten haben; sie sind dann in dieser Farbe null. Das ist 
+wahrscheinlicher, wenn die Methode zusammen mit der 2x- oder 3x-Drizzle-Option verwendet 
+wird.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

@@ -189,7 +189,11 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
             archivos.</font></p></td></tr></table></center></div>
       <p class=Standard><font size=2 face=Arial       >Desde esta ventana se puede cambiar el método de 
       apilado para cada tipo de imagen pinchando directamente en el vínculo o en 
-      el botón de "Parámetros de Apilado".</font></p></td>
+      el botón de "Parámetros de Apilado".</font></p><p class="Standard"><font face="Arial" size="2">Cuando la <A 
+href="#channeltab">Combinación de canales</A> está activada, esta ventana también 
+muestra los filtros que se utilizarán y cuántas imágenes light hay para cada uno de 
+ellos. Todo lo que impediría apilar las imágenes se muestra en rojo.</font></p>
+</td>
     <td width="66%" align=center>&nbsp; <IMG style="HEIGHT: 455px; WIDTH: 549px" border=0 alt="DeepSkyStacker - Stacking steps" src="../images/spanish/StackingSteps.jpg" width=537 height=437 > 
       <p>&nbsp;&nbsp;&nbsp;</p></td></tr>
   <tr>
@@ -226,7 +230,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       <p>&nbsp;</p>
       <p>&nbsp;</p></center></div></td>
     <td vAlign=top width="66%" align=center       >&nbsp;&nbsp;&nbsp; <a name=stackingmode 
-      ></a><IMG style="HEIGHT: 431px; WIDTH: 564px" border=0 src="../images/spanish/StackingMode.jpg" width=491 height=403 > 
+      ></a><IMG border=0 src="../images/spanish/StackingMode.jpg" width=607 height=534 > 
       <p></p></td></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -250,8 +254,50 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       desplazamientos y la rotación se calcularán comparando la ubicación de las 
       estrellas en el fotograma de referencia y la imagen actual, lo cual es 
       mucho más lento.</FONT></p></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 425px; WIDTH: 581px" border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/spanish/StackingSettings.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/spanish/StackingSettings.jpg" width=607 height=534 > 
       <p></P></TD></tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>La pestaña 
+Combinación de canales se utiliza para apilar por separado las imágenes light tomadas 
+con cada filtro y combinar después los apilados en una sola imagen en color, RGB o 
+LRGB.</font></p>
+<ul>
+  <li><font face="Arial" size="2"><b>Activar la combinación de canales</b> pone en marcha esta 
+función. También activa la resolución astrométrica (plate-solving), porque es así como 
+se alinean las imágenes tomadas con los distintos filtros. Las imágenes light 
+registradas sin resolución astrométrica deben registrarse de nuevo.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Usar imágenes de luminancia</b> crea una imagen LRGB. Si 
+no está seleccionado, se crea una imagen RGB.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Multiplicadores de los filtros para cada canal de 
+salida</b> es una tabla con una fila para cada filtro. Los tres valores de la fila 
+determinan cuánto contribuye el apilado de ese filtro a los canales rojo (Salida R), 
+verde (Salida G) y azul (Salida B) de la imagen. Utilice "Añadir filtro" y "Quitar 
+filtro" para cambiar los filtros de la tabla. Los nombres de los filtros se pueden 
+editar y deben ser iguales a los de los archivos FITS, sin distinguir mayúsculas de 
+minúsculas.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Filtro de luminancia</b> y <b>Segundo filtro de 
+luminancia (opcional)</b> son los nombres de los filtros utilizados para las imágenes de 
+luminancia. Las imágenes sin nombre de filtro también se tratan como 
+luminancia.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Mezcla de luminancia</b> determina en qué medida la 
+luminancia sustituye el brillo de la imagen RGB. Con el 100 % el brillo se toma de la 
+luminancia, y con el 0 % la luminancia no tiene ningún efecto.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Coeficientes de luminancia (R, G, B)</b> son los pesos 
+utilizados para calcular el brillo de la imagen RGB. Normalmente no es necesario 
+cambiarlos, y "Restablecer valores predeterminados" recupera los valores 
+originales.</font><br>&nbsp;</li>
+</ul>
+<p class="Standard"><font face="Arial" size="2">Un filtro de luminancia no puede 
+utilizarse también en la tabla. Si es así, se muestra un mensaje y los cambios no se 
+pueden aceptar hasta que lo haya corregido.</font></p>
+<p class="Standard"><font face="Arial" size="2">Para más información, vea <A 
+href="technical.htm#channelcombination">Combinación de canales</A> en los detalles 
+técnicos.</font></p>
+<p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Combinación de canales" src="../images/spanish/ChannelCombination.png" width=607 height=534><p>&nbsp;</p></td>
+  </tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=stackingalignment></A>La 
@@ -261,7 +307,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       Bicúbica o dejar que DeepSkyStacker seleccione la mejor transformación 
       basada en el número de estrellas disponbiles.</FONT> 
       <p></P></TD>
-    <td width="66%" align=center><IMG style="HEIGHT: 433px; WIDTH: 587px" border=0 src="../images/spanish/StackingAlignment.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 src="../images/spanish/StackingAlignment.jpg" width=607 height=534 > 
       <p></P></TD></TR>
   <tr>
     <td vAlign=top width="34%">
@@ -294,7 +340,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
             asegurese tener suficiente espacio libre en el disco para alojar 
             todos los archivos 
       creados.</FONT></P></TD></TR></TABLE></CENTER></DIV></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 422px; WIDTH: 587px" border=0 src="../images/spanish/StackingFiles.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/spanish/StackingFiles.jpg" width=607 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=cosmetictab></A>Esta 
@@ -322,7 +368,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       tienen el nombre y ubicacion del archivo de imagen light correspondiente 
       con extension .cosmetic.tif o .cosmetic.fts tal como se definió en la 
       pestaña anterior. <br>&nbsp;</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 447px; WIDTH: 589px" border=0 src="../images/spanish/CosmeticTab.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/spanish/CosmeticTab.jpg" width=607 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=comettab></A>La pestaña 
@@ -335,7 +381,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       ><br>Lea el tema <A href="technical.htm#cometstacking" >Apilado de Cometas</A> en los 
       Detalles Técnicos para información sobre cómo utilizar el Apilado de 
       Cometas.</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 459px; WIDTH: 588px" border=0 src="../images/spanish/CometTab.jpg" width=491 height=403 ></TD></TR></table>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/spanish/CometTab.jpg" width=607 height=534 ></TD></TR></table>
 <p><font size=2 face=Arial><br>Luego del proceso de apilado, la imagen resultante es 
 guardada en el archivo AutoSave.tif file el cual es creado en la carpeta del 
 archivo de imagen light de referencia.</FONT></P>
@@ -348,24 +394,37 @@ de un apilado.</FONT></P>
   
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >Puede ser utilizada por ejemplo para crear imágenes 
-      resultantes de imágenes de luminancia en rojo, verde y azul sin la 
-      necesidad de cargar cada lista e iniciar manualmente el proceso de apilado 
-      cada una de ellas.<br><br>Por 
-      supuesto tambien puede ser utilizado para apilar cualquier lista 
-      existente.<br><br>Solo necesita 
+      <p class=Standard><font size=2 face=Arial       >Puede ser utilizada por ejemplo para apilar las imágenes de varios objetos sin la 
+necesidad de cargar cada lista e iniciar manualmente el proceso de apilado de cada una 
+de ellas.<br>
+<br>
+Para combinar las imágenes de rojo, verde, azul y luminancia del mismo objeto, póngalas 
+todas en una sola lista de archivos y utilice la <A href="#channeltab">Combinación de 
+canales</A>.<br>
+<br>
+Solo necesita 
       agregar las listas de archivos previamente creadas con el comando Guardar 
       Lista de Archivos a la lista.<br>Cada Lista de 
       Archivos que sea seleccionada será procesada.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >Al finalizar el proceso de apilado, los nombres de 
       archivo de salida son reemplazados por el nombre de la lista para cada 
       lista procesada.</FONT></P>
-      <p class=Standard><u><b 
+      <p class="Standard"><font face="Arial" size="2">Si una lista de archivos no se puede 
+apilar, las listas restantes se procesan de todos modos. Un mensaje al final indica las 
+listas que han fallado, y sus detalles muestran los motivos y los nombres de las 
+imágenes light que no se pudieron apilar. Si cancela el proceso de apilado, las listas 
+que no se completaron siguen seleccionadas.</font></p>
+<p class=Standard><u><b 
       ><font size=2 face=Arial       >Notas:</FONT></B></U></P>
       <ul>
         <li>
         <p class=Standard><font size=2 face=Arial         >No es posible definir un rectángulo a medida para 
-        cada apilado por lotes. </FONT></P></LI></UL></TD>
+        cada apilado por lotes. </FONT></P></LI>  <li>
+<p class="Standard"><font face="Arial" size="2">El apilado por lotes no espera respuesta 
+a preguntas como la de si se debe continuar cuando solo se puede apilar una imagen 
+light. Se supone que la respuesta es No, por lo que esa lista de archivos 
+falla.</font></p></li>
+</UL></TD>
     <td width="56%">
       <p align=center><IMG style="HEIGHT: 543px; WIDTH: 691px" border=0 src="../images/spanish/BatchStacking.jpg" width=396 height=323 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
@@ -1288,7 +1347,7 @@ siguientes columnas:</FONT></P>
       proceso de registrado o <br>N/A para archivos dark, 
       flat y bias/offsets.<br>Cuando selecciona una imagen 
       como imagen de referencia utilizando el <A href="#contextmenu" >menu contextual</A>, el 
-      puntaje es precedido por un (*).</FONT></TD></TR>
+      puntaje es precedido por un (*). Si todavía no se ha registrado, se muestra (*) NC.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >X offset (en pixeles) calculado para el proceso de 
@@ -1377,7 +1436,10 @@ cellSpacing=0 cellPadding=0 width="94%" border=0>
             selecciona una imagen de referencia que no esta seleccionada, los 
             offsets seran calculados a partir de esta imagen de referencia 
             aunque esta no sea 
-      apilada.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+      apilada. Esto no es posible cuando la <A href="#channeltab">Combinación de canales</A> está activada.<br>
+<br>
+Solo puede haber una imagen de referencia, sean cuales sean los grupos en los que estén 
+las imágenes. Si selecciona otra, esta sustituye a la anterior.</FONT></P></TD></TR></TABLE></CENTER></DIV>
       <p></P></TD>
     <td width="62%" align=center><IMG style="HEIGHT: 213px; WIDTH: 231px" border=0 alt="DeepSkyStacker - Context menu" src="../images/spanish/ContextMenu.jpg" width=208 height=265 ><br 
       >&nbsp;</TD></TR>

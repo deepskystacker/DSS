@@ -207,7 +207,11 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
             arquivos.</font></p></td></tr></table></center></div>
       <p class=Standard><font size=2 face=Arial       >Nessa caixa de diálogo também pode-se alterar o método 
       de integração para cada tipo de imagem, clicando diretamente na ligação 
-      (link) ou no botão "Parâmetros de Integração".</font></p></td>
+      (link) ou no botão "Parâmetros de Integração".</font></p><p class="Standard"><font face="Arial" size="2">Quando a <A 
+href="#channeltab">Combinação de canais</A> está ativada, essa tela também mostra os 
+filtros que serão usados e quantas fotografias há para cada um deles. Tudo o que 
+impediria a integração das fotografias é exibido em vermelho.</font></p>
+</td>
     <td width="66%" align=center>&nbsp; <IMG style="HEIGHT: 511px; WIDTH: 580px" border=0 alt="DeepSkyStacker - Stacking steps" src="../images/portuguese/StackingSteps.jpg" width=539 height=439 > 
       <p>&nbsp;&nbsp;&nbsp;</p></td></tr>
   <tr>
@@ -243,7 +247,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
         imagens.</font></p></td></tr></table>
       <p>&nbsp;</p></center></div></td>
     <td vAlign=top width="66%" align=center       >&nbsp;&nbsp;&nbsp; <a name=stackingmode 
-      ></a><IMG style="HEIGHT: 513px; WIDTH: 717px" border=0 src="../images/portuguese/StackingMode.jpg" width=491 height=403 > 
+      ></a><IMG border=0 src="../images/portuguese/StackingMode.jpg" width=622 height=534 > 
 
       <p>
       <p>
@@ -271,8 +275,48 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       deslocamentos e a rotação serão calculados comparando a localização das 
       estrelas no quadro de referência com a imagem atual, o que é muito mais 
       lento.</FONT></p></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 527px; WIDTH: 723px" border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/portuguese/StackingSettings.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/portuguese/StackingSettings.jpg" width=622 height=534 > 
       <p>&nbsp;</p></td></tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>A aba 
+Combinação de canais é usada para integrar separadamente as fotografias obtidas com cada 
+filtro e depois combinar os resultados em uma única imagem colorida, RGB ou 
+LRGB.</font></p>
+<ul>
+  <li><font face="Arial" size="2"><b>Ativar a combinação de canais</b> liga essa função. Isso 
+também ativa a resolução astrométrica (plate-solving), pois é assim que as imagens 
+obtidas com os diferentes filtros são alinhadas. As fotografias registradas sem a 
+resolução astrométrica devem ser registradas novamente.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Usar fotogramas de luminância</b> cria uma imagem LRGB. 
+Se não estiver marcado, é criada uma imagem RGB.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Multiplicadores dos filtros para cada canal de saída</b> 
+é uma tabela com uma linha para cada filtro. Os três valores da linha definem quanto a 
+integração desse filtro contribui para os canais vermelho (Saída R), verde (Saída G) e 
+azul (Saída B) da imagem. Use "Adicionar filtro" e "Remover filtro" para alterar os 
+filtros da tabela. Os nomes dos filtros podem ser editados e devem ser iguais aos dos 
+arquivos FITS, sem diferenciar maiúsculas de minúsculas.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Filtro de luminância</b> e <b>Segundo filtro de 
+luminância (opcional)</b> são os nomes dos filtros usados para os fotogramas de 
+luminância. As fotografias sem nome de filtro também são tratadas como 
+luminância.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Mistura de luminância</b> define quanto a luminância 
+substitui o brilho da imagem RGB. Com 100% o brilho vem da luminância, e com 0% a 
+luminância não tem efeito.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Coeficientes de luminância (R, G, B)</b> são os pesos 
+usados para calcular o brilho da imagem RGB. Normalmente não é necessário alterá-los, e 
+"Restaurar valores padrão" restaura os valores originais.</font><br>&nbsp;</li>
+</ul>
+<p class="Standard"><font face="Arial" size="2">Um filtro de luminância não pode ser 
+usado também na tabela. Se isso acontecer, é exibida uma mensagem e as alterações não 
+podem ser aceitas até que você o corrija.</font></p>
+<p class="Standard"><font face="Arial" size="2">Para mais informações, veja <A 
+href="technical.htm#channelcombination">Combinação de canais</A> nos detalhes 
+técnicos.</font></p>
+<p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Combinação de canais" src="../images/portuguese/ChannelCombination.png" width=622 height=534><p>&nbsp;</p></td>
+  </tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       >A Aba de alinhamento pode ser usada para alterar o 
@@ -282,7 +326,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       melhor método de transformação baseado no número de estrelas disponível na 
       imagem.</FONT> 
       <p>&nbsp;</P></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 549px; WIDTH: 721px" border=0 src="../images/portuguese/StackingAlignment.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 src="../images/portuguese/StackingAlignment.jpg" width=622 height=534 > 
       <p>&nbsp;</P></TD></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -316,7 +360,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
             todos os arquivos criados.</FONT></P></TD></TR></TABLE>
       <p><br 
     >&nbsp;</P></CENTER></DIV></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 493px; WIDTH: 715px" border=0 src="../images/portuguese/StackingFiles.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/portuguese/StackingFiles.jpg" width=622 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=cosmetictab></A>A Aba 
@@ -345,7 +389,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       imagens fotográficas com as extensões .cosmetic.tif ou .cosmetic.fts 
       conforme definidas previamente na Aba. </FONT>
       <p class=Standard><font size=2 face=Arial       ><br>&nbsp;</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 530px; WIDTH: 715px" border=0 src="../images/portuguese/CosmeticTab.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/portuguese/CosmeticTab.jpg" width=622 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=comettab></A>A Aba dos 
@@ -357,7 +401,7 @@ cellSpacing=0 cellPadding=0 width="93%" border=0>
       ><br>Veja o tópico sobre a <A href="technical.htm#cometstacking" >Integração do cometa</A> em 
       informações de Detalhes Técnicos que ensina como usar a integração para os 
       cometas.</FONT></P></TD>
-    <td width="66%" align=center><IMG style="HEIGHT: 527px; WIDTH: 713px" border=0 src="../images/portuguese/CometTab.jpg" width=491 height=403 ></TD></TR></table>
+    <td width="66%" align=center><IMG border=0 src="../images/portuguese/CometTab.jpg" width=622 height=534 ></TD></TR></table>
 <p><font size=2 face=Arial><br>Depois do processo de integração, a imagem resultante é 
 salva no arquivo AutoSave.tif que é criado na pasta das fotografias de 
 referência.<br>Se um arquivo Autosave.tif existe na pasta, 
@@ -371,25 +415,36 @@ resultantes de mais de uma integração.</FONT></P>
   
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >Por exemplo, pode ser usada para criar imagens 
-      resultantes das imagens obtidas separadamente nas cores vermelho, verde, 
-      azul e de luminância, sem a necessidade de carregar individualmente cada 
-      uma dessas listas e repetir o processo de integração de cada uma delas.<br 
-      ><br>Claro que esse método pode 
-      ser usado para o processo de integração de qualquer lista de arquivos.<br 
-      ><br>Só é necessário adicionar 
+      <p class=Standard><font size=2 face=Arial       >Por exemplo, pode ser usada para integrar as imagens de vários alvos sem a necessidade 
+de carregar cada lista e iniciar manualmente o processo de integração de cada uma delas.<br>
+<br>
+Para combinar as imagens em vermelho, verde, azul e de luminância do mesmo alvo, coloque 
+todas em uma única lista de arquivos e use a <A href="#channeltab">Combinação de 
+canais</A>.<br>
+<br>
+Só é necessário adicionar 
       previamente a lista de arquivos criados pelo comando "Salvar Lista de 
       arquivos" nessa lista.<br>Cada lista de arquivos 
       verificada será processada.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >No final do processo de integração, o nome dos 
       arquivos resultantes subtituirão os nomes de todos os arquivos para cada 
       lista de arquivo processada.</FONT></P>
-      <p class=Standard><u><b 
+      <p class="Standard"><font face="Arial" size="2">Se uma lista de arquivos não puder ser 
+integrada, as listas restantes serão processadas mesmo assim. Uma mensagem no final 
+indica as listas que falharam, e seus detalhes mostram os motivos e os nomes das 
+fotografias que não puderam ser integradas. Se você cancelar o processo de integração, 
+as listas que não foram concluídas continuam marcadas.</font></p>
+<p class=Standard><u><b 
       ><font size=2 face=Arial       >Nota:</FONT></B></U></P>
       <ul>
         <li>
         <p class=Standard><font size=2 face=Arial         >Não é possivel definir o retângulo personalizado 
-        para o processo de integração em batelada. </FONT></P></LI></UL></TD>
+        para o processo de integração em batelada. </FONT></P></LI>  <li>
+<p class="Standard"><font face="Arial" size="2">A integração em batelada não espera 
+resposta a perguntas como a de continuar ou não quando somente uma fotografia pode ser 
+integrada. A resposta é considerada Não, portanto essa lista de arquivos 
+falha.</font></p></li>
+</UL></TD>
     <td width="56%">
       <p align=center><IMG style="HEIGHT: 478px; WIDTH: 662px" border=0 src="../images/portuguese/BatchStacking.jpg" width=396 height=323 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
@@ -1337,7 +1392,7 @@ descritos abaixo:</FONT></P><b>
       no processo de registro ou <br>N/A para o dark, flat 
       e bias/offsets frames.<br>Quando a fotografia for 
       selecionada como de referência usando o <A href="#contextmenu" >contexto do menu</A>, a 
-      contagem é prededida por (*).</FONT></TD></TR>
+      contagem é prededida por (*). Se ela ainda não foi registrada, é exibido (*) NC.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >Deslocamento em X (offset em pixels) calculados para 
@@ -1427,7 +1482,10 @@ cellSpacing=0 cellPadding=0 width="94%" border=0>
             verificada, os deslocamentos (offsets) serão calculados a partir 
             desta fotografia, ainda que esta fotografia não participe do 
             processo de 
-integração.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+integração. Isso não é possível quando a <A href="#channeltab">Combinação de canais</A> está ativada.<br>
+<br>
+Só pode haver uma fotografia de referência, quaisquer que sejam os grupos em que as 
+fotografias estejam. Se você selecionar outra, ela substitui a anterior.</FONT></P></TD></TR></TABLE></CENTER></DIV>
       <p>&nbsp;</P></TD>
     <td width="62%" align=center><IMG style="HEIGHT: 209px; WIDTH: 216px" border=0 alt="DeepSkyStacker - Context menu" src="../images/portuguese/ContextMenu.jpg" width=211 height=264 ><br 
       >&nbsp;</TD></TR>
