@@ -91,8 +91,9 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	// The frame chosen as the reference in the file list, or empty if none was
 	const QString referenceFrame{ frameList.getReferenceFrame() };
 
-	// Open list file
-	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::REGISTER) || !frameList.countUnregisteredCheckedLightFrames())
+	// Frames that aren't registered can't be stacked, and would be left out without saying so.
+	// So register them even if only stacking was asked for, as batch stacking does.
+	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::REGISTER) || frameList.countUnregisteredCheckedLightFrames() != 0)
 	{
 		// Register checked light frames
 		CRegisterEngine	RegisterEngine;
@@ -257,7 +258,7 @@ void DeepSkyStackerCommandLine::OutputCommandLineHelp()
 	ConsoleOut() << Qt::endl;
 	ConsoleOut() << " /r	        - Register frames (only the ones not already registered)" << Qt::endl;
 	ConsoleOut() << " /R            - Register frames (even the ones already registered)" << Qt::endl;
-	ConsoleOut() << " /S            - Stack frames" << Qt::endl;
+	ConsoleOut() << " /S            - Stack frames (any not already registered are registered first)" << Qt::endl;
 	ConsoleOut() << " /SR           - Save each registered and calibrated light frame in" << Qt::endl;
 	ConsoleOut() << "                 output file format (implies /S)" << Qt::endl;
 	ConsoleOut() << " /SC           - Save each calibrated light frame in" << Qt::endl;
