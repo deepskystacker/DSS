@@ -4,10 +4,15 @@
 <context>
     <name>BatchStacking</name>
     <message>
-        <location filename="../BatchStacking.cpp" line="108"/>
+        <location filename="../BatchStacking.cpp" line="131"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Enregistrement de l&apos;image finale dans %1</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="150"/>
+        <source>The final image could not be saved in %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -434,6 +439,153 @@ Ajoutez les différentes listes que vous souhaitez empiler et cliquez sur OK pou
         <comment>IDC_CLEARLIST</comment>
         <translation>Vider la liste</translation>
     </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="170"/>
+        <source>The file list could not be found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="172"/>
+        <source>There are no light frames to stack in the file list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="213"/>
+        <source>The light frames could not be stacked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="230"/>
+        <source>There were warnings about some of the file lists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="231"/>
+        <source>These file lists could not be stacked:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DSS::ChannelCombination</name>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="14"/>
+        <source>Channel Combination</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="20"/>
+        <source>Enable channel combination</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="27"/>
+        <source>Use luminance frames</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="57"/>
+        <source>Filter multipliers for each output channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="81"/>
+        <source>Add filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="88"/>
+        <source>Remove filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="126"/>
+        <source>Luminance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="132"/>
+        <source>Luminance filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="142"/>
+        <source>Second luminance filter (optional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="152"/>
+        <source>Frames with no filter name are also treated as luminance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="162"/>
+        <source>Luminance blend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="169"/>
+        <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="179"/>
+        <source>Luminance coefficients (R, G, B)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="216"/>
+        <source>Reset to defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="89"/>
+        <source>Filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>R-Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>G-Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>B-Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="127"/>
+        <source>Default %L1 (permitted range %L2 to %L3)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="262"/>
+        <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="273"/>
+        <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="329"/>
+        <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
+Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="331"/>
+        <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
+Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DSS::CheckAbove</name>
@@ -842,13 +994,13 @@ Cochez cette case pour conserver le fichier de trace.</translation>
     </message>
     <message>
         <location filename="../ExplorerBar.cpp" line="583"/>
-        <location filename="../ExplorerBar.cpp" line="638"/>
+        <location filename="../ExplorerBar.cpp" line="643"/>
         <source>DSS Settings Files (*.dsssettings)</source>
         <comment>IDS_FILTER_SETTINGFILE</comment>
         <translation>Paramètres DeepSkyStacker (*.dsssettings)</translation>
     </message>
     <message>
-        <location filename="../ExplorerBar.cpp" line="633"/>
+        <location filename="../ExplorerBar.cpp" line="638"/>
         <source>Save DeepSkyStacker Settings</source>
         <comment>IDS_TITLE_SAVESETTINGS</comment>
         <translation>Enregistrer les paramètres de DeepSkyStacker</translation>
@@ -1150,7 +1302,7 @@ Ctrl + 4 pour basculer en mode 4 coins</translation>
         <translation>&lt;Dossier de sortie&gt;</translation>
     </message>
     <message>
-        <location filename="../OutputTab.cpp" line="135"/>
+        <location filename="../OutputTab.cpp" line="138"/>
         <source>Select Output Folder</source>
         <comment>IDS_SELECTOUTPUTFOLDER</comment>
         <translation>Sélectionnez le dossier de sortie</translation>
@@ -1180,52 +1332,52 @@ Ctrl + 4 pour basculer en mode 4 coins</translation>
     </message>
     <message>
         <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>Download</source>
         <translation>Télécharger</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="94"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Sélectionnez le répertoire des fichiers de résolution astrométrique</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Veuillez saisir le chemin complet d&apos;un répertoire.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>The files are already present in this directory.</source>
         <translation>Les fichiers sont déjà présents dans ce répertoire.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="119"/>
         <source>Use</source>
         <translation>Utiliser</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="131"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>Impossible de déterminer l&apos;espace libre pour ce répertoire.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="137"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Les fichiers occuperont %1.  Espace libre nécessaire pendant l&apos;installation : %2.  Disponible : %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="143"/>
         <source>There is not enough free space.</source>
         <translation>L&apos;espace libre est insuffisant.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="187"/>
         <source>Connecting...</source>
         <translation>Connexion...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="233"/>
         <source>Cancelling...</source>
         <translation>Annulation...</translation>
     </message>
@@ -1419,7 +1571,7 @@ Pixels froids détectés : %L3 (%L4%)</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="755"/>
+        <location filename="../ui/ProcessingControls.ui" line="758"/>
         <source>Colour Balance</source>
         <translation>Équilibre des couleurs</translation>
     </message>
@@ -1499,45 +1651,45 @@ Pixels froids détectés : %L3 (%L4%)</translation>
         <translation>Facteur d&apos;étirement</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="607"/>
+        <location filename="../ui/ProcessingControls.ui" line="610"/>
         <source>Black Point</source>
         <translation>Point noir</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="672"/>
+        <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Luminance pondérée par l&apos;humain</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <location filename="../ui/ProcessingControls.ui" line="695"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
-        <translation>Estime automatiquement le point noir et les valeurs bêta à partir de l'image actuelle.</translation>
+        <translation>Estime automatiquement le point noir et les valeurs bêta à partir de l&apos;image actuelle.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="959"/>
+        <location filename="../ui/ProcessingControls.ui" line="962"/>
         <source>Saturation</source>
         <translation>Saturation</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="978"/>
+        <location filename="../ui/ProcessingControls.ui" line="981"/>
         <source>Saturation shift</source>
         <translation>Décalage de saturation</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1040"/>
+        <location filename="../ui/ProcessingControls.ui" line="1043"/>
         <source>Vibrance</source>
         <translation>Vibrance</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1139"/>
+        <location filename="../ui/ProcessingControls.ui" line="1142"/>
         <source>Preview</source>
         <translation>Aperçu</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="732"/>
-        <location filename="../ui/ProcessingControls.ui" line="936"/>
-        <location filename="../ui/ProcessingControls.ui" line="1111"/>
+        <location filename="../ui/ProcessingControls.ui" line="735"/>
+        <location filename="../ui/ProcessingControls.ui" line="939"/>
+        <location filename="../ui/ProcessingControls.ui" line="1114"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Appliquer</translation>
@@ -1551,22 +1703,22 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="698"/>
         <source>Autostretch</source>
         <translation>Autostretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1162"/>
+        <location filename="../ui/ProcessingControls.ui" line="1165"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Affichez les pixels inférieurs au Black Level en bleu et les pixels supérieurs au White Level en rouge.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1168"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Afficher l&apos;écrêtage des ombres et des hautes lumières</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1245"/>
+        <location filename="../ui/ProcessingControls.ui" line="1248"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Réinitialiser</translation>
@@ -1575,7 +1727,7 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1243"/>
+        <location filename="../ProcessingDlg.cpp" line="1248"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Voulez-vous enregistrer les modifications ?</translation>
@@ -1600,70 +1752,70 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="651"/>
+        <location filename="../ProcessingDlg.cpp" line="656"/>
         <source>Failed to load image %1</source>
         <translation>Impossible de charger l&apos;image %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="685"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image TIFF 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="686"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image TIFF 32 bit/ch entier (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="687"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image TIFF 32 bit/ch réel (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="688"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image FITS 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="684"/>
+        <location filename="../ProcessingDlg.cpp" line="689"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image FITS 32 bit/ch - entier (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="690"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Image FITS 32 bit/ch - réel (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="694"/>
+        <location filename="../ProcessingDlg.cpp" line="699"/>
         <source>Save Image</source>
         <translation>Enregistrer l&apos;image</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="798"/>
+        <location filename="../ProcessingDlg.cpp" line="803"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Il n&apos;y a aucune image à enregistrer.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="813"/>
+        <location filename="../ProcessingDlg.cpp" line="818"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Aucune information disponible</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="836"/>
+        <location filename="../ProcessingDlg.cpp" line="841"/>
         <source>Exposure: %1 </source>
         <translation>Exposition: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="837"/>
+        <location filename="../ProcessingDlg.cpp" line="842"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1672,40 +1824,40 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1415"/>
+        <location filename="../ProcessingDlg.cpp" line="1420"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>Étirement MTF: R %L1 %L2 %L3, V %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1428"/>
+        <location filename="../ProcessingDlg.cpp" line="1433"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>Étirement ASinH : beta %L1, bp %L2, hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1440"/>
+        <location filename="../ProcessingDlg.cpp" line="1445"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Équilibre des couleurs : R %L1, G %L2, B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1451"/>
+        <location filename="../ProcessingDlg.cpp" line="1456"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Saturation: %L1, Vibrance: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1461"/>
-        <location filename="../ProcessingDlg.cpp" line="1489"/>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1466"/>
+        <location filename="../ProcessingDlg.cpp" line="1494"/>
+        <location filename="../ProcessingDlg.cpp" line="1533"/>
         <source>Undo %1</source>
         <translation>Annuler %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1478"/>
-        <location filename="../ProcessingDlg.cpp" line="1532"/>
+        <location filename="../ProcessingDlg.cpp" line="1483"/>
+        <location filename="../ProcessingDlg.cpp" line="1537"/>
         <source>Redo %1</source>
         <translation>Refaire %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1897"/>
+        <location filename="../ProcessingDlg.cpp" line="1902"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Modifier les paramètres d&apos;autostretch ...</translation>
     </message>
@@ -1731,18 +1883,18 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
         </translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="253"/>
-        <location filename="../progressdlg.cpp" line="257"/>
+        <location filename="../progressdlg.cpp" line="226"/>
+        <source>This was answered with No, as nobody may have been there to ask.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../progressdlg.cpp" line="260"/>
+        <location filename="../progressdlg.cpp" line="279"/>
         <source>Unknown error</source>
         <translation>Erreur inconnue</translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="267"/>
-        <source>Error</source>
-        <translation>Erreur</translation>
-    </message>
-    <message>
-        <location filename="../progressdlg.cpp" line="268"/>
+        <location filename="../progressdlg.cpp" line="291"/>
         <source>The operation failed: %1</source>
         <translation>L&apos;opération a échoué : %1</translation>
     </message>
@@ -2064,23 +2216,23 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
         <translation>Enregistrer les images par résolution astrométrique</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="232"/>
+        <location filename="../ui/RegisterSettings.ui" line="242"/>
         <source>Star detection threshold</source>
         <translation>Seuil de détection des étoiles</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="275"/>
+        <location filename="../ui/RegisterSettings.ui" line="285"/>
         <source>Use automatic threshold</source>
         <translation>Utiliser le seuil automatique</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="297"/>
+        <location filename="../ui/RegisterSettings.ui" line="307"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Recalculer le nombre d&apos;étoiles détectées</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="340"/>
+        <location filename="../ui/RegisterSettings.ui" line="350"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
         <translation>Réduire le bruit en utilisant un filtre médian</translation>
@@ -2134,13 +2286,23 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
         <translation>Darks, flats et offsets/bias cochés.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="374"/>
+        <location filename="../RegisterSettings.cpp" line="317"/>
+        <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="319"/>
+        <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="391"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Enregistrement de %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="387"/>
+        <location filename="../RegisterSettings.cpp" line="404"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 étoile(s)</translation>
@@ -2355,329 +2517,334 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <translation>Paramètres d&apos;empilement ...</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="187"/>
+        <location filename="../StackRecap.cpp" line="189"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="188"/>
+        <location filename="../StackRecap.cpp" line="190"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Gain</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="206"/>
+        <location filename="../StackRecap.cpp" line="208"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="207"/>
+        <location filename="../StackRecap.cpp" line="209"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="221"/>
+        <location filename="../StackRecap.cpp" line="223"/>
         <source>RGB Channels Background Calibration : %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>Calibration du fond des canaux RVB : %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="226"/>
+        <location filename="../StackRecap.cpp" line="228"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Calibration du fond pour chaque canal : %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="231"/>
+        <location filename="../StackRecap.cpp" line="233"/>
         <source>Dark optimization: %1</source>
         <comment>IDS_RECAP_DARKOPTIMIZATION</comment>
         <translation>Optimisation du dark : %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="236"/>
+        <location filename="../StackRecap.cpp" line="238"/>
         <source>Dark Multiplication Factor: %1</source>
         <comment>IDS_RECAP_DARKMULTIPLICATIONFACTOR</comment>
         <translation>Facteur de multiplication du dark : %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="240"/>
+        <location filename="../StackRecap.cpp" line="242"/>
         <source>Hot Pixel detection and removal: %1</source>
         <comment>IDS_RECAP_HOTPIXELS</comment>
         <translation>Détection et suppression des pixels chauds : %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="249"/>
+        <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
         <translation>Le processus nécessite temporairement %1 d&apos;espace libre sur le disque %2.&lt;br&gt;Il ne reste que %3 libre sur ce disque.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="779"/>
+        <location filename="../StackRecap.cpp" line="261"/>
+        <location filename="../StackRecap.cpp" line="811"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Note : la place nécessaire est calculée en considérant une image de la taille de l&apos;image de référence. En fonction de la taille totale de l&apos;image plus de place peut être nécessaire.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="271"/>
+        <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
         <translation>Attention : vous utilisez des darks, flats ou offsets avec des fichiers JPEG.&lt;br&gt;La calibration ne peut pas fonctionner correctement avec des fichiers JPEG.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="279"/>
+        <location filename="../StackRecap.cpp" line="302"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>Mode d&apos;empilement : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="284"/>
+        <location filename="../StackRecap.cpp" line="307"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="287"/>
+        <location filename="../StackRecap.cpp" line="310"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mosaïque</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="290"/>
+        <location filename="../StackRecap.cpp" line="313"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Rectangle personnalisé</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="293"/>
+        <location filename="../StackRecap.cpp" line="316"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Intersection</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="302"/>
+        <location filename="../StackRecap.cpp" line="325"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Méthode d&apos;alignement : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="310"/>
+        <location filename="../StackRecap.cpp" line="333"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Automatique</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="313"/>
+        <location filename="../StackRecap.cpp" line="336"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Bilinéaire</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="316"/>
+        <location filename="../StackRecap.cpp" line="339"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>Bicarrée</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="319"/>
+        <location filename="../StackRecap.cpp" line="342"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>Bicubique</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="322"/>
+        <location filename="../StackRecap.cpp" line="345"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Pas d&apos;alignement</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="334"/>
+        <location filename="../StackRecap.cpp" line="357"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Drizzle x%1 activé</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="340"/>
+        <location filename="../StackRecap.cpp" line="363"/>
         <source>The selected drizzle option is not compatible with Bayer Drizzle mode.</source>
         <comment>IDS_RECAP_WARNINGDRIZZLE</comment>
         <translation>L&apos;option drizzle n&apos;est pas compatible avec le mode Bayer Drizzle.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="352"/>
+        <location filename="../StackRecap.cpp" line="375"/>
         <source>%1 processors detected - %2 used</source>
         <comment>IDS_RECAP_DETECTEDANDUSEDPROCESSORS</comment>
         <translation>%1 processeurs détectés - %2 utilisés</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="356"/>
+        <location filename="../StackRecap.cpp" line="379"/>
         <source>%1 processors detected - only one used</source>
         <comment>IDS_RECAP_DETECTEDNOTUSEDPROCESSORS</comment>
         <translation>%1 processeurs détectés - un seul utilisé</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="368"/>
+        <location filename="../StackRecap.cpp" line="391"/>
         <source>Comet processing : </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Traitement de la comète : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="373"/>
+        <location filename="../StackRecap.cpp" line="396"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Alignement sur les étoiles (aucun traitement particulier)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="376"/>
+        <location filename="../StackRecap.cpp" line="399"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Alignement sur la comète</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="379"/>
+        <location filename="../StackRecap.cpp" line="402"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Alignement sur la comète et sur les étoiles</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="395"/>
+        <location filename="../StackRecap.cpp" line="418"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Cosmetique appliquée aux pixels chauds (Filtre = %1 px, Seuil de détection = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="403"/>
+        <location filename="../StackRecap.cpp" line="426"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>Cosmetique appliquée aux pixels froids (Filtre = %1 px, Seuil de détection = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="432"/>
+        <location filename="../StackRecap.cpp" line="462"/>
+        <source>no filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="467"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>Etape d&apos;empilement %1&lt;br&gt;  -&gt;%2 images (%3: %4) - temps de pose total : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="450"/>
-        <location filename="../StackRecap.cpp" line="494"/>
-        <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="629"/>
-        <location filename="../StackRecap.cpp" line="676"/>
-        <location filename="../StackRecap.cpp" line="731"/>
+        <location filename="../StackRecap.cpp" line="482"/>
+        <location filename="../StackRecap.cpp" line="526"/>
+        <location filename="../StackRecap.cpp" line="581"/>
+        <location filename="../StackRecap.cpp" line="661"/>
+        <location filename="../StackRecap.cpp" line="708"/>
+        <location filename="../StackRecap.cpp" line="763"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Méthode : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="461"/>
+        <location filename="../StackRecap.cpp" line="493"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>Attention : l&apos;option Bayer Drizzle sélectionnée dans les paramètres de développement RAW peut amener à des résultats étranges avec une autre méthode que la moyenne.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="481"/>
+        <location filename="../StackRecap.cpp" line="513"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; Offset : %1 images (%2: %3) temps de pose : %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="506"/>
-        <location filename="../StackRecap.cpp" line="576"/>
+        <location filename="../StackRecap.cpp" line="538"/>
+        <location filename="../StackRecap.cpp" line="608"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Attention : la sensibilité ISO ne correspond pas à celle des images</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="516"/>
-        <location filename="../StackRecap.cpp" line="586"/>
+        <location filename="../StackRecap.cpp" line="548"/>
+        <location filename="../StackRecap.cpp" line="618"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Attention : le gain n&apos;est pas le même que celui de la prise de vue</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="527"/>
+        <location filename="../StackRecap.cpp" line="559"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Pas d&apos;offset/bias</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="536"/>
+        <location filename="../StackRecap.cpp" line="568"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Dark : %1 images (%2 : %3) temps de pose : %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="594"/>
+        <location filename="../StackRecap.cpp" line="626"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>Attention : le temps de pose ne correspond pas à celui des images</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="603"/>
+        <location filename="../StackRecap.cpp" line="635"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Pas de dark</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="616"/>
+        <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="663"/>
+        <location filename="../StackRecap.cpp" line="695"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Dark Flat : %1 images (%2 : %3) temps de pose : %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="641"/>
-        <location filename="../StackRecap.cpp" line="689"/>
+        <location filename="../StackRecap.cpp" line="673"/>
+        <location filename="../StackRecap.cpp" line="721"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Attention : la sensibilité ISO ne correspond pas à celle des flats</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="651"/>
-        <location filename="../StackRecap.cpp" line="699"/>
+        <location filename="../StackRecap.cpp" line="683"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Attention : le gain des Darks Flats n&apos;est pas le même que celui des Flats</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="707"/>
+        <location filename="../StackRecap.cpp" line="739"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Attention : le temps de pose ne correspond pas à celui des flats</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="719"/>
+        <location filename="../StackRecap.cpp" line="751"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Flat : %1 images (%2: %3) temps de pose : %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="745"/>
+        <location filename="../StackRecap.cpp" line="777"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Pas de flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="760"/>
+        <location filename="../StackRecap.cpp" line="792"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
         <translation>Temps de pose total estimé : %1&lt;br&gt;(le temps de pose total est calculé en considérant que toutes les images cochées seront utilisées lors de l&apos;empilement)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="770"/>
+        <location filename="../StackRecap.cpp" line="802"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Le processus va utiliser temporairement %1 sur le disque %2 (%3 libre).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="787"/>
+        <location filename="../StackRecap.cpp" line="819"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Attention : l&apos;option création des images calibrées et enregistrées a été sélectionnée. Assurez-vous de disposer de suffisament de place libre pour créer les fichiers.</translation>
@@ -2722,31 +2889,36 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <translation>Vectorisation SIMD</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="51"/>
+        <location filename="../StackSettings.cpp" line="53"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="52"/>
+        <location filename="../StackSettings.cpp" line="54"/>
+        <source>Channel Combination</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../StackSettings.cpp" line="60"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="53"/>
+        <location filename="../StackSettings.cpp" line="61"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>Flat</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="54"/>
+        <location filename="../StackSettings.cpp" line="62"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>Bias/Offset</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="201"/>
+        <location filename="../StackSettings.cpp" line="214"/>
         <source>Select Temporary Files Folder</source>
         <comment>IDS_RECAP_SELECTTEMPFOLDER</comment>
         <translation>Sélectionner le répertoire qui va contenir les fichiers temporaires.</translation>
@@ -2820,57 +2992,57 @@ Bouton droit de la souris pour afficher le menu</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="574"/>
-        <location filename="../StackingDlg.cpp" line="1538"/>
+        <location filename="../StackingDlg.cpp" line="1524"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 n&apos;existe pas ou n&apos;est pas un fichier</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1547"/>
+        <location filename="../StackingDlg.cpp" line="1533"/>
         <source>Failed to load image %1</source>
         <translation>Impossible de charger l&apos;image %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1870"/>
+        <location filename="../StackingDlg.cpp" line="1857"/>
         <source>Light Frames: %1      -      Dark Frames: %2      -      Flat Frames: %3      -   Dark Flat Frames: %4   -      Offset/Bias Frames: %5</source>
         <comment>IDS_LISTINFO</comment>
         <translation>Images : %1      -      Dark : %2      -      Flat :%3      -   Dark Flat : %4    -      Offset/Bias : %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2278"/>
+        <location filename="../StackingDlg.cpp" line="2274"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
         <translation>Toutes les images lumineuses que vous avez vérifiées n&apos;ont pas de qualité calculée. Vous devez réenregistrer vos images lumineuses.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1503"/>
+        <location filename="../StackingDlg.cpp" line="1489"/>
         <source>Loading %1</source>
         <comment>IDS_LOADPICTURE</comment>
         <translation>Chargement de %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1611"/>
+        <location filename="../StackingDlg.cpp" line="1597"/>
         <source>File %1 was not loaded because it was already loaded in group %2 (%3)</source>
         <translation>Le fichier %1 n&apos;a pas été chargé car il était déjà chargé dans le groupe %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1642"/>
+        <location filename="../StackingDlg.cpp" line="1628"/>
         <source>Open Light Frames...</source>
         <comment>IDS_TITLE_OPENLIGHTFRAMES</comment>
         <translation>Ouvrir des images brutes ...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1645"/>
+        <location filename="../StackingDlg.cpp" line="1631"/>
         <source>Open Dark Frames...</source>
         <comment>IDS_TITLE_OPENDARKFRAMES</comment>
         <translation>Ouvrir des images de darks ...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1663"/>
+        <location filename="../StackingDlg.cpp" line="1649"/>
         <source>Open Dark Flat Frames...</source>
         <comment>IDS_TITLE_OPENDARKFLATFRAMES</comment>
         <translation>Ouvrir des images de dark flats ...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1651"/>
+        <location filename="../StackingDlg.cpp" line="1637"/>
         <source>Open Flat Frames...</source>
         <comment>IDS_TITLE_OPENFLATFRAMES</comment>
         <translation>Ouvrir des images de flats ...</translation>
@@ -2892,7 +3064,7 @@ Bouton droit de la souris pour afficher le menu</translation>
         <translation>Graphique des courbes de niveau</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingDlg.cpp" line="1033"/>
+        <location filename="../StackingDlg.cpp" line="1019"/>
         <source>%n files selected</source>
         <comment>IDS_MULTIPLEFILESELECTED</comment>
         <translation>
@@ -2901,13 +3073,13 @@ Bouton droit de la souris pour afficher le menu</translation>
         </translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1657"/>
+        <location filename="../StackingDlg.cpp" line="1643"/>
         <source>Open Bias Frames...</source>
         <comment>IDS_TITLE_OPENBIASFRAMES</comment>
         <translation>Ouvrir des images d&apos;offsets ...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1883"/>
+        <location filename="../StackingDlg.cpp" line="1870"/>
         <source>Light Frames: %1
 Dark Frames: %2
 Flat Frames: %3
@@ -2921,42 +3093,42 @@ Dark Flat : %4
 Offset/Bias : %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1966"/>
+        <location filename="../StackingDlg.cpp" line="1953"/>
         <source>Open another File List...</source>
         <comment>ID_FILELIST_OPENANOTHERFILELIST</comment>
         <translation>Ouvrir une autre Liste de Fichiers ...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2114"/>
+        <location filename="../StackingDlg.cpp" line="2105"/>
         <source>Save file list</source>
         <translation>Liste des fichiers enregistrés</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2149"/>
+        <location filename="../StackingDlg.cpp" line="2141"/>
         <source>DeepSkyStacker version %1 is available for download.</source>
         <comment>IDS_VERSIONAVAILABLE</comment>
         <translation>DeepSkyStacker version %1 est disponible en téléchargement.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2166"/>
+        <location filename="../StackingDlg.cpp" line="2158"/>
         <source>Internet version check error code %1:
 %2</source>
         <translation>Code d&apos;erreur Internet de vérification de version %1&#xa0;:
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2267"/>
+        <location filename="../StackingDlg.cpp" line="2263"/>
         <source>Total registering time: %1 %2</source>
         <translation>Durée totale d&apos;enregistrement: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2294"/>
+        <location filename="../StackingDlg.cpp" line="2290"/>
         <source>You must check light frames to register them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED2</comment>
         <translation>Vous devez cocher des images avant de procéder à l&apos;enregistrement.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2354"/>
+        <location filename="../StackingDlg.cpp" line="2347"/>
         <source>The following folder(s) are read-only:
 %1
 DeepSkyStacker needs to create files in these folders during its processing.</source>
@@ -2966,19 +3138,19 @@ DeepSkyStacker needs to create files in these folders during its processing.</so
 DeepSkyStacker a besoin de pouvoir créer des fichiers dans ce(s) répertoire(s) lors de ses opérations.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2375"/>
+        <location filename="../StackingDlg.cpp" line="2368"/>
         <source>The checked pictures are not compatible: %1.</source>
         <comment>IDS_ERROR_NOTCOMPATIBLE</comment>
         <translation>Les images cochées ne sont pas compatibles : %1.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2379"/>
+        <location filename="../StackingDlg.cpp" line="2372"/>
         <source>You must check light frames to stack them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED</comment>
         <translation>Vous devez cocher des images avant de procéder à l&apos;empilement.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2427"/>
+        <location filename="../StackingDlg.cpp" line="2420"/>
         <source>You have made some changes to the %1 file list and/or to the settings.
 
 Do you want to save the changes?</source>
@@ -2988,18 +3160,18 @@ Do you want to save the changes?</source>
 Voulez-vous enregistrer les modifications ?</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2554"/>
+        <location filename="../StackingDlg.cpp" line="2573"/>
         <source>Total stacking time: %1 %2</source>
         <translation>Temps total d&apos;empilement: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2581"/>
+        <location filename="../StackingDlg.cpp" line="2600"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Enregistrement de l&apos;image finale dans %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2651"/>
+        <location filename="../StackingDlg.cpp" line="2670"/>
         <source>Exception caught in function: %1
 %2 (line %3):
 
@@ -3396,19 +3568,19 @@ Vous pouvez probablement en obtenir une autre ou télécharger la version finale
 (Vous pouvez activer ou désactiver cette option plus tard depuis le dialogue d&apos;A propos)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="516"/>
+        <location filename="../DeepSkyStacker.cpp" line="550"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Sponsorisez DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="683"/>
-        <location filename="../DeepSkyStacker.cpp" line="686"/>
+        <location filename="../DeepSkyStacker.cpp" line="717"/>
+        <location filename="../DeepSkyStacker.cpp" line="720"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation>DeepSkyStacker Help_FR.chm</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="375"/>
+        <location filename="../DeepSkyStacker.cpp" line="381"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 n&apos;existe pas ou n&apos;est pas un fichier</translation>
     </message>
