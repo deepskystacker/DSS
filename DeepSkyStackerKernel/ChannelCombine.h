@@ -101,7 +101,8 @@ namespace DSS
 	//   3. with luminance, scale the colour so that its brightness follows the
 	//      luminance (see the .cpp file),
 	//   4. add the same pedestal to all channels, so that noise in the background
-	//      isn't cut off at zero.
+	//      isn't cut off at zero,
+	//   5. scale down any pixel that is over full scale, keeping its colour.
 	// Stacks that aren't the size of the first are ignored.
 	//
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,

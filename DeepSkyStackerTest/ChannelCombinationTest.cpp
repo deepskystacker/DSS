@@ -325,12 +325,12 @@ TEST_CASE("Luminance with a blend of zero leaves the colour as it was", "[Channe
 	settings.luminanceBlend = 0.0;
 	settings.matrix = { { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
 
-	const auto blob = [](int x, int y) { return 500.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
+	const auto blob = [](int x, int y) { return 120.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
 	std::vector<FilterStack> filterStacks{
 		{ "R", makeGreyImage("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 1.0); }) },
 		{ "G", makeGreyImage("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 2.0 + noise(y, x, 1.0); }) },
 		{ "B", makeGreyImage("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 4.0 + noise(x + 1, y, 1.0); }) },
-		{ "L", makeGreyImage("L", 41, 41, [&](int x, int y) { return 1000.0 + 2.0 * blob(x, y); }) },
+		{ "L", makeGreyImage("L", 41, 41, [&](int x, int y) { return 20.0 + 1.5 * blob(x, y); }) },
 	};
 	std::shared_ptr<CMemoryBitmap> synthetic;
 	const auto withL = combineChannels(settings, filterStacks, synthetic);
@@ -356,7 +356,7 @@ TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 	settings.enabled = true;
 	settings.useLuminance = true;
 	settings.matrix = { { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
-	const auto blob = [](int x, int y) { return 500.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
+	const auto blob = [](int x, int y) { return 120.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
 	std::vector<FilterStack> filterStacks{
 		{ "R", makeGreyImage("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 4.0); }) },
 		{ "G", makeGreyImage("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(y, x, 4.0); }) },
@@ -382,12 +382,92 @@ TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 	}
 	const double sky = skyLevel(plane);
 	CHECK(sky > 0.0);
-	CHECK(plane[20 * 41 + 20] - sky == Catch::Approx(500.0).epsilon(0.05));
+	CHECK(plane[20 * 41 + 20] - sky == Catch::Approx(120.0).epsilon(0.05));
 	CHECK(std::ranges::min(plane) >= 0.0f);
 	// Equal colours stay equal
 	const auto peak = pixel(*result, 20, 20);
 	CHECK(peak[0] == Catch::Approx(peak[1]).epsilon(0.05));
 	CHECK(peak[1] == Catch::Approx(peak[2]).epsilon(0.05));
+}
+
+// A picture that is over full scale can't be saved as a valid FITS file (its DATAMAX is 1.0).  Both
+// ways of getting there are tested: a multiplier of more than 1, and a luminance much
+// brighter than the colour.  The star must be brought down to full scale with its colour kept.
+// The synthetic luminance, which is saved as well, has only one channel so is just limited.
+TEST_CASE("Combined pixels are kept within full scale", "[Channel]")
+{
+	constexpr double fullScale = 65535.0 / 256.0;
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	settings.matrix = { { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
+
+	// No noise, so there is no pedestal, and the sky is removed: a star is just its own colour
+	const auto star = [](const int x, const int y) { return x == 10 && y == 10; };
+	const auto faint = [](const int x, const int y) { return x == 5 && y == 5; };
+	const auto image = [&](const QString& name, const double bright, const double dim)
+	{
+		return makeGreyImage(name, 21, 21, [=](int x, int y) { return 10.0 + (star(x, y) ? bright : faint(x, y) ? dim : 0.0); });
+	};
+	std::vector<FilterStack> filterStacks{
+		{ "R", image("R", 240.0, 40.0) }, { "G", image("G", 120.0, 20.0) }, { "B", image("B", 60.0, 10.0) }
+	};
+	std::shared_ptr<CMemoryBitmap> synthetic;
+
+	SECTION("multiplier")
+	{
+		settings.useLuminance = false;
+		settings.matrix[0].red = 1.5;		// The red of the star would be 360
+		const auto result = combineChannels(settings, filterStacks, synthetic);
+		REQUIRE(result);
+		const auto peak = pixel(*result, 10, 10);
+		CHECK(peak[0] == Catch::Approx(fullScale).margin(0.01));
+		CHECK(peak[1] == Catch::Approx(fullScale / 3.0).margin(0.01));
+		CHECK(peak[2] == Catch::Approx(fullScale / 6.0).margin(0.01));
+		// One that fits isn't changed
+		const auto dim = pixel(*result, 5, 5);
+		CHECK(dim[0] == Catch::Approx(60.0).margin(0.01));
+		CHECK(dim[1] == Catch::Approx(20.0).margin(0.01));
+	}
+
+	SECTION("luminance")
+	{
+		settings.useLuminance = true;
+		// The faint star is as bright in L as the bright one is, so the fit makes it much brighter
+		// than its colour.  The third, white, star keeps the slope of the fit up.
+		const auto white = [](const int x, const int y) { return x == 15 && y == 15; };
+		const auto add = [&](const QString& name, const double bright, const double dim)
+		{
+			return makeGreyImage(name, 21, 21, [=](int x, int y) { return 10.0 + (star(x, y) ? bright : faint(x, y) ? dim : white(x, y) ? 240.0 : 0.0); });
+		};
+		filterStacks = { { "R", add("R", 240.0, 240.0) }, { "G", add("G", 120.0, 24.0) }, { "B", add("B", 60.0, 24.0) }, { "L", add("L", 240.0, 240.0) } };
+		const auto result = combineChannels(settings, filterStacks, synthetic);
+		REQUIRE(result);
+		for (int y = 0; y < 21; ++y)
+			for (int x = 0; x < 21; ++x)
+				CHECK(std::ranges::max(pixel(*result, x, y)) <= fullScale + 0.01);
+		// Over full scale before it was limited, and the colour is still 10 : 1 : 1
+		const auto peak = pixel(*result, 5, 5);
+		CHECK(peak[0] == Catch::Approx(fullScale).margin(0.01));
+		CHECK(peak[0] / peak[1] == Catch::Approx(10.0).epsilon(0.01));
+		CHECK(peak[1] == Catch::Approx(peak[2]).margin(0.01));
+	}
+
+	SECTION("synthetic luminance")
+	{
+		settings.useLuminance = true;
+		// The noise is needed, as a stack without any is taken to be empty.  The 3 sigma that is
+		// added to the sky is what takes the star over full scale.
+		const auto noisy = [&](const QString& name, const int shift)
+		{
+			return makeGreyImage(name, 21, 21, [=](int x, int y) { return 10.0 + (star(x, y) ? 255.0 : noise(x + shift, y, 4.0)); });
+		};
+		filterStacks = { { "R", noisy("R", 0) }, { "G", noisy("G", 1) }, { "B", noisy("B", 2) } };
+		REQUIRE(combineChannels(settings, filterStacks, synthetic));
+		REQUIRE(synthetic);
+		double peak = 0.0;
+		synthetic->GetPixel(10, 10, peak);
+		CHECK(peak == Catch::Approx(fullScale).margin(0.01));
+	}
 }
 
 // Super pixel data of known colours (R 3000, G 1500 and 900, B 600) gives (R + G + B) / 3, with G the mean

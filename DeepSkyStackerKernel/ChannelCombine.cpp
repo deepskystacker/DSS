@@ -16,6 +16,10 @@ namespace DSS
 		// is fine as pixels beside each other aren't correlated in the sky.
 		constexpr size_t MaxSamples = 1'048'576u;
 
+		// The brightest value a picture can have (65535 in 16 bits), in the units of GetPixel()
+		// and SetPixel().  It is what is saved as 1.0 (DATAMAX) in a floating point FITS file.
+		constexpr double FullScale = 65535.0 / 256.0;
+
 		// Every step'th pixel, so there are at most about MaxSamples (a copy, as
 		// the median then reorders it)
 		std::vector<float> sample(std::span<const float> plane)
@@ -354,7 +358,7 @@ namespace DSS
 			bitmap->Init(width, height);
 			for (int y = 0; y < height; ++y)
 				for (int x = 0; x < width; ++x)
-					bitmap->SetPixel(x, y, luminance[static_cast<size_t>(y) * width + x] + luminancePedestal);
+					bitmap->SetPixel(x, y, std::min(luminance[static_cast<size_t>(y) * width + x] + luminancePedestal, FullScale));
 			builtLuminance = bitmap;
 		}
 		syntheticSources.clear();
@@ -411,7 +415,10 @@ namespace DSS
 			}
 		}
 
-		// Float, so nothing is clipped or rounded until the user saves the picture
+		// The luminance, or multipliers that add up to more than 1, can take a bright star over
+		// full scale.  A float bitmap would hold that, but not a valid file: the FITS writer says
+		// the maximum is 1.0, so we'd refuse to read our own picture.  All three channels are
+		// scaled down by the same amount, as cutting off just the brightest changes the colour.
 		auto result = std::make_shared<C96BitFloatColorBitmap>();
 		result->Init(width, height);
 		for (int y = 0; y < height; ++y)
@@ -419,7 +426,12 @@ namespace DSS
 			for (int x = 0; x < width; ++x)
 			{
 				const size_t i = static_cast<size_t>(y) * width + x;
-				result->SetPixel(x, y, colour[0][i] + pedestal, colour[1][i] + pedestal, colour[2][i] + pedestal);
+				const double red = colour[0][i] + pedestal;
+				const double green = colour[1][i] + pedestal;
+				const double blue = colour[2][i] + pedestal;
+				const double brightest = std::max({ red, green, blue });
+				const double scale = brightest > FullScale ? FullScale / brightest : 1.0;
+				result->SetPixel(x, y, scale * red, scale * green, scale * blue);
 			}
 		}
 
