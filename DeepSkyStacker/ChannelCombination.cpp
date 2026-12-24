@@ -313,7 +313,10 @@ namespace DSS
 		// easier to put right.
 		if (settings.enabled)
 			for (const QString& name : settings.luminanceFiltersInMatrix())
-				return tr("The filter \"%1\" is a luminance filter and is also in the output channel table.\n"
+				return name.isEmpty()
+					? tr("A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.\n"
+						"Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.")
+					: tr("The filter \"%1\" is a luminance filter and is also in the output channel table.\n"
 					"Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.").arg(name);
 		return {};
 	}

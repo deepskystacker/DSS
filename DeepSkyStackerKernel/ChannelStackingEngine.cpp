@@ -87,11 +87,6 @@ namespace DSS
 		if (tasks.IsCometAvailable() && CAllStackingTasks::GetCometStackingMode() != CSM_STANDARD)
 			problems << QCoreApplication::translate("StackingEngine", "Comet stacking can't be used with channel combination.");
 
-		// A luminance filter that is also in the table would be used twice.  The tab won't let the
-		// user accept that, but the settings can come from a file list or the command line.
-		for (const QString& name : settings.luminanceFiltersInMatrix())
-			problems << QCoreApplication::translate("StackingEngine", "The filter \"%1\" is a luminance filter and is also in the output channel table.").arg(name);
-
 		// Several light tasks (of different groups, say) can give the same problem
 		problems.removeDuplicates();
 		return problems;

@@ -144,7 +144,8 @@ namespace DSS
 		// The luminance filters that are also rows of the matrix with a
 		// non-zero multiplier: their frames would be used twice, as luminance
 		// and as colour, so the user has to remove them from the matrix.  A row
-		// with all multipliers zero is allowed.
+		// with all multipliers zero is allowed.  An empty name in the result is a
+		// row with no name, as frames with no filter name are luminance too.
 		QStringList luminanceFiltersInMatrix() const;
 
 		// The matrix as a single line of JSON, for the Workspace, whose values

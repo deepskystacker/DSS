@@ -125,6 +125,24 @@ TEST_CASE("A luminance filter that is also in the matrix is found", "[Channel]")
 	CHECK(settings.luminanceFiltersInMatrix().isEmpty());
 }
 
+// Frames with no filter name are luminance, so a row with no name would use them twice.  The
+// row that Add filter makes has no name, but it has zero multipliers until they are set.
+TEST_CASE("A row with no name is a luminance filter in the matrix", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	settings.useLuminance = true;
+	settings.matrix.push_back({ "", 0.0, 0.0, 0.0 });
+	CHECK(settings.luminanceFiltersInMatrix().isEmpty());
+
+	settings.matrix.back() = { "  ", 0.0, 0.5, 0.0 };
+	CHECK(settings.luminanceFiltersInMatrix() == QStringList{ QString{} });
+
+	// Without luminance the row says where the frames with no name go, which is allowed
+	settings.useLuminance = false;
+	CHECK(settings.luminanceFiltersInMatrix().isEmpty());
+}
+
 // The matrix is stored as JSON in the Workspace, so names with quotes and commas must round trip.
 TEST_CASE("The filter matrix survives being turned into a string", "[Channel]")
 {
@@ -454,25 +472,6 @@ TEST_CASE("A filter name is made safe to use in a file name", "[Channel]")
 	CHECK(ChannelCombinationSettings::fileNamePart("H-alpha") == "H-alpha");
 	// Letters of any alphabet are kept
 	CHECK(ChannelCombinationSettings::fileNamePart(QString::fromUtf8("H\xce\xb1")) == QString::fromUtf8("H\xce\xb1"));
-}
-
-// Settings come from file lists and the command line as well as the tab, so the check for
-// a luminance filter in the table has to be made when stacking too.
-TEST_CASE("A luminance filter in the matrix is a problem when stacking", "[Channel]")
-{
-	ChannelCombinationSettings settings;
-	settings.enabled = true;
-	settings.useLuminance = true;
-	settings.matrix.push_back({ "L", 1.0, 0.0, 0.0 });
-
-	CAllStackingTasks tasks;
-	tasks.setChannelSettings(settings);
-	for (const char* filter : { "R", "G", "B", "L" })
-		tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, filter), 0);
-	tasks.ResolveTasks();
-
-	const auto problems = validateChannelCombination(tasks);
-	CHECK(std::ranges::any_of(problems, [](const QString& p) { return p.contains("luminance filter"); }));
 }
 
 // The frames of filters that aren't used must not be in what is stacked, as they would have

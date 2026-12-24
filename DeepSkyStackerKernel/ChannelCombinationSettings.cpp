@@ -148,6 +148,11 @@ namespace DSS
 			if (const auto* const mapping = mappingFor(name); !name.simplified().isEmpty() && mapping != nullptr
 				&& (mapping->red != 0.0 || mapping->green != 0.0 || mapping->blue != 0.0))
 				result << name.simplified();
+		// A row that has no name matches the frames that have none, and they are luminance
+		// whatever the luminance filters are called (see isLuminance)
+		if (const auto* const mapping = mappingFor(QString{}); mapping != nullptr
+			&& (mapping->red != 0.0 || mapping->green != 0.0 || mapping->blue != 0.0))
+			result << QString{};
 		return result;
 	}
 
