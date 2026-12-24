@@ -11,7 +11,7 @@ namespace DSS
 	namespace
 	{
 		// Statistics (medians and fits) are estimated from about this many
-		// pixels: 2^20 is plenty for a robust median, and a full size master
+		// pixels: 2^20 is plenty for a robust median, and a full size stack
 		// can have 100 million.  The pixels are taken at an even spacing, which
 		// is fine as pixels beside each other aren't correlated in the sky.
 		constexpr size_t MaxSamples = 1'048'576u;
@@ -56,7 +56,7 @@ namespace DSS
 		}
 
 		// The pixel values as floats in rows of Width(), for the grey bitmaps
-		// of the masters.  Values are in the range of the bitmap's GetPixel
+		// of the stacks.  Values are in the range of the bitmap's GetPixel
 		// (so for a 16 bit bitmap 0..256).
 		std::vector<float> readPlane(const CMemoryBitmap& bitmap)
 		{
@@ -267,61 +267,61 @@ namespace DSS
 		return result;
 	}
 
-	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
+	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,
 		bool& usedSyntheticLuminance, QPromise<void>*)
 	{
-		// The first master sets the size of the result (all must be the same, as
+		// The first stack sets the size of the result (all must be the same, as
 		// they were stacked onto the one reference frame)
 		usedSyntheticLuminance = false;
-		if (masters.empty() || !masters.front().bitmap)
+		if (filterStacks.empty() || !filterStacks.front().bitmap)
 			return {};
 
-		const int width = masters.front().bitmap->Width();
-		const int height = masters.front().bitmap->Height();
+		const int width = filterStacks.front().bitmap->Width();
+		const int height = filterStacks.front().bitmap->Height();
 		const size_t count = static_cast<size_t>(width) * height;
 
 		const bool wantLuminance = settings.useLuminance;
-		const bool haveLuminance = std::ranges::any_of(masters, [&](const ChannelMaster& m) { return settings.isLuminance(m.filter); });
+		const bool haveLuminance = std::ranges::any_of(filterStacks, [&](const FilterStack& s) { return settings.isLuminance(s.filter); });
 		const bool needSynthetic = wantLuminance && !haveLuminance;
 
-		// Luminance is only available if one of the masters is of a luminance filter
+		// Luminance is only available if one of the stacks is of a luminance filter
 		std::array<std::vector<float>, 3> colour;
 		for (auto& plane : colour)
 			plane.assign(count, 0.0f);
 		std::vector<float> luminance;
-		int luminanceMasters = 0;
+		int luminanceStacks = 0;
 		std::vector<std::vector<float>> syntheticSources;
 
-		for (const auto& master : masters)
+		for (const auto& filterStack : filterStacks)
 		{
-			if (!master.bitmap || master.bitmap->Width() != width || master.bitmap->Height() != height)
+			if (!filterStack.bitmap || filterStack.bitmap->Width() != width || filterStack.bitmap->Height() != height)
 			{
-				ZTRACE_RUNTIME("Master for filter %s has the wrong size, ignored", master.filter.toUtf8().constData());
+				ZTRACE_RUNTIME("Stack for filter %s has the wrong size, ignored", filterStack.filter.toUtf8().constData());
 				continue;
 			}
 
-			// Take the sky out of every master first.  The sky is different for each
+			// Take the sky out of every stack first.  The sky is different for each
 			// filter, and a weighted sum of the skies would give a coloured background.
 			// A common pedestal is added back at the end.
-			auto plane = readPlane(*master.bitmap);
+			auto plane = readPlane(*filterStack.bitmap);
 			const double sky = skyLevel(plane);
 			for (float& value : plane)
 				value -= static_cast<float>(sky);
 
-			if (wantLuminance && settings.isLuminance(master.filter))
+			if (wantLuminance && settings.isLuminance(filterStack.filter))
 			{
-				// Several luminance filters contribute equally, as each is a master of its own
+				// Several luminance filters contribute equally, as each is a stack of its own
 				if (luminance.empty())
 					luminance.assign(count, 0.0f);
 				for (size_t i = 0; i < count; ++i)
 					luminance[i] += plane[i];
-				++luminanceMasters;
+				++luminanceStacks;
 			}
 
 			// A plain weighted sum, not divided by the total weight, so a multiplier of
 			// 1.5 for SII really does give 1.5 times as much red.  Luminance filters have
 			// no mapping (it is an error for them to have one), so aren't added in here.
-			if (const auto* const mapping = settings.mappingFor(master.filter); mapping != nullptr)
+			if (const auto* const mapping = settings.mappingFor(filterStack.filter); mapping != nullptr)
 			{
 				const std::array<double, 3> multipliers{ mapping->red, mapping->green, mapping->blue };
 				for (size_t c = 0; c < 3; ++c)
@@ -339,9 +339,9 @@ namespace DSS
 		}
 
 		// The luminance filters are averaged, whatever the number of frames in each
-		if (luminanceMasters > 1)
+		if (luminanceStacks > 1)
 			for (float& value : luminance)
-				value /= static_cast<float>(luminanceMasters);
+				value /= static_cast<float>(luminanceStacks);
 
 		if (needSynthetic && !syntheticSources.empty())
 		{
@@ -414,8 +414,8 @@ namespace DSS
 			}
 		}
 
-		// The properties of the picture are those of the first master
-		const auto& first = *masters.front().bitmap;
+		// The properties of the picture are those of the first stack
+		const auto& first = *filterStacks.front().bitmap;
 		result->SetISOSpeed(first.GetISOSpeed());
 		result->SetGain(first.GetGain());
 		result->m_ExtraInfo = first.m_ExtraInfo;

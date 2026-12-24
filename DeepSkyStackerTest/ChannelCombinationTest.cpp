@@ -11,7 +11,7 @@
 
 // Tests of channel combination (RGB and LRGB):
 //   - the settings: filter name matching, the matrix and its storage;
-//   - the image maths: resampling, sky statistics and combining masters,
+//   - the image maths: resampling, sky statistics and combining stacks,
 //     with small synthetic images whose right answers are known;
 //   - the matching of calibration frames to the filters of the lights.
 // Nothing here reads a file or needs the GUI.  The end to end stacking of real
@@ -21,8 +21,8 @@ using namespace DSS;
 
 namespace
 {
-	// A grey master with the given filter, whose pixels come from value(x, y)
-	std::shared_ptr<CMemoryBitmap> makeMaster(const QString& filter, const int width, const int height, const std::function<double(int, int)>& value)
+	// A grey image with the given filter, whose pixels come from value(x, y)
+	std::shared_ptr<CMemoryBitmap> makeGreyImage(const QString& filter, const int width, const int height, const std::function<double(int, int)>& value)
 	{
 		auto bitmap = std::make_shared<C32BitFloatGrayBitmap>();
 		bitmap->Init(width, height);
@@ -57,7 +57,7 @@ namespace
 		return frame;
 	}
 
-	// The colour of a pixel of a result, in the range of the masters
+	// The colour of a pixel of a result, in the range of the images combined
 	std::array<float, 3> pixel(const CMemoryBitmap& bitmap, const int x, const int y)
 	{
 		double r = 0, g = 0, b = 0;
@@ -217,7 +217,7 @@ TEST_CASE("Sky level and noise are robust to stars", "[Channel]")
 
 // Two copies of one signal, one half as bright and ten times as noisy: the result is at the level of
 // the first, and no noisier than it, which a plain average would be.
-TEST_CASE("Synthetic luminance favours the cleaner master", "[Channel]")
+TEST_CASE("Synthetic luminance favours the cleaner stack", "[Channel]")
 {
 	constexpr int w = 200, h = 200;
 	std::vector<float> clean(static_cast<size_t>(w) * h), dirty(clean.size());
@@ -241,7 +241,7 @@ TEST_CASE("Synthetic luminance favours the cleaner master", "[Channel]")
 	CHECK(resultNoise <= cleanNoise * 1.05);
 }
 
-// Each output is the sum of multiplier x master, whatever the sky of each master was, with the
+// Each output is the sum of multiplier x stack, whatever the sky of each stack was, with the
 // blue made of two filters with different multipliers (1 and 2).
 TEST_CASE("RGB combination is a weighted sum with the sky removed", "[Channel]")
 {
@@ -252,14 +252,14 @@ TEST_CASE("RGB combination is a weighted sum with the sky removed", "[Channel]")
 
 	// A star of 100 on a sky of 50 in the red, 200 on 80 in the green, and the blue from two filters
 	const auto star = [](const int x, const int y) { return x == 10 && y == 10; };
-	std::vector<ChannelMaster> masters{
-		{ "R", makeMaster("R", 21, 21, [&](int x, int y) { return star(x, y) ? 150.0 : 50.0; }) },
-		{ "G", makeMaster("G", 21, 21, [&](int x, int y) { return star(x, y) ? 280.0 : 80.0; }) },
-		{ "B", makeMaster("B", 21, 21, [&](int x, int y) { return star(x, y) ? 130.0 : 30.0; }) },
-		{ "B2", makeMaster("B2", 21, 21, [&](int x, int y) { return star(x, y) ? 40.0 : 20.0; }) },
+	std::vector<FilterStack> filterStacks{
+		{ "R", makeGreyImage("R", 21, 21, [&](int x, int y) { return star(x, y) ? 150.0 : 50.0; }) },
+		{ "G", makeGreyImage("G", 21, 21, [&](int x, int y) { return star(x, y) ? 280.0 : 80.0; }) },
+		{ "B", makeGreyImage("B", 21, 21, [&](int x, int y) { return star(x, y) ? 130.0 : 30.0; }) },
+		{ "B2", makeGreyImage("B2", 21, 21, [&](int x, int y) { return star(x, y) ? 40.0 : 20.0; }) },
 	};
 	bool synthetic = true;
-	const auto result = combineChannels(settings, masters, synthetic);
+	const auto result = combineChannels(settings, filterStacks, synthetic);
 	REQUIRE(result);
 	CHECK_FALSE(synthetic);
 	CHECK(result->Width() == 21);
@@ -286,18 +286,18 @@ TEST_CASE("Luminance with a blend of zero leaves the colour as it was", "[Channe
 	settings.matrix = { { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
 
 	const auto blob = [](int x, int y) { return 500.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
-	std::vector<ChannelMaster> masters{
-		{ "R", makeMaster("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 1.0); }) },
-		{ "G", makeMaster("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 2.0 + noise(y, x, 1.0); }) },
-		{ "B", makeMaster("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 4.0 + noise(x + 1, y, 1.0); }) },
-		{ "L", makeMaster("L", 41, 41, [&](int x, int y) { return 1000.0 + 2.0 * blob(x, y); }) },
+	std::vector<FilterStack> filterStacks{
+		{ "R", makeGreyImage("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 1.0); }) },
+		{ "G", makeGreyImage("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 2.0 + noise(y, x, 1.0); }) },
+		{ "B", makeGreyImage("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 4.0 + noise(x + 1, y, 1.0); }) },
+		{ "L", makeGreyImage("L", 41, 41, [&](int x, int y) { return 1000.0 + 2.0 * blob(x, y); }) },
 	};
 	bool synthetic = true;
-	const auto withL = combineChannels(settings, masters, synthetic);
+	const auto withL = combineChannels(settings, filterStacks, synthetic);
 	CHECK_FALSE(synthetic);
 
 	settings.useLuminance = false;
-	const auto without = combineChannels(settings, masters, synthetic);
+	const auto without = combineChannels(settings, filterStacks, synthetic);
 	REQUIRE(withL);
 	REQUIRE(without);
 	for (const auto [x, y] : { std::pair{ 20, 20 }, std::pair{ 25, 18 }, std::pair{ 3, 3 } })
@@ -317,13 +317,13 @@ TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 	settings.useLuminance = true;
 	settings.matrix = { { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
 	const auto blob = [](int x, int y) { return 500.0 * std::exp(-((x - 20) * (x - 20) + (y - 20) * (y - 20)) / 40.0); };
-	std::vector<ChannelMaster> masters{
-		{ "R", makeMaster("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 4.0); }) },
-		{ "G", makeMaster("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(y, x, 4.0); }) },
-		{ "B", makeMaster("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x + 1, y, 4.0); }) },
+	std::vector<FilterStack> filterStacks{
+		{ "R", makeGreyImage("R", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x, y, 4.0); }) },
+		{ "G", makeGreyImage("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(y, x, 4.0); }) },
+		{ "B", makeGreyImage("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x + 1, y, 4.0); }) },
 	};
 	bool synthetic = false;
-	const auto result = combineChannels(settings, masters, synthetic);
+	const auto result = combineChannels(settings, filterStacks, synthetic);
 	REQUIRE(result);
 	CHECK(synthetic);
 	// Equal colours stay equal
@@ -366,7 +366,7 @@ TEST_CASE("A Bayer frame becomes grey as the mean of its colours", "[Channel]")
 // keeps its filter name, which is how the stacks are told apart.
 TEST_CASE("A binned frame is resampled to the size of the reference", "[Channel]")
 {
-	auto frame = makeMaster("R", 10, 10, [](int, int) { return 1.0; });
+	auto frame = makeGreyImage("R", 10, 10, [](int, int) { return 1.0; });
 	const auto grey = makeStackingGrey(frame, 20, 20, nullptr);
 	REQUIRE(grey);
 	CHECK(grey->Width() == 20);
@@ -525,7 +525,7 @@ TEST_CASE("The filter of a master is kept in a TIFF", "[Channel]")
 
 	for (const QString& filter : { QStringLiteral("Ha 7nm"), QString{} })
 	{
-		auto master = makeMaster(filter, 16, 16, [](int x, int y) { return 0.5 + 0.001 * (x + y); });
+		auto master = makeGreyImage(filter, 16, 16, [](int x, int y) { return 0.5 + 0.001 * (x + y); });
 		REQUIRE(WriteTIFF(path, master.get(), nullptr, TF_32BITGRAYFLOAT, TC_NONE));
 
 		BitmapInfo info;

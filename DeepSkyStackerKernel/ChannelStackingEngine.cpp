@@ -137,8 +137,8 @@ namespace DSS
 //   2. pick the reference frame,
 //   3. build the calibration masters once (they are shared by all the filters),
 //   4. work out the size of the result from all the frames,
-//   5. stack each filter into a master the size of the result, and save it,
-//   6. combine the masters (ChannelCombine.cpp).
+//   5. stack each filter, at the size of the result, and save its stack,
+//   6. combine the stacks (ChannelCombine.cpp).
 //
 // The stacks are made by CStackingEngine objects of their own, in "channel mode"
 // (frames become grey and are resampled to the scale of the reference), so that
@@ -303,11 +303,11 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// They have the same format as the result, not just to match it: if the user wants a number
 	// added to the name rather than a file replaced, the number is found by looking for a result
 	// with that extension, so with another one the stacks of the last run would be replaced.
-	fs::path masterBase;
+	fs::path stackBase;
 	const bool saveAsTIFF = m_IntermediateFileFormat == IFF_TIFF;
-	const bool saveMasters = GetDefaultOutputFileName(masterBase, m_fileList, saveAsTIFF);
+	const bool saveStacks = GetDefaultOutputFileName(stackBase, m_fileList, saveAsTIFF);
 
-	std::vector<DSS::ChannelMaster> masters;
+	std::vector<DSS::FilterStack> filterStacks;
 	bool ok = true;
 	bool first = true;
 	// The names used so far for the saved stacks of the filters, so that no two are the same
@@ -333,14 +333,14 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		engine.SetKeptPercentage(m_fKeptPercentage);
 		engine.SetFixedRectangle(rect);
 
-		std::shared_ptr<CMemoryBitmap> master;
+		std::shared_ptr<CMemoryBitmap> filterStack;
 		ZTRACE_RUNTIME("Channel combination: stacking filter '%s'", filter.toUtf8().constData());
-		if (!engine.StackLightFrames(filterTasks, pProgress, master) || !master)
+		if (!engine.StackLightFrames(filterTasks, pProgress, filterStack) || !filterStack)
 		{
 			ok = false;
 			break;
 		}
-		master->setFilterName(filter);
+		filterStack->setFilterName(filter);
 
 		// What the combined image reports comes from the stacks of all the filters.  The
 		// ISO and gain are only reported if they were the same for all of them.
@@ -380,26 +380,26 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		// like "Ha 7nm" or "O/III".  That can make two filters ("Ha 7nm" and "Ha_7nm") one name, and
 		// an unfiltered frame has no name at all, so the names are made different, as the second
 		// stack would overwrite the first (they are compared ignoring case, as Windows does).
-		if (saveMasters && !masterBase.empty())
+		if (saveStacks && !stackBase.empty())
 		{
 			const QString base = filter.simplified().isEmpty() ? QStringLiteral("NoFilter") : DSS::ChannelCombinationSettings::fileNamePart(filter);
 			QString name = base;
 			for (int n = 2; std::ranges::any_of(savedNames, [&](const QString& used) { return 0 == used.compare(name, Qt::CaseInsensitive); }); ++n)
 				name = QString("%1_%2").arg(base).arg(n);
 			savedNames.push_back(name);
-			fs::path file = masterBase;
-			file.replace_filename(masterBase.stem().native() + fs::path{ QString("_%1").arg(name).toStdU16String() }.native() + masterBase.extension().native());
+			fs::path file = stackBase;
+			file.replace_filename(stackBase.stem().native() + fs::path{ QString("_%1").arg(name).toStdU16String() }.native() + stackBase.extension().native());
 			if (saveAsTIFF)
-				WriteTIFF(file, master.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+				WriteTIFF(file, filterStack.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
 			else
 			{
 				// Written like the result, because WriteFITS() would copy the position keywords (WCS)
 				// of a light frame, which aren't right for the stack.  This solves the stack instead.
-				WriteFinalFITS(file, master.get(), subBar(pProgress), FF_32BITGRAYFLOAT);
+				WriteFinalFITS(file, filterStack.get(), subBar(pProgress), FF_32BITGRAYFLOAT);
 			}
 		}
 
-		masters.push_back({ filter, std::move(master) });
+		filterStacks.push_back({ filter, std::move(filterStack) });
 	}
 
 	if (ok)
@@ -407,7 +407,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		// So that the description of the result lists all the frames of all the filters
 		bitmapsToStack = std::move(allFrames);
 		bool synthetic = false;
-		auto result = DSS::combineChannels(settings, masters, synthetic, nullptr);
+		auto result = DSS::combineChannels(settings, filterStacks, synthetic, nullptr);
 		if (result)
 		{
 			result->SetExposure(m_fTotalExposure);

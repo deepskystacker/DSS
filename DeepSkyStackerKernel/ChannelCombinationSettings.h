@@ -42,9 +42,9 @@ namespace DSS
 {
 	//
 	// One row of the filter matrix: the multipliers that say how much of the
-	// master stacked from this filter goes into each of the output channels.
+	// stack of this filter goes into each of the output channels.
 	//
-	// The output channels are plain weighted sums of the masters, so with
+	// The output channels are plain weighted sums of the stacks, so with
 	// {"Ha", 1, 0, 0} and {"R", 1, 0, 0} the red channel is Ha + R, not their
 	// average.  A multiplier of zero means "this filter doesn't contribute to
 	// that channel"; a row with all three zero is allowed and is ignored (it
@@ -69,10 +69,10 @@ namespace DSS
 	// settings, and are seen by the command line program, which has no GUI to
 	// set them from.  Use load() to read them and save() to write them back.
 	//
-	// RGB: every master that has a non-zero multiplier is stacked and added
+	// RGB: every filter that has a non-zero multiplier is stacked and added
 	// into the output channels it maps to.
-	// LRGB: the same, then the luminance (the master of the luminance filters,
-	// or one made from the colour masters if there are none) replaces the
+	// LRGB: the same, then the luminance (the stack of the luminance filters,
+	// or one made from the colour stacks if there are none) replaces the
 	// brightness of the RGB image, to the extent given by luminanceBlend.
 	//
 	struct ChannelCombinationSettings

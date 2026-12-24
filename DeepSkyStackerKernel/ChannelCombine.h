@@ -42,9 +42,10 @@ class CMemoryBitmap;
 namespace DSS
 {
 	// The stacked, grey image of all the frames taken through one filter.
-	// All the masters that are combined must be the same size and already
+	// All the stacks that are combined must be the same size and already
 	// aligned with each other, as they are stacked onto one reference frame.
-	struct ChannelMaster
+	// (Not called a master, as that is what the calibration files are called.)
+	struct FilterStack
 	{
 		QString filter;		// As in the frames, matched with ChannelCombinationSettings
 		std::shared_ptr<CMemoryBitmap> bitmap;
@@ -80,28 +81,28 @@ namespace DSS
 	double skyNoise(std::span<const float> plane, double level);
 
 	//
-	// Luminance made from the (sky subtracted) masters when there are no luminance frames.
-	// Each master is scaled to the signal level of the first, then weighted by 1 / noise^2
+	// Luminance made from the (sky subtracted) stacks when there are no luminance frames.
+	// Each stack is scaled to the signal level of the first, then weighted by 1 / noise^2
 	// so that the result has the best signal to noise ratio.  (An unweighted average
-	// would let a noisy narrowband master spoil the result.)  The planes must be
+	// would let a noisy narrowband stack spoil the result.)  The planes must be
 	// the same size, any that aren't are ignored.
 	//
 	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes);
 
 	//
-	// Combines the masters as the settings say.  The result is a colour bitmap.
-	// usedSyntheticLuminance is set if there were no luminance masters, but luminance
+	// Combines the stacks as the settings say.  The result is a colour bitmap.
+	// usedSyntheticLuminance is set if there were no luminance stacks, but luminance
 	// was wanted.  Returns an empty pointer if there is nothing to combine.
 	//
 	// The steps are:
-	//   1. subtract the sky level from every master,
-	//   2. add each master into the output channels it maps to (a weighted sum),
+	//   1. subtract the sky level from every stack,
+	//   2. add each stack into the output channels it maps to (a weighted sum),
 	//   3. with luminance, scale the colour so that its brightness follows the
 	//      luminance (see the .cpp file),
 	//   4. add the same pedestal to all channels, so that noise in the background
 	//      isn't cut off at zero.
-	// Masters that aren't the size of the first are ignored.
+	// Stacks that aren't the size of the first are ignored.
 	//
-	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<ChannelMaster>& masters,
+	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,
 		bool& usedSyntheticLuminance, QPromise<void>* progress = nullptr);
 }
