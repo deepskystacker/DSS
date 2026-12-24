@@ -198,7 +198,10 @@ namespace DSS
 				QString outputFile;
 				const Result result = processList(file.toStdString(), outputFile);
 				canceled = result == Result::Canceled;
-				item->setCheckState(Qt::Unchecked);
+				// A cancelled list stays checked, like those after it, so that pressing OK
+				// again carries on from there
+				if (!canceled)
+					item->setCheckState(Qt::Unchecked);
 				++processedListCount;
 
 				// The other lists are still processed if one fails, as the user may have left the
