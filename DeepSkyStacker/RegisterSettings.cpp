@@ -45,7 +45,6 @@
 #include "RecommendedSettings.h"
 #include "StackSettings.h"
 #include "RegisterEngine.h"
-#include "PlateSolveData.h"
 #include "PlateSolveDownloadDlg.h"
 
 extern bool		g_bShowRefStars;
@@ -276,7 +275,7 @@ namespace DSS
 
 		// If the files can't be had turn plate solving back off, which calls
 		// this slot again
-		if (plateSolve && !plateSolveDataAvailable())
+		if (plateSolve && !PlateSolveDownloadDlg::ensureDataAvailable(this))
 		{
 			ui->plateSolve->setChecked(false);
 			return;
@@ -296,22 +295,9 @@ namespace DSS
 		updateDetectionControls();
 	}
 
-	//
-	// Plate solving needs the index files.  If they aren't present offer to
-	// download them.  Returns false if they are still not available.
-	//
-	bool RegisterSettings::plateSolveDataAvailable()
-	{
-		if (PlateSolveData::isInstalled(PlateSolveData::directory()))
-			return true;
-
-		PlateSolveDownloadDlg dlg{ this };
-		return dlg.exec() == QDialog::Accepted;
-	}
-
 	void RegisterSettings::checkPlateSolveData()
 	{
-		if (ui->plateSolve->isChecked() && !plateSolveDataAvailable())
+		if (ui->plateSolve->isChecked() && !PlateSolveDownloadDlg::ensureDataAvailable(this))
 			ui->plateSolve->setChecked(false);
 	}
 
@@ -434,6 +420,17 @@ namespace DSS
 
 		if (dlg.exec() && pStackingTasks)
 			pStackingTasks->UpdateTasksMethods();
+
+		//
+		// Enabling channel combination in that dialog turns on plate solving, so
+		// show it here.  The signal is blocked as nothing is to be changed: the slot
+		// would turn "use WCS" back on if the user has just turned it off.
+		//
+		{
+			const QSignalBlocker blocker{ ui->plateSolve };
+			ui->plateSolve->setChecked(workspace->value("Register/PlateSolve", false).toBool());
+		}
+		updateDetectionControls();
 	}
 
 	void RegisterSettings::accept()

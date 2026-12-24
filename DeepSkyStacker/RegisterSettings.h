@@ -103,7 +103,6 @@ namespace DSS
 
 		void connectSignalsToSlots();
 		void updateDetectionControls();
-		bool plateSolveDataAvailable();
 		void checkPlateSolveData();
 
 		bool					initialised;

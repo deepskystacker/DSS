@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "ChannelCombination.h"
+#include "PlateSolveDownloadDlg.h"
 #include "StackingTasks.h"
 #include "Workspace.h"
 
@@ -252,12 +253,23 @@ namespace DSS
 		// different stars) by plate solving, so rather than leaving the user to find out
 		// when stacking, turn it on.  The Workspace is the one the Register settings use.
 		plateSolveNote->clear();
+		// It needs the index files, so if the user doesn't have them, and doesn't download them
+		// when asked, channel combination can't be used.  setChecked() doesn't signal clicked().
+		if (checked && !PlateSolveDownloadDlg::ensureDataAvailable(this))
+		{
+			checked = false;
+			enableChannel->setChecked(false);
+			plateSolveNote->setText(tr("Channel combination can't be used without the files that plate solving needs."));
+		}
 		if (checked)
 		{
 			Workspace workspace;
 			if (!workspace.value("Register/PlateSolve", false).toBool())
 			{
 				workspace.setValue("Register/PlateSolve", true);
+				// As the Register settings do, align the frames using the solution.  This is for
+				// stacking without channel combination later, as that always uses it.
+				workspace.setValue("Stacking/UseWCS", true);
 				plateSolveNote->setText(tr("Plate solving has been turned on, as channel combination needs it.  "
 					"Light frames that were registered without it must be registered again."));
 			}
