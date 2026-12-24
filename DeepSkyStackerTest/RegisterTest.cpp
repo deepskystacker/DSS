@@ -551,3 +551,58 @@ TEST_CASE("Files missing from a file list are reported", "[Register][FileList]")
 		CHECK(recorder.messages[0].text.contains("/a&b.tif"));
 	}
 }
+
+TEST_CASE("There is only one reference frame for all the groups", "[Register][FileList]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	for (const char* name : { "a.tif", "b.tif", "c.tif", "d.tif", "dark.tif" })
+		REQUIRE(WriteTIFF(folder / name, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	DSS::FrameList frames;
+	// The names of all the frames that are marked, in any group
+	const auto marked = [&frames]()
+	{
+		QStringList names;
+		for (auto group = frames.groups_cbegin(); group != frames.groups_cend(); ++group)
+			for (auto it = group->pictures->cbegin(); it != group->pictures->cend(); ++it)
+				if (it->m_bUseAsStarting)
+					names.append(it->m_strFile);
+		return names;
+	};
+	const auto add = [&](const int group, const char* const name, const PICTURETYPE type)
+	{
+		frames.setGroup(group);
+		frames.beginInsertRows(1);
+		frames.addFile(folder / name, type, true);
+		frames.endInsertRows();
+	};
+
+	// As in a list saved with a reference frame in two groups: the first is the one that was used
+	add(0, "a.tif", PICTURETYPE_LIGHTFRAME);
+	add(0, "b.tif", PICTURETYPE_REFLIGHTFRAME);
+	add(1, "c.tif", PICTURETYPE_REFLIGHTFRAME);
+	add(1, "d.tif", PICTURETYPE_LIGHTFRAME);
+	add(1, "dark.tif", PICTURETYPE_DARKFRAME);
+	CHECK(marked() == QStringList{ "b.tif" });
+
+	// Choosing one in another group clears it
+	frames.setGroup(1);
+	frames.toggleReferenceFrame(1);
+	CHECK(marked() == QStringList{ "d.tif" });
+	CHECK(QFileInfo{ frames.getReferenceFrame() }.fileName() == "d.tif");
+	// and in the same group
+	frames.toggleReferenceFrame(0);
+	CHECK(marked() == QStringList{ "c.tif" });
+	frames.setGroup(0);
+	frames.toggleReferenceFrame(0);
+	CHECK(marked() == QStringList{ "a.tif" });
+	// Choosing it again leaves none
+	frames.toggleReferenceFrame(0);
+	CHECK(marked().isEmpty());
+
+	frames.clear();		// Which files are loaded is remembered outside the list
+}

@@ -131,6 +131,10 @@ namespace DSS
 
 		QString getReferenceFrame() const;
 
+		// Makes the light frame in this row of the current group the reference frame, or if it
+		// already is, leaves no reference frame.  There is only one for all the groups.
+		void toggleReferenceFrame(const int row);
+
 		// Return true if all of the checked light frames have a Quality parameter calculated/read (> 0).
 		bool isQualityAvailable() const;
 

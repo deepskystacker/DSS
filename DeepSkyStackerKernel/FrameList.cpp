@@ -200,6 +200,36 @@ namespace DSS
 		return QString();
 	}
 
+	void FrameList::toggleReferenceFrame(const int row)
+	{
+		constexpr int QualityColumn = static_cast<int>(Column::Quality);	// Where the mark is shown
+
+		ImageListModel* const current = currentTableModel();
+		if (row < 0 || row >= current->rowCount())
+			return;
+		const bool wasReference = std::next(current->begin(), row)->m_bUseAsStarting;
+
+		// The old one may be in any of the groups
+		for (auto& group : imageGroups)
+		{
+			for (int r = 0; auto& image : *group.pictures)
+			{
+				if (image.m_bUseAsStarting)
+				{
+					image.m_bUseAsStarting = false;
+					group.pictures->emitChanged(r, r, QualityColumn, QualityColumn);
+				}
+				++r;
+			}
+		}
+
+		if (auto& image = *std::next(current->begin(), row); !wasReference && image.IsLightFrame())
+		{
+			image.m_bUseAsStarting = true;
+			current->emitChanged(row, row, QualityColumn, QualityColumn);
+		}
+	}
+
 	bool FrameList::isQualityAvailable() const
 	{
 		for (const Group& group : imageGroups)
@@ -1097,6 +1127,11 @@ namespace DSS
 
 	bool FrameList::addFile(fs::path file, PICTURETYPE PictureType, bool bCheck, int)
 	{
+		// There can only be one reference frame, but a file list saved by an earlier version may
+		// have one in several groups, or a second list may be loaded.  The first is kept, as
+		// that is the one that was used for stacking.
+		if (PictureType == PICTURETYPE_REFLIGHTFRAME && !getReferenceFrame().isEmpty())
+			PictureType = PICTURETYPE_LIGHTFRAME;
 		imageGroups[index].addFile(file, PictureType, bCheck);
 		return true;
 	}

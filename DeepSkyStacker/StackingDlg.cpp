@@ -950,21 +950,7 @@ namespace DSS
 		else if (Menuitem::markAsReference == item)
 		{
 			if (rowCount == 1)
-			{
-				const int row = selectedRows.front().row();
-				const bool oldValue = imageModel->mydata[row].m_bUseAsStarting;
-				for (int r = 0; auto& image : imageModel->mydata) // Set all images to "not reference".
-				{
-					if (image.m_bUseAsStarting) // If it was set as reference before
-					{
-						image.m_bUseAsStarting = false; // Uncheck it.
-						imageModel->emitChanged(r, r, static_cast<int>(Column::Quality), static_cast<int>(Column::Quality));
-					}
-					++r;
-				}
-				imageModel->mydata[row].m_bUseAsStarting = !oldValue; // Toggle selected image.
-				imageModel->emitChanged(row, row, static_cast<int>(Column::Quality), static_cast<int>(Column::Quality));
-			}
+				frameList.toggleReferenceFrame(selectedRows.front().row());
 		}
 		else
 		{
