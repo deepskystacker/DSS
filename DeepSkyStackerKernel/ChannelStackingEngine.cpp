@@ -231,12 +231,15 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 			return fail(QCoreApplication::translate("StackingEngine", "No suitable reference frame was found for channel combination."));
 		referenceFrame = best->filePath;
 	}
-	// A reference the user chose may be a frame of a filter that isn't used (or not a checked
-	// light at all).  It would not have been checked for plate solving above, and every stack
-	// is aligned to it, so refuse rather than align on something unchecked.
-	if (std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath) == bitmapsToStack.end())
+	// A reference the user chose may be a frame of a filter that isn't used, or one that isn't
+	// checked.  It would not have been checked for plate solving above, and every stack is
+	// aligned to it, so refuse rather than align on something unchecked.
+	// AddLightFramesToList() adds such a frame to the list if it is registered, so it isn't enough
+	// to look for it there.  But it is added as disabled, and nothing else is disabled yet.
+	if (const auto chosen = std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath);
+		chosen == bitmapsToStack.end() || chosen->m_bDisabled)
 		return fail(QCoreApplication::translate("StackingEngine",
-			"The reference frame must be a light frame taken through one of the filters used by channel combination."));
+			"The reference frame must be a checked light frame, taken through one of the filters used by channel combination."));
 	ZTRACE_RUNTIME("Channel combination reference frame: %s", referenceFrame.generic_u8string().c_str());
 
 	// The reference sets the scale of the picture, so any frame with a finer scale
