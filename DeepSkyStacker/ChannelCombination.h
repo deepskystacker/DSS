@@ -50,19 +50,19 @@ namespace DSS
 
 	private:
 		// A copy of what is in the Workspace, kept up to date as the controls change
-		ChannelCombinationSettings settings_;
+		ChannelCombinationSettings settings;
 		// Referred to (not copied) by the delegate of the filter column, so this
 		// can be changed after the delegate has been made
-		QStringList knownFilters_;
-		// True while the controls are being filled in from settings_, when their
+		QStringList knownFilters;
+		// True while the controls are being filled in from settings, when their
 		// signals must not be taken as changes by the user (and saved)
-		bool loading_{ false };
+		bool loading{ false };
 
-		void fillControls();		// settings_ to the controls
+		void fillControls();		// settings to the controls
 		void updateEnabled();		// Greys out what doesn't apply to the choices made
-		void addRow(const FilterMapping& row);		// Doesn't change settings_
-		void readMatrix();			// The table to settings_.matrix
-		void store();				// Save settings_, and check them
+		void addRow(const FilterMapping& row);		// Doesn't change settings
+		void readMatrix();			// The table to settings.matrix
+		void store();				// Save settings, and check them
 		void updateProblem();		// Show or hide the message, and say if the settings are valid
 
 	private slots:

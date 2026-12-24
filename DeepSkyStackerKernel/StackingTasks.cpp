@@ -1274,7 +1274,7 @@ bool CAllStackingTasks::IsTaskCompatible(const CTaskInfo& baseTask, const CTaskI
 {
 	if (!IsTaskGroupOk(baseTask, const_cast<CTaskInfo*>(pCurrentTask), const_cast<CTaskInfo*>(pNewTask)))
 		return false;
-	if (!channel_.enabled)
+	if (!channel.enabled)
 		return true;
 
 	// Binned and unbinned frames (and mono and CFA ones) can't be calibrated by each other
@@ -1289,7 +1289,7 @@ bool CAllStackingTasks::IsTaskCompatible(const CTaskInfo& baseTask, const CTaskI
 void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::uint32_t dwGroupID)
 {
 	bool bFound = false;
-	const bool colour = channel_.enabled;
+	const bool colour = channel.enabled;
 
 	// Add this frame to an already existing task, IF (1) same picture type, (2) same file group, (3) same ISO or gain, (4) same exposure.
 	for (CTaskInfo& task : m_vTasks)

@@ -86,7 +86,7 @@ namespace DSS
 		matrix->setHorizontalHeaderLabels({
 			tr("Filter", "IDS_CHANNEL_FILTER"),
 			tr("R-Out", "IDS_CHANNEL_ROUT"), tr("G-Out", "IDS_CHANNEL_GOUT"), tr("B-Out", "IDS_CHANNEL_BOUT") });
-		matrix->setItemDelegateForColumn(FilterCol, new FilterNameDelegate{ knownFilters_, this });
+		matrix->setItemDelegateForColumn(FilterCol, new FilterNameDelegate{ knownFilters, this });
 		for (const int col : { RedCol, GreenCol, BlueCol })
 			matrix->setItemDelegateForColumn(col, new MultiplierDelegate{ this });
 
@@ -116,7 +116,7 @@ namespace DSS
 		// at 0, which setRange() moves to the lowest permitted value and signals.  That must not
 		// be taken as the user's choice and saved, as it would replace the saved settings (which
 		// haven't been loaded yet) with the defaults and the lowest coefficients.
-		loading_ = true;
+		loading = true;
 		const std::array<QDoubleSpinBox*, 3> spinBoxes{ coefficientRed, coefficientGreen, coefficientBlue };
 		for (size_t channel = 0; channel < spinBoxes.size(); ++channel)
 		{
@@ -127,14 +127,14 @@ namespace DSS
 				.arg(ChannelCombinationSettings::minimumCoefficient(channel), 0, 'f', 4)
 				.arg(ChannelCombinationSettings::maximumCoefficient(channel), 0, 'f', 4));
 		}
-		loading_ = false;
+		loading = false;
 	}
 
 	void ChannelCombination::setKnownFilters(const QStringList& filters)
 	{
-		// The delegate sees the new names, as it refers to knownFilters_
-		knownFilters_ = filters;
-		auto* const completer = new QCompleter{ knownFilters_, this };
+		// The delegate sees the new names, as it refers to knownFilters
+		knownFilters = filters;
+		auto* const completer = new QCompleter{ knownFilters, this };
 		completer->setCaseSensitivity(Qt::CaseInsensitive);
 		luminanceFilter1->setCompleter(completer);
 		luminanceFilter2->setCompleter(completer);
@@ -161,7 +161,7 @@ namespace DSS
 	{
 		// Called each time the tab is shown, not just the first, as the Workspace may have been
 		// changed (by loading a file list) since
-		settings_ = ChannelCombinationSettings::load();
+		settings = ChannelCombinationSettings::load();
 		fillControls();
 		updateProblem();
 	}
@@ -170,23 +170,23 @@ namespace DSS
 	{
 		// The table signals cellChanged() for every cell, which would read a half filled table
 		const QSignalBlocker blockMatrix{ matrix };
-		loading_ = true;
+		loading = true;
 
-		enableChannel->setChecked(settings_.enabled);
-		useLuminance->setChecked(settings_.useLuminance);
+		enableChannel->setChecked(settings.enabled);
+		useLuminance->setChecked(settings.useLuminance);
 
 		matrix->setRowCount(0);
-		for (const auto& row : settings_.matrix)
+		for (const auto& row : settings.matrix)
 			addRow(row);
 
-		luminanceFilter1->setText(settings_.luminanceFilter[0]);
-		luminanceFilter2->setText(settings_.luminanceFilter[1]);
-		luminanceBlend->setValue(static_cast<int>(std::lround(settings_.luminanceBlend * 100.0)));
-		coefficientRed->setValue(settings_.luminanceCoefficients[0]);
-		coefficientGreen->setValue(settings_.luminanceCoefficients[1]);
-		coefficientBlue->setValue(settings_.luminanceCoefficients[2]);
+		luminanceFilter1->setText(settings.luminanceFilter[0]);
+		luminanceFilter2->setText(settings.luminanceFilter[1]);
+		luminanceBlend->setValue(static_cast<int>(std::lround(settings.luminanceBlend * 100.0)));
+		coefficientRed->setValue(settings.luminanceCoefficients[0]);
+		coefficientGreen->setValue(settings.luminanceCoefficients[1]);
+		coefficientBlue->setValue(settings.luminanceCoefficients[2]);
 
-		loading_ = false;
+		loading = false;
 		updateEnabled();
 	}
 
@@ -222,16 +222,16 @@ namespace DSS
 		}
 	}
 
-	// The table is the only place the user's edits are held, so settings_.matrix is made from it
+	// The table is the only place the user's edits are held, so settings.matrix is made from it
 	void ChannelCombination::readMatrix()
 	{
-		settings_.matrix.clear();
+		settings.matrix.clear();
 		for (int r = 0; r < matrix->rowCount(); ++r)
 		{
 			// A cell may not have been created yet if a row is only partly built
 			const auto value = [&](const int col) { const auto* const item = matrix->item(r, col); return item ? std::max(0.0, item->data(Qt::EditRole).toDouble()) : 0.0; };
 			const auto* const name = matrix->item(r, FilterCol);
-			settings_.matrix.push_back({ name ? name->text().simplified() : QString{}, value(RedCol), value(GreenCol), value(BlueCol) });
+			settings.matrix.push_back({ name ? name->text().simplified() : QString{}, value(RedCol), value(GreenCol), value(BlueCol) });
 		}
 	}
 
@@ -239,21 +239,21 @@ namespace DSS
 	// pushes the Workspace before it is shown, and pops it if the user presses Cancel.
 	void ChannelCombination::store()
 	{
-		if (!loading_)
-			settings_.save();
+		if (!loading)
+			settings.save();
 		updateProblem();
 	}
 
 	void ChannelCombination::on_enableChannel_clicked(bool checked)
 	{
-		settings_.enabled = checked;
+		settings.enabled = checked;
 		updateEnabled();
 		store();
 	}
 
 	void ChannelCombination::on_useLuminance_clicked(bool checked)
 	{
-		settings_.useLuminance = checked;
+		settings.useLuminance = checked;
 		updateEnabled();
 		store();
 	}
@@ -281,7 +281,7 @@ namespace DSS
 
 	void ChannelCombination::on_matrix_cellChanged(int, int)
 	{
-		if (!loading_)
+		if (!loading)
 		{
 			readMatrix();
 			store();
@@ -295,8 +295,8 @@ namespace DSS
 		// A luminance filter must not also be a row of the matrix, or its frames would be used twice
 		// (as luminance, and as colour).  Only the first is reported, as one at a time is
 		// easier to put right.
-		if (settings_.enabled)
-			for (const QString& name : settings_.luminanceFiltersInMatrix())
+		if (settings.enabled)
+			for (const QString& name : settings.luminanceFiltersInMatrix())
 				return tr("The filter \"%1\" is a luminance filter and is also in the output channel table.\n"
 					"Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.", "IDS_CHANNEL_LUMINANCEINTABLE").arg(name);
 		return {};
@@ -315,38 +315,38 @@ namespace DSS
 	// field), not on every key, so a half typed name is never seen by the check for a problem
 	void ChannelCombination::on_luminanceFilter1_editingFinished()
 	{
-		settings_.luminanceFilter[0] = luminanceFilter1->text().simplified();
+		settings.luminanceFilter[0] = luminanceFilter1->text().simplified();
 		store();
 	}
 
 	void ChannelCombination::on_luminanceFilter2_editingFinished()
 	{
-		settings_.luminanceFilter[1] = luminanceFilter2->text().simplified();
+		settings.luminanceFilter[1] = luminanceFilter2->text().simplified();
 		store();
 	}
 
 	void ChannelCombination::on_luminanceBlend_valueChanged(int value)
 	{
 		// The spin box is in percent
-		settings_.luminanceBlend = value / 100.0;
+		settings.luminanceBlend = value / 100.0;
 		store();
 	}
 
 	void ChannelCombination::on_coefficientRed_valueChanged(double value)
 	{
-		settings_.luminanceCoefficients[0] = value;
+		settings.luminanceCoefficients[0] = value;
 		store();
 	}
 
 	void ChannelCombination::on_coefficientGreen_valueChanged(double value)
 	{
-		settings_.luminanceCoefficients[1] = value;
+		settings.luminanceCoefficients[1] = value;
 		store();
 	}
 
 	void ChannelCombination::on_coefficientBlue_valueChanged(double value)
 	{
-		settings_.luminanceCoefficients[2] = value;
+		settings.luminanceCoefficients[2] = value;
 		store();
 	}
 

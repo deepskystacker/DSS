@@ -225,7 +225,7 @@ private:
 	int		m_lNrDarkFlatFrames{ 0 };
 	int		m_lNrFlatFrames{ 0 };
 	double	m_fMaxExposureTime{ 0.0 };
-	DSS::ChannelCombinationSettings channel_{};
+	DSS::ChannelCombinationSettings channel{};
 
 public:
 	std::vector<CTaskInfo>		m_vTasks{};
@@ -335,18 +335,18 @@ public:
 
 	void setChannelSettings(const DSS::ChannelCombinationSettings& settings)
 	{
-		channel_ = settings;
+		channel = settings;
 	}
 
 	const DSS::ChannelCombinationSettings& channelSettings() const
 	{
-		return channel_;
+		return channel;
 	}
 
 	// True if channel combination is on, so that filters are stacked separately
 	bool isChannelCombining() const
 	{
-		return channel_.enabled;
+		return channel.enabled;
 	}
 
 	void setCustomRectangle(const DSSRect& rcCustom)
