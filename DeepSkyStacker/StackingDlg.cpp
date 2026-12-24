@@ -2503,8 +2503,20 @@ namespace DSS
 
 		dlg.setStackingTasks(&tasks);
 		// The same as when the tasks were first made, for when the channel combination settings change
-		dlg.setRebuildTasks([this, &tasks]() { makeTasks(tasks); });
-		return dlg.exec();
+		bool rebuilt = false;
+		dlg.setRebuildTasks([this, &tasks, &rebuilt]()
+			{
+				makeTasks(tasks);
+				rebuilt = true;
+			});
+
+		if (!dlg.exec())
+			return false;
+
+		// The pictures were checked before the recap was shown, but what is compatible depends
+		// on the channel combination settings (with it on, filters may differ in size, which
+		// can't be stacked together with it off), so if they were changed check again.
+		return !rebuilt || checkStacking(tasks);
 	};
 
 	/* ------------------------------------------------------------------- */
