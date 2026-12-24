@@ -256,6 +256,9 @@ namespace DSS
 		// The asinhStretch slider and spin box are designed to allow values between 0.0 and 2000.0f with a resolution of 0.1,
 		// hence the multiplier and divisor of 10.0f.
 		//
+		// The slider positions must be rounded: 0.0007f * 10000.0f is just under 7, so a cast to int would move the
+		// slider back to 6.
+		//
 		void asinhBPChangedHandler(float value)
 		{
 			if (value != asinhBP)
@@ -264,7 +267,7 @@ namespace DSS
 				const QSignalBlocker spinBoxBlocker(controls->asinhBPSpinBox);
 				const QSignalBlocker sliderBlocker(controls->asinhBPSlider);
 				controls->asinhBPSpinBox->setValue(value);
-				controls->asinhBPSlider->setValue(static_cast<int>(value * AsinHBPSliderScale));
+				controls->asinhBPSlider->setValue(qRound(value * AsinHBPSliderScale));
 				//
 				// if preview is enabled, apply the stretch asynchronously to the preview image.
 				// when the preview processing is complete, the apply button will be enabled
@@ -322,7 +325,7 @@ namespace DSS
 				const QSignalBlocker spinBoxBlocker(controls->asinhStretchSpinBox);
 				const QSignalBlocker sliderBlocker(controls->asinhStretchSlider);
 				controls->asinhStretchSpinBox->setValue(value);
-				controls->asinhStretchSlider->setValue(static_cast<int>(value * 10.0f));
+				controls->asinhStretchSlider->setValue(qRound(value * 10.0f));
 				//
 				// if preview is enabled, apply the stretch asynchronously to the preview image.
 				// when the preview processing is complete, the apply button will be enabled
