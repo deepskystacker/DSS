@@ -1341,9 +1341,29 @@ void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::ui
 				task.m_filterName = frameInfo.m_filterName.simplified();
 
 			// Keep the master files of different filters and sizes apart
+			const QString sizePart = QString("_%1x%2").arg(task.m_width).arg(task.m_height);
+			task.m_masterSuffix = sizePart;
 			if (task.m_TaskType == PICTURETYPE_FLATFRAME && !task.m_filterName.isEmpty())
-				task.m_masterSuffix = "_" + DSS::ChannelCombinationSettings::fileNamePart(task.m_filterName);
-			task.m_masterSuffix += QString("_%1x%2").arg(task.m_width).arg(task.m_height);
+			{
+				// Different filters can have the same name once it is made safe for a file name
+				// ("Ha 7nm" and "Ha_7nm"), and the second master flat would replace the first.  So
+				// add a number if a flat of another filter has the name (ignoring case, as Windows
+				// does).  The numbers depend on the order of the files, which is safe as a master
+				// is only used again if its description matches the frames it is wanted for.
+				const QString filterPart = "_" + DSS::ChannelCombinationSettings::fileNamePart(task.m_filterName);
+				const auto taken = [&](const QString& suffix)
+				{
+					return std::ranges::any_of(m_vTasks, [&](const CTaskInfo& other)
+						{
+							return other.m_TaskType == PICTURETYPE_FLATFRAME
+								&& 0 == other.m_masterSuffix.compare(suffix, Qt::CaseInsensitive)
+								&& !DSS::ChannelCombinationSettings::sameFilter(other.m_filterName, task.m_filterName);
+						});
+				};
+				task.m_masterSuffix = filterPart + sizePart;
+				for (int n = 2; taken(task.m_masterSuffix); ++n)
+					task.m_masterSuffix = QString("%1_%2%3").arg(filterPart).arg(n).arg(sizePart);
+			}
 		}
 	}
 

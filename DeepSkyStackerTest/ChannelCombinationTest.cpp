@@ -474,6 +474,28 @@ TEST_CASE("A filter name is made safe to use in a file name", "[Channel]")
 	CHECK(ChannelCombinationSettings::fileNamePart(QString::fromUtf8("H\xce\xb1")) == QString::fromUtf8("H\xce\xb1"));
 }
 
+// Two filters whose names are the same once made safe for a file name must not share a master
+// flat file, or the lights of one would be calibrated with the flat of the other.
+TEST_CASE("Master flats of different filters have different names", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	for (const char* filter : { "Ha 7nm", "ha_7nm", "Ha/7nm", "R" })
+		tasks.AddFileToTask(makeFrame(PICTURETYPE_FLATFRAME, filter), 0);
+	// Another task for a filter that is there already keeps the name of that filter
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_FLATFRAME, "HA_7NM"), 1);
+
+	REQUIRE(tasks.m_vTasks.size() == 5u);
+	CHECK(tasks.m_vTasks[0].m_masterSuffix == "_Ha_7nm_100x100");
+	CHECK(tasks.m_vTasks[1].m_masterSuffix == "_ha_7nm_2_100x100");
+	CHECK(tasks.m_vTasks[2].m_masterSuffix == "_Ha_7nm_3_100x100");
+	CHECK(tasks.m_vTasks[3].m_masterSuffix == "_R_100x100");
+	CHECK(tasks.m_vTasks[4].m_masterSuffix == "_HA_7NM_2_100x100");
+}
+
 // The frames of filters that aren't used must not be in what is stacked, as they would have
 // an effect on the size of the result and on the checks.
 TEST_CASE("A subset can have the lights of several filters", "[Channel]")
