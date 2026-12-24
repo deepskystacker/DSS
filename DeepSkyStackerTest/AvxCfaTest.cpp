@@ -269,13 +269,7 @@ TEST_CASE("AVX CFA", "[AVX][CFA]")
 bool Multitask::GetUseSimd() { return true; }
 int Multitask::GetNrCurrentOmpThreads() { return 1; } // Placeholder!!!
 
-void CMultiBitmap::removeTempFiles() {}
-void CMultiBitmap::SetBitmapModel(const CMemoryBitmap*) {}
-bool CMultiBitmap::AddBitmap(CMemoryBitmap*, QPromise<void>*) { return true; }
-std::shared_ptr<CMemoryBitmap> CMultiBitmap::GetResult(QPromise<void>*) { return std::shared_ptr<CMemoryBitmap>{}; }
-
 //void CYMGToRGB(double, double, double, double, double&, double&, double&) {}
-std::shared_ptr<CMemoryBitmap> CreateBitmap(const CBitmapCharacteristics&) { return std::shared_ptr<CMemoryBitmap>{}; }
 // std::shared_ptr<CMemoryBitmap> CGrayMedianFilterEngineT<unsigned short>::GetFilteredImage(int, class OldProgressBase*) const { return std::shared_ptr<CMemoryBitmap>{}; }
 // 
 // std::shared_ptr<CMemoryBitmap> CColorMedianFilterEngineT<unsigned short>::GetFilteredImage(int, class OldProgressBase*) const { return std::shared_ptr<CMemoryBitmap>{}; }

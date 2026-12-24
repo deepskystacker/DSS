@@ -169,6 +169,7 @@
     </ClCompile>
     <ClCompile Include="TimeStampTest.cpp" />
     <ClCompile Include="ChannelCombinationTest.cpp" />
+    <ClCompile Include="MasterReuseTest.cpp" />
     <ClCompile Include="WcsInfoTest.cpp" />
   </ItemGroup>
   <ItemGroup>
