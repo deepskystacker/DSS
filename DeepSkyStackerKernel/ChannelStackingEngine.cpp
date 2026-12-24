@@ -340,6 +340,14 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		ZTRACE_RUNTIME("Channel combination: stacking filter '%s'", filter.toUtf8().constData());
 		if (!engine.StackLightFrames(filterTasks, pProgress, filterStack) || !filterStack)
 		{
+			// If no frame could be aligned the stacking just stops, so say why.  There is nothing to
+			// say if the user stopped it: by Cancel, or by answering No when asked whether to go
+			// on with only one frame (when there is one that can be stacked).
+			const bool canceled = pProgress != nullptr && pProgress->isCanceled();
+			if (engine.m_lNrStackable == 0 && !canceled)
+				return fail(QCoreApplication::translate("StackingEngine",
+					"None of the light frames for the filter \"%1\" could be aligned with the reference frame.\n\nThey may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.")
+					.arg(filter.isEmpty() ? QCoreApplication::translate("StackingEngine", "(none)") : filter));
 			ok = false;
 			break;
 		}
