@@ -308,16 +308,16 @@ void	WorkspaceSettings::saveSettings()
 
 void	WorkspaceSettings::ReadFromFile(std::FILE * hFile)
 {
-	char szString[1000];
-
-	// A line may be longer than the buffer (the channel combination matrix is a line of JSON
-	// that grows with every filter), and the part that was cut off must not be taken as a
-	// line of its own, so lines are put together from as many pieces as it takes.
+	// A line can be any length (the channel combination matrix is a line of JSON that grows
+	// with every filter), so it is read a character at a time rather than into a buffer.
+	// Reading it with fgets() would also go wrong if the file is damaged and has NUL characters
+	// in it: they hide the end of the line, so the next line would be added to this one.
+	// As it is, a NUL just ends the text of the line that it is in.
 	std::string line;
-	while (fgets(szString, sizeof(szString), hFile))
+	for (int c = std::fgetc(hFile); c != EOF; c = std::fgetc(hFile))
 	{
-		line += szString;
-		if (line.back() == '\n')
+		line += static_cast<char>(c);
+		if (c == '\n')
 		{
 			ReadFromString(QString::fromUtf8(line.c_str()));
 			line.clear();

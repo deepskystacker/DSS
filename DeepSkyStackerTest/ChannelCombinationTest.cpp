@@ -8,14 +8,17 @@
 #include "ColorBitmap.h"
 #include "TIFFUtil.h"
 #include "BitmapInfo.h"
+#include "Workspace.h"
+#include <QFile>
+#include <QTemporaryDir>
 
 // Tests of channel combination (RGB and LRGB):
 //   - the settings: filter name matching, the matrix and its storage;
 //   - the image maths: resampling, sky statistics and combining stacks,
 //     with small synthetic images whose right answers are known;
 //   - the matching of calibration frames to the filters of the lights.
-// Nothing here reads a file or needs the GUI.  The end to end stacking of real
-// frames isn't covered, as it needs plate solved images.
+// Only small files made by the tests are read, and nothing needs the GUI.  The end
+// to end stacking of real frames isn't covered, as it needs plate solved images.
 
 using namespace DSS;
 
@@ -152,6 +155,42 @@ TEST_CASE("The filter matrix survives being turned into a string", "[Channel]")
 	CHECK_FALSE(text.contains('\n'));
 	CHECK(ChannelCombinationSettings::matrixFromString(text) == matrix);
 	CHECK(ChannelCombinationSettings::matrixFromString("not json").empty());
+}
+
+// The matrix can make a line longer than any buffer.  A damaged file can have NUL characters in
+// it, which must not cause a crash or lose the settings on the lines that follow.
+TEST_CASE("Settings are read from long lines and after NUL characters", "[Channel]")
+{
+	std::vector<FilterMapping> matrix;
+	for (int i = 0; i < 100; ++i)
+		matrix.push_back({ QString("Filter number %1").arg(i), 1.0, 0.0, 0.5 });
+	const QString text = ChannelCombinationSettings::matrixToString(matrix);
+	REQUIRE(text.size() > 2000);
+
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const QString path = directory.filePath("test.settings");
+	QFile file{ path };
+	REQUIRE(file.open(QIODevice::WriteOnly));
+	file.write("#V5WS#Stacking/Channel_Matrix#" + text.toUtf8() + "\n");
+	file.write(QByteArray(1, '\0') + "damaged\n");
+	file.write("#V5WS#Stacking/Channel_LuminanceFilter1#First\n");
+	file.write("dam" + QByteArray(1, '\0') + "aged\n");
+	file.write("#V5WS#Stacking/Channel_LuminanceFilter2#Second");		// No end of line
+	file.close();
+
+	// Push and Pop so that the settings of the other tests aren't changed
+	Workspace workspace;
+	workspace.Push();
+	workspace.ReadFromFile(fs::path{ path.toStdU16String() });
+	const QString matrixRead = workspace.value("Stacking/Channel_Matrix").toString();
+	const QString first = workspace.value("Stacking/Channel_LuminanceFilter1").toString();
+	const QString second = workspace.value("Stacking/Channel_LuminanceFilter2").toString();
+	workspace.Pop();
+
+	CHECK(ChannelCombinationSettings::matrixFromString(matrixRead) == matrix);
+	CHECK(first == "First");
+	CHECK(second == "Second");
 }
 
 // Values from a hand edited file list are forced into range, as the GUI would not allow them.
