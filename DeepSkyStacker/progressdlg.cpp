@@ -279,8 +279,10 @@ namespace DSS
 
 		if (!error.isEmpty())
 		{
-			QMessageBox::critical(parent, QCoreApplication::translate("DSS::ProgressDlg", "Error"),
-				QCoreApplication::translate("DSS::ProgressDlg", "The operation failed: %1").arg(error));
+			// Not a message box of our own, as that would hold up batch stacking
+			DSSBase::instance()->reportError(
+				QCoreApplication::translate("DSS::ProgressDlg", "The operation failed: %1").arg(error), "",
+				DSSBase::Severity::Critical);
 			return false;
 		}
 

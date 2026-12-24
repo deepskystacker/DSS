@@ -530,12 +530,10 @@ TEST_CASE("Files missing from a file list are reported", "[Register][FileList]")
 		CHECK(recorder.messages[0].text.contains("gone10.tif\nand 2 more"));
 		CHECK_FALSE(recorder.messages[0].text.contains("gone11.tif"));
 	}
-	SECTION("Batch stacking isn't held up")
+	SECTION("In batch stacking too")
 	{
 		load("1\tlight\ta&b.tif\n", true);
 		REQUIRE(recorder.messages.size() == 1);
-		CHECK(recorder.messages[0].method == DSSBase::Method::QErrorMessage);
-		CHECK(recorder.messages[0].text.contains("<br>"));
-		CHECK(recorder.messages[0].text.contains("a&amp;b.tif"));
+		CHECK(recorder.messages[0].text.contains("/a&b.tif"));
 	}
 }

@@ -372,13 +372,8 @@ namespace DSS
 			"These files are in the file list %1, but could not be found, so they will not be used:\n\n%2")
 			.arg(QString::fromStdU16String(fileList.generic_u16string()), names);
 
-		// A message box waits for the user, so would hold up batch stacking until they came back.
-		// The error message window doesn't, but it displays HTML.
-		if (batchStacking_)
-			DSSBase::instance()->reportError(message.toHtmlEscaped().replace('\n', "<br>"), "",
-				DSSBase::Severity::Warning, DSSBase::Method::QErrorMessage);
-		else
-			DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);
+		// (Batch stacking keeps this until all the lists have been processed)
+		DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);
 	}
 
 	/* ------------------------------------------------------------------- */
