@@ -924,6 +924,25 @@ bool CStackingEngine::isLightFrameStackable(const fs::path& file) const
 }
 
 
+// Frames are left out if they aren't registered (because they couldn't be read) or can't be
+// aligned.  The stacking itself only says so if there is just one frame left.
+QString CStackingEngine::describeUnstacked(const std::vector<fs::path>& wanted) const
+{
+	QStringList unstacked;
+	for (const fs::path& file : wanted)
+	{
+		if (!isLightFrameStackable(file))
+			unstacked.append(QString::fromStdU16String(file.generic_u16string()));
+	}
+	if (unstacked.isEmpty())
+		return {};
+
+	return QCoreApplication::translate("StackingEngine",
+		"%1 of %2 light frames were not stacked, as they could not be registered or aligned:\n%3")
+		.arg(QString::number(unstacked.size()), QString::number(wanted.size()), DSS::fileNamesForMessage(unstacked));
+}
+
+
 void CStackingEngine::RemoveNonStackableLightFrames(CAllStackingTasks& tasks)
 {
 	ZFUNCTRACE_RUNTIME();

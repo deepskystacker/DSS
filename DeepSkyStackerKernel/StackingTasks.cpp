@@ -1704,6 +1704,31 @@ std::vector<QString> CAllStackingTasks::lightFilters() const
 	return filters;
 }
 
+std::vector<fs::path> CAllStackingTasks::lightFramesToStack() const
+{
+	std::vector<fs::path> files;
+	for (const auto& task : m_vTasks)
+	{
+		// Channel combination leaves out the filters that aren't in its settings, on purpose
+		if (task.m_TaskType == PICTURETYPE_LIGHTFRAME
+			&& (!isChannelCombining() || channelSettings().isUsed(task.m_filterName)))
+		{
+			for (const auto& frame : task.m_vBitmaps)
+				files.push_back(frame.filePath);
+		}
+	}
+	return files;
+}
+
+QString DSS::fileNamesForMessage(const QStringList& names)
+{
+	constexpr qsizetype MaxNames = 10;
+	QString result = names.first(std::min(names.size(), MaxNames)).join('\n');
+	if (names.size() > MaxNames)
+		result += '\n' + QCoreApplication::translate("DSS::FrameList", "and %1 more").arg(names.size() - MaxNames);
+	return result;
+}
+
 void CAllStackingTasks::ResetTasksStatus()
 {
 	for (auto& task : m_vTasks)

@@ -387,6 +387,9 @@ public:
 	CAllStackingTasks subsetForFilters(const std::vector<QString>& filters) const;
 	// The filters (in order of first appearance) that the light frames were taken through
 	std::vector<QString> lightFilters() const;
+	// The light frames that should be stacked.  Stacking removes those that it can't use from
+	// the tasks, so call this first and give the result to CStackingEngine::describeUnstacked().
+	std::vector<fs::path> lightFramesToStack() const;
 
 	STACKINGMODE getStackingMode() const;
 
@@ -435,6 +438,13 @@ public:
 /* ------------------------------------------------------------------- */
 
 void SpaceToQString(std::uintmax_t ulSpace, QString& strSpace);
+
+namespace DSS
+{
+	// The names on a line each, for a message.  There may be hundreds (if a folder was moved,
+	// say), so only the first ten are given, and how many more there are.
+	QString fileNamesForMessage(const QStringList& names);
+}
 
 /* ------------------------------------------------------------------- */
 

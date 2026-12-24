@@ -66,52 +66,6 @@ void DeepSkyStackerCommandLine::reportError(const QString& message, const QStrin
 	}
 }
 
-namespace
-{
-	// The light frames that should be stacked
-	std::vector<fs::path> lightFramesToStack(const CAllStackingTasks& tasks)
-	{
-		std::vector<fs::path> files;
-		for (const CTaskInfo& task : tasks.m_vTasks)
-		{
-			// Channel combination leaves out the filters that aren't in its settings, on purpose
-			if (task.m_TaskType == PICTURETYPE_LIGHTFRAME
-				&& (!tasks.isChannelCombining() || tasks.channelSettings().isUsed(task.m_filterName)))
-			{
-				for (const CFrameInfo& frame : task.m_vBitmaps)
-					files.push_back(frame.filePath);
-			}
-		}
-		return files;
-	}
-
-	// The engine leaves out frames that aren't registered (because they couldn't be read) or that
-	// it can't align, and only says so if there is just one left
-	void reportUnstackedFrames(const std::vector<fs::path>& wanted, const LIGHTFRAMEINFOVECTOR& lightFrames)
-	{
-		QStringList unstacked;
-		for (const fs::path& file : wanted)
-		{
-			const bool stacked = std::ranges::any_of(lightFrames, [&file](const CLightFrameInfo& frame)
-				{
-					return !frame.m_bDisabled && frame.filePath == file;
-				});
-			if (!stacked)
-				unstacked.append(QString::fromStdU16String(file.generic_u16string()));
-		}
-		if (unstacked.isEmpty())
-			return;
-
-		// As for files that are missing, don't fill the screen
-		constexpr qsizetype MaxNames = 10;
-		std::cerr << unstacked.size() << " of " << wanted.size()
-			<< " light frames were not stacked, as they could not be registered or aligned:\n"
-			<< unstacked.first(std::min(unstacked.size(), MaxNames)).join('\n').toUtf8().constData() << std::endl;
-		if (unstacked.size() > MaxNames)
-			std::cerr << "and " << unstacked.size() - MaxNames << " more" << std::endl;
-	}
-}
-
 // Returns false if anything that was asked for could not be done
 bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStream& consoleOut)
 {
@@ -195,7 +149,7 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		CStackingEngine StackingEngine;
 		std::shared_ptr<CMemoryBitmap> pBitmap;
 		// Before stacking, as that removes the frames it can't use from the tasks
-		const std::vector<fs::path> wanted = lightFramesToStack(tasks);
+		const std::vector<fs::path> wanted = tasks.lightFramesToStack();
 
 		// The stacking engine doesn't get this from the registration, so it must be told as well,
 		// or it will align everything to the frame with the best score instead.
@@ -218,7 +172,8 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 			std::cerr << "Stacking the light frames failed" << std::endl;
 			return false;
 		}
-		reportUnstackedFrames(wanted, StackingEngine.LightFrames());
+		if (const QString unstacked = StackingEngine.describeUnstacked(wanted); !unstacked.isEmpty())
+			std::cerr << unstacked.toUtf8().constData() << std::endl;
 
 		fs::path outputPath(stackingParams.GetOutputFilename().toStdU16String());
 		if (outputPath.empty())

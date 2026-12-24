@@ -362,15 +362,9 @@ namespace DSS
 		if (missing.isEmpty())
 			return;
 
-		// All the files may be missing if a folder was moved, so don't fill the screen
-		constexpr qsizetype MaxNames = 10;
-		QString names = missing.first(std::min(missing.size(), MaxNames)).join('\n');
-		if (missing.size() > MaxNames)
-			names += '\n' + QCoreApplication::translate("DSS::FrameList", "and %1 more").arg(missing.size() - MaxNames);
-
 		const QString message = QCoreApplication::translate("DSS::FrameList",
 			"These files are in the file list %1, but could not be found, so they will not be used:\n\n%2")
-			.arg(QString::fromStdU16String(fileList.generic_u16string()), names);
+			.arg(QString::fromStdU16String(fileList.generic_u16string()), fileNamesForMessage(missing));
 
 		// (Batch stacking keeps this until all the lists have been processed)
 		DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);

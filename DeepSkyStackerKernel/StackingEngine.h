@@ -292,6 +292,10 @@ public:
 		return bitmapsToStack;
 	}
 
+	// After stacking: a message with the names of the frames that were left out, or empty if there
+	// are none.  wanted is from CAllStackingTasks::lightFramesToStack().
+	QString describeUnstacked(const std::vector<fs::path>& wanted) const;
+
 	void SetCometInterpolating(bool bSet)
 	{
 		m_bCometInterpolating = bSet;

@@ -4,6 +4,7 @@
 #include "ChannelCombine.h"
 #include "ChannelStackingEngine.h"
 #include "StackingTasks.h"
+#include "StackingEngine.h"
 #include "GrayBitmap.h"
 #include "ColorBitmap.h"
 #include "TIFFUtil.h"
@@ -622,4 +623,45 @@ TEST_CASE("Channel combination needs plate solving to be on", "[Channel]")
 	REQUIRE(off.size() == 1);
 	CHECK(off.front().contains("needs plate solving"));
 	CHECK(on.isEmpty());
+}
+
+// The user is told which frames were left out of the stack, but not about those of filters that
+// channel combination doesn't use.
+TEST_CASE("Light frames that were not stacked are described", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	const auto add = [&tasks](const PICTURETYPE type, const QString& filter, const char* const name)
+	{
+		CFrameInfo frame = makeFrame(type, filter);
+		frame.filePath = name;
+		tasks.AddFileToTask(frame, 0);
+	};
+	add(PICTURETYPE_LIGHTFRAME, "R", "r1.fits");
+	add(PICTURETYPE_LIGHTFRAME, "R", "r2.fits");
+	add(PICTURETYPE_LIGHTFRAME, "R", "r3.fits");
+	add(PICTURETYPE_LIGHTFRAME, "Unused", "u.fits");
+	add(PICTURETYPE_FLATFRAME, "R", "flat.fits");
+	const auto wanted = tasks.lightFramesToStack();
+	CHECK(wanted.size() == 3u);
+
+	// r1 is stacked, r2 couldn't be aligned, and r3 wasn't registered so isn't in the engine's list
+	CStackingEngine engine;
+	CLightFrameInfo frame;
+	frame.filePath = "r1.fits";
+	frame.m_bDisabled = false;
+	engine.LightFrames().push_back(frame);
+	frame.filePath = "r2.fits";
+	frame.m_bDisabled = true;
+	engine.LightFrames().push_back(frame);
+
+	const QString message = engine.describeUnstacked(wanted);
+	CHECK(message.startsWith("2 of 3 "));
+	CHECK(message.endsWith("\nr2.fits\nr3.fits"));
+
+	for (auto& lightFrame : engine.LightFrames())
+		lightFrame.m_bDisabled = false;
+	CHECK(engine.describeUnstacked({ "r1.fits", "r2.fits" }).isEmpty());
 }

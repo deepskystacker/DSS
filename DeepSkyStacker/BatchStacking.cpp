@@ -100,6 +100,9 @@ namespace DSS
 			const QString referenceFrame(stackingDlg->frameList.getReferenceFrame());
 			const auto iff = workspace.value("Stacking/IntermediateFileFormat").toUInt();
 
+			// Before stacking, as that removes the frames it can't use from the tasks
+			const std::vector<fs::path> wanted = tasks.lightFramesToStack();
+
 			const bool completed = runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
 				{
 					// First check that the images are registered
@@ -157,7 +160,11 @@ namespace DSS
 			if (finished && !completed)
 				result = Result::Canceled;
 			else if (bContinue && completed)
+			{
 				result = Result::Stacked;
+				if (const QString unstacked = StackingEngine.describeUnstacked(wanted); !unstacked.isEmpty())
+					DSSBase::instance()->reportError(unstacked, "");
+			}
 		}
 		else if (std::error_code ec; !fs::is_regular_file(fileList, ec))
 			DSSBase::instance()->reportError(tr("The file list could not be found."), "");
