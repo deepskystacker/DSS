@@ -88,6 +88,9 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	frameList.fillTasks(tasks);
 	tasks.ResolveTasks();
 
+	// The frame chosen as the reference in the file list, or empty if none was
+	const QString referenceFrame{ frameList.getReferenceFrame() };
+
 	// Open list file
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::REGISTER) || !frameList.countUnregisteredCheckedLightFrames())
 	{
@@ -97,7 +100,7 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		const bool forceRegister = stackingParams.IsOptionSet(StackingParams::eStackingOption::FORCE_REGISTER);
 		progress.run([&](DSS::ProgressBars* bars)
 			{
-				bContinue = RegisterEngine.RegisterLightFrames(tasks, frameList.getReferenceFrame(), forceRegister, bars);
+				bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, forceRegister, bars);
 			});
 	}
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING) && bContinue)
@@ -105,6 +108,11 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		// Stack register light frames
 		CStackingEngine StackingEngine;
 		std::shared_ptr<CMemoryBitmap> pBitmap;
+
+		// The stacking engine doesn't get this from the registration, so it must be told as well,
+		// or it will align everything to the frame with the best score instead.
+		if (!referenceFrame.isEmpty())
+			StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
 
 		StackingEngine.SetSaveIntermediate(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_INTERMEDIATE));
 		StackingEngine.SetSaveCalibrated(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_CALIBRATED));

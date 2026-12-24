@@ -1,7 +1,12 @@
 #include "pch.h"
 #include "catch_amalgamated.hpp"
 
+#include <QAbstractTableModel>	// FrameList.h needs it
 #include "RegisterEngine.h"
+#include "FrameList.h"
+#include "GrayBitmap.h"
+#include "TIFFUtil.h"
+#include <QFile>
 #include <QTemporaryDir>
 
 
@@ -404,4 +409,38 @@ TEST_CASE("White balance is kept in the info file", "[Register][InfoFile]")
 	REQUIRE(saveAndReload("Daylight") == "Daylight");
 	// Not a RAW file: nothing is written, so nothing is read back
 	REQUIRE(saveAndReload(QString{}).isEmpty());
+}
+
+// The user can choose the reference frame before anything is registered.  It used to be
+// forgotten when the list was loaded, so another frame was used without saying so.
+TEST_CASE("An unregistered reference frame is kept when a file list is loaded", "[Register][FileList]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	for (const char* name : { "frame1.tif", "frame2.tif", "frame3.tif" })
+		REQUIRE(WriteTIFF(folder / name, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	const auto referenceIn = [&folder](const QByteArray& typeOfSecond)
+	{
+		const fs::path list = folder / "test.dssfilelist";
+		QFile file{ QString::fromStdU16String(list.generic_u16string()) };
+		REQUIRE(file.open(QIODevice::WriteOnly));
+		file.write("DSS file list\nCHECKED\tTYPE\tFILE\n1\tlight\tframe1.tif\n1\t"
+			+ typeOfSecond + "\tframe2.tif\n1\tlight\tframe3.tif\n");
+		file.close();
+
+		DSS::FrameList frames;
+		frames.loadFilesFromList(list);
+		REQUIRE(frames.countUnregisteredCheckedLightFrames() == 3);
+		const QString reference = frames.getReferenceFrame();
+		frames.clear();		// Which files are loaded is remembered outside the list
+		return QFileInfo{ reference }.fileName();
+	};
+
+	CHECK(referenceIn("reflight") == "frame2.tif");
+	CHECK(referenceIn("light").isEmpty());
 }
