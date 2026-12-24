@@ -2943,8 +2943,10 @@ Utilizzala se intendi eseguire tutta l&apos;elaborazione con un altro software.<
 This operation cannot be reversed or cancelled.</source>
         <comment>IDS_WARNING_ERASEFILES</comment>
         <translation>
-            <numerusform>Vuoi veramente cancellare in modo permanente questo file?\nQuesta operazione non puo&apos; essere annullata in seguito.</numerusform>
-            <numerusform>Vuoi veramente cancellare in modo permanente %n files?\nQuesta operazione non puo&apos; essere annullata in seguito.</numerusform>
+            <numerusform>Vuoi veramente cancellare in modo permanente questo file?
+Questa operazione non puo&apos; essere annullata in seguito.</numerusform>
+            <numerusform>Vuoi veramente cancellare in modo permanente %n files?
+Questa operazione non puo&apos; essere annullata in seguito.</numerusform>
         </translation>
     </message>
     <message>

@@ -626,7 +626,8 @@ Elimineu-lo de la taula de canals de sortida o poseu tots els seus valors de sor
         <location filename="../ui/CometStacking.ui" line="53"/>
         <source>The comet position is ignored.
 The comet will be fuzzy.</source>
-        <translation>La posició del cometa és ignorada.\nEl cometa apareixerà borrós.</translation>
+        <translation>La posició del cometa és ignorada.
+El cometa apareixerà borrós.</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="86"/>
@@ -649,7 +650,8 @@ El cometa es veurà nítid i les estrelles tindran traces.</translation>
         <location filename="../ui/CometStacking.ui" line="151"/>
         <source>The comet position is used.
 The comet and the stars will be sharp. This process takes twice as long.</source>
-        <translation>La posició del cometa és utilitzada. \nEl cometa i las estrelles es veuran nítids. Aquest procés necessita el doble de temps.</translation>
+        <translation>La posició del cometa és utilitzada.
+El cometa i las estrelles es veuran nítids. Aquest procés necessita el doble de temps.</translation>
     </message>
 </context>
 <context>
@@ -2589,7 +2591,7 @@ Utilitzeu-la si teniu previst fer tot el processament en un altre programari.</t
         <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
-        <translation>Atenció: Vè. aquesta utilitzant arxius dark, flat o bias amb arxius JPEG.\n A causa de la compressió amb pèrdua de dades el calibratge no funciona amb arxius JPEG.</translation>
+        <translation>Atenció: Vè. aquesta utilitzant arxius dark, flat o bias amb arxius JPEG.&lt;br&gt;A causa de la compressió amb pèrdua de dades el calibratge no funciona amb arxius JPEG.</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="302"/>
@@ -2939,8 +2941,10 @@ Utilitzeu-la si teniu previst fer tot el processament en un altre programari.</t
 This operation cannot be reversed or cancelled.</source>
         <comment>IDS_WARNING_ERASEFILES</comment>
         <translation>
-            <numerusform>¿Realment desitja eliminar permanentement un arxiu?\nAquesta operació no pot revertir-se o cancel·lar-se.</numerusform>
-            <numerusform>¿Realment desitja eliminar permanentement %n arxius?\nAquesta operació no pot revertir-se o cancel·lar-se.</numerusform>
+            <numerusform>¿Realment desitja eliminar permanentement un arxiu?
+Aquesta operació no pot revertir-se o cancel·lar-se.</numerusform>
+            <numerusform>¿Realment desitja eliminar permanentement %n arxius?
+Aquesta operació no pot revertir-se o cancel·lar-se.</numerusform>
         </translation>
     </message>
     <message>

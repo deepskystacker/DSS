@@ -638,7 +638,8 @@ De komeet zal wazig zijn.</translation>
         <location filename="../ui/CometStacking.ui" line="102"/>
         <source>The comet position is used.
 The comet will be sharp and the stars will have trails.</source>
-        <translation>Komeet positie wordt gebruikt.\nDe komeet is scherp en de sterren krijgen sporen.</translation>
+        <translation>Komeet positie wordt gebruikt.
+De komeet is scherp en de sterren krijgen sporen.</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="135"/>
@@ -649,7 +650,8 @@ The comet will be sharp and the stars will have trails.</source>
         <location filename="../ui/CometStacking.ui" line="151"/>
         <source>The comet position is used.
 The comet and the stars will be sharp. This process takes twice as long.</source>
-        <translation>Komeet positie wordt gebruikt.\nDe komeet en de sterren zijn scherp. Dit proces duurt twee maal langer.</translation>
+        <translation>Komeet positie wordt gebruikt.
+De komeet en de sterren zijn scherp. Dit proces duurt twee maal langer.</translation>
     </message>
 </context>
 <context>
@@ -2577,7 +2579,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
-        <translation>Het proces heeft tijdelijk %1 aan vrije ruimte nodig op de %2 schijf.\nEr is %3 beschikbaar op deze schijf.</translation>
+        <translation>Het proces heeft tijdelijk %1 aan vrije ruimte nodig op de %2 schijf.&lt;br&gt;Er is %3 beschikbaar op deze schijf.</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="261"/>

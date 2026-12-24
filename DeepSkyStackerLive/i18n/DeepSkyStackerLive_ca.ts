@@ -592,7 +592,8 @@ When monitoring is active incoming images are only registered but not stacked.
 </source>
         <comment>IDS_LOG_STARTING_2</comment>
         <translation>Pas 2
-Faci click en el botó Supervisar per a començar a supervisar el directori\nQuan la supervisió estigui activada, les imatges entrants només seran registrades però no apilades.
+Faci click en el botó Supervisar per a començar a supervisar el directori
+Quan la supervisió estigui activada, les imatges entrants només seran registrades però no apilades.
 
 </translation>
     </message>
@@ -604,7 +605,8 @@ At this point all the incoming (and all previously registered) images will be st
 </source>
         <comment>IDS_LOG_STARTING_3</comment>
         <translation>Pas 3
-Per a començar a apilar les imatges, faci click en el botó Apilar\nEn aquest moment, totes les imatges entrants (i prèviament registrades) seran apilades.
+Per a començar a apilar les imatges, faci click en el botó Apilar
+En aquest moment, totes les imatges entrants (i prèviament registrades) seran apilades.
 </translation>
     </message>
     <message>

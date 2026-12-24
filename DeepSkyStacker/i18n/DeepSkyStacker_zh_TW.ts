@@ -310,7 +310,9 @@ The Bilinear Alignment is used in all cases.</source>
 
 The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
-        <translation>雙平方\n\n在有超過25個星點時使用雙平方法，否則使用雙線性。</translation>
+        <translation>雙平方
+
+在有超過25個星點時使用雙平方法，否則使用雙線性。</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="49"/>
@@ -318,7 +320,9 @@ The Bisquared Alignment is used when at least 25 stars areavailable, else the Bi
 
 The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
-        <translation>雙立方\n\n超過40個星點時使用雙立方法，25到39個星點時使用雙平方，25以下使用雙線性。</translation>
+        <translation>雙立方
+
+超過40個星點時使用雙立方法，25到39個星點時使用雙平方，25以下使用雙線性。</translation>
     </message>
 </context>
 <context>
@@ -624,7 +628,8 @@ Remove it from the output channel table, or set all its output values to 0.0 (wh
         <location filename="../ui/CometStacking.ui" line="53"/>
         <source>The comet position is ignored.
 The comet will be fuzzy.</source>
-        <translation>不考慮彗星位置。\n疊出的彗星會變模糊。</translation>
+        <translation>不考慮彗星位置。
+疊出的彗星會變模糊。</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="86"/>
@@ -635,7 +640,8 @@ The comet will be fuzzy.</source>
         <location filename="../ui/CometStacking.ui" line="102"/>
         <source>The comet position is used.
 The comet will be sharp and the stars will have trails.</source>
-        <translation>使用彗星位置。\n疊出的彗星會是清析的，恆星則會拖線。</translation>
+        <translation>使用彗星位置。
+疊出的彗星會是清析的，恆星則會拖線。</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="135"/>
@@ -646,7 +652,8 @@ The comet will be sharp and the stars will have trails.</source>
         <location filename="../ui/CometStacking.ui" line="151"/>
         <source>The comet position is used.
 The comet and the stars will be sharp. This process takes twice as long.</source>
-        <translation>使用彗星的位置。\n疊出的彗星與恆星都會是清析的。處理時間會加倍。</translation>
+        <translation>使用彗星的位置。
+疊出的彗星與恆星都會是清析的。處理時間會加倍。</translation>
     </message>
 </context>
 <context>
@@ -2570,7 +2577,7 @@ Use it if you plan to do all the processing in other software.</source>
         <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
-        <translation>此處理暫時需要 %1 的空間於 %2 碟。\n此碟目前只有 %3 可用空間。</translation>
+        <translation>此處理暫時需要 %1 的空間於 %2 碟。&lt;br&gt;此碟目前只有 %3 可用空間。</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="261"/>

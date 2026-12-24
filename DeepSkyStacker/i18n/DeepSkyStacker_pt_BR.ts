@@ -3250,7 +3250,8 @@ Quer que guarde essas alteracoes?</translation>
         <source>Entropy Weighted Average
 (High Dynamic Range)</source>
         <comment>IDC_ENTROPYAVERAGE</comment>
-        <translation>Proporcoes Avaliadas  Entropia\n(High Dynamic Range)</translation>
+        <translation>Proporcoes Avaliadas  Entropia
+(High Dynamic Range)</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="223"/>

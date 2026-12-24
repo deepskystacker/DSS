@@ -308,7 +308,9 @@ The Bilinear Alignment is used in all cases.</source>
 
 The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
-        <translation>双平方\n\n当星点数量超过25个时使用，否则使用双线性。</translation>
+        <translation>双平方
+
+当星点数量超过25个时使用，否则使用双线性。</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="49"/>
@@ -316,7 +318,9 @@ The Bisquared Alignment is used when at least 25 stars areavailable, else the Bi
 
 The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
-        <translation>双立方\n\n当星点数量超过40个时使用；25到39个时使用双平方；少于25个时，使用双线性。</translation>
+        <translation>双立方
+
+当星点数量超过40个时使用；25到39个时使用双平方；少于25个时，使用双线性。</translation>
     </message>
 </context>
 <context>
