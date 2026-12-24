@@ -17,6 +17,14 @@ namespace DSS
 		const ChannelCombinationSettings& settings = tasks.channelSettings();
 		QStringList problems;
 
+		// Frames of different scales and orientations are aligned using plate solving only, so
+		// it must have been on when the lights were registered and every light must be solved.
+		// Star matching can't be used: the filters show different stars (narrowband and
+		// broadband), and the scales differ for binned frames.
+		if (!Workspace{}.value("Register/PlateSolve", false).toBool())
+			problems << QCoreApplication::translate("StackingEngine",
+				"Channel combination needs plate solving.\n\nEnable \"Plate solve\" in the Register settings and register the light frames again.");
+
 		// Which filters have lights, and are they ones that matter?  A row of the table
 		// for a filter that has no frames doesn't matter, and nor do frames of a filter
 		// that isn't in the table (they are left out of the stack, and the recap says so)
@@ -192,22 +200,14 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		if (settings.isUsed(filter))
 			filters.push_back(filter);
 
-	// Frames of different scales and orientations are aligned using plate solving only, so
-	// it must have been on when the lights were registered and every light must be solved.
-	// Star matching can't be used: the filters show different stars (narrowband and
-	// broadband), and the scales differ for binned frames.
-	if (!Workspace{}.value("Register/PlateSolve", false).toBool())
-		return fail(QCoreApplication::translate("StackingEngine",
-			"Channel combination needs plate solving.\n\nEnable \"Plate solve\" in the Register settings and register the light frames again."));
-
 	// A copy is used, as stacking changes the tasks.  It has only the lights of the filters that
 	// are used, so that the others (which may not be plate solved, or be of another scale or
 	// field) have no effect on the size of the result or the checks that follow.
 	CAllStackingTasks work = tasks.subsetForFilters(filters);
 	AddLightFramesToList(work);
 
-	// bitmapsToStack now has every light, with its registration data, so the plate solving
-	// can be checked
+	// bitmapsToStack now has every light, with its registration data, so whether each one was
+	// plate solved can be checked (that it is turned on was checked with the settings, above)
 	const auto filterOf = [&](const CLightFrameInfo& lfi) -> const QString& { return lfi.m_filterName; };
 	QStringList unsolved;
 	for (const auto& lfi : bitmapsToStack)

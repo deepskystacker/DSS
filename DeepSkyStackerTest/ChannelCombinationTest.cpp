@@ -598,3 +598,28 @@ TEST_CASE("The file names of the stacks of the filters", "[Channel]")
 	CHECK(name(u"M31.tif", "Ha", true) == "M31_Ha.tif");
 	CHECK(name(u"/\u00fc/\u00e9.tif", QString::fromUtf16(u"\u03b1"), true) == QString::fromUtf16(u"/\u00fc/\u00e9_\u03b1.tif"));
 }
+
+// This is checked before registering, as without plate solving all the frames would have to be
+// registered again.
+TEST_CASE("Channel combination needs plate solving to be on", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	for (const char* const filter : { "R", "G", "B" })
+		tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, filter), 0);
+	tasks.ResolveTasks();
+
+	Workspace workspace;
+	workspace.Push();
+	workspace.setValue("Register/PlateSolve", false);
+	const auto off = validateChannelCombination(tasks);
+	workspace.setValue("Register/PlateSolve", true);
+	const auto on = validateChannelCombination(tasks);
+	workspace.Pop();
+
+	REQUIRE(off.size() == 1);
+	CHECK(off.front().contains("needs plate solving"));
+	CHECK(on.isEmpty());
+}

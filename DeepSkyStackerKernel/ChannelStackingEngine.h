@@ -15,8 +15,9 @@ namespace DSS
 	//
 	// It looks only at the file lists and the settings, not the images, so it is
 	// quick, and is used by the recap (to tell the user before they start) as well
-	// as just before stacking.  Plate solving isn't checked here, as whether frames
-	// were solved is only known once their registration data has been read.
+	// as just before stacking, and by DeepSkyStackerCL before registering.  Plate
+	// solving must be turned on, but whether the frames were solved isn't checked here,
+	// as that is only known once their registration data has been read.
 	//
 	QStringList validateChannelCombination(const CAllStackingTasks& tasks);
 

@@ -12,6 +12,7 @@
 #include "progressconsole.h"
 #include "FrameList.h"
 #include "StackingEngine.h"
+#include "ChannelStackingEngine.h"
 #include "TIFFUtil.h"
 #include "FITSUtil.h"
 #include "ztrace.h"
@@ -95,6 +96,17 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	{
 		std::cerr << "There are no checked light frames in the file list" << std::endl;
 		return false;
+	}
+
+	// Registering can take a long time, so first check for anything that would only stop the
+	// stacking afterwards.  If plate solving is off, it would all have to be done again.
+	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING) && tasks.isChannelCombining())
+	{
+		if (const QStringList problems = DSS::validateChannelCombination(tasks); !problems.isEmpty())
+		{
+			std::cerr << problems.join('\n').toUtf8().constData() << std::endl;
+			return false;
+		}
 	}
 
 	// The frame chosen as the reference in the file list, or empty if none was
