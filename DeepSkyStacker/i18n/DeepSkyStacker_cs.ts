@@ -2805,7 +2805,7 @@ Použijte ji, pokud plánujete veškeré zpracování provést v jiném softwaru
         <location filename="../StackRecap.cpp" line="695"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
-        <translation>-&gt; Vyrovnání jasu: %1 snímků (%2 : %3) expozice: %4</translation>
+        <translation>-&gt; Vyrovnání temného pozadí: %1 snímků (%2 : %3) expozice: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="673"/>

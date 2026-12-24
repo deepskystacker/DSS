@@ -1104,7 +1104,7 @@ V nastavení zpracování programu DeepSkyStacker je stáhněte, nebo astrometri
         <location filename="../StackingEngine.cpp" line="3052"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
-        <translation>-&gt; Vyrovnání jasu: %1 snímků (%2 : %3) expozice: %4</translation>
+        <translation>-&gt; Vyrovnání temného pozadí: %1 snímků (%2 : %3) expozice: %4</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3090"/>
