@@ -142,6 +142,7 @@ private:
 	bool m_bApplyFilterToCometImage;
 	CPostCalibrationSettings m_PostCalibrationSettings;
 	bool m_bChannelAlign;
+	fs::path m_outputFile{};
 	fs::path m_fileList{};
 	bool m_bChannelMode{ false };
 	bool m_hasFixedRect{ false };
@@ -244,6 +245,13 @@ public:
 	void SetFileList(const fs::path& fileList)
 	{
 		m_fileList = fileList;
+	}
+
+	// The file the caller will save the result in, if it isn't the default one.  The
+	// engine doesn't save the result, but names the stacks of the filters after it.
+	void SetOutputFile(const fs::path& file)
+	{
+		m_outputFile = file;
 	}
 
 	bool channelMode() const noexcept

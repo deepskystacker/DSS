@@ -142,6 +142,9 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		if (!referenceFrame.isEmpty())
 			StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
 
+		// Empty if there was no /O: option, and then the default name is used
+		StackingEngine.SetOutputFile(stackingParams.GetOutputFilename().toStdU16String());
+
 		StackingEngine.SetSaveIntermediate(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_INTERMEDIATE));
 		StackingEngine.SetSaveCalibrated(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_CALIBRATED));
 		StackingEngine.OverrideIntermediateFileFormat(bUseFits ? IFF_FITS : IFF_TIFF);

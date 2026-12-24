@@ -573,3 +573,28 @@ TEST_CASE("The filter of a master is kept in a TIFF", "[Channel]")
 	}
 	std::filesystem::remove(path);
 }
+
+// The stacks of the filters are named after the result, whose name can be anything if the
+// user chose it.
+TEST_CASE("The file names of the stacks of the filters", "[Channel]")
+{
+	const auto name = [](const char16_t* result, const QString& filter, const bool asTIFF)
+	{
+		return QString::fromStdU16String(filterStackFile(fs::path{ result }, filter, asTIFF).generic_u16string());
+	};
+
+	CHECK(name(u"/out/M31.tif", "Ha", true) == "/out/M31_Ha.tif");
+	CHECK(name(u"/out/M31.fits", "Ha", false) == "/out/M31_Ha.fits");
+	// The extension is kept if it is right for the format
+	CHECK(name(u"/out/M31.TIFF", "Ha", true) == "/out/M31_Ha.TIFF");
+	CHECK(name(u"/out/M31.fit", "Ha", false) == "/out/M31_Ha.fit");
+	// and changed if it is wrong
+	CHECK(name(u"/out/M31.tif", "Ha", false) == "/out/M31_Ha.fits");
+	CHECK(name(u"/out/M31.fits", "Ha", true) == "/out/M31_Ha.tif");
+	// Not an extension, so nothing is lost
+	CHECK(name(u"/out/M31", "Ha", true) == "/out/M31_Ha.tif");
+	CHECK(name(u"/out/M31.2026", "Ha", true) == "/out/M31.2026_Ha.tif");
+	// No folder, and names that aren't plain ASCII
+	CHECK(name(u"M31.tif", "Ha", true) == "M31_Ha.tif");
+	CHECK(name(u"/\u00fc/\u00e9.tif", QString::fromUtf16(u"\u03b1"), true) == QString::fromUtf16(u"/\u00fc/\u00e9_\u03b1.tif"));
+}

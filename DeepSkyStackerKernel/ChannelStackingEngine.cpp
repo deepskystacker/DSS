@@ -125,6 +125,28 @@ namespace DSS
 		}
 		return lines;
 	}
+
+	fs::path filterStackFile(const fs::path& result, const QString& filterName, const bool asTIFF)
+	{
+		const QStringList tiffExtensions{ ".tif", ".tiff" };
+		const QStringList fitsExtensions{ ".fits", ".fit", ".fts" };
+
+		fs::path name = result.stem();
+		fs::path extension = result.extension();
+		const QString current = QString::fromStdU16String(extension.u16string());
+		const bool isTIFF = tiffExtensions.contains(current, Qt::CaseInsensitive);
+		const bool isFITS = fitsExtensions.contains(current, Qt::CaseInsensitive);
+
+		// Anything else after a dot is part of the name, such as "M31.2026"
+		if (!isTIFF && !isFITS)
+			name = result.filename();
+		if (asTIFF ? !isTIFF : !isFITS)
+			extension = asTIFF ? ".tif" : ".fits";
+
+		name += fs::path{ QString("_%1").arg(filterName).toStdU16String() };
+		name += extension;
+		return result.parent_path() / name;
+	}
 }
 
 //
@@ -302,13 +324,14 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	m_rcResult = rect;
 
 	// Where the stacks of the filters are saved: the name of the result with the filter added,
-	// in the same folder.  If there is no usable name the stacks are only kept in memory.
+	// in the same folder.  That is the name the user chose if there is one, or else the default.
+	// If there is no usable name the stacks are only kept in memory.
 	// They have the same format as the result, not just to match it: if the user wants a number
 	// added to the name rather than a file replaced, the number is found by looking for a result
 	// with that extension, so with another one the stacks of the last run would be replaced.
-	fs::path stackBase;
+	fs::path stackBase = m_outputFile;
 	const bool saveAsTIFF = m_IntermediateFileFormat == IFF_TIFF;
-	const bool saveStacks = GetDefaultOutputFileName(stackBase, m_fileList, saveAsTIFF);
+	const bool saveStacks = !m_outputFile.empty() || GetDefaultOutputFileName(stackBase, m_fileList, saveAsTIFF);
 
 	std::vector<DSS::FilterStack> filterStacks;
 	bool ok = true;
@@ -398,8 +421,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 			for (int n = 2; std::ranges::any_of(savedNames, [&](const QString& used) { return 0 == used.compare(name, Qt::CaseInsensitive); }); ++n)
 				name = QString("%1_%2").arg(base).arg(n);
 			savedNames.push_back(name);
-			fs::path file = stackBase;
-			file.replace_filename(stackBase.stem().native() + fs::path{ QString("_%1").arg(name).toStdU16String() }.native() + stackBase.extension().native());
+			const fs::path file = DSS::filterStackFile(stackBase, name, saveAsTIFF);
 			if (saveAsTIFF)
 				WriteTIFF(file, filterStack.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
 			else

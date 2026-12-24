@@ -23,4 +23,12 @@ namespace DSS
 	// A summary of the settings for the recap: one line for the mode, then one
 	// line for each filter that is used, with its frame count and what it is for
 	QStringList describeChannelCombination(const CAllStackingTasks& tasks);
+
+	//
+	// The file for the stack of one filter: that of the result with the filter added, so
+	// "M31.tif" gives "M31_Ha.tif".  filterName must already be usable in a file name.
+	// The stacks may not have the format of the result (its name can be anything if the user
+	// chose it), so the extension is changed if it is wrong for the format of the stacks.
+	//
+	fs::path filterStackFile(const fs::path& result, const QString& filterName, bool asTIFF);
 }
