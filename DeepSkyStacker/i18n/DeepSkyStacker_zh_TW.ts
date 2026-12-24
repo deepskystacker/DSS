@@ -12,7 +12,7 @@
     <message>
         <location filename="../BatchStacking.cpp" line="150"/>
         <source>The final image could not be saved in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法將最終影像儲存於 %1</translation>
     </message>
 </context>
 <context>
@@ -439,29 +439,31 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../BatchStacking.cpp" line="170"/>
         <source>The file list could not be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到檔案清單。</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="172"/>
         <source>There are no light frames to stack in the file list.</source>
-        <translation type="unfinished"></translation>
+        <translation>檔案清單中沒有可疊合的天體影像。</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="213"/>
         <source>The light frames could not be stacked.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法疊合天體影像。</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="230"/>
         <source>There were warnings about some of the file lists.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分檔案清單出現了警告。</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="231"/>
         <source>These file lists could not be stacked:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法疊合下列檔案清單：
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -469,119 +471,121 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../ui/ChannelCombination.ui" line="14"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="20"/>
         <source>Enable channel combination</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用色版合成</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="27"/>
         <source>Use luminance frames</source>
-        <translation type="unfinished"></translation>
+        <translation>使用亮度影像</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="57"/>
         <source>Filter multipliers for each output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>各輸出色版的濾光器乘數</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="81"/>
         <source>Add filter</source>
-        <translation type="unfinished"></translation>
+        <translation>增加濾光器</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="88"/>
         <source>Remove filter</source>
-        <translation type="unfinished"></translation>
+        <translation>移除濾光器</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="126"/>
         <source>Luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>亮度</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="132"/>
         <source>Luminance filter</source>
-        <translation type="unfinished"></translation>
+        <translation>亮度濾光器</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="142"/>
         <source>Second luminance filter (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>第二個亮度濾光器（選用）</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="152"/>
         <source>Frames with no filter name are also treated as luminance.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有濾光器名稱的影像也視為亮度影像。</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="162"/>
         <source>Luminance blend</source>
-        <translation type="unfinished"></translation>
+        <translation>亮度混合比例</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="169"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="179"/>
         <source>Luminance coefficients (R, G, B)</source>
-        <translation type="unfinished"></translation>
+        <translation>亮度係數 (R, G, B)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="216"/>
         <source>Reset to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>還原為預設值</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="89"/>
         <source>Filter</source>
-        <translation type="unfinished"></translation>
+        <translation>濾光器</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>R-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>R 輸出</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>G-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>G 輸出</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>B-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>B 輸出</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="127"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
-        <translation type="unfinished"></translation>
+        <translation>預設值 %L1（允許範圍 %L2 至 %L3）</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="262"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
-        <translation type="unfinished"></translation>
+        <translation>缺少天體測量解析所需的檔案，無法使用色版合成。</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="273"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
-        <translation type="unfinished"></translation>
+        <translation>由於色版合成需要，已啟用天體測量解析。未使用天體測量解析進行星點偵測的天體影像必須重新偵測。</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="329"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出色版表格中有一列沒有濾光器名稱。沒有濾光器名稱的影像會當作亮度影像使用。
+請在接受變更之前為該列指定名稱、移除該列，或將其所有輸出值設為 0.0（此值有效）。</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="331"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>濾光器 &quot;%1&quot; 是亮度濾光器，但也出現在輸出色版表格中。
+請在接受變更之前將其從輸出色版表格中移除，或將其所有輸出值設為 0.0（此值有效）。</translation>
     </message>
 </context>
 <context>
@@ -1877,7 +1881,7 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../progressdlg.cpp" line="226"/>
         <source>This was answered with No, as nobody may have been there to ask.</source>
-        <translation type="unfinished"></translation>
+        <translation>由於可能無人回應，已自動回答「否」。</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="260"/>
@@ -2280,12 +2284,12 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../RegisterSettings.cpp" line="317"/>
         <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成需要天體測量解析。若要關閉天體測量解析，請先在「疊合設定」中關閉色版合成。</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="319"/>
         <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有天體測量解析就無法使用色版合成。請啟用天體測量解析，或在「疊合設定」中關閉色版合成。</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="391"/>
@@ -2710,7 +2714,7 @@ Use it if you plan to do all the processing in other software.</source>
     <message>
         <location filename="../StackRecap.cpp" line="462"/>
         <source>no filter</source>
-        <translation type="unfinished"></translation>
+        <translation>無濾光器</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="467"/>
@@ -2889,7 +2893,7 @@ Use it if you plan to do all the processing in other software.</source>
     <message>
         <location filename="../StackSettings.cpp" line="54"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成</translation>
     </message>
     <message>
         <location filename="../StackSettings.cpp" line="60"/>

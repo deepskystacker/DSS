@@ -12,7 +12,7 @@
     <message>
         <location filename="../BatchStacking.cpp" line="150"/>
         <source>The final image could not be saved in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Imaginea finală nu a putut fi salvată în %1</translation>
     </message>
 </context>
 <context>
@@ -441,29 +441,31 @@ Adăugați listele de fișiere dorite pentru stivuire și apăsați OK pentru a 
     <message>
         <location filename="../BatchStacking.cpp" line="170"/>
         <source>The file list could not be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lista de fișiere nu a fost găsită.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="172"/>
         <source>There are no light frames to stack in the file list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lista de fișiere nu conține cadre light de stivuit.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="213"/>
         <source>The light frames could not be stacked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cadrele light nu au putut fi stivuite.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="230"/>
         <source>There were warnings about some of the file lists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Au existat avertismente pentru unele liste de fișiere.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="231"/>
         <source>These file lists could not be stacked:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Aceste liste de fișiere nu au putut fi stivuite:
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -471,119 +473,121 @@ Adăugați listele de fișiere dorite pentru stivuire și apăsați OK pentru a 
     <message>
         <location filename="../ui/ChannelCombination.ui" line="14"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="20"/>
         <source>Enable channel combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Activează combinarea canalelor</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="27"/>
         <source>Use luminance frames</source>
-        <translation type="unfinished"></translation>
+        <translation>Folosește cadre de luminanță</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="57"/>
         <source>Filter multipliers for each output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Multiplicatorii filtrelor pentru fiecare canal de ieșire</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="81"/>
         <source>Add filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Adaugă filtru</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="88"/>
         <source>Remove filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimină filtrul</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="126"/>
         <source>Luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminanță</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="132"/>
         <source>Luminance filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtru de luminanță</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="142"/>
         <source>Second luminance filter (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Al doilea filtru de luminanță (opțional)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="152"/>
         <source>Frames with no filter name are also treated as luminance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cadrele fără nume de filtru sunt tratate tot ca luminanță.</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="162"/>
         <source>Luminance blend</source>
-        <translation type="unfinished"></translation>
+        <translation>Proporția de luminanță</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="169"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="179"/>
         <source>Luminance coefficients (R, G, B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Coeficienți de luminanță (R, G, B)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="216"/>
         <source>Reset to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Revino la valorile implicite</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="89"/>
         <source>Filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtru</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>R-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Ieșire R</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>G-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Ieșire G</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>B-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Ieșire B</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="127"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
-        <translation type="unfinished"></translation>
+        <translation>Valoare implicită %L1 (interval permis: de la %L2 la %L3)</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="262"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor nu poate fi folosită fără fișierele necesare pentru rezolvarea astrometrică.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="273"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rezolvarea astrometrică a fost activată, deoarece este necesară pentru combinarea canalelor. Cadrele light înregistrate fără ea trebuie înregistrate din nou.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="329"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un rând din tabelul canalelor de ieșire nu are nume de filtru. Cadrele fără nume de filtru sunt folosite ca luminanță.
+Dați un nume rândului, eliminați-l sau setați toate valorile lui de ieșire la 0,0 (ceea ce este valid) înainte de a accepta modificările.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="331"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtrul &quot;%1&quot; este un filtru de luminanță și se află și în tabelul canalelor de ieșire.
+Eliminați-l din tabelul canalelor de ieșire sau setați toate valorile lui de ieșire la 0,0 (ceea ce este valid) înainte de a accepta modificările.</translation>
     </message>
 </context>
 <context>
@@ -1888,7 +1892,7 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
     <message>
         <location filename="../progressdlg.cpp" line="226"/>
         <source>This was answered with No, as nobody may have been there to ask.</source>
-        <translation type="unfinished"></translation>
+        <translation>S-a răspuns cu Nu, deoarece este posibil să nu fi fost nimeni care să răspundă.</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="260"/>
@@ -2291,12 +2295,12 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
     <message>
         <location filename="../RegisterSettings.cpp" line="317"/>
         <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor necesită rezolvarea astrometrică. Pentru a o dezactiva, dezactivați mai întâi combinarea canalelor în „Setari stackare”.</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="319"/>
         <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor nu poate fi folosită fără rezolvarea astrometrică. Activați rezolvarea astrometrică sau dezactivați combinarea canalelor în „Setari stackare”.</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="391"/>
@@ -2721,7 +2725,7 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
     <message>
         <location filename="../StackRecap.cpp" line="462"/>
         <source>no filter</source>
-        <translation type="unfinished"></translation>
+        <translation>fără filtru</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="467"/>
@@ -2900,7 +2904,7 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
     <message>
         <location filename="../StackSettings.cpp" line="54"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor</translation>
     </message>
     <message>
         <location filename="../StackSettings.cpp" line="60"/>

@@ -107,12 +107,14 @@
         <source>These files are in the file list %1, but could not be found, so they will not be used:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Dateien stehen in der Bilderliste %1, wurden aber nicht gefunden und werden daher nicht verwendet:
+
+%2</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1728"/>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>und %1 weitere</translation>
     </message>
 </context>
 <context>
@@ -1196,7 +1198,8 @@ Sie sollten kleiner als %L3 Pixel sein,deshalb überprüfe bitte die festgelegte
         <location filename="../StackingEngine.cpp" line="940"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 von %2 Lightframes wurden nicht gestackt, da sie nicht registriert oder ausgerichtet werden konnten:
+%3</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="1203"/>
@@ -1342,53 +1345,55 @@ und DeepSkyStacker eine passende Ausrichtungsmethode zum Referenzframe findet.
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Kanalkombination benötigt Plate-Solving.
+
+Aktivieren Sie „Lightframes durch Plate-Solving der Bilder registrieren“ unter „Registrierungs-Einstellungen“ und registrieren Sie die Lightframes erneut.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="51"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keiner der Lightframes wurde mit einem Filter aufgenommen, der in den Einstellungen der Kanalkombination verwendet wird.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="58"/>
         <source>No light frames are assigned to the %1 channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dem Kanal %1 sind keine Lightframes zugeordnet.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="71"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ist ein Farbbild. Die Kanalkombination benötigt monochrome oder Bayer-Lightframes (CFA).</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Für den Filter &quot;%1&quot; gibt es keine Flatframes.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <location filename="../ChannelStackingEngine.cpp" line="373"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation>(keiner)</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="97"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kometen-Stacking kann nicht zusammen mit der Kanalkombination verwendet werden.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="109"/>
         <source>Channel combination: LRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalkombination: LRGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="110"/>
         <source>Channel combination: RGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalkombination: RGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="122"/>
         <source>luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminanz</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
@@ -1396,36 +1401,43 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 %1
 
 Register the light frames again with plate solving enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Für die Kanalkombination muss das Plate-Solving bei jedem Lightframe erfolgreich gewesen sein. Bei diesen war es das nicht:
+%1
+
+Registrieren Sie die Lightframes erneut mit aktiviertem Plate-Solving.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="253"/>
         <source>No suitable reference frame was found for channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Für die Kanalkombination wurde kein geeignetes Referenzbild gefunden.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="263"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Referenzbild muss ein ausgewählter Lightframe sein, der mit einem der für die Kanalkombination verwendeten Filter aufgenommen wurde.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="281"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Einige Lightframes haben einen feineren Pixelmaßstab als das Referenzbild, sodass Details darin verloren gehen.
+
+Möchten Sie fortfahren?</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="322"/>
         <source>The size of the colour image could not be worked out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Größe des Farbbilds konnte nicht ermittelt werden.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="371"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keiner der Lightframes für den Filter &quot;%1&quot; konnte am Referenzbild ausgerichtet werden.
+
+Möglicherweise sind sie nicht registriert, zeigen einen anderen Teil des Himmels oder sind gegenüber dem Referenzbild gespiegelt.</translation>
     </message>
 </context>
 <context>

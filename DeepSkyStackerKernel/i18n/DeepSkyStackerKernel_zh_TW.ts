@@ -107,12 +107,14 @@
         <source>These files are in the file list %1, but could not be found, so they will not be used:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>下列檔案在檔案清單 %1 中，但找不到，因此不會使用：
+
+%2</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1728"/>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>以及另外 %1 個</translation>
     </message>
 </context>
 <context>
@@ -1197,7 +1199,8 @@ They should be smaller than %L3 pixels, so please check the defined comet centre
         <location filename="../StackingEngine.cpp" line="940"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 幅天體影像中有 %1 幅未疊合，因為無法偵測其星點或對齊：
+%3</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="1203"/>
@@ -1343,53 +1346,55 @@ and help DeepSkyStacker find a transformation between the reference frame and th
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成需要天體測量解析。
+
+請在「星點偵測設定」中啟用「透過天體測量解析偵測影像中的星點」，然後重新對天體影像進行星點偵測。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="51"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有任何天體影像是使用色版合成設定中的濾光器拍攝的。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="58"/>
         <source>No light frames are assigned to the %1 channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有天體影像指派給 %1 色版。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="71"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 是彩色影像。色版合成需要單色或拜耳 (CFA) 天體影像。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>濾光器 &quot;%1&quot; 沒有平場影像。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <location filename="../ChannelStackingEngine.cpp" line="373"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation>（無）</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="97"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>彗星疊合不能與色版合成同時使用。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="109"/>
         <source>Channel combination: LRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成：LRGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="110"/>
         <source>Channel combination: RGB</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成：RGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="122"/>
         <source>luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>亮度</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
@@ -1397,36 +1402,43 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 %1
 
 Register the light frames again with plate solving enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>色版合成要求每幅天體影像都經過天體測量解析。下列影像未經解析：
+%1
+
+請啟用天體測量解析，然後重新對天體影像進行星點偵測。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="253"/>
         <source>No suitable reference frame was found for channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到適合色版合成的基準影像。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="263"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>基準影像必須是已勾選的天體影像，並且使用色版合成所用的濾光器之一拍攝。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="281"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>部分天體影像的像素比例比基準影像更精細，因此會失去其中的細節。
+
+是否繼續？</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="322"/>
         <source>The size of the colour image could not be worked out.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法判定彩色影像的大小。</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="371"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>濾光器 &quot;%1&quot; 的天體影像均無法與基準影像對齊。
+
+這些影像可能未進行星點偵測、拍攝的是天空的其他區域，或者與基準影像互為鏡像。</translation>
     </message>
 </context>
 <context>

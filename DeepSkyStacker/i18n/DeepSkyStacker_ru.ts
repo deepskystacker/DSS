@@ -12,7 +12,7 @@
     <message>
         <location filename="../BatchStacking.cpp" line="150"/>
         <source>The final image could not be saved in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось сохранить итоговое изображение в %1</translation>
     </message>
 </context>
 <context>
@@ -441,29 +441,31 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../BatchStacking.cpp" line="170"/>
         <source>The file list could not be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Список файлов не найден.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="172"/>
         <source>There are no light frames to stack in the file list.</source>
-        <translation type="unfinished"></translation>
+        <translation>В списке файлов нет кадров изображения для сложения.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="213"/>
         <source>The light frames could not be stacked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось сложить кадры изображения.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="230"/>
         <source>There were warnings about some of the file lists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Для некоторых списков файлов были предупреждения.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="231"/>
         <source>These file lists could not be stacked:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось выполнить сложение для этих списков файлов:
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -471,119 +473,121 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../ui/ChannelCombination.ui" line="14"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединение каналов</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="20"/>
         <source>Enable channel combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Включить объединение каналов</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="27"/>
         <source>Use luminance frames</source>
-        <translation type="unfinished"></translation>
+        <translation>Использовать кадры яркости</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="57"/>
         <source>Filter multipliers for each output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Множители фильтров для каждого выходного канала</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="81"/>
         <source>Add filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить фильтр</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="88"/>
         <source>Remove filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить фильтр</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="126"/>
         <source>Luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Яркость</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="132"/>
         <source>Luminance filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Фильтр яркости</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="142"/>
         <source>Second luminance filter (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Второй фильтр яркости (необязательно)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="152"/>
         <source>Frames with no filter name are also treated as luminance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Кадры без имени фильтра также считаются кадрами яркости.</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="162"/>
         <source>Luminance blend</source>
-        <translation type="unfinished"></translation>
+        <translation>Доля яркости</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="169"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="179"/>
         <source>Luminance coefficients (R, G, B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Коэффициенты яркости (R, G, B)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="216"/>
         <source>Reset to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Восстановить значения по умолчанию</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="89"/>
         <source>Filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Фильтр</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>R-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Вых. R</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>G-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Вых. G</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>B-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Вых. B</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="127"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
-        <translation type="unfinished"></translation>
+        <translation>По умолчанию %L1 (допустимый диапазон от %L2 до %L3)</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="262"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединение каналов нельзя использовать без файлов, необходимых для астрометрической привязки.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="273"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Астрометрическая привязка включена, так как она нужна для объединения каналов. Кадры изображения, зарегистрированные без неё, необходимо зарегистрировать заново.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="329"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>В одной из строк таблицы выходных каналов не указано имя фильтра. Кадры без имени фильтра используются как кадры яркости.
+Прежде чем принять изменения, укажите имя, удалите строку или установите все её выходные значения равными 0,0 (это допустимо).</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="331"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Фильтр &quot;%1&quot; является фильтром яркости и также присутствует в таблице выходных каналов.
+Прежде чем принять изменения, удалите его из таблицы выходных каналов или установите все его выходные значения равными 0,0 (это допустимо).</translation>
     </message>
 </context>
 <context>
@@ -1888,7 +1892,7 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../progressdlg.cpp" line="226"/>
         <source>This was answered with No, as nobody may have been there to ask.</source>
-        <translation type="unfinished"></translation>
+        <translation>Был дан ответ «Нет», так как ответить, возможно, было некому.</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="260"/>
@@ -2291,12 +2295,12 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../RegisterSettings.cpp" line="317"/>
         <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Для объединения каналов нужна астрометрическая привязка. Чтобы отключить её, сначала отключите объединение каналов в окне «Настройки сложения».</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="319"/>
         <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединение каналов нельзя использовать без астрометрической привязки. Включите астрометрическую привязку или отключите объединение каналов в окне «Настройки сложения».</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="391"/>
@@ -2721,7 +2725,7 @@ Use it if you plan to do all the processing in other software.</source>
     <message>
         <location filename="../StackRecap.cpp" line="462"/>
         <source>no filter</source>
-        <translation type="unfinished"></translation>
+        <translation>без фильтра</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="467"/>
@@ -2900,7 +2904,7 @@ Use it if you plan to do all the processing in other software.</source>
     <message>
         <location filename="../StackSettings.cpp" line="54"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединение каналов</translation>
     </message>
     <message>
         <location filename="../StackSettings.cpp" line="60"/>

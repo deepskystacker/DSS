@@ -107,12 +107,14 @@
         <source>These files are in the file list %1, but could not be found, so they will not be used:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Deze bestanden staan in de bestandslijst %1, maar zijn niet gevonden en worden dus niet gebruikt:
+
+%2</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1728"/>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>en nog %1</translation>
     </message>
 </context>
 <context>
@@ -1196,7 +1198,8 @@ Ze moeten kleiner zijn dan %L3 pixels, dus controleer de gedefinieerde komeetcen
         <location filename="../StackingEngine.cpp" line="940"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 van %2 light platen zijn niet gestapeld, omdat ze niet konden worden geregistreerd of uitgelijnd:
+%3</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="1203"/>
@@ -1342,53 +1345,55 @@ referentie afbeelding en de anderen.
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaalcombinatie heeft plate solving nodig.
+
+Schakel &quot;Light platen registreren door middel van plate solving&quot; in bij &quot;Registratie Instellingen&quot; en registreer de light platen opnieuw.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="51"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geen van de light platen is gemaakt met een filter dat in de instellingen voor kanaalcombinatie wordt gebruikt.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="58"/>
         <source>No light frames are assigned to the %1 channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Er zijn geen light platen toegewezen aan het kanaal %1.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="71"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 is een kleurenafbeelding. Kanaalcombinatie heeft monochrome of Bayer (CFA) light platen nodig.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Er zijn geen flat platen voor het filter &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <location filename="../ChannelStackingEngine.cpp" line="373"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation>(geen)</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="97"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kometen stapelen kan niet samen met kanaalcombinatie worden gebruikt.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="109"/>
         <source>Channel combination: LRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaalcombinatie: LRGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="110"/>
         <source>Channel combination: RGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaalcombinatie: RGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="122"/>
         <source>luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>luminantie</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
@@ -1396,36 +1401,43 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 %1
 
 Register the light frames again with plate solving enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Voor kanaalcombinatie moet plate solving voor elke light plaat zijn gelukt. Dat is niet zo voor:
+%1
+
+Registreer de light platen opnieuw met plate solving ingeschakeld.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="253"/>
         <source>No suitable reference frame was found for channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Er is geen geschikte referentieplaat gevonden voor kanaalcombinatie.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="263"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>De referentieplaat moet een aangevinkte light plaat zijn, gemaakt met een van de filters die voor kanaalcombinatie worden gebruikt.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="281"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Sommige light platen hebben een fijnere pixelschaal dan de referentieplaat, waardoor er details in verloren gaan.
+
+Wilt u doorgaan?</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="322"/>
         <source>The size of the colour image could not be worked out.</source>
-        <translation type="unfinished"></translation>
+        <translation>De grootte van de kleurenafbeelding kon niet worden bepaald.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="371"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geen van de light platen voor het filter &quot;%1&quot; kon met de referentieplaat worden uitgelijnd.
+
+Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zijn ze gespiegeld ten opzichte van de referentieplaat.</translation>
     </message>
 </context>
 <context>

@@ -107,12 +107,14 @@
         <source>These files are in the file list %1, but could not be found, so they will not be used:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyto soubory jsou v seznamu souborů %1, ale nebyly nalezeny, a proto nebudou použity:
+
+%2</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1728"/>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>a další (%1)</translation>
     </message>
 </context>
 <context>
@@ -1198,7 +1200,8 @@ Měly by být menší než %L3 pixelů, proto prosím zkontrolujte definované s
         <location filename="../StackingEngine.cpp" line="940"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Počet nesloučených aktivních snímků: %1 z %2. Nepodařilo se je zaregistrovat nebo zarovnat:
+%3</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="1203"/>
@@ -1344,53 +1347,55 @@ pomohlo to programu DeepSkyStacke najít přechod mezi referenčním snímkem a 
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kombinace kanálů vyžaduje astrometrické řešení.
+
+Zapněte volbu „Zarovnat aktivní snímky pomocí astrometrického řešení“ v okně „Nastavení zpracování“ a zaregistrujte aktivní snímky znovu.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="51"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný z aktivních snímků nebyl pořízen přes filtr použitý v nastavení kombinace kanálů.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="58"/>
         <source>No light frames are assigned to the %1 channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanálu %1 nejsou přiřazeny žádné aktivní snímky.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="71"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 je barevný obraz. Kombinace kanálů vyžaduje monochromatické nebo Bayerovy (CFA) aktivní snímky.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro filtr &quot;%1&quot; nejsou žádné snímky vyrovnání jasu.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <location filename="../ChannelStackingEngine.cpp" line="373"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation>(žádný)</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="97"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Slučování komet nelze použít společně s kombinací kanálů.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="109"/>
         <source>Channel combination: LRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kombinace kanálů: LRGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="110"/>
         <source>Channel combination: RGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Kombinace kanálů: RGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="122"/>
         <source>luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>jas</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
@@ -1398,36 +1403,43 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 %1
 
 Register the light frames again with plate solving enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kombinace kanálů vyžaduje astrometrické řešení každého aktivního snímku. U těchto snímků chybí:
+%1
+
+Zaregistrujte aktivní snímky znovu se zapnutým astrometrickým řešením.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="253"/>
         <source>No suitable reference frame was found for channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro kombinaci kanálů nebyl nalezen vhodný referenční snímek.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="263"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Referenční snímek musí být zaškrtnutý aktivní snímek pořízený přes jeden z filtrů použitých při kombinaci kanálů.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="281"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Některé aktivní snímky mají jemnější měřítko pixelů než referenční snímek, takže se ztratí část jejich detailů.
+
+Chcete pokračovat?</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="322"/>
         <source>The size of the colour image could not be worked out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se určit velikost barevného obrazu.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="371"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný z aktivních snímků pro filtr &quot;%1&quot; se nepodařilo zarovnat s referenčním snímkem.
+
+Možná nejsou zaregistrované, zachycují jinou část oblohy nebo jsou vůči referenčnímu snímku zrcadlově převrácené.</translation>
     </message>
 </context>
 <context>

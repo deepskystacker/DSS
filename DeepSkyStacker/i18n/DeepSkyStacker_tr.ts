@@ -12,7 +12,7 @@
     <message>
         <location filename="../BatchStacking.cpp" line="150"/>
         <source>The final image could not be saved in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Son görüntü %1 konumuna kaydedilemedi</translation>
     </message>
 </context>
 <context>
@@ -440,29 +440,31 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../BatchStacking.cpp" line="170"/>
         <source>The file list could not be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosya listesi bulunamadı.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="172"/>
         <source>There are no light frames to stack in the file list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosya listesinde istiflenecek görüntü karesi yok.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="213"/>
         <source>The light frames could not be stacked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Görüntü kareleri istiflenemedi.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="230"/>
         <source>There were warnings about some of the file lists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bazı dosya listeleriyle ilgili uyarılar vardı.</translation>
     </message>
     <message>
         <location filename="../BatchStacking.cpp" line="231"/>
         <source>These file lists could not be stacked:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bu dosya listeleri istiflenemedi:
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -470,119 +472,121 @@ Add the file lists you want to stack and click OK to start the stacking processe
     <message>
         <location filename="../ui/ChannelCombination.ui" line="14"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal Birleştirme</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="20"/>
         <source>Enable channel combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal birleştirmeyi etkinleştir</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="27"/>
         <source>Use luminance frames</source>
-        <translation type="unfinished"></translation>
+        <translation>Parlaklık karelerini kullan</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="57"/>
         <source>Filter multipliers for each output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Her çıkış kanalı için filtre çarpanları</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="81"/>
         <source>Add filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtre ekle</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="88"/>
         <source>Remove filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtreyi kaldır</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="126"/>
         <source>Luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>Parlaklık</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="132"/>
         <source>Luminance filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Parlaklık filtresi</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="142"/>
         <source>Second luminance filter (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>İkinci parlaklık filtresi (isteğe bağlı)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="152"/>
         <source>Frames with no filter name are also treated as luminance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtre adı olmayan kareler de parlaklık olarak değerlendirilir.</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="162"/>
         <source>Luminance blend</source>
-        <translation type="unfinished"></translation>
+        <translation>Parlaklık karışımı</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="169"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="179"/>
         <source>Luminance coefficients (R, G, B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Parlaklık katsayıları (R, G, B)</translation>
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="216"/>
         <source>Reset to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Varsayılanlara sıfırla</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="89"/>
         <source>Filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtre</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>R-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>R Çıkışı</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>G-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>G Çıkışı</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="90"/>
         <source>B-Out</source>
-        <translation type="unfinished"></translation>
+        <translation>B Çıkışı</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="127"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
-        <translation type="unfinished"></translation>
+        <translation>Varsayılan %L1 (izin verilen aralık: %L2 - %L3)</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="262"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal birleştirme, plaka çözümlemenin gerektirdiği dosyalar olmadan kullanılamaz.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="273"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal birleştirme için gerekli olduğundan plaka çözümleme açıldı. Plaka çözümleme olmadan hizalanan görüntü karelerinin yeniden hizalanması gerekir.</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="329"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Çıkış kanalı tablosundaki bir satırda filtre adı yok. Filtre adı olmayan kareler parlaklık olarak kullanılır.
+Değişiklikleri kabul etmeden önce satıra bir ad verin, satırı kaldırın veya tüm çıkış değerlerini 0,0 yapın (bu geçerlidir).</translation>
     </message>
     <message>
         <location filename="../ChannelCombination.cpp" line="331"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; filtresi bir parlaklık filtresidir ve aynı zamanda çıkış kanalı tablosunda yer alıyor.
+Değişiklikleri kabul etmeden önce onu çıkış kanalı tablosundan kaldırın veya tüm çıkış değerlerini 0,0 yapın (bu geçerlidir).</translation>
     </message>
 </context>
 <context>
@@ -1881,7 +1885,7 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     <message>
         <location filename="../progressdlg.cpp" line="226"/>
         <source>This was answered with No, as nobody may have been there to ask.</source>
-        <translation type="unfinished"></translation>
+        <translation>Yanıtlayacak kimse olmayabileceği için bu soru Hayır olarak yanıtlandı.</translation>
     </message>
     <message>
         <location filename="../progressdlg.cpp" line="260"/>
@@ -2284,12 +2288,12 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     <message>
         <location filename="../RegisterSettings.cpp" line="317"/>
         <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal birleştirme, plaka çözümleme gerektirir. Plaka çözümlemeyi kapatmak için önce &quot;İstifleme Ayarları&quot; penceresinde kanal birleştirmeyi kapatın.</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="319"/>
         <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal birleştirme, plaka çözümleme olmadan kullanılamaz. Plaka çözümlemeyi açın veya &quot;İstifleme Ayarları&quot; penceresinde kanal birleştirmeyi kapatın.</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="391"/>
@@ -2714,7 +2718,7 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
     <message>
         <location filename="../StackRecap.cpp" line="462"/>
         <source>no filter</source>
-        <translation type="unfinished"></translation>
+        <translation>filtre yok</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="467"/>
@@ -2893,7 +2897,7 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
     <message>
         <location filename="../StackSettings.cpp" line="54"/>
         <source>Channel Combination</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal Birleştirme</translation>
     </message>
     <message>
         <location filename="../StackSettings.cpp" line="60"/>

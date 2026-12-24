@@ -107,12 +107,14 @@
         <source>These files are in the file list %1, but could not be found, so they will not be used:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Aceste fișiere sunt în lista de fișiere %1, dar nu au fost găsite, așa că nu vor fi folosite:
+
+%2</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1728"/>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>și încă %1</translation>
     </message>
 </context>
 <context>
@@ -1197,7 +1199,8 @@ Ar trebui să fie mai mici de %L3 pixeli, așa că vă rugăm să verificați ce
         <location filename="../StackingEngine.cpp" line="940"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Cadre light care nu au fost stivuite: %1 din %2. Acestea nu au putut fi înregistrate sau aliniate:
+%3</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="1203"/>
@@ -1343,53 +1346,55 @@ Verificați/schimbați pragul de detecție pentru stele ca să detectați mai mu
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor necesită rezolvarea astrometrică.
+
+Activați „Înregistrează cadrele light prin rezolvarea astrometrică a imaginilor” în „Înregistrează setările” și înregistrați din nou cadrele light.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="51"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Niciun cadru light nu a fost realizat cu un filtru folosit în setările de combinare a canalelor.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="58"/>
         <source>No light frames are assigned to the %1 channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Niciun cadru light nu este atribuit canalului %1.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="71"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 este o imagine color. Combinarea canalelor necesită cadre light monocrome sau Bayer (CFA).</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu există cadre flat pentru filtrul &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="89"/>
         <location filename="../ChannelStackingEngine.cpp" line="373"/>
         <source>(none)</source>
-        <translation type="unfinished"></translation>
+        <translation>(niciunul)</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="97"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stivuirea cometelor nu poate fi folosită împreună cu combinarea canalelor.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="109"/>
         <source>Channel combination: LRGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor: LRGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="110"/>
         <source>Channel combination: RGB</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor: RGB</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="122"/>
         <source>luminance</source>
-        <translation type="unfinished"></translation>
+        <translation>luminanță</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
@@ -1397,36 +1402,43 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 %1
 
 Register the light frames again with plate solving enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinarea canalelor necesită ca toate cadrele light să fie rezolvate astrometric. Acestea nu au fost:
+%1
+
+Înregistrați din nou cadrele light cu rezolvarea astrometrică activată.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="253"/>
         <source>No suitable reference frame was found for channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu a fost găsit un cadru de referință potrivit pentru combinarea canalelor.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="263"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cadrul de referință trebuie să fie un cadru light bifat, realizat cu unul dintre filtrele folosite la combinarea canalelor.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="281"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Unele cadre light au o scară a pixelilor mai fină decât cadrul de referință, așa că se vor pierde detalii din ele.
+
+Doriți să continuați?</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="322"/>
         <source>The size of the colour image could not be worked out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensiunea imaginii color nu a putut fi determinată.</translation>
     </message>
     <message>
         <location filename="../ChannelStackingEngine.cpp" line="371"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Niciunul dintre cadrele light pentru filtrul &quot;%1&quot; nu a putut fi aliniat cu cadrul de referință.
+
+Este posibil ca acestea să nu fie înregistrate, să fie din altă parte a cerului sau să fie imagini în oglindă față de cadrul de referință.</translation>
     </message>
 </context>
 <context>
