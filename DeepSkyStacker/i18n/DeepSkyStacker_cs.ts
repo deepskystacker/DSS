@@ -306,7 +306,7 @@ Bilineární (dvojité lineární) zarovnání je použitelné ve všech přípa
         <location filename="../AlignmentParameters.cpp" line="43"/>
         <source>Bisquared Alignment
 
-The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
+The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
         <translation>Bisquared zarovnání
 
@@ -316,7 +316,7 @@ Bisquared (dvojité plošné) zarovnání se používá při dostupnosti nejmén
         <location filename="../AlignmentParameters.cpp" line="49"/>
         <source>Bicubic Alignment
 
-The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
+The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
         <translation>Bikubické zarovnání
 

@@ -40,14 +40,14 @@ namespace DSS
             ui->alignBilinear->setChecked(true);
             break;
         case ALIGN_BISQUARED:
-            ui->text->setText(tr("Bisquared Alignment\n\nThe Bisquared Alignment is used when at least 25 stars are"
+            ui->text->setText(tr("Bisquared Alignment\n\nThe Bisquared Alignment is used when at least 25 stars are "
                 "available, else the Bilinear Alignment method is used.",
                 "IDS_ALIGNMENT_BISQUARED"));
             ui->alignBisquared->setChecked(true);
             break;
         case ALIGN_BICUBIC:
-            ui->text->setText(tr("Bicubic Alignment\n\nThe Bicubic method is used when at least 40 stars are"
-                "available, then the Bisquared method is used if 25 to 39 stars are available, then the"
+            ui->text->setText(tr("Bicubic Alignment\n\nThe Bicubic method is used when at least 40 stars are "
+                "available, then the Bisquared method is used if 25 to 39 stars are available, then the "
                 "Bilinear method is used when less than 25 stars are available.",
                 "IDS_ALIGNMENT_BICUBIC"));
             ui->alignBicubic->setChecked(true);

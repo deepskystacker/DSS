@@ -302,7 +302,7 @@ The Bilinear Alignment is used in all cases.</source>
         <location filename="../AlignmentParameters.cpp" line="43"/>
         <source>Bisquared Alignment
 
-The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
+The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
         <translation>25個以上の星が利用可能な場合はバイクアドラティック位置合わせ（Bisquared Alignment）が使用され、それ以外の場合はバイリニア位置合わせ（Bilinear Alignment）手法が使用されます。</translation>
     </message>
@@ -310,7 +310,7 @@ The Bisquared Alignment is used when at least 25 stars areavailable, else the Bi
         <location filename="../AlignmentParameters.cpp" line="49"/>
         <source>Bicubic Alignment
 
-The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
+The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
         <translation>40個以上の星が利用可能な場合はバイキュービック（Bicubic）手法が使用され、25個から39個の場合はバイクアドラティック（Bisquared）手法が、25個未満の場合はバイリニア（Bilinear）手法が使用されます。</translation>
     </message>
