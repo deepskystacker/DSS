@@ -3,6 +3,15 @@
 #include <numbers>
 #include "BilinearParameters.h"
 #include "wcsinfo.h"
+#include "avx.h"
+#include "avx_entropy.h"
+#include "BackgroundCalibration.h"
+#include "ColorBitmap.h"
+#include "EntropyInfo.h"
+#include "GrayBitmap.h"
+#include "PixelTransform.h"
+#include "StackingEngine.h"
+#include "TaskInfo.h"
 
 namespace
 {
@@ -124,4 +133,76 @@ TEST_CASE("Offsets from a WCS transformation are the shift of the centre", "[Bil
 	t->Offsets(dX, dY);
 	CHECK(std::fabs(dX) < 1.0);
 	CHECK(std::fabs(dY) < 1.0);
+}
+
+// An even grey frame has to be even after Bayer drizzle.  That needs the coverage to be
+// added up in the same way as the pixels, so the stacking itself is used here.
+TEST_CASE("The coverage of Bayer drizzle matches the stacking", "[Stacking][BayerDrizzle]")
+{
+	constexpr int W = 60;
+	constexpr int H = 44;
+	constexpr std::uint16_t Value = 6000;
+	const int drizzle = GENERATE(1, 2, 3);
+	const int xBayerOffset = GENERATE(0, 1);
+	// The size of the output compared with the frame: smaller as in intersection
+	// mode, the same, and larger as in mosaic mode
+	const int border = GENERATE(-6, 0, 6);
+	CAPTURE(drizzle, xBayerOffset, border);
+
+	const auto frame = std::make_shared<C16BitGrayBitmap>();
+	REQUIRE(frame->Init(W, H));
+	frame->m_vPixels.assign(W * H, Value);
+	frame->SetCFAType(CFATYPE_RGGB);
+	frame->setXoffset(xBayerOffset);
+	frame->UseRawBayer(true);
+
+	const int outputWidth = (W + 2 * border) * drizzle;
+	const int outputHeight = (H + 2 * border) * drizzle;
+	C96BitFloatColorBitmap sum, coverage;
+	REQUIRE(sum.Init(outputWidth, outputHeight));
+	REQUIRE(coverage.Init(outputWidth, outputHeight));
+
+	CTaskInfo taskInfo;
+	taskInfo.m_Method = MBP_FASTAVERAGE;
+	const auto backgroundCalib = makeBackgroundCalibrator(BCI_OFFSET, BCM_NONE, RBCM_MIDDLE, 1);
+	CEntropyInfo entropyInfo;
+	entropyInfo.Init(frame, 10, nullptr);
+	AvxEntropy avxEntropy(*frame, entropyInfo, nullptr);
+
+	// Two frames, neither of which is aligned with the output pixels
+	for (const QPointF shift : { QPointF{ 0.3, 0.6 }, QPointF{ 1.45, -0.8 } })
+	{
+		CPixelTransform transform;
+		transform.SetPixelSizeMultiplier(drizzle);
+		transform.SetShift((border + shift.x()) * drizzle, (border + shift.y()) * drizzle);
+
+		AvxStacking stacking(0, H, *frame, sum, DSSRect{ 0, 0, outputWidth, outputHeight }, avxEntropy);
+		REQUIRE(stacking.stack(transform, taskInfo, backgroundCalib, std::shared_ptr<CMemoryBitmap>{}, drizzle) == 0);
+		DSS::addBayerDrizzleCoverage(coverage, DSS::BayerDrizzleFrame{ transform, W, H, CFATYPE_RGGB, xBayerOffset, 0 });
+	}
+
+	std::array<int, 3> covered{};
+	int wrong = 0;
+	for (int y = 0; y < outputHeight; ++y)
+	{
+		for (int x = 0; x < outputWidth; ++x)
+		{
+			std::array<double, 3> value{}, cover{};
+			sum.GetPixel(x, y, value[0], value[1], value[2]);
+			// GetValue(), as the coverage is stored without the scale factor of the bitmap
+			coverage.GetValue(x, y, cover[0], cover[1], cover[2]);
+			for (const size_t channel : { 0, 1, 2 })
+			{
+				if (cover[channel] > 0)
+					++covered[channel];
+				// The sums are in units of 1/256 of the 16 bit values
+				if (std::abs(value[channel] - cover[channel] * Value / 256.0) > 1e-3)
+					++wrong;
+			}
+		}
+	}
+	REQUIRE(wrong == 0);
+	// Each colour must have been there, or nothing was tested
+	for (const int count : covered)
+		REQUIRE(count > outputWidth * outputHeight / 10);
 }

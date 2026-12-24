@@ -4,6 +4,7 @@
 #include "RegisterEngine.h"
 #include "PixelTransform.h"
 #include "BackgroundCalibration.h"
+#include "ColorBitmap.h"
 #include "StackingTasks.h"
 
 class CComputeOffsetTask;
@@ -101,6 +102,24 @@ public:
 };
 
 
+namespace DSS
+{
+	// What is needed to work out how much of each colour a frame gave to each
+	// output pixel, when stacking with Bayer drizzle
+	struct BayerDrizzleFrame
+	{
+		CPixelTransform transform;	// Has the drizzle factor too
+		int width{ 0 };				// Size of the input frame, not of the output
+		int height{ 0 };
+		CFATYPE cfaType{ CFATYPE_NONE };
+		int xOffset{ 0 };			// Offsets of the Bayer pattern
+		int yOffset{ 0 };
+	};
+
+	// Adds the coverage of one frame to coverage, which has the size of the output
+	void addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerDrizzleFrame& frame, QPromise<void>* progress = nullptr);
+}
+
 class CStackingEngine final
 {
 private:
@@ -122,7 +141,7 @@ private:
 	std::shared_ptr<CMemoryBitmap> m_pComet;
 	std::vector<CImageCometShift> m_vCometShifts;
 	double m_fStarTrailsAngle;
-	PIXELTRANSFORMVECTOR m_vPixelTransforms;
+	std::vector<DSS::BayerDrizzleFrame> bayerDrizzleFrames;
 	std::shared_ptr<BackgroundCalibrator> backgroundCalib{};
 	std::shared_ptr<CMultiBitmap> m_pMasterLight;
 	CTaskInfo* pTaskInfo;
@@ -132,7 +151,6 @@ private:
 	bool m_bSaveIntermediate;
 	bool m_bSaveCalibratedDebayered;
 	fs::path currentLightFrame;
-	CFATYPE m_InputCFAType;
 	int m_lPixelSizeMultiplier;
 	INTERMEDIATEFILEFORMAT m_IntermediateFileFormat;
 	bool m_bCometStacking;
@@ -166,7 +184,6 @@ public:
 		m_bSaveCalibrated{ CAllStackingTasks::GetSaveCalibrated() },
 		m_bSaveIntermediate{ CAllStackingTasks::GetCreateIntermediates() },
 		m_bSaveCalibratedDebayered{ CAllStackingTasks::GetSaveCalibratedDebayered() },
-		m_InputCFAType{ CFATYPE_NONE },
 		m_lPixelSizeMultiplier{ CAllStackingTasks::GetPixelSizeMultiplier() },
 		m_IntermediateFileFormat{ CAllStackingTasks::GetIntermediateFileFormat() },
 		m_bCometStacking{ false },

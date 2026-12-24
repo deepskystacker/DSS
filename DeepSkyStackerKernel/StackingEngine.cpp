@@ -1298,11 +1298,80 @@ bool CStackingEngine::AdjustEntropyCoverage()
 
 /* ------------------------------------------------------------------- */
 
+// Bayer drizzle gives each output pixel a different amount of each colour, so the
+// stack has to be divided by those amounts.  They are only right if they are added up
+// exactly as AvxStacking::stack() adds the pixels, so this goes over the pixels of the
+// input frame, and spreads each of them over the same output pixels.
+void DSS::addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerDrizzleFrame& frame, QPromise<void>* const progress)
+{
+	const int width = coverage.Width();
+	const int height = coverage.Height();
+	const DSSRect resultRect{ 0, 0, width, height };
+
+	float* const pRed = coverage.GetRedPixel(0, 0);
+	float* const pGreen = coverage.GetGreenPixel(0, 0);
+	float* const pBlue = coverage.GetBluePixel(0, 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed + 1) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pGreen) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pBlue) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+
+#pragma omp parallel default(shared) if(Multitask::GetNrProcessors() > 1)
+	{
+		// One for each thread, so that memory isn't allocated for every pixel
+		PIXELDISPATCHVECTOR dispatches;
+		dispatches.reserve(16);
+
+#pragma omp for schedule(static, 250)
+		for (int j = 0; j < frame.height; ++j)
+		{
+			for (int i = 0; i < frame.width; ++i)
+			{
+				const QPointF ptOut = frame.transform.transform(QPointF(i, j));
+				if (!resultRect.contains(ptOut))
+					continue;
+
+				// Each pixel of the frame only has one colour
+				float* plane = nullptr;
+				switch (GetBayerColor(i, j, frame.cfaType, frame.xOffset, frame.yOffset))
+				{
+				case BAYER_RED:
+					plane = pRed; break;
+				case BAYER_GREEN:
+					plane = pGreen; break;
+				case BAYER_BLUE:
+					plane = pBlue; break;
+				default:
+					continue;
+				}
+
+				// With 2x or 3x drizzle a pixel is spread over a larger area
+				dispatches.clear();
+				ComputePixelDispatch(ptOut, frame.transform.m_lPixelSizeMultiplier, dispatches);
+
+				for (const CPixelDispatch& pixel : dispatches)
+				{
+					if (pixel.m_lX >= 0 && pixel.m_lX < width && pixel.m_lY >= 0 && pixel.m_lY < height)
+					{
+						// Atomic, as other threads can be adding to the same output pixel
+						const size_t offset = static_cast<size_t>(width) * pixel.m_lY + pixel.m_lX;
+						STD_or_BOOST::atomic_ref{ plane[offset] } += static_cast<float>(pixel.m_fPercentage);
+					}
+				}
+			}
+			if (progress != nullptr && omp_get_thread_num() == 0)
+				progress->setProgressValue(j);
+		}
+	}
+}
+
+/* ------------------------------------------------------------------- */
+
 bool CStackingEngine::AdjustBayerDrizzleCoverage()
 {
 	ZFUNCTRACE_RUNTIME();
 
-	if (m_vPixelTransforms.empty())
+	if (bayerDrizzleFrames.empty())
 		return false;
 
 	ZTRACE_RUNTIME("Adjust Bayer Drizzle Coverage");
@@ -1312,78 +1381,25 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 
 	QString strText = QCoreApplication::translate("StackingEngine", "Stacking - Adjust Bayer - Compute adjustment", "IDS_STACKING_COMPUTINGADJUSTMENT");
 	if (m_pProgress != nullptr)
-		m_pProgress->beginMain(strText, static_cast<int>(m_vPixelTransforms.size()), false);
+		m_pProgress->beginMain(strText, static_cast<int>(bayerDrizzleFrames.size()), false);
 
-	float* const pRed = pCover->GetRedPixel(0, 0);
-	float* const pGreen = pCover->GetGreenPixel(0, 0);
-	float* const pBlue = pCover->GetBluePixel(0, 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed + 1) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pGreen) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pBlue) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-
-	for (int lNrBitmaps = 1; const CPixelTransform& PixTransform : m_vPixelTransforms)
+	for (int lNrBitmaps = 1; const DSS::BayerDrizzleFrame& frame : bayerDrizzleFrames)
 	{
 		if (m_pProgress != nullptr)
 		{
-			strText = QCoreApplication::translate("StackingEngine", "Compute adjustment %1 of %2", "IDS_COMPUTINGADJUSTMENT").arg(lNrBitmaps).arg(m_vPixelTransforms.size());
+			strText = QCoreApplication::translate("StackingEngine", "Compute adjustment %1 of %2", "IDS_COMPUTINGADJUSTMENT").arg(lNrBitmaps).arg(bayerDrizzleFrames.size());
 			m_pProgress->setMainProgress(lNrBitmaps, strText);
-			subBar(m_pProgress)->setProgressRange(0, m_rcResult.width() * m_rcResult.height());
+			subBar(m_pProgress)->setProgressRange(0, frame.height);
 		}
 
-#pragma omp parallel for schedule(static, 250) default(shared) shared(PixTransform) if(Multitask::GetNrProcessors() > 1)
-		for (int j = 0; j < m_rcResult.height(); ++j)
-		{
-			for (const int i : std::views::iota(0, m_rcResult.width()))
-			{
-				const QPointF ptOut = PixTransform.transform(QPointF(i, j));
-
-				if (DSSRect{ 0, 0, m_rcResult.width(), m_rcResult.height() }.contains(ptOut))
-				{
-					std::array<int, 4> xcoords, ycoords;
-					std::array<double, 4> percents = ComputeAll4PixelDispatches(ptOut, xcoords, ycoords);
-
-					for (const int n : { 0, 1, 2, 3 })
-					{
-						const int x = xcoords[n];
-						const int y = ycoords[n];
-
-						// For each plane adjust the values
-						if (const float percent = static_cast<float>(percents[n]);
-							percent > 0.0f
-							&& x >= 0 && x < m_rcResult.width()
-							&& y >= 0 && y < m_rcResult.height())
-						{
-							const auto update = [offset = static_cast<size_t>(m_rcResult.width()) * y + x, percent](float* const vals)
-							{
-								STD_or_BOOST::atomic_ref{ vals[offset] } += percent;
-							};
-
-							switch (GetBayerColor(i, j, m_InputCFAType))
-							{
-							case BAYER_RED:   //fRedCover   += pixDispatch.m_fPercentage; break;
-								update(pRed); break;
-							case BAYER_GREEN: //fGreenCover += pixDispatch.m_fPercentage; break;
-								update(pGreen); break;
-							case BAYER_BLUE:  //fBlueCover  += pixDispatch.m_fPercentage; break;
-								update(pBlue); break;
-							default:
-								break;
-							}
-						}
-					}
-				}
-			}
-			if (m_pProgress != nullptr && omp_get_thread_num() == 0)
-				subBar(m_pProgress)->setProgressValue(j * m_rcResult.width());
-		}
+		DSS::addBayerDrizzleCoverage(*pCover, frame, subBar(m_pProgress));
 
 		if (m_pProgress != nullptr && omp_get_thread_num() == 0)
 			m_pProgress->endSub();
 		++lNrBitmaps;
 	}
 
-	m_vPixelTransforms.clear();
+	bayerDrizzleFrames.clear();
 
 	if (m_pProgress != nullptr)
 	{
@@ -1851,8 +1867,8 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			if (pGrayBitmap->GetCFATransformation() == CFAT_RAWBAYER)
 			{
 				// A coverage is needed with Bayer Drizzle
-				m_InputCFAType = pGrayBitmap->GetCFAType();
-				m_vPixelTransforms.push_back(PixTransform);
+				bayerDrizzleFrames.emplace_back(PixTransform, pBitmap->Width(), pBitmap->Height(),
+					pGrayBitmap->GetCFAType(), pGrayBitmap->xOffset(), pGrayBitmap->yOffset());
 			}
 		}
 		else if (pTaskInfo->m_Method == MBP_ENTROPYAVERAGE)
@@ -2508,7 +2524,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 	bool bResult = false;
 	bool bContinue = true;
 
-	m_InputCFAType = CFATYPE_NONE;
+	bayerDrizzleFrames.clear();
 	m_pProgress = pProgress;
 
 	// 1. compute light frames offsets
