@@ -2557,7 +2557,7 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <location filename="../StackRecap.cpp" line="432"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
-        <translation>Etape d&apos;empilement %1&lt;br&gt;  -&gt;%2 images (%2: %3) - temps de pose total : </translation>
+        <translation>Etape d&apos;empilement %1&lt;br&gt;  -&gt;%2 images (%3: %4) - temps de pose total : </translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="450"/>
