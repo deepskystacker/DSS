@@ -87,6 +87,9 @@ Changes for DeepSkyStacker 6.3.1 Beta 1
     the Czech translation used the same name for flats and dark flats.   Translate the text for the offset frames used
     with flats, which had not been translated in any language.
 
+12. macOS 14.4 or later is now required, as that is the oldest version that Qt 6.12.1 supports.   The installer displays
+    an error message and stops if the version of macOS is older than that.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
