@@ -444,7 +444,7 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 	if (terminate) traceControl.setDeleteOnExit(false);
 	if (!terminate)
 	{
-		const std::scoped_lock lock{ collectedErrorsMutex };
+		const QMutexLocker lock{ &collectedErrorsMutex };
 		if (collectErrors)
 		{
 			// The same thing may be wrong with every frame, but need only be said once
@@ -473,7 +473,7 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 
 void DeepSkyStacker::setCollectErrors(bool collect)
 {
-	const std::scoped_lock lock{ collectedErrorsMutex };
+	const QMutexLocker lock{ &collectedErrorsMutex };
 	collectErrors = collect;
 	collectedErrors.clear();
 }
@@ -482,7 +482,7 @@ void DeepSkyStacker::setCollectErrors(bool collect)
 
 QStringList DeepSkyStacker::takeCollectedErrors()
 {
-	const std::scoped_lock lock{ collectedErrorsMutex };
+	const QMutexLocker lock{ &collectedErrorsMutex };
 	return std::exchange(collectedErrors, QStringList{});
 }
 

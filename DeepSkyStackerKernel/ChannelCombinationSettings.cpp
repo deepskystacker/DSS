@@ -70,7 +70,9 @@ namespace DSS
 		// this one can't read.  Rows with missing members have zeros for them.
 		std::vector<FilterMapping> result;
 		const auto document = QJsonDocument::fromJson(string.toUtf8());
-		for (const auto& value : document.array())
+		const QJsonArray rows = document.array();
+		// By value: iterating a const QJsonArray yields temporary proxy objects
+		for (const auto value : rows)
 		{
 			const auto row = value.toObject();
 			result.push_back({ row["f"].toString().simplified(), row["r"].toDouble(), row["g"].toDouble(), row["b"].toDouble() });

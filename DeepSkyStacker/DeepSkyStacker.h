@@ -34,6 +34,7 @@
 **
 **
 ****************************************************************************/
+#include <QMutex>
 #include "dssbase.h"
 #include "undoredostack.h"
 #include "tracecontrol.h"
@@ -150,7 +151,7 @@ public:
 
 private:
 	// Errors can be reported by any of the threads doing the stacking
-	std::mutex collectedErrorsMutex;
+	QMutex collectedErrorsMutex;
 	QStringList collectedErrors;
 	bool collectErrors{ false };
 };
