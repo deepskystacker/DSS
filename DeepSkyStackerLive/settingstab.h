@@ -58,6 +58,7 @@ namespace DSS
 	private:
 		bool dirty;
 		LiveSettings& liveSettings;
+		QLocale numberLocale;	// to show, check and read the numbers that have a decimal point
 		QIntValidator* minImagesValidator;
 		QDoubleValidator* qualityValidator;
 		QIntValidator* starCountValidator;

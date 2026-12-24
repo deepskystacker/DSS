@@ -183,6 +183,15 @@ namespace DSS
 	void SettingsTab::setValidators()
 	{
 		//
+		// The validators, load() and save() must all use the same locale, or a number that the
+		// validator accepts ("7,5" in German) would be read as 0.  Don't use or accept thousands
+		// separators, so that "7.5" can't be typed where the decimal point is a comma.
+		//
+		numberLocale.setNumberOptions(QLocale::OmitGroupSeparator | QLocale::RejectGroupSeparator);
+		for (QDoubleValidator* validator : { qualityValidator, fwhmValidator, offsetValidator, angleValidator })
+			validator->setLocale(numberLocale);
+
+		//
 		// Set validators
 		//
 		quality->setValidator(qualityValidator);
@@ -213,7 +222,7 @@ namespace DSS
 
 		warnQuality->setChecked(liveSettings.IsWarning_Quality());
 		dontStackQuality->setChecked(liveSettings.IsDontStack_Quality());
-		quality->setText(QString::number(liveSettings.getQuality(), 'f', 1));
+		quality->setText(numberLocale.toString(liveSettings.getQuality(), 'f', 1));
 
 		warnStars->setChecked(liveSettings.IsWarning_Stars());
 		dontStackStars->setChecked(liveSettings.IsDontStack_Stars());
@@ -225,15 +234,15 @@ namespace DSS
 
 		warnFWHM->setChecked(liveSettings.IsWarning_FWHM());
 		dontStackFWHM->setChecked(liveSettings.IsDontStack_FWHM());
-		FWHM->setText(QString::number(liveSettings.GetFWHM(), 'f', 1));
+		FWHM->setText(numberLocale.toString(liveSettings.GetFWHM(), 'f', 1));
 
 		warnOffset->setChecked(liveSettings.IsWarning_Offset());
 		dontStackOffset->setChecked(liveSettings.IsDontStack_Offset());
-		offset->setText(QString::number(liveSettings.GetOffset(), 'f', 1));
+		offset->setText(numberLocale.toString(liveSettings.GetOffset(), 'f', 1));
 
 		warnAngle->setChecked(liveSettings.IsWarning_Angle());
 		dontStackAngle->setChecked(liveSettings.IsDontStack_Angle());
-		angle->setText(QString::number(liveSettings.GetAngle(), 'f', 1));
+		angle->setText(numberLocale.toString(liveSettings.GetAngle(), 'f', 1));
 
 		moveNonStackable->setChecked(liveSettings.IsStack_Move());
 
@@ -290,7 +299,7 @@ namespace DSS
 
 		liveSettings.setWarning_Quality(Qt::Checked == warnQuality->checkState());
 		liveSettings.setDontStack_Quality(Qt::Checked == dontStackQuality->checkState());
-		liveSettings.setQuality(quality->text().toDouble());
+		liveSettings.setQuality(numberLocale.toDouble(quality->text()));
 
 		liveSettings.SetWarning_Stars(Qt::Checked == warnStars->checkState());
 		liveSettings.SetDontStack_Stars(Qt::Checked == dontStackStars->checkState());
@@ -302,15 +311,15 @@ namespace DSS
 
 		liveSettings.SetWarning_FWHM(Qt::Checked == warnFWHM->checkState());
 		liveSettings.SetDontStack_FWHM(Qt::Checked == dontStackFWHM->checkState());
-		liveSettings.SetFWHM(FWHM->text().toDouble());
+		liveSettings.SetFWHM(numberLocale.toDouble(FWHM->text()));
 
 		liveSettings.SetWarning_Offset(Qt::Checked == warnOffset->checkState());
 		liveSettings.SetDontStack_Offset(Qt::Checked == dontStackOffset->checkState());
-		liveSettings.SetOffset(offset->text().toDouble());
+		liveSettings.SetOffset(numberLocale.toDouble(offset->text()));
 
 		liveSettings.SetWarning_Angle(Qt::Checked == warnAngle->checkState());
 		liveSettings.SetDontStack_Angle(Qt::Checked == dontStackAngle->checkState());
-		liveSettings.SetAngle(angle->text().toDouble());
+		liveSettings.SetAngle(numberLocale.toDouble(angle->text()));
 
 		liveSettings.SetStack_Move(Qt::Checked == moveNonStackable->checkState());
 
