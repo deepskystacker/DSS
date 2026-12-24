@@ -2501,6 +2501,15 @@ namespace DSS
 		StackRecap	dlg(this);
 
 		dlg.setStackingTasks(&tasks);
+		// The same as when the tasks were first made, for when the channel combination settings change
+		dlg.setRebuildTasks([this, &tasks]()
+			{
+				tasks.Clear();
+				frameList.fillTasks(tasks);
+				tasks.ResolveTasks();
+				if (!selectionRect.isEmpty())
+					tasks.setCustomRectangle(selectionRect);
+			});
 		return dlg.exec();
 	};
 

@@ -26,6 +26,14 @@ namespace DSS
 			pStackingTasks = stackingTasks;
 		}
 
+		// Called to make the tasks again from the list of files.  It is needed when the
+		// channel combination settings are changed here, as they decide how the frames are
+		// put into tasks (by filter and size), and that is only done as the tasks are made.
+		void setRebuildTasks(std::function<void()> rebuild)
+		{
+			rebuildTasks = std::move(rebuild);
+		}
+
 
 	private slots:
 		void accept() override;
@@ -38,6 +46,7 @@ namespace DSS
 		Ui::StackRecap* ui;
 		std::unique_ptr<Workspace> workspace;
 		CAllStackingTasks* pStackingTasks;
+		std::function<void()> rebuildTasks;
 		bool	initialised;
 		QColor windowTextColour;
 		QColor blueColour;

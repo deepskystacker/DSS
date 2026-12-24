@@ -840,6 +840,11 @@ namespace DSS
 
 		if (dlg.exec())
 		{
+			// The tasks have the channel combination settings from when they were made.  If the
+			// user changed them (the dialog saves its changes in the Workspace) the tasks have
+			// to be made again, or the stack would be done as before, and the recap not show them.
+			if (rebuildTasks && pStackingTasks->channelSettings() != DSS::ChannelCombinationSettings::load())
+				rebuildTasks();
 			pStackingTasks->UpdateTasksMethods();
 			fillWithAllTasks();
 		};
