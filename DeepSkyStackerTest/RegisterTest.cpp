@@ -444,3 +444,98 @@ TEST_CASE("An unregistered reference frame is kept when a file list is loaded", 
 	CHECK(referenceIn("reflight") == "frame2.tif");
 	CHECK(referenceIn("light").isEmpty());
 }
+
+namespace
+{
+	// Keeps the messages that would be shown to the user
+	class MessageRecorder final : public DSSBase
+	{
+	public:
+		struct Message
+		{
+			QString text;
+			Method method;
+		};
+		std::vector<Message> messages;
+
+		MessageRecorder() : previous{ DSSBase::instance() } { DSSBase::setInstance(this); }
+		~MessageRecorder() override { DSSBase::setInstance(previous); }
+		MessageRecorder(const MessageRecorder&) = delete;
+		MessageRecorder& operator=(const MessageRecorder&) = delete;
+
+		void reportError(const QString& message, const QString&, Severity, Method method, bool) override
+		{
+			messages.emplace_back(message, method);
+		}
+
+	private:
+		DSSBase* previous;
+	};
+}
+
+TEST_CASE("Files missing from a file list are reported", "[Register][FileList]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	REQUIRE(WriteTIFF(folder / "here.tif", &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	MessageRecorder recorder;
+	const auto load = [&](const QByteArray& lines, const bool batch = false)
+	{
+		const fs::path list = folder / "test.dssfilelist";
+		QFile file{ QString::fromStdU16String(list.generic_u16string()) };
+		REQUIRE(file.open(QIODevice::WriteOnly));
+		file.write("DSS file list\nCHECKED\tTYPE\tFILE\n1\tlight\there.tif\n" + lines);
+		file.close();
+
+		recorder.messages.clear();
+		DSS::FrameList frames;
+		frames.setBatchStacking(batch);
+		frames.loadFilesFromList(list);
+		CHECK(frames.checkedImageCount(PICTURETYPE_LIGHTFRAME) == 1);	// The rest is still loaded
+		frames.clear();
+	};
+
+	SECTION("Nothing is missing")
+	{
+		load("");
+		CHECK(recorder.messages.empty());
+	}
+	SECTION("All in one message, with their names")
+	{
+		load("1\tlight\tgone1.tif\n1\tdark\tgone2.tif\n");
+		REQUIRE(recorder.messages.size() == 1);
+		CHECK(recorder.messages[0].text.contains("/gone1.tif\n"));
+		CHECK(recorder.messages[0].text.contains("/gone2.tif"));
+		CHECK_FALSE(recorder.messages[0].text.contains("here.tif"));
+		CHECK(recorder.messages[0].method == DSSBase::Method::QMessageBox);
+	}
+	SECTION("Unchecked files don't matter, unless it is the reference frame")
+	{
+		load("0\tlight\tgone1.tif\n");
+		CHECK(recorder.messages.empty());
+		load("0\treflight\tgone1.tif\n");
+		CHECK(recorder.messages.size() == 1);
+	}
+	SECTION("Only the first ten names")
+	{
+		QByteArray lines;
+		for (int i = 1; i <= 12; ++i)
+			lines += "1\tlight\tgone" + QByteArray::number(i) + ".tif\n";
+		load(lines);
+		REQUIRE(recorder.messages.size() == 1);
+		CHECK(recorder.messages[0].text.contains("gone10.tif\nand 2 more"));
+		CHECK_FALSE(recorder.messages[0].text.contains("gone11.tif"));
+	}
+	SECTION("Batch stacking isn't held up")
+	{
+		load("1\tlight\ta&b.tif\n", true);
+		REQUIRE(recorder.messages.size() == 1);
+		CHECK(recorder.messages[0].method == DSSBase::Method::QErrorMessage);
+		CHECK(recorder.messages[0].text.contains("<br>"));
+		CHECK(recorder.messages[0].text.contains("a&amp;b.tif"));
+	}
+}

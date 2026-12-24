@@ -357,9 +357,36 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	void FrameList::reportMissingFiles(const fs::path& fileList, const QStringList& missing) const
+	{
+		if (missing.isEmpty())
+			return;
+
+		// All the files may be missing if a folder was moved, so don't fill the screen
+		constexpr qsizetype MaxNames = 10;
+		QString names = missing.first(std::min(missing.size(), MaxNames)).join('\n');
+		if (missing.size() > MaxNames)
+			names += '\n' + QCoreApplication::translate("DSS::FrameList", "and %1 more").arg(missing.size() - MaxNames);
+
+		const QString message = QCoreApplication::translate("DSS::FrameList",
+			"These files are in the file list %1, but could not be found, so they will not be used:\n\n%2")
+			.arg(QString::fromStdU16String(fileList.generic_u16string()), names);
+
+		// A message box waits for the user, so would hold up batch stacking until they came back.
+		// The error message window doesn't, but it displays HTML.
+		if (batchStacking_)
+			DSSBase::instance()->reportError(message.toHtmlEscaped().replace('\n', "<br>"), "",
+				DSSBase::Severity::Warning, DSSBase::Method::QErrorMessage);
+		else
+			DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);
+	}
+
+	/* ------------------------------------------------------------------- */
+
 	FrameList& FrameList::loadFilesFromList(fs::path fileList)
 	{
 		int groupId = 0;
+		QStringList missing;
 		std::error_code ec;
 
 		//
@@ -485,7 +512,10 @@ namespace DSS
 							}
 
 							// Check that the file exists and that it hasn't already been loaded
-							if (is_regular_file(filePath))
+							// (if that can't be found out, such as when a network drive isn't
+							// connected, then it can't be loaded either)
+							std::error_code fileError;
+							if (fs::is_regular_file(filePath, fileError))
 							{
 								//
 								// Check all groups to see if this file has already been loaded
@@ -513,6 +543,11 @@ namespace DSS
 									endInsertRows();
 								}
 							}
+							// Unchecked files wouldn't have been used, and it is quite usual to
+							// uncheck the bad frames and then delete them, so don't mention those.
+							// But the reference frame matters even if it isn't checked.
+							else if (checkState == 1 || PICTURETYPE_REFLIGHTFRAME == Type)
+								missing.append(QString::fromStdU16String(filePath.generic_u16string()));
 						}
 					}
 				}
@@ -523,6 +558,7 @@ namespace DSS
 
 		fs::current_path(oldCWD, ec);
 		setDirty(false);
+		reportMissingFiles(fileList, missing);
 		return *this;
 	}
 

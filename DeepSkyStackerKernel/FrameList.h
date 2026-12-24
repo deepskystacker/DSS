@@ -43,6 +43,8 @@ namespace DSS
 		requires (std::invocable<decltype(Selector), ListBitMap&, bool, const Args&...>)
 		void checkSelective(const bool check, const Args&... args);
 		bool areCheckedImagesCompatibleForChannels(QString& reason) const;
+		// Tells the user which files in a file list were not found, if there are any
+		void reportMissingFiles(const fs::path& fileList, const QStringList& missing) const;
 	public:
 		void checkAbove(double threshold);
 
