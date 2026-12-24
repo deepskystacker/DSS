@@ -207,7 +207,8 @@ namespace DSS
 				QStringList messages = DeepSkyStacker::instance()->takeCollectedErrors();
 				if (result == Result::Failed)
 				{
-					failedLists.append(file);
+					// Only the name, as long paths wrap badly.  The details have the whole path.
+					failedLists.append(QFileInfo{ file }.fileName());
 					if (messages.isEmpty())
 						messages.append(tr("The light frames could not be stacked."));
 				}
@@ -278,7 +279,7 @@ namespace DSS
 		addItemsFor(pathsToAdd, true);
 
 		if (!files.isEmpty()) {
-			settings.setValue(settingKey, QDir{ files.last() }.absolutePath());
+			settings.setValue(settingKey, QFileInfo{ files.last() }.absolutePath());
 		}
 	}
 
