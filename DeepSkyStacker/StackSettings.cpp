@@ -51,7 +51,7 @@ namespace DSS
 		resultTab = ui->tabWidget->addTab(m_resultParameters, m_resultParameters->windowTitle());
 		cometTab = ui->tabWidget->addTab(m_cometStacking, m_cometStacking->windowTitle());;
 		lightTab = ui->tabWidget->addTab(m_lightFrames, tr("Light", "IDS_TYPE_LIGHT"));;
-		channelTab = ui->tabWidget->addTab(m_channelCombination, tr("Channel Combination", "IDS_CHANNELCOMBINATION"));
+		channelTab = ui->tabWidget->addTab(m_channelCombination, tr("Channel Combination"));
 		// The changes can't be accepted while the channel combination settings are contradictory
 		connect(m_channelCombination, &ChannelCombination::validityChanged, this, [this](const bool valid)
 			{

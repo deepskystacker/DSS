@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "ChannelCombination.h"
 #include "StackingTasks.h"
+#include "Workspace.h"
 
 namespace DSS
 {
@@ -84,8 +85,8 @@ namespace DSS
 
 		matrix->setColumnCount(NrCols);
 		matrix->setHorizontalHeaderLabels({
-			tr("Filter", "IDS_CHANNEL_FILTER"),
-			tr("R-Out", "IDS_CHANNEL_ROUT"), tr("G-Out", "IDS_CHANNEL_GOUT"), tr("B-Out", "IDS_CHANNEL_BOUT") });
+			tr("Filter"),
+			tr("R-Out"), tr("G-Out"), tr("B-Out") });
 		matrix->setItemDelegateForColumn(FilterCol, new FilterNameDelegate{ knownFilters, this });
 		for (const int col : { RedCol, GreenCol, BlueCol })
 			matrix->setItemDelegateForColumn(col, new MultiplierDelegate{ this });
@@ -122,7 +123,7 @@ namespace DSS
 		{
 			spinBoxes[channel]->setRange(ChannelCombinationSettings::minimumCoefficient(channel), ChannelCombinationSettings::maximumCoefficient(channel));
 			// %L1 etc. format the numbers in the user's locale (QString::arg(double) does not)
-			spinBoxes[channel]->setToolTip(tr("Default %L1 (permitted range %L2 to %L3)", "IDS_CHANNEL_COEFFICIENTTIP")
+			spinBoxes[channel]->setToolTip(tr("Default %L1 (permitted range %L2 to %L3)")
 				.arg(ChannelCombinationSettings::defaultCoefficients[channel], 0, 'f', 4)
 				.arg(ChannelCombinationSettings::minimumCoefficient(channel), 0, 'f', 4)
 				.arg(ChannelCombinationSettings::maximumCoefficient(channel), 0, 'f', 4));
@@ -162,6 +163,7 @@ namespace DSS
 		// Called each time the tab is shown, not just the first, as the Workspace may have been
 		// changed (by loading a file list) since
 		settings = ChannelCombinationSettings::load();
+		plateSolveNote->clear();
 		fillControls();
 		updateProblem();
 	}
@@ -246,6 +248,20 @@ namespace DSS
 
 	void ChannelCombination::on_enableChannel_clicked(bool checked)
 	{
+		// The frames of the filters can only be aligned (they have different scales, and show
+		// different stars) by plate solving, so rather than leaving the user to find out
+		// when stacking, turn it on.  The Workspace is the one the Register settings use.
+		plateSolveNote->clear();
+		if (checked)
+		{
+			Workspace workspace;
+			if (!workspace.value("Register/PlateSolve", false).toBool())
+			{
+				workspace.setValue("Register/PlateSolve", true);
+				plateSolveNote->setText(tr("Plate solving has been turned on, as channel combination needs it.  "
+					"Light frames that were registered without it must be registered again."));
+			}
+		}
 		settings.enabled = checked;
 		updateEnabled();
 		store();
@@ -298,7 +314,7 @@ namespace DSS
 		if (settings.enabled)
 			for (const QString& name : settings.luminanceFiltersInMatrix())
 				return tr("The filter \"%1\" is a luminance filter and is also in the output channel table.\n"
-					"Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.", "IDS_CHANNEL_LUMINANCEINTABLE").arg(name);
+					"Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.").arg(name);
 		return {};
 	}
 

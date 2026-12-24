@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string comment="IDS_CHANNELCOMBINATION">Channel Combination</string>
+   <string>Channel Combination</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -33,6 +33,16 @@
      <property name="styleSheet">
       <string notr="true">color: red;</string>
      </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="plateSolveNote">
      <property name="text">
       <string/>
      </property>
