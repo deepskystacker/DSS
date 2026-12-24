@@ -84,6 +84,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
+	CFITSIO::cfitsio
 	libraw::raw_r
     TIFF::TIFF
     #Exiv2::exiv2lib
