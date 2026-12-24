@@ -246,7 +246,7 @@ namespace DSS
 			{
 				// Warning about the available space on drive
 				strHTML +=
-					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
 					"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
 				strText = tr("The process temporarily requires %1 of free space on the %2 drive.<br>"
 					"Only %3 are available on this drive.", "IDS_RECAP_WARNINGDISKSPACE")
@@ -268,7 +268,7 @@ namespace DSS
 			if (pStackingTasks->AreCalibratingJPEGFiles())
 			{
 				strHTML +=
-					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
 					"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
 				strText = tr("Warning: you are using dark, flat or bias frames with JPEG files.<br>"
 					"Because of the lossy compression, calibration doesn't work with JPEG files.", "IDS_RECAP_WARNINGJPEG");
@@ -282,7 +282,7 @@ namespace DSS
 				if (!problems.isEmpty())
 				{
 					strHTML +=
-						"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+						"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
 						"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
 					insertHTML(strHTML, problems.join("<br>"), QColorConstants::Red, true, false);
 					strHTML += "</td></tr></table>";
@@ -440,7 +440,7 @@ namespace DSS
 				if (si.m_pLightTask)
 				{
 					strHTML +=
-						"<table border='1px' bgcolorleft=#fff9fa bgcolorright=#f9fbff bordercolordark=#fafafa"
+						"<table border='1px' bgcolorleft=#fff9fa bgcolorright=#f9fbff bordercolordark=#fafafa "
 						"bordercolor=#c0c0c0 bordercolorlight=#c0c0c0  cellspacing=0 cellpadding=5 width='100%'><tr><td>";
 					int			lTaskExposure = 0;
 
