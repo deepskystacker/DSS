@@ -650,6 +650,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(QtMsBuild)\qt.targets" Condition="Exists('$(QtMsBuild)\qt.targets')" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\Translations.targets" />
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
