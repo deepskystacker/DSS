@@ -310,8 +310,21 @@ void	WorkspaceSettings::ReadFromFile(std::FILE * hFile)
 {
 	char szString[1000];
 
+	// A line may be longer than the buffer (the channel combination matrix is a line of JSON
+	// that grows with every filter), and the part that was cut off must not be taken as a
+	// line of its own, so lines are put together from as many pieces as it takes.
+	std::string line;
 	while (fgets(szString, sizeof(szString), hFile))
-		ReadFromString(QString::fromUtf8(szString));
+	{
+		line += szString;
+		if (line.back() == '\n')
+		{
+			ReadFromString(QString::fromUtf8(line.c_str()));
+			line.clear();
+		}
+	}
+	if (!line.empty())
+		ReadFromString(QString::fromUtf8(line.c_str()));
 };
 
 /* ------------------------------------------------------------------- */
