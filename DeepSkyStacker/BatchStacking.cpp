@@ -151,7 +151,7 @@ namespace DSS
 						}
 					}
 					finished = true;
-				});
+				}, Questions::AnswerNo);
 			// It isn't completed if the user cancelled or there was an exception,
 			// but if there was an exception it didn't get to the end either
 			if (finished && !completed)

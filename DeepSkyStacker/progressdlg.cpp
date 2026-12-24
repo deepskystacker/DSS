@@ -197,7 +197,7 @@ namespace DSS
 		widget.setSizePolicy(policy);
 	}
 
-	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work)
+	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work, const Questions questions)
 	{
 		ProgressDlg dlg{ parent };
 		const QPointer<ProgressDlg> dialog{ &dlg };
@@ -217,8 +217,15 @@ namespace DSS
 		hooks.mainText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showMainText(text); }); };
 		hooks.detailText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showDetailText(text); }); };
 		hooks.detail = [post](const QFuture<void>& f) { post([f](ProgressDlg& d) { d.setDetailFuture(f); }); };
-		hooks.warning = [dialog](const QString& text)
+		hooks.warning = [dialog, questions](const QString& text)
 		{
+			if (questions == Questions::AnswerNo)
+			{
+				// The text ends with the question, so say what became of it
+				DSSBase::instance()->reportError(text + "\n\n" +
+					QCoreApplication::translate("DSS::ProgressDlg", "This was answered with No, as nobody may have been there to ask."), "");
+				return false;
+			}
 			bool answer{ true };
 			if (dialog)
 				QMetaObject::invokeMethod(dialog.data(), [&]()
