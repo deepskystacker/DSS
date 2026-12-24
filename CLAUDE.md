@@ -33,8 +33,10 @@ Each project has an `i18n/` directory of Qt `.ts` translation files (ca, cs, de,
 ## Coding conventions (from `Coding Guidelines.md`)
 
 - C++ casts only (no C casts); `qobject_cast` for QObjects, never `dynamic_cast`.
-- camelCase names; **no Hungarian notation**; members may use a trailing underscore (`image_`) (or `m_name` at worst) to avoid clashes with member function names; classes have no `C` prefix (`DeepStack`, not `CDeepStack`); accessors are `description()`/`setDescription()`, not `getDescription()`.
+- camelCase names; **no Hungarian notation**.
+- if it is necessary to avoid clashes with member function names, member variables may use a trailing underscore (`image_`) (or `m_name` at worst).
+- classes have no `C` prefix (`DeepStack`, not `CDeepStack`); accessors are `description()`/`setDescription()`, not `getDescription()`.
 - Prefer `enum class` and `constexpr`/`constinit` over `#define` and plain enums; `using` over `typedef`.
 - Allman braces (opening brace on its own line); omit braces for single-statement bodies; one blank line max; comment lines under ~80 columns.
 - Overrides use `override` without repeating `virtual`.
-- Comment the *why* and *how*, especially for non-obvious algorithms; "clever" code requires explanatory comments.
+- Comment the *why* and *how*, especially for non-obvious algorithms; "clever" code requires explanatory comments.  If in doubt use liberal commenting.
