@@ -229,7 +229,7 @@
         <location filename="../StackingEngine.cpp" line="3159"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>Zkreslení pro vyrovnání jasu</translation>
     </message>
 </context>
 <context>
@@ -1072,7 +1072,7 @@ V nastavení zpracování programu DeepSkyStacker je stáhněte, nebo astrometri
         <location filename="../StackingEngine.cpp" line="3021"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Zkreslení pro vyrovnání jasu: %1 snímků (%2: %3) expozice: %4</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3038"/>

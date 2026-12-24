@@ -2793,7 +2793,7 @@ Utilitzeu-la si teniu previst fer tot el processament en un altre programari.</t
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset: %1 frames (%2: %3) exposició: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>

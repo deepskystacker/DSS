@@ -2794,7 +2794,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>

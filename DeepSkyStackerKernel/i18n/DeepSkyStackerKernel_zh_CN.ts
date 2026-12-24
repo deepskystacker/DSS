@@ -229,7 +229,7 @@
         <location filename="../StackingEngine.cpp" line="3159"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>平场偏置场</translation>
     </message>
 </context>
 <context>
@@ -1037,7 +1037,7 @@ Use the register settings in DeepSkyStacker to download them, or to turn plate s
         <location filename="../StackingEngine.cpp" line="3021"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; 平场偏置场: %1 (%2: %3) 曝光: %4</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3052"/>

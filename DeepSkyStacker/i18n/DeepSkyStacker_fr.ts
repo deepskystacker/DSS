@@ -2795,7 +2795,7 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset : %1 images (%2: %3) temps de pose : %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>

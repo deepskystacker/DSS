@@ -229,7 +229,7 @@
         <location filename="../StackingEngine.cpp" line="3159"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>Flat Bias/Offset</translation>
     </message>
 </context>
 <context>
@@ -1057,7 +1057,7 @@ Use la configuración de registrado de DeepSkyStacker para descargarlos o para d
         <location filename="../StackingEngine.cpp" line="3021"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset: %1 frames (%2: %3) exposición: %4</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3038"/>

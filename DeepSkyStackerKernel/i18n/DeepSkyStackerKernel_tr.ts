@@ -229,7 +229,7 @@
         <location filename="../StackingEngine.cpp" line="3159"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>Düz Ofset</translation>
     </message>
 </context>
 <context>
@@ -1058,7 +1058,7 @@ Dosyaları indirmek veya plaka çözümlemeyi kapatmak için DeepSkyStacker&apos
         <location filename="../StackingEngine.cpp" line="3021"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Düz Ofset: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3038"/>

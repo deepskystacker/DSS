@@ -2777,7 +2777,7 @@ Use it if you plan to do all the processing in other software.</source>
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; フラット用オフセット：%1 枚（%2：%3） 露光：%4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>

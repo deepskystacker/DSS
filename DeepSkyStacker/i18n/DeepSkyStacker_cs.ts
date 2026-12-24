@@ -2799,7 +2799,7 @@ Použijte ji, pokud plánujete veškeré zpracování provést v jiném softwaru
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Zkreslení pro vyrovnání jasu: %1 snímků (%2: %3) expozice: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>

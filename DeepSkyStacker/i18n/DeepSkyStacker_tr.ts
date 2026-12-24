@@ -2791,7 +2791,7 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
         <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Düz Ofset: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="695"/>
