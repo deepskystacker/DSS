@@ -18,6 +18,10 @@ constexpr int TIFFTAG_DSS_TOTALEXPOSURE    = (TIFFTAG_DSS_BASE + 8);
 constexpr int TIFFTAG_DSS_CFATYPE          = (TIFFTAG_DSS_BASE + 9);
 constexpr int TIFFTAG_DSS_APERTURE         = (TIFFTAG_DSS_BASE + 10);
 constexpr int TIFFTAG_DSS_GAIN             = (TIFFTAG_DSS_BASE + 11);
+// The name of the filter the frames were taken through (an ASCII string).  It is
+// what lets a master flat be matched to lights of its filter when channel
+// combination is on, as a TIFF has nowhere else to keep it (FITS has FILTER).
+constexpr int TIFFTAG_DSS_FILTER           = (TIFFTAG_DSS_BASE + 12);
 
 void DSSTIFFInitialize();
 
@@ -44,6 +48,7 @@ protected:
 	int32_t		gain;		// TIFF_LONG
 	uint32_t	nrframes;	// TIFF_LONG
 	QDateTime	m_DateTime;
+	QString		filter;			// TIFF_ASCII, empty if the frames had no filter
 
 public:
 	CTIFFHeader();
@@ -158,6 +163,16 @@ public:
 	QString	getMakeModel() const
 	{
 		return strMakeModel;
+	}
+
+	const QString& filterName() const
+	{
+		return filter;
+	}
+
+	void setFilterName(const QString& name)
+	{
+		filter = name;
 	}
 
 	QDateTime GetDateTime() const

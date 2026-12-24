@@ -19,7 +19,7 @@ using namespace DSS;
 namespace
 {
 
-constexpr size_t NRCUSTOMTIFFTAGS = 12;
+constexpr size_t NRCUSTOMTIFFTAGS = 13;
 
 constexpr std::array<TIFFFieldInfo, NRCUSTOMTIFFTAGS> DssTiffFieldTable {
 {
@@ -46,7 +46,9 @@ constexpr std::array<TIFFFieldInfo, NRCUSTOMTIFFTAGS> DssTiffFieldTable {
 	{ TIFFTAG_DSS_CFATYPE,	1, 1, TIFF_LONG, FIELD_CUSTOM,
 	  false,	false,	const_cast<char*>("DSSCFATYPE") },
 	{ TIFFTAG_DSS_APERTURE, 1, 1, TIFF_FLOAT, FIELD_CUSTOM,
-	  false,	false,	const_cast<char*>("DSSAperture") }
+	  false,	false,	const_cast<char*>("DSSAperture") },
+	{ TIFFTAG_DSS_FILTER, -1, -1, TIFF_ASCII, FIELD_CUSTOM,
+	  false,	false,	const_cast<char*>("DSSFilter") }
 } };
 
 constexpr std::array<uint8_t, 4> TIFF_CFAPattern_RGGB{ 0, 1, 1, 2 };
@@ -242,6 +244,13 @@ bool CTIFFReader::Open()
 			strMakeModel = szModel;
 		else if (TIFFGetField(m_tiff, TIFFTAG_MAKE, &szMake))
 			strMakeModel = szMake;
+
+		// The filter is only there if the frames had one, and only in files DSS wrote
+		char* szFilter = nullptr;
+		if (TIFFGetField(m_tiff, TIFFTAG_DSS_FILTER, &szFilter) && szFilter != nullptr)
+			filter = QString::fromUtf8(szFilter).simplified();
+		else
+			filter.clear();
 
 		if (!TIFFGetField(m_tiff, TIFFTAG_DSS_ISO, &isospeed))
 			isospeed = 0;
@@ -985,6 +994,9 @@ bool CTIFFWriter::Open()
 			if (master)
 				TIFFSetField(m_tiff, TIFFTAG_DSS_MASTER, master);
 
+			if (!filter.isEmpty())
+				TIFFSetField(m_tiff, TIFFTAG_DSS_FILTER, filter.toUtf8().constData());
+
 			if (isospeed)
 				TIFFSetField(m_tiff, TIFFTAG_DSS_ISO, isospeed);
 
@@ -1532,6 +1544,7 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void
 		else
 			tiff.SetAperture(pBitmap->GetAperture());
 		tiff.SetNrFrames(pBitmap->GetNrFrames());
+		tiff.setFilterName(pBitmap->filterName());
 		if (tiff.Open())
 		{
 			bResult = tiff.Write();
@@ -1582,6 +1595,7 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void
 		else
 			tiff.SetAperture(pBitmap->GetAperture());
 		tiff.SetNrFrames(pBitmap->GetNrFrames());
+		tiff.setFilterName(pBitmap->filterName());
 		tiff.SetFormatAndCompression(TIFFFormat, TIFFCompression);
 
 		if (tiff.Open())
@@ -1703,6 +1717,7 @@ bool CTIFFReadInMemoryBitmap::OnOpen()
 		m_pBitmap->SetGain(gain);
 		m_pBitmap->SetExposure(exposureTime);
 		m_pBitmap->SetAperture(aperture);
+		m_pBitmap->setFilterName(filter);
 		m_pBitmap->m_DateTime = m_DateTime;
 
 		QString strDescription;
@@ -1811,6 +1826,7 @@ bool	GetTIFFInfo(const fs::path& szFileName, BitmapInfo & BitmapInfo)
 		BitmapInfo.m_fExposure		= tiff.GetExposureTime();
 		BitmapInfo.m_fAperture		= tiff.GetAperture();
 		BitmapInfo.m_DateTime		= tiff.GetDateTime();
+		BitmapInfo.m_filterName		= tiff.filterName();
 		bResult = true; //tiff.Close();
 	}
 
