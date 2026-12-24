@@ -2220,10 +2220,7 @@ namespace DSS
 
 			CAllStackingTasks tasks;
 
-			frameList.fillTasks(tasks);
-			tasks.ResolveTasks();
-			if (!selectionRect.isEmpty())
-				tasks.setCustomRectangle(selectionRect);
+			makeTasks(tasks);
 
 			dlgSettings.setStackingTasks(&tasks);
 
@@ -2232,6 +2229,13 @@ namespace DSS
 				double fPercent = 20.0;
 				const bool bForceRegister = dlgSettings.isForceRegister();
 				const bool bStackAfter = dlgSettings.isStackAfter(fPercent);
+
+				// The stacking settings can be changed from the register dialog.  The channel
+				// combination settings decide how frames are put into tasks, so if they were
+				// changed the tasks made above are no use.  This has to be before the checks
+				// below, which use the current settings, or they would not match the tasks.
+				if (tasks.channelSettings() != ChannelCombinationSettings::load())
+					makeTasks(tasks);
 
 				if (checkReadOnlyFolders(tasks))
 				{
@@ -2310,10 +2314,7 @@ namespace DSS
 
 			emit statusMessage("");
 
-			frameList.fillTasks(tasks);
-			tasks.ResolveTasks();
-			if (!selectionRect.isEmpty())
-				tasks.setCustomRectangle(selectionRect);
+			makeTasks(tasks);
 
 			if (checkReadOnlyFolders(tasks))
 			{
@@ -2502,16 +2503,20 @@ namespace DSS
 
 		dlg.setStackingTasks(&tasks);
 		// The same as when the tasks were first made, for when the channel combination settings change
-		dlg.setRebuildTasks([this, &tasks]()
-			{
-				tasks.Clear();
-				frameList.fillTasks(tasks);
-				tasks.ResolveTasks();
-				if (!selectionRect.isEmpty())
-					tasks.setCustomRectangle(selectionRect);
-			});
+		dlg.setRebuildTasks([this, &tasks]() { makeTasks(tasks); });
 		return dlg.exec();
 	};
+
+	/* ------------------------------------------------------------------- */
+
+	void StackingDlg::makeTasks(CAllStackingTasks& tasks)
+	{
+		tasks.Clear();
+		frameList.fillTasks(tasks);
+		tasks.ResolveTasks();
+		if (!selectionRect.isEmpty())
+			tasks.setCustomRectangle(selectionRect);
+	}
 
 	/* ------------------------------------------------------------------- */
 
