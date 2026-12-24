@@ -12,6 +12,7 @@
 #include "progressconsole.h"
 #include "FrameList.h"
 #include "StackingEngine.h"
+#include "ChannelStackingEngine.h"
 #include "TIFFUtil.h"
 #include "FITSUtil.h"
 #include "ztrace.h"
@@ -34,13 +35,13 @@ DeepSkyStackerCommandLine::DeepSkyStackerCommandLine(int& argc, char** argv) :
 	DSSBase::setInstance(this);
 }
 
-bool DeepSkyStackerCommandLine::Run()
+ExitCode DeepSkyStackerCommandLine::Run()
 {
 	ConsoleOut() << "DeepSkyStacker " << VERSION_DEEPSKYSTACKER << " Command Line" << Qt::endl << Qt::endl;
 	if (!DecodeCommandLine())
 	{
 		OutputCommandLineHelp();
-		return false;
+		return ExitCode::BAD_COMMAND_LINE;
 	}
 
 	StackingTask* task = new StackingTask(this, Process, GetStackingParams(), ConsoleOut());
@@ -48,7 +49,8 @@ bool DeepSkyStackerCommandLine::Run()
 	QTimer::singleShot(0, task, SLOT(run()));
 	exec();
 
-	return true;
+	// The value from exec() isn't used, as quit() replaces the one set by a fatal error
+	return task->succeeded() && !fatalError ? ExitCode::OK : ExitCode::FAILED;
 }
 
 void DeepSkyStackerCommandLine::reportError(const QString& message, const QString&, Severity, Method, bool terminate)
@@ -57,13 +59,15 @@ void DeepSkyStackerCommandLine::reportError(const QString& message, const QStrin
 	std::cerr << message.toUtf8().constData() << std::endl;
 	if (terminate)
 	{
+		fatalError = true;
 		// QCoreApplication::exit(1);
 		QMetaObject::invokeMethod(QCoreApplication::instance(), "exit", Qt::QueuedConnection,
 			Q_ARG(int, 1));
 	}
 }
 
-void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStream& consoleOut)
+// Returns false if anything that was asked for could not be done
+bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStream& consoleOut)
 {
 	DSS::ProgressConsole progress(stackingParams.GetTerminalMode());
 	DSS::FrameList frameList;
@@ -88,8 +92,29 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	frameList.fillTasks(tasks);
 	tasks.ResolveTasks();
 
-	// Open list file
-	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::REGISTER) || !frameList.countUnregisteredCheckedLightFrames())
+	if (tasks.GetNrLightFrames() == 0)
+	{
+		std::cerr << "There are no checked light frames in the file list" << std::endl;
+		return false;
+	}
+
+	// Registering can take a long time, so first check for anything that would only stop the
+	// stacking afterwards.  If plate solving is off, it would all have to be done again.
+	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING) && tasks.isChannelCombining())
+	{
+		if (const QStringList problems = DSS::validateChannelCombination(tasks); !problems.isEmpty())
+		{
+			std::cerr << problems.join('\n').toUtf8().constData() << std::endl;
+			return false;
+		}
+	}
+
+	// The frame chosen as the reference in the file list, or empty if none was
+	const QString referenceFrame{ frameList.getReferenceFrame() };
+
+	// Frames that aren't registered can't be stacked, and would be left out without saying so.
+	// So register them even if only stacking was asked for, as batch stacking does.
+	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::REGISTER) || frameList.countUnregisteredCheckedLightFrames() != 0)
 	{
 		// Register checked light frames
 		CRegisterEngine	RegisterEngine;
@@ -97,34 +122,73 @@ void DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		const bool forceRegister = stackingParams.IsOptionSet(StackingParams::eStackingOption::FORCE_REGISTER);
 		progress.run([&](DSS::ProgressBars* bars)
 			{
-				bContinue = RegisterEngine.RegisterLightFrames(tasks, frameList.getReferenceFrame(), forceRegister, bars);
+				bContinue = RegisterEngine.RegisterLightFrames(tasks, referenceFrame, forceRegister, bars);
 			});
+
+		// It succeeds even if there were frames that it couldn't read, and carries on without
+		// them.  But if there are none left then it has failed.
+		const auto isRegistered = [](const CFrameInfo& frame)
+		{
+			CLightFrameInfo info;
+			info.SetBitmap(frame.filePath);
+			return info.IsRegistered();
+		};
+		const bool anyRegistered = std::ranges::any_of(tasks.m_vStacks, [&isRegistered](const CStackingInfo& stack)
+			{
+				return stack.m_pLightTask != nullptr && std::ranges::any_of(stack.m_pLightTask->m_vBitmaps, isRegistered);
+			});
+		if (!bContinue || !anyRegistered)
+		{
+			std::cerr << "Registering the light frames failed" << std::endl;
+			return false;
+		}
 	}
-	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING) && bContinue)
+	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING))
 	{
 		// Stack register light frames
 		CStackingEngine StackingEngine;
 		std::shared_ptr<CMemoryBitmap> pBitmap;
+		// Before stacking, as that removes the frames it can't use from the tasks
+		const std::vector<fs::path> wanted = tasks.lightFramesToStack();
+
+		// The stacking engine doesn't get this from the registration, so it must be told as well,
+		// or it will align everything to the frame with the best score instead.
+		if (!referenceFrame.isEmpty())
+			StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
+
+		// Empty if there was no /O: option, and then the default name is used
+		StackingEngine.SetOutputFile(stackingParams.GetOutputFilename().toStdU16String());
 
 		StackingEngine.SetSaveIntermediate(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_INTERMEDIATE));
 		StackingEngine.SetSaveCalibrated(stackingParams.IsOptionSet(StackingParams::eStackingOption::SAVE_CALIBRATED));
 		StackingEngine.OverrideIntermediateFileFormat(bUseFits ? IFF_FITS : IFF_TIFF);
 		progress.run([&](DSS::ProgressBars* bars)
 			{
+				StackingEngine.SetFileList(stackingParams.GetFileList().toStdU16String().c_str());
 				bContinue = StackingEngine.StackLightFrames(tasks, bars, pBitmap);
 			});
-		if (bContinue)
+		if (!bContinue || !pBitmap)
 		{
-			fs::path outputPath(stackingParams.GetOutputFilename().toStdU16String());
-			if (outputPath.empty())
-				StackingEngine.GetDefaultOutputFileName(outputPath, stackingParams.GetFileList().toStdU16String().c_str(), !bUseFits);
+			std::cerr << "Stacking the light frames failed" << std::endl;
+			return false;
+		}
+		if (const QString unstacked = StackingEngine.describeUnstacked(wanted); !unstacked.isEmpty())
+			std::cerr << unstacked.toUtf8().constData() << std::endl;
 
-			stackingParams.SetOutputFile(QString::fromStdU16String(outputPath.generic_u16string().c_str()));
-			StackingEngine.WriteDescription(tasks, outputPath);
-			SaveBitmap(stackingParams, pBitmap);
+		fs::path outputPath(stackingParams.GetOutputFilename().toStdU16String());
+		if (outputPath.empty())
+			StackingEngine.GetDefaultOutputFileName(outputPath, stackingParams.GetFileList().toStdU16String().c_str(), !bUseFits);
+
+		stackingParams.SetOutputFile(QString::fromStdU16String(outputPath.generic_u16string().c_str()));
+		StackingEngine.WriteDescription(tasks, outputPath);
+		if (!SaveBitmap(stackingParams, pBitmap))
+		{
+			std::cerr << "Could not save the final image in " << stackingParams.GetOutputFilename().toUtf8().constData() << std::endl;
+			return false;
 		}
 	}
 	consoleOut << Qt::endl;
+	return true;
 }
 
 bool DeepSkyStackerCommandLine::DecodeCommandLine()
@@ -236,6 +300,13 @@ bool DeepSkyStackerCommandLine::DecodeCommandLine()
 		)
 		bResult = false;
 
+	// If the name of the file list was wrong, that has already been reported
+	if (bResult && GetStackingParams().GetFileList().isEmpty())
+	{
+		ConsoleOut() << "No file list was given" << Qt::endl;
+		bResult = false;
+	}
+
 	return bResult;
 }
 
@@ -248,7 +319,7 @@ void DeepSkyStackerCommandLine::OutputCommandLineHelp()
 	ConsoleOut() << Qt::endl;
 	ConsoleOut() << " /r	        - Register frames (only the ones not already registered)" << Qt::endl;
 	ConsoleOut() << " /R            - Register frames (even the ones already registered)" << Qt::endl;
-	ConsoleOut() << " /S            - Stack frames" << Qt::endl;
+	ConsoleOut() << " /S            - Stack frames (any not already registered are registered first)" << Qt::endl;
 	ConsoleOut() << " /SR           - Save each registered and calibrated light frame in" << Qt::endl;
 	ConsoleOut() << "                 output file format (implies /S)" << Qt::endl;
 	ConsoleOut() << " /SC           - Save each calibrated light frame in" << Qt::endl;
@@ -269,6 +340,11 @@ void DeepSkyStackerCommandLine::OutputCommandLineHelp()
 	ConsoleOut() << "                 1: colored" << Qt::endl;
 	ConsoleOut() << " /FITS         - Override format of output files to be FITS (default is TIFF)" << Qt::endl;
 	ConsoleOut() << "<ListFileName> - Name of a file list saved by DeepSkyStacker" << Qt::endl;
+	ConsoleOut() << Qt::endl;
+	ConsoleOut() << "Exit codes:" << Qt::endl;
+	ConsoleOut() << " 0 - Success" << Qt::endl;
+	ConsoleOut() << " 1 - Registering, stacking or saving the result failed" << Qt::endl;
+	ConsoleOut() << " 2 - The command line was wrong" << Qt::endl;
 	ConsoleOut() << Qt::endl;
 	ConsoleOut() << "Examples:" << Qt::endl;
 	ConsoleOut() << "DeepSkyStackerCL /r /OS1 c:\\MyLists\\SampleList.txt" << Qt::endl;
@@ -307,22 +383,24 @@ bool DeepSkyStackerCommandLine::checkFileCanBeWrittenTo(const QString& path)
 	return true;
 }
 
-void DeepSkyStackerCommandLine::SaveBitmap(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap> pBitmap)
+bool DeepSkyStackerCommandLine::SaveBitmap(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap> pBitmap)
 {
 	if (!(pBitmap && !stackingParams.GetOutputFilename().isEmpty()))
-		return;
+		return false;
 
 	DSS::ProgressConsole progress(stackingParams.GetTerminalMode());
 
 	const QString strText(QCoreApplication::translate("DeepSkyStackerCL", "Saving Final image in %1", "IDS_SAVINGFINAL").arg(stackingParams.GetOutputFilename()));
+	bool saved{ false };
 	progress.run([&](DSS::ProgressBars* bars)
 		{
 			bars->beginMain(strText, 0, false);
-			SaveBitmapWithProgress(stackingParams, pBitmap, subBar(bars));
+			saved = SaveBitmapWithProgress(stackingParams, pBitmap, subBar(bars));
 		});
+	return saved;
 }
 
-void DeepSkyStackerCommandLine::SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress)
+bool DeepSkyStackerCommandLine::SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress)
 {
 
 	bool bMonochrome = pBitmap->IsMonochrome();
@@ -343,7 +421,7 @@ void DeepSkyStackerCommandLine::SaveBitmapWithProgress(StackingParams& stackingP
 		default:
 			break;
 		}
-		WriteFinalFITS(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, fitsformat);
+		return WriteFinalFITS(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, fitsformat);
 	}
 	else
 	{
@@ -364,7 +442,7 @@ void DeepSkyStackerCommandLine::SaveBitmapWithProgress(StackingParams& stackingP
 				break;
 			}
 		}
-		WriteTIFF(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, tiffFormat, stackingParams.GetTiffCompression(), nullptr);
+		return WriteTIFF(stackingParams.GetOutputFilename().toStdU16String(), pBitmap.get(), progress, tiffFormat, stackingParams.GetTiffCompression(), nullptr);
 	}
 }
 
@@ -433,7 +511,5 @@ int main(int argc, char* argv[])
 
 	DeepSkyStackerCommandLine process(argc, argv);
 
-	process.Run();
-
-	return 0;
+	return static_cast<int>(process.Run());
 }

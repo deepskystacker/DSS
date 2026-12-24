@@ -58,6 +58,13 @@ namespace DSS
 		explicit PlateSolveDownloadDlg(QWidget* parent = nullptr);
 		~PlateSolveDownloadDlg() override;
 
+		//
+		// Plate solving needs the index files.  If they aren't present this offers
+		// to download them.  Returns false if they are still not available, when
+		// plate solving must not be turned on.
+		//
+		static bool ensureDataAvailable(QWidget* parent);
+
 	public slots:
 		void reject() override;
 

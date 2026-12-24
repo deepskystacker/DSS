@@ -38,6 +38,7 @@ Técnicos</span></b></p>
 <A href="#stackingmethods">M<span lang="es">é</span>tod<span lang="es">os de 
 Apilamiento</span></A><br>
 <A href="#Drizzle">Drizzle</A><br>
+<A href="#channelcombination">Combinación de canales</A><br>
 <A href="#cometstacking">Apilado de Cometas</A><br>
 <A href="#rawdecod"><span lang="es">Proceso de desarrollo de imágenes R</span>AW</A></span></b></p>
 </blockquote>
@@ -1062,6 +1063,79 @@ hay dos variantes del método </SPAN>Drizzle, <span lang=es>no se los recomienda
 hacerlo</SPAN>.</FONT></P><span lang=ES-ES>
 <hr align=center color=blue SIZE=2 width="100%" noShade>
 </SPAN>
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="channelcombination"></a>Combinación de canales</font></b><br>
+<font face="Arial" size="2">La Combinación de canales crea una imagen en color a partir de imágenes light tomadas 
+con distintos filtros. Usted añade todas las imágenes light a la misma lista de 
+archivos, y DeepSkyStacker apila por separado las de cada filtro. Todos los apilados se 
+alinean con la misma imagen de referencia y después se combinan en una sola imagen RGB o 
+LRGB.<br>
+Se activa en la <A href="userguide.htm#channeltab">pestaña Combinación de canales</A> de la configuración de apilado.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Qué se necesita</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Imágenes light que tengan el nombre del filtro en el 
+archivo. DeepSkyStacker lo lee de la palabra clave FILTER de la cabecera de los archivos 
+FITS y lo muestra en la lista de imágenes. No hay forma de indicar el filtro para otros 
+tipos de archivo, por lo que la Combinación de canales está pensada para archivos 
+FITS.</font></li>
+  <li><font face="Arial" size="2">Imágenes monocromas, o imágenes de una cámara con matriz de 
+Bayer (CFA), que se convierten a gris. No se pueden utilizar imágenes que ya estén en 
+color.</font></li>
+  <li><font face="Arial" size="2">Todas las imágenes light deben haberse registrado con la 
+<A href="#Registering">resolución astrométrica (plate-solving)</A>. Si alguna no se pudo resolver, un 
+mensaje las enumera y no se apila nada. Quítelas o deselecciónelas para continuar sin 
+ellas.</font></li>
+  <li><font face="Arial" size="2">Imágenes light para cada uno de los canales de salida rojo, 
+verde y azul.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2">El apilado de cometas no se puede 
+utilizar con la Combinación de canales.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Imágenes de calibración</b><br>
+Si utiliza imágenes flat, debe haber algunas para cada filtro que se utilice, y se 
+asocian a las imágenes light tomadas con el mismo filtro. Las imágenes dark flat se 
+utilizan para las imágenes flat de todos los filtros, sea cual sea el nombre de filtro 
+que tengan.<br>
+Las imágenes de calibración deben tener el mismo tamaño que las imágenes con las que se 
+utilizan. Por tanto, si usa un binning distinto para algunos filtros, necesita imágenes 
+de calibración para cada binning.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Imagen de referencia y binning</b><br>
+Se utiliza una sola imagen de referencia para todos los filtros, y esta determina la 
+escala de píxeles del resultado. Si no elige ninguna, se utiliza la mejor imagen de 
+luminancia o, si no hay imágenes de luminancia, la mejor imagen del filtro que más 
+contribuye al canal verde. Si elige una, debe estar seleccionada para apilar y haberse 
+tomado con uno de los filtros que se utilizan.<br>
+Las imágenes pueden tener distinto binning (por ejemplo, 1x1 para la luminancia y 2x2 
+para los colores). Las que tienen una escala más gruesa que la de la imagen de 
+referencia se amplían para igualarla. Se le advertirá si alguna tiene una escala más 
+fina, ya que se perderían detalles.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Combinación de los apilados</b><br>
+Se elimina el fondo de cielo de cada apilado. Cada canal de salida es entonces la suma 
+de los apilados multiplicados por los valores de la tabla. Con los valores 
+predeterminados, los filtros R, G y B van a los canales rojo, verde y azul, Ha y SII se 
+suman al canal rojo (SII se multiplica por 1,5, ya que suele ser más débil) y OIII se 
+suma al canal azul. Los filtros que no están en la tabla, o que solo tienen valores 
+cero, no se apilan.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminancia</b><br>
+Si "Usar imágenes de luminancia" está seleccionado, los colores proceden de la imagen 
+RGB y el brillo del apilado de las imágenes de luminancia. Si utiliza dos filtros de 
+luminancia, se usa la media de sus dos apilados.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Luminancia sintética</b><br>
+Si "Usar imágenes de luminancia" está seleccionado pero no hay imágenes de luminancia, 
+se construye una luminancia sintética a partir de los apilados de todos los filtros que 
+contribuyen a los canales rojo, verde o azul. Los apilados se ajustan al mismo brillo y 
+se promedian, dando más peso a los que tienen menos ruido. El resultado tiene menos 
+ruido que un solo apilado y se utiliza igual que una luminancia real.<br>
+La ventana que se muestra antes del apilado le avisa cuando esto vaya a ocurrir. Si sí 
+tiene imágenes de luminancia, compruebe que el nombre del filtro de luminancia en la 
+configuración sea el mismo que el de los archivos. Si no quiere utilizar ninguna 
+luminancia, deseleccione "Usar imágenes de luminancia".</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Archivos que se crean</b><br>
+El apilado de cada filtro se guarda en la misma carpeta que el resultado, con el nombre 
+del filtro añadido al nombre del archivo. Por ejemplo, si el resultado es M31.tif, el 
+apilado del filtro Ha es M31_Ha.tif. Una luminancia sintética se guarda del mismo modo 
+como M31_SyntheticL.tif. Puede utilizar estos archivos para combinar los apilados en 
+otra aplicación.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
 <p align=justify><span lang=ES-ES><b><font color=#ff0000 size=4 face=Arial><a name=cometstacking></A>Apilado para 
 Cometas</FONT></B><br><font size=2 face=Arial>Los cometas son objetos de movimiento rápido y cuando las 
 imágenes de cometas son apiladas dos cosas pueden suceder:<br>- si el alineado entre las imágenes se lleva a cabo 
@@ -1449,7 +1523,11 @@ cellSpacing=0 cellPadding=0 width="87%" border=0>
       ></SPAN></FONT></FONT><font size=2 face=Arial       >light <span lang=es>y cuando la 
       precisión del guiado es superior a 1 píxel </SPAN>(<span lang=es 
       >esto sucede la mayoría de las 
-      veces</SPAN>).</FONT></P></TD>
+      veces</SPAN>).<br>
+<br>
+Si solo hay unas pocas imágenes light, algunos píxeles de la imagen resultante pueden no 
+tener ningún dato de rojo o de azul, y valdrán cero en ese color. Esto es más probable 
+cuando se utiliza con la opción Drizzle 2x o 3x.</FONT></P></TD>
     <td width="49%"><IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287 ></TD></TR></TABLE>
 <p>&nbsp;</P>
 <script type=text/javascript>

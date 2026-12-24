@@ -23,6 +23,7 @@
 <A href="#Stacking">Empilement</A><br>
 <A href="#stackingmethods">Les méthodes d'empilement</A><br>
 <A href="#Drizzle">Drizzle</A><br>
+<A href="#channelcombination">Combinaison des canaux</A><br>
 <A href="#cometstacking">Empilement d'images de comète</A><br>
 <A href="#rawdecod">Décodage et traitement des fichiers RAW</A></font></b></p>
 </blockquote>
@@ -625,6 +626,79 @@ DeepSkyStacker affiche un avertissement quand vous essayez de le faire.</font></
   </span>
   <span>
   <hr width="100%" size="2" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="channelcombination"></a>Combinaison des canaux</font></b><br>
+<font face="Arial" size="2">La Combinaison des canaux crée une image couleur à partir d'images prises avec 
+différents filtres. Vous ajoutez toutes les images à la même liste de fichiers, et 
+DeepSkyStacker empile séparément celles de chaque filtre. Toutes les piles sont alignées 
+sur la même image de référence, puis combinées en une seule image RGB ou LRGB.<br>
+Elle est activée dans l'<A href="userguide.htm#channeltab">onglet Combinaison des canaux</A> des paramètres 
+d'empilement.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Ce qui est nécessaire</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Des images dont le fichier contient le nom du filtre. 
+DeepSkyStacker le lit dans le mot-clé FILTER de l'en-tête des fichiers FITS et l'affiche 
+dans la liste des images. Il n'est pas possible de définir le filtre pour les autres 
+types de fichiers ; la Combinaison des canaux est donc destinée aux fichiers 
+FITS.</font></li>
+  <li><font face="Arial" size="2">Des images monochromes, ou des images provenant d'une caméra 
+à matrice de Bayer (CFA), qui sont converties en gris. Les images déjà en couleur ne 
+peuvent pas être utilisées.</font></li>
+  <li><font face="Arial" size="2">Toutes les images doivent avoir été enregistrées avec la 
+<A href="#Registering">résolution astrométrique (plate-solving)</A>. Si certaines n'ont pas pu être 
+résolues, un message en donne la liste et rien n'est empilé. Retirez-les ou décochez-les 
+pour continuer sans elles.</font></li>
+  <li><font face="Arial" size="2">Des images pour chacun des canaux de sortie rouge, vert et 
+bleu.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2">L'empilement de comètes ne peut pas être 
+utilisé avec la Combinaison des canaux.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Images de calibration</b><br>
+Si vous utilisez des flats, il en faut pour chaque filtre utilisé, et ils sont associés 
+aux images prises avec le même filtre. Les dark flats sont utilisés pour les flats de 
+tous les filtres, quel que soit leur nom de filtre.<br>
+Les images de calibration doivent avoir la même taille que les images avec lesquelles 
+elles sont utilisées. Si vous utilisez un binning différent pour certains filtres, il 
+vous faut donc des images de calibration pour chaque binning.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Image de référence et binning</b><br>
+Une seule image de référence est utilisée pour tous les filtres, et elle fixe l'échelle 
+du résultat. Si vous n'en choisissez pas, la meilleure image de luminance est utilisée 
+ou, en l'absence d'images de luminance, la meilleure image du filtre qui contribue le 
+plus au canal vert. Si vous en choisissez une, elle doit être cochée et avoir été prise 
+avec l'un des filtres utilisés.<br>
+Les images peuvent avoir des binnings différents (par exemple 1x1 pour la luminance et 
+2x2 pour les couleurs). Celles dont l'échelle est plus grossière que celle de l'image de 
+référence sont agrandies en conséquence. Vous êtes averti si certaines ont une échelle 
+plus fine, car des détails seraient perdus.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Combinaison des piles</b><br>
+Le fond de ciel est retiré de chaque pile. Chaque canal de sortie est ensuite la somme 
+des piles multipliées par les valeurs du tableau. Avec les valeurs par défaut, les 
+filtres R, G et B vont dans les canaux rouge, vert et bleu, Ha et SII sont ajoutés au 
+canal rouge (SII est multiplié par 1,5 car il est généralement plus faible) et OIII est 
+ajouté au canal bleu. Les filtres qui ne figurent pas dans le tableau, ou dont toutes 
+les valeurs sont nulles, ne sont pas empilés.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminance</b><br>
+Si « Utiliser les images de luminance » est coché, les couleurs proviennent de l'image 
+RGB et la luminosité de la pile des images de luminance. Si vous utilisez deux filtres 
+de luminance, c'est la moyenne de leurs deux piles qui est utilisée.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Luminance synthétique</b><br>
+Si « Utiliser les images de luminance » est coché mais qu'il n'y a aucune image de 
+luminance, une luminance synthétique est construite à partir des piles de tous les 
+filtres qui contribuent aux canaux rouge, vert ou bleu. Les piles sont ramenées à la 
+même luminosité puis moyennées, avec un poids plus important pour celles qui ont le 
+moins de bruit. Le résultat a moins de bruit qu'une seule pile, et il est utilisé de la 
+même manière qu'une vraie luminance.<br>
+L'écran affiché avant l'empilement vous prévient lorsque ce sera le cas. Si vous avez 
+bien des images de luminance, vérifiez que le nom du filtre de luminance dans les 
+paramètres est le même que dans les fichiers. Si vous ne voulez utiliser aucune 
+luminance, décochez « Utiliser les images de luminance ».</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Fichiers créés</b><br>
+La pile de chaque filtre est enregistrée dans le même répertoire que le résultat, avec 
+le nom du filtre ajouté au nom du fichier. Par exemple, si le résultat est M31.tif, la 
+pile du filtre Ha est M31_Ha.tif. Une luminance synthétique est enregistrée de la même 
+manière sous le nom M31_SyntheticL.tif. Vous pouvez utiliser ces fichiers pour combiner 
+les piles dans un autre logiciel.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font size="4" face="Arial" color="#ff0000">
 <a name="cometstacking"></a>Empilement d'images de comète</font></b><br>
 <font size="2" face="Arial">Les comètes sont des objets se déplaçant rapidement 
@@ -967,7 +1041,11 @@ couleurs à partir de la matrice de Bayer- <font color="#0000ff">Le Bayer drizzl
     <br>
     Cette méthode donne d'excellent résultats lorsqu'un nombre important 
     d'images est disponible et lorsque la précision du suivi ou de l'autoguidage 
-    est inférieure au pixel (ce qui est quasiment tout le temps le cas).</font></p></td>
+    est inférieure au pixel (ce qui est quasiment tout le temps le cas).<br>
+<br>
+S'il n'y a que quelques images, certains pixels de l'image résultante peuvent n'avoir 
+aucune information rouge ou bleue, et vaudront zéro dans cette couleur. C'est plus 
+probable lorsque cette méthode est utilisée avec l'option Drizzle x2 ou x3.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

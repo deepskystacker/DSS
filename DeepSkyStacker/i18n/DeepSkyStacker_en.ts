@@ -16,7 +16,7 @@
 <context>
     <name>DSS::ProcessingDlg</name>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="837"/>
+        <location filename="../ProcessingDlg.cpp" line="842"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -51,7 +51,7 @@ This operation cannot be reversed or cancelled.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingDlg.cpp" line="1033"/>
+        <location filename="../StackingDlg.cpp" line="1019"/>
         <source>%n files selected</source>
         <comment>IDS_MULTIPLEFILESELECTED</comment>
         <translation>

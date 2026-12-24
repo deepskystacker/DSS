@@ -149,12 +149,8 @@ DeepSkyStacker is only supporting uncompressed TIFF files or LZW and ZIP
 However, TIFF files come in many flavours and sometimes the decoding may go 
 wrong especially while decoding EXIF information.<br>
 It is possible to disable EXIF decoding when reading TIFF files by adding the 
-following registry key under <b>HKEY_CURRENT_USER\Software\DeepSkyStacker</b>: 
-SkipTIFFExifInfo (DWORD) with a value of 1.<br>
-<br>
-If you don't know how to add the registry key, you can download this
-<A href="../download/DSS_SkipTIFFExifInfo.reg">small file</A> and double-click 
-on it. It will add the registry key for you.</span></p>
+following registry key under <b>HKEY_CURRENT_USER\Software\DeepSkyStacker\DeepSkyStacker5</b>: 
+SkipTIFFExifInfo (DWORD) with a value of 1.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify">
 <font size="2" face="Arial"><b>My FITS files are not correctly decoded.<br>
@@ -316,7 +312,11 @@ Processing Tab</A>.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font size="2"><span style="FONT-FAMILY: Arial"><b>How do I 
 align the resulting images of 4 stacks (red, green, blue and luminance)?<br>
-</b>To align the resulting images on the same reference frame just add the 
+</b>The easiest way is to put all the light frames in one file list and use <A 
+href="technical.htm#channelcombination">Channel Combination</A>, which stacks each 
+filter separately, aligns the stacks and combines them into one colour image.<br>
+<br>
+If you want to stack them yourself instead, turn Channel Combination off. To align the resulting images on the same reference frame just add the 
 reference frame to the list even if it is not from the same stack, force 
 DeepSkyStacker to use it as the reference frame (using the
 <A href="userguide.htm#contextmenu">context menu</A>) but left it unchecked. <br>

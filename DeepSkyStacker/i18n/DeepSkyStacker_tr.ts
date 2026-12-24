@@ -4,10 +4,15 @@
 <context>
     <name>BatchStacking</name>
     <message>
-        <location filename="../BatchStacking.cpp" line="108"/>
+        <location filename="../BatchStacking.cpp" line="131"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Son görüntüyü kaydediyor %1</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="150"/>
+        <source>The final image could not be saved in %1</source>
+        <translation>Son görüntü %1 konumuna kaydedilemedi</translation>
     </message>
 </context>
 <context>
@@ -301,7 +306,7 @@ The Bilinear Alignment is used in all cases.</source>
         <location filename="../AlignmentParameters.cpp" line="43"/>
         <source>Bisquared Alignment
 
-The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
+The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
         <translation>İki Kareli Hizalama
 İki Kareli Hizalama en az 25 yıldızın olduğu durumda yapılabilir, aksi takdirde İki Çizgili Hizalama yöntemi kullanılır.</translation>
@@ -310,7 +315,7 @@ The Bisquared Alignment is used when at least 25 stars areavailable, else the Bi
         <location filename="../AlignmentParameters.cpp" line="49"/>
         <source>Bicubic Alignment
 
-The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
+The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
         <translation>İki Küplüi Hizalama
 
@@ -431,6 +436,157 @@ Add the file lists you want to stack and click OK to start the stacking processe
         <source>Clear List</source>
         <comment>IDC_CLEARLIST</comment>
         <translation>Listeyi temizle</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="170"/>
+        <source>The file list could not be found.</source>
+        <translation>Dosya listesi bulunamadı.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="172"/>
+        <source>There are no light frames to stack in the file list.</source>
+        <translation>Dosya listesinde istiflenecek görüntü karesi yok.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="213"/>
+        <source>The light frames could not be stacked.</source>
+        <translation>Görüntü kareleri istiflenemedi.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="230"/>
+        <source>There were warnings about some of the file lists.</source>
+        <translation>Bazı dosya listeleriyle ilgili uyarılar vardı.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="231"/>
+        <source>These file lists could not be stacked:
+
+%1</source>
+        <translation>Bu dosya listeleri istiflenemedi:
+
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>DSS::ChannelCombination</name>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="14"/>
+        <source>Channel Combination</source>
+        <translation>Kanal Birleştirme</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="20"/>
+        <source>Enable channel combination</source>
+        <translation>Kanal birleştirmeyi etkinleştir</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="27"/>
+        <source>Use luminance frames</source>
+        <translation>Parlaklık karelerini kullan</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="57"/>
+        <source>Filter multipliers for each output channel</source>
+        <translation>Her çıkış kanalı için filtre çarpanları</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="81"/>
+        <source>Add filter</source>
+        <translation>Filtre ekle</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="88"/>
+        <source>Remove filter</source>
+        <translation>Filtreyi kaldır</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="126"/>
+        <source>Luminance</source>
+        <translation>Parlaklık</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="132"/>
+        <source>Luminance filter</source>
+        <translation>Parlaklık filtresi</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="142"/>
+        <source>Second luminance filter (optional)</source>
+        <translation>İkinci parlaklık filtresi (isteğe bağlı)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="152"/>
+        <source>Frames with no filter name are also treated as luminance.</source>
+        <translation>Filtre adı olmayan kareler de parlaklık olarak değerlendirilir.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="162"/>
+        <source>Luminance blend</source>
+        <translation>Parlaklık karışımı</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="169"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="179"/>
+        <source>Luminance coefficients (R, G, B)</source>
+        <translation>Parlaklık katsayıları (R, G, B)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="216"/>
+        <source>Reset to defaults</source>
+        <translation>Varsayılanlara sıfırla</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="89"/>
+        <source>Filter</source>
+        <translation>Filtre</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>R-Out</source>
+        <translation>R Çıkışı</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>G-Out</source>
+        <translation>G Çıkışı</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>B-Out</source>
+        <translation>B Çıkışı</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="127"/>
+        <source>Default %L1 (permitted range %L2 to %L3)</source>
+        <translation>Varsayılan %L1 (izin verilen aralık: %L2 - %L3)</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="262"/>
+        <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
+        <translation>Kanal birleştirme, plaka çözümlemenin gerektirdiği dosyalar olmadan kullanılamaz.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="273"/>
+        <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
+        <translation>Kanal birleştirme için gerekli olduğundan plaka çözümleme açıldı. Plaka çözümleme olmadan hizalanan görüntü karelerinin yeniden hizalanması gerekir.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="329"/>
+        <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
+Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>Çıkış kanalı tablosundaki bir satırda filtre adı yok. Filtre adı olmayan kareler parlaklık olarak kullanılır.
+Değişiklikleri kabul etmeden önce satıra bir ad verin, satırı kaldırın veya tüm çıkış değerlerini 0,0 yapın (bu geçerlidir).</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="331"/>
+        <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
+Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>&quot;%1&quot; filtresi bir parlaklık filtresidir ve aynı zamanda çıkış kanalı tablosunda yer alıyor.
+Değişiklikleri kabul etmeden önce onu çıkış kanalı tablosundan kaldırın veya tüm çıkış değerlerini 0,0 yapın (bu geçerlidir).</translation>
     </message>
 </context>
 <context>
@@ -839,13 +995,13 @@ Tick this box to keep the trace file.</source>
     </message>
     <message>
         <location filename="../ExplorerBar.cpp" line="583"/>
-        <location filename="../ExplorerBar.cpp" line="638"/>
+        <location filename="../ExplorerBar.cpp" line="643"/>
         <source>DSS Settings Files (*.dsssettings)</source>
         <comment>IDS_FILTER_SETTINGFILE</comment>
         <translation>DeepSkyStacker Ayarları (*.dsssettings)</translation>
     </message>
     <message>
-        <location filename="../ExplorerBar.cpp" line="633"/>
+        <location filename="../ExplorerBar.cpp" line="638"/>
         <source>Save DeepSkyStacker Settings</source>
         <comment>IDS_TITLE_SAVESETTINGS</comment>
         <translation>DeepSkyStacker Ayarlarını Kaydet</translation>
@@ -1147,7 +1303,7 @@ veya yakınlaştırmak için fare tekerleğini kullanın
         <translation>&lt;Çıktı Klasörü&gt;</translation>
     </message>
     <message>
-        <location filename="../OutputTab.cpp" line="135"/>
+        <location filename="../OutputTab.cpp" line="138"/>
         <source>Select Output Folder</source>
         <comment>IDS_SELECTOUTPUTFOLDER</comment>
         <translation>Çıktı Klasörünü Seçin</translation>
@@ -1177,52 +1333,52 @@ veya yakınlaştırmak için fare tekerleğini kullanın
     </message>
     <message>
         <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>Download</source>
         <translation>İndir</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="94"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Plaka çözümleme dosyaları için klasör seçin</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Lütfen bir klasörün tam yolunu girin.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>The files are already present in this directory.</source>
         <translation>Dosyalar bu klasörde zaten mevcut.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="119"/>
         <source>Use</source>
         <translation>Kullan</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="131"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>Bu klasör için boş alan belirlenemiyor.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="137"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Dosyalar %1 yer kaplayacak.  Kurulum sırasında gereken boş alan: %2.  Kullanılabilir: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="143"/>
         <source>There is not enough free space.</source>
         <translation>Yeterli boş alan yok.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="187"/>
         <source>Connecting...</source>
         <translation>Bağlanılıyor...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="233"/>
         <source>Cancelling...</source>
         <translation>İptal ediliyor...</translation>
     </message>
@@ -1417,7 +1573,7 @@ Algılanan Soğuk Pikseller: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="755"/>
+        <location filename="../ui/ProcessingControls.ui" line="758"/>
         <source>Colour Balance</source>
         <translation>Renk Dengesi</translation>
     </message>
@@ -1497,45 +1653,45 @@ Algılanan Soğuk Pikseller: %L3 (%L4%)
         <translation>Esneme Faktörü</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="607"/>
+        <location filename="../ui/ProcessingControls.ui" line="610"/>
         <source>Black Point</source>
         <translation>Siyah Nokta</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="672"/>
+        <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>İnsan ağırlıklı parlaklık</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <location filename="../ui/ProcessingControls.ui" line="695"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Geçerli görüntüden siyah noktayı ve beta değerlerini otomatik olarak tahmin eder.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="959"/>
+        <location filename="../ui/ProcessingControls.ui" line="962"/>
         <source>Saturation</source>
         <translation>Doygunluk</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="978"/>
+        <location filename="../ui/ProcessingControls.ui" line="981"/>
         <source>Saturation shift</source>
         <translation>Doygunluk kayması</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1040"/>
+        <location filename="../ui/ProcessingControls.ui" line="1043"/>
         <source>Vibrance</source>
         <translation>Canlılık</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1139"/>
+        <location filename="../ui/ProcessingControls.ui" line="1142"/>
         <source>Preview</source>
         <translation>Önizleme</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="732"/>
-        <location filename="../ui/ProcessingControls.ui" line="936"/>
-        <location filename="../ui/ProcessingControls.ui" line="1111"/>
+        <location filename="../ui/ProcessingControls.ui" line="735"/>
+        <location filename="../ui/ProcessingControls.ui" line="939"/>
+        <location filename="../ui/ProcessingControls.ui" line="1114"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Uygula</translation>
@@ -1549,22 +1705,22 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="698"/>
         <source>Autostretch</source>
         <translation>Otomatik Genişletme</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1162"/>
+        <location filename="../ui/ProcessingControls.ui" line="1165"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Black Levelnin altındaki pikselleri mavi, White Levelnin üstündeki pikselleri kırmızı olarak göster.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1168"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Gölge ve Vurgu kırpmasını göster</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1245"/>
+        <location filename="../ui/ProcessingControls.ui" line="1248"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Sıfırla</translation>
@@ -1573,7 +1729,7 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1243"/>
+        <location filename="../ProcessingDlg.cpp" line="1248"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Değişiklikleri kaydetmek ister misiniz?</translation>
@@ -1598,70 +1754,70 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="651"/>
+        <location filename="../ProcessingDlg.cpp" line="656"/>
         <source>Failed to load image %1</source>
         <translation>%1 resmi yüklenemedi</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="685"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="686"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü 32 bit/ch -tamsayı (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="687"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü  32 bit/ch - rasyonel (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="688"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="684"/>
+        <location filename="../ProcessingDlg.cpp" line="689"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 32 bit/ch - tamsayı (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="690"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 32 bit/ch -rasyonel (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="694"/>
+        <location filename="../ProcessingDlg.cpp" line="699"/>
         <source>Save Image</source>
         <translation>Resmi Kaydet</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="798"/>
+        <location filename="../ProcessingDlg.cpp" line="803"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Kaydedilecek dosya yok.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="813"/>
+        <location filename="../ProcessingDlg.cpp" line="818"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Herhangi bir bilgi mevcut değil</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="836"/>
+        <location filename="../ProcessingDlg.cpp" line="841"/>
         <source>Exposure: %1 </source>
         <translation>Poz süresi: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="837"/>
+        <location filename="../ProcessingDlg.cpp" line="842"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1669,40 +1825,40 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1415"/>
+        <location filename="../ProcessingDlg.cpp" line="1420"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
         <translation>MTF Genişletme: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1428"/>
+        <location filename="../ProcessingDlg.cpp" line="1433"/>
         <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
         <translation>ASinH germe: beta %L1, bp %L2, ​​hw %3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1440"/>
+        <location filename="../ProcessingDlg.cpp" line="1445"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Renk Dengesi: Kırmızı %L1, Yeşil %L2, ​​Mavi %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1451"/>
+        <location filename="../ProcessingDlg.cpp" line="1456"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Doygunluk: %L1, Canlılık: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1461"/>
-        <location filename="../ProcessingDlg.cpp" line="1489"/>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1466"/>
+        <location filename="../ProcessingDlg.cpp" line="1494"/>
+        <location filename="../ProcessingDlg.cpp" line="1533"/>
         <source>Undo %1</source>
         <translation>Geri Al %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1478"/>
-        <location filename="../ProcessingDlg.cpp" line="1532"/>
+        <location filename="../ProcessingDlg.cpp" line="1483"/>
+        <location filename="../ProcessingDlg.cpp" line="1537"/>
         <source>Redo %1</source>
         <translation>Yeniden Yap %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1897"/>
+        <location filename="../ProcessingDlg.cpp" line="1902"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Otomatik uzatma parametrelerini düzenle ...</translation>
     </message>
@@ -1727,18 +1883,18 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
         </translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="253"/>
-        <location filename="../progressdlg.cpp" line="257"/>
+        <location filename="../progressdlg.cpp" line="226"/>
+        <source>This was answered with No, as nobody may have been there to ask.</source>
+        <translation>Yanıtlayacak kimse olmayabileceği için bu soru Hayır olarak yanıtlandı.</translation>
+    </message>
+    <message>
+        <location filename="../progressdlg.cpp" line="260"/>
+        <location filename="../progressdlg.cpp" line="279"/>
         <source>Unknown error</source>
         <translation>Bilinmeyen hata</translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="267"/>
-        <source>Error</source>
-        <translation>Hata</translation>
-    </message>
-    <message>
-        <location filename="../progressdlg.cpp" line="268"/>
+        <location filename="../progressdlg.cpp" line="291"/>
         <source>The operation failed: %1</source>
         <translation>İşlem başarısız oldu: %1</translation>
     </message>
@@ -2060,23 +2216,23 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
         <translation>Görüntü karelerini plaka çözümleme ile hizala</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="232"/>
+        <location filename="../ui/RegisterSettings.ui" line="242"/>
         <source>Star detection threshold</source>
         <translation>Yıldız tespiti için eşik değeri</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="275"/>
+        <location filename="../ui/RegisterSettings.ui" line="285"/>
         <source>Use automatic threshold</source>
         <translation>Otomatik eşik değerini kullan</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="297"/>
+        <location filename="../ui/RegisterSettings.ui" line="307"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Tespit edilen yıldızların sayısını hesapla</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="340"/>
+        <location filename="../ui/RegisterSettings.ui" line="350"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
         <translation>Orta değer (median) Filtresi kullanarak gürültüyü azalt</translation>
@@ -2130,13 +2286,23 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
         <translation>Siyah, Düz ve Ofset dosyalar işaretlendi.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="374"/>
+        <location filename="../RegisterSettings.cpp" line="317"/>
+        <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
+        <translation>Kanal birleştirme, plaka çözümleme gerektirir. Plaka çözümlemeyi kapatmak için önce &quot;İstifleme Ayarları&quot; penceresinde kanal birleştirmeyi kapatın.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="319"/>
+        <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
+        <translation>Kanal birleştirme, plaka çözümleme olmadan kullanılamaz. Plaka çözümlemeyi açın veya &quot;İstifleme Ayarları&quot; penceresinde kanal birleştirmeyi kapatın.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="391"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Hizalanıyor %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="387"/>
+        <location filename="../RegisterSettings.cpp" line="404"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 yıldız</translation>
@@ -2351,329 +2517,334 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
         <translation>İstifleme Ayarları...</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="187"/>
+        <location filename="../StackRecap.cpp" line="189"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="188"/>
+        <location filename="../StackRecap.cpp" line="190"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Gain</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="206"/>
+        <location filename="../StackRecap.cpp" line="208"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Evet</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="207"/>
+        <location filename="../StackRecap.cpp" line="209"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Hayır</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="221"/>
+        <location filename="../StackRecap.cpp" line="223"/>
         <source>RGB Channels Background Calibration : %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>KYM Kanalları Arkaplan Kalibrasyonu: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="226"/>
+        <location filename="../StackRecap.cpp" line="228"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Her bir Kanal için Arkaplan Kalibrasyonu: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="231"/>
+        <location filename="../StackRecap.cpp" line="233"/>
         <source>Dark optimization: %1</source>
         <comment>IDS_RECAP_DARKOPTIMIZATION</comment>
         <translation>Siyah iyileştirmesi: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="236"/>
+        <location filename="../StackRecap.cpp" line="238"/>
         <source>Dark Multiplication Factor: %1</source>
         <comment>IDS_RECAP_DARKMULTIPLICATIONFACTOR</comment>
         <translation>Siyah çarpım Faktörü: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="240"/>
+        <location filename="../StackRecap.cpp" line="242"/>
         <source>Hot Pixel detection and removal: %1</source>
         <comment>IDS_RECAP_HOTPIXELS</comment>
         <translation>Sıcak Gözelerin tespit edilip kaldırılması: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="249"/>
+        <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
         <translation>Bu süreç geçici olarak %1 boş alana ihtiyaç duyuyor.&lt;br&gt;Kullanılacak olan %2 sürücüsünde sadece %3 boş alan var.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="779"/>
+        <location filename="../StackRecap.cpp" line="261"/>
+        <location filename="../StackRecap.cpp" line="811"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Not: gerekli disk alanı referans karenin boyutundaki bir görüntü kullanılarak hesaplanır. Sonuç görüntünün toplam boyutuna bağlı olarak daha fazla alan gerekebilir.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="271"/>
+        <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
         <translation>Uyarı: Siyah, Düz veya ofset kareleri JPEG dosyaları ile kullanıyorsunuz.&lt;br&gt;Kayıplı sıkıştırmadan ötürü kalibrasyon JPEG dosyaları için çalışmıyor.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="279"/>
+        <location filename="../StackRecap.cpp" line="302"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>İstifleme Yöntemi: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="284"/>
+        <location filename="../StackRecap.cpp" line="307"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Standart</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="287"/>
+        <location filename="../StackRecap.cpp" line="310"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mozayik</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="290"/>
+        <location filename="../StackRecap.cpp" line="313"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Seçilen diktörtgen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="293"/>
+        <location filename="../StackRecap.cpp" line="316"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Kesişim</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="302"/>
+        <location filename="../StackRecap.cpp" line="325"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Hizalama Yöntemi: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="310"/>
+        <location filename="../StackRecap.cpp" line="333"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Otomatik</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="313"/>
+        <location filename="../StackRecap.cpp" line="336"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Çift çizgili</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="316"/>
+        <location filename="../StackRecap.cpp" line="339"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>Çift kareli</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="319"/>
+        <location filename="../StackRecap.cpp" line="342"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>Çift küplü</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="322"/>
+        <location filename="../StackRecap.cpp" line="345"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Hizalama yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="334"/>
+        <location filename="../StackRecap.cpp" line="357"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Serpiştirme x%1 geçerli</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="340"/>
+        <location filename="../StackRecap.cpp" line="363"/>
         <source>The selected drizzle option is not compatible with Bayer Drizzle mode.</source>
         <comment>IDS_RECAP_WARNINGDRIZZLE</comment>
         <translation>Bu serpiştirme yöntemi Bayer Serpiştirme yöntemi ile uyumlu değil.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="352"/>
+        <location filename="../StackRecap.cpp" line="375"/>
         <source>%1 processors detected - %2 used</source>
         <comment>IDS_RECAP_DETECTEDANDUSEDPROCESSORS</comment>
         <translation>%1 işlemci algılandı - %2 kullanıldı</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="356"/>
+        <location filename="../StackRecap.cpp" line="379"/>
         <source>%1 processors detected - only one used</source>
         <comment>IDS_RECAP_DETECTEDNOTUSEDPROCESSORS</comment>
         <translation>%1 tespit edilen işleyici - sadece bir tane kullanıldı</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="368"/>
+        <location filename="../StackRecap.cpp" line="391"/>
         <source>Comet processing : </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Kuyrukluyıldız İşleme: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="373"/>
+        <location filename="../StackRecap.cpp" line="396"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Yıldızlar üzerinde hizala (özel bir işlem yok)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="376"/>
+        <location filename="../StackRecap.cpp" line="399"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Kuyrukluyıldız üzerine hizala</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="379"/>
+        <location filename="../StackRecap.cpp" line="402"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Kuyrukluyıldız ve yıldızlar üzerine hizala</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="395"/>
+        <location filename="../StackRecap.cpp" line="418"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Sıcak gözelere kozmetik uygulandı (Filtre= %1 göze, Tespit etme eşik değeri = %L2%)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="403"/>
+        <location filename="../StackRecap.cpp" line="426"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>Soğuk gözelere kozmetik uygulandı (Filtre= %1 göze, Tespit etme eşik değeri = %L2%)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="432"/>
+        <location filename="../StackRecap.cpp" line="462"/>
+        <source>no filter</source>
+        <translation>filtre yok</translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="467"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>İstifleme adımı %1&lt;br&gt; -&gt;%2 kare (%3: %4) - toplam poz süresi: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="450"/>
-        <location filename="../StackRecap.cpp" line="494"/>
-        <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="629"/>
-        <location filename="../StackRecap.cpp" line="676"/>
-        <location filename="../StackRecap.cpp" line="731"/>
+        <location filename="../StackRecap.cpp" line="482"/>
+        <location filename="../StackRecap.cpp" line="526"/>
+        <location filename="../StackRecap.cpp" line="581"/>
+        <location filename="../StackRecap.cpp" line="661"/>
+        <location filename="../StackRecap.cpp" line="708"/>
+        <location filename="../StackRecap.cpp" line="763"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Yöntem: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="461"/>
+        <location filename="../StackRecap.cpp" line="493"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>Uyarı: RAW DDP ayarlarında seçilen Bayer Serpiştirme seçeneği ortalama yöntemi haricinde garip sonuçlar ortaya çıkarabilir.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="481"/>
+        <location filename="../StackRecap.cpp" line="513"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; Ofset: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="506"/>
-        <location filename="../StackRecap.cpp" line="576"/>
+        <location filename="../StackRecap.cpp" line="538"/>
+        <location filename="../StackRecap.cpp" line="608"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Uyarı: ISO hızı görüntülerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="516"/>
-        <location filename="../StackRecap.cpp" line="586"/>
+        <location filename="../StackRecap.cpp" line="548"/>
+        <location filename="../StackRecap.cpp" line="618"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Uyarı: Kazanç hızı görüntülerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="527"/>
+        <location filename="../StackRecap.cpp" line="559"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Ofset yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="536"/>
+        <location filename="../StackRecap.cpp" line="568"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Siyah: %1 kare (%2 : %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="594"/>
+        <location filename="../StackRecap.cpp" line="626"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>Uyarı: Poz süresi görüntülerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="603"/>
+        <location filename="../StackRecap.cpp" line="635"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Siyah yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="616"/>
+        <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Düz Ofset: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="663"/>
+        <location filename="../StackRecap.cpp" line="695"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Siyah Düz: %1 kare (%2 : %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="641"/>
-        <location filename="../StackRecap.cpp" line="689"/>
+        <location filename="../StackRecap.cpp" line="673"/>
+        <location filename="../StackRecap.cpp" line="721"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Uyarı: ISO hızı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="651"/>
-        <location filename="../StackRecap.cpp" line="699"/>
+        <location filename="../StackRecap.cpp" line="683"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Uyarı: Kazanç hızı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="707"/>
+        <location filename="../StackRecap.cpp" line="739"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Uyarı: Poz Süresı düz karelerle uyuşmuyor</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="719"/>
+        <location filename="../StackRecap.cpp" line="751"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Düz: %1 kare (%2: %3) poz süresi: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="745"/>
+        <location filename="../StackRecap.cpp" line="777"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Düz Yok</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="760"/>
+        <location filename="../StackRecap.cpp" line="792"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
         <translation>Tahmin edilen toplam poz süresi: %1&lt;br&gt;(toplam poz süresi bütün görüntü kareleri birleştirilecekmiş gibi hesaplanır)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="770"/>
+        <location filename="../StackRecap.cpp" line="802"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Bu işlem geçici olarak %1 kullanacak (kullanılacak olan %2 sürücüsünde %3 boşluk var).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="787"/>
+        <location filename="../StackRecap.cpp" line="819"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Uyarı: hizalanan ve kalibre edilen görüntüleri kaydet seçeği işaretlenmiş durumda. Lütfen bu dosyalar için yeterli disk alanı olup olmadığını kontrol edin.</translation>
@@ -2718,31 +2889,36 @@ Tüm işlemleri başka bir yazılımda yapmayı planlıyorsanız bunu kullanın.
         <translation>SIMD vektörleştirme</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="51"/>
+        <location filename="../StackSettings.cpp" line="53"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>Görüntü</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="52"/>
+        <location filename="../StackSettings.cpp" line="54"/>
+        <source>Channel Combination</source>
+        <translation>Kanal Birleştirme</translation>
+    </message>
+    <message>
+        <location filename="../StackSettings.cpp" line="60"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>Siyah</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="53"/>
+        <location filename="../StackSettings.cpp" line="61"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>Düz</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="54"/>
+        <location filename="../StackSettings.cpp" line="62"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>Ofset</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="201"/>
+        <location filename="../StackSettings.cpp" line="214"/>
         <source>Select Temporary Files Folder</source>
         <comment>IDS_RECAP_SELECTTEMPFOLDER</comment>
         <translation>Lütfen bütün geçici dosyaları içerecek klasörü seçin</translation>
@@ -2814,57 +2990,57 @@ Menüyü görüntülemek için farenin sağ tuşu</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="574"/>
-        <location filename="../StackingDlg.cpp" line="1538"/>
+        <location filename="../StackingDlg.cpp" line="1524"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 mevcut değil veya bir dosya değil</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1547"/>
+        <location filename="../StackingDlg.cpp" line="1533"/>
         <source>Failed to load image %1</source>
         <translation>%1 resmi yüklenemedi</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1870"/>
+        <location filename="../StackingDlg.cpp" line="1857"/>
         <source>Light Frames: %1      -      Dark Frames: %2      -      Flat Frames: %3      -   Dark Flat Frames: %4   -      Offset/Bias Frames: %5</source>
         <comment>IDS_LISTINFO</comment>
         <translation>Görüntü Dosyaları:%1      -      Siyah Kareler: %2      -      Düz Kareler:%3      -   Siyah Düz Kareler: %4   -      Ofset Kareler: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2278"/>
+        <location filename="../StackingDlg.cpp" line="2274"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
         <translation>Kontrol ettiğiniz ışık çerçevelerinin hepsinin hesaplanmış bir kalitesi yoktur. Işık çerçevelerinizi yeniden kaydetmelisiniz.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1503"/>
+        <location filename="../StackingDlg.cpp" line="1489"/>
         <source>Loading %1</source>
         <comment>IDS_LOADPICTURE</comment>
         <translation>Yükleniyor %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1611"/>
+        <location filename="../StackingDlg.cpp" line="1597"/>
         <source>File %1 was not loaded because it was already loaded in group %2 (%3)</source>
         <translation>%1 dosyası, %2 (%3) grubunda zaten yüklü olduğu için yüklenmedi</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1642"/>
+        <location filename="../StackingDlg.cpp" line="1628"/>
         <source>Open Light Frames...</source>
         <comment>IDS_TITLE_OPENLIGHTFRAMES</comment>
         <translation>Görüntü Dosyalarını aç...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1645"/>
+        <location filename="../StackingDlg.cpp" line="1631"/>
         <source>Open Dark Frames...</source>
         <comment>IDS_TITLE_OPENDARKFRAMES</comment>
         <translation>Siyah Dosyaları aç...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1663"/>
+        <location filename="../StackingDlg.cpp" line="1649"/>
         <source>Open Dark Flat Frames...</source>
         <comment>IDS_TITLE_OPENDARKFLATFRAMES</comment>
         <translation>Siyah Düz Kareleri Aç...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1651"/>
+        <location filename="../StackingDlg.cpp" line="1637"/>
         <source>Open Flat Frames...</source>
         <comment>IDS_TITLE_OPENFLATFRAMES</comment>
         <translation>Düz Kareleri Aç...</translation>
@@ -2886,7 +3062,7 @@ Menüyü görüntülemek için farenin sağ tuşu</translation>
         <translation>Düz Kontur Tablosu</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingDlg.cpp" line="1033"/>
+        <location filename="../StackingDlg.cpp" line="1019"/>
         <source>%n files selected</source>
         <comment>IDS_MULTIPLEFILESELECTED</comment>
         <translation>
@@ -2894,13 +3070,13 @@ Menüyü görüntülemek için farenin sağ tuşu</translation>
         </translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1657"/>
+        <location filename="../StackingDlg.cpp" line="1643"/>
         <source>Open Bias Frames...</source>
         <comment>IDS_TITLE_OPENBIASFRAMES</comment>
         <translation>Ofset Kareleri Aç...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1883"/>
+        <location filename="../StackingDlg.cpp" line="1870"/>
         <source>Light Frames: %1
 Dark Frames: %2
 Flat Frames: %3
@@ -2914,42 +3090,42 @@ Siyah Düz Kareler: %4
 Ofset Kareler: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1966"/>
+        <location filename="../StackingDlg.cpp" line="1953"/>
         <source>Open another File List...</source>
         <comment>ID_FILELIST_OPENANOTHERFILELIST</comment>
         <translation>Başka Bir Dosya Listesi Aç...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2114"/>
+        <location filename="../StackingDlg.cpp" line="2105"/>
         <source>Save file list</source>
         <translation>Dosya listesini kaydet</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2149"/>
+        <location filename="../StackingDlg.cpp" line="2141"/>
         <source>DeepSkyStacker version %1 is available for download.</source>
         <comment>IDS_VERSIONAVAILABLE</comment>
         <translation>DeepSkyStacker Sürüm %1 indirilebilir.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2166"/>
+        <location filename="../StackingDlg.cpp" line="2158"/>
         <source>Internet version check error code %1:
 %2</source>
         <translation>Sürüm kontrolü İnternet hata kodu %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2267"/>
+        <location filename="../StackingDlg.cpp" line="2263"/>
         <source>Total registering time: %1 %2</source>
         <translation>Toplam kayıt süresi: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2294"/>
+        <location filename="../StackingDlg.cpp" line="2290"/>
         <source>You must check light frames to register them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED2</comment>
         <translation>Hizalama için görüntü karelerini işaretlemelisiniz.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2354"/>
+        <location filename="../StackingDlg.cpp" line="2347"/>
         <source>The following folder(s) are read-only:
 %1
 DeepSkyStacker needs to create files in these folders during its processing.</source>
@@ -2959,19 +3135,19 @@ DeepSkyStacker needs to create files in these folders during its processing.</so
 DeepSkyStacker&apos;ın işlem sırasında bu klasörlere dosya oluşturması gerekiyor.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2375"/>
+        <location filename="../StackingDlg.cpp" line="2368"/>
         <source>The checked pictures are not compatible: %1.</source>
         <comment>IDS_ERROR_NOTCOMPATIBLE</comment>
         <translation>Seçilen resimler uyumlu değil: %1.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2379"/>
+        <location filename="../StackingDlg.cpp" line="2372"/>
         <source>You must check light frames to stack them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED</comment>
         <translation>İstiflemek için görüntü karelerini işaretlemelisiniz.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2427"/>
+        <location filename="../StackingDlg.cpp" line="2420"/>
         <source>You have made some changes to the %1 file list and/or to the settings.
 
 Do you want to save the changes?</source>
@@ -2981,18 +3157,18 @@ Do you want to save the changes?</source>
 Değişiklikler kaydedilsin mi?</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2554"/>
+        <location filename="../StackingDlg.cpp" line="2573"/>
         <source>Total stacking time: %1 %2</source>
         <translation>Toplam istifleme süresi: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2581"/>
+        <location filename="../StackingDlg.cpp" line="2600"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Son görüntüyü kaydediyor %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2651"/>
+        <location filename="../StackingDlg.cpp" line="2670"/>
         <source>Exception caught in function: %1
 %2 (line %3):
 
@@ -3387,19 +3563,19 @@ Muhtemelen başka bir tane alabilir veya son sürümü web sitesinden indirebili
 (Bu seçeneği daha sonra Hakkında kısmından uygulayabilir veya kaldırabilirsiniz)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="516"/>
+        <location filename="../DeepSkyStacker.cpp" line="550"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Sponsor DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="683"/>
-        <location filename="../DeepSkyStacker.cpp" line="686"/>
+        <location filename="../DeepSkyStacker.cpp" line="717"/>
+        <location filename="../DeepSkyStacker.cpp" line="720"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="375"/>
+        <location filename="../DeepSkyStacker.cpp" line="381"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 mevcut değil veya bir dosya değil</translation>
     </message>

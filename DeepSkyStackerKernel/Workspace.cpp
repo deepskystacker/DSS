@@ -2,6 +2,7 @@
 #include "Workspace.h"
 #include "DSSCommon.h"
 #include "zexcbase.h"
+#include "ChannelCombinationSettings.h"
 class WorkspaceSettings
 {
 public:
@@ -189,6 +190,17 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_SaveDeltaImage", QVariant(false)));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PCS_ReplaceMethod", (static_cast<uint>(1))));
 
+	// Channel combination (RGB / LRGB) of the stacks of several filters
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_Enabled", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_UseLuminance", QVariant(false)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_Matrix", QVariant(DSS::ChannelCombinationSettings::matrixToString(DSS::ChannelCombinationSettings::defaultMatrix()))));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceFilter1", QVariant(QString("L"))));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceFilter2", QVariant(QString())));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceBlend", QVariant(1.0)));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceRed", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[0])));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceGreen", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[1])));
+	vSettings.emplace_back(WorkspaceSetting("Stacking/Channel_LuminanceBlue", QVariant(DSS::ChannelCombinationSettings::defaultCoefficients[2])));
+
 	vSettings.emplace_back(WorkspaceSetting("Register/PercentStack", QVariant(static_cast<uint>(80))));
 	vSettings.emplace_back(WorkspaceSetting("Register/StackAfter", QVariant(true)));
 	vSettings.emplace_back(WorkspaceSetting("Register/DetectHotPixels", QVariant(false)));
@@ -296,10 +308,23 @@ void	WorkspaceSettings::saveSettings()
 
 void	WorkspaceSettings::ReadFromFile(std::FILE * hFile)
 {
-	char szString[1000];
-
-	while (fgets(szString, sizeof(szString), hFile))
-		ReadFromString(QString::fromUtf8(szString));
+	// A line can be any length (the channel combination matrix is a line of JSON that grows
+	// with every filter), so it is read a character at a time rather than into a buffer.
+	// Reading it with fgets() would also go wrong if the file is damaged and has NUL characters
+	// in it: they hide the end of the line, so the next line would be added to this one.
+	// As it is, a NUL just ends the text of the line that it is in.
+	std::string line;
+	for (int c = std::fgetc(hFile); c != EOF; c = std::fgetc(hFile))
+	{
+		line += static_cast<char>(c);
+		if (c == '\n')
+		{
+			ReadFromString(QString::fromUtf8(line.c_str()));
+			line.clear();
+		}
+	}
+	if (!line.empty())
+		ReadFromString(QString::fromUtf8(line.c_str()));
 };
 
 /* ------------------------------------------------------------------- */

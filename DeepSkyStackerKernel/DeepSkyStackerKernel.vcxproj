@@ -277,6 +277,9 @@
     <ClCompile Include=".\TaskInfo.cpp" />
     <ClCompile Include=".\TIFFUtil.cpp" />
     <ClCompile Include=".\Workspace.cpp" />
+    <ClCompile Include=".\ChannelCombinationSettings.cpp" />
+    <ClCompile Include=".\ChannelCombine.cpp" />
+    <ClCompile Include=".\ChannelStackingEngine.cpp" />
     <ClCompile Include="asinhstretch.cpp" />
     <ClCompile Include="mtfstretch.cpp" />
     <ClCompile Include="avx_1.cpp" />
@@ -372,6 +375,9 @@
     <ClInclude Include=".\TaskInfo.h" />
     <ClInclude Include=".\TIFFUtil.h" />
     <ClInclude Include=".\Workspace.h" />
+    <ClInclude Include=".\ChannelCombinationSettings.h" />
+    <ClInclude Include=".\ChannelCombine.h" />
+    <ClInclude Include=".\ChannelStackingEngine.h" />
     <ClInclude Include="avx_median.h" />
     <ClInclude Include="BilinearParameters.h" />
     <ClInclude Include="BitmapCharacteristics.h" />
@@ -438,5 +444,6 @@
     <Import Project="$(QtMsBuild)\qt.targets" />
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\Translations.targets" />
   </ImportGroup>
 </Project>

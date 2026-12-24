@@ -143,6 +143,10 @@ namespace DSS
 
 			if (lb.m_PictureType == PICTURETYPE_LIGHTFRAME)
 			{
+				// The user can choose a reference frame before it is registered, so this must not
+				// depend on there being any registration information.
+				lb.m_bUseAsStarting = (PictureType == PICTURETYPE_REFLIGHTFRAME);
+
 				CLightFrameInfo			bmpInfo;
 
 				bmpInfo.SetBitmap(file.c_str());
@@ -154,7 +158,6 @@ namespace DSS
 					lb.m_lNrStars = static_cast<decltype(lb.m_lNrStars)>(bmpInfo.m_vStars.size());
 					lb.m_bComet = bmpInfo.m_bComet;
 					lb.m_SkyBackground = bmpInfo.m_SkyBackground;
-					lb.m_bUseAsStarting = (PictureType == PICTURETYPE_REFLIGHTFRAME);
 				}
 			}
 

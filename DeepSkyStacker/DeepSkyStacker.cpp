@@ -251,6 +251,12 @@ bool loadTranslations()
 	loadTranslationUnit(*qApp, theAppTranslator, "DeepSkyStacker_", ":/i18n/", language);
 	loadTranslationUnit(*qApp, theKernelTranslator, "DeepSkyStackerKernel_", ":/i18n/", language);
 
+	//
+	// The translators only change the text.  The way numbers (and dates) are shown and read comes from
+	// the default locale, which must follow the language chosen, or the system's if none was.
+	//
+	QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale{ language });
+
 	return true;
 }
 
@@ -436,6 +442,17 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 	Method method, bool terminate)
 {
 	if (terminate) traceControl.setDeleteOnExit(false);
+	if (!terminate)
+	{
+		const std::scoped_lock lock{ collectedErrorsMutex };
+		if (collectErrors)
+		{
+			// The same thing may be wrong with every frame, but need only be said once
+			if (!collectedErrors.contains(message))
+				collectedErrors.append(message);
+			return;
+		}
+	}
 	if (Method::QMessageBox == method)
 	{
 		QMetaObject::invokeMethod(this, "qMessageBox", Qt::ConnectionType::AutoConnection,
@@ -450,6 +467,23 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 			Q_ARG(QMessageBox::Icon, static_cast<QMessageBox::Icon>(severity)),
 			Q_ARG(bool, terminate));
 	}
+}
+
+/* ------------------------------------------------------------------- */
+
+void DeepSkyStacker::setCollectErrors(bool collect)
+{
+	const std::scoped_lock lock{ collectedErrorsMutex };
+	collectErrors = collect;
+	collectedErrors.clear();
+}
+
+/* ------------------------------------------------------------------- */
+
+QStringList DeepSkyStacker::takeCollectedErrors()
+{
+	const std::scoped_lock lock{ collectedErrorsMutex };
+	return std::exchange(collectedErrors, QStringList{});
 }
 
 /* ------------------------------------------------------------------- */

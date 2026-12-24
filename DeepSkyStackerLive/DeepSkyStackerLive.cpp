@@ -179,6 +179,9 @@ bool loadTranslations()
 	LoadTranslationUnit(*qApp, theAppTranslator, "DeepSkyStackerLive_", ":/i18n/", language);
 	LoadTranslationUnit(*qApp, theKernelTranslator, "DeepSkyStackerKernel_", ":/i18n/", language);
 
+	// The translators only change the text: numbers and dates follow the default locale
+	QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale{ language });
+
 	return true;
 }
 

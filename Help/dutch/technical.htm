@@ -32,6 +32,7 @@ details</span></b></p>
 <A href="#Stacking">Stacking</A><br>
 <A href="#stackingmethods">Stacking Methods</A><br>
 <A href="#Drizzle">Drizzle</A><br>
+<A href="#channelcombination">Channel Combination</A><br>
 <A href="#cometstacking">Comet Stacking</A><br>
 <A href="#rawdecod">RAW images development process</A></span></b></p>
 </blockquote>
@@ -589,6 +590,78 @@ recommended to use the Drizzle and Bayer Drizzle option together.<br>
 DeepSkyStacker is issuing a warning when you try to do so.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="channelcombination"></a>Channel Combination</font></b><br>
+<font face="Arial" size="2">Channel Combination creates a colour image from light 
+frames taken through different filters. You add all the light frames to the same 
+file list, and DeepSkyStacker stacks those for each filter separately. All of the 
+stacks are aligned to the same reference frame, and are then combined into one RGB 
+or LRGB image.<br>
+It is enabled in the <A href="userguide.htm#channeltab">Channel Combination tab</A> 
+of the stacking settings.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>What you need</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Light frames that have the name of the filter in 
+  the file. DeepSkyStacker reads it from the FILTER keyword in the header of FITS 
+  files, and displays it in the picture list. There is no way to set the filter for 
+  other types of file, so Channel Combination is intended for FITS files.</font></li>
+  <li><font face="Arial" size="2">Monochrome images, or images from a Bayer (CFA) 
+  camera, which are converted to grey. Images that are already in colour can't be 
+  used.</font></li>
+  <li><font face="Arial" size="2">All the light frames must have been registered 
+  using <A href="#Registering">plate-solving</A>. If any of them could not be 
+  solved, a message lists them and nothing is stacked. Remove or uncheck them 
+  to carry on without them.</font></li>
+  <li><font face="Arial" size="2">Light frames for each of the red, green and blue 
+  output channels.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2">Comet stacking can't 
+be used with Channel Combination.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Calibration frames</b><br>
+If you use flat frames, there must be some for every filter that is used, and they 
+are matched to the light frames taken through the same filter. Dark flat frames are 
+used for the flat frames of every filter, whatever filter name they have.<br>
+Calibration frames must have the same size as the frames that they are used with, so 
+if you use different binning for some of the filters you need calibration frames for 
+each binning.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Reference frame and binning</b><br>
+One reference frame is used for all of the filters, and sets the pixel scale of the 
+result. If you don't choose one, the best luminance frame is used, or if there are 
+no luminance frames, the best frame of the filter that contributes most to the green 
+channel. If you do choose one it must be checked, and be taken through one of the 
+filters that are used.<br>
+Images can have different binning (for example 1x1 for luminance and 2x2 for the 
+colours). Those with a coarser pixel scale than the reference frame are enlarged to 
+match it. You will be warned if any have a finer scale, as detail in them would be 
+lost.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Combining the stacks</b><br>
+The sky background is removed from each stack. Each output channel is then the sum 
+of the stacks multiplied by the values in the table. With the default values the 
+R, G and B filters go to the red, green and blue channels, Ha and SII are added to 
+the red channel (SII is multiplied by 1.5, as it is usually fainter), and OIII is added to the blue channel. Filters that are not in the 
+table, or that have only zero values, are not stacked.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminance</b><br>
+If "Use luminance frames" is checked, the colours come from the RGB image and the 
+brightness from the stack of the luminance frames. If you use two luminance filters, 
+the average of their two stacks is used.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Synthetic 
+luminance</b><br>
+If "Use luminance frames" is checked, but there are no luminance frames, a synthetic 
+luminance is built from the stacks of all the filters that contribute to the red, 
+green or blue channels. The stacks are scaled to the same brightness and averaged, 
+with more weight given to those that have less noise. The result has less noise than 
+a single stack, and is used in the same way as real luminance.<br>
+The screen that is displayed before stacking tells you when this will happen. If you 
+do have luminance frames, check that the name of the luminance filter in the settings 
+is the same as the one in the files. If you don't want any luminance to be used, 
+uncheck "Use luminance frames".</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Files that are created</b><br>
+The stack for each filter is saved in the same folder as the result, with the name of 
+the filter added to the file name. For example, if the result is M31.tif, the 
+stack for the Ha filter is M31_Ha.tif. A synthetic luminance is saved in the same 
+way as M31_SyntheticL.tif. You can use these files to combine the stacks in 
+another application.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Comet Stacking</font></b><br>
 <font face="Arial" size="2">Comets are fast moving objects and when comet images 
 are stacked together two things may happen:<br>
@@ -835,7 +908,11 @@ using the Bayer matrix - <font color="#0000ff">Bayer drizzle</font></b></font></
     <br>
     The Bayer Drizzle method gives excellent results when a large number of 
     light frames is available and when the guiding precision is greater than one 
-    pixel (which is almost always the case).</font></p></td>
+    pixel (which is almost always the case).<br>
+<br>
+If there are only a few light frames, some pixels of the resulting image may have no red 
+or blue data at all, and will be zero in that colour. This is more likely when it is 
+used with the 2x or 3x Drizzle option.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

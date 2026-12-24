@@ -88,24 +88,13 @@ namespace DSS
                 }
                 else
                 {
-                    if (file.m_bRegistered)
-                    {
-                        if (Qt::EditRole == role)
-                            return file.quality;
-                        QString result;
-                        if (file.m_bUseAsStarting)
-                            result = "(*) %1";
-                        else
-                            result = "%1";
-                        return result.arg(file.quality, 0, 'f', 2);
-                    }
-                    else
-                    {
-                        if (Qt::EditRole == role)
-                            return 0.0;
-                        else
-                            return QString("NC");
-                    }
+                    if (Qt::EditRole == role)
+                        return file.m_bRegistered ? file.quality : 0.0;
+
+                    // The reference frame is marked whether or not it is registered,
+                    // as the user can choose it before registering
+                    const QString text = file.m_bRegistered ? QString::number(file.quality, 'f', 2) : QString("NC");
+                    return file.m_bUseAsStarting ? "(*) " + text : text;
                 }
                 break;
             case Column::dX:

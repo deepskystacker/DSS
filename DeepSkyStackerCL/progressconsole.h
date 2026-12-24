@@ -62,6 +62,13 @@ namespace DSS
 						hooks.mainText = [&](const QString& t) { post([this, t]() { showMainText(t); }); };
 						hooks.detailText = [&](const QString& t) { post([this, t]() { showDetailText(t); }); };
 						hooks.detail = [&](const QFuture<void>& f) { post([this, f]() { setDetailFuture(f); }); };
+						// This often runs from a script, with nobody to answer a question, so it always
+						// goes on.  But the user must be told, as the result may not be what they expect.
+						hooks.warning = [](const QString& t)
+						{
+							DSSBase::instance()->reportError(t.trimmed() + "\nContinuing, as DeepSkyStackerCL doesn't ask.", "");
+							return true;
+						};
 						ProgressBars bars{ promise, hooks };
 						work(&bars);
 					}

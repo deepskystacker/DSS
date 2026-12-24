@@ -4,6 +4,7 @@
 #include "RegisterEngine.h"
 #include "PixelTransform.h"
 #include "BackgroundCalibration.h"
+#include "ColorBitmap.h"
 #include "StackingTasks.h"
 
 class CComputeOffsetTask;
@@ -101,6 +102,24 @@ public:
 };
 
 
+namespace DSS
+{
+	// What is needed to work out how much of each colour a frame gave to each
+	// output pixel, when stacking with Bayer drizzle
+	struct BayerDrizzleFrame
+	{
+		CPixelTransform transform;	// Has the drizzle factor too
+		int width{ 0 };				// Size of the input frame, not of the output
+		int height{ 0 };
+		CFATYPE cfaType{ CFATYPE_NONE };
+		int xOffset{ 0 };			// Offsets of the Bayer pattern
+		int yOffset{ 0 };
+	};
+
+	// Adds the coverage of one frame to coverage, which has the size of the output
+	void addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerDrizzleFrame& frame, QPromise<void>* progress = nullptr);
+}
+
 class CStackingEngine final
 {
 private:
@@ -122,7 +141,7 @@ private:
 	std::shared_ptr<CMemoryBitmap> m_pComet;
 	std::vector<CImageCometShift> m_vCometShifts;
 	double m_fStarTrailsAngle;
-	PIXELTRANSFORMVECTOR m_vPixelTransforms;
+	std::vector<DSS::BayerDrizzleFrame> bayerDrizzleFrames;
 	std::shared_ptr<BackgroundCalibrator> backgroundCalib{};
 	std::shared_ptr<CMultiBitmap> m_pMasterLight;
 	CTaskInfo* pTaskInfo;
@@ -132,7 +151,6 @@ private:
 	bool m_bSaveIntermediate;
 	bool m_bSaveCalibratedDebayered;
 	fs::path currentLightFrame;
-	CFATYPE m_InputCFAType;
 	int m_lPixelSizeMultiplier;
 	INTERMEDIATEFILEFORMAT m_IntermediateFileFormat;
 	bool m_bCometStacking;
@@ -142,6 +160,11 @@ private:
 	bool m_bApplyFilterToCometImage;
 	CPostCalibrationSettings m_PostCalibrationSettings;
 	bool m_bChannelAlign;
+	fs::path m_outputFile{};
+	fs::path m_fileList{};
+	bool m_bChannelMode{ false };
+	bool m_hasFixedRect{ false };
+	DSSRect m_rcFixed{};
 
 	std::mutex mutex;
 
@@ -161,7 +184,6 @@ public:
 		m_bSaveCalibrated{ CAllStackingTasks::GetSaveCalibrated() },
 		m_bSaveIntermediate{ CAllStackingTasks::GetCreateIntermediates() },
 		m_bSaveCalibratedDebayered{ CAllStackingTasks::GetSaveCalibratedDebayered() },
-		m_InputCFAType{ CFATYPE_NONE },
 		m_lPixelSizeMultiplier{ CAllStackingTasks::GetPixelSizeMultiplier() },
 		m_IntermediateFileFormat{ CAllStackingTasks::GetIntermediateFileFormat() },
 		m_bCometStacking{ false },
@@ -196,6 +218,9 @@ private:
 	void	GetResultGain();
 	void	GetResultDateTime();
 	void	GetResultExtraInfo();
+	bool	computeResultRectangle(CAllStackingTasks& tasks);
+	// Channel combination: stacks each filter separately and combines them (ChannelStackingEngine.cpp)
+	bool	stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 	DSSRect	computeLargestRectangle();
 	bool	computeSmallestRectangle(DSSRect & rc);
 	int	findBitmapIndex(const fs::path& file) const;
@@ -224,6 +249,43 @@ public:
 		referenceFrame = path;
 	}
 
+	// Channel combination: every light is stacked as a grey image, scaled to the
+	// pixel scale of the reference frame and aligned to it using WCS.
+	void SetChannelMode(bool on)
+	{
+		m_bChannelMode = on;
+		if (on)
+			m_bChannelAlign = false; // There is only one channel
+	}
+
+	// The file list being stacked, used to name the output files
+	void SetFileList(const fs::path& fileList)
+	{
+		m_fileList = fileList;
+	}
+
+	// The file the caller will save the result in, if it isn't the default one.  The
+	// engine doesn't save the result, but names the stacks of the filters after it.
+	void SetOutputFile(const fs::path& file)
+	{
+		m_outputFile = file;
+	}
+
+	bool channelMode() const noexcept
+	{
+		return m_bChannelMode;
+	}
+
+	// All the filters must give images of the same size, so the rectangle is worked out once for them all
+	void SetFixedRectangle(const DSSRect& rc)
+	{
+		m_rcFixed = rc;
+		m_hasFixedRect = true;
+	}
+
+	// Registers all the lights in the tasks and works out the rectangle of the result
+	bool ComputeRectangle(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, DSSRect& rc);
+
 	void SetSaveIntermediate(bool bSaveIntermediate)
 	{
 		m_bSaveIntermediate = bSaveIntermediate;
@@ -246,6 +308,10 @@ public:
 	{
 		return bitmapsToStack;
 	}
+
+	// After stacking: a message with the names of the frames that were left out, or empty if there
+	// are none.  wanted is from CAllStackingTasks::lightFramesToStack().
+	QString describeUnstacked(const std::vector<fs::path>& wanted) const;
 
 	void SetCometInterpolating(bool bSet)
 	{

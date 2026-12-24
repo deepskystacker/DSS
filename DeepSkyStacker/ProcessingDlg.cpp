@@ -265,10 +265,10 @@ namespace DSS
 		asinhBP = DefaultAsinhBP;
 
 		controls->asinhStretchSpinBox->setValue(DefaultAsinhBeta);
-		controls->asinhStretchSlider->setValue(static_cast<int>(DefaultAsinhBeta * 10.0f));
+		controls->asinhStretchSlider->setValue(qRound(DefaultAsinhBeta * 10.0f));
 
 		controls->asinhBPSpinBox->setValue(DefaultAsinhBP);
-		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * AsinHBPSliderScale));
+		controls->asinhBPSlider->setValue(qRound(DefaultAsinhBP * AsinHBPSliderScale));
 
 		zeroColourBalanceControls();
 		zeroMtfControls();
@@ -1686,9 +1686,9 @@ namespace DSS
 			const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
 
 			controls->asinhStretchSpinBox->setValue(asinhBeta);
-			controls->asinhStretchSlider->setValue(static_cast<int>(asinhBeta * 10.0f));
+			controls->asinhStretchSlider->setValue(qRound(asinhBeta * 10.0f));
 			controls->asinhBPSpinBox->setValue(asinhBP);
-			controls->asinhBPSlider->setValue(static_cast<int>(asinhBP * AsinHBPSliderScale));
+			controls->asinhBPSlider->setValue(qRound(asinhBP * AsinHBPSliderScale));
 		}
 
 		if (preview) emit onPreview(ProcessingFunction::AsinhStretch);

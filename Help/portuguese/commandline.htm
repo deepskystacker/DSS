@@ -12,7 +12,7 @@
 
 <p><b><font face="Arial" size="5">Manual Comandos do Usuario<br>
 </font></b><font face="Arial">Esta disponivel o Manual de Comandos
-<a href="guiausuario.htm">aqui</a></font></p>
+<a href="userguide.htm">aqui</a></font></p>
 <hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#FF0000">Introducao</font></b><font face="Arial"><b><br>
 </b><font size="2">A versao da linha de comandos do DeepSkyStacker tenciona simplificar
@@ -35,7 +35,7 @@ uso do DeepSkyStacker.exe localizado na pasta do DeepSkyStacker onde foi
 instalado.</font></font></p>
 <p><font face="Arial" size="2">A linha de comandos tem este aspecto:</font></p>
 <p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;NomeFicheiroProducao&gt;] [/OFxxx] [/OCx] &lt;NomeListaFicheiros&gt;</font></b></p>
+[/SR] [/O:&lt;NomeFicheiroProducao&gt;] [/OFxxx] [/OCx] [/FITS] &lt;NomeListaFicheiros&gt;</font></b></p>
 <p><font face="Arial" size="2">Onde estao os parametros:</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
@@ -55,7 +55,7 @@ instalado.</font></font></p>
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Integrar fotogramas de luz<br>
+    <td width="73%"><font face="Arial" size="2">Integrar fotogramas de luz. Os que ainda n&#227;o estiverem registrados s&#227;o registrados primeiro.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -83,7 +83,10 @@ instalado.</font></font></p>
     Por automatismo o ficheiro producao se guarda em.tif e onde esta localizado
     a pasta dos fotogramas de luz.<br>
     Atencao. Os ficheiros de producao terao sempre a extencao TIFF mesmo que esteja
-    designado por outro nome.<br>
+    designado por outro nome, exceto se /FITS for usado.<br>
+Se a <A href="technical.htm#channelcombination">Combinaç&#227;o de canais</A> estiver 
+ativada, a integraç&#227;o de cada filtro é salva na mesma pasta com o nome do filtro 
+acrescentado, por exemplo Result_Ha.tif.<br>
     A pasta de qualquer ficheiro tem que existir.<br>
 &nbsp;</font></td>
   </tr>
@@ -129,6 +132,19 @@ instalado.</font></font></p>
 &nbsp;</font></td>
   </tr>
 </table>
+<hr color="#0000FF">
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>C&#243;digos de sa&#237;da e mensagens</font></b><br>
+<font face="Arial" size="2">O DeepSkyStackerCL devolve um c&#243;digo de sa&#237;da que pode ser testado em um script:<br>
+0 : sucesso<br>
+1 : o registro, a integraç&#227;o ou a gravaç&#227;o do resultado falhou<br>
+2 : a linha de comandos estava errada</font></p>
+<p><font face="Arial" size="2">Os erros e avisos s&#227;o escritos na sa&#237;da de erros. Eles 
+incluem os arquivos da lista que n&#227;o foram encontrados e as fotografias que n&#227;o puderam 
+ser integradas. Deixar de fora algumas fotografias n&#227;o é uma falha, portanto o c&#243;digo de 
+sa&#237;da continua sendo 0 se as outras foram integradas.</font></p>
+<p><font face="Arial" size="2">O DeepSkyStackerCL nunca espera por uma resposta. Quando 
+a vers&#227;o normal perguntaria se deve continuar, a pergunta é escrita na sa&#237;da de erros e 
+o processamento continua.</font></p>
 <hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#FF0000">Examples</font></b><font face="Arial"><b><br>
 </b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R 

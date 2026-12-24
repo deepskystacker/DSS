@@ -18,12 +18,7 @@
 <p><b><font face="Arial" size="5">Benutzer-Handbuch<br>
 </font></b><font face="Arial">das Komanndozeilen Benutzer-Handbuch finden Sie <A href="commandline.htm">hier</A></font></p>
 <p><FONT face=Arial><SPAN 
-lang=de class="HwtZe" jsaction="mouseup:Sxi9L,BR6jm; 
-&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;mousedown:qjlr0e"     jsname ="jqKxS"><SPAN class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" 
-jscontroller="BiTO4b"><SPAN class="ryNqvb" jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; 
-&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;mouseout:Nqw7Te;                    mouseover:PDNqTc,c2aHje" jsname            ="W297wb">Sollten 
+lang=de class="HwtZe"><SPAN class="jCAhz ChMk0b"><SPAN class="ryNqvb">Sollten 
 Sie Probleme mit DeepSkyStacker haben, melden Sie diese bitte der 
 DeepSkyStacker-Mailingliste auf 
 groups.io:</SPAN></SPAN></SPAN><BR></FONT><A href="https://groups.io/g/DeepSkyStacker" ><FONT face=Arial>https://groups.io/g/DeepSkyStacker</FONT></A></p>
@@ -175,7 +170,11 @@ Wert haben, als der eingegebene Wert.</font></p>
       </center>
     </div>
     <p class="Standard"><font face="Arial" size="2">In diesem eingeblendeten Dialog können Sie auch die Stacking-Methode direkt für jeden Bildertyp, mit Klick auf den Link oder den "Stacking Parameter" Button ändern.</font></p>
-    </td>
+    <p class="Standard"><font face="Arial" size="2">Wenn die <A 
+href="#channeltab">Kanalkombination</A> aktiviert ist, zeigt dieser Dialog außerdem die 
+Filter an, die verwendet werden, und wie viele Lightframes es für jeden davon gibt. 
+Alles, was das Stacken der Bilder verhindern würde, wird rot angezeigt.</font></p>
+</td>
     <td width="66%" align="center">&nbsp; <IMG border=0 alt="DeepSkyStacker - Stacking steps" src="../images/german/StackingSteps.jpg" width=537 height=437 >
       <p>&nbsp;&nbsp;&nbsp;</p> </td>
   </tr>
@@ -218,7 +217,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       <p style="MARGIN-BOTTOM: 0px" 
       >&nbsp;</p></center></div></td>
     <td vAlign=top width="66%" align=center       >&nbsp;&nbsp;&nbsp; <a name=stackingmode 
-      ></a><IMG style="HEIGHT: 441px; WIDTH: 567px" border=0 alt="" src="../images/german/StackingMode.jpg" width=491 height=403 > 
+      ></a><IMG border=0 alt="" src="../images/german/StackingMode.jpg" width=571 height=534 > 
       <p></p></td></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -242,8 +241,49 @@ Wert haben, als der eingegebene Wert.</font></p>
       Positionen der Sterne im Referenzrahmen und im aktuellen Bild berechnet, 
       was wesentlich langsamer ist.</FONT></p>
       <p class=Standard><FONT size=2 face=Arial       ></FONT></p></FONT></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 439px; WIDTH: 555px" border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/german/StackingSettings.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/german/StackingSettings.jpg" width=571 height=534 > 
       <p></p></td></tr>
+  <tr>
+    <td width="34%" valign="top">
+<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>Das Register 
+"Kanalkombination" dient dazu, die mit den einzelnen Filtern aufgenommenen Lightframes 
+getrennt zu stacken und die Stacks anschließend zu einem Farbbild (RGB oder LRGB) zu 
+kombinieren.</font></p>
+<ul>
+  <li><font face="Arial" size="2"><b>Kanalkombination aktivieren</b> schaltet die Funktion 
+ein. Dabei wird auch das Plate-Solving eingeschaltet, weil die mit verschiedenen Filtern 
+aufgenommenen Bilder damit ausgerichtet werden. Lightframes, die ohne Plate-Solving 
+registriert wurden, müssen erneut registriert werden.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzframes verwenden</b> erstellt ein LRGB-Bild. Ist 
+dies nicht angehakt, wird ein RGB-Bild erstellt.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Filtermultiplikatoren für jeden Ausgabekanal</b> ist eine 
+Tabelle mit einer Zeile für jeden Filter. Die drei Werte der Zeile legen fest, wie stark 
+der Stack dieses Filters zum roten (R-Aus), grünen (G-Aus) und blauen (B-Aus) Kanal des 
+Bildes beiträgt. Mit "Filter hinzufügen" und "Filter entfernen" ändern Sie, welche 
+Filter in der Tabelle stehen. Die Filternamen können bearbeitet werden und müssen mit 
+den Namen in den FITS-Dateien übereinstimmen; Groß- und Kleinschreibung spielt keine 
+Rolle.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzfilter</b> und <b>Zweiter Luminanzfilter 
+(optional)</b> sind die Namen der Filter, die für die Luminanzframes verwendet wurden. 
+Frames ohne Filternamen werden ebenfalls als Luminanz behandelt.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzanteil</b> legt fest, wie stark die Luminanz die 
+Helligkeit des RGB-Bildes ersetzt. Bei 100 % stammt die Helligkeit aus der Luminanz, bei 
+0 % hat die Luminanz keine Wirkung.</font><br>&nbsp;</li>
+  <li><font face="Arial" size="2"><b>Luminanzkoeffizienten (R, G, B)</b> sind die Gewichte, 
+mit denen die Helligkeit des RGB-Bildes berechnet wird. Normalerweise müssen Sie diese 
+nicht ändern; "Auf Standardwerte zurücksetzen" stellt die ursprünglichen Werte wieder 
+her.</font><br>&nbsp;</li>
+</ul>
+<p class="Standard"><font face="Arial" size="2">Ein Luminanzfilter darf nicht zugleich 
+in der Tabelle stehen. Ist das der Fall, wird eine Meldung angezeigt, und die Änderungen 
+können erst übernommen werden, wenn Sie dies korrigiert haben.</font></p>
+<p class="Standard"><font face="Arial" size="2">Weitere Informationen finden Sie unter 
+<A href="technical.htm#channelcombination">Kanalkombination</A> in den technischen 
+Details.</font></p>
+<p>&nbsp;</p></td>
+    <td width="66%" align="center" valign="top">
+    <IMG border=0 alt="DeepSkyStacker - Kanalkombination" src="../images/german/ChannelCombination.png" width=571 height=534><p>&nbsp;</p></td>
+  </tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=stackingalignment></a>Im 
@@ -257,7 +297,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       sie "Automatisch" anklicken. In Abhängigkeit der Sternanzahl wird die 
       beste Methode automatisch ermittelt.</font> 
       <p></p></td>
-    <td width="66%" align=center><IMG style="HEIGHT: 428px; WIDTH: 563px" border=0 src="../images/german/StackingAlignment.jpg" width=491 height=403 > 
+    <td width="66%" align=center><IMG border=0 src="../images/german/StackingAlignment.jpg" width=571 height=534 > 
       <p></p></td></tr>
   <tr>
     <td vAlign=top width="34%">
@@ -291,7 +331,7 @@ Wert haben, als der eingegebene Wert.</font></p>
             Menge an Bildern zu speichern.</FONT></P></TD></TR></table>
       <p style="MARGIN-BOTTOM: 0px"><br 
       >&nbsp;</P></center></div></td>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 448px; WIDTH: 567px" border=0 src="../images/german/StackingFiles.jpg" width=491 height=403 ></TD></tr>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/german/StackingFiles.jpg" width=571 height=534 ></TD></tr>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=cosmetictab></A>In 
@@ -320,7 +360,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       gleichen Namen und Speicherort wie das gewählte Lightframe mit einer 
       .cosmetic.tif oder .cosmetic.fts-Endung. </FONT>
       <p class=Standard><font size=2 face=Arial       ><br>&nbsp;</FONT></P></TD>
-    <td vAlign=top width="66%" align=center><IMG style="HEIGHT: 437px; WIDTH: 565px" border=0 src="../images/german/CosmeticTab.jpg" width=491 height=403 ></TD></TR>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/german/CosmeticTab.jpg" width=571 height=534 ></TD></TR>
   <tr>
     <td vAlign=top width="34%">
       <p class=Standard><font size=2 face=Arial       ><a name=comettab></A>Das 
@@ -332,7 +372,7 @@ Wert haben, als der eingegebene Wert.</font></p>
       ><br>Mehr Info darüber im Thema 
       <A href="technical.htm#cometstacking" >Komet Stacking</A> in den 
       "Technischen Details.</FONT></P></TD>
-    <td width="66%" align=center><IMG style="HEIGHT: 405px; WIDTH: 565px" border=0 src="../images/german/CometTab.jpg" width=491 height=403 ></TD></TR>
+    <td width="66%" align=center><IMG border=0 src="../images/german/CometTab.jpg" width=571 height=534 ></TD></TR>
 </table>
 <p><font size=2 face=Arial><br>Nach dem Stacking-Prozess wird das fertige Bild in einer 
 AutoSave.tif&nbsp; Datei gespeichert, die sich im gleichen Ordner wie das 
@@ -348,24 +388,35 @@ mehr als einem Stack erstellen möchte.</FONT></P>
   
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >Wenn Sie zum Beispiel ein Bild aus den gestackten 
-      Bildern einzelner Kanäle (CCD-Filteraufnahmen - Rot, Grün, Blau und 
-      Luminanz) erstellen wollen und keine Stapelverarbeitung wählen können, 
-      müssten Sie jeden Stackvorgang einzeln starten.<br 
-      ><br>Natürlich kann diese 
-      Funktion auch dazu benutzt werden, vorhandene Datei-Listen zu stacken.<br 
-      ><br>Sie müssen nur Dateilisten, 
+      <p class=Standard><font size=2 face=Arial       >Sie können damit zum Beispiel die Bilder mehrerer Objekte stacken, ohne jede Liste 
+einzeln laden und jeden Stackvorgang von Hand starten zu müssen.<br>
+<br>
+Um die Rot-, Grün-, Blau- und Luminanzbilder desselben Objekts zu kombinieren, nehmen 
+Sie alle in eine einzige Dateiliste auf und verwenden die <A 
+href="#channeltab">Kanalkombination</A>.<br>
+<br>
+Sie müssen nur Dateilisten, 
       die Sie vorher erstellt und abgespeichert haben, zu dieser Batch-Liste 
       hinzufügen. Alle ausgewählten (angeklickten) Datei-Listen werden dann in 
       die Bearbeitung mit einbezogen.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >Am Ende des Stacking-Prozesses wird der Name jeder 
       gestackten Datei-Liste durch den Dateinamen der Ausgabedatei 
       ersetzt.</FONT></P>
-      <p class=Standard style="MARGIN-BOTTOM: 0px"><u 
+      <p class="Standard"><font face="Arial" size="2">Wenn eine Dateiliste nicht gestackt 
+werden kann, werden die übrigen Dateilisten trotzdem verarbeitet. Eine Meldung am Ende 
+nennt die fehlgeschlagenen Dateilisten; die Details enthalten die Gründe und die Namen 
+der Lightframes, die nicht gestackt werden konnten. Wenn Sie den Stacking-Prozess 
+abbrechen, bleiben die nicht abgeschlossenen Dateilisten angehakt.</font></p>
+<p class=Standard style="MARGIN-BOTTOM: 0px"><u 
       ><b><font size=2 face=Arial       >Anmerkung:</FONT></B></U></P>
       <ul style="MARGIN-TOP: 0px">
         <li><font size=2 face=Arial         >Ausserdem ist es nicht möglich ein Auswahlrechteck 
-        in der Stapelverarbeitung zu verwenden.</FONT> </LI></UL></TD>
+        in der Stapelverarbeitung zu verwenden.</FONT> </LI>  <li>
+<p class="Standard"><font face="Arial" size="2">Die Stapelverarbeitung wartet nicht auf 
+eine Antwort auf Fragen wie die, ob fortgefahren werden soll, wenn nur ein Lightframe 
+gestackt werden kann. Als Antwort wird Nein angenommen, so dass diese Dateiliste 
+fehlschlägt.</font></p></li>
+</UL></TD>
     <td width="56%">
       <p align=center><IMG style="HEIGHT: 434px; WIDTH: 575px" border=0 src="../images/german/BatchStacking.jpg" width=396 height=323 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
@@ -378,73 +429,22 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td vAlign=top width="58%">
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Ich möchte betonen, dass DeepSkyStacker lediglich eine 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Ich möchte betonen, dass DeepSkyStacker lediglich eine 
       einfache Streckung und Farbanpassung des Bildes ermöglicht, um das 
       Ergebnis des Stacking-Prozesses zu visualisieren.</SPAN></SPAN> <SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Bei fehlendem Hintergrundverlauf lässt sich jedoch mit den 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bei fehlendem Hintergrundverlauf lässt sich jedoch mit den 
       hier bereitgestellten Werkzeugen möglicherweise ein durchaus 
       zufriedenstellendes Ergebnis 
       erzielen.</SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Komplexere Nachbearbeitungen sollten mit speziell dafür 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Komplexere Nachbearbeitungen sollten mit speziell dafür 
       entwickelter Software durchgeführt 
       werden.</SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Der Bearbeitungsreiter enthält eine Vorschau des 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Bearbeitungsreiter enthält eine Vorschau des 
       RGB-Histogramms, einen Reiter&nbsp;zur Anwendung der Midtone Transfer 
       Function (MTF) Streckung, einen Reiter zur Anwendung der inversen 
       Hyperbel-Sinus Streckung (ASinH) sowie einen weiteren Reiter zur Anpassung 
       des Farbabgleichs.</SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Um den Farbabgleich anzupassen, sollten Sie zunächst die 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Um den Farbabgleich anzupassen, sollten Sie zunächst die 
       Streckparameter ändern und die Streckung anwenden. Wechseln Sie 
       anschließend zum Reiter „Farbabgleich“, nehmen Sie die gewünschten 
       Anpassungen vor und wenden Sie diese 
@@ -456,32 +456,15 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p>&nbsp;</P></TD>
     <td vAlign=top width="42%"><IMG style="HEIGHT: 575px; WIDTH: 531px" border=0 alt="Processing Tab preview, with RGB histogram" src="../images/german/ProcessingTab.png" width=351 height=431 ></TD></TR></TABLE></P>
 <p><font size=3 face=Arial><SPAN 
-lang=de class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">
+lang=de class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
   <tr>
     <td width="58%">
-      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class=jCAhz 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><STRONG><FONT size=3       >Die Midtone Transfer Function(MTF) -Transformation 
+      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class=jCAhz><SPAN class=ryNqvb><STRONG><FONT size=3       >Die Midtone Transfer Function(MTF) -Transformation 
       oder 
       -Streckung</FONT></STRONG></SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
       <p class=Standard><font size=2 face=Arial       >Die MTF-Transformation (oder Stretch) ist eines der 
@@ -526,37 +509,30 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       y abbildet. Formal lässt sich dies wie folgt ausdrücken:</FONT><SPAN 
       class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT       size=2><BR><BR 
       ></FONT></SPAN><FONT face=Courier       ><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><SPAN 
       class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);">&nbsp;<FONT       face=Courier>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (m 
       - 1)x </FONT><BR></SPAN><FONT face=Courier       >&nbsp;y =&nbsp;--------------<BR 
       >&nbsp;&nbsp;&nbsp;&nbsp; </FONT></SPAN></FONT><FONT       face=Courier><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT       face=Courier>(</FONT></SPAN></FONT><FONT face=Courier       > <SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);">2<FONT       face=Courier>m - 1)x - m</FONT></SPAN></FONT></P>
       <p class=Standard><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_z" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;      Sans, Arial, sans-serif; &#13;&#10;      font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"></SPAN><SPAN 
       class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_1f" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;        Sans, Arial, sans-serif; &#13;&#10;        font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT       size=2>wobei m der Wert des Schiebereglers für die 
       Mitteltonbalance ist.</FONT></SPAN></P>
@@ -564,27 +540,23 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
         <LI>
         <div class=Standard><SPAN class=T286Pc 
         style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-         jsaction="" jscontroller="fly6D#d5Qebf" 
         data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_1f" data-sfc-cb="" 
         data-copy-service-computed-style="font-family: Google                 &#13;&#10;        Sans, Arial, sans-serif; &#13;&#10;        font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT         size=2>m = 0,5: Lässt die Mitteltöne des Bildes 
         unverändert (Identitätsfunktion).</FONT></SPAN></DIV>
         <LI>
         <div class=Standard><SPAN class=T286Pc 
         style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-         jsaction="" jscontroller="fly6D#d5Qebf" 
         data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_1f" data-sfc-cb="" 
         data-copy-service-computed-style="font-family: Google                 &#13;&#10;        Sans, Arial, sans-serif; &#13;&#10;        font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT         size=2>m &lt; 0,5: Hellt die Mitteltöne auf 
         (verschiebt die Kurve nach links).</FONT></SPAN></DIV>
         <LI>
         <div class=Standard><SPAN class=T286Pc 
         style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-         jsaction="" jscontroller="fly6D#d5Qebf" 
         data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_1f" data-sfc-cb="" 
         data-copy-service-computed-style="font-family: Google                 &#13;&#10;        Sans, Arial, sans-serif; &#13;&#10;        font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT         size=2>m &gt; 0,5: Verdunkelt die Mitteltöne 
         (verschiebt die Kurve nach rechts).</FONT></SPAN></DIV></LI></UL>
       <p class=Standard><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px" 
-       jsaction="" jscontroller="fly6D#d5Qebf" 
       data-sfc-cp="" data-sfc-root="c" jsuid="kiZZDd_1f" data-sfc-cb="" 
       data-copy-service-computed-style="font-family: Google                 &#13;&#10;        Sans, Arial, sans-serif; &#13;&#10;        font-size: 16px; font-weight: 400; margin: 0px; text-decoration: none; border-bottom: 0px rgb(230, 232, 240);"><FONT       size=2>Der rechte Schieberegler oder das Drehfeld 
       „Highlights“ legt den Weißpunkt fest.</FONT></SPAN></P>
@@ -637,336 +609,78 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td vAlign=top width="58%">
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class=jCAhz 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><STRONG><FONT size=3       >Die ASinH-Transformation oder 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class=jCAhz><SPAN class=ryNqvb><STRONG><FONT size=3       >Die ASinH-Transformation oder 
       -Streckung</FONT></STRONG> 
       </SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class=jCAhz 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die ASinH-Transformation verstärkt die dunkleren Bereiche 
-      eines Bildes.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die Parameter sind der Streckungsfaktor (Beta), der 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class=jCAhz><SPAN class=ryNqvb>Die ASinH-Transformation verstärkt die dunkleren Bereiche 
+      eines Bildes.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Parameter sind der Streckungsfaktor (Beta), der 
       Schwarzpunktwert und die Option, ob die „Human-weighted Luminance“ 
       verwendet werden 
       soll.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Bei Schwarzweißbildern werden die Pixelwerte mit folgender 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bei Schwarzweißbildern werden die Pixelwerte mit folgender 
       Funktion 
       modifiziert:</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
-      <p class=Standard><SPAN lang=de class=HwtZe 
-       jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" 
-      jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2 face=Courier><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">&nbsp;Pixel = (Original - Schwarzpunkt) × asinh(Original × 
-      Streckung)<BR 
-      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN><SPAN 
-      lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2 face=Courier><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">-------------------------------------------------------<BR 
-      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-      &nbsp;Original × 
-      asinh(Streckung)</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Bei Farbbildern lautet die 
+      <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
+        <tr>
+          <td rowSpan=2 noWrap>Pixel =&nbsp;</td>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(Original - Schwarzpunkt) × asinh(Original × Streckung)</td></tr>
+        <tr>
+          <td style="PADDING: 2px 4px 0px 4px">Original × asinh(Streckung)</td></tr></table>
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bei Farbbildern lautet die 
       Funktion:</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
-      <p class=Standard><SPAN lang=de class=HwtZe 
-       jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" 
-      jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2 face=Courier><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">&nbsp;Pixel = (Original - Schwarzpunkt) × 
-      asinh(RGB-Original × Streckung)<BR 
-      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-      &nbsp;-----------------------------------------------------------<BR 
-      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-      &nbsp;RGB-Original × 
-      asinh(Streckung)</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Der Streckungsfaktor (Beta) kann Werte zwischen 0,0 und 
-      1000,0 annehmen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Größere Werte führen zu einer stärkeren 
+      <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
+        <tr>
+          <td rowSpan=2 noWrap>Pixel =&nbsp;</td>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(Original - Schwarzpunkt) × asinh(RGB-Original × Streckung)</td></tr>
+        <tr>
+          <td style="PADDING: 2px 4px 0px 4px">RGB-Original × asinh(Streckung)</td></tr></table>
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Streckungsfaktor (Beta) kann Werte zwischen 0,0 und 
+      2000,0 annehmen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Größere Werte führen zu einer stärkeren 
       Bildstreckung.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> 
 </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class=jCAhz 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Der Schwarzpunktwert liegt im Bereich von [00000, 
-      0,20000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Der Wert 0,2 bedeutet, dass der Schwarzpunkt auf 20 % des 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class=jCAhz><SPAN class=ryNqvb>Der Schwarzpunktwert liegt im Bereich von [0,00000, 
+      0,20000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Wert 0,2 bedeutet, dass der Schwarzpunkt auf 20 % des 
       maximal möglichen ADU-Werts eingestellt ist.</SPAN></SPAN> <SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Werte unterhalb des Schwarzpunkts werden als Schwarz 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Werte unterhalb des Schwarzpunkts werden als Schwarz 
       interpretiert.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> 
 </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Da rgb_original der Mittelwert der drei Farbkanäle ist, 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Da rgb_original der Mittelwert der drei Farbkanäle ist, 
       können ein oder zwei Kanalwerte über rgb_original liegen und daher 
-      abgeschnitten werden.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Um dieses Problem zu beheben, wird der 
+      abgeschnitten werden.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Um dieses Problem zu beheben, wird der 
       RGB-Mischalgorithmus (entwickelt von den Entwicklern des GHSAstro-Tools 
       zur Anpassung der Kanalverstärkung) verwendet, um ein solches Abschneiden 
       zu verhindern.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> 
 </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Wenn die Option „Vom Menschen gewichtete Leuchtdichte“ 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wenn die Option „Vom Menschen gewichtete Leuchtdichte“ 
       nicht aktiviert ist, entspricht rgb_original dem Mittelwert der drei 
-      Pixelwerte.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Ist sie aktiviert, ändert sich die Gewichtung auf 0,2126 
+      Pixelwerte.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Ist sie aktiviert, ändert sich die Gewichtung auf 0,2126 
       für Rot, 0,7152 für Grün und 0,0722 für Blau, wodurch die Ergebnisse der 
       menschlichen Farbwahrnehmung 
       näherkommen.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Zusätzlich zu den oben beschriebenen manuellen Anpassungen 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Zusätzlich zu den oben beschriebenen manuellen Anpassungen 
       gibt es eine Schaltfläche „Autostretch“, die den Schwarzpunkt und die 
       Beta-Werte automatisch anhand des aktuellen Bildes ermittelt. Der 
       Schwarzpunkt wird auf 2,5 Sigma unterhalb des Himmelshintergrundpegels 
       festgelegt.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Wenn das Kontrollkästchen „Vorschau“ aktiviert ist 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wenn das Kontrollkästchen „Vorschau“ aktiviert ist 
       (Standardeinstellung), werden Bild und Histogramm nach der 
       Parameteränderung (direktes Bearbeiten der Felder im Drehfeld oder Auswahl 
       des Drehfelds bzw. Schiebereglers mit den Tasten Bild auf und Bild ab für 
       grobe Änderungen bzw. den Pfeiltasten für feinere Änderungen) entsprechend 
-      angepasst.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Um die Änderungen zu übernehmen, klicken Sie auf 
+      angepasst.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Um die Änderungen zu übernehmen, klicken Sie auf 
       „Anwenden“.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Beachten Sie, dass die Streckung multiplikativ ist. Wendet 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Beachten Sie, dass die Streckung multiplikativ ist. Wendet 
       man beispielsweise zuerst eine Streckung von 200,0 und anschließend eine 
       von 10,0 an, beträgt die effektive Bildstreckung 
       2000,0.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P></TD>
@@ -984,48 +698,18 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
   <tr>
     <td vAlign=top width="58%">
-      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><STRONG 
+      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><STRONG 
       >RGB-Histogramm</STRONG></SPAN></SPAN></SPAN></FONT></P>
-      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Das RGB-Histogramm visualisiert die Verteilung der 
+      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Das RGB-Histogramm visualisiert die Verteilung der 
       Pixelwerte für jeden Kanal (Rot, Grün, Blau) im 
       Bild.</SPAN></SPAN></SPAN></FONT></P>
-      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Zusätzlich wird für jeden Kanal eine Gauß-Kurve über die 
+      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Zusätzlich wird für jeden Kanal eine Gauß-Kurve über die 
       Histogrammdaten gelegt.</SPAN></SPAN></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><FONT size=2>Über die Registerkarte 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><FONT size=2>Über die Registerkarte 
       „Farbbalance“ (siehe unten) können Sie die Farbbalance des Bildes 
       anpassen. Dadurch wird das Histogramm neu gezeichnet.</FONT> 
       </SPAN></SPAN></SPAN></FONT><font face=Arial 
@@ -1039,63 +723,20 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td vAlign=top width="50%">
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><STRONG><FONT size=3       >Farbbalance-Anpassung</FONT></STRONG></SPAN></SPAN></SPAN> 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><STRONG><FONT size=3       >Farbbalance-Anpassung</FONT></STRONG></SPAN></SPAN></SPAN> 
       </SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT       size=2><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Im Reiter „Farbbalance“ können Sie die Farbbalance des 
-      Bildes anpassen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Nehmen Sie diese Anpassung nach dem Anwenden einer 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Im Reiter „Farbbalance“ können Sie die Farbbalance des 
+      Bildes anpassen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Nehmen Sie diese Anpassung nach dem Anwenden einer 
       Bildstreckung vor.</SPAN></SPAN></FONT></SPAN> </FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN><FONT size=2><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Wenn das Kontrollkästchen „Vorschau“ aktiviert ist 
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><FONT size=2><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wenn das Kontrollkästchen „Vorschau“ aktiviert ist 
       (Standardeinstellung), werden die angezeigten Bilder und Histogramme nach 
       der Anpassung der Parameter (durch Auswahl des entsprechenden 
       Schiebereglers und Verwendung der Bild-auf- und Bild-ab-Tasten für grobe 
       Änderungen oder der Pfeiltasten für feinere Änderungen) entsprechend 
-      aktualisiert.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Wie bei der Bildstreckung müssen Sie jedoch auch hier auf 
+      aktualisiert.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wie bei der Bildstreckung müssen Sie jedoch auch hier auf 
       die Schaltfläche „Anwenden“ klicken, um die Änderungen zu 
       übernehmen.</SPAN></SPAN></FONT></SPAN> </FONT><font face=Arial 
       ></P></FONT></TD>
@@ -1105,13 +746,8 @@ style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-far
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'></P></SPAN></SPAN></SPAN></SPAN></SPAN><FONT size=2><FONT size=3 face=Arial><SPAN lang=de 
-class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">
+class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>
 <p>
 <table id=AutoNumber4 
 style="HEIGHT: 392px; WIDTH: 85%; BORDER-COLLAPSE: collapse" borderColor=#111111 
@@ -1144,85 +780,41 @@ Sättigung</FONT></STRONG></P>
 rückgängig machen/wiederherstellen</STRONG></SPAN></SPAN></SPAN> 
 </FONT></FONT></P>
 <p><FONT face=Arial><SPAN lang=de 
-class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">Am unteren Rand jedes Tabs befinden sich Schaltflächen: 
+class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>Am unteren Rand jedes Tabs befinden sich Schaltflächen: 
 </SPAN></SPAN></SPAN></FONT></P>
 <UL>
   <LI>
   <div><FONT face=Arial><SPAN lang=de 
-  class=HwtZe 
-  jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-  class="jCAhz ChMk0b" 
-  jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-  jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-  jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;  mouseover:PDNqTc,c2aHje" 
-  jsname="W297wb">Letzte Änderungen am Bild anwenden 
+  class=HwtZe><SPAN 
+  class="jCAhz ChMk0b"><SPAN class=ryNqvb>Letzte Änderungen am Bild anwenden 
   </SPAN></SPAN></SPAN></FONT></DIV>
   <LI>
   <div><FONT face=Arial><SPAN lang=de 
-  class=HwtZe 
-  jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-  class="jCAhz ChMk0b" 
-  jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-  jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-  jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;  mouseover:PDNqTc,c2aHje" 
-  jsname="W297wb">Letzte Änderungen rückgängig machen 
+  class=HwtZe><SPAN 
+  class="jCAhz ChMk0b"><SPAN class=ryNqvb>Letzte Änderungen rückgängig machen 
   </SPAN></SPAN></SPAN></FONT></DIV>
   <LI>
   <div><FONT face=Arial><SPAN lang=de 
-  class=HwtZe 
-  jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-  class="jCAhz ChMk0b" 
-  jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-  jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-  jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;  mouseover:PDNqTc,c2aHje" 
-  jsname="W297wb">Letzte rückgängig gemachte Änderungen wiederherstellen 
+  class=HwtZe><SPAN 
+  class="jCAhz ChMk0b"><SPAN class=ryNqvb>Letzte rückgängig gemachte Änderungen wiederherstellen 
   </SPAN></SPAN></SPAN></FONT></DIV>
   <LI>
   <div><FONT face=Arial><SPAN lang=de 
-  class=HwtZe 
-  jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-  class="jCAhz ChMk0b" 
-  jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-  jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-  jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;  mouseover:PDNqTc,c2aHje" 
-  jsname="W297wb">Alle Werte zurücksetzen</SPAN></SPAN></SPAN> 
+  class=HwtZe><SPAN 
+  class="jCAhz ChMk0b"><SPAN class=ryNqvb>Alle Werte zurücksetzen</SPAN></SPAN></SPAN> 
 </FONT></DIV></LI></UL>
 <p><FONT size=3 face=Arial><SPAN 
-lang=de class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb"><STRONG>Bild 
+lang=de class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb><STRONG>Bild 
 laden</STRONG></SPAN></SPAN></SPAN> </FONT></P>
 <p><FONT face=Arial><SPAN lang=de 
-class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">DeepSkyStacker kann TIFF-Bilder (8, 16 und 32 Bit; monochrom 
+class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>DeepSkyStacker kann TIFF-Bilder (8, 16 und 32 Bit; monochrom 
 oder RGB) oder FITS-Bilder (8, 16, 32 und 64 Bit; monochrom oder RGB) 
-laden.</SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb"> Nach Abschluss des Stacking-Vorgangs wird das erstellte Bild 
-automatisch geladen.</SPAN></SPAN></SPAN> </FONT><FONT face=Arial><br><br></FONT><br><FONT color=#ff0000 size=3 face=Arial><SPAN lang=de class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">Das resultierende Bild speichern</SPAN></SPAN></SPAN> 
+laden.</SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb> Nach Abschluss des Stacking-Vorgangs wird das erstellte Bild 
+automatisch geladen.</SPAN></SPAN></SPAN> </FONT><FONT face=Arial><br><br></FONT><br><FONT color=#ff0000 size=3 face=Arial><SPAN lang=de class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>Das resultierende Bild speichern</SPAN></SPAN></SPAN> 
 </FONT></P>
 <p>
 <table id=AutoNumber7 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
@@ -1230,58 +822,23 @@ cellSpacing=0 cellPadding=0 width="87%" border=0>
   
   <tr>
     <td width="56%">
-      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">DeepSkyStacker kann das resultierende Bild auf zwei Arten 
+      <p class=Standard><font size=2 face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>DeepSkyStacker kann das resultierende Bild auf zwei Arten 
       als 16- oder 32-Bit-TIFF- oder FITS-Datei speichern:</SPAN></SPAN></SPAN> 
       </FONT></P>
       <UL>
         <LI>
-        <div class=Standard><font face=Arial         ><SPAN lang=de class=HwtZe 
-        jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><FONT         size=2><SPAN class="jCAhz ChMk0b" 
-         
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Anpassungen anwenden: Das Bild wird mit allen Änderungen 
+        <div class=Standard><font face=Arial         ><SPAN lang=de class=HwtZe><FONT         size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Anpassungen anwenden: Das Bild wird mit allen Änderungen 
         gespeichert, die Sie mit der Schaltfläche „Anwenden“ vorgenommen 
-        haben.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Verwenden Sie diese Option, wenn Sie weitere Anpassungen 
+        haben.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Verwenden Sie diese Option, wenn Sie weitere Anpassungen 
         in anderer Software vornehmen möchten.</SPAN></SPAN></FONT></SPAN> 
         </FONT></DIV>
         <LI>
-        <div class=Standard><font face=Arial         ><SPAN lang=de class=HwtZe 
-        jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-        class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb"></SPAN></SPAN><FONT size=2><SPAN 
-        class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Anpassungen nicht anwenden: Das Bild wird ohne die 
+        <div class=Standard><font face=Arial         ><SPAN lang=de class=HwtZe><SPAN 
+        class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><FONT size=2><SPAN 
+        class="jCAhz ChMk0b"><SPAN class=ryNqvb>Anpassungen nicht anwenden: Das Bild wird ohne die 
         Änderungen gespeichert, die Sie mit der Schaltfläche „Anwenden“ 
-        vorgenommen haben.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b" 
-         
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; mouseout:Nqw7Te;  &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Verwenden Sie diese Option, wenn Sie die gesamte 
+        vorgenommen haben.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Verwenden Sie diese Option, wenn Sie die gesamte 
         Nachbearbeitung in anderer Software durchführen 
         möchten.</SPAN></SPAN></FONT></SPAN> </FONT><font face=Arial         ><br><FONT size=2         >&nbsp;</FONT></FONT></DIV></LI></UL></TD>
     <td width="46%"><IMG style="HEIGHT: 123px; WIDTH: 415px" border=0 alt="" src="../images/german/saveoptions.png" width=314 height=84 ></TD></TR></TABLE></FONT></P>
@@ -1376,7 +933,7 @@ unterteilt:</FONT></P>
       Registrierungs-Prozess oder <br>keine Angabe bei 
       Dark-, Flat- und Bias/Offsetframes.<br>Wenn Sie ein 
       Bild als Referenz-Lightframe mit dem <A href="#contextmenu" >Kontextmenü</A> 
-      ausswählen, steht vor dem Score-Wert dieses Zeichen (*).</FONT></TD></TR>
+      ausswählen, steht vor dem Score-Wert dieses Zeichen (*). Wenn es noch nicht registriert wurde, wird (*) NC angezeigt.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >X Offset (Versatz in Pixel) aus dem Stacking-Prozess 
@@ -1465,7 +1022,10 @@ cellSpacing=0 cellPadding=0 width="94%" border=0>
             ><font size=2 face=Arial             >Wenn Sie ein Referenz-Frame auswählen, das zum 
             Stacking-Prozess nicht abgehakt ist, wird von diesem Referenz-Frame 
             trotzdem der Offset berechnet, obwohl dieses Frame nicht gestackt 
-            wird.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+            wird. Dies ist nicht möglich, wenn die <A href="#channeltab">Kanalkombination</A> aktiviert ist.<br>
+<br>
+Es kann nur ein Referenz-Frame geben, unabhängig davon, in welchen Gruppen sich die 
+Frames befinden. Wenn Sie ein anderes auswählen, ersetzt es das bisherige.</FONT></P></TD></TR></TABLE></CENTER></DIV>
       <p></P></TD>
     <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Context menu" src="../images/german/ContextMenu.jpg" width=196 height=264 ><br 
     >&nbsp;</TD></TR>
@@ -1562,13 +1122,8 @@ cellSpacing=0 cellPadding=0 width="78%" border=0>
 <p><FONT face=Arial><b><font color=#ff0000 size=4><A 
 name=rawddp></A>DDP-Einstellungen<br></FONT></B><font size=2>Im 
 "DDP-Einstellungen"-Dialog haben Sie Zugriff auf alle Parameter, die während der 
-Entwicklung der <SPAN lang=de class=HwtZe 
-jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-class="jCAhz ChMk0b" 
-jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;mouseout:Nqw7Te;  &#13;&#10;mouseover:PDNqTc,c2aHje" 
-jsname="W297wb">Bilddaten</SPAN></SPAN></SPAN> ein "echtes" Bild, benötigt 
+Entwicklung der <SPAN lang=de class=HwtZe><SPAN 
+class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bilddaten</SPAN></SPAN></SPAN> ein "echtes" Bild, benötigt 
 werden.</FONT></FONT></P>
 <p>
 <table id=AutoNumber10 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
@@ -1576,109 +1131,35 @@ borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
   
   <tr>
     <td vAlign=top width="50%">
-      <p class=Standard><STRONG><FONT       face=Arial><SPAN lang=de class=HwtZe 
-       
-      jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                         &#13;&#10;      &#13;&#10;  &#13;&#10;       &#13;&#10;  &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mousedown:qjlr0e" 
-      jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Bildanpassung (oder Farbanpassung)</SPAN></SPAN></SPAN> 
+      <p class=Standard><STRONG><FONT       face=Arial><SPAN lang=de class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bildanpassung (oder Farbanpassung)</SPAN></SPAN></SPAN> 
       <br></FONT></STRONG><br><FONT       face=Arial><FONT size=2><SPAN 
-      lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                         &#13;&#10;      &#13;&#10;  &#13;&#10;       &#13;&#10;  &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mousedown:qjlr0e" 
-      jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die Parameter sind:</SPAN></SPAN></SPAN> 
+      lang=de class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Parameter sind:</SPAN></SPAN></SPAN> 
 </FONT></FONT></P>
       <UL>
         <LI>
         <div class=Standard><FONT face=Arial         ><FONT size=2><SPAN lang=de 
-        class=HwtZe 
-        jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;        &#13;&#10;  &#13;&#10;         &#13;&#10;  &#13;&#10;         &#13;&#10;                 &#13;&#10;                         &#13;&#10;                                 &#13;&#10;                                         &#13;&#10;                                                 &#13;&#10;                                                         &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        mousedown:qjlr0e" 
-        jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             &#13;&#10; &#13;&#10;         &#13;&#10;   &#13;&#10;         &#13;&#10;                 &#13;&#10;                         &#13;&#10;                                 &#13;&#10;                                         &#13;&#10;                                                 &#13;&#10;                                                         &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        mouseout:Nqw7Te;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Die Gesamtbildhelligkeit, die für den Grünkanal 
+        class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Gesamtbildhelligkeit, die für den Grünkanal 
         gilt</SPAN></SPAN></SPAN> </FONT></FONT></DIV>
         <LI>
-        <div class=Standard><SPAN lang=de class=HwtZe 
-         
-        jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;        &#13;&#10;  &#13;&#10;         &#13;&#10;  &#13;&#10;         &#13;&#10;                 &#13;&#10;                         &#13;&#10;                                 &#13;&#10;                                         &#13;&#10;                                                 &#13;&#10;                                                         &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        mousedown:qjlr0e" 
-        jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             &#13;&#10; &#13;&#10;         &#13;&#10;   &#13;&#10;         &#13;&#10;                 &#13;&#10;                         &#13;&#10;                                 &#13;&#10;                                         &#13;&#10;                                                 &#13;&#10;                                                         &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        mouseout:Nqw7Te;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb"></SPAN></SPAN></SPAN><FONT face=Arial         ><FONT size=2><SPAN lang=de 
-        class=HwtZe 
-        jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-        class="jCAhz ChMk0b" 
-        jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-        jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-         
-        jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             &#13;&#10; &#13;&#10;         &#13;&#10;   &#13;&#10;         &#13;&#10;                 &#13;&#10;                         &#13;&#10;                                 &#13;&#10;                                         &#13;&#10;                                                 &#13;&#10;                                                         &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        mouseout:Nqw7Te;        &#13;&#10;        &#13;&#10;        &#13;&#10;        &#13;&#10; &#13;&#10;        &#13;&#10;        &#13;&#10;        mouseover:PDNqTc,c2aHje" 
-        jsname="W297wb">Die Helligkeit der Rot- und Blaukanäle im Verhältnis zum 
+        <div class=Standard><SPAN lang=de class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN></SPAN><FONT face=Arial         ><FONT size=2><SPAN lang=de 
+        class=HwtZe><SPAN 
+        class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Helligkeit der Rot- und Blaukanäle im Verhältnis zum 
         Grünkanal.</SPAN></SPAN></SPAN> <BR 
         ></FONT></FONT></DIV></LI></UL>
-      <p class=Standard><SPAN lang=de class=HwtZe 
-       
-      jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                         &#13;&#10;      &#13;&#10;  &#13;&#10;       &#13;&#10;  &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mousedown:qjlr0e" 
-      jsname="jqKxS"><FONT face=Arial><FONT size=2       ><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die Bildanpassung (oder Farbanpassung) wird angewendet, 
+      <p class=Standard><SPAN lang=de class=HwtZe><FONT face=Arial><FONT size=2       ><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Bildanpassung (oder Farbanpassung) wird angewendet, 
       nachdem das Bild eingelesen und entsprechend dem Bildtyp (RAW, FITS oder 
       TIFF) skaliert wurde und alle Kalibrierungsbilder angewendet 
       wurden.</SPAN></SPAN> </FONT></FONT><FONT face=Arial       ><FONT size=2><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Wenn Sie diese Anpassungen verwenden und die Werte über 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wenn Sie diese Anpassungen verwenden und die Werte über 
       den Standardwert von 1,0 hinaus erhöhen, werden immer mehr Pixel 
       gesättigt.<BR><BR 
-      ></SPAN></SPAN><SPAN class="jCAhz ChMk0b" 
-       
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die Helligkeits (oder Luminanz) Anpassung wirkt sich 
+      ></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Helligkeits (oder Luminanz) Anpassung wirkt sich 
       gleichermaßen auf alle drei Kanäle aus.</SPAN></SPAN> <SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Die Werte für die Skalierungsfaktoren <FONT color=#ff0000       >Rot</FONT> und <FONT color=#0000ff       >Blau</FONT> beziehen sich auf den <FONT color=#008000       >Grünkanal</FONT>, dessen Skalierungsfaktor dem 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Werte für die Skalierungsfaktoren <FONT color=#ff0000       >Rot</FONT> und <FONT color=#0000ff       >Blau</FONT> beziehen sich auf den <FONT color=#008000       >Grünkanal</FONT>, dessen Skalierungsfaktor dem 
       Helligkeitswert entspricht.</SPAN></SPAN></FONT></FONT></SPAN></P>
-      <p class=Standard><SPAN lang=de class=HwtZe 
-       
-      jsaction="mouseup:Sxi9L,BR6jm; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                         &#13;&#10;      &#13;&#10;  &#13;&#10;       &#13;&#10;  &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mousedown:qjlr0e" 
-      jsname="jqKxS"><SPAN class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"></SPAN></SPAN></SPAN><FONT size=3       ><FONT face=Arial><SPAN lang=de 
-      class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb"><FONT size=2>Um 12-Bit-TIFF- oder 
+      <p class=Standard><SPAN lang=de class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN></SPAN><FONT size=3       ><FONT face=Arial><SPAN lang=de 
+      class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><FONT size=2>Um 12-Bit-TIFF- oder 
       FITS-Dateien auf 16 Bit zu skalieren, stellen Sie den Helligkeitswert auf 
       16 ein.<BR><BR>Dies ist auch 
       hilfreich, um die Kanalbalance für TIFF-Dateien im FITS- oder CFA-Format 
@@ -1823,14 +1304,8 @@ cellSpacing=0 cellPadding=5 width="82%" border=0>
       Farbbild zu erstellen.</FONT> </FONT></P>
       <p class=Standard><FONT face=Arial       ><FONT size=2>Folgende 
       Einstellungs-Parameter stehen zur Verfügung:<br>- 
-      <SPAN lang=de class=HwtZe 
-      jsaction="mouseup:Sxi9L,BR6jm; mousedown:qjlr0e" jsname="jqKxS"><SPAN 
-      class="jCAhz ChMk0b" 
-      jsaction="agoMJf:PFBcW;MZfLnc:P7O7bd;nt4Alf:pvnm0e,pfE8Hb,PFBcW;B01qod:dJXsye;H1e5u:iXtTIf;lYIUJf:hij5Wb;tSpjdb:qAKMYb" 
-      jsname="txFAF" jscontroller="BiTO4b"><SPAN class=ryNqvb 
-       
-      jsaction="click:PDNqTc,GFf3ac,qlVvte;contextmenu:Nqw7Te,QP7LD; &#13;&#10;                                                                                                                                                                                                                                                                                                                                                                           &#13;&#10;      &#13;&#10; &#13;&#10;       &#13;&#10;   &#13;&#10;       &#13;&#10;             &#13;&#10;                   &#13;&#10;                         &#13;&#10;                               &#13;&#10;                                     &#13;&#10;                                           &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10; &#13;&#10; &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      mouseout:Nqw7Te;      &#13;&#10;      &#13;&#10;      &#13;&#10;      &#13;&#10; &#13;&#10;      &#13;&#10;      &#13;&#10;      mouseover:PDNqTc,c2aHje" 
-      jsname="W297wb">Passt die Werte DATAMIN und DATAMAX 
+      <SPAN lang=de class=HwtZe><SPAN 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Passt die Werte DATAMIN und DATAMAX 
       an</SPAN></SPAN></SPAN><br>- Interpolations-Modus<br 
       ><br>Bei der Angleichung der 
       Kanäle ist es sehr wichtig, dass Sie die Werte Ihrer DSLR oder CCD Kamera 

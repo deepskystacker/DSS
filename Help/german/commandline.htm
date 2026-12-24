@@ -25,7 +25,7 @@ In zuk&uuml;nftigen Versionen wird es m&ouml;glich sein, einige Einstellungen di
 </b><font size="2">Sie starten die Kommandozeilen-Version mit dem Aufrufen der Datei <strong>DeepSkyStackerCL.exe</strong>, die Sie in dem Ordner finden, in den Sie DeepSkyStacker installiert haben.</font></font></p>
 <p><font face="Arial" size="2">Die Kommandozeile sollte wie folgt aussehen:</font></p>
 <p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] &lt;ListFileName&gt;</font></b></p>
+[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] [/FITS] &lt;ListFileName&gt;</font></b></p>
 <p><font face="Arial" size="2">Die Parameter sind:</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
@@ -43,7 +43,7 @@ In zuk&uuml;nftigen Versionen wird es m&ouml;glich sein, einige Einstellungen di
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">stacke Lightframes<br>
+    <td width="73%"><font face="Arial" size="2">stacke Lightframes. Noch nicht registrierte Lightframes werden zuerst registriert.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -64,7 +64,10 @@ In zuk&uuml;nftigen Versionen wird es m&ouml;glich sein, einige Einstellungen di
 &nbsp;</td>
     <td width="73%"><font face="Arial" size="2">Optional kann hier der Name des Ausgabeordners eingetragen werden (vorausgesetzt /S oder /SC ist eingestellt)<br>
     Standardm&auml;&szlig;ig ist der Name des Ausgabeordners <strong>Autosave.tif</strong> und befindet sich im ersten Lightframe Ordner.<br>
-    Bitte beachten Sie, dass die Ausgabedatei immer eine TIFF-Datei ist, selbst wenn in der Erweiterung etwas Anderes steht.<br>
+    Bitte beachten Sie, dass die Ausgabedatei immer eine TIFF-Datei ist, selbst wenn in der Erweiterung etwas Anderes steht, es sei denn, /FITS wird verwendet.<br>
+Wenn die <A href="technical.htm#channelcombination">Kanalkombination</A> aktiviert ist, 
+wird der Stack jedes Filters im selben Ordner gespeichert, wobei der Name des Filters 
+angeh&#228;ngt wird, zum Beispiel Result_Ha.tif.<br>
     Der Ordner, den Sie hier angeben, muss existieren, da er nicht automatisch generiert wird.<br>
 &nbsp;</font></td>
   </tr>
@@ -109,6 +112,20 @@ In zuk&uuml;nftigen Versionen wird es m&ouml;glich sein, einige Einstellungen di
     FITS-Format</span></font></td>
   </tr>
 </table>
+<hr color="#0000FF">
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>R&#252;ckgabewerte und Meldungen</font></b><br>
+<font face="Arial" size="2">DeepSkyStackerCL gibt einen R&#252;ckgabewert zur&#252;ck, der in einem Skript gepr&#252;ft werden kann:<br>
+0 : erfolgreich<br>
+1 : das Registrieren, das Stacken oder das Speichern des Ergebnisses ist fehlgeschlagen<br>
+2 : die Kommandozeile war falsch</font></p>
+<p><font face="Arial" size="2">Fehler und Warnungen werden auf die Fehlerausgabe 
+geschrieben. Dazu geh&#246;ren die Dateien der Liste, die nicht gefunden wurden, und die 
+Lightframes, die nicht gestackt werden konnten. Werden einige Lightframes ausgelassen, 
+gilt das nicht als Fehlschlag; der R&#252;ckgabewert ist trotzdem 0, wenn die &#252;brigen 
+gestackt wurden.</font></p>
+<p><font face="Arial" size="2">DeepSkyStackerCL wartet nie auf eine Antwort. Wo das 
+normale Programm fragen w&#252;rde, ob fortgefahren werden soll, wird die Frage auf die 
+Fehlerausgabe geschrieben und die Verarbeitung fortgesetzt.</font></p>
 <hr color="#0000FF">
 <p><b><font color="#FF0000" size="4" face="Arial">Beispiele</font></b><font face="Arial"><b><br>
 </b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R 

@@ -66,6 +66,12 @@
     <ClCompile Include="MatchingStarsTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ChannelCombinationTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MasterReuseTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="WcsInfoTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

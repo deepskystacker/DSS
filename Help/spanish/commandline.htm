@@ -35,7 +35,7 @@ En futuras versiones será posible reemplazar algunos ajustes con parámetros adic
 encuentra al momento de la instalación en la carpeta DeepSkyStacker.</font></font></p>
 <p><font face="Arial" size="2">La Línea de comandos debe verse como:</font></p>
 <p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;Archivo_de_salida&gt;] [/OFxxx] [/OCx] &lt;Lista_de_archivo&gt;</font></b></p>
+[/SR] [/O:&lt;Archivo_de_salida&gt;] [/OFxxx] [/OCx] [/FITS] &lt;Lista_de_archivo&gt;</font></b></p>
 <p><font face="Arial" size="2">Donde los parámetros son:</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
@@ -55,7 +55,7 @@ encuentra al momento de la instalación en la carpeta DeepSkyStacker.</font></fon
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Apilar  archivos de imagen light<br>
+    <td width="73%"><font face="Arial" size="2">Apilar  archivos de imagen light. Los que todavía no estén registrados se registran primero.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -78,7 +78,10 @@ encuentra al momento de la instalación en la carpeta DeepSkyStacker.</font></fon
 &nbsp;</td>
     <td width="73%"><font face="Arial" size="2">Nombre opcional del archivo de salida (necesita /S o /SC)<br>
     Por defecto el nombre del archivo de salida es Autosave.tif y se ubica en la carpeta del primer  archivo de imagen light.<br>
-    Nótese que elarchivo de salida siempre será del formato TIFF aún cuando la extensión sea distinta.<br>
+    Nótese que elarchivo de salida siempre será del formato TIFF aún cuando la extensión sea distinta, salvo que se utilice /FITS.<br>
+Si la <A href="technical.htm#channelcombination">Combinación de canales</A> está 
+activada, el apilado de cada filtro se guarda en la misma carpeta con el nombre del 
+filtro a&#241;adido, por ejemplo Result_Ha.tif.<br>
     La carpeta en la cual será creado el archivo debe existir.<br>
 &nbsp;</font></td>
   </tr>
@@ -124,6 +127,19 @@ encuentra al momento de la instalación en la carpeta DeepSkyStacker.</font></fon
 &nbsp;</font></td>
   </tr>
 </table>
+<hr color="#0000FF">
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>Códigos de salida y mensajes</font></b><br>
+<font face="Arial" size="2">DeepSkyStackerCL devuelve un código de salida que se puede comprobar en un script:<br>
+0 : correcto<br>
+1 : ha fallado el registro, el apilado o el guardado del resultado<br>
+2 : la línea de comandos era incorrecta</font></p>
+<p><font face="Arial" size="2">Los errores y las advertencias se escriben en la salida 
+de errores. Incluyen los archivos de la lista que no se encontraron y las imágenes light 
+que no se pudieron apilar. Dejar fuera algunas de las imágenes light no es un fallo, por 
+lo que el código de salida sigue siendo 0 si las demás se apilaron.</font></p>
+<p><font face="Arial" size="2">DeepSkyStackerCL nunca espera una respuesta. Cuando la 
+versión normal preguntaría si se desea continuar, la pregunta se escribe en la salida de 
+errores y el proceso continúa.</font></p>
 <hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#FF0000">Ejemplos</font></b><font face="Arial"><b><br>
 </b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R 

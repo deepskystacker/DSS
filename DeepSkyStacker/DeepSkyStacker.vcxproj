@@ -307,6 +307,10 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <ClCompile Include="BaseDialog.cpp" />
     <ClCompile Include="BatchStacking.cpp" />
     <ClCompile Include="CheckAbove.cpp" />
+    <ClCompile Include="ChannelCombination.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="CometStacking.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
@@ -418,6 +422,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtMoc Include="BackgroundOptions.h" />
     <QtMoc Include="BatchStacking.h" />
     <QtMoc Include="BaseDialog.h" />
+    <QtMoc Include="ChannelCombination.h" />
     <QtMoc Include="CometStacking.h" />
     <QtMoc Include="CheckAbove.h" />
     <ClInclude Include="..\DeepSkyStackerKernel\histogram.h" />
@@ -586,6 +591,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtUic Include="ui\BackgroundOptions.ui" />
     <QtUic Include="ui\BatchStacking.ui" />
     <QtUic Include="ui\CheckAbove.ui" />
+    <QtUic Include="ui\ChannelCombination.ui" />
     <QtUic Include="ui\CometStacking.ui" />
     <QtUic Include="ui\DropFilesDlg.ui" />
     <QtUic Include="ui\ExplorerBar.ui" />
@@ -644,6 +650,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(QtMsBuild)\qt.targets" Condition="Exists('$(QtMsBuild)\qt.targets')" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\Translations.targets" />
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>

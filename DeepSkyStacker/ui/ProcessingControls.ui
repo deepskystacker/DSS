@@ -660,7 +660,7 @@ Right-click to change Autostretch parameters</string>
              </size>
             </property>
             <property name="maximum">
-             <number>200</number>
+             <number>2000</number>
             </property>
             <property name="orientation">
              <enum>Qt::Orientation::Horizontal</enum>

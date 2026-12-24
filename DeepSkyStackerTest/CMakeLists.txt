@@ -27,6 +27,7 @@ set(Source_Files
     "catch_amalgamated.cpp"
     "DeepSkyStackerTest.cpp"
     "DssRectTest.cpp"
+    "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
@@ -34,6 +35,7 @@ set(Source_Files
     "RegisterTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"
+    "ChannelCombinationTest.cpp"
     "WcsInfoTest.cpp"
 )
 source_group("Source Files" FILES ${Source_Files})
@@ -82,6 +84,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
+	CFITSIO::cfitsio
 	libraw::raw_r
     TIFF::TIFF
     #Exiv2::exiv2lib

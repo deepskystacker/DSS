@@ -39,7 +39,13 @@ namespace DSS
 		QStandardItemModel*	m_fileListModel{ nullptr };
 
 	private:
-		bool processList(const fs::path& fileList, QString& outputFile);
+		enum class Result
+		{
+			Stacked,
+			Failed,
+			Canceled	// By the user, which stops the whole batch
+		};
+		Result processList(const fs::path& fileList, QString& outputFile);
 		Q_DISABLE_COPY(BatchStacking)
 	};
 }

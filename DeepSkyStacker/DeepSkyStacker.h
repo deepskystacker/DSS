@@ -141,4 +141,16 @@ public:
 	void setWindowFilePath(const QString& name);
 	void reportError(const QString& message, const QString& type, Severity severity,
 		Method method, bool terminate) override;
+
+	// While errors are collected, reportError() keeps the messages instead of showing them, so that
+	// batch stacking isn't held up until the user answers.  Fatal errors are always shown.
+	void setCollectErrors(bool collect);
+	// The messages collected since the last call
+	QStringList takeCollectedErrors();
+
+private:
+	// Errors can be reported by any of the threads doing the stacking
+	std::mutex collectedErrorsMutex;
+	QStringList collectedErrors;
+	bool collectErrors{ false };
 };

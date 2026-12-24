@@ -9,6 +9,7 @@
 #include "FrameList.h"
 #include "progressdlg.h"
 #include "StackingEngine.h"
+#include "ChannelStackingEngine.h"
 #include "TIFFUtil.h"
 #include "FITSUtil.h"
 #include "DeepSkyStacker.h"
@@ -22,10 +23,12 @@ namespace DSS
 		BatchMode(FrameList* fl) : frameList{fl}
 		{
 			frameList->setBatchStacking(true);
+			DeepSkyStacker::instance()->setCollectErrors(true);
 		}
 		~BatchMode()
 		{
 			frameList->setBatchStacking(false);
+			DeepSkyStacker::instance()->setCollectErrors(false);
 		}
 		BatchMode(const BatchMode&) = delete;
 		BatchMode(BatchMode&&) = delete;
@@ -58,10 +61,12 @@ namespace DSS
 		delete ui;
 	}
 
-	bool BatchStacking::processList(const fs::path& fileList, QString& outputFile)
+	// Anything that goes wrong is given to reportError(), which keeps it for the
+	// message that accept() shows when all the lists have been processed
+	BatchStacking::Result BatchStacking::processList(const fs::path& fileList, QString& outputFile)
 	{
 		ZFUNCTRACE_RUNTIME();
-		bool bResult = true;
+		Result result = Result::Failed;
 		Workspace workspace;
 		CAllStackingTasks tasks;
 		stackingDlg->clearList();		// Clear groups etc. for next filelist.
@@ -71,15 +76,32 @@ namespace DSS
 		stackingDlg->frameList.fillTasks(tasks);
 		tasks.ResolveTasks();
 
+		// Registering can take a long time, so first check for anything that would only stop
+		// the stacking afterwards.  The check uses the settings from the file list, so has to
+		// be before Pop().
+		if (!tasks.m_vStacks.empty() && tasks.isChannelCombining())
+		{
+			if (const QStringList problems = validateChannelCombination(tasks); !problems.isEmpty())
+			{
+				workspace.Pop();
+				DSSBase::instance()->reportError(problems.join('\n'), "");
+				return Result::Failed;
+			}
+		}
+
 		if (!tasks.m_vStacks.empty())
 		{
 			bool bContinue = true;
+			bool finished = false;
 			CStackingEngine StackingEngine;
 
 			// Gather what the worker thread needs: it must not touch the GUI objects.
 			const bool needRegistering{ stackingDlg->frameList.countUnregisteredCheckedLightFrames() != 0 };
 			const QString referenceFrame(stackingDlg->frameList.getReferenceFrame());
 			const auto iff = workspace.value("Stacking/IntermediateFileFormat").toUInt();
+
+			// Before stacking, as that removes the frames it can't use from the tasks
+			const std::vector<fs::path> wanted = tasks.lightFramesToStack();
 
 			const bool completed = runWithProgress(DeepSkyStacker::instance(), [&](ProgressBars* progress)
 				{
@@ -96,6 +118,7 @@ namespace DSS
 							StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
 
 						std::shared_ptr<CMemoryBitmap> pBitmap;
+						StackingEngine.SetFileList(fileList);
 						bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
 						if (bContinue)
 						{
@@ -107,31 +130,49 @@ namespace DSS
 
 								const QString strText(QCoreApplication::translate("BatchStacking", "Saving Final image in %1", "IDS_SAVINGFINAL").arg(QString::fromStdU16String(file.generic_u16string())));
 
+								// A picture that couldn't be saved is a failure too
 								if (iff == IFF_TIFF)
 								{
 									if (pBitmap->IsMonochrome())
-										WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+										bContinue = WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITGRAYFLOAT, TC_DEFLATE);
 									else
-										WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITRGBFLOAT, TC_DEFLATE);
+										bContinue = WriteTIFF(file, pBitmap.get(), subBar(progress), TF_32BITRGBFLOAT, TC_DEFLATE);
 								}
 								else
 								{
 									if (pBitmap->IsMonochrome())
-										WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITGRAYFLOAT);
+										bContinue = WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITGRAYFLOAT);
 									else
-										WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITRGBFLOAT);
+										bContinue = WriteFinalFITS(file, pBitmap.get(), subBar(progress), FF_32BITRGBFLOAT);
 								}
 								progress->endSub();
+								if (!bContinue)
+									DSSBase::instance()->reportError(QCoreApplication::translate("BatchStacking", "The final image could not be saved in %1")
+										.arg(QString::fromStdU16String(file.generic_u16string())), "");
 							}
 							outputFile = QString::fromStdU16String(file.generic_u16string());
 						}
 					}
-				});
-			bResult = bContinue && completed;
+					finished = true;
+				}, Questions::AnswerNo);
+			// It isn't completed if the user cancelled or there was an exception,
+			// but if there was an exception it didn't get to the end either
+			if (finished && !completed)
+				result = Result::Canceled;
+			else if (bContinue && completed)
+			{
+				result = Result::Stacked;
+				if (const QString unstacked = StackingEngine.describeUnstacked(wanted); !unstacked.isEmpty())
+					DSSBase::instance()->reportError(unstacked, "");
+			}
 		}
+		else if (std::error_code ec; !fs::is_regular_file(fileList, ec))
+			DSSBase::instance()->reportError(tr("The file list could not be found."), "");
+		else
+			DSSBase::instance()->reportError(tr("There are no light frames to stack in the file list."), "");
 		workspace.Pop();
 
-		return bResult;
+		return result;
 	}
 
 	void BatchStacking::accept()
@@ -143,26 +184,58 @@ namespace DSS
 		BatchMode batchMode(&stackingDlg->frameList);
 
 		long processedListCount = 0;
-		bool successfulProcessing = true;
+		bool canceled = false;
+		QStringList failedLists;
+		QStringList details;
 
 		ZASSERT(nullptr != m_fileListModel);
 		const auto rows = m_fileListModel->rowCount();
-		for (auto i = 0; i < rows && successfulProcessing; ++i) {
+		for (auto i = 0; i < rows && !canceled; ++i) {
 			auto item = m_fileListModel->item(i);
 			ZASSERT(nullptr != item);
 			if (item->checkState() == Qt::Checked) {
-				const auto& file = item->text();
+				const QString file = item->text();		// A copy, as the text is changed below
 				QString outputFile;
-				successfulProcessing = processList(file.toStdString(), outputFile);
-				item->setCheckState(Qt::Unchecked);
+				const Result result = processList(file.toStdString(), outputFile);
+				canceled = result == Result::Canceled;
+				// A cancelled list stays checked, like those after it, so that pressing OK
+				// again carries on from there
+				if (!canceled)
+					item->setCheckState(Qt::Unchecked);
 				++processedListCount;
 
-				if (successfulProcessing) {
+				// The other lists are still processed if one fails, as the user may have left the
+				// batch to run overnight.  There can be messages about a list that was stacked as
+				// well, such as that some of its files were missing.
+				QStringList messages = DeepSkyStacker::instance()->takeCollectedErrors();
+				if (result == Result::Failed)
+				{
+					// Only the name, as long paths wrap badly.  The details have the whole path.
+					failedLists.append(QFileInfo{ file }.fileName());
+					if (messages.isEmpty())
+						messages.append(tr("The light frames could not be stacked."));
+				}
+				// If the user cancelled, any messages are only the result of that
+				if (!messages.isEmpty() && !canceled)
+					details.append(file + ":\n\n" + messages.join("\n\n"));
+
+				if (result == Result::Stacked) {
 					item->setText(QStringLiteral("->") + outputFile);
 					item->setEnabled(false);
 					item->setCheckState(Qt::Unchecked);
 				}
 			}
+		}
+
+		if (!details.isEmpty())
+		{
+			QMessageBox box{ QMessageBox::Warning, "DeepSkyStacker",
+				failedLists.isEmpty() ? tr("There were warnings about some of the file lists.")
+					: tr("These file lists could not be stacked:\n\n%1").arg(failedLists.join('\n')),
+				QMessageBox::Ok, this };
+			// Shown when the user presses the "Show Details..." button
+			box.setDetailedText(details.join("\n\n----------\n\n"));
+			box.exec();
 		}
 
 		if (!processedListCount)
@@ -209,7 +282,7 @@ namespace DSS
 		addItemsFor(pathsToAdd, true);
 
 		if (!files.isEmpty()) {
-			settings.setValue(settingKey, QDir{ files.last() }.absolutePath());
+			settings.setValue(settingKey, QFileInfo{ files.last() }.absolutePath());
 		}
 	}
 

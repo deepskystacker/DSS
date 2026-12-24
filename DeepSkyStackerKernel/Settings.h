@@ -68,7 +68,7 @@ public :
 		char			szBuffer[2000];
 
 		if (fgets(szBuffer, sizeof(szBuffer), hFile))
-			bResult = Read(QString::fromLatin1(szBuffer));
+			bResult = Read(QString::fromUtf8(szBuffer));	// As written by Write()
 
 		return bResult;
 	}
@@ -89,9 +89,19 @@ typedef SETTINGSET::const_iterator	SETTINGCONSTITERATOR;
 
 /* ------------------------------------------------------------------- */
 
+//
+// Describes how a master calibration file was made: the files it was made from,
+// and the settings that affect it.  This is saved beside the master, which is
+// only used again if its description is the same as that of the master wanted.
+//
 class CGlobalSettings
 {
 protected :
+	// Increase this when a change to the code means that masters made by earlier versions
+	// should not be used again.  Those made before there was a version have none in their
+	// description, so aren't used: some of the flats had the offset wrongly applied.
+	static constexpr int masterVersion{ 1 };
+
 	SETTINGSET m_sSettings;
 	std::vector<QString> m_vFiles; // Not really files - they are files with date/times on the end, so stored as a string and not a fs::path.
 
@@ -139,15 +149,25 @@ protected :
 			m_sSettings.insert(s);
 	}
 
+	//
+	// Identifies a file and its contents: the name, the date and time of the picture, and when
+	// the file was last changed.  The last is needed because a master that is made again can
+	// have the same name and date as the one it replaced.
+	//
+	static QString fileStamp(const fs::path& file, const QString& dateTime)
+	{
+		const QString changed = QFileInfo{ QString::fromStdU16String(file.generic_u16string()) }
+			.lastModified().toUTC().toString(Qt::ISODateWithMs);
+		return QString("%1[%2][%3]").arg(QString::fromStdU16String(file.generic_u16string()), dateTime, changed);
+	}
+
 	void	AddFileVariable(const QString& variable, const fs::path& file)
 	{
 		BitmapInfo		bmpInfo;
 
-		// Retrieve the date and time of creation and append it to the file name
 		if (GetPictureInfo(file, bmpInfo))
 		{
-			QString value = QString("%1[%2]").arg(file.generic_u16string(), bmpInfo.m_strDateTime);
-			AddVariable(variable, value);
+			AddVariable(variable, fileStamp(file, bmpInfo.m_strDateTime));
 		};
 	}
 
@@ -159,17 +179,26 @@ protected :
 		ReadVariableFromWorkspace("RawDDP/NoWB", "0", "Raw");
 		ReadVariableFromWorkspace("RawDDP/CameraWB", "0", "Raw");
 		ReadVariableFromWorkspace("RawDDP/BlackPointTo0", "0", "Raw");
+		AddBayerSettings();
+	}
+
+	// How Bayer images are turned into colour, which is the same setting for RAW and FITS files
+	void	AddBayerSettings()
+	{
+		ReadVariableFromWorkspace("RawDDP/Interpolation", "", "Bayer");
+		ReadVariableFromWorkspace("RawDDP/SuperPixels", "0", "Bayer");
+		ReadVariableFromWorkspace("RawDDP/RawBayer", "0", "Bayer");
 	}
 
 	void	AddFITSSettings()
 	{
 		ReadVariableFromWorkspace("FitsDDP/FITSisRAW", "0", "Fits");
-		ReadVariableFromWorkspace("FitsDDP/Brightness", "1.0", "Fits");
-		ReadVariableFromWorkspace("FitsDDP/RedScale", "1.0", "Fits");
-		ReadVariableFromWorkspace("FitsDDP/BlueScale", "1.0", "Fits");
+		ReadVariableFromWorkspace("FitsDDP/DataMin", "0", "Fits");
+		ReadVariableFromWorkspace("FitsDDP/DataMax", "1", "Fits");
 		ReadVariableFromWorkspace("FitsDDP/DSLR", "", "Fits");
 		ReadVariableFromWorkspace("FitsDDP/BayerPattern", "4", "Fits");
 		ReadVariableFromWorkspace("FitsDDP/ForceUnsigned", "0", "Fits");
+		AddBayerSettings();
 	}
 
 public :

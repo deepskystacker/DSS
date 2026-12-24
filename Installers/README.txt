@@ -19,6 +19,80 @@ Changes for DeepSkyStacker 6.3.1 Beta 1
 
 1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
 
+2.  Add Channel Combination, which stacks the light frames taken through each filter separately, and then combines the
+    stacks into one colour image (RGB, or LRGB if luminance frames are used).   It is turned on in the new "Channel
+    Combination" tab of the Stacking Settings, where a table sets how much each filter contributes to the red, green
+    and blue channels, so narrowband filters such as Ha, SII and OIII can be used as well.
+    - The filter is taken from the FITS file header, so this is intended for FITS files.   Light frames with no
+      filter name are treated as luminance if "Use luminance frames" is checked.
+    - If "Use luminance frames" is checked, but none of the light frames being stacked is a luminance frame (that is,
+      none has the name of a luminance filter or no filter name), a synthetic luminance image is built and used
+      instead.   It is a weighted average of the stacks of all the filters that contribute to the red, green or blue
+      channel, after scaling them to the same brightness, and the stacks with less noise are given more weight.   It
+      is used in the same way as real luminance, so the "Luminance blend" setting applies to it.   It is saved with
+      the stacks for the filters, with "_SyntheticL" added to the file name, and the recap that is displayed before
+      stacking says when it will be built.   If there are any luminance frames, only those are used for the luminance.
+      To combine the colours without any luminance, uncheck "Use luminance frames".
+    - Flat frames are matched to the light frames taken through the same filter.   Dark flats are used for the flats
+      of every filter.
+    - Frames with different binning (e.g. 1x1 luminance and 2x2 colour) can be used together.
+    - All the light frames must be plate-solved when they are registered, as that is how the filters are aligned.
+      Plate-solving is turned on when Channel Combination is enabled.
+    - The stack for each filter is saved as well as the combined image.
+    - It can't be used with comet stacking, or with images that are already in colour, although Bayer (CFA) images
+      can be used.
+
+3.  Bug fix: Stacking with Bayer Drizzle gave wrong results when 2x or 3x drizzle was used, or when the stacking mode
+    was Intersection or Mosaic.   The adjustment for the coverage of each colour ignored the drizzle factor, which gave
+    a strong repeating pattern in the image, and used the size of the output image rather than that of the light
+    frame, so pixels close to the right-hand and bottom edges could be too bright or too dark.   The offsets of the
+    Bayer pattern (XBAYROFF and YBAYROFF in FITS files) were ignored as well.   The code was changed to calculate the
+    coverage in exactly the same way as the light frames are stacked.   Images stacked with 1x Bayer Drizzle in
+    Standard mode are not affected, unless the FITS files specify a Bayer pattern offset.
+
+    Note that 2x and 3x Bayer Drizzle need plenty of dithered light frames.   With only a few, some pixels will have no
+    red or blue data at all.
+
+4.  Bug fix: Existing master calibration files were never used again, so they were re-created each time.   Masters
+    created by earlier releases will be re-created once.   A master flat is now re-created if its dark flat has changed.
+
+5.  Bug fix: More than one reference frame could be chosen if they were in different groups, although only one was used.
+    Now there can only be one.   A reference frame that has not been registered yet is now marked in the list, and is
+    no longer forgotten when a file list is loaded.
+
+6.  Files in a file list that can't be found are now reported.   Previously they were ignored without any message.
+
+7.  Batch stacking changes:
+    - If a file list fails, the remaining file lists are still processed, and the failures are reported in one message
+      at the end.   Previously the lists after the one that failed were not processed.
+    - The batch no longer stops to wait for an answer to a question.   The answer is taken to be No, so that file list
+      fails and the question is included in the message at the end.
+    - Light frames that could not be registered or aligned are reported.
+    - A file list that was cancelled stays checked.
+
+8.  DeepSkyStackerCL changes:
+    - Bug fix: The reference frame chosen in the file list was not used for stacking.
+    - Bug fix: If /s was used without /r, light frames that had not been registered were left out of the stack.   Now
+      they are registered first.
+    - It now returns an exit code: 0 if it worked, 1 if registering, stacking or saving the result failed, and 2 if the
+      command line was wrong.   Previously it always returned 0, so scripts that check the exit code may be affected.
+    - Warnings, and the names of light frames that could not be stacked, are written to the error output.
+
+9.  Bug fix: Numbers and dates were still displayed in the format of the system locale after a different language was
+    chosen in the About dialogue.
+
+10. Bug fix: DeepSkyStackerLive accepted thresholds with a decimal comma (e.g. "7,5" in German) but saved them as zero.
+
+11. Bug fix: Some French, German, Dutch and Spanish translations displayed the wrong values in the stacking steps, and
+    the Czech translation used the same name for flats and dark flats.   Translate the text for the offset frames used
+    with flats, which had not been translated in any language.
+
+12. macOS 14.4 or later is now required, as that is the oldest version that Qt 6.12.1 supports.   The installer displays
+    an error message and stops if the version of macOS is older than that.
+
+13. Bug fix: The "Black Point" slider on the ASinH stretch tab only went up to 0.02, although values of up to 0.2 could
+    be typed in the box beside it.   It now covers the whole range.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
