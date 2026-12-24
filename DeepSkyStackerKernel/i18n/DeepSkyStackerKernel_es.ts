@@ -955,13 +955,13 @@ Use la configuración de registrado de DeepSkyStacker para descargarlos o para d
         <location filename="../StackingEngine.cpp" line="2768"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
-        <translation>Cosmética aplicada a los hot pixels (Filtro = %1 px, Umbral de Detección = %2%)&lt;br&gt;</translation>
+        <translation>Cosmética aplicada a los hot pixels (Filtro = %1 px, Umbral de Detección = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="2773"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
-        <translation>Cosmética aplicada a los cold pixels (Filtro = %1 px, Umbral de Detección = %2%)&lt;br&gt;</translation>
+        <translation>Cosmética aplicada a los cold pixels (Filtro = %1 px, Umbral de Detección = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="2796"/>
@@ -991,7 +991,7 @@ Use la configuración de registrado de DeepSkyStacker para descargarlos o para d
         <location filename="../StackingEngine.cpp" line="2820"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
-        <translation>Apilado Paso 1&lt;br&gt;  -&gt;%2 frames (%3: %4) - exposición total: </translation>
+        <translation>Apilado Paso %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - exposición total: </translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="2834"/>

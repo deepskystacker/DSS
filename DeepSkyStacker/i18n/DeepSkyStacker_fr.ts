@@ -2497,7 +2497,7 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <location filename="../StackRecap.cpp" line="334"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
-        <translation>Drizzle x%ld activé</translation>
+        <translation>Drizzle x%1 activé</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="340"/>
@@ -2630,7 +2630,7 @@ Utilisez-la si vous prévoyez d&apos;effectuer tout le traitement dans un autre 
         <location filename="../StackRecap.cpp" line="663"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
-        <translation>-&gt; Dark Flat : %1 images (%1 : %1) temps de pose : %4</translation>
+        <translation>-&gt; Dark Flat : %1 images (%2 : %3) temps de pose : %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="641"/>

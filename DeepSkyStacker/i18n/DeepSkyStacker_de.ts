@@ -2580,7 +2580,7 @@ Verwenden Sie sie, wenn Sie die gesamte Bildbearbeitung mit einer anderen Softwa
         <location filename="../StackRecap.cpp" line="481"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
-        <translation>-&gt; Offset: %2 Bilder (%2: %3) Belichtungszeit: %4</translation>
+        <translation>-&gt; Offset: %1 Bilder (%2: %3) Belichtungszeit: %4</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="506"/>
