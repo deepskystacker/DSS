@@ -52,7 +52,9 @@ namespace DSS
 
 		// Each output channel needs something to be made from, or it would be black.
 		// Luminance doesn't count: it has no colour.
-		constexpr const char* channelNames[3]{ "red", "green", "blue" };
+		// The channels are named by letter, as in the headings of the output channel table.
+		// The letters are the same in every language, so they don't need translating.
+		constexpr const char* channelNames[3]{ "R", "G", "B" };
 		for (int c = 0; c < 3 && anyUsed; ++c)
 			if (channelSources[c].empty())
 				problems << QCoreApplication::translate("StackingEngine", "No light frames are assigned to the %1 channel.").arg(channelNames[c]);

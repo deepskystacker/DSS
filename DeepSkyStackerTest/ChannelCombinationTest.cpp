@@ -442,6 +442,25 @@ TEST_CASE("Flats are matched to the lights of their own filter", "[Channel]")
 	CHECK_FALSE(std::ranges::any_of(fixed, [](const QString& p) { return p.contains("flat"); }));
 }
 
+// An output channel with no lights is reported by its letter, as in the headings of the table, and the
+// others aren't.
+TEST_CASE("An output channel with no light frames is reported", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "R"), 0);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "G"), 0);
+	tasks.ResolveTasks();
+
+	const auto problems = validateChannelCombination(tasks);
+	CHECK(problems.contains("No light frames are assigned to the B channel."));
+	CHECK_FALSE(problems.contains("No light frames are assigned to the R channel."));
+	CHECK_FALSE(problems.contains("No light frames are assigned to the G channel."));
+}
+
 // Dark flats are made without a filter in mind, so serve every filter's flats, but must be the same
 // size as the flat.
 TEST_CASE("A dark flat is used for the flats of every filter", "[Channel]")
