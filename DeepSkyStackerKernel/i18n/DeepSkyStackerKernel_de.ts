@@ -1396,6 +1396,11 @@ Aktivieren Sie „Lightframes durch Plate-Solving der Bilder registrieren“ unt
         <translation>Luminanz</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Es gibt keine Luminanz-Frames, daher wird aus den oben genannten Filtern eine synthetische Luminanz erstellt.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

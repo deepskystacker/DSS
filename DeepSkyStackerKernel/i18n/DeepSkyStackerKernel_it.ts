@@ -1396,6 +1396,11 @@ Attiva &quot;Allinea le immagini tramite risoluzione astrometrica&quot; in &quot
         <translation>luminanza</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Non ci sono immagini di luminanza, quindi verrà creata una luminanza sintetica dai filtri sopra elencati.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

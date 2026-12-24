@@ -29,9 +29,10 @@ Changes for DeepSkyStacker 6.3.1 Beta 1
       none has the name of a luminance filter or no filter name), a synthetic luminance image is built and used
       instead.   It is a weighted average of the stacks of all the filters that contribute to the red, green or blue
       channel, after scaling them to the same brightness, and the stacks with less noise are given more weight.   It
-      is used in the same way as real luminance, so the "Luminance blend" setting applies to it, but it isn't saved as
-      a separate file.   If there are any luminance frames, only those are used for the luminance.   To combine the
-      colours without any luminance, uncheck "Use luminance frames".
+      is used in the same way as real luminance, so the "Luminance blend" setting applies to it.   It is saved with
+      the stacks for the filters, with "_SyntheticL" added to the file name, and the recap that is displayed before
+      stacking says when it will be built.   If there are any luminance frames, only those are used for the luminance.
+      To combine the colours without any luminance, uncheck "Use luminance frames".
     - Flat frames are matched to the light frames taken through the same filter.   Dark flats are used for the flats
       of every filter.
     - Frames with different binning (e.g. 1x1 luminance and 2x2 colour) can be used together.

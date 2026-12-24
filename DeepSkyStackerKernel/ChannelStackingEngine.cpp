@@ -110,6 +110,8 @@ namespace DSS
 		// Each string is given to translate() whole, as lupdate can only find literals
 		lines << (settings.useLuminance ? QCoreApplication::translate("StackingEngine", "Channel combination: LRGB")
 			: QCoreApplication::translate("StackingEngine", "Channel combination: RGB"));
+		bool anyFilter = false;
+		bool anyLuminance = false;
 		for (const auto& filter : tasks.lightFilters())
 		{
 			if (!settings.isUsed(filter))
@@ -132,7 +134,13 @@ namespace DSS
 			}
 			// The filter name is not translated, as it is whatever the user called it
 			lines << QString("%1: %2 - %3").arg(filter.isEmpty() ? QStringLiteral("-") : filter).arg(frames).arg(what);
+			anyFilter = true;
+			anyLuminance = anyLuminance || settings.isLuminance(filter);
 		}
+		// Say so, as it may be a surprise: the name of the luminance filter in the settings may
+		// just not be the one in the files.  combineChannels() makes it in the same case.
+		if (settings.useLuminance && anyFilter && !anyLuminance)
+			lines << QCoreApplication::translate("StackingEngine", "There are no luminance frames, so a synthetic luminance will be built from the filters above.");
 		return lines;
 	}
 
@@ -341,6 +349,31 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// The names used so far for the saved stacks of the filters, so that no two are the same
 	QStringList savedNames;
 
+	// Saves the stack of a filter, or the synthetic luminance.  They are 32 bit float, so lose nothing.
+	// The characters of base must all be usable in a file name (they are replaced in the names of
+	// filters, which may be called things like "Ha 7nm" or "O/III").  That can make two filters
+	// ("Ha 7nm" and "Ha_7nm") one name, so the names are made different, as the second stack
+	// would overwrite the first (they are compared ignoring case, as Windows does).
+	const auto saveStack = [&](const std::shared_ptr<CMemoryBitmap>& stack, const QString& base)
+	{
+		if (!saveStacks || stackBase.empty())
+			return;
+
+		QString name = base;
+		for (int n = 2; savedNames.contains(name, Qt::CaseInsensitive); ++n)
+			name = QString("%1_%2").arg(base).arg(n);
+		savedNames.push_back(name);
+		const fs::path file = DSS::filterStackFile(stackBase, name, saveAsTIFF);
+		if (saveAsTIFF)
+			WriteTIFF(file, stack.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
+		else
+		{
+			// Written like the result, because WriteFITS() would copy the position keywords (WCS)
+			// of a light frame, which aren't right for the stack.  This solves the stack instead.
+			WriteFinalFITS(file, stack.get(), subBar(pProgress), FF_32BITGRAYFLOAT);
+		}
+	};
+
 	// The frames of all the filters, for the recap and for the description of the result
 	std::vector<CLightFrameInfo> allFrames;
 	m_fTotalExposure = 0;
@@ -411,28 +444,8 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		}
 
 		// Keep each filter's stack, so that a later failure doesn't lose it, and so that the user can
-		// process (or re-combine) them in other software.  They are 32 bit float, so lose nothing.
-		// Characters that can't be in a file name are replaced, as filters may be called things
-		// like "Ha 7nm" or "O/III".  That can make two filters ("Ha 7nm" and "Ha_7nm") one name, and
-		// an unfiltered frame has no name at all, so the names are made different, as the second
-		// stack would overwrite the first (they are compared ignoring case, as Windows does).
-		if (saveStacks && !stackBase.empty())
-		{
-			const QString base = filter.simplified().isEmpty() ? QStringLiteral("NoFilter") : DSS::ChannelCombinationSettings::fileNamePart(filter);
-			QString name = base;
-			for (int n = 2; std::ranges::any_of(savedNames, [&](const QString& used) { return 0 == used.compare(name, Qt::CaseInsensitive); }); ++n)
-				name = QString("%1_%2").arg(base).arg(n);
-			savedNames.push_back(name);
-			const fs::path file = DSS::filterStackFile(stackBase, name, saveAsTIFF);
-			if (saveAsTIFF)
-				WriteTIFF(file, filterStack.get(), subBar(pProgress), TF_32BITGRAYFLOAT, TC_DEFLATE);
-			else
-			{
-				// Written like the result, because WriteFITS() would copy the position keywords (WCS)
-				// of a light frame, which aren't right for the stack.  This solves the stack instead.
-				WriteFinalFITS(file, filterStack.get(), subBar(pProgress), FF_32BITGRAYFLOAT);
-			}
-		}
+		// process (or re-combine) them in other software.
+		saveStack(filterStack, filter.simplified().isEmpty() ? QStringLiteral("NoFilter") : DSS::ChannelCombinationSettings::fileNamePart(filter));
 
 		filterStacks.push_back({ filter, std::move(filterStack) });
 	}
@@ -441,17 +454,31 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	{
 		// So that the description of the result lists all the frames of all the filters
 		bitmapsToStack = std::move(allFrames);
-		bool synthetic = false;
-		auto result = DSS::combineChannels(settings, filterStacks, synthetic, nullptr);
+		std::shared_ptr<CMemoryBitmap> syntheticLuminance;
+		auto result = DSS::combineChannels(settings, filterStacks, syntheticLuminance, nullptr);
+		const auto describe = [this](CMemoryBitmap& bitmap)
+		{
+			bitmap.SetExposure(m_fTotalExposure);
+			bitmap.SetISOSpeed(m_lISOSpeed);
+			bitmap.SetGain(m_lGain);
+			bitmap.SetNrFrames(m_lNrStacked);
+			bitmap.m_DateTime = m_DateTime;
+			bitmap.m_ExtraInfo = m_ExtraInfo;
+		};
 		if (result)
 		{
-			result->SetExposure(m_fTotalExposure);
-			result->SetISOSpeed(m_lISOSpeed);
-			result->SetGain(m_lGain);
-			result->SetNrFrames(m_lNrStacked);
-			result->m_DateTime = m_DateTime;
-			result->m_ExtraInfo = m_ExtraInfo;
+			describe(*result);
 			rpBitmap = result;
+
+			// Keep the synthetic luminance as well.  It comes from every filter that was
+			// stacked, so it has the same exposure and number of frames as the result.
+			if (syntheticLuminance)
+			{
+				const QString name{ "SyntheticL" };
+				describe(*syntheticLuminance);
+				syntheticLuminance->setFilterName(name);
+				saveStack(syntheticLuminance, name);
+			}
 		}
 		else
 			ok = false;

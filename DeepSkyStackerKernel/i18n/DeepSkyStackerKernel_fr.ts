@@ -1396,6 +1396,11 @@ Activez « Enregistrer les images par résolution astrométrique » dans « Para
         <translation>luminance</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Il n’y a pas d’images de luminance : une luminance synthétique sera donc créée à partir des filtres ci-dessus.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

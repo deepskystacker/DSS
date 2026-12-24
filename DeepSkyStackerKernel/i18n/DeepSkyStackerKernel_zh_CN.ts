@@ -1394,6 +1394,11 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
         <translation>亮度</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>没有亮度图像，因此将使用上述滤镜生成合成亮度。</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

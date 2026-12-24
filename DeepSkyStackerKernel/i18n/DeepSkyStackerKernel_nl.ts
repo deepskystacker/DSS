@@ -1396,6 +1396,11 @@ Schakel &quot;Light platen registreren door middel van plate solving&quot; in bi
         <translation>luminantie</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Er zijn geen luminantieplaten, daarom wordt er een synthetische luminantie gemaakt van de bovenstaande filters.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

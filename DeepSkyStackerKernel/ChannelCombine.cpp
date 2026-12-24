@@ -268,11 +268,11 @@ namespace DSS
 	}
 
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,
-		bool& usedSyntheticLuminance, QPromise<void>*)
+		std::shared_ptr<CMemoryBitmap>& builtLuminance, QPromise<void>*)
 	{
 		// The first stack sets the size of the result (all must be the same, as
 		// they were stacked onto the one reference frame)
-		usedSyntheticLuminance = false;
+		builtLuminance.reset();
 		if (filterStacks.empty() || !filterStacks.front().bitmap)
 			return {};
 
@@ -346,7 +346,16 @@ namespace DSS
 		if (needSynthetic && !syntheticSources.empty())
 		{
 			luminance = syntheticLuminance(syntheticSources);
-			usedSyntheticLuminance = true;
+
+			// A copy to be saved.  The sky level is 0, so as for the result below, 3 sigma is
+			// added to keep the half of the noise that is negative.
+			const double luminancePedestal = 3.0 * skyNoise(luminance, 0.0);
+			auto bitmap = std::make_shared<C32BitFloatGrayBitmap>();
+			bitmap->Init(width, height);
+			for (int y = 0; y < height; ++y)
+				for (int x = 0; x < width; ++x)
+					bitmap->SetPixel(x, y, luminance[static_cast<size_t>(y) * width + x] + luminancePedestal);
+			builtLuminance = bitmap;
 		}
 		syntheticSources.clear();
 

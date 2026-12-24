@@ -1396,6 +1396,11 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
         <translation>parlaklık</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Parlaklık karesi yok; bu nedenle yukarıdaki filtrelerden sentetik bir parlaklık oluşturulacak.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

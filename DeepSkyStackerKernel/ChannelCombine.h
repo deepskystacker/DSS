@@ -91,8 +91,9 @@ namespace DSS
 
 	//
 	// Combines the stacks as the settings say.  The result is a colour bitmap.
-	// usedSyntheticLuminance is set if there were no luminance stacks, but luminance
-	// was wanted.  Returns an empty pointer if there is nothing to combine.
+	// If luminance was wanted, but there were no luminance stacks, builtLuminance is set to
+	// the synthetic luminance that was used, so that it can be saved.  Otherwise it is empty.
+	// Returns an empty pointer if there is nothing to combine.
 	//
 	// The steps are:
 	//   1. subtract the sky level from every stack,
@@ -104,5 +105,5 @@ namespace DSS
 	// Stacks that aren't the size of the first are ignored.
 	//
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,
-		bool& usedSyntheticLuminance, QPromise<void>* progress = nullptr);
+		std::shared_ptr<CMemoryBitmap>& builtLuminance, QPromise<void>* progress = nullptr);
 }

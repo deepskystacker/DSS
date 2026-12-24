@@ -1395,6 +1395,11 @@ Active «Resolver astrométricamente las imágenes para registrar los light fram
         <translation>luminancia</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>No hay imágenes de luminancia, por lo que se creará una luminancia sintética a partir de los filtros anteriores.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

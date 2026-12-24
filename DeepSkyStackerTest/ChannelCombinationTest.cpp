@@ -298,7 +298,7 @@ TEST_CASE("RGB combination is a weighted sum with the sky removed", "[Channel]")
 		{ "B", makeGreyImage("B", 21, 21, [&](int x, int y) { return star(x, y) ? 130.0 : 30.0; }) },
 		{ "B2", makeGreyImage("B2", 21, 21, [&](int x, int y) { return star(x, y) ? 40.0 : 20.0; }) },
 	};
-	bool synthetic = true;
+	std::shared_ptr<CMemoryBitmap> synthetic;
 	const auto result = combineChannels(settings, filterStacks, synthetic);
 	REQUIRE(result);
 	CHECK_FALSE(synthetic);
@@ -332,7 +332,7 @@ TEST_CASE("Luminance with a blend of zero leaves the colour as it was", "[Channe
 		{ "B", makeGreyImage("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) / 4.0 + noise(x + 1, y, 1.0); }) },
 		{ "L", makeGreyImage("L", 41, 41, [&](int x, int y) { return 1000.0 + 2.0 * blob(x, y); }) },
 	};
-	bool synthetic = true;
+	std::shared_ptr<CMemoryBitmap> synthetic;
 	const auto withL = combineChannels(settings, filterStacks, synthetic);
 	CHECK_FALSE(synthetic);
 
@@ -362,10 +362,28 @@ TEST_CASE("Luminance that is missing is made from the colours", "[Channel]")
 		{ "G", makeGreyImage("G", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(y, x, 4.0); }) },
 		{ "B", makeGreyImage("B", 41, 41, [&](int x, int y) { return 100.0 + blob(x, y) + noise(x + 1, y, 4.0); }) },
 	};
-	bool synthetic = false;
+	std::shared_ptr<CMemoryBitmap> synthetic;
 	const auto result = combineChannels(settings, filterStacks, synthetic);
 	REQUIRE(result);
-	CHECK(synthetic);
+	// The luminance that was made is returned, so that it can be saved.  It has the signal of the
+	// colours, less noise than any of them (4 / sqrt(12) = 1.15), and its sky isn't cut off at 0.
+	REQUIRE(synthetic);
+	CHECK(synthetic->Width() == 41);
+	CHECK(synthetic->Height() == 41);
+	std::vector<float> plane;
+	for (int y = 0; y < 41; ++y)
+	{
+		for (int x = 0; x < 41; ++x)
+		{
+			double value = 0.0;
+			synthetic->GetPixel(x, y, value);
+			plane.push_back(static_cast<float>(value));
+		}
+	}
+	const double sky = skyLevel(plane);
+	CHECK(sky > 0.0);
+	CHECK(plane[20 * 41 + 20] - sky == Catch::Approx(500.0).epsilon(0.05));
+	CHECK(std::ranges::min(plane) >= 0.0f);
 	// Equal colours stay equal
 	const auto peak = pixel(*result, 20, 20);
 	CHECK(peak[0] == Catch::Approx(peak[1]).epsilon(0.05));
@@ -683,4 +701,32 @@ TEST_CASE("Light frames that were not stacked are described", "[Channel]")
 	for (auto& lightFrame : engine.LightFrames())
 		lightFrame.m_bDisabled = false;
 	CHECK(engine.describeUnstacked({ "r1.fits", "r2.fits" }).isEmpty());
+}
+
+// The user is told when the luminance will be made from the other filters, as the name of the
+// luminance filter may just be wrong, but not when there are luminance frames or none are wanted.
+TEST_CASE("The recap says when a synthetic luminance will be built", "[Channel]")
+{
+	const auto saysSynthetic = [](const bool useLuminance, const QStringList& filters)
+	{
+		ChannelCombinationSettings settings;
+		settings.enabled = true;
+		settings.useLuminance = useLuminance;
+		settings.luminanceFilter = { "L", "" };
+
+		CAllStackingTasks tasks;
+		tasks.setChannelSettings(settings);
+		for (const QString& filter : filters)
+			tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, filter), 0);
+		tasks.ResolveTasks();
+		const QStringList lines = describeChannelCombination(tasks);
+		return std::ranges::any_of(lines, [](const QString& line) { return line.contains("synthetic luminance"); });
+	};
+	CHECK(saysSynthetic(true, { "R", "G", "B" }));
+	// This name isn't that of the luminance filter, so the frames aren't used
+	CHECK(saysSynthetic(true, { "R", "G", "B", "Lum" }));
+	CHECK_FALSE(saysSynthetic(true, { "R", "G", "B", "L" }));
+	// Frames with no filter name are luminance
+	CHECK_FALSE(saysSynthetic(true, { "R", "G", "B", "" }));
+	CHECK_FALSE(saysSynthetic(false, { "R", "G", "B" }));
 }

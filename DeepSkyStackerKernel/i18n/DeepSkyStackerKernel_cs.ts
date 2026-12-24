@@ -1398,6 +1398,11 @@ Zapněte volbu „Zarovnat aktivní snímky pomocí astrometrického řešení�
         <translation>jas</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Nejsou k dispozici žádné snímky jasu, proto bude z výše uvedených filtrů vytvořen syntetický jas.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

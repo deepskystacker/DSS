@@ -1397,6 +1397,11 @@ Activeu «Resoldre astromètricament les imatges per registrar els light frames�
         <translation>luminància</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>No hi ha imatges de luminància; per tant, es crearà una luminància sintètica a partir dels filtres anteriors.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1

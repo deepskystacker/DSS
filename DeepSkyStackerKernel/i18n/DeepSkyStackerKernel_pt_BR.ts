@@ -1396,6 +1396,11 @@ Ative &quot;Registrar os fotogramas de luz por resolução astrométrica das ima
         <translation>luminância</translation>
     </message>
     <message>
+        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
+        <translation>Não há fotogramas de luminância, portanto uma luminância sintética será criada a partir dos filtros acima.</translation>
+    </message>
+    <message>
         <location filename="../ChannelStackingEngine.cpp" line="220"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1
