@@ -249,10 +249,11 @@ namespace DSS
 		// The multipliers and divisors in the slider handlers are to convert between the double values used in the spin boxes
 		// and the integer values used in the sliders.
 		// 
-		// The asinhBP slider and spin box are designed to allow values between 0.00000 and 0.20000 with a resolution of 0.00001
-		// hence the multiplier and divisor of 1000.0f.
+		// The asinhBP slider and spin box are designed to allow values between 0.00000 and 0.20000.  The spin box has a
+		// resolution of 0.00001 and the slider one of 0.0001, hence the multiplier and divisor of 10000.0f
+		// (AsinHBPSliderScale) and the slider maximum of 2000 in ProcessingControls.ui.
 		//	
-		// The asinhStretch slider and spin box are designed to allow values between 0.0 and 1000.0f with a resolution of 0.1,
+		// The asinhStretch slider and spin box are designed to allow values between 0.0 and 2000.0f with a resolution of 0.1,
 		// hence the multiplier and divisor of 10.0f.
 		//
 		void asinhBPChangedHandler(float value)
@@ -310,7 +311,7 @@ namespace DSS
 
 		void asinhBPSliderChanged(int value)
 		{
-			setAsinhBP(static_cast<float>(value) / 10000.0f);
+			setAsinhBP(static_cast<float>(value) / AsinHBPSliderScale);
 		}
 
 		void asinhStretchChangedHandler(float value)
