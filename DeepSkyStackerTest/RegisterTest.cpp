@@ -437,6 +437,20 @@ TEST_CASE("An unregistered reference frame is kept when a file list is loaded", 
 		frames.loadFilesFromList(list);
 		REQUIRE(frames.countUnregisteredCheckedLightFrames() == 3);
 		const QString reference = frames.getReferenceFrame();
+		// It is marked in the list, and the others aren't
+		auto* const model = frames.currentTableModel();
+		REQUIRE(model->rowCount() == 3);
+		for (int row = 0; row < 3; ++row)
+		{
+			const bool isReference = !reference.isEmpty() && model->data(row, Column::File).toString().startsWith("frame2");
+			CHECK(model->data(row, Column::Quality).toString() == (isReference ? "(*) NC" : "NC"));
+		}
+		// Registered frames show their score, which is what the list is sorted by
+		auto& frame = *std::next(model->begin());
+		frame.m_bRegistered = true;
+		frame.quality = 12.345;
+		CHECK(model->data(1, Column::Quality).toString() == (frame.m_bUseAsStarting ? "(*) 12.35" : "12.35"));
+		CHECK(model->data(1, Column::Quality, Qt::EditRole).toDouble() == 12.345);
 		frames.clear();		// Which files are loaded is remembered outside the list
 		return QFileInfo{ reference }.fileName();
 	};
