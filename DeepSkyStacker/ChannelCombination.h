@@ -48,6 +48,10 @@ namespace DSS
 	public slots:
 		void onSetActive();
 
+	protected:
+		// Deselects the row when the empty area of the table is clicked
+		bool eventFilter(QObject* watched, QEvent* event) override;
+
 	private:
 		// A copy of what is in the Workspace, kept up to date as the controls change
 		ChannelCombinationSettings settings;

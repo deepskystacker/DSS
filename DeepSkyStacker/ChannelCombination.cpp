@@ -115,6 +115,9 @@ namespace DSS
 		// height doesn't hide a column behind it, or bring up a horizontal scroll bar
 		matrix->setFixedWidth(tableWidth + matrix->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 
+		// The mouse events of a table go to its viewport, not to the table
+		matrix->viewport()->installEventFilter(this);
+
 		// The permitted range of each coefficient is its default +/- 30%.  The spin boxes start
 		// at 0, which setRange() moves to the lowest permitted value and signals.  That must not
 		// be taken as the user's choice and saved, as it would replace the saved settings (which
@@ -286,6 +289,22 @@ namespace DSS
 		store();
 	}
 
+	//
+	// A table keeps its selected row when the empty area below the rows is clicked, so the menu
+	// would be for a row that the user didn't click.  Deselect it when either button is pressed,
+	// which is before the menu is asked for.  The event still goes on to the table.
+	//
+	bool ChannelCombination::eventFilter(QObject* watched, QEvent* event)
+	{
+		if (watched == matrix->viewport() && event->type() == QEvent::MouseButtonPress
+			&& !matrix->indexAt(static_cast<QMouseEvent*>(event)->position().toPoint()).isValid())
+		{
+			matrix->clearSelection();
+			matrix->setCurrentIndex(QModelIndex{});
+		}
+		return Inherited::eventFilter(watched, event);
+	}
+
 	// The selected row rather than the current one, as the table can have a current row that
 	// isn't highlighted, and the user must be able to see which row will be changed
 	int ChannelCombination::selectedRow() const
@@ -343,9 +362,10 @@ namespace DSS
 	}
 
 	//
-	// The menu of the table.  Pressing the right button on a row selects it, so the menu is
-	// for the selected row however it was asked for (it can also be by the keyboard).  If no
-	// row is selected, or there are none, a filter can only be added at the end.
+	// The menu of the table.  Pressing the right button on a row selects it, and on the empty
+	// area deselects it (see eventFilter()), so the menu is for the selected row however it was
+	// asked for (it can also be by the keyboard).  If no row is selected, or there are none, a
+	// filter can only be added at the end.
 	//
 	void ChannelCombination::on_matrix_customContextMenuRequested(const QPoint& pos)
 	{
