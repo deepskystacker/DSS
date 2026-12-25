@@ -185,8 +185,22 @@ namespace DSS
 
 	void ProgressBars::setTitle(const QString& title)
 	{
-		if (hooks_.title && !title.isEmpty())
-			hooks_.title(title);
+		// No title means leave it as it is
+		if (title.isEmpty())
+			return;
+		title_ = title;
+		// The subject is first, as a long title may be cut off at its end.  The arguments are
+		// given at once, as a filter name might have a % in it.
+		if (hooks_.title)
+			hooks_.title(subject_.isEmpty() ? title : QString("%1 - %2").arg(subject_, title));
+	}
+
+	void ProgressBars::setSubject(const QString& subject)
+	{
+		const bool removed = subject.isEmpty() && !subject_.isEmpty();
+		subject_ = subject;
+		if (removed)
+			setTitle(title_);
 	}
 
 	void ProgressBars::setMainText(const QString& text)

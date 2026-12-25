@@ -32,4 +32,8 @@ namespace DSS
 	// chose it), so the extension is changed if it is wrong for the format of the stacks.
 	//
 	fs::path filterStackFile(const fs::path& result, const QString& filterName, bool asTIFF);
+
+	// Which of the filters is being worked on, e.g. "Red (2/4)", for the title of the
+	// progress display (see ProgressBars::setSubject())
+	QString filterSubject(const QString& filter, const std::vector<QString>& filters);
 }

@@ -9,6 +9,7 @@
 #include "TIFFUtil.h"
 #include "ztrace.h"
 #include "Workspace.h"
+#include <QScopeGuard>
 
 namespace DSS
 {
@@ -142,6 +143,14 @@ namespace DSS
 		if (settings.useLuminance && anyFilter && !anyLuminance)
 			lines << QCoreApplication::translate("StackingEngine", "There are no luminance frames, so a synthetic luminance will be built from the filters above.");
 		return lines;
+	}
+
+	QString filterSubject(const QString& filter, const std::vector<QString>& filters)
+	{
+		const auto it = std::ranges::find_if(filters, [&](const QString& f) { return ChannelCombinationSettings::sameFilter(f, filter); });
+		return QString("%1 (%2/%3)").arg(
+			filter.isEmpty() ? QCoreApplication::translate("StackingEngine", "(none)") : filter,
+			QString::number(it - filters.begin() + 1), QString::number(filters.size()));
 	}
 
 	fs::path filterStackFile(const fs::path& result, const QString& filterName, const bool asTIFF)
@@ -380,8 +389,15 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	m_fTotalExposure = 0;
 	m_lNrStacked = 0;
 
+	// The title of the progress display says which filter is being stacked.  It is removed
+	// however we leave, as the display may go on to be used for something else.
+	const auto setSubject = [pProgress](const QString& subject) { if (pProgress != nullptr) pProgress->setSubject(subject); };
+	const auto removeSubject = qScopeGuard([&setSubject] { setSubject({}); });
+
 	for (const QString& filter : filters)
 	{
+		setSubject(DSS::filterSubject(filter, filters));
+
 		// The tasks with only this filter's lights.  The calibration tasks are all kept, and
 		// ResolveTasks() (in subsetForFilter) matches them to the lights again.
 		CAllStackingTasks filterTasks = work.subsetForFilter(filter);
@@ -450,6 +466,8 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 		filterStacks.push_back({ filter, std::move(filterStack) });
 	}
+
+	setSubject({});		// What follows is for all the filters
 
 	if (ok)
 	{

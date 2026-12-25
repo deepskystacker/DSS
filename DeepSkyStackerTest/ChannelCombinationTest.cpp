@@ -594,6 +594,16 @@ TEST_CASE("Filters are stacked in the order of the table, after luminance", "[Ch
 	CHECK(tasks.m_vStacks.size() == 1u);
 }
 
+TEST_CASE("The filter being worked on is described by name and number", "[Channel]")
+{
+	const std::vector<QString> filters{ "Lum", "Red", "", "100%2" };
+	CHECK(filterSubject("Lum", filters) == "Lum (1/4)");
+	// Tasks of different groups may have the name in a different case
+	CHECK(filterSubject("red", filters) == "red (2/4)");
+	CHECK(filterSubject("", filters) == "(none) (3/4)");
+	CHECK(filterSubject("100%2", filters) == "100%2 (4/4)");
+}
+
 // An output channel with no lights is reported by its letter, as in the headings of the table, and the
 // others aren't.
 TEST_CASE("An output channel with no light frames is reported", "[Channel]")

@@ -54,6 +54,8 @@
 #include "PlateSolveDirectory.h"
 #include "BitmapExt.h"
 #include "dssbase.h"
+#include "ChannelStackingEngine.h"
+#include <QScopeGuard>
 
 #include <skyshot/hints.hpp>
 #include <skyshot/image_io.hpp>
@@ -1979,6 +1981,20 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		return true;
 	};
 
+	//
+	// With channel combination each stack has the lights of one filter, so the title says which.
+	// Only the title is set, as the bar goes on through the lights of all the filters.
+	//
+	const std::vector<QString> filters = tasks.isChannelCombining() ? tasks.lightFilters() : std::vector<QString>{};
+	const auto showFilter = [pProgress, &filters, &strText](const CStackingInfo& stack)
+	{
+		if (pProgress == nullptr || filters.empty())
+			return;
+		pProgress->setSubject(DSS::filterSubject(stack.m_pLightTask->m_filterName, filters));
+		pProgress->setTitle(strText);
+	};
+	const auto removeFilter = qScopeGuard([pProgress] { if (pProgress != nullptr) pProgress->setSubject({}); });
+
 	bool bResult = true;
 	//
 	// Check if there is a reference frame set by the user.
@@ -1991,6 +2007,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		{
 			if (referenceFrame.compare(frame.filePath.generic_u16string()) == 0)
 			{
+				showFilter(*it);
 				CMasterFrames masterFrames;
 				masterFrames.LoadMasters(*it, subBar(pProgress));
 				DoRegister(ReadTask(&frame, subBar(pProgress)), masterFrames, *it, 0, true); // true = this is the reference frame.
@@ -2006,6 +2023,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (it->m_pLightTask == nullptr || it->m_pLightTask->m_vBitmaps.empty())
 			continue;
 
+		showFilter(*it);
 		CMasterFrames MasterFrames;
 		MasterFrames.LoadMasters(*it, subBar(pProgress));
 
