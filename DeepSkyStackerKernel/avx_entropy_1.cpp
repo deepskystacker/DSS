@@ -55,6 +55,7 @@ AvxEntropy::AvxEntropy(const CMemoryBitmap& inputbm, const CEntropyInfo& entrinf
 		static_assert(std::is_same<__m512&, decltype(redEntropyLayer[0])>::value);
 		const size_t nrVectors = AvxBitmapUtil::numberOfAvxVectors<float, __m512>(width);
 		redEntropyLayer.resize(height * nrVectors);
+		weightLayer.resize(height * nrVectors);
 		if (AvxBitmapUtil{ *pEntropyCoverage }.isColorBitmap())
 		{
 			greenEntropyLayer.resize(height * nrVectors);

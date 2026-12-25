@@ -394,6 +394,7 @@ TEST_CASE("AVX Accumulation ENTROPY", "[AVX][Accumulation][Entropy]")
 		float* pRedEntropy = avxEntropy.getRedEntropyLayer();
 		for (int i = 0; i < W * H; ++i)
 			pRedEntropy[i] = static_cast<float>(i);
+		std::fill_n(avxEntropy.getWeightLayer(), W * H, 1.0f); // The frame covers all pixels completely
 
 		AvxAccumulation avxAccumulation(rect, taskInfo, *pTempBitmap, pOutBitmap, avxEntropy);
 		REQUIRE(avxAccumulation.accumulate(0) == 0);

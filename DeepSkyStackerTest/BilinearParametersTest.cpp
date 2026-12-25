@@ -4,6 +4,7 @@
 #include "BilinearParameters.h"
 #include "wcsinfo.h"
 #include "avx.h"
+#include "avx_avg.h"
 #include "avx_entropy.h"
 #include "BackgroundCalibration.h"
 #include "ColorBitmap.h"
@@ -205,4 +206,181 @@ TEST_CASE("The coverage of Bayer drizzle matches the stacking", "[Stacking][Baye
 	// Each colour must have been there, or nothing was tested
 	for (const int count : covered)
 		REQUIRE(count > outputWidth * outputHeight / 10);
+}
+
+// Median and the like ignore zeros, but not pixels that a frame only covers partly.  So after
+// clearing the edges each pixel must have either the full value or none.
+TEST_CASE("Incomplete pixels at the edges of a frame are cleared", "[Stacking][Edges]")
+{
+	constexpr int W = 90;
+	constexpr int H = 70;
+	constexpr int Border = 20;
+	constexpr std::uint16_t Value = 6000;
+	const bool isCfa = GENERATE(false, true);
+	const QPointF shift = GENERATE(QPointF{ 0.0, 0.0 }, QPointF{ 0.3, 0.6 }, QPointF{ -1.45, 0.02 });
+	CAPTURE(isCfa, shift.x(), shift.y());
+
+	const auto frame = std::make_shared<C16BitGrayBitmap>();
+	REQUIRE(frame->Init(W, H));
+	frame->m_vPixels.assign(W * H, Value);
+	if (isCfa)
+	{
+		frame->SetCFAType(CFATYPE_RGGB);
+		frame->UseBilinear(true);
+	}
+
+	constexpr int OutputWidth = W + 2 * Border;
+	constexpr int OutputHeight = H + 2 * Border;
+	// 16 bits like the frame, as in the stacking engine: otherwise the AVX code isn't used
+	const std::shared_ptr<CMemoryBitmap> registered = isCfa
+		? std::shared_ptr<CMemoryBitmap>{ std::make_shared<C48BitColorBitmap>() } : std::make_shared<C16BitGrayBitmap>();
+	REQUIRE(registered->Init(OutputWidth, OutputHeight));
+
+	CTaskInfo taskInfo;
+	taskInfo.m_Method = MBP_MEDIAN;
+	const auto backgroundCalib = makeBackgroundCalibrator(BCI_OFFSET, BCM_NONE, RBCM_MIDDLE, 1);
+	CEntropyInfo entropyInfo;
+	entropyInfo.Init(frame, 10, nullptr);
+	AvxEntropy avxEntropy(*frame, entropyInfo, nullptr);
+
+	CPixelTransform transform;
+	transform.SetShift(Border + shift.x(), Border + shift.y());
+	AvxStacking stacking(0, H, *frame, *registered, DSSRect{ 0, 0, OutputWidth, OutputHeight }, avxEntropy);
+	REQUIRE(stacking.stack(transform, taskInfo, backgroundCalib, std::shared_ptr<CMemoryBitmap>{}, 1) == 0);
+
+	// The sums are in units of 1/256 of the 16 bit values
+	const auto countPixels = [&registered, isCfa]()
+	{
+		int complete = 0;
+		int incomplete = 0;
+		for (int y = 0; y < OutputHeight; ++y)
+		{
+			for (int x = 0; x < OutputWidth; ++x)
+			{
+				std::array<double, 3> value{};
+				if (isCfa)
+					registered->GetPixel(x, y, value[0], value[1], value[2]);
+				else
+				{
+					registered->GetPixel(x, y, value[0]);
+					value[1] = value[2] = value[0];
+				}
+				const auto isFull = [](const double v) { return std::abs(v - Value / 256.0) < 0.05; };
+				if (std::ranges::all_of(value, isFull))
+					++complete;
+				else if (std::ranges::any_of(value, [](const double v) { return v != 0.0; }))
+					++incomplete;
+			}
+		}
+		return std::pair{ complete, incomplete };
+	};
+
+	// Without clearing them there must be some, or nothing is tested
+	if (shift != QPointF{ 0.0, 0.0 })
+		REQUIRE(countPixels().second > 0);
+
+	DSS::clearIncompleteEdges(*registered, transform, W, H, 0);
+	const auto [complete, incomplete] = countPixels();
+	REQUIRE(incomplete == 0);
+	// Nothing more than the edges may be cleared
+	REQUIRE(complete >= (W - 4) * (H - 4));
+	if (shift == QPointF{ 0.0, 0.0 })
+		REQUIRE(complete == W * H);
+}
+
+// Runs the whole calculation of the entropy weighted average for two overlapping frames, as it is
+// not enough to look at the registered frames: each pixel also has an entropy that must be right.
+TEST_CASE("Entropy average has no dark lines at the edges of the frames", "[Stacking][Edges][Entropy]")
+{
+	constexpr int W = 90;
+	constexpr int H = 70;
+	constexpr int Border = 20;
+	constexpr int OutputWidth = W + 3 * Border;
+	constexpr int OutputHeight = H + 3 * Border;
+	constexpr int Value = 6000;
+	const bool isCfa = GENERATE(false, true);
+	CAPTURE(isCfa);
+
+	const auto frame = std::make_shared<C16BitGrayBitmap>();
+	REQUIRE(frame->Init(W, H));
+	// Almost even, as the entropy of a completely even frame is zero
+	for (int i = 0; std::uint16_t& pixel : frame->m_vPixels)
+		pixel = static_cast<std::uint16_t>(Value + (7 * i++) % 16);
+	if (isCfa)
+	{
+		frame->SetCFAType(CFATYPE_RGGB);
+		frame->UseBilinear(true);
+	}
+
+	CTaskInfo taskInfo;
+	taskInfo.m_Method = MBP_ENTROPYAVERAGE;
+	const auto backgroundCalib = makeBackgroundCalibrator(BCI_OFFSET, BCM_NONE, RBCM_MIDDLE, 1);
+	const DSSRect resultRect{ 0, 0, OutputWidth, OutputHeight };
+	CEntropyInfo entropyInfo;
+	entropyInfo.Init(frame, 10, nullptr);
+
+	const auto makeBitmap = [isCfa](auto color, auto gray) -> std::shared_ptr<CMemoryBitmap>
+	{
+		std::shared_ptr<CMemoryBitmap> bitmap;
+		if (isCfa)
+			bitmap = std::make_shared<typename decltype(color)::type>();
+		else
+			bitmap = std::make_shared<typename decltype(gray)::type>();
+		REQUIRE(bitmap->Init(OutputWidth, OutputHeight));
+		return bitmap;
+	};
+
+	// Returns the numbers of pixels with a wrong and with the right value
+	const auto stackFrames = [&]() -> std::pair<int, int>
+	{
+		const auto output = makeBitmap(std::type_identity<C96BitFloatColorBitmap>{}, std::type_identity<C32BitFloatGrayBitmap>{});
+		const auto coverage = makeBitmap(std::type_identity<C96BitFloatColorBitmap>{}, std::type_identity<C32BitFloatGrayBitmap>{});
+
+		for (int nrStacked = 0; const QPointF shift : { QPointF{ 5.3, 7.6 }, QPointF{ 31.45, 25.2 } })
+		{
+			const auto registered = makeBitmap(std::type_identity<C48BitColorBitmap>{}, std::type_identity<C16BitGrayBitmap>{});
+			AvxEntropy avxEntropy(*frame, entropyInfo, coverage.get());
+			CPixelTransform transform;
+			transform.SetShift(shift.x(), shift.y());
+			AvxStacking stacking(0, H, *frame, *registered, resultRect, avxEntropy);
+			REQUIRE(stacking.stack(transform, taskInfo, backgroundCalib, output, 1) == 0);
+			AvxAccumulation accumulation(resultRect, taskInfo, *registered, output, avxEntropy);
+			REQUIRE(accumulation.accumulate(nrStacked++) == 0);
+		}
+
+		int wrong = 0;
+		int right = 0;
+		for (int y = 0; y < OutputHeight; ++y)
+		{
+			for (int x = 0; x < OutputWidth; ++x)
+			{
+				std::array<double, 3> value{}, cover{};
+				if (isCfa)
+				{
+					output->GetValue(x, y, value[0], value[1], value[2]);
+					coverage->GetValue(x, y, cover[0], cover[1], cover[2]);
+				}
+				else
+				{
+					output->GetValue(x, y, value[0]);
+					coverage->GetValue(x, y, cover[0]);
+				}
+				for (const size_t channel : { 0, 1, 2 })
+				{
+					if (cover[channel] == 0.0)
+						continue;
+					// As in CStackingEngine::AdjustEntropyCoverage()
+					if (std::abs(value[channel] / cover[channel] - Value) > 25.0)
+						++wrong;
+					else
+						++right;
+				}
+			}
+		}
+		return { wrong, right };
+	};
+
+	const auto [wrong, right] = stackFrames();
+	REQUIRE(wrong == 0);
+	REQUIRE(right > W * H);
 }

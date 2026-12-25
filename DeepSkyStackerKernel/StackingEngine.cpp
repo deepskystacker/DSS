@@ -1517,6 +1517,62 @@ void DSS::addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerD
 
 /* ------------------------------------------------------------------- */
 
+// Each pixel of a frame is spread over the output pixels that it overlaps.  Those along
+// the edge of the frame get only a part of the light, as there are no more pixels beyond
+// the edge that would add the rest.  Most stacking methods ignore zeros, but would use
+// such a pixel as if it were a complete, but much darker one.  Where only a few frames
+// overlap, as in a mosaic, that is visible as a dark line along the edge of each frame.
+//
+// To find these pixels, imagine that the frame had one more row or column on each side:
+// the output pixels that would get light from there are the ones that are incomplete.
+//
+void DSS::clearIncompleteEdges(CMemoryBitmap& registered, const CPixelTransform& transform, const int width, const int height, const int margin)
+{
+	// Rounding errors must not clear pixels that are complete
+	constexpr double MinimumFraction = 1e-3;
+	const int outputWidth = registered.Width();
+	const int outputHeight = registered.Height();
+	const bool isColor = !registered.IsMonochrome();
+
+	PIXELDISPATCHVECTOR dispatches;
+	dispatches.reserve(16);
+
+	const auto clearPixelsUnder = [&](const int x, const int y)
+	{
+		dispatches.clear();
+		ComputePixelDispatch(transform.transform(QPointF(x, y)), transform.m_lPixelSizeMultiplier, dispatches);
+		for (const CPixelDispatch& pixel : dispatches)
+		{
+			if (pixel.m_fPercentage < MinimumFraction || pixel.m_lX < 0 || pixel.m_lX >= outputWidth
+				|| pixel.m_lY < 0 || pixel.m_lY >= outputHeight)
+				continue;
+			if (isColor)
+				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0, 0.0, 0.0);
+			else
+				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0);
+		}
+	};
+
+	// Ring -1 is just outside of the frame, 0 is its outermost row or column
+	for (int ring = -1; ring < margin; ++ring)
+	{
+		const int right = width - 1 - ring;
+		const int bottom = height - 1 - ring;
+		for (int x = ring; x <= right; ++x)
+		{
+			clearPixelsUnder(x, ring);
+			clearPixelsUnder(x, bottom);
+		}
+		for (int y = ring; y <= bottom; ++y)
+		{
+			clearPixelsUnder(ring, y);
+			clearPixelsUnder(right, y);
+		}
+	}
+}
+
+/* ------------------------------------------------------------------- */
+
 bool CStackingEngine::AdjustBayerDrizzleCoverage()
 {
 	ZFUNCTRACE_RUNTIME();
@@ -2094,6 +2150,21 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 			StackTask.init(PixTransform, pTaskInfo, m_rcResult, m_lPixelSizeMultiplier, m_pOutput, std::addressof(avxEntropy));
 			StackTask.process();
+
+			//
+			// Some methods must keep the incomplete pixels: entropy average takes into account how much
+			// of them the frame covers, fast average divides by the number of frames, zeros included
+			// (or by the coverage for Bayer drizzle), and for the maximum a pixel that is too dark does
+			// no harm.
+			//
+			if (pTaskInfo->m_Method != MBP_ENTROPYAVERAGE && pTaskInfo->m_Method != MBP_FASTAVERAGE && pTaskInfo->m_Method != MBP_MAXIMUM)
+			{
+				// The bilinear interpolation gives correct colours up to the border, but super pixels
+				// leaves the outermost pixels empty, and AHD has less to go by there.
+				const bool isBilinear = pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_BILINEAR;
+				const int margin = pInBitmap->IsCFA() && !isBilinear ? 1 : 0;
+				DSS::clearIncompleteEdges(*StackTask.m_pTempBitmap, PixTransform, pBitmap->Width(), pBitmap->Height(), margin);
+			}
 
 			if (m_bCreateCometImage)
 			{

@@ -118,6 +118,12 @@ namespace DSS
 
 	// Adds the coverage of one frame to coverage, which has the size of the output
 	void addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerDrizzleFrame& frame, QPromise<void>* progress = nullptr);
+
+	// Sets the pixels along the edges of a registered frame to zero, i.e. "no data", if
+	// the frame only covers a part of them.
+	// width, height: size of the frame before it was registered.
+	// margin: how many rows and columns of the frame are to be left out on each side.
+	void clearIncompleteEdges(CMemoryBitmap& registered, const CPixelTransform& transform, int width, int height, int margin);
 }
 
 class CStackingEngine final

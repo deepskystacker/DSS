@@ -229,17 +229,51 @@ int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
 		if (!avxEntropyCoverageBitmap.bitmapHasCorrectType<float>())
 			return 1;
 
-		const auto average = [](const T_IN* pIn, T_OUT* pOut, const float* pEntropyLayer, float* pEntropyCoverage) -> void
+		if (avxEntropy.weightLayer.empty())
+			return 1;
+
+		// Both the color and the entropy of a pixel are sums over the parts of the input pixels that it got, so both contain its weight,
+		// i.e. the sum of these fractions. Their product would contain the weight twice, but the coverage has it only once: pixels that the
+		// frame covers only partly (along its edges) would become too dark. So the color needs to be divided by the weight.
+		//
+		// If a pixel got next to nothing, its color is mostly rounding error (the temp bitmap has integer values) -> ignore it.
+		constexpr float MinimumWeight = 0.1f;
+		// Integer colors are limited to this value. If the sum was cut off there, it must not be reduced any further.
+		constexpr float Saturated = std::is_same_v<T_IN, float> ? std::numeric_limits<float>::max() : 65535.0f;
+
+		const auto accumulate8 = [](const __m256 newColor, const __m256 newEntropy, const __m256 weight, T_OUT* pOut, float* pEntropyCoverage) -> void
+		{
+			const __m256 one = _mm256_set1_ps(1.0f);
+			const __m256 isValid = _mm256_cmp_ps(weight, _mm256_set1_ps(MinimumWeight), _CMP_GE_OQ);
+			const __m256 isSaturated = _mm256_cmp_ps(newColor, _mm256_set1_ps(Saturated), _CMP_GE_OQ);
+			// Invalid pixels: the divisor 1 just prevents a division by zero, as their entropy is set to zero.
+			const __m256 divisor = _mm256_blendv_ps(one, _mm256_blendv_ps(weight, _mm256_min_ps(weight, one), isSaturated), isValid);
+			const __m256 color = _mm256_div_ps(newColor, divisor);
+			const __m256 entropy = _mm256_and_ps(newEntropy, isValid);
+
+			_mm256_storeu_ps(pEntropyCoverage, _mm256_add_ps(_mm256_loadu_ps(pEntropyCoverage), entropy)); // EntropyCoverage += Entropy
+			_mm256_storeu_ps(pOut, _mm256_fmadd_ps(color, entropy, _mm256_loadu_ps(pOut))); // OutputBitmap += Color * Entropy
+		};
+
+		const auto average = [&accumulate8](const T_IN* pIn, T_OUT* pOut, const float* pEntropyLayer, float* pEntropyCoverage, const float* pWeight) -> void
 		{
 			const auto [newColorLo8, newColorHi8] = AvxSupport::read16PackedSingle(pIn);
-			const auto [oldColorLo8, oldColorHi8] = AvxSupport::read16PackedSingle(pOut);
-			const auto [newEntropyLo8, newEntropyHi8] = AvxSupport::read16PackedSingle(pEntropyLayer);
-			const auto [oldEntropyLo8, oldEntropyHi8] = AvxSupport::read16PackedSingle(pEntropyCoverage);
+			accumulate8(newColorLo8, _mm256_loadu_ps(pEntropyLayer), _mm256_loadu_ps(pWeight), pOut, pEntropyCoverage);
+			accumulate8(newColorHi8, _mm256_loadu_ps(pEntropyLayer + 8), _mm256_loadu_ps(pWeight + 8), pOut + 8, pEntropyCoverage + 8);
+		};
 
-			_mm256_storeu_ps(pEntropyCoverage, _mm256_add_ps(oldEntropyLo8, newEntropyLo8)); // EntropyCoverage += Entropy
-			_mm256_storeu_ps(pEntropyCoverage + 8, _mm256_add_ps(oldEntropyHi8, newEntropyHi8));
-			_mm256_storeu_ps(pOut, _mm256_fmadd_ps(newColorLo8, newEntropyLo8, oldColorLo8)); // OutputBitmap += Color * Entropy
-			_mm256_storeu_ps(pOut + 8, _mm256_fmadd_ps(newColorHi8, newEntropyHi8, oldColorHi8));
+		// The same for a single pixel
+		const auto averageSingle = [](const T_IN colorValue, T_OUT& out, const float entropy, float& entropyCoverage, const float weight) -> void
+		{
+			if (weight < MinimumWeight)
+				return;
+			float color;
+			if constexpr (std::is_same_v<T_IN, std::uint32_t>)
+				color = static_cast<float>(colorValue >> 16);
+			else
+				color = static_cast<float>(colorValue);
+			entropyCoverage += entropy;
+			out += color / (color >= Saturated ? std::min(weight, 1.0f) : weight) * entropy;
 		};
 
 		if (avxTempBitmap.isColorBitmap())
@@ -255,6 +289,7 @@ int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
 			const float* pEntropyRed = reinterpret_cast<const float*>(avxEntropy.redEntropyLayer.data());
 			const float* pEntropyGreen = reinterpret_cast<const float*>(avxEntropy.greenEntropyLayer.data());
 			const float* pEntropyBlue = reinterpret_cast<const float*>(avxEntropy.blueEntropyLayer.data());
+			const float* pWeight = reinterpret_cast<const float*>(avxEntropy.weightLayer.data());
 			float *pEntropyCovRed{ avxEntropyCoverageBitmap.redPixels<float>().data() }, *pEntropyCovGreen{ avxEntropyCoverageBitmap.greenPixels<float>().data() }, *pEntropyCovBlue{ &*avxEntropyCoverageBitmap.bluePixels<float>().data() };
 
 			for (int row = 0; row < resultHeight; ++row)
@@ -263,31 +298,19 @@ int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
 					pRed += vectorLen, pGreen += vectorLen, pBlue += vectorLen,
 					pOutRed += vectorLen, pOutGreen += vectorLen, pOutBlue += vectorLen,
 					pEntropyRed += vectorLen, pEntropyGreen += vectorLen, pEntropyBlue += vectorLen,
-					pEntropyCovRed += vectorLen, pEntropyCovGreen += vectorLen, pEntropyCovBlue += vectorLen)
+					pEntropyCovRed += vectorLen, pEntropyCovGreen += vectorLen, pEntropyCovBlue += vectorLen, pWeight += vectorLen)
 				{
-					average(pRed, pOutRed, pEntropyRed, pEntropyCovRed);
-					average(pGreen, pOutGreen, pEntropyGreen, pEntropyCovGreen);
-					average(pBlue, pOutBlue, pEntropyBlue, pEntropyCovBlue);
+					average(pRed, pOutRed, pEntropyRed, pEntropyCovRed, pWeight);
+					average(pGreen, pOutGreen, pEntropyGreen, pEntropyCovGreen, pWeight);
+					average(pBlue, pOutBlue, pEntropyBlue, pEntropyCovBlue, pWeight);
 				}
 				// Rest of line
 				for (int n = nrVectors * vectorLen; n < resultWidth; ++n, ++pRed, ++pGreen, ++pBlue, ++pOutRed, ++pOutGreen, ++pOutBlue,
-					++pEntropyRed, ++pEntropyGreen, ++pEntropyBlue, ++pEntropyCovRed, ++pEntropyCovGreen, ++pEntropyCovBlue)
+					++pEntropyRed, ++pEntropyGreen, ++pEntropyBlue, ++pEntropyCovRed, ++pEntropyCovGreen, ++pEntropyCovBlue, ++pWeight)
 				{
-					*pEntropyCovRed += *pEntropyRed; // EntropyCoverage += Entropy
-					*pEntropyCovGreen += *pEntropyGreen;
-					*pEntropyCovBlue += *pEntropyBlue;
-					if constexpr (std::is_same_v<T_IN, std::uint32_t>)
-					{
-						*pOutRed += static_cast<float>(*pRed >> 16) * *pEntropyRed; // OutputBitmap += Color * Entropy
-						*pOutGreen += static_cast<float>(*pGreen >> 16) * *pEntropyGreen;
-						*pOutBlue += static_cast<float>(*pBlue >> 16) * *pEntropyBlue;
-					}
-					else
-					{
-						*pOutRed += static_cast<float>(*pRed) * *pEntropyRed; // OutputBitmap += Color * Entropy
-						*pOutGreen += static_cast<float>(*pGreen) * *pEntropyGreen;
-						*pOutBlue += static_cast<float>(*pBlue) * *pEntropyBlue;
-					}
+					averageSingle(*pRed, *pOutRed, *pEntropyRed, *pEntropyCovRed, *pWeight);
+					averageSingle(*pGreen, *pOutGreen, *pEntropyGreen, *pEntropyCovGreen, *pWeight);
+					averageSingle(*pBlue, *pOutBlue, *pEntropyBlue, *pEntropyCovBlue, *pWeight);
 				}
 			}
 			return 0;
@@ -299,21 +322,16 @@ int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
 
 			// Entropy
 			const float* pEntropy = reinterpret_cast<const float*>(avxEntropy.redEntropyLayer.data());
+			const float* pWeight = reinterpret_cast<const float*>(avxEntropy.weightLayer.data());
 			float* pEntropyCov{ avxEntropyCoverageBitmap.grayPixels<float>().data() };
 
 			for (int row = 0; row < resultHeight; ++row)
 			{
-				for (int counter = 0; counter < nrVectors; ++counter, pGray += vectorLen, pOut += vectorLen, pEntropy += vectorLen, pEntropyCov += vectorLen)
-					average(pGray, pOut, pEntropy, pEntropyCov);
+				for (int counter = 0; counter < nrVectors; ++counter, pGray += vectorLen, pOut += vectorLen, pEntropy += vectorLen, pEntropyCov += vectorLen, pWeight += vectorLen)
+					average(pGray, pOut, pEntropy, pEntropyCov, pWeight);
 				// Rest of line
-				for (int n = nrVectors * vectorLen; n < resultWidth; ++n, ++pGray, ++pOut, ++pEntropy, ++pEntropyCov)
-				{
-					*pEntropyCov += *pEntropy;
-					if constexpr (std::is_same_v<T_IN, std::uint32_t>)
-						*pOut += static_cast<float>(*pGray >> 16) * *pEntropy;
-					else
-						*pOut += static_cast<float>(*pGray) * *pEntropy;
-				}
+				for (int n = nrVectors * vectorLen; n < resultWidth; ++n, ++pGray, ++pOut, ++pEntropy, ++pEntropyCov, ++pWeight)
+					averageSingle(*pGray, *pOut, *pEntropy, *pEntropyCov, *pWeight);
 			}
 			return 0;
 		}

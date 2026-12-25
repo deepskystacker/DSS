@@ -289,8 +289,8 @@ void CGrayBitmapT<T>::InterpolateAll(double* pfValues, size_t x, size_t y) const
 
 	pfValues[0] = pfValues[1] = pfValues[2] = pfValues[3] = 0;
 
-	for (size_t i = std::max(static_cast<size_t>(0), x - 1); i <= std::min(static_cast<size_t>(m_lWidth - 1), x + 1); i++)
-		for (size_t j = std::max(static_cast<size_t>(0), y - 1); j <= std::min(static_cast<size_t>(m_lHeight - 1), y + 1); j++)
+	for (size_t i = (x > 0 ? x - 1 : 0); i <= std::min(static_cast<size_t>(m_lWidth - 1), x + 1); i++)
+		for (size_t j = (y > 0 ? y - 1 : 0); j <= std::min(static_cast<size_t>(m_lHeight - 1), y + 1); j++)
 		{
 			lIndice = CMYGZeroIndex(::GetBayerColor(i, j, m_CFAType, m_xBayerOffset, m_yBayerOffset));
 			pfValues[lIndice] += m_vPixels[GetOffset(i, j)];

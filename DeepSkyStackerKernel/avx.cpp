@@ -693,7 +693,7 @@ int Avx256Stacking::pixelPartitioning()
 	// -------------------------------
 	// Entropy data
 
-	float* pRedEntropyLayer, * pGreenEntropyLayer, * pBlueEntropyLayer;
+	float* pRedEntropyLayer, * pGreenEntropyLayer, * pBlueEntropyLayer, * pWeightLayer;
 	if constexpr (ENTROPY)
 	{
 		AvxBitmapUtil avxEntropySupport{ *stackData.entropyData.pEntropyCoverage };
@@ -704,9 +704,10 @@ int Avx256Stacking::pixelPartitioning()
 		if (!ISRGB && !avxEntropySupport.isMonochromeBitmapOfType<float>())
 			return 1;
 
-		if (stackData.entropyData.redEntropyLayer.empty()) // Something is wrong here!
+		if (stackData.entropyData.redEntropyLayer.empty() || stackData.entropyData.weightLayer.empty()) // Something is wrong here!
 			return 1;
 		pRedEntropyLayer = reinterpret_cast<float*>(stackData.entropyData.redEntropyLayer.data());
+		pWeightLayer = reinterpret_cast<float*>(stackData.entropyData.weightLayer.data());
 		pGreenEntropyLayer = ISRGB ? reinterpret_cast<float*>(stackData.entropyData.greenEntropyLayer.data()) : nullptr;
 		pBlueEntropyLayer = ISRGB ? reinterpret_cast<float*>(stackData.entropyData.blueEntropyLayer.data()) : nullptr;
 	}
@@ -715,6 +716,8 @@ int Avx256Stacking::pixelPartitioning()
 	{
 		if constexpr (!ENTROPY)
 			return;
+
+		accumulateAVX(outNdx, mask, _mm256_set1_ps(1.0f), fraction, pWeightLayer, twoNdxEqual, fastLoadAndStore);
 
 		if constexpr (ISRGB)
 		{

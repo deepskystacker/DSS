@@ -119,6 +119,11 @@ Changes for DeepSkyStacker 6.3.1 Beta 2
     panel of a mosaic could be left out even if the reference frame was in the centre.   Fewer matching stars are now
     accepted, but only if the frame is not distorted by the alignment and a good part of the stars in the overlap match.
 
+16. Bug fix: There were thin dark or coloured lines along the edges of the light frames where only a few frames overlap,
+    mostly in mosaics.   Entropy Weighted Average gave the wrong brightness to pixels that a frame only partly covers,
+    the other methods except Average and Maximum now ignore such pixels.   Also, the bilinear interpolation of Bayer
+    images gave the wrong colours to the outermost pixels of each frame.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
