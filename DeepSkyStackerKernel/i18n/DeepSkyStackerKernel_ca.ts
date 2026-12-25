@@ -112,7 +112,7 @@
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1728"/>
+        <location filename="../StackingTasks.cpp" line="1737"/>
         <source>and %1 more</source>
         <translation>i %1 més</translation>
     </message>
@@ -120,113 +120,113 @@
 <context>
     <name>DSS::Group</name>
     <message>
-        <location filename="../group.cpp" line="120"/>
-        <location filename="../StackingEngine.cpp" line="3148"/>
         <location filename="../ImageListModel.cpp" line="433"/>
         <location filename="../ImageListModel.cpp" line="684"/>
+        <location filename="../StackingEngine.cpp" line="3314"/>
+        <location filename="../group.cpp" line="120"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="122"/>
-        <location filename="../StackingEngine.cpp" line="3170"/>
         <location filename="../ImageListModel.cpp" line="443"/>
         <location filename="../ImageListModel.cpp" line="686"/>
+        <location filename="../StackingEngine.cpp" line="3336"/>
+        <location filename="../group.cpp" line="122"/>
         <source>Dark Flat</source>
         <comment>IDS_TYPE_DARKFLAT</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="124"/>
-        <location filename="../StackingEngine.cpp" line="3181"/>
         <location filename="../ImageListModel.cpp" line="438"/>
         <location filename="../ImageListModel.cpp" line="688"/>
+        <location filename="../StackingEngine.cpp" line="3347"/>
+        <location filename="../group.cpp" line="124"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="126"/>
-        <location filename="../StackingEngine.cpp" line="3137"/>
         <location filename="../ImageListModel.cpp" line="448"/>
         <location filename="../ImageListModel.cpp" line="690"/>
+        <location filename="../StackingEngine.cpp" line="3303"/>
+        <location filename="../group.cpp" line="126"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="128"/>
-        <location filename="../StackingEngine.cpp" line="3129"/>
         <location filename="../ImageListModel.cpp" line="429"/>
         <location filename="../ImageListModel.cpp" line="692"/>
+        <location filename="../StackingEngine.cpp" line="3295"/>
+        <location filename="../group.cpp" line="128"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="167"/>
         <location filename="../ImageListModel.cpp" line="696"/>
+        <location filename="../group.cpp" line="167"/>
         <source>RGB %1 bit/ch</source>
         <comment>IDS_FORMAT_RGB</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="169"/>
         <location filename="../ImageListModel.cpp" line="698"/>
+        <location filename="../group.cpp" line="169"/>
         <source>Gray %1 bit</source>
         <comment>IDS_FORMAT_GRAY</comment>
         <translation>Gris %1 bit</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="109"/>
-        <location filename="../StackingEngine.cpp" line="3150"/>
         <location filename="../ImageListModel.cpp" line="673"/>
+        <location filename="../StackingEngine.cpp" line="3316"/>
+        <location filename="../group.cpp" line="109"/>
         <source>Master Dark</source>
         <comment>IDS_TYPE_MASTERDARK</comment>
         <translation>Dark Mestre</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="111"/>
-        <location filename="../StackingEngine.cpp" line="3172"/>
         <location filename="../ImageListModel.cpp" line="675"/>
+        <location filename="../StackingEngine.cpp" line="3338"/>
+        <location filename="../group.cpp" line="111"/>
         <source>Master Dark Flat</source>
         <comment>IDS_TYPE_MASTERDARKFLAT</comment>
         <translation>Dark Flat Mestre</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="113"/>
-        <location filename="../StackingEngine.cpp" line="3183"/>
         <location filename="../ImageListModel.cpp" line="677"/>
+        <location filename="../StackingEngine.cpp" line="3349"/>
+        <location filename="../group.cpp" line="113"/>
         <source>Master Flat</source>
         <comment>IDS_TYPE_MASTERFLAT</comment>
         <translation>Flat Mestre</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="115"/>
-        <location filename="../StackingEngine.cpp" line="3139"/>
-        <location filename="../StackingEngine.cpp" line="3161"/>
         <location filename="../ImageListModel.cpp" line="679"/>
+        <location filename="../StackingEngine.cpp" line="3305"/>
+        <location filename="../StackingEngine.cpp" line="3327"/>
+        <location filename="../group.cpp" line="115"/>
         <source>Master Offset</source>
         <comment>IDS_TYPE_MASTEROFFSET</comment>
         <translation>Offset Mestre</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="172"/>
         <location filename="../ImageListModel.cpp" line="701"/>
+        <location filename="../group.cpp" line="172"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Si</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="174"/>
         <location filename="../ImageListModel.cpp" line="703"/>
+        <location filename="../group.cpp" line="174"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3159"/>
+        <location filename="../StackingEngine.cpp" line="3325"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
         <translation>Flat Bias/Offset</translation>
@@ -617,7 +617,7 @@ ha retornat un estat de %2, el text d&apos;error és:
         <location filename="../FITSUtil.cpp" line="1373"/>
         <location filename="../FITSUtil.cpp" line="2174"/>
         <location filename="../MultiBitmapProcess.cpp" line="227"/>
-        <location filename="../StackingEngine.cpp" line="2467"/>
+        <location filename="../StackingEngine.cpp" line="2633"/>
         <location filename="../TIFFUtil.cpp" line="1489"/>
         <location filename="../TIFFUtil.cpp" line="1754"/>
         <source>Exception %1 thrown from %2 Function : %3() Line : %4
@@ -632,7 +632,7 @@ ha retornat un estat de %2, el text d&apos;error és:
         <location filename="../FITSUtil.cpp" line="1382"/>
         <location filename="../FITSUtil.cpp" line="2183"/>
         <location filename="../MultiBitmapProcess.cpp" line="236"/>
-        <location filename="../StackingEngine.cpp" line="2476"/>
+        <location filename="../StackingEngine.cpp" line="2642"/>
         <location filename="../TIFFUtil.cpp" line="1498"/>
         <location filename="../TIFFUtil.cpp" line="1763"/>
         <source>Exception %1 thrown from an unknown Function.
@@ -645,7 +645,7 @@ ha retornat un estat de %2, el text d&apos;error és:
     <message>
         <location filename="../BitmapExt.cpp" line="286"/>
         <location filename="../MultiBitmapProcess.cpp" line="245"/>
-        <location filename="../StackingEngine.cpp" line="2485"/>
+        <location filename="../StackingEngine.cpp" line="2651"/>
         <source>Unknown exception caught</source>
         <translation>S&apos;ha detectat una excepció desconeguda</translation>
     </message>
@@ -677,19 +677,19 @@ ha retornat un estat de %2, el text d&apos;error és:
 <context>
     <name>RegisterEngine</name>
     <message>
-        <location filename="../RegisterEngine.cpp" line="568"/>
+        <location filename="../RegisterEngine.cpp" line="570"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Registrant %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="683"/>
+        <location filename="../RegisterEngine.cpp" line="685"/>
         <source>Registering %1 (%2 stars)</source>
         <comment>IDS_REGISTERINGNAMEPLUSTARS</comment>
         <translation>Registrant %1 (%2 estrelles)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1044"/>
+        <location filename="../RegisterEngine.cpp" line="1046"/>
         <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
 %2
 
@@ -704,19 +704,19 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
         <translation type="vanished">Resolució astromètrica de %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1128"/>
-        <location filename="../RegisterEngine.cpp" line="1197"/>
+        <location filename="../RegisterEngine.cpp" line="1130"/>
+        <location filename="../RegisterEngine.cpp" line="1199"/>
         <source>Plate solving failed: %1</source>
         <translation>La resolució astromètrica ha fallat: %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1383"/>
+        <location filename="../RegisterEngine.cpp" line="1385"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>Calculant lluminàncies %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1644"/>
+        <location filename="../RegisterEngine.cpp" line="1646"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -724,7 +724,7 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1648"/>
+        <location filename="../RegisterEngine.cpp" line="1650"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -732,19 +732,19 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1804"/>
+        <location filename="../RegisterEngine.cpp" line="1806"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>Guardant la imatge Calibrada en %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1879"/>
+        <location filename="../RegisterEngine.cpp" line="1881"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>Registrant imatges</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1897"/>
+        <location filename="../RegisterEngine.cpp" line="1899"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>Registrant %1 de %2</translation>
@@ -850,8 +850,8 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
         <translation>%1 seg. </translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="652"/>
         <location filename="../FrameInfoSupport.h" line="37"/>
+        <location filename="../ImageListModel.cpp" line="652"/>
         <source>1/%1 s</source>
         <comment>IDS_EXPOSUREFORMAT_INF</comment>
         <translation>1/%1 seg.</translation>
@@ -875,244 +875,244 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
         <translation>%1 seg.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2777"/>
+        <location filename="../StackingEngine.cpp" line="2943"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>Mètode d&apos;Apilat: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2781"/>
+        <location filename="../StackingEngine.cpp" line="2947"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Estàndard</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2784"/>
+        <location filename="../StackingEngine.cpp" line="2950"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mosaic</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2787"/>
+        <location filename="../StackingEngine.cpp" line="2953"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Intersecció</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2790"/>
+        <location filename="../StackingEngine.cpp" line="2956"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Rectangle a mida</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2798"/>
+        <location filename="../StackingEngine.cpp" line="2964"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Mètode d&apos;Alineat: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2804"/>
+        <location filename="../StackingEngine.cpp" line="2970"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Automàtic</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2807"/>
+        <location filename="../StackingEngine.cpp" line="2973"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Bilineal</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2810"/>
+        <location filename="../StackingEngine.cpp" line="2976"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>Biquadrada</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2813"/>
+        <location filename="../StackingEngine.cpp" line="2979"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>Bicúbica</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2816"/>
+        <location filename="../StackingEngine.cpp" line="2982"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Sense alineament</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2826"/>
+        <location filename="../StackingEngine.cpp" line="2992"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Drizzle x%1 habilitat</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2836"/>
+        <location filename="../StackingEngine.cpp" line="3002"/>
         <source>Comet processing: </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Processament de Cometes : </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2840"/>
+        <location filename="../StackingEngine.cpp" line="3006"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Alinear amb estrelles (sense processament específic)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2843"/>
+        <location filename="../StackingEngine.cpp" line="3009"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Alinear amb cometa</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2846"/>
+        <location filename="../StackingEngine.cpp" line="3012"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Alinear amb estrelles i cometa</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2859"/>
+        <location filename="../StackingEngine.cpp" line="3025"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Cosmètica aplicada als hot pixels (Filtre = %1 px, Llindar de Detecció = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2864"/>
+        <location filename="../StackingEngine.cpp" line="3030"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>Cosmètica aplicada als cold pixels (Filtre = %1 px, Llindar de Detecció = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2887"/>
+        <location filename="../StackingEngine.cpp" line="3053"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2888"/>
+        <location filename="../StackingEngine.cpp" line="3054"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Gain</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2889"/>
+        <location filename="../StackingEngine.cpp" line="3055"/>
         <source>RGB Channels Background Calibration: %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>Calibració de Fons de Canals RGB: %1 {1?}</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2890"/>
+        <location filename="../StackingEngine.cpp" line="3056"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Calibració de Fons per a cada Canal: %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2911"/>
+        <location filename="../StackingEngine.cpp" line="3077"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>Apilat Pas %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - exposició total: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2925"/>
-        <location filename="../StackingEngine.cpp" line="2952"/>
-        <location filename="../StackingEngine.cpp" line="2987"/>
-        <location filename="../StackingEngine.cpp" line="3030"/>
-        <location filename="../StackingEngine.cpp" line="3060"/>
-        <location filename="../StackingEngine.cpp" line="3098"/>
+        <location filename="../StackingEngine.cpp" line="3091"/>
+        <location filename="../StackingEngine.cpp" line="3118"/>
+        <location filename="../StackingEngine.cpp" line="3153"/>
+        <location filename="../StackingEngine.cpp" line="3196"/>
+        <location filename="../StackingEngine.cpp" line="3226"/>
+        <location filename="../StackingEngine.cpp" line="3264"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Mètode: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2930"/>
+        <location filename="../StackingEngine.cpp" line="3096"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>Atenció: L&apos;opció Bayer Drizzle seleccionada en els ajustaments RAW DDP poden dur a resultats estranys amb algun altre mètode diferent a Mitjana.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2943"/>
+        <location filename="../StackingEngine.cpp" line="3109"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>Offset: %1 frames (%2: %3) exposició: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2971"/>
+        <location filename="../StackingEngine.cpp" line="3137"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Sense Offset</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2979"/>
+        <location filename="../StackingEngine.cpp" line="3145"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Dark: %1 frames (%2 : %3) exposició: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2960"/>
-        <location filename="../StackingEngine.cpp" line="2996"/>
+        <location filename="../StackingEngine.cpp" line="3126"/>
+        <location filename="../StackingEngine.cpp" line="3162"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Precaució: la sensibilitat ISO no coincideix amb la dels light frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2965"/>
-        <location filename="../StackingEngine.cpp" line="3001"/>
+        <location filename="../StackingEngine.cpp" line="3131"/>
+        <location filename="../StackingEngine.cpp" line="3167"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Precaució:el guany no coincideix amb la dels light frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3004"/>
+        <location filename="../StackingEngine.cpp" line="3170"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>Precaució: el temps d&apos;exposició no coincideix amb el dels light frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3021"/>
+        <location filename="../StackingEngine.cpp" line="3187"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
         <translation>-&gt; Flat Offset: %1 frames (%2: %3) exposició: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3038"/>
-        <location filename="../StackingEngine.cpp" line="3070"/>
+        <location filename="../StackingEngine.cpp" line="3204"/>
+        <location filename="../StackingEngine.cpp" line="3236"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Precaució: la sensibilitat ISO no coincideix amb la dels flat frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3043"/>
-        <location filename="../StackingEngine.cpp" line="3075"/>
+        <location filename="../StackingEngine.cpp" line="3209"/>
+        <location filename="../StackingEngine.cpp" line="3241"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Precaució: el guany no coincideix amb la dels flat frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3078"/>
+        <location filename="../StackingEngine.cpp" line="3244"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3009"/>
+        <location filename="../StackingEngine.cpp" line="3175"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Sense Dark</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3052"/>
+        <location filename="../StackingEngine.cpp" line="3218"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>Dark Flat: %1 frames (%2 : %3) exposició: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3090"/>
+        <location filename="../StackingEngine.cpp" line="3256"/>
         <source>-&gt; Flat: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Flat: %1 frames (%2: %3) exposició: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3109"/>
+        <location filename="../StackingEngine.cpp" line="3275"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Sense Flat</translation>
@@ -1182,96 +1182,101 @@ Utilitzeu la configuració de registrat de DeepSkyStacker per baixar-los o per d
 <context>
     <name>StackingEngine</name>
     <message>
-        <location filename="../StackingEngine.cpp" line="673"/>
+        <location filename="../StackingEngine.cpp" line="674"/>
         <source>The standard deviations of the marked comet positions are unusually large (x: %L1 pixels, y: %L2 pixels).
 They should be smaller than %L3 pixels, so please check the defined comet centres.</source>
         <translation>Les desviacions estàndard de les posicions dels cometes marcades són inusualment grans (x: %L1 píxels, y: %L2 píxels).
 Haurien de ser més petits que %L3 píxels, així que comproveu els centres dels cometes definits.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="726"/>
-        <location filename="../StackingEngine.cpp" line="863"/>
+        <location filename="../StackingEngine.cpp" line="729"/>
+        <location filename="../StackingEngine.cpp" line="1006"/>
         <source>Computing offsets</source>
         <comment>IDS_COMPUTINGOFFSETS</comment>
         <translation>Calculant offsets</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="940"/>
+        <location filename="../StackingEngine.cpp" line="947"/>
+        <source>Aligning the frames that don&apos;t overlap the reference frame</source>
+        <translation>Alineant les imatges que no se superposen amb la imatge de referència</translation>
+    </message>
+    <message>
+        <location filename="../StackingEngine.cpp" line="1090"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
         <translation>No s&apos;han apilat %1 de %2 light frames, ja que no s&apos;han pogut registrar o alinear:
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1203"/>
+        <location filename="../StackingEngine.cpp" line="1353"/>
         <source>Computing Final Picture (%1)</source>
         <comment>IDS_COMPUTINGMEDIANLIGHT</comment>
         <translation>Calculant Imatge Final (%1)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1313"/>
+        <location filename="../StackingEngine.cpp" line="1532"/>
         <source>Stacking - Adjust Bayer - Compute adjustment</source>
         <comment>IDS_STACKING_COMPUTINGADJUSTMENT</comment>
         <translation>Apilant - Ajust Bayer - Càlcul de l&apos;Ajust</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1329"/>
+        <location filename="../StackingEngine.cpp" line="1540"/>
         <source>Compute adjustment %1 of %2</source>
         <comment>IDS_COMPUTINGADJUSTMENT</comment>
         <translation>Calcular ajust %1 en %2</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1390"/>
+        <location filename="../StackingEngine.cpp" line="1556"/>
         <source>Stacking - Adjust Bayer - Apply adjustment</source>
         <comment>IDS_STACKING_APPLYINGADJUSTMENT</comment>
         <translation>Apilant - Ajust Bayer - Aplicar Ajust</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1392"/>
+        <location filename="../StackingEngine.cpp" line="1558"/>
         <source>Compute maximum adjustment</source>
         <comment>IDS_STACKING_COMPUTEMAXADJUSTMENT</comment>
         <translation>Calcular ajust màxim</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1425"/>
+        <location filename="../StackingEngine.cpp" line="1591"/>
         <source>Applying adjustment</source>
         <comment>IDS_STACKING_APPLYADJUSTMENT</comment>
         <translation>Aplicant ajustaments</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1494"/>
+        <location filename="../StackingEngine.cpp" line="1660"/>
         <source>Saving Registered and Calibrated image in %1</source>
         <comment>IDS_SAVINGINTERMEDIATE</comment>
         <translation>Guardant imatge Registrada i Calibrada en %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1541"/>
-        <location filename="../StackingEngine.cpp" line="1649"/>
-        <location filename="../StackingEngine.cpp" line="1687"/>
+        <location filename="../StackingEngine.cpp" line="1707"/>
+        <location filename="../StackingEngine.cpp" line="1815"/>
+        <location filename="../StackingEngine.cpp" line="1853"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>Guardant la imatge Calibrada en %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1826"/>
+        <location filename="../StackingEngine.cpp" line="1992"/>
         <source>Interpolating with Adaptive Homogeneity Directed (AHD)</source>
         <comment>IDS_AHDDEMOSAICING</comment>
         <translation>Interpolant amb Adaptive Homogeneity Directed (AHD)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1876"/>
+        <location filename="../StackingEngine.cpp" line="2042"/>
         <source>Computing Entropy</source>
         <comment>IDS_COMPUTINGENTROPY</comment>
         <translation>Calculant Entropia</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1834"/>
+        <location filename="../StackingEngine.cpp" line="2000"/>
         <source>Computing Background Calibration parameters</source>
         <comment>IDS_COMPUTINGBACKGROUNDCALIBRATION</comment>
         <translation>Calculant paràmetres de Calibració de Fons</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2082"/>
+        <location filename="../StackingEngine.cpp" line="2248"/>
         <source>The process needs temporarily %1 of free space on the %2 drive.
 Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
@@ -1279,8 +1284,8 @@ Only %3 are available on this drive.</source>
 Només %3 estan disponibles en aquesta unitat.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2083"/>
-        <location filename="../StackingEngine.cpp" line="2525"/>
+        <location filename="../StackingEngine.cpp" line="2249"/>
+        <location filename="../StackingEngine.cpp" line="2691"/>
         <source>
 Do you really want to continue?</source>
         <comment>IDS_WANTTOCONTINUE</comment>
@@ -1288,13 +1293,13 @@ Do you really want to continue?</source>
 ¿Realment desitja continuar?</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2311"/>
+        <location filename="../StackingEngine.cpp" line="2477"/>
         <source>Stacking %1 of %2 - Offset [%3,%4] - Angle : %5° </source>
         <comment>IDS_STACKING_PICTURE</comment>
         <translation>Apilant %1 en %2 - Offset [%3,%4] - Angleo : %5° </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2318"/>
+        <location filename="../StackingEngine.cpp" line="2484"/>
         <source>Stacking %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_STACKRGBLIGHT</comment>
@@ -1302,7 +1307,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2320"/>
+        <location filename="../StackingEngine.cpp" line="2486"/>
         <source>Stacking %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_STACKGRAYLIGHT</comment>
@@ -1310,7 +1315,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2524"/>
+        <location filename="../StackingEngine.cpp" line="2690"/>
         <source>Only one frame (out of %1) will be stacked.
 
 You should check/change the star detection threshold to detect more stars
@@ -1324,25 +1329,25 @@ i ajudar a DeepSkyStacker a trobar una transformació entre la imatge de referè
 </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2535"/>
+        <location filename="../StackingEngine.cpp" line="2701"/>
         <source>Stacking</source>
         <comment>IDS_STACKING</comment>
         <translation>Apilant</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2881"/>
+        <location filename="../StackingEngine.cpp" line="3047"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Si</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2882"/>
+        <location filename="../StackingEngine.cpp" line="3048"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="25"/>
+        <location filename="../ChannelStackingEngine.cpp" line="26"/>
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
@@ -1351,58 +1356,59 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 Activeu «Resoldre astromètricament les imatges per registrar els light frames» a «Configuració de Registrat» i torneu a registrar els light frames.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="51"/>
+        <location filename="../ChannelStackingEngine.cpp" line="52"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
         <translation>Cap dels light frames no s&apos;ha fet amb un filtre utilitzat a la configuració de «Combinació de canals».</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="58"/>
+        <location filename="../ChannelStackingEngine.cpp" line="61"/>
         <source>No light frames are assigned to the %1 channel.</source>
         <translation>No hi ha cap light frame assignat al canal %1.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="71"/>
+        <location filename="../ChannelStackingEngine.cpp" line="74"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
         <translation>%1 és una imatge en color. La combinació de canals necessita light frames monocroms o Bayer (CFA).</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="89"/>
+        <location filename="../ChannelStackingEngine.cpp" line="92"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
         <translation>No hi ha flat frames per al filtre &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="89"/>
-        <location filename="../ChannelStackingEngine.cpp" line="373"/>
+        <location filename="../ChannelStackingEngine.cpp" line="92"/>
+        <location filename="../ChannelStackingEngine.cpp" line="152"/>
+        <location filename="../ChannelStackingEngine.cpp" line="425"/>
         <source>(none)</source>
         <translation>(cap)</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="97"/>
+        <location filename="../ChannelStackingEngine.cpp" line="100"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
         <translation>L&apos;apilat de cometes no es pot utilitzar amb la combinació de canals.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="109"/>
+        <location filename="../ChannelStackingEngine.cpp" line="112"/>
         <source>Channel combination: LRGB</source>
         <translation>Combinació de canals: LRGB</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="110"/>
+        <location filename="../ChannelStackingEngine.cpp" line="113"/>
         <source>Channel combination: RGB</source>
         <translation>Combinació de canals: RGB</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="122"/>
+        <location filename="../ChannelStackingEngine.cpp" line="127"/>
         <source>luminance</source>
         <translation>luminància</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <location filename="../ChannelStackingEngine.cpp" line="144"/>
         <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
         <translation>No hi ha imatges de luminància; per tant, es crearà una luminància sintètica a partir dels filtres anteriors.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="220"/>
+        <location filename="../ChannelStackingEngine.cpp" line="240"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1
 
@@ -1413,17 +1419,17 @@ Register the light frames again with plate solving enabled.</source>
 Torneu a registrar els light frames amb la resolució astromètrica activada.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="253"/>
+        <location filename="../ChannelStackingEngine.cpp" line="273"/>
         <source>No suitable reference frame was found for channel combination.</source>
         <translation>No s&apos;ha trobat cap imatge de referència adequada per a la combinació de canals.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="263"/>
+        <location filename="../ChannelStackingEngine.cpp" line="283"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
         <translation>La imatge de referència ha de ser un light frame seleccionat, fet amb un dels filtres utilitzats en la combinació de canals.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="281"/>
+        <location filename="../ChannelStackingEngine.cpp" line="301"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
@@ -1432,12 +1438,12 @@ Do you want to continue?</source>
 Voleu continuar?</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="322"/>
+        <location filename="../ChannelStackingEngine.cpp" line="342"/>
         <source>The size of the colour image could not be worked out.</source>
         <translation>No s&apos;ha pogut determinar la mida de la imatge en color.</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="371"/>
+        <location filename="../ChannelStackingEngine.cpp" line="423"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>

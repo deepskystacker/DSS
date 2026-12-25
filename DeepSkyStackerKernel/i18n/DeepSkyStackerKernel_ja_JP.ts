@@ -112,7 +112,7 @@
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingTasks.cpp" line="1728"/>
+        <location filename="../StackingTasks.cpp" line="1737"/>
         <source>and %1 more</source>
         <translation>ほか %1 件</translation>
     </message>
@@ -120,113 +120,113 @@
 <context>
     <name>DSS::Group</name>
     <message>
-        <location filename="../group.cpp" line="109"/>
-        <location filename="../StackingEngine.cpp" line="3150"/>
         <location filename="../ImageListModel.cpp" line="673"/>
+        <location filename="../StackingEngine.cpp" line="3316"/>
+        <location filename="../group.cpp" line="109"/>
         <source>Master Dark</source>
         <comment>IDS_TYPE_MASTERDARK</comment>
         <translation>マスターダーク</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="111"/>
-        <location filename="../StackingEngine.cpp" line="3172"/>
         <location filename="../ImageListModel.cpp" line="675"/>
+        <location filename="../StackingEngine.cpp" line="3338"/>
+        <location filename="../group.cpp" line="111"/>
         <source>Master Dark Flat</source>
         <comment>IDS_TYPE_MASTERDARKFLAT</comment>
         <translation>マスターダークフラット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="113"/>
-        <location filename="../StackingEngine.cpp" line="3183"/>
         <location filename="../ImageListModel.cpp" line="677"/>
+        <location filename="../StackingEngine.cpp" line="3349"/>
+        <location filename="../group.cpp" line="113"/>
         <source>Master Flat</source>
         <comment>IDS_TYPE_MASTERFLAT</comment>
         <translation>マスターフラット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="115"/>
-        <location filename="../StackingEngine.cpp" line="3139"/>
-        <location filename="../StackingEngine.cpp" line="3161"/>
         <location filename="../ImageListModel.cpp" line="679"/>
+        <location filename="../StackingEngine.cpp" line="3305"/>
+        <location filename="../StackingEngine.cpp" line="3327"/>
+        <location filename="../group.cpp" line="115"/>
         <source>Master Offset</source>
         <comment>IDS_TYPE_MASTEROFFSET</comment>
         <translation>マスターオフセット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="120"/>
-        <location filename="../StackingEngine.cpp" line="3148"/>
         <location filename="../ImageListModel.cpp" line="433"/>
         <location filename="../ImageListModel.cpp" line="684"/>
+        <location filename="../StackingEngine.cpp" line="3314"/>
+        <location filename="../group.cpp" line="120"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="122"/>
-        <location filename="../StackingEngine.cpp" line="3170"/>
         <location filename="../ImageListModel.cpp" line="443"/>
         <location filename="../ImageListModel.cpp" line="686"/>
+        <location filename="../StackingEngine.cpp" line="3336"/>
+        <location filename="../group.cpp" line="122"/>
         <source>Dark Flat</source>
         <comment>IDS_TYPE_DARKFLAT</comment>
         <translation>ダークフラット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="124"/>
-        <location filename="../StackingEngine.cpp" line="3181"/>
         <location filename="../ImageListModel.cpp" line="438"/>
         <location filename="../ImageListModel.cpp" line="688"/>
+        <location filename="../StackingEngine.cpp" line="3347"/>
+        <location filename="../group.cpp" line="124"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>フラット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="126"/>
-        <location filename="../StackingEngine.cpp" line="3137"/>
         <location filename="../ImageListModel.cpp" line="448"/>
         <location filename="../ImageListModel.cpp" line="690"/>
+        <location filename="../StackingEngine.cpp" line="3303"/>
+        <location filename="../group.cpp" line="126"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>バイアス/オフセット</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="128"/>
-        <location filename="../StackingEngine.cpp" line="3129"/>
         <location filename="../ImageListModel.cpp" line="429"/>
         <location filename="../ImageListModel.cpp" line="692"/>
+        <location filename="../StackingEngine.cpp" line="3295"/>
+        <location filename="../group.cpp" line="128"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="167"/>
         <location filename="../ImageListModel.cpp" line="696"/>
+        <location filename="../group.cpp" line="167"/>
         <source>RGB %1 bit/ch</source>
         <comment>IDS_FORMAT_RGB</comment>
         <translation>RGB %1 bit/ch</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="169"/>
         <location filename="../ImageListModel.cpp" line="698"/>
+        <location filename="../group.cpp" line="169"/>
         <source>Gray %1 bit</source>
         <comment>IDS_FORMAT_GRAY</comment>
         <translation>グレースケール %1 bit</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="172"/>
         <location filename="../ImageListModel.cpp" line="701"/>
+        <location filename="../group.cpp" line="172"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>はい</translation>
     </message>
     <message>
-        <location filename="../group.cpp" line="174"/>
         <location filename="../ImageListModel.cpp" line="703"/>
+        <location filename="../group.cpp" line="174"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>いいえ</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3159"/>
+        <location filename="../StackingEngine.cpp" line="3325"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
         <translation>フラット用バイアス/オフセット</translation>
@@ -616,7 +616,7 @@ returned a status of %2, error text is:
         <location filename="../FITSUtil.cpp" line="1373"/>
         <location filename="../FITSUtil.cpp" line="2174"/>
         <location filename="../MultiBitmapProcess.cpp" line="227"/>
-        <location filename="../StackingEngine.cpp" line="2467"/>
+        <location filename="../StackingEngine.cpp" line="2633"/>
         <location filename="../TIFFUtil.cpp" line="1489"/>
         <location filename="../TIFFUtil.cpp" line="1754"/>
         <source>Exception %1 thrown from %2 Function : %3() Line : %4
@@ -631,7 +631,7 @@ returned a status of %2, error text is:
         <location filename="../FITSUtil.cpp" line="1382"/>
         <location filename="../FITSUtil.cpp" line="2183"/>
         <location filename="../MultiBitmapProcess.cpp" line="236"/>
-        <location filename="../StackingEngine.cpp" line="2476"/>
+        <location filename="../StackingEngine.cpp" line="2642"/>
         <location filename="../TIFFUtil.cpp" line="1498"/>
         <location filename="../TIFFUtil.cpp" line="1763"/>
         <source>Exception %1 thrown from an unknown Function.
@@ -644,7 +644,7 @@ returned a status of %2, error text is:
     <message>
         <location filename="../BitmapExt.cpp" line="286"/>
         <location filename="../MultiBitmapProcess.cpp" line="245"/>
-        <location filename="../StackingEngine.cpp" line="2485"/>
+        <location filename="../StackingEngine.cpp" line="2651"/>
         <source>Unknown exception caught</source>
         <translation>不明な例外が捕捉されました</translation>
     </message>
@@ -676,19 +676,19 @@ returned a status of %2, error text is:
 <context>
     <name>RegisterEngine</name>
     <message>
-        <location filename="../RegisterEngine.cpp" line="568"/>
+        <location filename="../RegisterEngine.cpp" line="570"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>%1 を登録（レジスタ）中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="683"/>
+        <location filename="../RegisterEngine.cpp" line="685"/>
         <source>Registering %1 (%2 stars)</source>
         <comment>IDS_REGISTERINGNAMEPLUSTARS</comment>
         <translation>%1 を登録中 (%2 個の星を検出)</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1044"/>
+        <location filename="../RegisterEngine.cpp" line="1046"/>
         <source>Plate solving is selected, but the star index files in %1 can&apos;t be used:
 %2
 
@@ -703,19 +703,19 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
         <translation type="vanished">%1 をプレートソルブ中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1128"/>
-        <location filename="../RegisterEngine.cpp" line="1197"/>
+        <location filename="../RegisterEngine.cpp" line="1130"/>
+        <location filename="../RegisterEngine.cpp" line="1199"/>
         <source>Plate solving failed: %1</source>
         <translation>プレートソルブに失敗しました：%1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1383"/>
+        <location filename="../RegisterEngine.cpp" line="1385"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
         <translation>輝度を計算中 %1</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1644"/>
+        <location filename="../RegisterEngine.cpp" line="1646"/>
         <source>Loading %1 bit/ch %2 picture
 %3</source>
         <comment>IDS_LOADRGBPICTURE</comment>
@@ -723,7 +723,7 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1648"/>
+        <location filename="../RegisterEngine.cpp" line="1650"/>
         <source>Loading %1 bits gray %2 picture
 %3</source>
         <comment>IDS_LOADGRAYPICTURE</comment>
@@ -731,19 +731,19 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
 %3</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1804"/>
+        <location filename="../RegisterEngine.cpp" line="1806"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>キャリブレーション済み画像を %1 に保存中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1879"/>
+        <location filename="../RegisterEngine.cpp" line="1881"/>
         <source>Registering pictures</source>
         <comment>IDS_REGISTERING</comment>
         <translation>画像を登録中</translation>
     </message>
     <message>
-        <location filename="../RegisterEngine.cpp" line="1897"/>
+        <location filename="../RegisterEngine.cpp" line="1899"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
         <translation>画像を登録中: %1 / %2</translation>
@@ -813,244 +813,244 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
         <translation>メディアン・カッパ・シグマ (カッパ = %1, 反復回数 = %2)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2777"/>
+        <location filename="../StackingEngine.cpp" line="2943"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>スタッキングモード: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2781"/>
+        <location filename="../StackingEngine.cpp" line="2947"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2784"/>
+        <location filename="../StackingEngine.cpp" line="2950"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>モザイク</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2787"/>
+        <location filename="../StackingEngine.cpp" line="2953"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>共通部分のみ</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2790"/>
+        <location filename="../StackingEngine.cpp" line="2956"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>カスタム矩形</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2798"/>
+        <location filename="../StackingEngine.cpp" line="2964"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>位置合わせ方法: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2804"/>
+        <location filename="../StackingEngine.cpp" line="2970"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>自動</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2807"/>
+        <location filename="../StackingEngine.cpp" line="2973"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>バイリニア</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2810"/>
+        <location filename="../StackingEngine.cpp" line="2976"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>二次（Bisquared）</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2813"/>
+        <location filename="../StackingEngine.cpp" line="2979"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>バイキュービック</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2816"/>
+        <location filename="../StackingEngine.cpp" line="2982"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>位置合わせなし</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2826"/>
+        <location filename="../StackingEngine.cpp" line="2992"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Drizzle x%1 有効</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2836"/>
+        <location filename="../StackingEngine.cpp" line="3002"/>
         <source>Comet processing: </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>彗星処理: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2840"/>
+        <location filename="../StackingEngine.cpp" line="3006"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>恒星基準で位置合わせ（彗星の特殊処理なし）</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2843"/>
+        <location filename="../StackingEngine.cpp" line="3009"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>彗星基準で位置合わせ</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2846"/>
+        <location filename="../StackingEngine.cpp" line="3012"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>恒星と彗星の両方を基準に位置合わせ</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2859"/>
+        <location filename="../StackingEngine.cpp" line="3025"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>ホットピクセルに補正を適用 (フィルター = %1 px, 検出しきい値 = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2864"/>
+        <location filename="../StackingEngine.cpp" line="3030"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>コールドピクセルに補正を適用 (フィルター = %1 px, 検出しきい値 = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2887"/>
+        <location filename="../StackingEngine.cpp" line="3053"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2888"/>
+        <location filename="../StackingEngine.cpp" line="3054"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>ゲイン</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2889"/>
+        <location filename="../StackingEngine.cpp" line="3055"/>
         <source>RGB Channels Background Calibration: %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>RGBチャンネル背景キャリブレーション: %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2890"/>
+        <location filename="../StackingEngine.cpp" line="3056"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>チャンネル別背景キャリブレーション: %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2911"/>
+        <location filename="../StackingEngine.cpp" line="3077"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>スタッキング・ステップ %1&lt;br&gt;  -&gt;%2 枚 (%3: %4) - 合計露出時間: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2925"/>
-        <location filename="../StackingEngine.cpp" line="2952"/>
-        <location filename="../StackingEngine.cpp" line="2987"/>
-        <location filename="../StackingEngine.cpp" line="3030"/>
-        <location filename="../StackingEngine.cpp" line="3060"/>
-        <location filename="../StackingEngine.cpp" line="3098"/>
+        <location filename="../StackingEngine.cpp" line="3091"/>
+        <location filename="../StackingEngine.cpp" line="3118"/>
+        <location filename="../StackingEngine.cpp" line="3153"/>
+        <location filename="../StackingEngine.cpp" line="3196"/>
+        <location filename="../StackingEngine.cpp" line="3226"/>
+        <location filename="../StackingEngine.cpp" line="3264"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>手法: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2930"/>
+        <location filename="../StackingEngine.cpp" line="3096"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>警告：RAW DDP設定でベイヤーDrizzleオプションが選択されています。平均（Average）以外のスタッキング手法を使用すると、予期しない結果を招く可能性があります。</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2943"/>
+        <location filename="../StackingEngine.cpp" line="3109"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; オフセット: %1 枚 (%2: %3) 露出時間: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2960"/>
-        <location filename="../StackingEngine.cpp" line="2996"/>
+        <location filename="../StackingEngine.cpp" line="3126"/>
+        <location filename="../StackingEngine.cpp" line="3162"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>警告：ISO感度がライトフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2965"/>
-        <location filename="../StackingEngine.cpp" line="3001"/>
+        <location filename="../StackingEngine.cpp" line="3131"/>
+        <location filename="../StackingEngine.cpp" line="3167"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>警告：ゲインがライトフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2971"/>
+        <location filename="../StackingEngine.cpp" line="3137"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; オフセットなし</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2979"/>
+        <location filename="../StackingEngine.cpp" line="3145"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; ダーク: %1 枚 (%2 : %3) 露出時間: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3004"/>
+        <location filename="../StackingEngine.cpp" line="3170"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>警告：露出時間がライトフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3009"/>
+        <location filename="../StackingEngine.cpp" line="3175"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; ダークなし</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3021"/>
+        <location filename="../StackingEngine.cpp" line="3187"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
         <translation>-&gt; フラット用オフセット: %1 枚 (%2: %3) 露出時間: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3052"/>
+        <location filename="../StackingEngine.cpp" line="3218"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; ダークフラット: %1 枚 (%2 : %3) 露出時間: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3038"/>
-        <location filename="../StackingEngine.cpp" line="3070"/>
+        <location filename="../StackingEngine.cpp" line="3204"/>
+        <location filename="../StackingEngine.cpp" line="3236"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>警告：ISO感度がフラットフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3043"/>
-        <location filename="../StackingEngine.cpp" line="3075"/>
+        <location filename="../StackingEngine.cpp" line="3209"/>
+        <location filename="../StackingEngine.cpp" line="3241"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>警告：ゲインがフラットフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3078"/>
+        <location filename="../StackingEngine.cpp" line="3244"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>警告：露出時間がフラットフレームと一致しません</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3090"/>
+        <location filename="../StackingEngine.cpp" line="3256"/>
         <source>-&gt; Flat: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; フラット: %1 枚 (%2: %3) 露出時間: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3109"/>
+        <location filename="../StackingEngine.cpp" line="3275"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; フラットなし</translation>
@@ -1092,8 +1092,8 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
         <translation>%1 秒 </translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="652"/>
         <location filename="../FrameInfoSupport.h" line="37"/>
+        <location filename="../ImageListModel.cpp" line="652"/>
         <source>1/%1 s</source>
         <comment>IDS_EXPOSUREFORMAT_INF</comment>
         <translation>1/%1 秒</translation>
@@ -1181,96 +1181,101 @@ DeepSkyStacker の星検出設定でファイルをダウンロードするか�
 <context>
     <name>StackingEngine</name>
     <message>
-        <location filename="../StackingEngine.cpp" line="673"/>
+        <location filename="../StackingEngine.cpp" line="674"/>
         <source>The standard deviations of the marked comet positions are unusually large (x: %L1 pixels, y: %L2 pixels).
 They should be smaller than %L3 pixels, so please check the defined comet centres.</source>
         <translation>指定された彗星位置の標準偏差が異常に大きいです (x: %L1 ピクセル, y: %L2 ピクセル)。
 通常は %L3 ピクセル未満である必要があります。設定した彗星の中心位置を再確認してください。</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="726"/>
-        <location filename="../StackingEngine.cpp" line="863"/>
+        <location filename="../StackingEngine.cpp" line="729"/>
+        <location filename="../StackingEngine.cpp" line="1006"/>
         <source>Computing offsets</source>
         <comment>IDS_COMPUTINGOFFSETS</comment>
         <translation>オフセットを計算中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="940"/>
+        <location filename="../StackingEngine.cpp" line="947"/>
+        <source>Aligning the frames that don&apos;t overlap the reference frame</source>
+        <translation>基準フレームと重ならないフレームの位置合わせ中</translation>
+    </message>
+    <message>
+        <location filename="../StackingEngine.cpp" line="1090"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
         <translation>%2 枚中 %1 枚のライトフレームは、星検出または位置合わせができなかったためスタックされませんでした：
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1203"/>
+        <location filename="../StackingEngine.cpp" line="1353"/>
         <source>Computing Final Picture (%1)</source>
         <comment>IDS_COMPUTINGMEDIANLIGHT</comment>
         <translation>最終画像を生成中 (%1)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1313"/>
+        <location filename="../StackingEngine.cpp" line="1532"/>
         <source>Stacking - Adjust Bayer - Compute adjustment</source>
         <comment>IDS_STACKING_COMPUTINGADJUSTMENT</comment>
         <translation>スタッキング - ベイヤー調整 - 調整値を計算中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1329"/>
+        <location filename="../StackingEngine.cpp" line="1540"/>
         <source>Compute adjustment %1 of %2</source>
         <comment>IDS_COMPUTINGADJUSTMENT</comment>
         <translation>調整値を計算中: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1390"/>
+        <location filename="../StackingEngine.cpp" line="1556"/>
         <source>Stacking - Adjust Bayer - Apply adjustment</source>
         <comment>IDS_STACKING_APPLYINGADJUSTMENT</comment>
         <translation>スタッキング - ベイヤー調整 - 調整を適用中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1392"/>
+        <location filename="../StackingEngine.cpp" line="1558"/>
         <source>Compute maximum adjustment</source>
         <comment>IDS_STACKING_COMPUTEMAXADJUSTMENT</comment>
         <translation>最大調整値を計算中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1425"/>
+        <location filename="../StackingEngine.cpp" line="1591"/>
         <source>Applying adjustment</source>
         <comment>IDS_STACKING_APPLYADJUSTMENT</comment>
         <translation>調整を適用中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1494"/>
+        <location filename="../StackingEngine.cpp" line="1660"/>
         <source>Saving Registered and Calibrated image in %1</source>
         <comment>IDS_SAVINGINTERMEDIATE</comment>
         <translation>登録・キャリブレーション済み画像を %1 に保存中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1541"/>
-        <location filename="../StackingEngine.cpp" line="1649"/>
-        <location filename="../StackingEngine.cpp" line="1687"/>
+        <location filename="../StackingEngine.cpp" line="1707"/>
+        <location filename="../StackingEngine.cpp" line="1815"/>
+        <location filename="../StackingEngine.cpp" line="1853"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>キャリブレーション済み画像を %1 に保存中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1826"/>
+        <location filename="../StackingEngine.cpp" line="1992"/>
         <source>Interpolating with Adaptive Homogeneity Directed (AHD)</source>
         <comment>IDS_AHDDEMOSAICING</comment>
         <translation>AHDデモザイク処理中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1876"/>
+        <location filename="../StackingEngine.cpp" line="2042"/>
         <source>Computing Entropy</source>
         <comment>IDS_COMPUTINGENTROPY</comment>
         <translation>エントロピーを計算中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1834"/>
+        <location filename="../StackingEngine.cpp" line="2000"/>
         <source>Computing Background Calibration parameters</source>
         <comment>IDS_COMPUTINGBACKGROUNDCALIBRATION</comment>
         <translation>背景キャリブレーション・パラメータを計算中</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2082"/>
+        <location filename="../StackingEngine.cpp" line="2248"/>
         <source>The process needs temporarily %1 of free space on the %2 drive.
 Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
@@ -1278,8 +1283,8 @@ Only %3 are available on this drive.</source>
 現在、このドライブには %3 の空きしかありません。</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2083"/>
-        <location filename="../StackingEngine.cpp" line="2525"/>
+        <location filename="../StackingEngine.cpp" line="2249"/>
+        <location filename="../StackingEngine.cpp" line="2691"/>
         <source>
 Do you really want to continue?</source>
         <comment>IDS_WANTTOCONTINUE</comment>
@@ -1287,13 +1292,13 @@ Do you really want to continue?</source>
 続行しますか？</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2311"/>
+        <location filename="../StackingEngine.cpp" line="2477"/>
         <source>Stacking %1 of %2 - Offset [%3,%4] - Angle : %5° </source>
         <comment>IDS_STACKING_PICTURE</comment>
         <translation>スタッキング中: %1 / %2 - オフセット [%3,%4] - 角度 : %5° </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2318"/>
+        <location filename="../StackingEngine.cpp" line="2484"/>
         <source>Stacking %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_STACKRGBLIGHT</comment>
@@ -1301,7 +1306,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2320"/>
+        <location filename="../StackingEngine.cpp" line="2486"/>
         <source>Stacking %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_STACKGRAYLIGHT</comment>
@@ -1309,7 +1314,7 @@ Do you really want to continue?</source>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2524"/>
+        <location filename="../StackingEngine.cpp" line="2690"/>
         <source>Only one frame (out of %1) will be stacked.
 
 You should check/change the star detection threshold to detect more stars
@@ -1323,25 +1328,25 @@ and help DeepSkyStacker find a transformation between the reference frame and th
 </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2535"/>
+        <location filename="../StackingEngine.cpp" line="2701"/>
         <source>Stacking</source>
         <comment>IDS_STACKING</comment>
         <translation>スタッキング</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2881"/>
+        <location filename="../StackingEngine.cpp" line="3047"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>はい</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2882"/>
+        <location filename="../StackingEngine.cpp" line="3048"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>いいえ</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="25"/>
+        <location filename="../ChannelStackingEngine.cpp" line="26"/>
         <source>Channel combination needs plate solving.
 
 Enable &quot;Plate solve&quot; in the Register settings and register the light frames again.</source>
@@ -1350,58 +1355,59 @@ Enable &quot;Plate solve&quot; in the Register settings and register the light f
 「星検出設定」で「画像をプレートソルブしてライトフレームの星を検出する」を有効にして、ライトフレームの星検出をもう一度行ってください。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="51"/>
+        <location filename="../ChannelStackingEngine.cpp" line="52"/>
         <source>None of the light frames was taken through a filter used by the Channel Combination settings.</source>
         <translation>チャンネル合成の設定で使用されているフィルターで撮影されたライトフレームがありません。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="58"/>
+        <location filename="../ChannelStackingEngine.cpp" line="61"/>
         <source>No light frames are assigned to the %1 channel.</source>
         <translation>%1 チャンネルに割り当てられたライトフレームがありません。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="71"/>
+        <location filename="../ChannelStackingEngine.cpp" line="74"/>
         <source>%1 is a colour image.  Channel combination needs monochrome or Bayer (CFA) light frames.</source>
         <translation>%1 はカラー画像です。チャンネル合成にはモノクロまたはベイヤー (CFA) のライトフレームが必要です。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="89"/>
+        <location filename="../ChannelStackingEngine.cpp" line="92"/>
         <source>There are no flat frames for the filter &quot;%1&quot;.</source>
         <translation>フィルター &quot;%1&quot; のフラットフレームがありません。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="89"/>
-        <location filename="../ChannelStackingEngine.cpp" line="373"/>
+        <location filename="../ChannelStackingEngine.cpp" line="92"/>
+        <location filename="../ChannelStackingEngine.cpp" line="152"/>
+        <location filename="../ChannelStackingEngine.cpp" line="425"/>
         <source>(none)</source>
         <translation>（なし）</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="97"/>
+        <location filename="../ChannelStackingEngine.cpp" line="100"/>
         <source>Comet stacking can&apos;t be used with channel combination.</source>
         <translation>彗星のスタッキングはチャンネル合成と同時に使用できません。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="109"/>
+        <location filename="../ChannelStackingEngine.cpp" line="112"/>
         <source>Channel combination: LRGB</source>
         <translation>チャンネル合成：LRGB</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="110"/>
+        <location filename="../ChannelStackingEngine.cpp" line="113"/>
         <source>Channel combination: RGB</source>
         <translation>チャンネル合成：RGB</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="122"/>
+        <location filename="../ChannelStackingEngine.cpp" line="127"/>
         <source>luminance</source>
         <translation>輝度</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="143"/>
+        <location filename="../ChannelStackingEngine.cpp" line="144"/>
         <source>There are no luminance frames, so a synthetic luminance will be built from the filters above.</source>
         <translation>輝度フレームがないため、上記のフィルターから合成輝度が作成されます。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="220"/>
+        <location filename="../ChannelStackingEngine.cpp" line="240"/>
         <source>Channel combination needs every light frame to be plate solved.  These were not:
 %1
 
@@ -1412,17 +1418,17 @@ Register the light frames again with plate solving enabled.</source>
 プレートソルブを有効にして、ライトフレームの星検出をもう一度行ってください。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="253"/>
+        <location filename="../ChannelStackingEngine.cpp" line="273"/>
         <source>No suitable reference frame was found for channel combination.</source>
         <translation>チャンネル合成に適した基準フレームが見つかりませんでした。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="263"/>
+        <location filename="../ChannelStackingEngine.cpp" line="283"/>
         <source>The reference frame must be a checked light frame, taken through one of the filters used by channel combination.</source>
         <translation>基準フレームは、チャンネル合成で使用するフィルターのいずれかで撮影された、チェック済みのライトフレームでなければなりません。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="281"/>
+        <location filename="../ChannelStackingEngine.cpp" line="301"/>
         <source>Some of the light frames have a finer pixel scale than the reference frame, so detail in them will be lost.
 
 Do you want to continue?</source>
@@ -1431,12 +1437,12 @@ Do you want to continue?</source>
 続行しますか？</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="322"/>
+        <location filename="../ChannelStackingEngine.cpp" line="342"/>
         <source>The size of the colour image could not be worked out.</source>
         <translation>カラー画像のサイズを決定できませんでした。</translation>
     </message>
     <message>
-        <location filename="../ChannelStackingEngine.cpp" line="371"/>
+        <location filename="../ChannelStackingEngine.cpp" line="423"/>
         <source>None of the light frames for the filter &quot;%1&quot; could be aligned with the reference frame.
 
 They may not be registered, may be of another part of the sky, or may be mirror images of the reference frame.</source>
