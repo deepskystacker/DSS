@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.3.1 Beta 1
+Welcome to DeepSkyStacker 6.3.1 Beta 2
 ======================================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.3.1 Beta 1
+Changes for DeepSkyStacker 6.3.1 Beta 2
 =======================================
 
 1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
@@ -92,6 +92,32 @@ Changes for DeepSkyStacker 6.3.1 Beta 1
 
 13. Bug fix: The "Black Point" slider on the ASinH stretch tab only went up to 0.02, although values of up to 0.2 could
     be typed in the box beside it.   It now covers the whole range.
+
+14. Mosaic stacking no longer needs a reference frame that overlaps all the other frames.
+
+    Why it was changed: Without plate-solving, every light frame was aligned by matching its stars with those of the
+    reference frame.   If the reference frame, whether chosen by you or automatically, was at the edge of the mosaic,
+    the frames on the far side had too few stars in common with it, or none, and were left out of the stack.   So it
+    only worked well with a reference frame in the centre.
+
+    Why the new code is better:
+    - Frames that can't be matched with the reference frame are now aligned using the frames between them and the
+      reference frame, step by step until the whole mosaic is covered.   So any frame can be the reference frame, as
+      long as there is a chain of overlapping frames from it to all the others.   In a test with a real mosaic of 36
+      frames (four corner panels and a central one) and a reference frame in a corner, only 18 frames could be
+      aligned before, and now all 36 are.
+    - Frames that have only a partial overlap with the reference frame are aligned more accurately.   Previously only
+      the stars in that overlap were used, so the opposite side of the frame could be several pixels out.   Now the
+      stars in the overlaps with all the neighbouring frames are used, which avoids blurred or doubled stars there.
+    - If plate-solving is used but some of the frames could not be solved, the solved frames are placed by their plate
+      solutions, and the others are aligned to them by their stars.   For this the reference frame must be solved.
+      Previously, if any frame was not solved, none of the plate solutions were used.
+    - Frames placed by their plate solutions are positioned more accurately if they are far from the reference frame.
+
+15. Bug fix: Frames with few stars and a small overlap could be rejected although they had been matched correctly.   The
+    check for false matches, added in 6.3.0, required a number of matching stars that such frames can't reach, so a
+    panel of a mosaic could be left out even if the reference frame was in the centre.   Fewer matching stars are now
+    accepted, but only if the frame is not distorted by the alignment and a good part of the stars in the overlap match.
 
 Changes for DeepSkyStacker 6.3.0
 ================================
