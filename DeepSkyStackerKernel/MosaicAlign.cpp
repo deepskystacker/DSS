@@ -49,6 +49,15 @@
 #include "Stars.h"
 #include "ztrace.h"
 
+//
+// Functions that return either std::nullopt or a local std::optional can't
+// construct that variable directly in the caller's return value.  Clang warns
+// about it, but moving a few numbers once per frame costs nothing.
+//
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic ignored "-Wnrvo"
+#endif
+
 namespace
 {
 	using DSS::MosaicFrame;
