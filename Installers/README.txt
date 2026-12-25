@@ -124,6 +124,10 @@ Changes for DeepSkyStacker 6.3.1 Beta 2
     the other methods except Average and Maximum now ignore such pixels.   Also, the bilinear interpolation of Bayer
     images gave the wrong colours to the outermost pixels of each frame.
 
+17. Mosaics: if background calibration is on, the sky background of the light frames is now matched where they overlap.
+    Making the medians of the frames the same, as is done for other images, left visible steps between the panels if
+    some of them contained more nebulosity than others.   The light frames are read twice for this, so it takes longer.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 

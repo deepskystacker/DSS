@@ -69,6 +69,9 @@
     <ClCompile Include="MosaicAlignTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MosaicSkyTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ChannelCombinationTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

@@ -120,113 +120,113 @@
 <context>
     <name>DSS::Group</name>
     <message>
+        <location filename="../group.cpp" line="120"/>
         <location filename="../ImageListModel.cpp" line="433"/>
         <location filename="../ImageListModel.cpp" line="684"/>
-        <location filename="../StackingEngine.cpp" line="3314"/>
-        <location filename="../group.cpp" line="120"/>
+        <location filename="../StackingEngine.cpp" line="3531"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>Temné pozadí</translation>
     </message>
     <message>
+        <location filename="../group.cpp" line="122"/>
         <location filename="../ImageListModel.cpp" line="443"/>
         <location filename="../ImageListModel.cpp" line="686"/>
-        <location filename="../StackingEngine.cpp" line="3336"/>
-        <location filename="../group.cpp" line="122"/>
+        <location filename="../StackingEngine.cpp" line="3553"/>
         <source>Dark Flat</source>
         <comment>IDS_TYPE_DARKFLAT</comment>
         <translation>Vyrov.temného pozadí</translation>
     </message>
     <message>
+        <location filename="../group.cpp" line="124"/>
         <location filename="../ImageListModel.cpp" line="438"/>
         <location filename="../ImageListModel.cpp" line="688"/>
-        <location filename="../StackingEngine.cpp" line="3347"/>
-        <location filename="../group.cpp" line="124"/>
+        <location filename="../StackingEngine.cpp" line="3564"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>Vyrovnání jasu</translation>
     </message>
     <message>
+        <location filename="../group.cpp" line="126"/>
         <location filename="../ImageListModel.cpp" line="448"/>
         <location filename="../ImageListModel.cpp" line="690"/>
-        <location filename="../StackingEngine.cpp" line="3303"/>
-        <location filename="../group.cpp" line="126"/>
+        <location filename="../StackingEngine.cpp" line="3520"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>Vyrovnání zkreslení</translation>
     </message>
     <message>
+        <location filename="../group.cpp" line="128"/>
         <location filename="../ImageListModel.cpp" line="429"/>
         <location filename="../ImageListModel.cpp" line="692"/>
-        <location filename="../StackingEngine.cpp" line="3295"/>
-        <location filename="../group.cpp" line="128"/>
+        <location filename="../StackingEngine.cpp" line="3512"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>Aktivní</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="696"/>
         <location filename="../group.cpp" line="167"/>
+        <location filename="../ImageListModel.cpp" line="696"/>
         <source>RGB %1 bit/ch</source>
         <comment>IDS_FORMAT_RGB</comment>
         <translation>RGB %1 bit/k</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="698"/>
         <location filename="../group.cpp" line="169"/>
+        <location filename="../ImageListModel.cpp" line="698"/>
         <source>Gray %1 bit</source>
         <comment>IDS_FORMAT_GRAY</comment>
         <translation>Šedá %1 bit</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="673"/>
-        <location filename="../StackingEngine.cpp" line="3316"/>
         <location filename="../group.cpp" line="109"/>
+        <location filename="../ImageListModel.cpp" line="673"/>
+        <location filename="../StackingEngine.cpp" line="3533"/>
         <source>Master Dark</source>
         <comment>IDS_TYPE_MASTERDARK</comment>
         <translation>Základní temné pozadí</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="675"/>
-        <location filename="../StackingEngine.cpp" line="3338"/>
         <location filename="../group.cpp" line="111"/>
+        <location filename="../ImageListModel.cpp" line="675"/>
+        <location filename="../StackingEngine.cpp" line="3555"/>
         <source>Master Dark Flat</source>
         <comment>IDS_TYPE_MASTERDARKFLAT</comment>
         <translation>Základní vyrovnání temného pozadí</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="677"/>
-        <location filename="../StackingEngine.cpp" line="3349"/>
         <location filename="../group.cpp" line="113"/>
+        <location filename="../ImageListModel.cpp" line="677"/>
+        <location filename="../StackingEngine.cpp" line="3566"/>
         <source>Master Flat</source>
         <comment>IDS_TYPE_MASTERFLAT</comment>
         <translation>Základní vyrovnání jasu</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="679"/>
-        <location filename="../StackingEngine.cpp" line="3305"/>
-        <location filename="../StackingEngine.cpp" line="3327"/>
         <location filename="../group.cpp" line="115"/>
+        <location filename="../ImageListModel.cpp" line="679"/>
+        <location filename="../StackingEngine.cpp" line="3522"/>
+        <location filename="../StackingEngine.cpp" line="3544"/>
         <source>Master Offset</source>
         <comment>IDS_TYPE_MASTEROFFSET</comment>
         <translation>Základní zkreslení</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="701"/>
         <location filename="../group.cpp" line="172"/>
+        <location filename="../ImageListModel.cpp" line="701"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../ImageListModel.cpp" line="703"/>
         <location filename="../group.cpp" line="174"/>
+        <location filename="../ImageListModel.cpp" line="703"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3325"/>
+        <location filename="../StackingEngine.cpp" line="3542"/>
         <source>Flat Bias/Offset</source>
         <comment>IDS_TYPE_FLATOFFSET</comment>
         <translation>Zkreslení pro vyrovnání jasu</translation>
@@ -617,7 +617,7 @@ vrátil stav %2, text chyby je:
         <location filename="../FITSUtil.cpp" line="1373"/>
         <location filename="../FITSUtil.cpp" line="2174"/>
         <location filename="../MultiBitmapProcess.cpp" line="227"/>
-        <location filename="../StackingEngine.cpp" line="2633"/>
+        <location filename="../StackingEngine.cpp" line="2849"/>
         <location filename="../TIFFUtil.cpp" line="1489"/>
         <location filename="../TIFFUtil.cpp" line="1754"/>
         <source>Exception %1 thrown from %2 Function : %3() Line : %4
@@ -632,7 +632,7 @@ vrátil stav %2, text chyby je:
         <location filename="../FITSUtil.cpp" line="1382"/>
         <location filename="../FITSUtil.cpp" line="2183"/>
         <location filename="../MultiBitmapProcess.cpp" line="236"/>
-        <location filename="../StackingEngine.cpp" line="2642"/>
+        <location filename="../StackingEngine.cpp" line="2858"/>
         <location filename="../TIFFUtil.cpp" line="1498"/>
         <location filename="../TIFFUtil.cpp" line="1763"/>
         <source>Exception %1 thrown from an unknown Function.
@@ -645,7 +645,7 @@ vrátil stav %2, text chyby je:
     <message>
         <location filename="../BitmapExt.cpp" line="286"/>
         <location filename="../MultiBitmapProcess.cpp" line="245"/>
-        <location filename="../StackingEngine.cpp" line="2651"/>
+        <location filename="../StackingEngine.cpp" line="2867"/>
         <source>Unknown exception caught</source>
         <translation>Byla zachycena neznámá výjimka</translation>
     </message>
@@ -875,245 +875,245 @@ V nastavení zpracování programu DeepSkyStacker je stáhněte, nebo astrometri
         <translation></translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2943"/>
+        <location filename="../StackingEngine.cpp" line="3160"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>Způsob sloučení: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2947"/>
+        <location filename="../StackingEngine.cpp" line="3164"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Normální</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2950"/>
+        <location filename="../StackingEngine.cpp" line="3167"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mozaika</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2953"/>
+        <location filename="../StackingEngine.cpp" line="3170"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Křížení</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2956"/>
+        <location filename="../StackingEngine.cpp" line="3173"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Volitelný obdelník</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2964"/>
+        <location filename="../StackingEngine.cpp" line="3181"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Způsob zarovnání: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2970"/>
+        <location filename="../StackingEngine.cpp" line="3187"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Automatický</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2973"/>
+        <location filename="../StackingEngine.cpp" line="3190"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Bilineární</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2976"/>
+        <location filename="../StackingEngine.cpp" line="3193"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>Bisquared</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2979"/>
+        <location filename="../StackingEngine.cpp" line="3196"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>Bikubický</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2982"/>
+        <location filename="../StackingEngine.cpp" line="3199"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Nezarovnáno</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2992"/>
+        <location filename="../StackingEngine.cpp" line="3209"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Roztřeseni x%1 povoleno</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3002"/>
+        <location filename="../StackingEngine.cpp" line="3219"/>
         <source>Comet processing: </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Zpracování komety : </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3006"/>
+        <location filename="../StackingEngine.cpp" line="3223"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Zarovnat na hvězdy (žádné speciální zpracovaní)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3009"/>
+        <location filename="../StackingEngine.cpp" line="3226"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Zarovnat kometu</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3012"/>
+        <location filename="../StackingEngine.cpp" line="3229"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Zarovnat na hvězdy a kometu</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3025"/>
+        <location filename="../StackingEngine.cpp" line="3242"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Úprava vzhledu přepálených bodů (Filtr = %1 bodů, hranice detekce = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3030"/>
+        <location filename="../StackingEngine.cpp" line="3247"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>Úprava vzhledu mrtvých bodů (Filtr = %1 bodů, hranice detekce = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3053"/>
+        <location filename="../StackingEngine.cpp" line="3270"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3054"/>
+        <location filename="../StackingEngine.cpp" line="3271"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Citlivost</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3055"/>
+        <location filename="../StackingEngine.cpp" line="3272"/>
         <source>RGB Channels Background Calibration: %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>RGB kanály kalibrace pozadí: %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3056"/>
+        <location filename="../StackingEngine.cpp" line="3273"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Kalibrace pozadí kanálů: %1
  {1?}</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3077"/>
+        <location filename="../StackingEngine.cpp" line="3294"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>Krok slučování %1&lt;br&gt;  -&gt;%2 snímků (%3: %4) - celková expozice: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3091"/>
-        <location filename="../StackingEngine.cpp" line="3118"/>
-        <location filename="../StackingEngine.cpp" line="3153"/>
-        <location filename="../StackingEngine.cpp" line="3196"/>
-        <location filename="../StackingEngine.cpp" line="3226"/>
-        <location filename="../StackingEngine.cpp" line="3264"/>
+        <location filename="../StackingEngine.cpp" line="3308"/>
+        <location filename="../StackingEngine.cpp" line="3335"/>
+        <location filename="../StackingEngine.cpp" line="3370"/>
+        <location filename="../StackingEngine.cpp" line="3413"/>
+        <location filename="../StackingEngine.cpp" line="3443"/>
+        <location filename="../StackingEngine.cpp" line="3481"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Metoda: </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3096"/>
+        <location filename="../StackingEngine.cpp" line="3313"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>Varování: Zvolená volba Bayerova roztřesení při nastavení RAW DDP může často vést k nezvyklým výsledkům proti jiné průměrující metodě.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3109"/>
+        <location filename="../StackingEngine.cpp" line="3326"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; Zkreslení: %1 snímků (%2: %3) expozice: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3137"/>
+        <location filename="../StackingEngine.cpp" line="3354"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Bez vyrovnání zkreslení</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3145"/>
+        <location filename="../StackingEngine.cpp" line="3362"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Temné pozadí: %1 snímků (%2 : %3) expozice: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3126"/>
-        <location filename="../StackingEngine.cpp" line="3162"/>
+        <location filename="../StackingEngine.cpp" line="3343"/>
+        <location filename="../StackingEngine.cpp" line="3379"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Varování: Hodnota ISO neodpovídá aktivním snímkům</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3131"/>
-        <location filename="../StackingEngine.cpp" line="3167"/>
+        <location filename="../StackingEngine.cpp" line="3348"/>
+        <location filename="../StackingEngine.cpp" line="3384"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Varování: Citlivost neodpovídá citlivosti aktivního snímku</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3170"/>
+        <location filename="../StackingEngine.cpp" line="3387"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>Varování: Expoziční čas neodpovídá aktivním snímkům</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3187"/>
+        <location filename="../StackingEngine.cpp" line="3404"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
         <translation>-&gt; Zkreslení pro vyrovnání jasu: %1 snímků (%2: %3) expozice: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3204"/>
-        <location filename="../StackingEngine.cpp" line="3236"/>
+        <location filename="../StackingEngine.cpp" line="3421"/>
+        <location filename="../StackingEngine.cpp" line="3453"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Varování: Hodnota ISO neodpovídá snímkům vyrovnání jasu</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3209"/>
-        <location filename="../StackingEngine.cpp" line="3241"/>
+        <location filename="../StackingEngine.cpp" line="3426"/>
+        <location filename="../StackingEngine.cpp" line="3458"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Varování: Citlivost vyrovnání temného pozadí neodpovídá citlivosti vyrovnání jasu</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3244"/>
+        <location filename="../StackingEngine.cpp" line="3461"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Precaució: el temps d&apos;exposició no coincideix amb el dels flat frames</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3175"/>
+        <location filename="../StackingEngine.cpp" line="3392"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Bez temného pozadí</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3218"/>
+        <location filename="../StackingEngine.cpp" line="3435"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Vyrovnání temného pozadí: %1 snímků (%2 : %3) expozice: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3256"/>
+        <location filename="../StackingEngine.cpp" line="3473"/>
         <source>-&gt; Flat: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Vyrovnání jasu: %1 snímků (%2: %3) expozice: %4</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3275"/>
+        <location filename="../StackingEngine.cpp" line="3492"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Bez vyrovnání jasu</translation>
@@ -1183,101 +1183,101 @@ V nastavení zpracování programu DeepSkyStacker je stáhněte, nebo astrometri
 <context>
     <name>StackingEngine</name>
     <message>
-        <location filename="../StackingEngine.cpp" line="674"/>
+        <location filename="../StackingEngine.cpp" line="675"/>
         <source>The standard deviations of the marked comet positions are unusually large (x: %L1 pixels, y: %L2 pixels).
 They should be smaller than %L3 pixels, so please check the defined comet centres.</source>
         <translation>Směrodatné odchylky označených pozic komet jsou neobvykle velké (x: %L1 pixelů, y: %L2 pixelů).
 Měly by být menší než %L3 pixelů, proto prosím zkontrolujte definované středy komet.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="729"/>
-        <location filename="../StackingEngine.cpp" line="1006"/>
+        <location filename="../StackingEngine.cpp" line="730"/>
+        <location filename="../StackingEngine.cpp" line="1007"/>
         <source>Computing offsets</source>
         <comment>IDS_COMPUTINGOFFSETS</comment>
         <translation>Výpočet zkreslení</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="947"/>
+        <location filename="../StackingEngine.cpp" line="948"/>
         <source>Aligning the frames that don&apos;t overlap the reference frame</source>
         <translation>Zarovnávání snímků, které se nepřekrývají s referenčním snímkem</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1090"/>
+        <location filename="../StackingEngine.cpp" line="1091"/>
         <source>%1 of %2 light frames were not stacked, as they could not be registered or aligned:
 %3</source>
         <translation>Počet nesloučených aktivních snímků: %1 z %2. Nepodařilo se je zaregistrovat nebo zarovnat:
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1353"/>
+        <location filename="../StackingEngine.cpp" line="1354"/>
         <source>Computing Final Picture (%1)</source>
         <comment>IDS_COMPUTINGMEDIANLIGHT</comment>
         <translation>Zpracování výsledného obrazu (%1)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1532"/>
+        <location filename="../StackingEngine.cpp" line="1589"/>
         <source>Stacking - Adjust Bayer - Compute adjustment</source>
         <comment>IDS_STACKING_COMPUTINGADJUSTMENT</comment>
         <translation>Slučování - úprava Bayer - výpočet úpravy</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1540"/>
+        <location filename="../StackingEngine.cpp" line="1597"/>
         <source>Compute adjustment %1 of %2</source>
         <comment>IDS_COMPUTINGADJUSTMENT</comment>
         <translation>Výpočet úprav %1 z %2</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1556"/>
+        <location filename="../StackingEngine.cpp" line="1613"/>
         <source>Stacking - Adjust Bayer - Apply adjustment</source>
         <comment>IDS_STACKING_APPLYINGADJUSTMENT</comment>
         <translation>Slučování - úprava Bayer - použití úpravy</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1558"/>
+        <location filename="../StackingEngine.cpp" line="1615"/>
         <source>Compute maximum adjustment</source>
         <comment>IDS_STACKING_COMPUTEMAXADJUSTMENT</comment>
         <translation>Výpočet maxima úprav</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1591"/>
+        <location filename="../StackingEngine.cpp" line="1648"/>
         <source>Applying adjustment</source>
         <comment>IDS_STACKING_APPLYADJUSTMENT</comment>
         <translation>Použití úprav</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1660"/>
+        <location filename="../StackingEngine.cpp" line="1717"/>
         <source>Saving Registered and Calibrated image in %1</source>
         <comment>IDS_SAVINGINTERMEDIATE</comment>
         <translation>Ukládání zarovnaného a kalibrovaného obrazu do %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1707"/>
-        <location filename="../StackingEngine.cpp" line="1815"/>
-        <location filename="../StackingEngine.cpp" line="1853"/>
+        <location filename="../StackingEngine.cpp" line="1764"/>
+        <location filename="../StackingEngine.cpp" line="1872"/>
+        <location filename="../StackingEngine.cpp" line="1910"/>
         <source>Saving Calibrated image in %1</source>
         <comment>IDS_SAVINGCALIBRATED</comment>
         <translation>Ukládání kalibrovaného obrazu do %1</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="1992"/>
+        <location filename="../StackingEngine.cpp" line="2049"/>
         <source>Interpolating with Adaptive Homogeneity Directed (AHD)</source>
         <comment>IDS_AHDDEMOSAICING</comment>
         <translation>Interpolace a přizpůsobení směrové homogenity (AHD)</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2042"/>
+        <location filename="../StackingEngine.cpp" line="2111"/>
         <source>Computing Entropy</source>
         <comment>IDS_COMPUTINGENTROPY</comment>
         <translation>Výpočet entropie</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2000"/>
+        <location filename="../StackingEngine.cpp" line="2057"/>
         <source>Computing Background Calibration parameters</source>
         <comment>IDS_COMPUTINGBACKGROUNDCALIBRATION</comment>
         <translation>Výpočet kalibračních parametrů pozadí</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2248"/>
+        <location filename="../StackingEngine.cpp" line="2332"/>
         <source>The process needs temporarily %1 of free space on the %2 drive.
 Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
@@ -1285,8 +1285,8 @@ Only %3 are available on this drive.</source>
 Na tomto disku je dostupných jen %3.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2249"/>
-        <location filename="../StackingEngine.cpp" line="2691"/>
+        <location filename="../StackingEngine.cpp" line="2333"/>
+        <location filename="../StackingEngine.cpp" line="2908"/>
         <source>
 Do you really want to continue?</source>
         <comment>IDS_WANTTOCONTINUE</comment>
@@ -1294,13 +1294,18 @@ Do you really want to continue?</source>
 Opravdu chcete pokračovat?</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2477"/>
+        <location filename="../StackingEngine.cpp" line="2451"/>
+        <source>Matching the sky background of the frames</source>
+        <translation>Sjednocování pozadí oblohy snímků</translation>
+    </message>
+    <message>
+        <location filename="../StackingEngine.cpp" line="2736"/>
         <source>Stacking %1 of %2 - Offset [%3,%4] - Angle : %5° </source>
         <comment>IDS_STACKING_PICTURE</comment>
         <translation>Slučování %1 z %2 - posun [%3,%4] - úhel : %5°.</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2484"/>
+        <location filename="../StackingEngine.cpp" line="2743"/>
         <source>Stacking %1 bit/ch %2 light frame
 %3</source>
         <comment>IDS_STACKRGBLIGHT</comment>
@@ -1308,7 +1313,7 @@ Opravdu chcete pokračovat?</translation>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2486"/>
+        <location filename="../StackingEngine.cpp" line="2745"/>
         <source>Stacking %1 bits gray %2 light frame
 %3</source>
         <comment>IDS_STACKGRAYLIGHT</comment>
@@ -1316,7 +1321,7 @@ Opravdu chcete pokračovat?</translation>
 %3</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2690"/>
+        <location filename="../StackingEngine.cpp" line="2907"/>
         <source>Only one frame (out of %1) will be stacked.
 
 You should check/change the star detection threshold to detect more stars
@@ -1330,19 +1335,20 @@ pomohlo to programu DeepSkyStacke najít přechod mezi referenčním snímkem a 
 </translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="2701"/>
+        <location filename="../StackingEngine.cpp" line="2577"/>
+        <location filename="../StackingEngine.cpp" line="2918"/>
         <source>Stacking</source>
         <comment>IDS_STACKING</comment>
         <translation>Slučování</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3047"/>
+        <location filename="../StackingEngine.cpp" line="3264"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../StackingEngine.cpp" line="3048"/>
+        <location filename="../StackingEngine.cpp" line="3265"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Ne</translation>

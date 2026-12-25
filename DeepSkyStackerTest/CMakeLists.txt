@@ -30,6 +30,7 @@ set(Source_Files
     "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
     "MosaicAlignTest.cpp"
+    "MosaicSkyTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"

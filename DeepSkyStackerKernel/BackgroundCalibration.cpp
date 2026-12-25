@@ -88,7 +88,7 @@ BcRT OffsetModel::calibrate(const double r, const double g, const double b) cons
 		return std::abs(std::min(x + params.offset, params.maxValue));
 	};
 
-	return std::make_tuple(Calibrate(redParams, r), Calibrate(greenParams, g), Calibrate(blueParams, b));
+	return std::make_tuple(Calibrate(redParams, redParams.addSkyOffset(r)), Calibrate(greenParams, greenParams.addSkyOffset(g)), Calibrate(blueParams, blueParams.addSkyOffset(b)));
 }
 
 void LinearParams::initialize(const double x0, const double x1, const double x2, const double y0, const double y1, const double y2)
@@ -107,7 +107,7 @@ BcRT LinearModel::calibrate(const double r, const double g, const double b) cons
 		return (x < params.median) ? (params.a0 * x + params.b0) : (params.a1 * x + params.b1);
 	};
 
-	return std::make_tuple(Calibrate(redParams, r), Calibrate(greenParams, g), Calibrate(blueParams, b));
+	return std::make_tuple(Calibrate(redParams, redParams.addSkyOffset(r)), Calibrate(greenParams, greenParams.addSkyOffset(g)), Calibrate(blueParams, blueParams.addSkyOffset(b)));
 }
 
 void RationalParams::initialize(const double x0, const double x1, const double x2, const double y0, const double y1, const double y2)
@@ -133,7 +133,7 @@ BcRT RationalModel::calibrate(const double r, const double g, const double b) co
 			: std::clamp((x + params.a), params.minValue, params.maxValue);
 	};
 
-	return std::make_tuple(Calibrate(redParams, r), Calibrate(greenParams, g), Calibrate(blueParams, b));
+	return std::make_tuple(Calibrate(redParams, redParams.addSkyOffset(r)), Calibrate(greenParams, greenParams.addSkyOffset(g)), Calibrate(blueParams, blueParams.addSkyOffset(b)));
 }
 
 template <IsCalibrator... Cals>
@@ -272,6 +272,7 @@ double BackgroundCalibratorVariant<Cals...>::calculateModelParameters(CMemoryBit
 			mode == Mode::RGB ? (rgbMethod == RgbMethod::Minimum ? "Min" : (rgbMethod == RgbMethod::Median ? "Median" : "Max")) : "-"
 		);
 
+		referenceMedian = { redMedian, greenMedian, blueMedian };
 		calculateReferenceParameters(redMedian, redMaximum, greenMedian, greenMaximum, blueMedian, blueMaximum);
 	}
 
@@ -280,11 +281,31 @@ double BackgroundCalibratorVariant<Cals...>::calculateModelParameters(CMemoryBit
 			c.redParams.initialize(0, redMedian, redMaximum, 0, this->referenceBackground.red, redMaximum);
 			c.greenParams.initialize(0, greenMedian, greenMaximum, 0, this->referenceBackground.green, greenMaximum);
 			c.blueParams.initialize(0, blueMedian, blueMaximum, 0, this->referenceBackground.blue, blueMaximum);
+			c.redParams.skyOffset = c.greenParams.skyOffset = c.blueParams.skyOffset = 0;
 		},
 		calibrator
 	);
 
 	return redMedian;
+}
+
+template <IsCalibrator... Cals>
+void BackgroundCalibratorVariant<Cals...>::setSkyOffsets(const double red, const double green, const double blue)
+{
+	// The curve must be exactly the same for all frames, or it would make the sky backgrounds different again. So its upper end
+	// can't be the maximum of the frame.
+	constexpr double Max = static_cast<double>(HistogramSize - 1);
+	std::visit([this, red, green, blue](auto& c)
+		{
+			c.redParams.initialize(0, referenceMedian.red, Max, 0, referenceBackground.red, Max);
+			c.greenParams.initialize(0, referenceMedian.green, Max, 0, referenceBackground.green, Max);
+			c.blueParams.initialize(0, referenceMedian.blue, Max, 0, referenceBackground.blue, Max);
+			c.redParams.skyOffset = red;
+			c.greenParams.skyOffset = green;
+			c.blueParams.skyOffset = blue;
+		},
+		calibrator
+	);
 }
 
 BackgroundCalibrator makeBackgroundCalibrator(

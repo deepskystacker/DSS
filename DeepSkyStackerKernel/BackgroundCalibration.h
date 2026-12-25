@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <ranges>
 #include <vector>
 #include <memory>
@@ -35,7 +36,20 @@ struct ReferenceBackground
 	double blue{ 0 };
 };
 
-struct NoneParams
+// An offset that is added to the pixel values before anything else is done. It is only used for mosaics, see MosaicSky.h.
+struct SkyParams
+{
+	double skyOffset{ 0 };
+
+	// Zeros mean "no data" and must stay zero.
+	template <class F>
+	F addSkyOffset(const F x) const
+	{
+		return x > F{ 0 } ? std::max(x + static_cast<F>(skyOffset), F{ 0 }) : x;
+	}
+};
+
+struct NoneParams : SkyParams
 {
 	inline void initialize(const double, const double, const double, const double, const double, const double) {}
 };
@@ -52,7 +66,7 @@ struct NoneModel
 	}
 };
 
-struct OffsetParams
+struct OffsetParams : SkyParams
 {
 	double offset{ 0 }; // Must be added to the (red/green/blue) pixel values.
 	double minValue{ 0 };
@@ -71,7 +85,7 @@ struct OffsetModel
 	BcRT calibrate(const double r, const double g, const double b) const;
 };
 
-struct LinearParams
+struct LinearParams : SkyParams
 {
 	double median{ 0 };
 	double a0{ 0 };
@@ -92,7 +106,7 @@ struct LinearModel
 	BcRT calibrate(const double r, const double g, const double b) const;
 };
 
-struct RationalParams
+struct RationalParams : SkyParams
 {
 	double a{ 0 };
 	double b{ 0 };
@@ -134,6 +148,7 @@ private:
 	TVariant calibrator{};
 
 	ReferenceBackground referenceBackground{};
+	ReferenceBackground referenceMedian{}; // Of the reference frame before the calibration.
 	const double multiplier{ 1.0 };
 	const Mode mode{ Mode::PerChannel };
 	const RgbMethod rgbMethod{ RgbMethod::Median };
@@ -166,6 +181,11 @@ public:
 	TVariant const& getCalibratorVariant() const;
 
 	double calculateModelParameters(CMemoryBitmap const& bitmap, const bool calcReference, const char8_t* pFileName);
+
+	// For mosaics, instead of calculateModelParameters(): the offsets make the sky background of the frame the same as that of the
+	// reference frame. After that, all frames get the calibration of the reference frame.
+	// calculateModelParameters() must have been called for the reference frame before.
+	void setSkyOffsets(const double red, const double green, const double blue);
 
 private:
 	std::tuple<std::vector<int>, std::vector<int>, std::vector<int>> calcHistogram(CMemoryBitmap const& bitmap);

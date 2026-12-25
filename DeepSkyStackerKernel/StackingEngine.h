@@ -149,6 +149,8 @@ private:
 	double m_fStarTrailsAngle;
 	std::vector<DSS::BayerDrizzleFrame> bayerDrizzleFrames;
 	std::shared_ptr<BackgroundCalibrator> backgroundCalib{};
+	// For mosaics with background calibration, see matchMosaicSky(). Same indexes as bitmapsToStack, otherwise empty.
+	std::vector<std::optional<std::array<double, 3>>> mosaicSkyOffsets;
 	std::shared_ptr<CMultiBitmap> m_pMasterLight;
 	CTaskInfo* pTaskInfo;
 	double m_fKeptPercentage;
@@ -220,6 +222,7 @@ private:
 	// mosaic: also align the frames that only overlap other frames, not the reference frame
 	void	ComputeOffsets(bool mosaic);
 	bool	alignRemainingMosaicFrames(int nrBitmaps);
+	bool	matchMosaicSky(CAllStackingTasks& tasks);
 	bool	isLightFrameStackable(const fs::path& file) const;
 	void	RemoveNonStackableLightFrames(CAllStackingTasks & tasks);
 	void	GetResultISOSpeed();
@@ -236,7 +239,7 @@ private:
 	std::shared_ptr<CMultiBitmap> CreateMasterLightMultiBitmap(const CMemoryBitmap* pInBitmap, const bool bColor);
 	bool StackAll(CAllStackingTasks & tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 	template <class FutureType>
-	std::pair<bool, FutureType> StackLightFrame(std::shared_ptr<CMemoryBitmap> pBitmap, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite);
+	std::pair<bool, FutureType> StackLightFrame(std::shared_ptr<CMemoryBitmap> pBitmap, size_t bitmapIndex, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite);
 	bool	AdjustEntropyCoverage();
 	bool	AdjustBayerDrizzleCoverage();
 	bool	SaveCalibratedAndRegisteredLightFrame(CMemoryBitmap * pBitmap) const;

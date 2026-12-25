@@ -158,6 +158,7 @@
     <ClCompile Include="DssRectTest.cpp" />
     <ClCompile Include="MatchingStarsTest.cpp" />
     <ClCompile Include="MosaicAlignTest.cpp" />
+    <ClCompile Include="MosaicSkyTest.cpp" />
     <ClCompile Include="OpenMpTest.cpp" />
     <ClCompile Include="PixelIteratorTest.cpp" />
     <ClCompile Include="ProgressTest.cpp" />

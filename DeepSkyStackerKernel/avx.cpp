@@ -440,6 +440,14 @@ inline float readColorValue(const std::uint16_t c) { return static_cast<float>(c
 inline float readColorValue(const std::uint32_t c) { return static_cast<float>(c >> 16); }
 inline float readColorValue(const float c) { return c; }
 
+// The same as SkyParams::addSkyOffset()
+inline __m256 addSkyOffset(const __m256 x, const SkyParams& params)
+{
+	const __m256 zero = _mm256_setzero_ps();
+	const __m256 sum = _mm256_max_ps(_mm256_add_ps(x, _mm256_set1_ps(static_cast<float>(params.skyOffset))), zero);
+	return _mm256_blendv_ps(x, sum, _mm256_cmp_ps(x, zero, _CMP_GT_OQ));
+}
+
 template <class T>
 int Avx256Stacking::backgroundCalibration(BackgroundCalibrator const& backgroundCalibration)
 {
@@ -499,13 +507,13 @@ int Avx256Stacking::backgroundCalibration(BackgroundCalibrator const& background
 						for (int counter = 0; counter < nrVectors; ++counter, pColor += 16, pResult += 16)
 						{
 							const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
-							_mm256_store_ps(pResult, Interpolate(lo8));
-							_mm256_store_ps(pResult + 8, Interpolate(hi8));
+							_mm256_store_ps(pResult, Interpolate(addSkyOffset(lo8, params)));
+							_mm256_store_ps(pResult + 8, Interpolate(addSkyOffset(hi8, params)));
 						}
 						// Remaining pixels of line
 						for (int n = nrVectors * 16; n < stackData.colEnd; ++n, ++pColor, ++pResult)
 						{
-							const float fcolor = readColorValue(*pColor);
+							const float fcolor = params.addSkyOffset(readColorValue(*pColor));
 							*pResult = std::clamp(fcolor + static_cast<float>(params.offset), static_cast<float>(params.minValue), static_cast<float>(params.maxValue));
 						}
 					}
@@ -540,13 +548,13 @@ int Avx256Stacking::backgroundCalibration(BackgroundCalibrator const& background
 						for (int counter = 0; counter < nrVectors; ++counter, pColor += 16, pResult += 16)
 						{
 							const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
-							_mm256_store_ps(pResult, Interpolate(lo8));
-							_mm256_store_ps(pResult + 8, Interpolate(hi8));
+							_mm256_store_ps(pResult, Interpolate(addSkyOffset(lo8, params)));
+							_mm256_store_ps(pResult + 8, Interpolate(addSkyOffset(hi8, params)));
 						}
 						// Remaining pixels of line
 						for (int n = nrVectors * 16; n < stackData.colEnd; ++n, ++pColor, ++pResult)
 						{
-							const float fcolor = readColorValue(*pColor);
+							const float fcolor = params.addSkyOffset(readColorValue(*pColor));
 							*pResult = fcolor < static_cast<float>(params.median)
 								? (fcolor * static_cast<float>(params.a0) + static_cast<float>(params.b0))
 								: (fcolor * static_cast<float>(params.a1) + static_cast<float>(params.b1));
@@ -585,13 +593,13 @@ int Avx256Stacking::backgroundCalibration(BackgroundCalibrator const& background
 						for (int counter = 0; counter < nrVectors; ++counter, pColor += 16, pResult += 16)
 						{
 							const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
-							_mm256_store_ps(pResult, Interpolate(lo8));
-							_mm256_store_ps(pResult + 8, Interpolate(hi8));
+							_mm256_store_ps(pResult, Interpolate(addSkyOffset(lo8, params)));
+							_mm256_store_ps(pResult + 8, Interpolate(addSkyOffset(hi8, params)));
 						}
 						// Remaining pixels of line
 						for (int n = nrVectors * 16; n < stackData.colEnd; ++n, ++pColor, ++pResult)
 						{
-							const float fcolor = readColorValue(*pColor);
+							const float fcolor = params.addSkyOffset(readColorValue(*pColor));
 							const float denom = static_cast<float>(params.b) * fcolor + static_cast<float>(params.c);
 							const float xplusa = fcolor + static_cast<float>(params.a);
 							*pResult = std::clamp(denom == 0.0f ? xplusa : (xplusa / denom), static_cast<float>(params.minValue), static_cast<float>(params.maxValue));

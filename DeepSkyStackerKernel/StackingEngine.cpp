@@ -5,6 +5,7 @@
 #include "MasterFrames.h"
 #include "MatchingStars.h"
 #include "MosaicAlign.h"
+#include "MosaicSky.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -2018,7 +2019,7 @@ std::shared_ptr<CMultiBitmap> CStackingEngine::CreateMasterLightMultiBitmap(cons
 
 template <class FutureType>
 std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
-	std::shared_ptr<CMemoryBitmap> pInBitmap, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite
+	std::shared_ptr<CMemoryBitmap> pInBitmap, const size_t bitmapIndex, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite
 )
 {
 	ZFUNCTRACE_RUNTIME();
@@ -2055,12 +2056,24 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 		ProgressStart2([] { return QCoreApplication::translate("StackingEngine", "Computing Background Calibration parameters", "IDS_COMPUTINGBACKGROUNDCALIBRATION"); }, 1);
 
-		if (isFirstLightframe)
+		// In a mosaic the sky backgrounds have been matched already, and backgroundCalib has been set
+		// up with the reference frame.
+		const bool isSkyMatched = bitmapIndex < mosaicSkyOffsets.size();
+		if (isFirstLightframe && !isSkyMatched)
 		{
 			this->backgroundCalib = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
 				CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), 1.0));
 		}
-		backgroundCalib->calculateModelParameters(*pBitmap, isFirstLightframe, isFirstLightframe ? currentLightFrame.generic_u8string().c_str() : nullptr);
+		if (isSkyMatched && mosaicSkyOffsets[bitmapIndex].has_value())
+		{
+			const auto& offset = *mosaicSkyOffsets[bitmapIndex];
+			backgroundCalib->setSkyOffsets(offset[0], offset[1], offset[2]);
+		}
+		else
+		{
+			const bool isReference = isFirstLightframe && !isSkyMatched;
+			backgroundCalib->calculateModelParameters(*pBitmap, isReference, isReference ? currentLightFrame.generic_u8string().c_str() : nullptr);
+		}
 
 		CStackTask StackTask{ pBitmap, *backgroundCalib, subBar(m_pProgress) };
 
@@ -2369,6 +2382,173 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 	return bContinue;
 }
 
+namespace {
+	// Applies the brightness and the red and blue scales of the RAW/FITS settings
+	void applyImageAdjustment(CMemoryBitmap* const rawPtr)
+	{
+		ZTRACE_RUNTIME("Apply image adjustment");
+		Workspace workspace{};
+
+		auto greenFactor = workspace.value("RawDDP/Brightness", 1.0).toDouble();
+		auto redFactor = greenFactor * workspace.value("RawDDP/RedScale", 1.0).toDouble();
+		auto blueFactor = greenFactor * workspace.value("RawDDP/BlueScale", 1.0).toDouble();
+		ZTRACE_RUNTIME("Image adjustment factors: R=%f, G=%f, B=%f", redFactor, greenFactor, blueFactor);
+
+		if (1.0 != redFactor || 1.0 != greenFactor || 1.0 != blueFactor)
+		{
+			CGrayBitmap* pGrayBitmap = dynamic_cast<CGrayBitmap*>(rawPtr);
+			C8BitGrayBitmap* p8BitGrayBitmap = dynamic_cast<C8BitGrayBitmap*>(rawPtr);
+			C16BitGrayBitmap* p16BitGrayBitmap = dynamic_cast<C16BitGrayBitmap*>(rawPtr);
+			C32BitGrayBitmap* p32BitGrayBitmap = dynamic_cast<C32BitGrayBitmap*>(rawPtr);
+			C32BitFloatGrayBitmap* p32BitFloatGrayBitmap = dynamic_cast<C32BitFloatGrayBitmap*>(rawPtr);
+
+			C24BitColorBitmap* p24BitColorBitmap = dynamic_cast<C24BitColorBitmap*>(rawPtr);
+			C48BitColorBitmap* p48BitColorBitmap = dynamic_cast<C48BitColorBitmap*>(rawPtr);
+			C96BitColorBitmap* p96BitColorBitmap = dynamic_cast<C96BitColorBitmap*>(rawPtr);
+			C96BitFloatColorBitmap* p96BitFloatColorBitmap = dynamic_cast<C96BitFloatColorBitmap*>(rawPtr);
+
+			if (nullptr != pGrayBitmap)
+				pGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p8BitGrayBitmap)
+				p8BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p16BitGrayBitmap)
+				p16BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p32BitGrayBitmap)
+				p32BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p32BitFloatGrayBitmap)
+				p32BitFloatGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p24BitColorBitmap)
+				p24BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p48BitColorBitmap)
+				p48BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p96BitColorBitmap)
+				p96BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p96BitFloatColorBitmap)
+				p96BitFloatColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+		}
+	}
+}
+
+//
+// Works out by how much the sky background of the frames of a mosaic differs, using the areas
+// where they overlap, see MosaicSky.h.  The offsets are applied by the background calibration.
+//
+// As the offset of a frame depends on all the others, the frames need to be read and calibrated
+// here once before the stacking starts.  Does nothing if there is no background calibration.
+//
+// Returns false if it was cancelled.
+//
+bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	mosaicSkyOffsets.clear();
+	// Channel combination scales the frames to the reference frame, and stacks each filter by itself
+	if (tasks.getStackingMode() != SM_MOSAIC || m_bChannelMode || m_lNrStackable < 2 || bitmapsToStack[0].m_bDisabled
+		|| CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
+		return true;
+
+	const QString strText(QCoreApplication::translate("StackingEngine", "Matching the sky background of the frames"));
+	if (m_pProgress != nullptr)
+		m_pProgress->beginMain(strText, m_lNrStackable, true);
+
+	auto calibrator = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
+		CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), 1.0));
+
+	const auto readFrame = [this](const int index) -> std::shared_ptr<CMemoryBitmap>
+	{
+		std::shared_ptr<CMemoryBitmap> bitmap;
+		if (!::LoadFrame(bitmapsToStack[index].filePath, PICTURETYPE_LIGHTFRAME, nullptr, bitmap))
+			bitmap.reset();
+		return bitmap;
+	};
+
+	std::vector<DSS::SkyMap> skyMaps(bitmapsToStack.size());
+	int cellSize = 0;
+	int nrMeasured = 0;
+
+	// The frames whose masters are the same are measured together. Those of the reference frame need to be
+	// the first ones, as its size determines the size of the cells.
+	const int referenceStack = tasks.FindStackID(bitmapsToStack[0].filePath);
+	std::vector<const CStackingInfo*> stacks;
+	for (const CStackingInfo& stack : tasks.m_vStacks)
+	{
+		if (stack.m_pLightTask == nullptr || stack.m_pLightTask->m_vBitmaps.empty())
+			continue;
+		if (stack.m_pLightTask->m_dwTaskID == static_cast<uint>(referenceStack))
+			stacks.insert(stacks.begin(), &stack);
+		else
+			stacks.push_back(&stack);
+	}
+
+	for (const CStackingInfo* const stack : stacks)
+	{
+		std::vector<int> indexes;
+		for (const CFrameInfo& frame : stack->m_pLightTask->m_vBitmaps)
+		{
+			const int index = findBitmapIndex(frame.filePath);
+			if (index >= 0 && !bitmapsToStack[index].m_bDisabled && skyMaps[index].empty())
+				indexes.push_back(index);
+		}
+		if (indexes.empty())
+			continue;
+		std::ranges::sort(indexes);	// So the reference frame is the first one
+
+		CMasterFrames masterFrames;
+		masterFrames.LoadMasters(*stack, subBar(m_pProgress));
+
+		// Read the next frame while the current one is processed
+		auto nextFrame = std::async(std::launch::async, readFrame, indexes[0]);
+		for (size_t i = 0; i < indexes.size(); ++i)
+		{
+			const std::shared_ptr<CMemoryBitmap> bitmap = nextFrame.get();
+			if (i + 1 < indexes.size())
+				nextFrame = std::async(std::launch::async, readFrame, indexes[i + 1]);
+
+			if (m_pProgress != nullptr)
+			{
+				m_pProgress->setMainProgress(++nrMeasured, strText);
+				if (m_pProgress->isCanceled())
+					return false;
+			}
+
+			const int index = indexes[i];
+			const CLightFrameInfo& lightFrame = bitmapsToStack[index];
+			if (bitmap != nullptr)
+			{
+				masterFrames.ApplyAllMasters(bitmap, std::addressof(lightFrame.m_vStars), subBar(m_pProgress));
+				applyImageAdjustment(bitmap.get());
+			}
+			if (index == 0)
+			{
+				if (bitmap == nullptr)
+					return true;	// Nothing to compare with
+				cellSize = DSS::skyCellSize(bitmap->Width(), bitmap->Height());
+				calibrator->calculateModelParameters(*bitmap, true, lightFrame.filePath.generic_u8string().c_str());
+			}
+			if (cellSize == 0)
+				return true;	// The reference frame isn't among the frames to be stacked
+			if (bitmap != nullptr)
+				skyMaps[index] = DSS::measureSky(*bitmap, CPixelTransform{ lightFrame.m_BilinearParameters }, cellSize);
+		}
+	}
+
+	mosaicSkyOffsets = DSS::matchSky(skyMaps);
+	backgroundCalib = std::move(calibrator);
+
+	for (size_t i = 0; i < mosaicSkyOffsets.size(); ++i)
+	{
+		if (bitmapsToStack[i].m_bDisabled)
+			continue;
+		const std::string file = bitmapsToStack[i].filePath.filename().string();
+		if (const auto& offset = mosaicSkyOffsets[i])
+			ZTRACE_RUNTIME("Sky offsets of %s: red = %.2f, green = %.2f, blue = %.2f", file.c_str(), (*offset)[0], (*offset)[1], (*offset)[2]);
+		else
+			ZTRACE_RUNTIME("%s doesn't overlap the other frames enough to match its sky background, using its median", file.c_str());
+	}
+	return true;
+}
+
 bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -2388,6 +2568,14 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 			m_rcResult = m_rcFixed;
 		else
 			bContinue = computeResultRectangle(tasks);
+
+		// With comet + stars this function is called twice, but the offsets stay the same
+		if (bContinue && mosaicSkyOffsets.empty())
+		{
+			bContinue = matchMosaicSky(tasks);
+			if (bContinue && !mosaicSkyOffsets.empty() && m_pProgress != nullptr)
+				m_pProgress->beginMain(QCoreApplication::translate("StackingEngine", "Stacking", "IDS_STACKING"), m_lNrCurrentStackable + 1, true);
+		}
 
 		if (bContinue)
 		{
@@ -2560,51 +2748,8 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						// First apply transformations
 						MasterFrames.ApplyAllMasters(pBitmap, std::addressof(lightframeInfo.m_vStars), subBar(m_pProgress));
 
-						//
-						// Apply image scaling here.
-						// 
-						ZTRACE_RUNTIME("Apply image adjustment");
-						Workspace workspace{};
+						applyImageAdjustment(pBitmap.get());
 
-						auto greenFactor = workspace.value("RawDDP/Brightness", 1.0).toDouble();
-						auto redFactor = greenFactor * workspace.value("RawDDP/RedScale", 1.0).toDouble();
-						auto blueFactor = greenFactor * workspace.value("RawDDP/BlueScale", 1.0).toDouble();
-						ZTRACE_RUNTIME("Image adjustment factors: R=%f, G=%f, B=%f", redFactor, greenFactor, blueFactor);
-
-						if (1.0 != redFactor || 1.0 != greenFactor || 1.0 != blueFactor)
-						{
-							CMemoryBitmap* rawPtr = pBitmap.get();
-							CGrayBitmap* pGrayBitmap = dynamic_cast<CGrayBitmap*>(rawPtr);
-							C8BitGrayBitmap* p8BitGrayBitmap = dynamic_cast<C8BitGrayBitmap*>(rawPtr);
-							C16BitGrayBitmap* p16BitGrayBitmap = dynamic_cast<C16BitGrayBitmap*>(rawPtr);
-							C32BitGrayBitmap* p32BitGrayBitmap = dynamic_cast<C32BitGrayBitmap*>(rawPtr);
-							C32BitFloatGrayBitmap* p32BitFloatGrayBitmap = dynamic_cast<C32BitFloatGrayBitmap*>(rawPtr);
-
-							C24BitColorBitmap* p24BitColorBitmap = dynamic_cast<C24BitColorBitmap*>(rawPtr);
-							C48BitColorBitmap* p48BitColorBitmap = dynamic_cast<C48BitColorBitmap*>(rawPtr);
-							C96BitColorBitmap* p96BitColorBitmap = dynamic_cast<C96BitColorBitmap*>(rawPtr);
-							C96BitFloatColorBitmap* p96BitFloatColorBitmap = dynamic_cast<C96BitFloatColorBitmap*>(rawPtr);
-
-							if (nullptr != pGrayBitmap)
-								pGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p8BitGrayBitmap)
-								p8BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p16BitGrayBitmap)
-								p16BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p32BitGrayBitmap)
-								p32BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p32BitFloatGrayBitmap)
-								p32BitFloatGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p24BitColorBitmap)
-								p24BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p48BitColorBitmap)
-								p48BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p96BitColorBitmap)
-								p96BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p96BitFloatColorBitmap)
-								p96BitFloatColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-						}
-						
 						// Here save the calibrated light frame if needed
 						currentLightFrame = lightframeInfo.filePath;
 
@@ -2640,7 +2785,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 
 						// Stack
-						auto [stackSuccess, f] = StackLightFrame<T>(pBitmap, PixTransform, lightframeInfo.m_fExposure, lightframeInfo.m_bComet, std::move(futureForWriteTempFile));
+						auto [stackSuccess, f] = StackLightFrame<T>(pBitmap, static_cast<size_t>(bitmapNdx), PixTransform, lightframeInfo.m_fExposure, lightframeInfo.m_bComet, std::move(futureForWriteTempFile));
 						futureForWriteTempFile = std::move(f);
 						bStop = !stackSuccess;
 						m_lNrStacked++;
@@ -2746,6 +2891,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 	bool bContinue = true;
 
 	bayerDrizzleFrames.clear();
+	mosaicSkyOffsets.clear();
 	m_pProgress = pProgress;
 
 	// 1. compute light frames offsets

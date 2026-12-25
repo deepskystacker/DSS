@@ -65,6 +65,9 @@
     <ClCompile Include=".\MosaicAlign.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\MosaicSky.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\MultiBitmapProcess.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -314,6 +317,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\MosaicAlign.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\MosaicSky.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\Multitask.h">
