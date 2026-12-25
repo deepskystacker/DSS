@@ -1,11 +1,11 @@
-<html>
+﻿<html>
 
 <head>
 <meta http-equiv="Content-Language" content="en-us">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
 <meta name="keywords" lang="en" content="Deep Sky Stacking Astrophotography Bayer matrix">
-<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Technical Info</title>
 <style>
 <!--
@@ -55,18 +55,76 @@ stars.&nbsp; In simple terms, DeepSkyStacker
 the luminance.</span><FONT size=3> </FONT></p>
 <p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">DeepSkyStacker will only stack images that contain at 
       <STRONG>least</STRONG> eight stars that are common between 
-      <STRONG>all</STRONG> light frames.&nbsp;&nbsp; In practice this 
- means 
+      <STRONG>all</STRONG> light frames.&nbsp;&nbsp; In practice this means 
       that you should set the Star Detection Threshold in the Settings.../Register 
       Settings or Register checked pictures/Register Settings/Advanced dialogue so that 
       DeepSkyStacker detects 20 or more stars to stand a good
       chance of finding eight stars in common between all 
-light frames.</span></p>
+light frames.</span></p><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
+<hr color="#0000ff" size="1">
+<p align="justify"><STRONG>Using plate-solving for image registration and stacking</STRONG>
+               
+ </span>&nbsp;</P>
+<p align="justify">
+<TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 
+cellPadding=5 width="100%" border=1>
+  <TBODY>
+  <TR>
+    <TD width="63%">
+      <P><FONT size=2>If you have sufficient disk space available (*),&nbsp;it 
+      is&nbsp;recommended that you use&nbsp;plate-solving for Registering and 
+      Stacking&nbsp; your images.&nbsp;&nbsp;&nbsp;This wasn't offered in 
+      earlier releases of DeepSkyStacker, because the plate-solvers that were 
+      available then were pretty slow.&nbsp;&nbsp;&nbsp;This has changed with 
+      the availability of the incredibly fast "skyshot-solver" which typically 
+      solves images in milli-seconds.&nbsp;&nbsp; It&nbsp;is much faster than 
+      using the older registration code, and the offset and rotation 
+      calculations are very many times faster.</FONT></P>
+      <P><FONT size=2>To use&nbsp;plate-solving, simply&nbsp;tick the "Plate 
+      solve images ..." check box to plate solve the images.&nbsp;&nbsp; When 
+      you do this&nbsp;for the first time, the necessary index files will be 
+      downloaded and installed.&nbsp;&nbsp; If the download and install fails 
+      part way through, it will resume&nbsp;the next time that you attempt to 
+      use plate-solving.</FONT></P>
+      <P><FONT size=2>When you enable plate-solving, the "Use WCS data" option 
+      is also enabled.&nbsp;&nbsp; Any image type that DeepSkyStacker supports 
+      can be plate-solved.&nbsp;&nbsp; The plate-solving code writes the WCS 
+      information&nbsp;&nbsp;for light frames into&nbsp;the "info.txt" files in 
+      this format:</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 
+      58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = 
+      -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 
+      0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>as well as the 
+      information about all the stars found by the plate-solve.&nbsp;&nbsp; When using these WCS coordinates with 
+      other astronomy software, please do not assume they follow the FITS 
+      standard 1-based coordinate system. DSS uses 0-based coordinates.</FONT></P>
+      <P><FONT size=2>This information isn't written by the original 
+      registration code, so if you have already registered images the "old" way, 
+      you need to tell DeepSkyStacker to "Register already registered 
+      images"&nbsp;on the Actions tab - this forces the images to be registered 
+      using the plate-solving code.</FONT></P>
+      <P><FONT size=2>FITS images that contain WCS data are always plate-solved 
+      again using the WCS data and other information from the FITS headers to 
+      provide a "hint" to the plate-solving code.&nbsp; This is done because 
+      some applications can write stale WCS data to the FITS headers from the 
+      last plate solve that they did rather than plate-solving every 
+      frame.&nbsp;&nbsp; This isn't a performance&nbsp;issue because the 
+      "skyshot-solver"&nbsp;plate-solving code is so fast.</FONT></P>
+      <P><FONT size=2>If you write the final stacking output to a FITS file 
+      (rather than a TIFF file), then it is plate solved and full WCS data is 
+      placed in the FITS file&nbsp;headers.</FONT></P>
+      <P><FONT size=2><font face="Arial" >&nbsp;</P></FONT></FONT>
+<P class=MsoNormal><FONT size=2>  
+                   
+               (*) The index 
+      files occupy approximately 4.9GiB, though up to&nbsp;about 9GiB is needed during the download and 
+      installation.<font face="Arial" ></P></FONT></FONT></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 
+  508px; WIDTH: 519px" alt="" src="../images/english/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+<P></P>
 <p align="justify"></SPAN>
 <hr color="#0000ff" size="1">
-
-<P></P>
-
 <P></P>
 <p align="justify"><font face="Arial"><b><font size="2">Application of darks, flats and offsets 
 before registering</font><br>
@@ -90,15 +148,16 @@ star detection threshold</font></b><font size="2" face="Arial"><b><br>
 the maximum luminance).
                
               
-           </font></p>
-<p align="justify"><font size="2" face="Arial">
+           </font></p><font size="2" face="Arial">
+<p align="justify">
 <TABLE style="BORDER-COLLAPSE: collapse" borderColor=#c0c0c0 cellSpacing=0 
 cellPadding=5 width="100%" border=1>
   <TBODY>
   <TR>
-    <TD width="63%"><FONT size=2>You can modify this threshold in the Advanced 
-      tab of the "Register checked pictures/Register Settings" dialog, or by 
-      selecting Settings.../Register Settings.</FONT><font size="2" face="Arial">
+    <TD width="63%"><FONT size=2>You 
+      can modify this threshold in the Advanced tab of the "Register checked pictures/Register 
+      Settings" dialog, or by selecting Settings.../Register Settings (if Automatic threshold 
+      is not selected).</FONT><font size="2" face="Arial">
 <p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><EM><STRONG>Reducing</STRONG></EM> the Star Detection 
       Threshold will result in DeepSkyStacker finding 
       <EM><STRONG>more</STRONG></EM> (fainter) 
@@ -129,10 +188,30 @@ frames you can compute the number of stars that will be detected. To do
 this, DeepSkyStacker&nbsp;uses the first checked light frame and&nbsp;temporarily activates hot pixel detection.</font></p>
 <p align="justify"><font size="2" face="Arial"> You should note that this number is only a&nbsp;guide 
 and that the real number of detected stars may vary if you have checked dark, 
-offset and flat frames.</font></p></TD>
-    <TD>&nbsp;<IMG alt="" 
-  src="../images/dutch/Register_Settings.jpg"></TD></TR></TBODY></TABLE>            
-<br></FONT><font size="2" face="Arial"><BR></p></FONT>
+offset and flat frames.</font></p>
+<p align="justify"><FONT size=2>If you select "Use automatic threshold", 
+&nbsp;DeepSkyStacker will try to determine a good detection threshold using an 
+optimisation algorithm.<BR>           
+             
+This means there is no longer any need for a manual 
+      adjustment of the "Star Detection Threshold".</FONT>           
+             
+              
+  </p>
+<P class=MsoNormal><FONT size=2>This is especially useful for images where the minimum 
+threshold of 1% is still not low enough to find a reasonable number of stars 
+(the automatic threshold can go as low as 0.05%). <BR>The threshold will be set 
+      such that the detected number of stars is at least 50 (if possible, 
+      otherwise a lower number is accepted).</FONT>     
+               
+   </P>
+<P class=MsoNormal><FONT size=2>The calculated 
+      threshold of the first image will be used as starting point for finding 
+      the optimum threshold for the following images. If a reference frame has 
+      already been chosen, then this image will be used as the first one to 
+      register.<font face="Arial" ></P></font></FONT></TD>
+    <TD>&nbsp;<IMG style="HEIGHT: 
+  516px; WIDTH: 519px" alt="" src="../images/english/Register_Settings.jpg" width=520 height=447 ></TD></TR></TBODY></TABLE></p></FONT>
   <span lang="EN-US">
 <p align="justify">
   <hr size="1" noshade color="blue">
@@ -336,7 +415,7 @@ taken in optimal conditions (especially concerning temperature).<br>
 </font></font><font size="2" face="Arial"><br>
 For more information about this method you can consult the following document:<br>
 <A href="https://www.cs.ubc.ca/labs/imager/tr/2001/goesele2001a/goesele.2001a.pdf" target=_blank>
-Entropy-Based Dark Frame Subtraction</a></font></p>
+Entropy-Based Dark Frame Subtraction</A></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-FAMILY: Arial">Stacking 
@@ -392,7 +471,7 @@ neighbors..<br>
 the information's holes.<br>
 <br>
 <b>Step 7<br>
-</b>The resulting picture is automatically saved in an AutoSave.tif file 
+</b>By default the resulting picture is automatically saved in an AutoSave.tif file 
 which is created in the folder of the first light frame.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
@@ -706,19 +785,29 @@ Last, the final image is obtained by inserting the comet back in the image.</fon
     <td width="59%" align="center">
     <IMG id = COMETSTACK border = 0 name=COMETSTACK src="../images/FuzzyComet.jpg" width=472 height=366></td>
   </tr>
-</table>
-<p align="justify"><font face="Arial" size="2"><br>
+</table><font face="Arial" size="2">
+<p align="justify"><br>
 If you plan to align the image on the stars, you don't need to do what is 
 described in the following paragraphs since it's the default behavior.<br>
 <br>
 </font><font face="Arial"><b><font size="2">What you need to do <br>
 Step 1: Register the comet center</font><br>
-</b></font><font face="Arial" size="2">DeepSkyStacker can not automatically 
-detect the comet center in the light frames.<br>
-<br>
-First, you must set the comet position <b>in all your light frames</b>. It is 
-done only once.</font></p>
-<p align="justify"><font face="Arial" size="2">To do this, just select a light frame in the list and using the
+</b></font><font face="Arial" size="2">DeepSkyStacker can not automatically detect the comet center 
+in the light frames. So, you need to:<br>   
+  </font></P><font face="Arial" size="2">
+<UL>
+  <LI>
+  <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
+  align="justify" data-stringify-indent="0" 
+  data-stringify-border="0">Mark the position of the centre of the comet in 2 
+  lightframes with a large temporal distance (ideally the first and the last 
+  lightframe in chronological order).</p>
+  <LI>
+  <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
+  align="justify" data-stringify-indent="0" 
+  data-stringify-border="0">Marking the comet centre in additional light frames 
+  can potentially improve the results.</p></LI></UL>
+<p align="justify"></font><font face="Arial" size="2">To do this, just select a light frame in the list and using the
 <A href="userguide.htm#imagepreview">Edit Comet Mode</A> set the comet center.<br>
 If the comet center is too faint or too bright you can force DeepSkyStacker to 
 accept any position by holding down the Shift key while positioning the comet 
@@ -731,7 +820,7 @@ changes automatically.<br>
 Once the comet position is set and saved you will see a +(C) added to the star 
 count in the #Stars column of the list.<br>
 <br>
-You must repeat the operation for each light frame. </font></p>
+You must repeat the operation for each light frame. </font></P>
 <table border="1" cellspacing="1" width="100%" id="AutoNumber6" cellpadding="10">
   <tr>
   <span>
@@ -786,7 +875,7 @@ files decoding</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
 </span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The RAW files 
 created by 
 the DSLRs are decoded using <A href="https://www.libraw.org/" > LibRaw</A>&nbsp;Copyright 
-�&nbsp;2008-2019 LibRaw LLC, which is based on the original DCRaw by Dave Coffin.<br>
+ï¿½&nbsp;2008-2019 LibRaw LLC, which is based on the original DCRaw by Dave Coffin.<br>
             DeepSkyStacker uses the 
 latest version of LibRaw available at the time&nbsp;it was&nbsp;released, and will warn you 
 if your camera isn't supported.</span>
@@ -909,10 +998,10 @@ using the Bayer matrix - <font color="#0000ff">Bayer drizzle</font></b></font></
     The Bayer Drizzle method gives excellent results when a large number of 
     light frames is available and when the guiding precision is greater than one 
     pixel (which is almost always the case).<br>
-<br>
-If there are only a few light frames, some pixels of the resulting image may have no red 
-or blue data at all, and will be zero in that colour. This is more likely when it is 
-used with the 2x or 3x Drizzle option.</font></p></td>
+    <br>
+    If there are only a few light frames, some pixels of the resulting image may 
+    have no red or blue data at all, and will be zero in that colour. This is more likely 
+    when it is used with the 2x or 3x Drizzle option.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

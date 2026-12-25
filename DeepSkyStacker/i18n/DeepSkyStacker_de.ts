@@ -449,17 +449,17 @@ Fügen Sie die zu stackenden Bilderlisten im Auswahlfeld hinzu, und klicken Sie 
         <translation>Die Bilderliste enthält keine Lightframes zum Stacken.</translation>
     </message>
     <message>
-        <location filename="../BatchStacking.cpp" line="213"/>
+        <location filename="../BatchStacking.cpp" line="216"/>
         <source>The light frames could not be stacked.</source>
         <translation>Die Lightframes konnten nicht gestackt werden.</translation>
     </message>
     <message>
-        <location filename="../BatchStacking.cpp" line="230"/>
+        <location filename="../BatchStacking.cpp" line="233"/>
         <source>There were warnings about some of the file lists.</source>
         <translation>Zu einigen Bilderlisten gab es Warnungen.</translation>
     </message>
     <message>
-        <location filename="../BatchStacking.cpp" line="231"/>
+        <location filename="../BatchStacking.cpp" line="234"/>
         <source>These file lists could not be stacked:
 
 %1</source>
@@ -491,77 +491,87 @@ Fügen Sie die zu stackenden Bilderlisten im Auswahlfeld hinzu, und klicken Sie 
         <translation>Filtermultiplikatoren für jeden Ausgabekanal</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="81"/>
+        <location filename="../ui/ChannelCombination.ui" line="84"/>
         <source>Add filter</source>
         <translation>Filter hinzufügen</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="88"/>
+        <location filename="../ui/ChannelCombination.ui" line="91"/>
+        <location filename="../ChannelCombination.cpp" line="368"/>
         <source>Remove filter</source>
         <translation>Filter entfernen</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="126"/>
+        <location filename="../ui/ChannelCombination.ui" line="119"/>
+        <source>Right-click a row to add a filter before or after it, to move it up or down, or to remove it.
+
+Right-click anywhere in the table, even if it is empty, to add a filter at the end.</source>
+        <translation>Klicken Sie mit der rechten Maustaste auf eine Zeile, um davor oder danach einen Filter hinzuzufügen, sie nach oben oder unten zu verschieben oder sie zu entfernen.
+
+Klicken Sie mit der rechten Maustaste auf eine beliebige Stelle der Tabelle, auch wenn sie leer ist, um am Ende einen Filter hinzuzufügen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="137"/>
         <source>Luminance</source>
         <translation>Luminanz</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="132"/>
+        <location filename="../ui/ChannelCombination.ui" line="143"/>
         <source>Luminance filter</source>
         <translation>Luminanzfilter</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="142"/>
+        <location filename="../ui/ChannelCombination.ui" line="153"/>
         <source>Second luminance filter (optional)</source>
         <translation>Zweiter Luminanzfilter (optional)</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="152"/>
+        <location filename="../ui/ChannelCombination.ui" line="163"/>
         <source>Frames with no filter name are also treated as luminance.</source>
         <translation>Frames ohne Filternamen werden ebenfalls als Luminanz behandelt.</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="162"/>
+        <location filename="../ui/ChannelCombination.ui" line="173"/>
         <source>Luminance blend</source>
         <translation>Luminanzanteil</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="169"/>
+        <location filename="../ui/ChannelCombination.ui" line="180"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="179"/>
+        <location filename="../ui/ChannelCombination.ui" line="190"/>
         <source>Luminance coefficients (R, G, B)</source>
         <translation>Luminanzkoeffizienten (R, G, B)</translation>
     </message>
     <message>
-        <location filename="../ui/ChannelCombination.ui" line="216"/>
+        <location filename="../ui/ChannelCombination.ui" line="227"/>
         <source>Reset to defaults</source>
         <translation>Auf Standardwerte zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="89"/>
+        <location filename="../ChannelCombination.cpp" line="90"/>
         <source>Filter</source>
         <translation>Filter</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="90"/>
+        <location filename="../ChannelCombination.cpp" line="91"/>
         <source>R-Out</source>
         <translation>R-Aus</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="90"/>
+        <location filename="../ChannelCombination.cpp" line="91"/>
         <source>G-Out</source>
         <translation>G-Aus</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="90"/>
+        <location filename="../ChannelCombination.cpp" line="91"/>
         <source>B-Out</source>
         <translation>B-Aus</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="127"/>
+        <location filename="../ChannelCombination.cpp" line="128"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
         <translation>Standardwert %L1 (zulässiger Bereich %L2 bis %L3)</translation>
     </message>
@@ -576,14 +586,39 @@ Fügen Sie die zu stackenden Bilderlisten im Auswahlfeld hinzu, und klicken Sie 
         <translation>Plate-Solving wurde eingeschaltet, da die Kanalkombination es benötigt. Lightframes, die ohne Plate-Solving registriert wurden, müssen erneut registriert werden.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="329"/>
+        <location filename="../ChannelCombination.cpp" line="358"/>
+        <source>Add filter before</source>
+        <translation>Filter davor hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="359"/>
+        <source>Add filter after</source>
+        <translation>Filter danach hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="361"/>
+        <source>Add filter at end</source>
+        <translation>Filter am Ende hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="365"/>
+        <source>Move up</source>
+        <translation>Nach oben verschieben</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="366"/>
+        <source>Move down</source>
+        <translation>Nach unten verschieben</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="398"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>Eine Zeile der Ausgabekanal-Tabelle hat keinen Filternamen. Frames ohne Filternamen werden als Luminanz verwendet.
 Geben Sie der Zeile einen Namen, entfernen Sie sie oder setzen Sie alle ihre Ausgabewerte auf 0,0 (das ist zulässig), bevor Sie die Änderungen übernehmen.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="331"/>
+        <location filename="../ChannelCombination.cpp" line="400"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>Der Filter &quot;%1&quot; ist ein Luminanzfilter und steht auch in der Ausgabekanal-Tabelle.

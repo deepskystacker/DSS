@@ -1,10 +1,10 @@
-<html>
+﻿<html>
 
 <head>
 <meta http-equiv="Content-Language" content="en-us">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
-<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>User's Manual</title>
 <style>
 <!--
@@ -18,13 +18,19 @@
 <p><b><font face="Arial" size="5">User's Manual<br>
 </font></b><font face="Arial">The command line User's Manual is available
 <A href="commandline.htm">here</A></font></p>
+
+<p><FONT face=Arial>If you have any 
+problems with DeepSkyStacker, please report them to the DeepSkyStacker mailing 
+list hosted at groups.io:<BR>      
+           
+</FONT><A href="http://groups.io/g/DeepSkyStacker" target=_blank >https://groups.io/g/DeepSkyStacker</A></p>
 <blockquote>
 
 <p><b><font face="Arial"><A href="#Introduction">Introduction</A><br>
 <A href="#QuickStart">Quick Start</A><br>
 <A href="#RegisteringStackingTab">Registering and Stacking Tab</A><br>
-<A href="#batchstacking">Batch Stacking</A><br>
-<A href="#processingtab">Processing Tab</A><br>
+<A href="#batchstacking">Batch Stacking</A><br><A href="#processingtab">Processing Tab</A>
+ <br>
 <A href="#creatingstarmask">Create a Star Mask</A><br>
 <A href="#imagelist">The Picture List</A><br>
 <A href="#imagepreview">Picture Preview <font size="2">(Stars and Comet editing)</font></A><br>
@@ -48,6 +54,35 @@ and principles of DeepSkyStacker.</font></font></p>
     configure and view.</font></p>
     <p class="Standard"><font face="Arial" size="2">To change the current tab you can click 
     anywhere in the tab.</font></p>
+    <p class="Standard"><FONT size=2       face=Arial><STRONG>DeepSkyStacker can now Plate-Solve images for 
+      registration and stacking</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2       face=Arial> DeepSkyStacker 6.3.0 now includes a C++ port(*) of the excellent "skyshot-solver" which was designed 
+      and developed by Adam Jesionkiewicz in 
+      the Rust programming language.&nbsp; It 
+      is&nbsp;blindingly&nbsp;fast,&nbsp;taking mere milli-seconds to solve a 
+      typical image.&nbsp;&nbsp; This means that&nbsp;the Registration and 
+      Stacking Code&nbsp;can use it to determine image offsets and rotation very 
+      much more quickly than the old code.&nbsp;&nbsp; To enable it, you simply 
+      tick the plate solve check-box in the Registration Settings dialogue that 
+      pops up when you click on "Register checked pictures", or when you click 
+      on Settings/RegisterSettings.&nbsp;&nbsp; Further information can be found 
+      <A href="technical.htm#Registering">here</A>        
+            
+           
+            
+             
+                 
+                  
+                 
+                   
+             
+      , and <A href="userguide.htm#lightsettings">here</A>         
+           
+       . </FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) The C++ port was done for me by Claude Code, and it 
+      can be found here: <A 
+      href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>   
+          &nbsp;in the cpp directory.</FONT></p>
     <p>&nbsp;</p>
     <div align="center">
       <center>
@@ -55,9 +90,9 @@ and principles of DeepSkyStacker.</font></font></p>
         <tr>
           <td width="90%" bgcolor="#ebe9ed">
     <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
-           ><font face="Arial" size="2">If 
-    you are a beginner in astrophotography and you are wondering what are light, 
-    dark, flat and bias frames and how to create them you have a short 
+           ><font face="Arial" size="2"> 
+     If you are a beginner in astrophotography and you are wondering what&nbsp;light, 
+    dark, flat and bias frames are, and how to create them there is a&nbsp;short 
     explanation <A href="faq.htm#lightdarkflatoffset">here</A>.</font></p>
           </td>
         </tr>
@@ -68,7 +103,7 @@ and principles of DeepSkyStacker.</font></font></p>
     <p>&nbsp;</p>
     <p>&nbsp;</p></td>
     <td width="62%">
-    <IMG border=0 alt="DeepSkyStacker's Main Screen" src ="../images/dutch/MainScreen.jpg" width=486 align=right height=415 ></td>
+    <IMG style="HEIGHT: 488px; WIDTH: 626px" border =0 alt="DeepSkyStacker's Main Screen" src="../images/english/MainScreen.jpg" width=486 align=right height=415 ></td>
   </tr>
 </table>
 <hr color="#0000ff">
@@ -95,8 +130,8 @@ process. <br>
 You can now go to sleep knowing that after a good night you will view the first 
 results in the processing tab.<br>
 Note that even if your PC crashes after the stacking process, the result is 
-automatically saved in a special file: <A href="faq.htm#autosave">
-AutoSave.tif</A>.</font></p>
+automatically saved in a special file: 
+AutoSave.tif.</font></p>
 <hr color="#0000ff">
 <p><b><font face="Arial" size="4" color="#ff0000">
 <a name="RegisteringStackingTab"></a>Registering and Stacking Tab<br>
@@ -155,7 +190,7 @@ offset/bias) to the list, save and restore File Lists, preview images and start 
       <font face="Arial" size="2">It is possible to automatically launch the stacking process after the 
     registering process by giving the percentage of light frames that will be kept. 
     The best pictures, based on the
-    <A title="Le score est la note de l'image calcul�e lors de l'enregistrement." href="faq.htm#score">score</A> 
+    <A title="Le score est la note de l'image calculée lors de l'enregistrement." href="faq.htm#score">score</A> 
           computed by the registering process, will then be stacked.</font></p></td>
         </tr>
       </table>
@@ -166,7 +201,7 @@ offset/bias) to the list, save and restore File Lists, preview images and start 
       </div></TD>
     <td width="53%">
     
-    <IMG style="HEIGHT: 476px; WIDTH: 485px" border      =0 alt="Registering Tab with preview of the registered stars" src="../images/dutch/RegisteringStackingTab.jpg" width=447 height=476 ></td></TR></TBODY></TABLE></P>
+    <IMG style="HEIGHT: 525px; WIDTH: 600px" border      =0 alt="Registering Tab with preview of the registered stars" src="../images/english/RegisteringStackingTab.jpg" width=447 height=476 ></td></TR></TBODY></TABLE></P>
 <p align="justify">
 The "Compute offsets" feature may be used to compute the offsets and rotation 
 angles between the pictures without starting the stacking process. Once computed 
@@ -180,9 +215,9 @@ computed just before the stacking process anyway.<br>
 <br>
 The "Check above a threshold..." may be used to check all the pictures for which 
 the
-<A title="Le score est la note de l'image calcul�e lors de l'enregistrement." href="faq.htm#score">score</A> 
+<A title="Le score est la note de l'image calculée lors de l'enregistrement." href="faq.htm#score">score</A> 
 is greater than or equal to the given threshold value. </font></P>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="93%" id="AutoNumber12">
+<table border="0" cellpadding="0" cellspacing="0" style="WIDTH: 93%; BORDER-COLLAPSE: collapse" bordercolor="#111111" width="93%" id="AutoNumber12">
   <tr>
     <td width="34%" valign="top">
     <p class="Standard"><font face="Arial" size="2">
@@ -216,14 +251,15 @@ is greater than or equal to the given threshold value. </font></P>
     <p class="Standard"><font face="Arial" size="2">From this dialog you can also change the 
     stacking methods for each type of picture by clicking directly on the link 
     or on the "Stacking Parameters" button.</font></p>
-    <p class="Standard"><font face="Arial" size="2">When <A href="#channeltab">Channel 
-Combination</A> is enabled, this screen also lists the filters that will be used and how 
-many light frames there are for each of them. Anything that would prevent the frames 
-from being stacked is displayed in red.</font></p>
-</td>
+    <p class="Standard"><font face="Arial" size="2">When 
+    <A href="#channeltab">Channel Combination</A> is enabled, this screen also 
+    lists the filters that will be used and how many light frames there are for 
+    each of them. Anything that would prevent the frames from being stacked is 
+    displayed in red.</font></p>
+    </td>
     <td width="66%" align="center">
     &nbsp;
-    <IMG border=0 alt="DeepSkyStacker - Stacking steps" src ="../images/dutch/StackingSteps.jpg" width=537 height=437 ><p>&nbsp;&nbsp;&nbsp;</p> </td>
+    <IMG border=0 alt="DeepSkyStacker - Stacking steps" src ="../images/english/StackingSteps.jpg" width=537 height=437 ><p>&nbsp;&nbsp;&nbsp;</p> </td>
   </tr>
   <tr>
     <td width="34%" valign="top"><p class="Standard"><font face="Arial" size="2">A new dialog is then opened, from which you 
@@ -259,11 +295,11 @@ from being stacked is displayed in red.</font></p>
     <td width="66%" align="center" valign="top">
     &nbsp;&nbsp;&nbsp;
     <a name="stackingmode"></a>
-    <IMG border=0 alt="" src="../images/dutch/StackingMode.jpg" width=592 height=534 ><p>&nbsp;</p></td>
+    <IMG border=0 src="../images/english/StackingMode.jpg" width=571 height=534><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">The other 
+    <p class="Standard"><font face="Arial" size="2"><A name=lightsettings></A>The other 
     light, dark, flat and bias tabs are used to modify the <A href="technical.htm#stackingmethods">stacking method</A> for each type of 
     frame,  and to 
     activate the <A href="technical.htm#backgroundcalibration">background 
@@ -271,13 +307,37 @@ from being stacked is displayed in red.</font></p>
     <A href="technical.htm#hotpixelsremoval">detection and removal of hot pixels</A> 
     and <A href="technical.htm#badlinesdetection">bad columns detection and 
     removal</A> 
-    for the dark frames.</font></p></td>
+    for the dark frames.</font></p>
+    <p class="Standard"><FONT size=2 face=Arial>  If 
+      all your light frames are FITS files, and they have valid World 
+      Coordinate System (WCS) data in the&nbsp;FITS file headers, then the checkbox "Use&nbsp;WCS 
+      Data" controls whether to use that data to&nbsp;determine the image 
+      offsets and rotation with respect to the reference frame.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>This checkbox also enables the use of WCS data 
+      created for all images by the embedded plate-solver (skyshot-solver) if it 
+      is enabled in the Register settings dialogue (which if selected enables 
+      this option).&nbsp;&nbsp; In that case, the WCS information&nbsp;(if 
+      present)&nbsp;and other information in the&nbsp;FITS headers is supplied 
+      to the plate-solver as a "hint" to speed up the already very fast 
+      plate-solver (typically milliseconds per image).&nbsp;&nbsp; For more 
+      information see <A href="technical.htm#Registering">here</A>          
+                 
+                   
+                  
+                
+              .</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>If it is checked, then the image offsets and rotation 
+      with respect to the reference frame will be derived from the WCS data 
+      which is very fast, whereas if it is not checked then the offsets and 
+      rotation&nbsp;will be calculated by comparing the location of the stars in 
+      the reference frame and the current image which is much 
+    slower.</FONT></p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src ="../images/dutch/StackingSettings.jpg" width=592 height=534 ><p>&nbsp;</p></td>
+    <IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src ="../images/english/StackingSettings.jpg" width=571 height=534 ><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-<p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>The 
+    <p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>The 
     Channel Combination tab is used to stack the light frames taken through 
     each filter separately, and then combine the stacks into one colour image, 
     either RGB or LRGB.</font></p>
@@ -292,7 +352,10 @@ from being stacked is displayed in red.</font></p>
       channel</b> is a table with a row for each filter. The three values in the 
       row set how much the stack for that filter contributes to the red (R-Out), 
       green (G-Out) and blue (B-Out) channels of the image. Use "Add filter" and 
-      "Remove filter" to change which filters are in the table. The filter names 
+      "Remove filter" to change which filters are in the table. 
+      You can also right-click a row to add a filter before or after it, to move it 
+      up or down, or to remove it, and right-click anywhere in the table to add a 
+      filter at the end. The filter names 
       can be edited, and must be the same as the names in the FITS files, 
       ignoring case.<br>&nbsp;</font>
       <li><font face="Arial" size="2"><b>Luminance filter</b> and <b>Second 
@@ -314,7 +377,7 @@ from being stacked is displayed in red.</font></p>
     Technical Details.</font></p>
     <p>&nbsp;</p></td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="DeepSkyStacker - Channel Combination" src="../images/dutch/ChannelCombination.png" width=592 height=534><p>&nbsp;</p></td>
+    <IMG border=0 alt="DeepSkyStacker - Channel Combination" src="../images/english/ChannelCombination.png" width=571 height=534><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top"><p class="Standard">
@@ -324,7 +387,7 @@ from being stacked is displayed in red.</font></p>
     transformation or you can DeepSkyStacker select the best transformation 
     based on the number of available stars.</font><p>&nbsp;</p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="" src="../images/dutch/StackingAlignment.jpg" width=592 height=534 ><p>&nbsp;</p></td>
+    <IMG border=0 src="../images/english/StackingAlignment.jpg" width=571 height=534><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
@@ -365,640 +428,828 @@ from being stacked is displayed in red.</font></p>
     </div>
     </td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="" src="../images/dutch/StackingFiles.jpg" width=592 height=534 ></td>
+    <IMG border=0 src="../images/english/StackingFiles.jpg" width=571 height=534></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><a name="cosmetictab"></a>This 
+    <p class="Standard"><font face="Arial" size="2"><a name=cosmetictab></a>This 
     tab is to control the way the calibrated images are cleaned before stacking.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The goal is to detect and 
-    clean remaining hot or cold pixels after calibration.</font></p>
-    <p class="Standard"><font face="Arial" size="2">Checking these options may 
-    seriously alter the resulting image so use them with caution.</font></p>
-    <p class="Standard"><font face="Arial" size="2">Two parameters are needed to 
-    define the behavior of the cosmetic cleaning.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The first parameter is the 
-    size of the filter used to detect and fix the hot/cold pixels. The larger 
-    the filter, the longer the processing time and the smoother the resulting 
-    image.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The second parameter is the 
-    threshold under which no correction is done (the pixel value remain the 
-    same).<br>
-    A lower threshold means that more correction are done.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The last option may be 
-    checked to create an image showing the cleaned pixels for each light frame.<br>
-    In this image, cleaned hot pixels are white, cleaned cold pixels are dark 
-    gray and all the other pixels are light gray.<br>
-    The created files have the name and location of the matching light frame 
-    with a .cosmetic.tif or .cosmetic.fts extension as defined in the previous 
-    tab. </font>
-    <p class="Standard"><font face="Arial" size="2"> <br>
-&nbsp;</font></p></td>
-    <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="" src="../images/dutch/CosmeticTab.jpg" width=592 height=534 ></td>
+      <p class=Standard><font size=2 face=Arial       >The goal is to detect and clean remaining hot or cold 
+      pixels after calibration.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Checking these options may seriously alter the 
+      resulting image so use them with caution.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Two parameters are needed to define the behavior of the 
+      cosmetic cleaning.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The first parameter is the size of the filter used to 
+      detect and fix the hot/cold pixels. The larger the filter, the longer the 
+      processing time and the smoother the resulting image.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The second parameter is the threshold under which no 
+      correction is done (the pixel value remain the same).<br 
+      >A lower threshold means that more correction are 
+      done.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The last option may be checked to create an image 
+      showing the cleaned pixels for each light frame.<br>In 
+      this image, cleaned hot pixels are white, cleaned cold pixels are dark 
+      gray and all the other pixels are light gray.<br>The 
+      created files have the name and location of the matching light frame with 
+      a .cosmetic.tif or .cosmetic.fts extension as defined in the previous tab. 
+      </font>
+      <p class=Standard><font size=2 face=Arial       ><br>&nbsp;</font></p></td>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/english/CosmeticTab.jpg" width=571 height=534 ></td>
   </tr>
   <tr>
-    <td width="34%" valign="top">
-    <p class="Standard">
-    <font face="Arial" size="2"><a name="comettab"></a>The Comet tab is 
-    available only when at least two light frames (including the reference light 
-    frame) have a comet registered.</font></p>
-    <p class="Standard"><font face="Arial" size="2">In this 
-    case the Comet tab is used to select the comet stacking mode between the 3 
-    available modes.<br>
-    <br>
-    See the <A href="technical.htm#cometstacking">Comet Stacking</A> topic in 
-    the Technical Details for information on how to use Comet Stacking.</font></p></td>
-    <td width="66%" align="center">
-    <IMG border=0 alt="" src="../images/dutch/CometTab.jpg" width=592 height=534 ></td>
-  </tr>
+    <td vAlign=top width="34%">
+      <p class=Standard><font size=2 face=Arial       ><a name=comettab></a>The Comet tab 
+      is available only when at least two light frames (including the reference 
+      light frame) have a comet registered.</font></p>
+      <p class=Standard><font size=2 face=Arial       >In this case the Comet tab is used to select the comet 
+      stacking mode between the 3 available modes.<br><br 
+      >See the <A href="technical.htm#cometstacking" >Comet 
+      Stacking</A> topic in the Technical Details for information on how to use 
+      Comet Stacking.</font></p></td>
+    <td width="66%" align=center><IMG border=0 src="../images/english/CometTab.jpg" width=571 height=534 ></td></tr>
 </table>
-<p><font face="Arial" size="2"> <br>
-After the stacking process, the resulting image is saved in the AutoSave.tif file 
-which is created in the folder of the reference light frame..<br>
-If an Autosave.tif file already exists in the folder, an Autosave001.tif (002, 
-003, ...) is created.</font></p>
-<hr color="#0000ff">
-<p><b><font face="Arial" size="4" color="#ff0000"><a name="batchstacking"></a>
-Batch Stacking<br>
-</font></b><font face="Arial" size="2">The Batch Stacking dialog is used to 
-create resulting images from more than one stack.</font></p>
-<table border="0" cellspacing="0" width="93%" id="AutoNumber23" cellpadding="0">
+<p><font size=2 face=Arial><br>After the stacking process, the resulting image is saved in 
+the AutoSave.tif file which is created in the folder of the reference light 
+frame..<br>If an Autosave.tif file already exists in the 
+folder, an Autosave001.tif (002, 003, ...) is created.</font></p>
+<hr color=#0000ff>
+
+<p><b><font color=#ff0000 size=4 face=Arial><a name=batchstacking></a>Batch Stacking<br></font></b><font size=2 face=Arial>The Batch Stacking dialog is used to 
+create resulting images from more than one stack.</font></p><font color=#ff0000 size=4 face=Arial>
+<p>
+<table id=AutoNumber23 style="HEIGHT: 381px; WIDTH: 1165px" cellSpacing=0 
+cellPadding=0 width=1165 border=0>
+  
   <tr>
-    <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">For example it may be used to stack the images of several targets without the need to 
-load each list then start manually the stacking process for each one.<br>
-<br>
-To combine red, green, blue and luminance images of the same target, put them all in one 
-file list and use <A href="#channeltab">Channel Combination</A>.<br>
-<br>
-You just need to add the file lists previously created by the Save File List 
-    command to the list.<br>
-    Each File List that is checked will be processed.</font></p>
-    <p class="Standard"><font face="Arial" size="2">At the end of the stacking 
-    process, the output file name replaces the list name for each processed file 
-    list.</font></p>
-    <p class="Standard"><font face="Arial" size="2">If a file list can't be stacked, the 
-remaining file lists are still processed. A message at the end names the file lists that 
-failed, and its details give the reasons and the names of any light frames that could 
-not be stacked. If you cancel the stacking process, the file lists that were not 
-completed stay checked.</font></p>
-<p class="Standard"><u><b><font face="Arial" size="2">Notes:</font></b></u></p>
-    <ul>
-      <li>
-      <p class="Standard"><font face="Arial" size="2">It is not possible to 
-      define a custom rectangle for batch stacking. </font></p></li>
-      <li>
-<p class="Standard"><font face="Arial" size="2">Batch stacking doesn't wait for an 
-answer to questions such as whether to continue when only one light frame can be 
-stacked. The answer is taken to be No, so that file list fails.</font></p></li>
-</ul>
-    </td>
+    <td vAlign=top width="34%">
+      <p class=Standard><font size=2 face=Arial       >For example it may be used to stack the images of 
+      several targets without the need to load each list then start manually the 
+      stacking process for each one.<br 
+      ><br>To combine red, green, blue and luminance images of the same target, 
+      put them all in one file list and use 
+      <A href="#channeltab">Channel Combination</A>.<br><br 
+      >You just need to add the file lists previously 
+      created by the Save File List command to the list.<br 
+      >Each File List that is checked will be 
+      processed.</font></p>
+      <p class=Standard><font size=2 face=Arial       >At the end of the stacking process, the output file 
+      name replaces the list name for each processed file list.</font></p>
+      <p class=Standard><font size=2 face=Arial       >If a file list can't be stacked, the remaining file lists 
+      are still processed. A message at the end names the file lists that failed, 
+      and its details give the reasons and the names of any light frames that 
+      could not be stacked. If you cancel the stacking process, the file lists 
+      that were not completed stay checked.</font></p>
+      <p class=Standard><u><b 
+      ><font size=2 face=Arial       >Notes:</font></b></u></p>
+      <ul>
+        <li>
+        <p class=Standard><font size=2 face=Arial         >It is not possible to define a custom rectangle for 
+        batch stacking. </font></p>
+        <li>
+        <p class=Standard><font size=2 face=Arial         >Batch stacking doesn't wait for an answer to questions such 
+        as whether to continue when only one light frame can be stacked. The 
+        answer is taken to be No, so that file list fails.</font></p></li></ul></td>
     <td width="56%">
-    <p align="center"><IMG border=0 alt="" src="../images/dutch/BatchStacking.jpg" width=396 height=323 ></p></td>
-  </tr>
-</table>
-<hr color="#0000ff">
-<p><b><font face="Arial" size="4" color="#ff0000"><a name="processingtab"></a>Processing Tab<br>
-</font></b><font face="Arial" size="2">The processing tab contains the commands 
-and features pertaining to  post processing.</font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="85%" id="AutoNumber5">
+      <p align=center><IMG style="HEIGHT: 378px; WIDTH: 483px" border=0 src="../images/english/BatchStacking.jpg" width=396 height=323 ></p></td></tr></table></p>
+<hr color=#0000ff>
+
+<p><STRONG>P<A 
+name=processingtab></A>rocessing Tab<br></STRONG></font><font size=2 face=Arial>The processing tab contains the commands and features 
+pertaining to post processing.</font></P>
+<table id=AutoNumber5 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="85%" border=0>
+  
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial       >  I would like to 
+      emphasise that&nbsp;DeepSkyStacker only allows simple stretch and colour balance adjustments&nbsp;&nbsp;of the 
+      image to allow you to visualise the result of the stacking process.&nbsp; 
+      However, if there's no background gradient, it may be possible to achieve 
+      a quite acceptable&nbsp;result using just the tools provided here.<BR 
+      ><br>Any complex&nbsp;post 
+      processing should take place in other software specifically designed for 
+      that task.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The processing tab contains a preview of the RGB 
+      histogram,&nbsp;a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
+      a tab&nbsp;that allows an Inverse Hyperbolic Size (ASinH) 
+      image&nbsp;stretch to be applied, and another tab that allows the Colour 
+      Balance to be adjusted.</font></p>
+      <p class=Standard><FONT size=2 face=Arial       >If you want to adjust the colour balance, you should 
+      first adjust the stretch parameters and Apply the stretch, then switch to 
+      the Colour Balance tab, make&nbsp;your adjustments and Apply 
+      them.</FONT></p>
+      <p class=Standard><FONT size=2 face=Arial       ></FONT>&nbsp;</p>
+      <p class=Standard>&nbsp;</p>
+      <p>&nbsp;</p>
+      <p>&nbsp;</p>
+      <p>&nbsp;</p></td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 548px; WIDTH: 530px" border=0 alt="Processing Tab preview, with RGB histogram" src="../images/english/ProcessingTab.png" width=351 height=431 ></td></tr></table>
+<p><font size=2 face=Arial>&nbsp;
+<table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
   <tr>
     <td width="58%">
-    <p class="Standard"><font face="Arial" size="2">I would like to remind here that 
-    DeepSkyStacker only allows simple processing treatments of the resulting 
-    picture in order to quickly view the result of the stacking process.<br>
-    The heavy post processing should take place in another more specialized 
-    software.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The processing tab contains a 
-    preview of the RGB histogram and three sub tabs which are used to adjust the 
-    following settings::<br>
-- RGB levels<br>
-- Luminance curve<br>
-- Saturation<br>
-<br>
-    RGB levels and luminance curve adjustments are directly visible on the RGB 
-    histogram.</font></p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p></td>
-    <td width="42%">
-    <IMG style="HEIGHT: 431px; WIDTH: 455px" border    =0 alt="Processing Tab preview, with RGB histogram" src="../images/dutch/ProcessingTab.jpg" width=351 height=431 ></td>
-  </tr>
-</table>
-<p><font face="Arial" size="2">
-<b>Adjusting the RGB Levels</b></font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="84%" id="AutoNumber2">
-  <tr>
-    <td width="69%">
-    <p class="Standard"><font face="Arial" size="2">The RGB levels adjustments are 
-    controlled by:<br>
-    The kind a adjustment that you can modify by clicking on the adjustment 
-    name. The available adjustments are linear, square root, cubic root, 
-    logarithm, log(log), log(square root) and asinh..<br>
-    <br>
-    The modifiable limits for each channel (left cursor for the minimum, right 
-    cursor for the maximum).<br>
-    <br>
-    The modifiable offset for each channel (middle cursor).<br>
-    <br>
-    <br>
-    <br>
-    The RGB levels adjustment may be done independently for each channel or for 
-    all the channels at the same time when the "Linked settings" option is 
-    checked..</font></p></td>
-    <td width="35%">
-    <IMG border=0 alt="RGB levels adjustement tab" src ="../images/dutch/RGBLevels.jpg" width=261 height=238 ></td>
-  </tr>
-</table>
-<p><font face="Arial" size="2">The simplest way to understand how the different 
-parameters are working is to change them and look at the result on the 
-histogram..<br>
-<br>
-<b>Adjusting the Luminance Curve</b></font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="84%" id="AutoNumber3">
-  <tr>
-    <td width="66%">
-    <p class="Standard"><font face="Arial" size="2">The luminance curve is 
-    controlled by 6 parameters.<br>
-- 2 for the darkness area.<br>
-- 2 for the midtone area<br>
-- 2 for the highlight area.<br>
-<br>
-    These parameters are controlling a Bezier curve used to transform the 
-    luminance.<br>
-    Simply put the parameters are the angle and power of the curve for each 
-    point.<br>
-<br>
-    The advantage of using only 6 parameters is that on one hand it is possible 
-    to quickly view the result and on the other hand that it is possible to 
-    memorize the parameters to apply them on another picture.</font></p></td>
-    <td width="34%">
-    <IMG border=0 alt="Luminance curve adjustment tab" src ="../images/dutch/Luminance.jpg" width=260 height=239 ></td>
-  </tr>
-</table>
-<p><font face="Arial" size="2">The simplest way to understand how the different 
-parameters are working is to change them and look at the resulting the luminance 
-adjustment curve (black curve) on the histogram.<br>
-<br>
-<b>Adjusting the Saturation</b><br>
-The saturation level adjustment is just a percentage of increasing or decreasing 
-the saturation level.<br>
-<br>
-<b>RGB Histogram</b></font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="85%" id="AutoNumber4">
-  <tr>
-    <td width="50%">
-    <p class="Standard"><font face="Arial" size="2">The RGB histogram is used to 
-    visualize for each channel (R, G and B) the red, green and blue pixels 
-    distribution in the picture.<br>
-    The black curve is the luminance adjustment curve.<br>
-    <br>
-    Moreover, to help the equalization of the channels the Gaussian curve for 
-    each channel is drawn on top of the histogram.</font></p></td>
-    <td width="50%">
-    <IMG border=0 alt="RGB Histogram" src ="../images/histogram.png" width=389 height=233 ></td>
-  </tr>
-</table>
-<p align="justify"><font face="Arial" size="2">
-<b>Saving/Loading adjustment parameters</b><br>
-<b>Undo/Redo adjustment parameters<br>
-</b>On the bottom of each tab a set of buttons is available:<br>
-- to apply the last modifications to the picture<br>
-- to undo the last applied modifications<br>
-- to redo the last undone modifications<br>
-- to reset all the values<br>
-- to access a dialog used to save/load a named set of parameters.<br>
-<br>
-<b><br>
-Loading a picture<br>
-</b>DeepSkyStacker can load DSImage images (<A href="faq.htm#autosave">created 
-only</A> after the stacking process), TIFF images (8, 16 and 32 bit, gray 
-levels or RGB) or FITS images (8, 16, 32 and 64 bit, gray 
-levels or RGB).<br>
-At the end of the stacking process the AutoSave.tif picture is automatically 
-loaded.<br>
-<br>
-<br>
-<b>Saving the resulting picture</b></font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="87%" id="AutoNumber7">
-  <tr>
-    <td width="56%">
-    <p class="Standard"><font face="Arial" size="2">DeepSkyStacker can save the 
-    resulting image as 16 or 32 bit TIFF or FITS&nbsp; files using two methods::<br>
-    - by applying the adjustments<br>
-    - by not applying the adjustments (but storing them in the case of the TIFF 
-    file in order to continue the post processing the next time the image is 
-    loaded by DeepSkyStacker).<br>
-&nbsp;</font></p></td>
-    <td width="46%"><IMG border=0 alt="" src="../images/dutch/SaveOptions.jpg" width=314 height=84 ></td>
-  </tr>
-</table>
-<p><font face="Arial" size="2">For more information about the saving methods you 
-can read the <A href="faq.htm#saveresult">faq</A>.</font></p>
-<hr color="#0000ff">
-<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="creatingstarmask"></a>Create a Star Mask<br>
-</font></b><font face="Arial" size="2">Using a Star Mask is often very useful 
-during post-processing to use different processing techniques for the stars and 
-for the rest of the image.<br>
-The Create a Star Mask feature may be used to create a variety of star masks 
-that can be used later in any software you are using to post process (Photoshop, PixInsight, ...).<br>
-<br>
-<font color="#ff0000">DeepSkyStacker is only creating star mask files. 
-It is not using them in any way.</font><br>
-You can view this feature as a tool intended to provide quickly and simply a 
-star mask file based on real star detection.</font></p>
-<table border="0" cellspacing="1" width="100%" id="AutoNumber21">
-  <tr>
-    <td width="44%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><b>What is a star mask?</b><br>
-    A star mask is a synthetic grayscale image on which each bright enough star is 
-    replaced by a round white area which is fading to black following a curve.<br>
-    <br>
-    You can see an example of a star mask on the right.<br>
-    Mouse over the text to see <b><A onmouseover="document['STARMASK01'].src='../images/StarMask_Stars.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Field';" href="javascript:void(0);">
-    the image</A></b> or <b><A onmouseover="document['STARMASK01'].src='../images/StarMask_Mask.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Mask';" href="javascript:void(0);">the star mask</A></b>.</font></p></td>
-    <td width="56%">
-    <p align="center">
-    <IMG id=STARMASK01 border = 0 name = STARMASK01 src="../images/StarMask_Stars.jpg" width=279 align=center height=291><br>
-    <font face="Arial" size="2"><b id = "STARMASK01TEXT" name = "STARMASK01TEXT">Star Field</b></font></p></td>
-  </tr>
-  <tr>
-    <td width="44%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><b>Star Mask Creation</b><br>
-    To create a Star Mask you must load an image in the processing tab.<br>
-&nbsp;</font><p class="Standard"><font face="Arial" size="2">Then just click on 
-    the Create Star Mask... menu on the right and the dialog on the right will 
-    open.</font><p class="Standard"><font face="Arial" size="2">From there you 
-    can change the shape of the stars in the mask, the star detection threshold 
-    and a few other parameters.</font><p class="Standard">
-    <font face="Arial" size="2">Once you are done, just click on the OK button 
-    and you will be asked to select a file (either a TIFF or a FITS file) in 
-    which the star mask will be saved.</font><p class="Standard">
-    <font face="Arial" size="2">The saved file is always a grayscale 16 bit 
-    image. It is not automatically loaded by DeepSkyStacker.</font><p class="Standard">
-    <font face="Arial" size="2">The star mask is always created from the image 
-    as you see it in DeepSkyStacker which means with the current adjustments 
-    applied.</font></p></td>
-    <td width="56%">
-    <p align="center">
-    <IMG border=0 alt="" src="../images/dutch/CreateStarMask.jpg" width=407 height=401 ></p></td>
-  </tr>
-</table>
-<hr color="#0000ff">
-<p><font face="Arial" size="4" color="#ff0000"><b><a name="imagelist"></a>The 
-Picture List<br>
-</b></font><font face="Arial" size="2">The picture list, common to Registering 
-and Stacking processes contains all the pictures used by the registering and stacking 
-processes.<br>
-- Light frames<br>
-- Dark frames<br>
-- Flat frames<br>
-- bias/offsets frames<br>
-<br>
-Only the checked pictures are used by the registering and stacking processes.<br>
-<br>
-The list contains the following columns:</font></p>
-<table border="1" cellspacing="1" width="100%" id="AutoNumber1">
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">Checkbox</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">checked if the picture should be 
-    used</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">Path</font></td>
-    <td width="83%"><font face="Arial" size="2">Path to the picture file</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">File</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Name of the picture file</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">Type</font></td>
-    <td width="83%"><font face="Arial" size="2">Picture type: <br>
-    Light<br>
-    Dark<br>
-    Flat<br>
-    Dark Flat<br>
-    Bias</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">Score</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Picture score computed by the 
-    registering process or <br>
-    N/A for dark, flat and bias/offsets frames.<br>
-    When you have selected a frame as the reference frame using the
-    <A href="#contextmenu">context menu</A>, the score is preceded by (*). If it has not been registered yet, (*) NC is displayed.</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">dX</font></td>
-    <td width="83%"><font face="Arial" size="2">X offset (in pixels) computed 
-    for the stacking process</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">dY</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Y offset (in pixels) computed 
-    for the stacking process</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">Angle</font></td>
-    <td width="83%"><font face="Arial" size="2">Rotation angle (in �) computed 
-    for the stacking process</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">Date/Time</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Date and Time of the file</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">Size</font></td>
-    <td width="83%"><font face="Arial" size="2">Size of the picture in pixel 
-    (Width x Height)</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">CFA</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Yes if the picture is resulting 
-    from a Color Filter Array (CFA) which is the case of all the RAW pictures 
-    using <A href="technical.htm#rawdecod">a Bayer matrix</A>.</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">Depth</font></td>
-    <td width="83%"><font face="Arial" size="2">Type (gray levels or RGB) and 
-    number of bits per channel of the picture.</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">Infos</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Extra information about the 
-    picture (RAW with DSLR information, TIFF or Other)</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">ISO Speed</font></td>
-    <td width="83%"><font face="Arial" size="2">ISO Speed of the picture</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">Exposure</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Exposure time of the picture</font></td>
-  </tr>
-  <tr>
-    <td width="17%"><font face="Arial" size="2">FWHM</font></td>
-    <td width="83%"><font face="Arial" size="2">FWHM: Full Width Half Maximum 
-    value. (in pixel)<br>
-    This is the average for all the detected stars</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ebe9ed"><font face="Arial" size="2">#Stars</font></td>
-    <td width="83%" bgcolor="#ebe9ed"><font face="Arial" size="2">Number of 
-    detected stars.<br>
-    When a comet position is set a +(C) is appended to the number of stars</font></td>
-  </tr>
-  <tr>
-    <td width="17%" bgcolor="#ffffff"><font face="Arial" size="2">Sky Background</font></td>
-    <td width="83%" bgcolor="#ffffff"><font face="Arial" size="2">Sky background 
-    value for registered image in %</font></td>
-  </tr>
-</table>
-<p><font face="Arial" size="2">You can sort the list on any column by clicking 
-on the column header (and by clicking again to reverse the sort order).<br>
-<br>
-You can change the columns order and each column width. Everything is saved after each use of DeepSkyStacker. The 
-column widths order will be 
-reloaded the next time DeepSkyStacker is used.<br>
-<br>
-You can preview a picture from the list by selecting it.<br>
-If the selected picture is a RAW file, the RAW DDP settings will be used to 
-decode the RAW file before previewing it.</font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="94%" id="AutoNumber11">
-  <tr>
-    <td width="38%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">
-    <a name="contextmenu"></a>You can select multiple files in the list.<br>
-    <br>
-    A context menu is available (mouse right button) to manually select the 
-    reference frame of the stack, change the file type, check or uncheck the 
-    files, remove the files from the picture list or view, edit the properties 
-    of the files copy the list content to the clipboard or definitively erase 
-    files from the disk.<br>
-&nbsp;</font></p>
-    <div align="center">
-      <center>
-      <table border="1" cellspacing="1" width="90%" id="AutoNumber19">
-        <tr>
-          <td width="100%" bgcolor="#ebe9ed">
-          <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align="justify" 
-           >
-          <font face="Arial" size="2">If you select a reference frame that is 
-          not checked, the offsets will be computed from this reference frame 
-          even if the reference frame will not be stacked. This is not possible when <A href="#channeltab">Channel Combination</A> is enabled.<br>
-<br>
-There can only be one reference frame, whichever groups the frames are in. Selecting 
-another one replaces it.</font></p></td>
-        </tr>
-      </table>
-      </center>
-    </div>
-    <p>&nbsp;</p></td>
-    <td width="62%" align="center">
-    <IMG style="HEIGHT: 247px; WIDTH: 242px" border  =0 alt="DeepSkyStacker - Context menu" src="../images/dutch/ContextMenu.jpg" width=182 height=247 ><br>
-&nbsp;</td>
-  </tr>
-  <tr>
-    <td width="38%" valign="top">
-    <p class="Standard">
-    <font face="Arial" size="2">The properties dialog may be used to change the 
-    picture type, and temporarily (only for the current session) the ISO speed 
-    and exposure time of one or more pictures.<br>
-    <br>
-    When changing the ISO speed and exposure time, no change is made to the real 
-    files. The values are only stored in memory for the duration of the current session.</font></p></td>
-    <td width="62%" align="center">
-    <IMG border=0 alt="DeepSkyStacker - File Properties" src ="../images/dutch/Properties.jpg" width=399 height=312 ></td>
-  </tr>
-</table>
-<hr color="#0000ff">
-<p><b><font face="Arial" size="4" color="#ff0000"><a name="imagepreview"></a>
-Picture Preview<br>
-</font></b><font face="Arial" size="2">The picture preview is used to quickly 
-view a picture from the picture list (Registering and Stacking Tabs) or to view 
-the picture being processed (Processing Tab).<br>
-<br>
-You can zoom in and zoom out by pointing the mouse and using the wheel. This is 
-the only way to pan and to zoom.</font></p>
-<p><font face="Arial"><b>Star and Comet editing</b></font></p>
-<table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="78%" id="AutoNumber6">
-  <tr>
-    <td width="53%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">When a light frame is selected in the registering and 
-      stacking tab it is possible:<BR>
-                   
-       </font></p><font face="Arial" size="2">
+      <p class=Standard><font size=2 face=Arial       ><STRONG><FONT size=3>The Mid-tone 
+      Transfer Function Transformation or Stretch</FONT>     
+       </STRONG>     
+             </font></p>
+      <p class=Standard><font size=2 face=Arial       >The MTF&nbsp;Transformation&nbsp;(or Stretch) is one 
+      of the most powerful image stretching tools available.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The tool is presented in the form of three sliders for 
+      each primary colour which can be moved to transform the image.&nbsp;&nbsp; 
+      If the "link" button (to the left of the Autostretch button)&nbsp;is set 
+      to "linked" then the sliders for the three colours are linked together, 
+      whereas if it is set to "un-linked", then the sliders for each colour are 
+      independent.</font></p>
+      <p class=Standard><font size=2 face=Arial       >The left hand slider changes applies to the shadow 
+      signal, the middle one is the midtone balance adjustment and the right 
+      hand slider adjusts the highlights.&nbsp;&nbsp; The values of these 
+      sliders are displayed below the sliders on the left side of the tab as 
+      spin-boxes that are linked to the slider settings.&nbsp;&nbsp; You can 
+      directly edit the values in the spin-boxes, or use the the Page-Up 
+      and&nbsp;Page-Down keys for coarse changes, or the cursor up and down keys 
+      for finer changes.</font></p>
+      <p class=Standard><font size=2 face=Arial       >If the sliders are linked, then the text to the left 
+      of the spin boxes is displayed in the normal "text" colour.&nbsp;&nbsp; If 
+      they are not linked, then the colour of the text matches the primary 
+      colour for which adjustments are currently active.</font></p>
+      <p class=Standard><FONT size=2>To 
+      the right of the spin-boxes are displayed the percentage of pixels that 
+      are clipped by the transformation, as ideally you want to minimise the 
+      amount of clipping created by the transform.</FONT></p>
+      <p class=Standard><FONT size=2>The shadow (left hand) 
+      slider sets the black clipping point which allows you to darken the image 
+      background by cutting off the extreme left tail of the histogram, thus 
+      removing sensor noise and establishing a true black point.&nbsp;&nbsp; 
+      Dragging this slider slightly to the right or using the Shadows spinbox to 
+      increase the setting will darken the image background.&nbsp;&nbsp; Don't 
+      overdo this as otherwise you could lose faint nebulosity or shadow 
+      detail.</FONT></p>
+      <p class=Standard><FONT size=2>The midtone balance 
+      slider controls the MTF function which </FONT><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2> 
+       maps input pixel values x (between 0 and 1) to output values y. It is 
+      formally expressed </FONT></SPAN><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                             size=2>as:<BR><BR></FONT></SPAN><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT face=Courier><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                                                                                                                             face=Courier      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(m - 
+      1)x<BR></FONT></SPAN>&nbsp;y 
+      =&nbsp;-------------<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(</FONT></SPAN><SPAN 
+      class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                             face=Courier>2m - 1)x - m</FONT></SPAN></p>
+      <p class=Standard><SPAN 
+      class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"></SPAN><SPAN class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2       >&nbsp;</FONT></SPAN><font size=2 face=Arial       >where m is the midtone balance slider 
+value.</font></p>
       <UL>
         <LI>
-    <div class="Standard">To edit the star positions: 
+      <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                                                         size=2>m = 0.5: Leaves the midtones of the image 
+        unchanged (identity function).</FONT></SPAN></font></div>
+        <LI>
+        <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"></SPAN><SPAN 
+        class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &lt; 0.5: Brightens the midtones (pushes the 
+        curve to the left).</FONT></SPAN></font></div>
+        <LI>
+        <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         ><!--TgQPHd|[]--></FONT></SPAN><!--TgQPHd|[]--><SPAN 
+        class=T286Pc 
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &gt; 0.5: Darkens the midtones (pushes the curve 
+        to the right</FONT>).</SPAN></font></div></LI></UL>
+      <p class=Standard><font size=2 face=Arial       >The right hand slider or Highlights spin 
+      box&nbsp;sets the&nbsp;white point.</font></p>
+      <p class=Standard><font size=2 face=Arial       >In addition to the manual adjustments described above 
+      there is an "Autostretch" button.&nbsp;&nbsp; It behaves slightly 
+      differently depending on the "link" button (just to the left of the 
+      Autostretch button).&nbsp; &nbsp;When "linked" is true, the image 
+      statistics used to calculate the stretch parameters to apply&nbsp;are 
+      computed as an average across all three channels, which results in the 
+      existing colour balance being preserved.</font></p>
+      <p class=Standard><font size=2 face=Arial       >When "linked" is false, then the statistics are 
+      computed on a per channel basis which means that the colour channels are 
+      stretched independently which results in an implicit background 
+      neutralisation that tends to remove colour casts.</font></p>
+      <p class=Standard><FONT size=2       >Finally it is possible to adjust the parameters used 
+      for calculating the autostretch by right&nbsp;clicking the Autostretch 
+      button.&nbsp; These control the level of non-linearity applied by the auto 
+      stretch process.</FONT></p>
+      <p class=Standard><FONT size=2       >The&nbsp;Target Background parameter defines the 
+      median brightness of the background sky after the stretch.&nbsp;&nbsp; The 
+      theroetical range is [0.0, 1.0] with a default 
+      of&nbsp;0.125.&nbsp;&nbsp;&nbsp;You'd probably set a value in the range 
+      of&nbsp;.125 to .25 for an acceptable result.</FONT></p>
+      <p class=Standard><FONT size=2       >The Shadow Clipping parameter controls how far below 
+      the median the black point should be set.&nbsp; The value is in units of 
+      Median Absolute Deviation (MAD) which is a robust statistical measure of 
+      the variability of the data.&nbsp;&nbsp; Unlike the standard deviation, 
+      which is&nbsp;highly sensitive to extreme values, the MAD measures the 
+      typical distance from the median and is completely resistant to 
+      outliers.</FONT></p>
+      <p class=Standard><font face=Arial       ><FONT size=2>If the Preview 
+      check box is ticked (the default setting), then adjusting the parameters 
+      (by editing the spin box fields directly, or by selecting the spin box or 
+      slider and using the Page-Up and&nbsp;Page-Down keys for coarse changes, 
+      or the cursor up and down keys for finer changes), then the displayed 
+      image and histogram will change to reflect the parameter 
+      changes.&nbsp;&nbsp; However, to actually apply the changes you need to 
+      press the Apply button.</FONT></font></p></td>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 498px; WIDTH: 531px" border=0 alt="MTF stretch image" src="../images/english/mtf.png" width=261  valign="Top"></td></tr></TBODY></table></font></p>
+<table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  
+  <tr>
+    <td width="58%">
+      <p class=Standard><font face=Arial       ><STRONG>The ASinH Transformation 
+      or Stretch</STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial       >The ASinH&nbsp;Transformation amplifies the darker 
+      areas of the image.&nbsp;&nbsp; The&nbsp;parameters are the 
+      stretch&nbsp;factor (or beta), the black point value, and whether or not 
+      to use "Human-weighted luminance".<BR></font><font 
+      size=2 face=Arial><BR>For 
+      monochrome images, pixel values are modified using the following 
+      function:</p>
+      <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
+        <tr>
+          <td rowSpan=2 noWrap>pixel =&nbsp;</td>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(original - blackpoint) × asinh(original × stretch)</td></tr>
+        <tr>
+          <td style="PADDING: 2px 4px 0px 4px">original × asinh(stretch)</td></tr></table>
+      <P><font size=2 face=Arial>For color images, the function becomes:</font></P>
+      <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
+        <tr>
+          <td rowSpan=2 noWrap>pixel =&nbsp;</td>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(original - blackpoint) × asinh(rgb_original × stretch)</td></tr>
+        <tr>
+          <td style="PADDING: 2px 4px 0px 4px">rgb_original × asinh(stretch)</td></tr></table>
+      <P>The stretch factor (otherwise known as beta) can 
+      take values between 0.0 and 2000.0.&nbsp;&nbsp; Larger values result in a 
+      greater degree of image stretching being applied.<BR 
+      ><BR>The "black point" value has 
+      a range of&nbsp;[0.0000,&nbsp;0.20000].&nbsp;&nbsp; The value of 0.2 
+      implies that the blackpoint is set to 20% of the maximum possible ADU 
+      value.&nbsp;&nbsp;&nbsp; Values below the black point are treated as being 
+      black.</P>
+      <P>As rgb_original is an average of the three colour 
+      channels, one or two channel values will be greater than rgb_original and 
+      could therefore clip.&nbsp; To mitigate this problem the RGB blend 
+      algorithm (which was developed by the authors of the GHSAstro tool&nbsp;to 
+      adjust the "gain" applied to the channels) is used to ensure 
+      that&nbsp;such&nbsp;clipping does not&nbsp;occur.</P>
+      <P>When the Human-weighted luminance option is <EM 
+      ><STRONG>not 
+      ticked</STRONG></EM>, rgb_original is the mean of the three pixel values; 
+      when it is set, the weighting changes to 0.2126 for the red value, 0.7152 
+      for the green value and 0.0722 for the blue value, which gets results 
+      closer to human perceptual color balance.</P>
+      <P>In addition to the manual adjustments described 
+      above there is an "Autostretch" button which automatically estimates the 
+      black point and beta values from the current image.&nbsp;&nbsp; The black 
+      point is set to 2.5 sigma below the sky background level.</P>
+      <P>If the Preview check box is ticked (the default 
+      setting), then adjusting the parameters (by editing the spin box fields 
+      directly, or by selecting the spin box or slider and using the Page-Up 
+      and&nbsp;Page-Down keys for coarse changes, or the cursor up and down keys 
+      for finer changes), then the displayed image and histogram will change to 
+      reflect the parameter changes.&nbsp;&nbsp; However, to actually apply the 
+      changes you need to press the Apply button.</P>
+      <P>You should note that the stretch&nbsp;is 
+      "multiplicative", so if&nbsp; you&nbsp;Apply a&nbsp;stretch of 200.0, and 
+      then Apply&nbsp;a stretch of 10.0 the effective image stretch&nbsp;is 
+      2000.0.</FONT></P></td>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 515px; WIDTH: 533px" border=0 alt="ASinH stretch image" src="../images/english/asinh.png" width=261 height=238 ></TD></tr></table><font size=2 face=Arial>
+<p><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
+style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
+style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'>&nbsp;</P>
+<p>
+<table id=AutoNumber4 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td vAlign=top width="58%">
+      <p class=Standard><font face=Arial        valign="Top" width="58%"><STRONG 
+      >RGB Histogram</STRONG></FONT></P>
+      <p class=Standard><font size=2 face=Arial        valign="Top" width="58%">The RGB histogram allows 
+      visualisation of the distribution of pixel values for each channel (R, G, 
+      B) in the image.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >In addition, a Gaussian curve for each channel is 
+      drawn on top of the histogram data.</FONT></P>
+      <p class=Standard><font size=2 face=Arial 
+      >You can use the Colour Balance tab (see below) to 
+      adjust the image colour balance, and that will result in the histogram 
+      being re-drawn.<br></P></FONT></TD>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 268px; WIDTH: 413px" border=0 alt="RGB Histogram" src="../images/histogram.png" width=389 height=233 ></TD></TR></TBODY></TABLE></P></SPAN></SPAN></SPAN></SPAN></SPAN></FONT>
+<table id=AutoNumber4 
+style="HEIGHT: 392px; WIDTH: 85%; BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="85%" border=0>
+  
+  <tr>
+    <td vAlign=top width="50%"><font size=2 face=Arial       >
+      <p><STRONG><FONT size=3       face=Arial>Colour Balance 
+      Adjustment</FONT></STRONG></P>
+      <p class=Standard>The Colour Balance tab allows 
+      adjustment of the image colour balance.&nbsp;&nbsp; You should make this 
+      adjustment after Applying any image stretch.</FONT></P>
+      <p class=Standard><font size=2 face=Arial 
+      >If the Preview check box is ticked (the default 
+      setting), then adjusting the parameters (by selecting the 
+      appropriate&nbsp;slider and using the Page-Up and Page-Down keys for 
+      coarse changes, or the cursor keys for finer changes), then the displayed 
+      image and histogram will change to reflect the Colour Balance 
+      changes.&nbsp;&nbsp; However, as with the image stretch,&nbsp;to actually 
+      apply the changes you need to press the Apply button.</P></FONT></TD>
+    <td vAlign=top width="50%"><IMG style="HEIGHT: 361px; WIDTH: 730px" alt="" src="../images/english/colourbalance.png" width=1060 height=455 ></TD></TR></TABLE><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
+style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
+style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
+style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'>
+<p></SPAN></SPAN></SPAN></SPAN></SPAN><FONT size=2><FONT size=3 face=Arial>
+<table id=AutoNumber4 
+style="HEIGHT: 392px; WIDTH: 85%; BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="85%" border=0>
+  
+  <tr>
+    <td vAlign=top width="58%"><font size=2 face=Arial       >
+      <p><STRONG><FONT size=3       face=Arial       >Saturation&nbsp;Adjustment</FONT></STRONG></P>
+      <p class=Standard>The Saturation tab allows 
+      adjustment of the image colour saturation and vibrance. Typically you 
+      would want to use that after Applying an MTF Stretch, as unlike the ASinH 
+      Stretch, that transformation tends to desaturate colour images.</P>
+      <p class=Standard>The Saturation shift slider 
+      controls the overall colour saturation allowing you to either decrease it 
+      slightly or to increase it.&nbsp;&nbsp; The Vibrance slider control allows 
+      you to selectively boost the intensity of muted, less saturated colours in 
+      the image.</P>
+      <p class=Standard>If the Preview check box is ticked 
+      (the default setting), then adjusting the parameters (by selecting the 
+      appropriate&nbsp;slider and using the Page-Up and Page-Down keys for 
+      coarse changes, or the cursor keys for finer changes), then the displayed 
+      image and histogram will change to reflect the changes you have 
+      made.&nbsp;&nbsp; However, as with the image stretch,&nbsp;to actually 
+      apply the changes you need to press the Apply button.</FONT><font size=2       face=Arial></P></FONT></TD>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 386px; WIDTH: 473px" alt="" src="../images/english/saturationtab.png" width=1060 height=455 ></TD></TR></TABLE><STRONG>Undo/Redo adjustment parameters</STRONG></FONT> </FONT></P>
+<p class=MsoNormal style="MARGIN: 0cm" align=justify><FONT size=2><FONT face=Arial>On the bottom 
+of each tab a set of buttons is available:<br>- to apply 
+the last modifications to the picture<br>- to undo the last 
+applied modifications<br>- to redo the last undone 
+modifications<br>- to reset all the values<br></FONT><br><FONT face=Arial>Loading a picture</FONT> </FONT></P>
+<p class=MsoNormal style="MARGIN: 0cm" align=justify><br><FONT size=2 face=Arial>DeepSkyStacker 
+can load&nbsp;</FONT><FONT face=Arial><FONT size=2> TIFF images (8, 16 and 32 bit; monochrome or RGB) or FITS 
+images (8, 16, 32 and 64 bit; monochrome or RGB).<br>At the 
+end of the stacking process the image created by the stacking process 
+is&nbsp;loaded automatically .<br></FONT><br></FONT><br><FONT color=#ff0000 face=Arial>Saving the resulting picture</FONT></P>
+<table id=AutoNumber7 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="87%" border=0>
+  
+  <tr>
+    <td width="56%">
+      <p class=Standard><font size=2 face=Arial       >DeepSkyStacker can save the resulting image as 16 or 
+      32 bit TIFF or FITS&nbsp; files using two methods:</FONT></P>
+      <UL>
+        <LI>
+        <div class=Standard><font size=2 face=Arial         >Applying the adjustments:&nbsp; This saves the 
+        image with any changes you have made using the&nbsp;"Apply" 
+        button.&nbsp;&nbsp; You should use this if you plan to do further 
+        adjustments in other software.<BR></FONT></DIV>
+        <LI>
+        <div class=Standard><font size=2 face=Arial         >Not applying the adjustments:&nbsp;&nbsp; This 
+        saves the image without any changes that you have made using 
+        the&nbsp;"Apply" button.&nbsp;&nbsp; You should use this if you plan to 
+        do all post processing in other software.<br 
+        >&nbsp;</FONT></DIV></LI></UL></TD>
+    <td width="46%"><IMG style="HEIGHT: 123px; WIDTH: 415px" border=0 alt="" src="../images/english/saveoptions.png" width=314 height=84 ></TD></TR></TABLE>
+<p><font size=2 face=Arial>For more 
+information about the saving methods you can read the <A href="faq.htm#saveresult" >faq</A>.</FONT></P>
+<hr color=#0000ff>
+
+<p align=justify><b><font color=#ff0000 size=4 face=Arial><a name=creatingstarmask></A>Create a Star Mask<br></FONT></B><font size=2 face=Arial>Using a Star Mask is often very useful during 
+post-processing to use different processing techniques for the stars and for the 
+rest of the image.<br>The Create a Star Mask feature may be 
+used to create a variety of star masks that can be used later in any software 
+you are using to post process (Photoshop, PixInsight, ...).<br><br><font color=#ff0000>DeepSkyStacker will&nbsp;only creating star mask files. 
+It&nbsp;does not use them in any way.</FONT><br>You can 
+view this feature as a tool intended to provide quickly and simply a star mask 
+file based on real star detection.</FONT></P>
+<table id=AutoNumber21 cellSpacing=1 width="100%" border=0 
+  >
+  <tr>
+    <td vAlign=top width="44%">
+      <p class=Standard><font size=2 face=Arial       ><b>What is a star mask?</B><br 
+      >A star mask is a synthetic grayscale image on which 
+      each bright enough star is replaced by a round white area which is fading 
+      to black following a curve.<br><br 
+      >You can see an example of a star mask on the 
+      right.<br>Mouse over the text to see <b 
+      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Stars.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Field';" href="javascript:void(0);" >the image</A></B> or <b 
+      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Mask.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Mask';" href="javascript:void(0);" >the star mask</A></B>.</FONT></P></TD>
+    <td width="56%">
+      <p align=center><IMG id=STARMASK01 border=0 name=STARMASK01 src="../images/StarMask_Stars.jpg" width=279 align=center height=291 ><br 
+      ><font size=2 face=Arial><b 
+      id=STARMASK01TEXT name="STARMASK01TEXT">Star 
+      Field</B></FONT></P></TD></TR>
+  <tr>
+    <td vAlign=top width="44%">
+      <p class=Standard><font size=2 face=Arial       ><b>Star Mask Creation</B><br 
+      >To create a Star Mask you must load an image in the 
+      processing tab.<br>&nbsp;</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Then just click on the Create Star Mask... menu on 
+      the right and the dialog on the right will open.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >From there you can change the shape of the stars in 
+      the mask, the star detection threshold and a few other parameters.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Once you are done, just click on the OK button and 
+      you will be asked to select a file (either a TIFF or a FITS file) in which 
+      the star mask will be saved.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >The saved file is always a grayscale 16 bit image. It 
+      is not automatically loaded by DeepSkyStacker.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >The star mask is always created from the image as you 
+      see it in DeepSkyStacker which means with the current adjustments 
+      applied.</FONT></P></TD>
+    <td width="56%">
+      <p align=center><IMG border=0 src="../images/english/CreateStarMask.jpg" width=407 height=401 ></P></TD></TR></TABLE>
+<hr color=#0000ff>
+
+<p><font color=#ff0000 size=4 face=Arial><b><a name=imagelist></A>The Picture List<br></B></FONT><font size=2 face=Arial>The 
+picture list, common to Registering and Stacking processes contains all the 
+pictures used by the registering and stacking processes.<br>- Light frames<br>- Dark frames<br>- Flat frames<br>- bias/offsets 
+frames<br><br>Only the checked 
+pictures are used by the registering and stacking processes.<br><br>The list contains the following 
+columns:</FONT></P>
+<table id=AutoNumber1 cellSpacing=1 width="100%" border=1 
+  >
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Checkbox</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>checked if the picture should be 
+      used</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >Path</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Path to the picture file</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>File</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Name of the picture file</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >Type</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Picture type: <br>Light<br 
+      >Dark<br>Flat<br 
+      >Dark Flat<br>Bias</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Score</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Picture score computed by the registering 
+      process or <br>N/A for dark, flat and bias/offsets 
+      frames.<br>When you have selected a frame as the 
+      reference frame using the <A href="#contextmenu" >context menu</A>, the score is preceded by 
+      (*). If it has not been registered yet, (*) NC is displayed.</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >X offset (in pixels) computed for the stacking 
+      process</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>dY</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Y offset (in pixels) computed for the 
+      stacking process</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >Angle</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Rotation angle (in °) computed for the stacking 
+      process</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Date/Time</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Date and Time of the file</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >Size</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Size of the picture in pixel (Width x 
+    Height)</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>CFA</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Yes if the picture is resulting from a 
+      Color Filter Array (CFA) which is the case of all the RAW pictures using 
+      <A href="technical.htm#rawdecod" >a Bayer matrix</A>.</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >Depth</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Type (gray levels or RGB) and number of bits per 
+      channel of the picture.</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Infos</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Extra information about the picture (RAW 
+      with DSLR information, TIFF or Other)</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >ISO Speed</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >ISO Speed of the picture</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Exposure</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Exposure time of the picture</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum value. (in pixel)<br 
+      >This is the average for all the detected 
+    stars</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Stars</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Number of detected stars.<br 
+      >When a comet position is set a +(C) is appended to 
+      the number of stars</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Sky Background</FONT></TD>
+    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Sky background value for registered image 
+      in %</FONT></TD></TR></TABLE>
+<p><font size=2 face=Arial>You can 
+sort the list on any column by clicking on the column header (and by clicking 
+again to reverse the sort order).<br><br>You can change the columns order and each column width. 
+Everything is saved after each use of DeepSkyStacker. The column widths order 
+will be reloaded the next time DeepSkyStacker is used.<br><br>You can preview a picture from the 
+list by selecting it.<br>If the selected picture is a RAW 
+file, the RAW DDP settings will be used to decode the RAW file before previewing 
+it.</FONT></P>
+<table id=AutoNumber11 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="94%" border=0>
+  
+  <tr>
+    <td vAlign=top width="38%">
+      <p class=Standard><font size=2 face=Arial       ><a name=contextmenu></A>You can 
+      select multiple files in the list.<br><br 
+      >A context menu is available (mouse right button) to 
+      manually select the reference frame of the stack, change the file type, 
+      check or uncheck the files, remove the files from the picture list or 
+      view, edit the properties of the files copy the list content to the 
+      clipboard or definitively erase files from the disk.<br 
+      >&nbsp;</FONT></P>
+      <div align=center>
+      <center>
+      <table id=AutoNumber19 cellSpacing=1 width="90%" border=1 
+      >
+        
+        <tr>
+          <td bgColor=#ebe9ed width="100%">
+            <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align=justify 
+            ><font size=2 face=Arial>If 
+            you select a reference frame that is not checked, the offsets will 
+            be computed from this reference frame even if the reference frame 
+            will not be stacked. This is not possible when <A href="#channeltab" >Channel 
+            Combination</A> is enabled.<br><br 
+            >There can only be one reference frame, 
+            whichever groups the frames are in. Selecting another one replaces 
+            it.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+      <p>&nbsp;</P></TD>
+    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Context menu" src="../images/english/ContextMenu.jpg" width=182 height=247 ><br 
+      >&nbsp;</TD></TR>
+  <tr>
+    <td vAlign=top width="38%">
+      <p class=Standard><font size=2 face=Arial       >The properties dialog may be used to change the 
+      picture type, and temporarily (only for the current session) the ISO speed 
+      and exposure time of one or more pictures.<br><br 
+      >When changing the ISO speed and exposure time, no 
+      change is made to the real files. The values are only stored in memory for 
+      the duration of the current session.</FONT></P></TD>
+    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - File Properties" src="../images/english/Properties.jpg" width=399 height=312 ></TD></TR></TABLE>
+<hr color=#0000ff>
+
+<p><b><font color=#ff0000 size=4 face=Arial><a name=imagepreview></A>Picture Preview<br></FONT></B><font size=2 face=Arial>The 
+picture preview is used to quickly view a picture from the picture list 
+(Registering and Stacking Tabs) or to view the picture being processed 
+(Processing Tab).<br><br>You can zoom 
+in and zoom out by pointing the mouse and using the wheel. This is the only way 
+to pan and to zoom.</FONT></P>
+<p><font face=Arial><b>Star and Comet editing</B></FONT></P>
+<table id=AutoNumber6 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
+cellSpacing=0 cellPadding=0 width="78%" border=0>
+  
+  <tr>
+    <td vAlign=top width="53%">
+      <p class=Standard><font size=2 face=Arial       >When a light frame is selected in the registering and 
+      stacking tab it is possible:<BR></FONT></P><font       size=2 face=Arial>
+      <UL>
+        <LI>
+        <div class=Standard>To edit the star positions: 
         Stars detected by DeepSkyStacker will be coloured green.&nbsp;&nbsp; You 
         can select extra stars or deselect the ones DeepSkyStacker detected by 
-        left clicking with the mouse.</div>
+        left clicking with the mouse.</DIV>
         <LI>
-    <div class="Standard">
-                   
-       </font><font face="Arial" size="2">
-                  To 
-    edit the comet position</font></DIV>
+        <div class=Standard></FONT><font size=2 face=Arial         >To edit the comet position</FONT></DIV>
         <LI>
-    <div class="Standard"><font face="Arial" size="2">
-     To create and edit (move/resize) a <A href="technical.htm#customrect">
-    custom rectangle</A>
-                   
-       </font></div></LI></UL>
-    <p class="Standard"><font face="Arial" size="2">
-    You can select one of the above modes using the toolbar in the bottom right 
-    corner of the image.</font></p>
-    <p class="Standard"><font face="Arial" size="2">The last item of the toolbar 
-    is used to save the changes.</font></p>
+        <div class=Standard><font size=2 face=Arial         >To create and edit (move/resize) a <A href="technical.htm#customrect" >custom rectangle</A> 
+        </FONT></DIV></LI></UL>
+      <p class=Standard><font size=2 face=Arial       >You can select one of the above modes using the 
+      toolbar in the bottom right corner of the image.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >The last item of the toolbar is used to save the 
+      changes.</FONT></P>
       <p>
-      <table border="1" cellspacing="1" width="90%" id="AutoNumber22">
+      <table id=AutoNumber22 cellSpacing=1 width="90%" border=1 
+      >
+        
         <tr>
-          <td width="100%" bgcolor="#ffff99">
-          <p class="Standard"><font face="Arial" size="2" color="#ff0000"><b>
-          Comet editing note:</b><br>
-          The comet center may not be automatically detected by DeepSkyStacker.<br>
-          To <b>force</b> the comet to a given&nbsp; position hold down the 
-          <b>Shift</b> key while positioning the comet center.</font></p></td>
-        </tr>
-      </table></p>
-    </td>
+          <td bgColor=#ffff99 width="100%">
+            <p class=Standard><font color=#ff0000 size=2             face=Arial><b>Comet 
+            editing note:</B><br>The comet center may not 
+            be automatically detected by DeepSkyStacker.<br 
+            >To <b>force</B> the comet 
+            to a given&nbsp; position hold down the <b 
+            >Shift</B> key while positioning the comet 
+            center.</FONT></P></TD></TR></TABLE></P></TD>
     <td width="47%">
-    <p align="center"><IMG border=0 src="../images/EditToolbar.jpg" width=279 height=265></p></td>
-  </tr>
+      <p align=center><IMG border=0 src="../images/EditToolbar.jpg" width=279 height=265 ></P></TD></TR>
   <tr>
     <td width="53%">
-    <p class="Standard"><font face="Arial" size="2">When used from the processing 
-    tab, the picture preview may be used to select a part of the image by 
-    drawing a rectangle directly on the picture.  </font>
-    </p>
-    <p class="Standard"><font face="Arial" size="2">This rectangle is used on one hand to apply 
-    the adjustments only to this rectangle and on the other hand, optionally, to 
-    save only a part of the image.<br>
-&nbsp;</font></p>
-    <p class="Standard"><font face="Arial" size="2">If no rectangle is defined the adjustments 
-    are applied to the full image.</font></p>
-    <p class="Standard"><font face="Arial" size="2">In all the cases, when the 
-    image is saved 
-    to disk the adjustments are applied to the full image.</font><p>&nbsp;</p></td>
+      <p class=Standard><font size=2 face=Arial       >When used from the processing tab, the picture 
+      preview may be used to select a part of the image by drawing a rectangle 
+      directly on the picture. </FONT></P>
+      <p class=Standard><font size=2 face=Arial       >This rectangle is used on one hand to apply the 
+      adjustments only to this rectangle and on the other hand, optionally, to 
+      save only a part of the image.<br>&nbsp;</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >If no rectangle is defined the adjustments are 
+      applied to the full image.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >In all the cases, when the image is saved to disk the 
+      adjustments are applied to the full image.</FONT> 
+      <p>&nbsp;</P></TD>
     <td width="47%">
-    <p align="center">
-    <IMG border=0 alt="Selection rectangle used to process only a part of the picture" src ="../images/PreviewRect.jpg" width=203 height=230 ></p></td>
-  </tr>
-</table>
-<hr color="#0000ff">
-<p><b><font face="Arial" size="4" color="#ff0000"><a name="rawddp"></a>
-Raw and FITS DDP settings<br>
-</font></b><font face="Arial" size="2">The Raw DDP settings dialog gives access 
-to all the parameters used while developing a RAW file to transform it into a picture.</font></p>
+      <p align=center><IMG border=0 alt="Selection rectangle used to process only a part of the picture" src="../images/PreviewRect.jpg" width=203 height=230 ></P></TD></TR></TABLE>
+<hr color=#0000ff>
 
-<table border="0" cellpadding="5" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="82%" id="AutoNumber10">
+<p><b><font color=#ff0000 size=4 face=Arial>DD<A name=rawddp></A>P 
+(Digital Development Process) settings<br></FONT></B><font size=2 face=Arial>The DDP settings dialog gives access to 
+all the parameters used while developing a&nbsp;image file to transform it into 
+a picture.</FONT></P>
+<p>
+<table id=AutoNumber10 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
+  
   <tr>
-    <td width="61%" valign="top">
-    <p class="Standard"><font face="Arial"><b>RAW Files<br>
-    </b></font><font face="Arial" size="2"><br>
-         The parameters are:</font></p><font face="Arial" size="2">
+    <td vAlign=top width="50%">
+      <p class=Standard><font face=Arial       ><b>Image&nbsp;Adjustment (or 
+      Colour Adjustment)<br></B></FONT><br 
+      ><FONT face=Arial><FONT size=2       >The parameters are: </FONT></FONT></P>
       <UL>
         <LI>
-    <div class="Standard">Balance of the RGB 
-        channels</div>
+        <div class=Standard><FONT size=2 face=Arial         >The overall image brightness which applies to the 
+        green channel</FONT></DIV>
         <LI>
-    <div class="Standard">White balance</div>
-        <LI>
-    <div class="Standard">Interpolation mode</div></LI></UL>
-    <p class="Standard">The Color Adjustment is applied 
-      after the White Balance adjustments for Daylight White Balance (the 
-      default) or Camara White Balance (if selected).&nbsp;&nbsp; The white 
-      balance adjustment values are extracted from the RAW files by&nbsp;<A 
-      href="https://www.libraw.org/">LibRaw</A>&nbsp;Copyright �&nbsp;2008-2019 
-      LibRaw LLC.&nbsp; LibRaw is&nbsp;based upon the original DCRaw decoder for 
-      RAW files written by Dave Coffin.&nbsp; Use Auto White Balance is no 
-      longer supported.<BR>
-    <br>
-    The values for the <font color="#ff0000">Red</font> and
-    <font color="#0000ff">Blue</font> scales are relative to the
-    <font color="#008000">Green</font>.<br>
-    The luminance adjustment applies to all three channels.</font></P>
-    <p class="Standard"><font face="Arial" size="2">
-    More information about the interpolation mode and the specific behavior of the 
-    Bayer matrix optimization, is available in the
-    <A href="technical.htm#rawdecod">technical details</A>.</font></p>
-    <p>&nbsp;</p></td>
-    <td width="39%">
-    <IMG border=0 alt="Raw DDP settings" src  ="../images/dutch/rawddp.jpg" width=443 align=right height=549 ></td>
-  </tr>
-</table>
-
-<p>&nbsp;</p>
-
-<table border="0" cellpadding="5" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="82%" id="AutoNumber13">
+        <div class=Standard><FONT size=2 face=Arial         >The brightness of the Red and Blue channels 
+        relative to the Green channel.<BR 
+      ></FONT></DIV></LI></UL>
+      <p class=Standard><FONT face=Arial       ><FONT size=2       >Image&nbsp;Adjustment (or Color Adjustment) is 
+      applied after the image has been read and scaled appropriately for the 
+      type of image (Raw, FITS or TIFF), and after all calibration frames have 
+      been applied.&nbsp;&nbsp;&nbsp;<SPAN style="mso-spacerun: yes" 
+      > </SPAN>If you use these adjustments, as you increase 
+      the values beyond the default value of 1.0, more and more pixels will 
+      become saturated. <o:p></O:P></FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT face=Arial><FONT size=2       >The brightness (or luminance) adjustment applies 
+      equally to all three channels.<SPAN style="mso-spacerun: yes" 
+      >&nbsp; </SPAN>The values for the <FONT color=#ff0000       >Red</FONT> and <FONT color=#0000ff       >Blue</FONT> scale factors are relative to the <FONT       color=#008000>Green</FONT> channel whose scale factor 
+      is the brightness value.<o:p></O:P></FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
+      <p><FONT face=Arial><FONT size=2       >If you wish to scale 12 bit TIFF or FITS files to 16 
+      bits, then this can be done by setting a brightness value of 16.<BR 
+      ><BR>This can also be useful if 
+      you want to set the channel balance for FITS or CFA format TIFF files 
+      based on the documentation for your camera. </FONT></FONT></P></TD>
+    <td width="50%"><IMG alt="" src="../images/english/imageadjustment.png" ></TD></TR></TABLE></P>
+<table id=AutoNumber10 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
+  
   <tr>
-    <td width="61%" valign="top">
-    <p class="Standard"><b><font face="Arial"><a name="fitssettings"></a>FITS</font></b><font face="Arial"><b> 
-    Files<br>
-    </b></font><font face="Arial" size="2"><br>
-    The only setting in this tab used for all FITS files is the Brightness 
-    value.<br>
-    It may be used to scale up 12 bit images to 16 bits images (use a value of 
-    16 to do so).</font></p>
-    <p class="Standard"><font face="Arial" size="2">All the other settings are <b>only used</b>
-                        
-              with 16 bit B&amp;W 
-    FITS files created by a DSLR or a color CCD camera.</font></p>
-    <p class="Standard"> <FONT face=Arial><FONT size=2><SPAN lang=nl 
-      class="tlid-translation translation"><SPAN title="">Als het selectievakje 
-      "Zwart-wit 16-bits FITS Bestanden zijn RAW&nbsp; ..." <STRONG>niet is 
-      geselecteerd</STRONG>, probeert DeepSkyStacker automatische detectie van 
-      de CFA-matrix te gebruiken op basis van FITS-trefwoorden zoals BAYERPAT, 
-      COLORTYP en MOSAIC (voor Meade DSI-kleurencamera's).</SPAN> <SPAN 
-      title="">Als het FITS-bestand deze trefwoorden niet bevat of als het 
-      onjuiste patroon in het bestand is opgegeven, kunt u het selectievakje 
-      inschakelen en de camera / het patroon kiezen dat moet worden gebruikt 
-      zoals in eerdere releases van DeepSkyStacker.</SPAN></SPAN>           
-        <br>
-    <br>
-    The first step is to select 
-      the DSLR or the CCD camera used to take the images from the list. This is 
-      necessary to use the correct Bayer Filter Pattern that will be used to 
-      decode the image transforming them from B&amp;W to color 
-      images.</FONT></FONT>
-                        
-                  
-              </p>
-    <p class="Standard"><font face="Arial" size="2">The parameters are:<br>
-    - balance of the RGB channels<br>
-    - interpolation mode<br>
-    <br>
-    About the channels balance it is  important to enter the  values 
-    used by your DSLR or CCD camera.<br>
-    <br>
-    The values for the <font color="#ff0000">Red</font> and
-    <font color="#0000ff">Blue</font> scales are relative to the
-    <font color="#008000">Green</font>.<br>
-    The luminance adjustment applies to all three channels.</font></p>
-    <p class="Standard"><font face="Arial" size="2">
-    More information about the interpolation mode and the specific behavior of the 
-    Bayer matrix optimization is available in the
-    <A href="technical.htm#rawdecod">technical details</A>.</font></p>
-    <p>&nbsp;</p></td>
-    <td width="39%">
-    <IMG border=0 alt="Raw DDP settings" src  ="../images/dutch/fitsddp.jpg" width=443 align=right height=549 ></td>
-  </tr>
-</table>
-
-<script type="text/javascript">
+    <td vAlign=top width="50%">
+      <p class=Standard><font face=Arial       ><b>RAW Files<br 
+      ></B></FONT><br><FONT face=Arial       ><FONT size=2>The parameters are: 
+      </FONT></FONT></P>
+      <UL>
+        <LI>
+        <div class=Standard><FONT size=2 face=Arial         >White balance </FONT></DIV>
+        <LI>
+        <div class=Standard><FONT size=2 face=Arial         >Interpolation mode </FONT></DIV></LI></UL>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial>By 
+      default DeepSkyStacker will use Daylight White Balance, unless either "No 
+      White Balance Processing" or "Use Camera White Balance" is selected.<SPAN 
+      style="mso-spacerun: yes">&nbsp;&nbsp; </SPAN>If you 
+      select "No White Balance Processing", then no white balance scaling is 
+      performed at all, which is desirable if you are using software such as 
+      StarTools to post process your stacked images.<BR><BR 
+      >In most other cases we recommend that you use 
+      Daylight White Balance, as this option minimizes the effort required to 
+      achieve a correct color balance during post-processing.</FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial><STRONG 
+      >Original manufacture Astrophotography 
+      DSLRs</STRONG></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       >For specialised cameras such as the Canon EOS 20Da / 
+      60Da / Ra and the Nikon D801A, you should set the camera to use Daylight 
+      White Balance and&nbsp;select "Use Camera White Balance" in 
+      DeepSkyStacker.&nbsp;&nbsp; The Daylight White Balance coefficients in the 
+      raw file will result in correct colour rendition in this 
+      case.</FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       >Choosing&nbsp;"Use Daylight White Balance" for an EOS 
+      60Da (for example), will result in a distinct pink colour 
+      cast.&nbsp;&nbsp; The reason for this is that the raw file reports that 
+      the camera is an EOS 60D (not a 60Da) whch means that LibRaw uses the 
+      white balance coefficients for the EOS 60D which aren't correct for an EOS 
+      60Da.</FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT color=#ff0000       face=Arial><STRONG>DSLRs 
+      modified for Astrophotography (H-Alpha 
+      modification)</STRONG></FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial>You 
+      should probably select "Use Daylight White Balance" for this type of 
+      camera, even though it will result in&nbsp;a distinct pink colour cast 
+      which you will need to remove in post processing.&nbsp;&nbsp; There's no 
+      way that DSS can solve this automatically.</FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial><STRONG 
+      >Auto White Balance</STRONG></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial 
+      >&nbsp;</P></FONT></FONT></FONT></FONT>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><o:p></O:P></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT face=Arial><FONT size=2       >The option to choose Use Auto White Balance is no 
+      longer supported because it resulted in each frame getting its own unique 
+      white balance which messed up dark and flat frame processing.<SPAN 
+      style="mso-spacerun: yes">&nbsp; </SPAN>However, if 
+      you really want to use Auto White Balance, set your camera to Auto White 
+      Balance and select "Use Camera White Balance".<BR 
+      ><o:p></O:P></FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial>The 
+      white balance adjustment values are extracted from the RAW files by LibRaw 
+      Copyright © 2008-2019 LibRaw LLC.<SPAN style="mso-spacerun: yes" 
+      >&nbsp; </SPAN>LibRaw is based upon the original DCRaw 
+      decoder for RAW files written by Dave Coffin.</FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial>More 
+      information about the interpolation mode and the specific behavior of the 
+      Bayer matrix optimization, is available in the </FONT><A href="technical.htm#rawdecod" ><FONT face=Arial       ><FONT size=2>technical details 
+      </FONT></FONT></A><FONT size=2 face=Arial>.</FONT></P>
+      <p>&nbsp;</P></TD>
+    <td width="50%"><IMG alt="" src="../images/english/rawddp.png" ></TD></TR></TABLE>
+<p>&nbsp;</P>
+<table id=AutoNumber13 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
+  
+  <tr>
+    <td vAlign=top width="50%">
+      <p class=Standard><b><font       face=Arial><a name=fitssettings 
+      ></A>FITS</FONT></B><font face=Arial       ><b> Files<br 
+      ></B></FONT><font size=2 face=Arial       ><br></FONT><font size=2       face=Arial>If the check box "Single plane 16 bit FITS 
+      files are&nbsp;from ..." is <STRONG>not 
+      selected</STRONG>, DeepSkyStacker will attempt to use automatic detection 
+      of the&nbsp;&nbsp;CFA matrix based upon FITS keywords such as BAYERPAT, 
+      COLORTYP, and MOSAIC (for Meade DSI colour cameras).&nbsp;&nbsp; If the 
+      FITS file doesn't contain these keywords or the incorrect pattern is 
+      specified in the file, you may select the check box and choose the 
+      camera/pattern to be used as in earlier releases of DeepSkyStacker. 
+      </FONT></P>
+      <p class=Standard><font size=2 face=Arial       >The first step is to select the DSLR or the CCD 
+      camera used to take the images from the list. This is necessary to use the 
+      correct Bayer Filter Pattern that will be used to decode the image 
+      transforming them from B&amp;W to color images.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >The settings control the values used for:<br 
+      >- FITS DATAMIN and DATAMAX values<br 
+      >- interpolation mode<br><br 
+      ></FONT><font size=2 face=Arial       >More information about the interpolation mode and the 
+      specific behavior of the Bayer matrix optimization is available in the <A href="technical.htm#rawdecod" >technical details</A>.</FONT></P>
+      <p>&nbsp;</P></TD>
+    <td width="50%"><IMG alt="" src="../images/english/fitsddp.png" ></TD></TR></TABLE>
+<script type=text/javascript>
 var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
 document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
+</SCRIPT>
+
+<script type=text/javascript>
 try {
 var pageTracker = _gat._getTracker("UA-7477345-1");
 pageTracker._trackPageview();
-} catch(err) {}</script>
+} catch(err) {}</SCRIPT>
 
 </body>
 
