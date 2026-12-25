@@ -5,6 +5,8 @@
 #define _NO_EXCEPTION
 #include "matrix.h"
 #include "Workspace.h"
+#include <array>
+#include <QRectF>
 
 constexpr int MINPAIRSTOBISQUARED = 25;
 constexpr int MINPAIRSTOBICUBIC	= 40;
@@ -1017,11 +1019,33 @@ bool CMatchingStars::ComputeLargeTriangleTransformation(CBilinearParameters& Bil
 	const auto TargetStar = [&targetStarDistances, &targetStarIndices](const size_t ndx) { return targetStarDistances[targetStarIndices[ndx]]; };
 	const auto ReferenceStar = [&dist = m_vRefStarDistances, &ind = m_vRefStarIndices](const size_t ndx) { return dist[ind[ndx]]; };
 
-	// We use a std::span to speed up the lower_bound() in debug mode. This avoids all those iterator checks.
-	const auto GetRefStarDistance = [refDst = std::span(std::as_const(m_vRefStarDistances))](const int star1, const int star2) -> float
+	//
+	// The loops below need the distance between two given stars around a hundred million times for 100 stars, so
+	// searching the sorted vectors each time took most of the time of the whole matching. Therefore copy the
+	// distances to tables with one row and one column per star, where they can be looked up directly.
+	//
+	constexpr auto CreateDistanceTable = [](const STARDISTVECTOR& distances, const size_t nrStars) -> std::vector<float>
 	{
-		const auto it = std::ranges::lower_bound(refDst, CStarDist(star1, star2));
-		return it == std::ranges::end(refDst) ? 0.0 : it->m_fDistance;
+		std::vector<float> table(nrStars * nrStars, 0.0f);
+		for (const CStarDist& distance : distances)
+		{
+			// Each pair of stars is only once in the vector, but may be looked up in either order.
+			table[distance.m_Star1 * nrStars + distance.m_Star2] = distance.m_fDistance;
+			table[distance.m_Star2 * nrStars + distance.m_Star1] = distance.m_fDistance;
+		}
+		return table;
+	};
+	const std::vector<float> refDistanceTable = CreateDistanceTable(m_vRefStarDistances, m_vRefStars.size());
+	const std::vector<float> tgtDistanceTable = CreateDistanceTable(targetStarDistances, m_vTgtStars.size());
+
+	// The pointers avoid the index checks of std::vector in debug mode.
+	const auto GetRefStarDistance = [table = refDistanceTable.data(), nrStars = m_vRefStars.size()](const int star1, const int star2) -> float
+	{
+		return table[static_cast<size_t>(star1) * nrStars + static_cast<size_t>(star2)];
+	};
+	const auto GetTgtStarDistance = [table = tgtDistanceTable.data(), nrStars = m_vTgtStars.size()](const int star1, const int star2) -> float
+	{
+		return table[static_cast<size_t>(star1) * nrStars + static_cast<size_t>(star2)];
 	};
 
 	for (size_t i = 0, j = 0; i < targetStarDistances.size() && j < m_vRefStarDistances.size();)
@@ -1046,11 +1070,8 @@ bool CMatchingStars::ComputeLargeTriangleTransformation(CBilinearParameters& Bil
 			{
 				if ((lTgtStar3 != lTgtStar1) && (lTgtStar3 != lTgtStar2))
 				{
-					auto it = std::ranges::lower_bound(targetStarDistances, CStarDist(lTgtStar1, lTgtStar3));
-					const double fTgtDistance13 = it == std::ranges::end(targetStarDistances) ? 0.0 : it->m_fDistance;
-
-					it = std::ranges::lower_bound(targetStarDistances, CStarDist(lTgtStar2, lTgtStar3));
-					const double fTgtDistance23 = it == std::ranges::end(targetStarDistances) ? 0.0 : it->m_fDistance;
+					const double fTgtDistance13 = GetTgtStarDistance(lTgtStar1, lTgtStar3);
+					const double fTgtDistance23 = GetTgtStarDistance(lTgtStar2, lTgtStar3);
 
 					const double fRatio = std::max(fTgtDistance13, fTgtDistance23) / fTgtDistance12;
 					// Filter triangle because :
@@ -1183,7 +1204,69 @@ bool CMatchingStars::ComputeCoordinateTransformation(CBilinearParameters& Biline
 	// different target stars used. A genuine match uses most of the stars (93 distinct stars for 100 stars in
 	// one test). Require 8 + max(2, n/10) distinct stars, n being the smaller number of stars in the two frames.
 	//
-	const auto IsConfirmed = [this]() -> bool
+	// With a small overlap, as between the frames of a mosaic, a genuine match can't reach that number: if only a
+	// quarter of each frame is in the overlap, so is only a quarter of its stars. Therefore a smaller number is
+	// accepted too, but only if everything else shows that the match is genuine: see IsGoodPartialOverlap.
+	//
+	const auto IsGoodPartialOverlap = [this, &BilinearParameters](const size_t agreeingStars) -> bool
+	{
+		// These are the 8 stars that any transformation can be made to fit, and at least two more to confirm it.
+		constexpr size_t MinimumAgreeingStars = 10;
+		if (agreeingStars < MinimumAgreeingStars)
+			return false;
+
+		//
+		// The matching looks for stars that have the same distances from each other in both frames, so a genuine
+		// transformation only moves and rotates the frame: its edges keep their lengths, and its diagonals too (if
+		// they did not, it would be skewed). One that was fitted to random pairs almost always distorts it.
+		//
+		constexpr double MaxLengthChange = 0.02;
+		const double width = m_lWidth;
+		const double height = m_lHeight;
+		const std::array<QPointF, 4> corners{ QPointF{ 0, 0 }, QPointF{ width, 0 }, QPointF{ width, height }, QPointF{ 0, height } };
+		for (size_t i = 0; i < corners.size(); ++i)
+		{
+			for (size_t j = i + 1; j < corners.size(); ++j)
+			{
+				const QPointF before = corners[j] - corners[i];
+				const QPointF after = BilinearParameters.transform(corners[j]) - BilinearParameters.transform(corners[i]);
+				const double length = std::hypot(before.x(), before.y());
+				if (std::abs(std::hypot(after.x(), after.y()) - length) > MaxLengthChange * length)
+					return false;
+			}
+		}
+
+		//
+		// Finally, a good part of the stars in the overlap must agree. Not all, as each frame may have some faint stars
+		// that were not detected in the other one.
+		//
+		// The overlap contains the target stars that are transformed to inside of the reference frame. The reference
+		// stars in it are those that are inside of the transformed target frame, which is the case if they are on the
+		// same side of all four of its edges.
+		//
+		constexpr double MinimumAgreeingFraction = 0.4;
+		const QRectF frame{ 0, 0, width, height };
+		const auto targetStarsInOverlap = std::ranges::count_if(m_vTgtStars,
+			[&](const QPointF& star) { return frame.contains(BilinearParameters.transform(star)); });
+		const auto referenceStarsInOverlap = std::ranges::count_if(m_vRefStars,
+			[&](const QPointF& star)
+			{
+				int nrLeft = 0;
+				for (size_t i = 0; i < corners.size(); ++i)
+				{
+					const QPointF start = BilinearParameters.transform(corners[i]);
+					const QPointF edge = BilinearParameters.transform(corners[(i + 1) % corners.size()]) - start;
+					const QPointF toStar = star - start;
+					if (edge.x() * toStar.y() - edge.y() * toStar.x() > 0)
+						++nrLeft;
+				}
+				return nrLeft == 0 || nrLeft == 4;
+			});
+		return static_cast<double>(agreeingStars)
+			>= MinimumAgreeingFraction * static_cast<double>(std::min(targetStarsInOverlap, referenceStarsInOverlap));
+	};
+
+	const auto IsConfirmed = [this, &IsGoodPartialOverlap]() -> bool
 	{
 		constexpr size_t MinimumFitPairs = 8;
 		const size_t nrStars = std::min(m_vRefStars.size(), m_vTgtStars.size());
@@ -1201,7 +1284,7 @@ bool CMatchingStars::ComputeCoordinateTransformation(CBilinearParameters& Biline
 		}
 		const size_t agreeingStars = std::min(refStars.size(), tgtStars.size());
 
-		const bool confirmed = agreeingStars >= requiredStars;
+		const bool confirmed = agreeingStars >= requiredStars || IsGoodPartialOverlap(agreeingStars);
 		if (!confirmed)
 			ZTRACE_RUNTIME("Transformation rejected: only %zu distinct stars agree (%zu pairs), %zu required.",
 				agreeingStars, m_vVotedPairs.size(), requiredStars);

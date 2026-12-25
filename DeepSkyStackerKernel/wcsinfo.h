@@ -126,6 +126,8 @@ namespace DSS
 		// reference frame's rendered bitmap.  binning is the number of
 		// pixels of the WCS solution along each side of a rendered pixel
 		// (2 for a super-pixel de-Bayered image, otherwise 1).
+		// It is bilinear if that is accurate to 0.1 pixels, and otherwise
+		// (typically for the outer frames of a mosaic) bisquared.
 		// Returns nullopt if there is no usable transformation, including
 		// when one frame is a mirror image of the other.
 		std::optional<CBilinearParameters> transformationTo(const WCSInfo& referenceWCSInfo,

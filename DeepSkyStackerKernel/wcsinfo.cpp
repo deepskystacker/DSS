@@ -522,8 +522,12 @@ namespace DSS
 
 	// Both frames are gnomonic projections of the same sky, so the exact
 	// mapping between them is a projective one (straight lines stay
-	// straight).  For frames that overlap enough to be stacked that is
-	// very nearly affine, and the DSS "bilinear" transformation
+	// straight).  DSS has no transformation of that kind, so it has to be
+	// approximated by one of the polynomials that it does have.
+	//
+	// For frames that overlap a lot, such as the dithered frames of one
+	// target, the mapping is very nearly affine, and the DSS "bilinear"
+	// transformation
 	//
 	//		x' = W * (a0 + a1*X + a2*Y + a3*X*Y)		X = x / W
 	//		y' = H * (b0 + b1*X + b2*Y + b3*X*Y)		Y = y / H
@@ -533,6 +537,24 @@ namespace DSS
 	// frame fall in the reference frame.  Working from mapped points rather
 	// than from the two CD matrices also accounts for the rotation of the
 	// field between two different tangent points (large near the poles).
+	//
+	// The frames of a mosaic, however, point in different directions, and the
+	// further away from the reference frame, the more the scale changes from
+	// one side of the frame to the other.  Then the positions depend on X^2 and
+	// Y^2 too, which the bilinear transformation doesn't have.  It is still
+	// right at the corners, but can be some pixels off in between, which shows
+	// as doubled stars where two frames of the mosaic overlap.  In that case
+	// the "bisquared" transformation is used, which adds the terms
+	//
+	//		a4*X^2 + a5*Y^2 + a6*X^2*Y + a7*X*Y^2 + a8*X^2*Y^2
+	//
+	// and likewise b4 ... b8.  Its nine coefficients per axis are determined
+	// exactly by nine points: the corners, the middles of the edges, and the
+	// centre (X, Y = 0, 1/2 or 1).
+	//
+	// Higher orders are known for going badly wrong away from the points they
+	// were computed from.  That can't happen here, as the points are spread over
+	// the whole frame, and nothing outside of the frame is ever transformed.
 	//
 	// With super-pixel de-Bayering each rendered pixel covers 2x2 pixels of
 	// the image the WCS solution describes.  Rendered pixel r is centred
@@ -550,9 +572,9 @@ namespace DSS
 		const double binOffset = (binning - 1) / 2.0;
 		const double referenceBinOffset = (referenceBinning - 1) / 2.0;
 
-		// Where the corner at (X, Y) lands, normalised in the same way as
-		// the result of the bilinear polynomial.
-		const auto mapCorner = [&](double X, double Y) -> std::optional<std::tuple<double, double>>
+		// Where the point at (X, Y) lands, normalised in the same way as
+		// the result of the polynomials.
+		const auto mapPoint = [&](double X, double Y) -> std::optional<std::tuple<double, double>>
 			{
 				const auto mapped = mapTo(referenceWCSInfo,
 					binning * X * width + binOffset, binning * Y * height + binOffset);
@@ -564,10 +586,10 @@ namespace DSS
 					(y - referenceBinOffset) / referenceBinning / height);
 			};
 
-		const auto corner00 = mapCorner(0.0, 0.0);
-		const auto corner10 = mapCorner(1.0, 0.0);
-		const auto corner01 = mapCorner(0.0, 1.0);
-		const auto corner11 = mapCorner(1.0, 1.0);
+		const auto corner00 = mapPoint(0.0, 0.0);
+		const auto corner10 = mapPoint(1.0, 0.0);
+		const auto corner01 = mapPoint(0.0, 1.0);
+		const auto corner11 = mapPoint(1.0, 1.0);
 		if (!corner00 || !corner10 || !corner01 || !corner11)
 			return std::nullopt;
 
@@ -601,6 +623,39 @@ namespace DSS
 		if (!std::isfinite(determinant) || determinant <= 0.0)
 			return std::nullopt;
 
-		return parameters;
+		//
+		// Now see how good the bilinear transformation is.  It is exact at the
+		// corners, and what it lacks is mainly the X^2 and Y^2 terms, whose
+		// effect is largest half way between them.  So it is sufficient to look
+		// at the other five of the nine points.
+		//
+		// points[i][j] is where the point X = i/2, Y = j/2 lands, in pixels.
+		//
+		std::array<std::array<QPointF, 3>, 3> points;
+		double worstError = 0.0;		// In pixels of the reference frame
+		for (size_t i = 0; i < 3; ++i)
+		{
+			for (size_t j = 0; j < 3; ++j)
+			{
+				const double X = static_cast<double>(i) / 2.0;
+				const double Y = static_cast<double>(j) / 2.0;
+				const auto point = mapPoint(X, Y);
+				if (!point)
+					return std::nullopt;
+				points[i][j] = QPointF{ std::get<0>(*point) * width, std::get<1>(*point) * height };
+
+				const QPointF error = parameters.transform(QPointF{ X * width, Y * height }) - points[i][j];
+				worstError = std::max(worstError, std::hypot(error.x(), error.y()));
+			}
+		}
+
+		// An error of a tenth of a pixel can't be seen, and is less than that of
+		// the plate solution itself.  So most stacks, other than mosaics, keep
+		// using the bilinear transformation, which is also faster to apply.
+		constexpr double MaxBilinearError = 0.1;
+		if (worstError <= MaxBilinearError)
+			return parameters;
+
+		return bisquaredThroughPoints(points, width, height);
 	}
 }

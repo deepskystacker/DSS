@@ -4,6 +4,7 @@
 
 #include "MasterFrames.h"
 #include "MatchingStars.h"
+#include "MosaicAlign.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -716,7 +717,9 @@ namespace
 	// Returns:
 	//   true:  offsets have been computed.
 	//   false: offset calculation was stopped by pressing "Cancel".
-	bool computeOffsets(CStackingEngine* const pStackingEngine, DSS::ProgressBars* const pProg, const int nrBitmaps)
+	//
+	// mosaic: frames may be aligned in different ways, see below.
+	bool computeOffsets(CStackingEngine* const pStackingEngine, DSS::ProgressBars* const pProg, const int nrBitmaps, const bool mosaic)
 	{
 		ZFUNCTRACE_RUNTIME();
 		const int nrProcessors = Multitask::GetNrProcessors();
@@ -727,7 +730,8 @@ namespace
 
 		//
 		// Check if all the bitmaps have valid WCS valid information.
-		// If not, we will not use the WCS information for the offset calculation, even for those bitmaps that have it.
+		// If not, we will not use the WCS information for the offset calculation, even for those bitmaps that have it,
+		// except for a mosaic (see mixedAlignment below).
 		//
 		bool haveWCS = true;
 		for (const auto& bitmap : pStackingEngine->LightFrames())
@@ -745,6 +749,27 @@ namespace
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
 		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
 
+		//
+		// In a mosaic where only some of the frames have WCS information, use it for those, and match the stars of
+		// the others.
+		//
+		// Normally it is all or nothing, because the two ways of aligning don't give exactly the same result: a plate
+		// solution may be off by a fraction of a pixel, or more if the optics have a lot of distortion.  If all the
+		// frames show the same stars nothing is gained by mixing the two, but the stars might get less sharp.
+		//
+		// In a mosaic there is much to gain: many frames don't overlap the reference frame, so star matching can't
+		// align them directly, whereas a plate solution places a frame wherever it is.  The frames that neither of
+		// the two can align now are aligned later, using their neighbours (alignRemainingMosaicFrames()).
+		//
+		// This needs a plate solved reference frame: a plate solution says where a frame is in the sky, and that only
+		// tells us where it is in relation to the reference frame if we know where that is in the sky too.
+		//
+		// Channel combination is excluded as it never uses star matching.
+		//
+		const bool mixedAlignment = mosaic && useWCS && !haveWCS && referenceWCSInfo.ok && !pStackingEngine->channelMode();
+		if (mixedAlignment)
+			ZTRACE_RUNTIME("Mosaic with only some plate solved frames: using WCS information for those, and star matching for the others");
+
 		if (pProg != nullptr)
 			pProg->setMainProgress(0, strText);
 
@@ -760,11 +785,16 @@ namespace
 				pProg->setMainProgress(nLoopCount.load(), strText);
 
 			bool offsetComputed = false;
-			
+
+			// Whether both this frame and the reference frame have WCS information that is to be used.  With mixed
+			// alignment this differs from frame to frame, otherwise it is the same for all of them.
+			const bool frameHasWCS = haveWCS || (mixedAlignment && lightFrames[i].wcsInfo.ok);
+			lightFrames[i].alignedByWCS = false;
+
 			// In channel mode the WCS is the only way: star matching can't match frames of
 			// different filters, or scales, and what it found would be for the frame before
 			// it was resampled.  A frame the WCS can't place is left out instead.
-			if ((haveWCS && useWCS) || pStackingEngine->channelMode())
+			if ((frameHasWCS && useWCS) || pStackingEngine->channelMode())
 			{
 				// Get a reference to the current Frameinfo of this bitmap
 				CLightFrameInfo& frameInfo = lightFrames[i];
@@ -780,7 +810,7 @@ namespace
 				// resampled image: its pixels are 1 / resampleFactor of a rendered pixel.
 				if (pStackingEngine->channelMode())
 					frameInfo.resampleFactor = resampleFactorFor(frameInfo, lightFrames[0]);
-				const auto wcsTransformation = haveWCS ? wcsInfo.transformationTo(referenceWCSInfo,
+				const auto wcsTransformation = frameHasWCS ? wcsInfo.transformationTo(referenceWCSInfo,
 					frameInfo.StackedWidth(), frameInfo.StackedHeight(),
 					(frameInfo.IsSuperPixel() ? 2.0 : 1.0) / frameInfo.resampleFactor, lightFrames[0].IsSuperPixel() ? 2 : 1)
 					: std::nullopt;
@@ -794,6 +824,7 @@ namespace
 					// transformation that star matching produces.
 					//
 					frameInfo.m_BilinearParameters = *wcsTransformation;
+					frameInfo.alignedByWCS = true;
 					wcsTransformation->Offsets(frameInfo.m_fXOffset, frameInfo.m_fYOffset);
 					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.StackedWidth());
 					ZTRACE_RUNTIME("Frame %d WCS offset to reference frame: x=%.3f, y=%.3f, rotation: %.3f deg",
@@ -848,7 +879,119 @@ namespace
 	};
 }
 
-void CStackingEngine::ComputeOffsets()
+//
+// In a mosaic, frames may not overlap the reference frame at all (or not enough),
+// in particular if the reference frame is not in the centre.  This aligns them by
+// means of the frames between them and the reference frame, see MosaicAlign.h.
+//
+// It also improves the frames that do match the reference frame, but only have a
+// narrow overlap with it.  So it is needed even if there are no frames missing.
+//
+// If the mosaic has plate solved frames, these have been placed already, wherever
+// they are, and help to align the frames around them that could not be solved.
+//
+// It is only done in mosaic mode: in the other modes the result does not extend
+// beyond the reference frame, or is even limited to what all the frames have in
+// common, so there such frames are of no use.
+//
+// The first nrBitmaps of bitmapsToStack are those that are to be stacked.
+//
+// Returns false if it was cancelled.
+//
+bool CStackingEngine::alignRemainingMosaicFrames(const int nrBitmaps)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	const size_t nrWanted = std::min(static_cast<size_t>(std::max(nrBitmaps, 0)), bitmapsToStack.size());
+
+	// If all the frames were placed by their plate solutions there is nothing to do, as
+	// those are never changed.  Frame 0 is the reference frame, which needs no alignment.
+	if (std::ranges::all_of(bitmapsToStack | std::views::take(nrWanted) | std::views::drop(1),
+		[](const CLightFrameInfo& bitmap) { return !bitmap.m_bDisabled && bitmap.alignedByWCS; }))
+		return true;
+
+	const int width = bitmapsToStack[0].RenderedWidth();
+	const int height = bitmapsToStack[0].RenderedHeight();
+
+	// The elements have the same index as in bitmapsToStack, which is already sorted
+	// by quality.  The frames that aren't among the best x % are included too, as
+	// one of them may be the only link between two parts of the mosaic.
+	std::vector<DSS::MosaicFrame> frames(bitmapsToStack.size());
+	for (size_t i = 0; i < frames.size(); ++i)
+	{
+		const CLightFrameInfo& bitmap = bitmapsToStack[i];
+		DSS::MosaicFrame& frame = frames[i];
+		frame.wanted = i < nrWanted;
+		if (i == 0)
+			frame.toReference = CBilinearParameters{};	// The identity
+		else if (frame.wanted && !bitmap.m_bDisabled)
+		{
+			frame.toReference = bitmap.m_BilinearParameters;
+			// Makes sure that a transformation from a plate solution isn't changed
+			frame.plateSolved = bitmap.alignedByWCS;
+		}
+
+		// Frames of a different size are left without stars, so they are ignored: all the
+		// transformations here are in units of the one frame size.
+		if (bitmap.RenderedWidth() != width || bitmap.RenderedHeight() != height)
+			continue;
+
+		// Sort a copy, as the order of the stars in the frame matters elsewhere
+		STARVECTOR stars = bitmap.m_vStars;
+		std::ranges::sort(stars, CompareStarLuminancy);
+		frame.stars.reserve(stars.size());
+		for (const CStar& star : stars)
+			frame.stars.emplace_back(star.m_fX, star.m_fY);
+	}
+
+	const QString strText(QCoreApplication::translate("StackingEngine", "Aligning the frames that don't overlap the reference frame"));
+	bool started = false;
+	const auto progress = [this, &strText, &started](const int aligned, const int total) -> bool
+	{
+		if (m_pProgress == nullptr)
+			return true;
+		if (!started)
+			m_pProgress->beginMain(strText, total, true);
+		started = true;
+		m_pProgress->setMainProgress(aligned, strText);
+		return !m_pProgress->isCanceled();
+	};
+
+	// With the "bilinear" setting and above more than linear transformations are allowed.
+	// The choice between "bilinear", "bisquared" and "bicubic" makes no difference: which
+	// kind is safe to use for a frame depends on where in the frame the overlaps are.
+	const bool allowBilinear = GetTransformationType() != TT_LINEAR;
+	const bool completed = DSS::alignMosaicFrames(frames, width, height, allowBilinear, progress);
+
+	for (size_t i = 1; i < nrWanted; ++i)
+	{
+		if (!frames[i].alignedIndirectly && !frames[i].refined)
+			continue;
+
+		CLightFrameInfo& bitmap = bitmapsToStack[i];
+		bitmap.m_BilinearParameters = *frames[i].toReference;
+		bitmap.m_BilinearParameters.Offsets(bitmap.m_fXOffset, bitmap.m_fYOffset);
+		bitmap.m_fAngle = bitmap.m_BilinearParameters.Angle(width);
+
+		// A frame that was only refined has been counted already, and its star pairs are
+		// still right.
+		if (!frames[i].alignedIndirectly)
+			continue;
+
+		// These are pairs of stars of this frame and the reference frame: there are none
+		bitmap.m_vVotedPairs.clear();
+		bitmap.m_bDisabled = false;
+		incStackable();
+		incCometStackableIfBitmapHasComet(static_cast<int>(i));
+
+		// The transformation is deliberately not added to m_StackingInfo.  What is saved
+		// there is used whatever the mode, so afterwards these frames would also be
+		// stacked in e.g. intersection mode, where they would leave no common area.
+	}
+	return completed;
+}
+
+void CStackingEngine::ComputeOffsets(const bool mosaic)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -891,11 +1034,18 @@ void CStackingEngine::ComputeOffsets()
 
 		m_StackingInfo.SetReferenceFrame(bitmapZero.filePath);
 
-		if (computeOffsets(this, this->m_pProgress, lLast)) // Offset calculation was successful (not stopped by pressing "Cancel")
+		if (computeOffsets(this, this->m_pProgress, lLast, mosaic)) // Offset calculation was successful (not stopped by pressing "Cancel")
 		{
+			// Save the offsets first, so that they are kept if the next step is cancelled.
+			m_StackingInfo.Save();
+
+			// This has to be done before the comet positions are interpolated, as that
+			// needs the final transformations of all the frames.
+			if (mosaic && !m_bChannelMode && !alignRemainingMosaicFrames(lLast))
+				return;
+
 			interpolateCometPositions(*this);
 //			ComputeMissingCometPositions();
-			m_StackingInfo.Save();
 		}
 	}
 }
@@ -2530,7 +2680,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 	// 1. compute light frames offsets
 	// Only for registered light frame
 	AddLightFramesToList(tasks);
-	ComputeOffsets();
+	ComputeOffsets(tasks.getStackingMode() == SM_MOSAIC);
 
 	// 2. disable non stackable light frames
 	RemoveNonStackableLightFrames(tasks);
@@ -2638,7 +2788,7 @@ void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars
 	m_pProgress = pProgress;
 
 	AddLightFramesToList(tasks);
-	ComputeOffsets();
+	ComputeOffsets(tasks.getStackingMode() == SM_MOSAIC);
 
 	m_pProgress = nullptr;
 }

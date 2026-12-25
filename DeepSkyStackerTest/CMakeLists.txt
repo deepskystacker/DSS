@@ -29,6 +29,7 @@ set(Source_Files
     "DssRectTest.cpp"
     "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
+    "MosaicAlignTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"

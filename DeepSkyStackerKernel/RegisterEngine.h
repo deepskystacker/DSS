@@ -174,6 +174,10 @@ public:
 	double m_fYOffset;
 	double m_fAngle;
 
+	// True if m_BilinearParameters comes from the plate solutions (the WCS information)
+	// of this frame and the reference frame, not from matching their stars.
+	bool alignedByWCS{ false };
+
 	// Channel combination: frame scale / reference scale (1 if the same)
 	double resampleFactor{ 1.0 };
 

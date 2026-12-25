@@ -211,7 +211,9 @@ public:
 private:
 	bool	AddLightFramesToList(CAllStackingTasks & tasks);
 //	void	ComputeMissingCometPositions();
-	void	ComputeOffsets();
+	// mosaic: also align the frames that only overlap other frames, not the reference frame
+	void	ComputeOffsets(bool mosaic);
+	bool	alignRemainingMosaicFrames(int nrBitmaps);
 	bool	isLightFrameStackable(const fs::path& file) const;
 	void	RemoveNonStackableLightFrames(CAllStackingTasks & tasks);
 	void	GetResultISOSpeed();

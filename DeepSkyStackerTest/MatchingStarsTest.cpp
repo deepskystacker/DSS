@@ -165,4 +165,77 @@ TEST_CASE("CMatchingStars", "[MatchingStars]")
 		CBilinearParameters parameters;
 		CHECK_FALSE(matchingStars.ComputeCoordinateTransformation(parameters));
 	}
+
+	SECTION("Matches frames with a small overlap and few stars")
+	{
+		//
+		// Taken from a real mosaic: frames with about 60 stars, whose overlap is a third of the frame. The number of
+		// stars in the overlap that both frames have is about 13, which is less than what is required of frames
+		// that show the same field (8 + 60 / 10), so all of these used to be rejected.
+		//
+		int nrMatched = 0;
+		constexpr int NrFields = 20;
+		for (std::uint32_t seed = 1; seed <= NrFields; ++seed)
+		{
+			PortableRandom random{ seed };
+			constexpr size_t NrCommon = 13;
+			constexpr size_t NrOwn = 47;		// Only in one of the frames
+			const double dx = 0.36 * Width;
+			const double dy = 0.48 * Height;
+			std::vector<QPointF> referenceStars;
+			std::vector<QPointF> targetStars;
+			for (size_t i = 0; i < NrCommon; ++i)
+			{
+				const QPointF star{ random.uniform(dx + 60.0, Width - 60.0), random.uniform(dy + 60.0, Height - 60.0) };
+				referenceStars.push_back(star);
+				targetStars.push_back(moveStar(star, 0.3, -dx, -dy));
+			}
+			// The other stars are outside of the overlap, apart from a few that the other frame doesn't show
+			const auto addOwnStars = [&random, dx, dy](std::vector<QPointF>& stars, const bool overlapAtBottomRight)
+			{
+				for (size_t nrInOverlap = 0, nr = 0; nr < NrOwn;)
+				{
+					const QPointF star = randomStars(random, 1).front();
+					const bool inOverlap = overlapAtBottomRight
+						? star.x() > dx && star.y() > dy
+						: star.x() < Width - dx && star.y() < Height - dy;
+					if (inOverlap && ++nrInOverlap > 5)
+						continue;
+					stars.push_back(star);
+					++nr;
+				}
+			};
+			addOwnStars(referenceStars, true);
+			addOwnStars(targetStars, false);
+
+			CMatchingStars matchingStars = makeMatchingStars(referenceStars, targetStars);
+			CBilinearParameters parameters;
+			if (!matchingStars.ComputeCoordinateTransformation(parameters))
+				continue;
+			++nrMatched;
+			for (size_t i = 0; i < NrCommon; ++i)
+				CHECK(distance(parameters.transform(targetStars[i]), referenceStars[i]) < 2.0);
+		}
+		CAPTURE(nrMatched);
+		CHECK(nrMatched >= NrFields * 9 / 10);
+	}
+
+	SECTION("Rejects unrelated star fields with few stars")
+	{
+		// Accepting small overlaps must not lead to false alignments. These are the most likely with few stars, as
+		// the number of stars that have to agree is the smallest then.
+		for (const size_t nrStars : { 10u, 20u, 40u, 60u })
+		{
+			for (std::uint32_t seed = 1; seed <= 25; ++seed)
+			{
+				CAPTURE(nrStars, seed);
+				PortableRandom random{ 1000 * static_cast<std::uint32_t>(nrStars) + seed };
+				const std::vector<QPointF> referenceStars = randomStars(random, nrStars);
+				const std::vector<QPointF> targetStars = randomStars(random, nrStars);
+				CMatchingStars matchingStars = makeMatchingStars(referenceStars, targetStars);
+				CBilinearParameters parameters;
+				CHECK_FALSE(matchingStars.ComputeCoordinateTransformation(parameters));
+			}
+		}
+	}
 }
