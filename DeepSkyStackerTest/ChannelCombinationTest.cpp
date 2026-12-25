@@ -540,6 +540,60 @@ TEST_CASE("Flats are matched to the lights of their own filter", "[Channel]")
 	CHECK_FALSE(std::ranges::any_of(fixed, [](const QString& p) { return p.contains("flat"); }));
 }
 
+// The filters are stacked in the order of the settings, whatever order the files were added in.
+TEST_CASE("Filters are stacked in the order of the table, after luminance", "[Channel]")
+{
+	ChannelCombinationSettings settings;
+	settings.enabled = true;
+	settings.useLuminance = true;
+	settings.luminanceFilter = { "Lum", "Clear" };
+	settings.matrix = { { "Ha", 0.0, 0.0, 0.0 }, { "R", 1.0, 0.0, 0.0 }, { "G", 0.0, 1.0, 0.0 }, { "B", 0.0, 0.0, 1.0 } };
+
+	const auto filtersOf = [&settings](const QStringList& added)
+	{
+		CAllStackingTasks tasks;
+		tasks.setChannelSettings(settings);
+		for (const QString& filter : added)
+			tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, filter), 0);
+		tasks.ResolveTasks();
+
+		// The recap has a list of the filters, and a step for each stack, so they must agree
+		QStringList filters;
+		for (const QString& filter : tasks.lightFilters())
+			filters << filter;
+		QStringList stacks;
+		for (const auto& stack : tasks.m_vStacks)
+			stacks << stack.m_pLightTask->m_filterName;
+		CHECK(filters == stacks);
+
+		// The copy that is stacked has the same order
+		QStringList subset;
+		for (const QString& filter : tasks.subsetForFilters(tasks.lightFilters()).lightFilters())
+			subset << filter;
+		CHECK(filters == subset);
+		return filters;
+	};
+
+	// Unused filters (no row, or a row with only zeros) come last, in the order they were added
+	CHECK(filtersOf({ "B", "Clear", "G", "Ha", "", "lum", "OIII", "r" }) == QStringList{ "lum", "Clear", "", "r", "G", "B", "Ha", "OIII" });
+	// With no luminance frames a synthetic one is built, for which the first row is the reference
+	CHECK(filtersOf({ "B", "G", "R" }) == QStringList{ "R", "G", "B" });
+	// Moving a row changes the order
+	std::swap(settings.matrix[1], settings.matrix[3]);
+	CHECK(filtersOf({ "G", "R", "B" }) == QStringList{ "B", "G", "R" });
+	// Without luminance the frames of its filters aren't used
+	settings.useLuminance = false;
+	CHECK(filtersOf({ "Lum", "R", "B" }) == QStringList{ "B", "R", "Lum" });
+	// Without channel combination the filter makes no difference to the tasks
+	settings.enabled = false;
+	CAllStackingTasks tasks;
+	tasks.setChannelSettings(settings);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "R"), 0);
+	tasks.AddFileToTask(makeFrame(PICTURETYPE_LIGHTFRAME, "B"), 0);
+	tasks.ResolveTasks();
+	CHECK(tasks.m_vStacks.size() == 1u);
+}
+
 // An output channel with no lights is reported by its letter, as in the headings of the table, and the
 // others aren't.
 TEST_CASE("An output channel with no light frames is reported", "[Channel]")

@@ -638,7 +638,10 @@ luminância, uma luminância sintética é criada a partir das integrações de 
 filtros que contribuem para os canais vermelho, verde ou azul. As integrações são 
 ajustadas ao mesmo brilho e é calculada a média, com maior peso para as que têm menos 
 ruído. O resultado tem menos ruído que uma única integração e é usado da mesma forma que 
-uma luminância real.<br>
+uma luminância real. 
+Os filtros são integrados na ordem da tabela da aba Combinação de canais, e os 
+demais são ajustados ao nível do primeiro; por isso, quando uma luminância sintética 
+é criada, é melhor que um filtro com sinal forte esteja no topo da tabela.<br>
 A tela exibida antes da integração informa quando isso vai acontecer. Se você tiver 
 fotogramas de luminância, verifique se o nome do filtro de luminância nas configurações 
 é o mesmo que está nos arquivos. Se não quiser usar nenhuma luminância, desmarque "Usar 

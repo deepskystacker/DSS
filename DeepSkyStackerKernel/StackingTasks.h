@@ -189,7 +189,7 @@ public :
 	{
 	}
 
-	const CStackingInfo & operator = (const CStackingInfo & si)
+	CStackingInfo & operator = (const CStackingInfo & si)
 	{
 		CopyFrom(si);
 		return (*this);
@@ -385,7 +385,8 @@ public:
 	// The same, for the lights of any of the filters (the others are left out, whatever
 	// they are, so that frames that won't be stacked don't affect anything else)
 	CAllStackingTasks subsetForFilters(const std::vector<QString>& filters) const;
-	// The filters (in order of first appearance) that the light frames were taken through
+	// The filters that the light frames were taken through, in the order they are stacked for
+	// channel combination (see stackingOrder()), or of first appearance if it isn't enabled
 	std::vector<QString> lightFilters() const;
 	// The light frames that should be stacked.  Stacking removes those that it can't use from
 	// the tasks, so call this first and give the result to CStackingEngine::describeUnstacked().

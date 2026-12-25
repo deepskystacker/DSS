@@ -687,7 +687,11 @@ luminance, une luminance synthétique est construite à partir des piles de tous
 filtres qui contribuent aux canaux rouge, vert ou bleu. Les piles sont ramenées à la 
 même luminosité puis moyennées, avec un poids plus important pour celles qui ont le 
 moins de bruit. Le résultat a moins de bruit qu'une seule pile, et il est utilisé de la 
-même manière qu'une vraie luminance.<br>
+même manière qu'une vraie luminance. 
+Les filtres sont empilés dans l'ordre du tableau de l'onglet Combinaison des canaux, 
+et les autres sont ramenés au niveau du premier ; lorsqu'une luminance synthétique 
+est construite, il est donc préférable de placer en haut du tableau un filtre dont 
+le signal est fort.<br>
 L'écran affiché avant l'empilement vous prévient lorsque ce sera le cas. Si vous avez 
 bien des images de luminance, vérifiez que le nom du filtre de luminance dans les 
 paramètres est le même que dans les fichiers. Si vous ne voulez utiliser aucune 

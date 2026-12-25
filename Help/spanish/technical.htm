@@ -1124,7 +1124,11 @@ Si "Usar imágenes de luminancia" está seleccionado pero no hay imágenes de lu
 se construye una luminancia sintética a partir de los apilados de todos los filtros que 
 contribuyen a los canales rojo, verde o azul. Los apilados se ajustan al mismo brillo y 
 se promedian, dando más peso a los que tienen menos ruido. El resultado tiene menos 
-ruido que un solo apilado y se utiliza igual que una luminancia real.<br>
+ruido que un solo apilado y se utiliza igual que una luminancia real. 
+Los filtros se apilan en el orden de la tabla de la pestaña Combinación de canales, 
+y los demás se ajustan al nivel del primero, por lo que, cuando se construye una 
+luminancia sintética, conviene que un filtro con una señal fuerte esté al principio 
+de la tabla.<br>
 La ventana que se muestra antes del apilado le avisa cuando esto vaya a ocurrir. Si sí 
 tiene imágenes de luminancia, compruebe que el nombre del filtro de luminancia en la 
 configuración sea el mismo que el de los archivos. Si no quiere utilizar ninguna 

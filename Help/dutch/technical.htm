@@ -728,7 +728,10 @@ If "Use luminance frames" is checked, but there are no luminance frames, a synth
 luminance is built from the stacks of all the filters that contribute to the red, 
 green or blue channels. The stacks are scaled to the same brightness and averaged, 
 with more weight given to those that have less noise. The result has less noise than 
-a single stack, and is used in the same way as real luminance.<br>
+a single stack, and is used in the same way as real luminance. 
+The filters are stacked in the order of the table on the Channel Combination tab, 
+and the others are scaled to the first of them, so when a synthetic luminance is 
+built it is best to have a filter with a strong signal at the top of the table.<br>
 The screen that is displayed before stacking tells you when this will happen. If you 
 do have luminance frames, check that the name of the luminance filter in the settings 
 is the same as the one in the files. If you don't want any luminance to be used, 

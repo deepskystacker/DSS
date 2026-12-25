@@ -158,6 +158,19 @@ namespace DSS
 		return result;
 	}
 
+	size_t ChannelCombinationSettings::stackingOrder(const QString& filter) const
+	{
+		if (isLuminance(filter))
+		{
+			// Frames with no filter name come after those of the named luminance filters
+			const auto it = std::ranges::find_if(luminanceFilter, [&](const QString& name) { return sameFilter(name, filter); });
+			return filter.simplified().isEmpty() ? luminanceFilter.size() : static_cast<size_t>(it - luminanceFilter.begin());
+		}
+		const size_t firstRow = luminanceFilter.size() + 1;
+		// mappingFor() points into the matrix, so gives the number of the row
+		return isUsed(filter) ? firstRow + static_cast<size_t>(mappingFor(filter) - matrix.data()) : firstRow + matrix.size();
+	}
+
 	bool ChannelCombinationSettings::isUsed(const QString& filter) const
 	{
 		if (isLuminance(filter))

@@ -1660,6 +1660,13 @@ void CAllStackingTasks::ResolveTasks()
 		}
 	}
 
+	// List the stacks in the order that channel combination does them, which is the user's
+	// choice, and not the order that the files were added.  A stable sort, so that several for
+	// the same filter (of different groups, say) stay as they were.  Only the stacks are
+	// sorted, as they have pointers to the tasks.
+	if (isChannelCombining())
+		std::ranges::stable_sort(m_vStacks, {}, [this](const CStackingInfo& stack) { return channelSettings().stackingOrder(stack.m_pLightTask->m_filterName); });
+
 	UpdateTasksMethods();
 }
 
@@ -1701,6 +1708,8 @@ std::vector<QString> CAllStackingTasks::lightFilters() const
 		if (std::ranges::none_of(filters, [&](const QString& f) { return DSS::ChannelCombinationSettings::sameFilter(f, task.m_filterName); }))
 			filters.push_back(task.m_filterName);
 	}
+	if (isChannelCombining())
+		std::ranges::stable_sort(filters, {}, [this](const QString& filter) { return channelSettings().stackingOrder(filter); });
 	return filters;
 }
 

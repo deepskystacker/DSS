@@ -533,7 +533,11 @@ wird aus den Stacks aller Filter, die zum roten, grünen oder blauen Kanal beitr
 eine synthetische Luminanz erstellt. Die Stacks werden auf dieselbe Helligkeit skaliert 
 und gemittelt, wobei Stacks mit weniger Rauschen stärker gewichtet werden. Das Ergebnis 
 rauscht weniger als ein einzelner Stack und wird genauso verwendet wie eine echte 
-Luminanz.<br>
+Luminanz. 
+Die Filter werden in der Reihenfolge der Tabelle auf dem Register "Kanalkombination" 
+gestackt, und die übrigen werden auf den ersten skaliert. Wenn eine synthetische 
+Luminanz erstellt wird, sollte daher ein Filter mit starkem Signal ganz oben in der 
+Tabelle stehen.<br>
 Der Dialog, der vor dem Stacken angezeigt wird, weist Sie darauf hin, wenn dies 
 geschehen wird. Wenn Sie doch Luminanzframes haben, prüfen Sie, ob der Name des 
 Luminanzfilters in den Einstellungen mit dem in den Dateien übereinstimmt. Wenn keine 

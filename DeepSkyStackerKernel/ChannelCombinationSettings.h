@@ -141,6 +141,9 @@ namespace DSS
 		// it is luminance or has a non-zero multiplier.  Frames of other
 		// filters are not stacked.
 		bool isUsed(const QString& filter) const;
+		// Where the filter comes in the order of stacking, the lowest first: luminance,
+		// then the rows of the matrix, then the filters that aren't used.
+		size_t stackingOrder(const QString& filter) const;
 		// The luminance filters that are also rows of the matrix with a
 		// non-zero multiplier: their frames would be used twice, as luminance
 		// and as colour, so the user has to remove them from the matrix.  A row

@@ -204,7 +204,8 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	// Only the filters that go into the picture are stacked.  The others are
 	// ignored rather than being an error, so that a night's lights can all be
-	// added to the list whatever filters were used.
+	// added to the list whatever filters were used.  They are in the order of the settings.
+	// That matters for a synthetic luminance, as the first sets the level of the others.
 	std::vector<QString> filters;
 	for (const QString& filter : tasks.lightFilters())
 		if (settings.isUsed(filter))
