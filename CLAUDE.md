@@ -17,6 +17,13 @@ DeepSkyStacker (DSS) is a C++23 / Qt 6.12.1 astrophotography stacking applicatio
 
 Tests are in `DeepSkyStackerTest` using the bundled Catch2 amalgamated header (`catch_amalgamated.hpp`); each test file registers its own `TEST_CASE`s and `DeepSkyStackerTest.cpp` is just the entry stub. Build the `DeepSkyStackerTest` project, then run the executable; Catch2 CLI filters work for a single test, e.g. `DeepSkyStackerTest.exe "test name"` or `DeepSkyStackerTest.exe "[tag]"`. New test files must be added to the test project's source lists (vcxproj and CMake). Warnings are treated as errors in the test project.
 
+## Debugging and screen capture
+
+Claude always has standing permission, without asking first, to:
+
+- drive the Visual Studio debugger through the `vs-debug` tools: build, start, attach to, break, step, continue and stop debug sessions, set and remove breakpoints, and inspect or evaluate state in the DSS applications and tests.
+- capture the screen or individual windows (`vs_capture_screen`, `vs_capture_window`) to see the state of the application or of Visual Studio.
+
 ## Architecture
 
 Solution projects:
