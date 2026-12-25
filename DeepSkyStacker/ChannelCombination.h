@@ -60,7 +60,12 @@ namespace DSS
 
 		void fillControls();		// settings to the controls
 		void updateEnabled();		// Greys out what doesn't apply to the choices made
-		void addRow(const FilterMapping& row);		// Doesn't change settings
+		void insertRow(int r, const FilterMapping& row);	// Doesn't change settings
+		int selectedRow() const;	// The highlighted row of the table, or -1
+		// What the buttons and the table's menu do.  These save the settings.
+		void addFilterAt(int r);
+		void moveFilter(int from, int to);
+		void removeFilterAt(int r);
 		void readMatrix();			// The table to settings.matrix
 		void store();				// Save settings, and check them
 		void updateProblem();		// Show or hide the message, and say if the settings are valid
@@ -78,5 +83,6 @@ namespace DSS
 		void on_coefficientGreen_valueChanged(double);
 		void on_coefficientBlue_valueChanged(double);
 		void on_matrix_cellChanged(int, int);
+		void on_matrix_customContextMenuRequested(const QPoint& pos);
 	};
 }

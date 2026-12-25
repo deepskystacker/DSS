@@ -3,6 +3,7 @@
 #include "PlateSolveDownloadDlg.h"
 #include "StackingTasks.h"
 #include "Workspace.h"
+#include <QMenu>
 
 namespace DSS
 {
@@ -180,7 +181,7 @@ namespace DSS
 
 		matrix->setRowCount(0);
 		for (const auto& row : settings.matrix)
-			addRow(row);
+			insertRow(matrix->rowCount(), row);
 
 		luminanceFilter1->setText(settings.luminanceFilter[0]);
 		luminanceFilter2->setText(settings.luminanceFilter[1]);
@@ -205,12 +206,11 @@ namespace DSS
 		luminanceGroup->setEnabled(luminance);
 	}
 
-	void ChannelCombination::addRow(const FilterMapping& row)
+	void ChannelCombination::insertRow(const int r, const FilterMapping& row)
 	{
 		// Each cell changed signals cellChanged(), but the row isn't complete until all of them are in
 		const QSignalBlocker blocker{ matrix };
 
-		const int r = matrix->rowCount();
 		matrix->insertRow(r);
 
 		matrix->setItem(r, FilterCol, new QTableWidgetItem{ row.filterName });
@@ -286,25 +286,88 @@ namespace DSS
 		store();
 	}
 
-	void ChannelCombination::on_addFilter_clicked()
+	// The selected row rather than the current one, as the table can have a current row that
+	// isn't highlighted, and the user must be able to see which row will be changed
+	int ChannelCombination::selectedRow() const
+	{
+		const QModelIndexList rows = matrix->selectionModel()->selectedRows();
+		return rows.isEmpty() ? -1 : rows.first().row();
+	}
+
+	void ChannelCombination::addFilterAt(const int r)
 	{
 		// The new row has an empty name, and zero multipliers, which makes it unused, so is
 		// harmless until the user has typed a name.  It is saved at once so that it is kept.
-		addRow(FilterMapping{});
+		insertRow(r, FilterMapping{});
 		readMatrix();
 		store();
-		matrix->editItem(matrix->item(matrix->rowCount() - 1, FilterCol));
+		matrix->setCurrentCell(r, FilterCol);
+		matrix->editItem(matrix->item(r, FilterCol));
+	}
+
+	void ChannelCombination::moveFilter(const int from, const int to)
+	{
+		{
+			// Exchange the cells of the two rows.  Each one signals cellChanged(), which would
+			// read the table while cells are missing from it.
+			const QSignalBlocker blocker{ matrix };
+			for (int col = 0; col < NrCols; ++col)
+			{
+				auto* const moved = matrix->takeItem(from, col);
+				matrix->setItem(from, col, matrix->takeItem(to, col));
+				matrix->setItem(to, col, moved);
+			}
+		}
+		readMatrix();
+		store();
+		// The selection follows the filter, so that it can be moved again
+		matrix->setCurrentCell(to, FilterCol);
+	}
+
+	void ChannelCombination::removeFilterAt(const int r)
+	{
+		matrix->removeRow(r);
+		readMatrix();
+		store();
+	}
+
+	void ChannelCombination::on_addFilter_clicked()
+	{
+		addFilterAt(matrix->rowCount());
 	}
 
 	void ChannelCombination::on_removeFilter_clicked()
 	{
-		// Nothing is selected if the table is empty
-		if (const int row = matrix->currentRow(); row >= 0)
+		if (const int row = selectedRow(); row >= 0)
+			removeFilterAt(row);
+	}
+
+	//
+	// The menu of the table.  Pressing the right button on a row selects it, so the menu is
+	// for the selected row however it was asked for (it can also be by the keyboard).  If no
+	// row is selected, or there are none, a filter can only be added at the end.
+	//
+	void ChannelCombination::on_matrix_customContextMenuRequested(const QPoint& pos)
+	{
+		const int row = selectedRow();
+		const int rows = matrix->rowCount();
+
+		QMenu menu{ this };
+		if (row >= 0)
 		{
-			matrix->removeRow(row);
-			readMatrix();
-			store();
+			menu.addAction(tr("Add filter before"), this, [this, row] { addFilterAt(row); });
+			menu.addAction(tr("Add filter after"), this, [this, row] { addFilterAt(row + 1); });
 		}
+		menu.addAction(tr("Add filter at end"), this, [this, rows] { addFilterAt(rows); });
+		if (row >= 0)
+		{
+			menu.addSeparator();
+			menu.addAction(tr("Move up"), this, [this, row] { moveFilter(row, row - 1); })->setEnabled(row > 0);
+			menu.addAction(tr("Move down"), this, [this, row] { moveFilter(row, row + 1); })->setEnabled(row < rows - 1);
+			menu.addSeparator();
+			menu.addAction(tr("Remove filter"), this, [this, row] { removeFilterAt(row); });
+		}
+		menu.exec(matrix->viewport()->mapToGlobal(pos));
 	}
 
 	void ChannelCombination::on_matrix_cellChanged(int, int)
