@@ -18,6 +18,8 @@ DeepSkyStacker (DSS) is a C++23 / Qt 6.12.1 astrophotography stacking applicatio
 
 Tests are in `DeepSkyStackerTest` using the bundled Catch2 amalgamated header (`catch_amalgamated.hpp`); each test file registers its own `TEST_CASE`s and `DeepSkyStackerTest.cpp` is just the entry stub. Build the `DeepSkyStackerTest` project, then run the executable; Catch2 CLI filters work for a single test, e.g. `DeepSkyStackerTest.exe "test name"` or `DeepSkyStackerTest.exe "[tag]"`. New test files must be added to the test project's source lists (vcxproj and CMake). Warnings are treated as errors in the test project.
 
+When running the tests in the Debug configuration, leave out the two slow mosaic tests ("Mosaic alignment" and "Sky background of a mosaic") with `DeepSkyStackerTest.exe "~[MosaicAlign]~[MosaicSky]"`, unless changes have been made that are relevant to them.
+
 ## Debugging and screen capture
 
 Claude always has standing permission, without asking first, to:
