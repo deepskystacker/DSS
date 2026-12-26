@@ -35,6 +35,7 @@ set(Source_Files
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"
     "RegisterTest.cpp"
+    "RobustStatisticsTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"
     "ChannelCombinationTest.cpp"

@@ -55,6 +55,7 @@
 #include "BitmapExt.h"
 #include "dssbase.h"
 #include "ChannelStackingEngine.h"
+#include "RobustStatistics.h"
 #include <QScopeGuard>
 
 #include <skyshot/hints.hpp>
@@ -518,11 +519,10 @@ namespace
 		diffs.reserve((height / RowStep + 1) * (width / ColumnStep + 1));
 		for (size_t y = 0; y < height; y += RowStep)
 			for (size_t x = 0; x + 1 < width; x += ColumnStep)
-				diffs.push_back(static_cast<float>(std::abs(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y))));
+				diffs.push_back(static_cast<float>(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y)));
 
-		const auto median = diffs.begin() + diffs.size() / 2;
-		std::ranges::nth_element(diffs, median);
-		return 1.4826 * static_cast<double>(*median) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
+		// The differences are as likely to be positive as negative, so their centre is 0
+		return DSS::MadToSigma * DSS::medianAbsoluteDeviation(std::move(diffs), 0.0) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
 	}
 }
 

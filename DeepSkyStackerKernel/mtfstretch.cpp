@@ -39,6 +39,7 @@
 #include <cmath>
 #include <vector>
 #include "Multitask.h"
+#include "RobustStatistics.h"
 #include "StackedBitmap.h"
 
 namespace
@@ -58,44 +59,6 @@ namespace
 	//   MTF(b, 1) = 1
 	//   MTF(0.5, x) = x   (identity)
 	//
-
-	//
-	// Helper: compute the median of a vector using nth_element (O(n) average).
-	// The input vector is modified (partially sorted).
-	//
-	static float computeMedian(std::vector<float>& data)
-	{
-		if (data.empty())
-			return 0.0f;
-
-		const size_t n = data.size();
-		const size_t mid = n / 2;
-
-		std::nth_element(data.begin(), data.begin() + mid, data.end());
-
-		if (n % 2 == 0)
-		{
-			// For even-sized data, average the two middle values
-			float midVal = data[mid];
-			auto it = std::max_element(data.begin(), data.begin() + mid);
-			return (midVal + *it) * 0.5f;
-		}
-		return data[mid];
-	}
-
-	//
-	// Helper: compute the Median Absolute Deviation (MAD) of data around a given median.
-	// MAD = median( |x_i - median| )
-	//
-	static float computeMAD(const std::vector<float>& source, float median)
-	{
-		std::vector<float> absDevs(source.size());
-
-		for (size_t i = 0; i < source.size(); i++)
-			absDevs[i] = std::abs(source[i] - median);
-
-		return computeMedian(absDevs);
-	}
 
 	//
 	// Helper: compute the midtone balance parameter 'b' such that MTF(b, medianNorm) = target.
@@ -191,27 +154,11 @@ namespace DSS
 			//
 			// Subsample the data to improve performance on large images
 			//
-			constexpr std::int64_t MAX_SAMPLE_SIZE = 250000;
-			std::int64_t stride = 1;
-			if (n > MAX_SAMPLE_SIZE)
-				stride = n / MAX_SAMPLE_SIZE;
-
-			std::vector<float> sampleData;
-			sampleData.reserve((n / stride) + 1);
-			for (std::int64_t i = 0; i < n; i += stride)
-			{
-				sampleData.push_back(buf[ch][i]);
-			}
-			median[ch] = computeMedian(sampleData);
-
-			// Recompute MAD from the original data (sampleData was modified by computeMedian)
-			std::vector<float> sampleDataForMAD;
-			sampleDataForMAD.reserve((n / stride) + 1);
-			for (std::int64_t i = 0; i < n; i += stride)
-			{
-				sampleDataForMAD.push_back(buf[ch][i]);
-			}
-			mad[ch] = computeMAD(sampleDataForMAD, median[ch]);
+			constexpr size_t MaxSamples = 250000;
+			std::vector<float> samples = samplePixels({ buf[ch], static_cast<size_t>(n) }, MaxSamples);
+			// The array called median hides the function
+			median[ch] = static_cast<float>(DSS::median(samples));
+			mad[ch] = static_cast<float>(medianAbsoluteDeviation(std::move(samples), median[ch]));
 		}
 
 

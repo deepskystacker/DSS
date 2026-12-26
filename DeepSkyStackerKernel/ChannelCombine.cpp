@@ -4,44 +4,16 @@
 #include "GrayBitmap.h"
 #include "ColorBitmap.h"
 #include "AHDDemosaicing.h"
+#include "RobustStatistics.h"
 #include "ztrace.h"
 
 namespace DSS
 {
 	namespace
 	{
-		// Statistics (medians and fits) are estimated from about this many
-		// pixels: 2^20 is plenty for a robust median, and a full size stack
-		// can have 100 million.  The pixels are taken at an even spacing, which
-		// is fine as pixels beside each other aren't correlated in the sky.
-		constexpr size_t MaxSamples = 1'048'576u;
-
 		// The brightest value a picture can have (65535 in 16 bits), in the units of GetPixel()
 		// and SetPixel().  It is what is saved as 1.0 (DATAMAX) in a floating point FITS file.
 		constexpr double FullScale = 65535.0 / 256.0;
-
-		// Every step'th pixel, so there are at most about MaxSamples (a copy, as
-		// the median then reorders it)
-		std::vector<float> sample(std::span<const float> plane)
-		{
-			const size_t step = std::max<size_t>(1, plane.size() / MaxSamples);
-			std::vector<float> result;
-			result.reserve(plane.size() / step + 1);
-			for (size_t i = 0; i < plane.size(); i += step)
-				result.push_back(plane[i]);
-			return result;
-		}
-
-		// Reorders the values.  nth_element is linear, where a sort is not.  For an
-		// even count this is the upper of the middle two, which is good enough.
-		double median(std::vector<float>& values)
-		{
-			if (values.empty())
-				return 0.0;
-			const auto middle = values.begin() + static_cast<std::ptrdiff_t>(values.size() / 2);
-			std::nth_element(values.begin(), middle, values.end());
-			return *middle;
-		}
 
 		// Catmull-Rom weights for the four pixels around a position that is t
 		// after the second one (so t is 0..1, and the weights add up to 1).  It is
@@ -194,16 +166,13 @@ namespace DSS
 
 	double skyLevel(const std::span<const float> plane)
 	{
-		auto values = sample(plane);
+		auto values = samplePixels(plane);
 		return median(values);
 	}
 
 	double skyNoise(const std::span<const float> plane, const double level)
 	{
-		auto deviations = sample(plane);
-		for (float& value : deviations)
-			value = std::fabs(value - static_cast<float>(level));
-		return 1.4826 * median(deviations);
+		return MadToSigma * medianAbsoluteDeviation(samplePixels(plane), level);
 	}
 
 	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes)
@@ -231,7 +200,7 @@ namespace DSS
 			const double noise = skyNoise(plane, 0.0);
 			if (p > 0)
 			{
-				const size_t step = std::max<size_t>(1, count / MaxSamples);
+				const size_t step = sampleStep(count);
 				double numerator = 0.0, denominator = 0.0;
 				for (size_t i = 0; i < count; i += step)
 				{
@@ -379,7 +348,7 @@ namespace DSS
 
 			// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale.
 			// The L filter passes much more light than R, G or B, so is nowhere near the same level.
-			const size_t step = std::max<size_t>(1, count / MaxSamples);
+			const size_t step = sampleStep(count);
 			double sumL = 0, sumY = 0, sumLL = 0, sumLY = 0, n = 0;
 			for (size_t i = 0; i < count; i += step)
 			{

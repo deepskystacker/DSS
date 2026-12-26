@@ -36,6 +36,7 @@
 #include "pch.h"
 #include "DSSTools.h"
 #include "Multitask.h"
+#include "RobustStatistics.h"
 #include "StackedBitmap.h"
 #include <algorithm>
 #include <cmath>
@@ -161,13 +162,11 @@ namespace DSS
 	//
 	void StackedBitmap::asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint) const
 	{
-		constexpr float backgroundCentile{ 0.5f };		// Median = sky background level
 		constexpr float backgroundOffsetSigmas{ 2.5f };	// How far below the background to put the black point
 		constexpr float targetCentile{ 0.90f };
 		constexpr float targetOutput{ 0.25f };
 		constexpr float maxBeta{ 2000.0f };
 		constexpr float maxBlackPoint{ 0.2f };
-		constexpr std::int64_t maxSamples{ 1000000 };
 
 		beta = 0.0f;
 		blackPoint = 0.0f;
@@ -184,23 +183,13 @@ namespace DSS
 		//
 		// Subsample large images; a million samples gives ample precision for the centiles
 		//
-		const std::int64_t stride = std::max<std::int64_t>(1, n / maxSamples);
-		std::vector<float> lum;
-		lum.reserve(static_cast<size_t>(n / stride) + 1);
-		for (std::int64_t i = 0; i < n; i += stride)
+		std::vector<float> lum = samplePixels(static_cast<size_t>(n), [&](const size_t i)
 		{
 			const float value = m_bMonochrome
 				? m_vRedPlane[i]
 				: factor[0] * m_vRedPlane[i] + factor[1] * m_vGreenPlane[i] + factor[2] * m_vBluePlane[i];
-			lum.push_back(std::max(0.0f, value));
-		}
-
-		const auto centile = [&lum](float fraction)
-		{
-			const size_t index = std::min(lum.size() - 1, static_cast<size_t>(fraction * static_cast<float>(lum.size())));
-			std::nth_element(lum.begin(), lum.begin() + index, lum.end());
-			return lum[index];
-		};
+			return std::max(0.0f, value);
+		});
 
 		//
 		// The black point goes just below the sky background.  In a typical astro image the
@@ -208,15 +197,14 @@ namespace DSS
 		// from the median absolute deviation (MAD * 1.4826 ~ sigma for Gaussian noise, and
 		// unlike the standard deviation it is barely affected by stars and nebulosity).
 		//
-		const float background = centile(backgroundCentile);
-		std::vector<float> deviations(lum.size());
-		std::ranges::transform(lum, deviations.begin(), [background](float v) { return std::abs(v - background); });
-		const size_t madIndex = deviations.size() / 2;
-		std::nth_element(deviations.begin(), deviations.begin() + madIndex, deviations.end());
-		const float sigma = 1.4826f * deviations[madIndex];
+		const float background = static_cast<float>(median(lum));
+		const float sigma = static_cast<float>(MadToSigma * medianAbsoluteDeviation(lum, background));
 
 		blackPoint = std::clamp(background - backgroundOffsetSigmas * sigma, 0.0f, maxBlackPoint);
-		const float p90 = centile(targetCentile);
+
+		const size_t index = std::min(lum.size() - 1, static_cast<size_t>(targetCentile * static_cast<float>(lum.size())));
+		std::nth_element(lum.begin(), lum.begin() + index, lum.end());
+		const float p90 = lum[index];
 
 		// Position of the 90th centile once the black point has been removed
 		const float x = (p90 - blackPoint) / (1.0f - blackPoint);
