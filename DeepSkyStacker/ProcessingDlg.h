@@ -71,6 +71,9 @@ namespace DSS
 
 		bool saveOnClose();
 
+	protected:
+		void changeEvent(QEvent* event) override;
+
 	private:
 		ProcessingControls* controls;
 		bool dirty_;

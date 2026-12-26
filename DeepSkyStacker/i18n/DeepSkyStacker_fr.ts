@@ -976,7 +976,7 @@ Cochez cette case pour conserver le fichier de trace.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Conserver le fichier de trace à la sortie</translation>
+        <translation>Conserver le fichier de trace</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>

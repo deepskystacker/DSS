@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1003</width>
+    <width>916</width>
     <height>418</height>
    </rect>
   </property>
@@ -16,33 +16,27 @@
   <layout class="QHBoxLayout" name="horizontalLayout">
    <item>
     <widget class="QWidget" name="widget" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="minimumSize">
       <size>
-       <width>460</width>
+       <width>0</width>
        <height>370</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>460</width>
+       <width>16777215</width>
        <height>370</height>
       </size>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout">
       <item>
        <widget class="QTabWidget" name="tabWidget">
-        <property name="minimumSize">
-         <size>
-          <width>450</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>450</width>
-          <height>16777215</height>
-         </size>
-        </property>
         <property name="currentIndex">
          <number>1</number>
         </property>
@@ -186,12 +180,6 @@
                 <height>0</height>
                </size>
               </property>
-              <property name="maximumSize">
-               <size>
-                <width>150</width>
-                <height>16777215</height>
-               </size>
-              </property>
               <property name="toolTip">
                <string>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</string>
@@ -211,19 +199,13 @@ Right-click to change Autostretch parameters</string>
             <item>
              <layout class="QGridLayout" name="gridLayout_MTFSpinBoxes">
               <property name="horizontalSpacing">
-               <number>18</number>
+               <number>8</number>
               </property>
               <property name="verticalSpacing">
                <number>2</number>
               </property>
               <item row="1" column="3">
                <widget class="QLabel" name="mtfShadowClipLabel">
-                <property name="minimumSize">
-                 <size>
-                  <width>190</width>
-                  <height>0</height>
-                 </size>
-                </property>
                 <property name="toolTip">
                  <string>Estimated percentage of pixels below the current MTF shadow point.</string>
                 </property>
@@ -291,12 +273,6 @@ Right-click to change Autostretch parameters</string>
                  <size>
                   <width>72</width>
                   <height>0</height>
-                 </size>
-                </property>
-                <property name="maximumSize">
-                 <size>
-                  <width>72</width>
-                  <height>16777215</height>
                  </size>
                 </property>
                 <property name="text">
@@ -375,12 +351,6 @@ Right-click to change Autostretch parameters</string>
                   <height>0</height>
                  </size>
                 </property>
-                <property name="maximumSize">
-                 <size>
-                  <width>72</width>
-                  <height>16777215</height>
-                 </size>
-                </property>
                 <property name="text">
                  <string notr="true">&lt;b&gt;0.000%&lt;/b&gt;</string>
                 </property>
@@ -394,12 +364,6 @@ Right-click to change Autostretch parameters</string>
               </item>
               <item row="2" column="3">
                <widget class="QLabel" name="mtfHighlightClipLabel">
-                <property name="minimumSize">
-                 <size>
-                  <width>190</width>
-                  <height>0</height>
-                 </size>
-                </property>
                 <property name="toolTip">
                  <string>Estimated percentage of pixels above the current MTF highlight point.</string>
                 </property>
@@ -594,7 +558,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
               </property>
               <property name="sizeHint" stdset="0">
                <size>
-                <width>179</width>
+                <width>40</width>
                 <height>20</height>
                </size>
               </property>
@@ -635,12 +599,6 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
           </item>
           <item>
            <widget class="QSlider" name="asinhStretchSlider">
-            <property name="maximumSize">
-             <size>
-              <width>410</width>
-              <height>16777215</height>
-             </size>
-            </property>
             <property name="maximum">
              <number>500</number>
             </property>
@@ -671,7 +629,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
               </property>
               <property name="sizeHint" stdset="0">
                <size>
-                <width>179</width>
+                <width>40</width>
                 <height>20</height>
                </size>
               </property>
@@ -706,12 +664,6 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
           </item>
           <item>
            <widget class="QSlider" name="asinhBPSlider">
-            <property name="maximumSize">
-             <size>
-              <width>410</width>
-              <height>16777215</height>
-             </size>
-            </property>
             <property name="maximum">
              <number>5000</number>
             </property>
@@ -736,7 +688,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
               </property>
               <property name="sizeHint" stdset="0">
                <size>
-                <width>179</width>
+                <width>40</width>
                 <height>20</height>
                </size>
               </property>
@@ -777,12 +729,6 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
           </item>
           <item>
            <widget class="QSlider" name="asinhWPSlider">
-            <property name="maximumSize">
-             <size>
-              <width>410</width>
-              <height>16777215</height>
-             </size>
-            </property>
             <property name="maximum">
              <number>500</number>
             </property>
@@ -820,7 +766,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
               </property>
               <property name="sizeHint" stdset="0">
                <size>
-                <width>188</width>
+                <width>10</width>
                 <height>20</height>
                </size>
               </property>
@@ -1290,7 +1236,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
           </property>
           <property name="sizeHint" stdset="0">
            <size>
-            <width>40</width>
+            <width>10</width>
             <height>20</height>
            </size>
           </property>
@@ -1312,14 +1258,8 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
        <widget class="QWidget" name="buttonWidget" native="true">
         <property name="minimumSize">
          <size>
-          <width>440</width>
+          <width>450</width>
           <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>440</width>
-          <height>16777215</height>
          </size>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_4">
@@ -1396,13 +1336,13 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
     <widget class="QLabel" name="histogram">
      <property name="minimumSize">
       <size>
-       <width>450</width>
+       <width>420</width>
        <height>280</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>450</width>
+       <width>420</width>
        <height>300</height>
       </size>
      </property>
@@ -1410,6 +1350,19 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
       <string notr="true"/>
      </property>
     </widget>
+   </item>
+   <item>
+    <spacer name="horizontalSpacer_Histogram">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>0</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
    </item>
   </layout>
  </widget>

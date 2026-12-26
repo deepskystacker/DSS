@@ -976,7 +976,7 @@ Tick this box to keep the trace file.</source>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Сохранять файл трассировки при выходе</translation>
+        <translation>Сохранять файл трассировки</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>
@@ -1693,7 +1693,7 @@ Detected Cold Pixels: %L3 (%L4%)
     <message>
         <location filename="../ui/ProcessingControls.ui" line="663"/>
         <source>Black Point</source>
-        <translation>Блэк Пойнт</translation>
+        <translation>Точка чёрного</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="748"/>
@@ -1730,7 +1730,7 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
     <message>
         <location filename="../ui/ProcessingControls.ui" line="812"/>
         <source>Human-weighted luminance</source>
-        <translation>Яркость, взвешенная по человеческому признаку</translation>
+        <translation>Яркость с учётом восприятия глазом</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="832"/>
@@ -1750,12 +1750,12 @@ At 0% the red, green and blue channels are stretched separately.  Higher values 
     <message>
         <location filename="../ui/ProcessingControls.ui" line="1180"/>
         <source>Vibrance</source>
-        <translation>Вибрация</translation>
+        <translation>Сочность</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="1279"/>
         <source>Preview</source>
-        <translation>Предварительный просмотр</translation>
+        <translation>Просмотр</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="555"/>
@@ -1787,7 +1787,7 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="1305"/>
         <source>Show Shadow and Highlight clipping</source>
-        <translation>Показать отсечение теней и светлых участков</translation>
+        <translation>Показать обрезание теней и светов</translation>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="1385"/>
@@ -1914,7 +1914,7 @@ Right-click to change Autostretch parameters</source>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
-        <translation>Насыщенность: %L1, Вибрация: %L2</translation>
+        <translation>Насыщенность: %L1, Сочность: %L2</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1538"/>

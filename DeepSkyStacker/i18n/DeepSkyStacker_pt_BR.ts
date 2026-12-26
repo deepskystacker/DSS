@@ -976,7 +976,7 @@ Marque esta caixa para manter o arquivo de rastreamento.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Retenha o arquivo de rastreamento ao sair</translation>
+        <translation>Manter o arquivo de rastreamento</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>

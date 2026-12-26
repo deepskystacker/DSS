@@ -879,6 +879,20 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	void ProcessingDlg::changeEvent(QEvent* event)
+	{
+		//
+		// The text above the image is only created when an image is loaded, so
+		// if there is one it has to be created again in the new language.
+		//
+		if (event->type() == QEvent::LanguageChange && imageLoaded)
+			updateInformation();
+
+		QWidget::changeEvent(event);
+	}
+
+	/* ------------------------------------------------------------------- */
+
 	void ProcessingDlg::updateInformation()
 	{
 		ZFUNCTRACE_RUNTIME();

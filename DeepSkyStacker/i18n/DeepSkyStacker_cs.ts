@@ -977,7 +977,7 @@ Zaškrtnutím tohoto políčka uchováte trasovací soubor.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Ponechejte trasovací soubor při ukončení</translation>
+        <translation>Ponechat trasovací soubor</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>

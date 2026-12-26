@@ -975,7 +975,7 @@ Marqueu aquesta casella per mantenir el fitxer de traça.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Conserveu el fitxer de traça a la sortida</translation>
+        <translation>Conserva el fitxer de traça</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>

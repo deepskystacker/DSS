@@ -82,15 +82,22 @@ namespace DSS
 	// Slots
 	//
 
+	//
+	// The title is the number of frames of each type, which only belongs to the
+	// stacking panel.  It can change while another panel is shown (for example
+	// when the user chooses another language), so keep it until it is needed.
+	//
 	void LowerDockWidget::setDockTitle(const QString& text)
 	{
-		dockTitle->setText(text);
+		frameCounts = text;
+		if (ActivePanel::StackingPanel == activePanel)
+			dockTitle->setText(frameCounts);
 	}
 
 	void LowerDockWidget::panelChanged(ActivePanel panel)
 	{
-		if (ActivePanel::StackingPanel != panel)
-			setDockTitle("");
+		activePanel = panel;
+		dockTitle->setText(ActivePanel::StackingPanel == panel ? frameCounts : QString{});
 
 		auto index{ static_cast<int>(panel) };
 		ZASSERT(index < stackedWidget->count());

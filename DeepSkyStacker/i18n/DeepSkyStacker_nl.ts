@@ -975,7 +975,7 @@ Vink dit vakje aan om het tracebestand te behouden.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Bewaar het traceringsbestand bij het afsluiten</translation>
+        <translation>Traceringsbestand bewaren</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>

@@ -974,7 +974,7 @@ Marque esta casilla para conservar el archivo de seguimiento.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Conservar el archivo de seguimiento al salir</translation>
+        <translation>Conservar el archivo de seguimiento</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>
