@@ -128,6 +128,30 @@ Changes for DeepSkyStacker 6.3.1 Beta 2
     Making the medians of the frames the same, as is done for other images, left visible steps between the panels if
     some of them contained more nebulosity than others.   The light frames are read twice for this, so it takes longer.
 
+18. Improvements to the ASinH stretch:
+    - The Autostretch button now gives much better results.   The sky background is put at 12.5% of full brightness, as
+      the MTF Autostretch does, and parts of the image that no light frame covers are ignored.   Previously the result
+      depended on how much of the image the objects filled, so images with only small objects, and images with a large
+      nebula, were stretched wrongly.
+    - Add a "White Point" control, which Autostretch also sets.   Reducing it gives more contrast to the fainter parts
+      of the image, such as the arms of a galaxy.   The brightest parts, such as its core, are compressed so that they
+      keep their detail.
+    - Add a "Neutral sky background" option, which is on by default.   It gives the sky background the same level in
+      the red, green and blue channels, which removes the colour cast caused by light pollution or the camera.   Turn
+      it off if a nebula fills the whole image, as the nebula would lose its colour.
+    - The stretch factor can now be up to 10000 (was 2000), and the black point up to 0.5 (was 0.2).   The slider for
+      the stretch factor is now logarithmic.
+    - Bug fix: The part of the stretch that is meant to keep the colour of very bright areas never had any effect.
+
+19. The help is now available in Dutch, and is displayed if the language is set to Dutch.
+
+20. Bug fix: DeepSkyStackerLive could not display the help, as it looked for the help file in the wrong folder, and the
+    names of some of the help files for other languages were wrong as well.   The help now opens at the section about
+    DeepSkyStacker Live.
+
+21. Correct about 100 labels and messages in the Dutch translation that were wrong or misspelt.   For example, "Median"
+    was translated as "Rechtlijnig", which means rectilinear, and is now "Mediaan".
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
