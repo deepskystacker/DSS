@@ -28,10 +28,13 @@
             "exclusionList": [
               ".vs",
               ".git",
-              ".exe",
+              "*.exe",
+			  "*.qm",
               "build",
-              "vcpkg_installed",
-              "x64"
+			  "GeneratedFiles/",
+			  "out/",
+              "vcpkg_installed/",
+              "x64/"
             ]
           }
         }

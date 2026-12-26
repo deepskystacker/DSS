@@ -132,7 +132,11 @@ endif()
 if(LINUX)
 	set(CMAKE_CXX_FLAGS "-g -Wno-ignored-attributes -msse -msse2 -mfpmath=sse -pthread")
 	if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-		set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -fsanitize=address -fsanitize=undefined -D_GLIBCXX_DEBUG")
+		# Don't use _GLIBCXX_DEBUG here: it changes the type and layout of the
+		# standard containers, so passing them to or from the C++ libraries that
+		# vcpkg and Qt build without it fails to link, or corrupts memory.
+		# _GLIBCXX_ASSERTIONS adds bounds checks without changing the ABI.
+		set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -fsanitize=address -fsanitize=undefined -D_GLIBCXX_ASSERTIONS")
 	endif()
 	message("Linux CMAKE_CXX_FLAGS = " ${CMAKE_CXX_FLAGS})
 endif()

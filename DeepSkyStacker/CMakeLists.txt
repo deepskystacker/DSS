@@ -521,7 +521,7 @@ target_link_libraries(DeepSkyStacker PRIVATE
     Qt6::Concurrent
     Qt6::Svg
     Qt6::PrintSupport
-	DeepSkyStackerKernel
+    DeepSkyStackerKernel
     DeepSkyStackerAVX
     ZClass
     qwt
@@ -532,6 +532,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE expat::expat)
 target_link_libraries(${PROJECT_NAME} PRIVATE libraw::raw_r)
 target_link_libraries(${PROJECT_NAME} PRIVATE CFITSIO::cfitsio)
 target_link_libraries(${PROJECT_NAME} PRIVATE TIFF::TIFF)
+target_link_libraries(${PROJECT_NAME} PRIVATE skyshot::skyshot)
 target_link_libraries(${PROJECT_NAME} PRIVATE ZLIB::ZLIB)
 if(LINUX)
 target_link_libraries(${PROJECT_NAME} PRIVATE
