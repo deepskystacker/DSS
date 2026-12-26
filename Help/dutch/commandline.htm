@@ -1,95 +1,87 @@
-<html>
+﻿<html>
 
 <head>
-<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Language" content="nl">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
 <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
-<title>DeepSkyStacker - Command Line User's Manual</title>
+<title>DeepSkyStacker - Gebruikershandleiding voor de opdrachtregel</title>
 </head>
 
 <body>
 
-<p><b><font face="Arial" size="5">Command Line User's Manual<br>
-</font></b><font face="Arial">The stand alone User's Manual is available
-<a href="userguide.htm">here</a></font></p>
+<p><b><font face="Arial" size="5">Gebruikershandleiding voor de opdrachtregel<br>
+</font></b><font face="Arial">De gebruikershandleiding voor het gewone programma vindt u <a href="userguide.htm">hier</a></font></p>
 <hr color="#0000FF">
-<p><b><font face="Arial" size="4" color="#FF0000">Introduction</font></b><font face="Arial"><b><br>
-</b><font size="2">The command line version of DeepSkyStacker is intended to 
-simplify all the batch processing.<br>
-The command line version of DeepSkyStacker is sharing the registering and 
-stacking engine of DeepSkyStacker. In other words you will have exactly the same 
-results using either the command line or stand alone versions.</font></font></p>
-<p><font face="Arial" size="2">At this time, all the settings are shared between 
-the stand-alone DeepSkyStacker and the command-line DeepSkyStacker including RAW 
-settings, registering and stacking settings, temporary file folder...</font></p>
-<p><font face="Arial" size="2">It means that before using the command-line 
-version you must use the stand-alone version to set all the values accordingly 
-to your settings.<br>
-In future versions it will be possible to override some settings with additional 
-command-line parameters.</font></p>
+<p><b><font face="Arial" size="4" color="#FF0000">Inleiding</font></b><font face="Arial"><b><br>
+</b><font size="2">De opdrachtregelversie van DeepSkyStacker is bedoeld om groepsverwerking te
+      vereenvoudigen.<br>
+De opdrachtregelversie gebruikt dezelfde kern voor het registreren en stapelen
+      als DeepSkyStacker. De resultaten van de opdrachtregelversie en het
+      gewone programma zijn dus precies gelijk.</font></font></p>
+<p><font face="Arial" size="2">Op dit moment delen DeepSkyStacker en de opdrachtregelversie alle instellingen,
+      zoals de RAW-instellingen, de instellingen voor registreren en stapelen,
+      de map voor tijdelijke bestanden...</font></p>
+<p><font face="Arial" size="2">Dit betekent dat u, voordat u de opdrachtregelversie gebruikt, alle waarden in
+      het gewone programma moet instellen.<br>
+In toekomstige versies zal het mogelijk zijn om sommige instellingen met extra
+      opdrachtregelparameters te vervangen.</font></p>
 <hr color="#0000FF">
-<p><b><font face="Arial" size="4" color="#FF0000">Command Line parameters</font></b><font face="Arial"><b><br>
-</b><font size="2">The command line version of DeepSkyStacker is invoked by 
-using DeepSkyStackerCL.exe located in the DeepSkyStacker folder at the time of 
-the installation.</font></font></p>
-<p><font face="Arial" size="2">The command line should look like:</font></p>
-<p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] [/FITS] 
-&lt;ListFileName&gt;</font></b></p>
-<p><font face="Arial" size="2">Where the parameters are:</font></p>
+<p><b><font face="Arial" size="4" color="#FF0000">Opdrachtregelparameters</font></b><font face="Arial"><b><br>
+</b><font size="2">U start de opdrachtregelversie van DeepSkyStacker met DeepSkyStackerCL.exe, dat
+      bij de installatie in de map DeepSkyStacker is geplaatst.</font></font></p>
+<p><font face="Arial" size="2">De opdrachtregel ziet er zo uit:</font></p>
+<p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] [/SR] [/O:&lt;Uitvoerbestand&gt;]
+      [/OFxxx] [/OCx] [/FITS] &lt;Lijstbestand&gt;</font></b></p>
+<p><font face="Arial" size="2">Hierbij zijn de parameters:</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
     <td width="27%"><font face="Arial" size="2">/r<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Register light frames (only if 
-    they are not already registered)<br>
+    <td width="73%"><font face="Arial" size="2">Registreer de light platen (alleen als ze nog niet zijn geregistreerd)<br>
 &nbsp;</font></td>
   </tr>
   <tr>
     <td width="27%"><font face="Arial" size="2">/R<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Register light frames (even if 
-    they are already registered - equivalent to the force register option)<br>
+    <td width="73%"><font face="Arial" size="2">Registreer de light platen (ook als ze al zijn geregistreerd; dit komt overeen
+      met de optie om opnieuw te registreren)<br>
 &nbsp;</font></td>
   </tr>
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Stack light frames. Any 
-    that are not already registered are registered first.<br>
+    <td width="73%"><font face="Arial" size="2">Stapel de light platen. Platen die nog niet zijn geregistreerd, worden eerst
+      geregistreerd.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
     <td width="27%" valign="top"><font face="Arial" size="2">/SC</font></td>
-    <td width="73%"><font face="Arial" size="2">Stack light frames and for each 
-    light frame create a file containing the  calibrated light 
-    frame.<br>
+    <td width="73%"><font face="Arial" size="2">Stapel de light platen en maak voor elke light plaat een bestand met de
+      gecalibreerde light plaat.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
     <td width="27%"><font face="Arial" size="2">/SR</font><br>
 &nbsp;</td>
-    <td width="73%"><font face="Arial" size="2">Stack light frames and for each 
-    light frame create a file containing the registered and calibrated light 
-    frame.<br>
+    <td width="73%"><font face="Arial" size="2">Stapel de light platen en maak voor elke light plaat een bestand met de
+      geregistreerde en gecalibreerde light plaat.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
-    <td width="27%"><font face="Arial" size="2">/O:&lt;OutputFileName&gt;</font><p>
+    <td width="27%"><font face="Arial" size="2">/O:&lt;Uitvoerbestand&gt;</font><p>
     <font face="Arial" size="2"><br>
     </font><br>
 &nbsp;</td>
-    <td width="73%"><font face="Arial" size="2">Optional name of the output file 
-    name (implies /S or /SC)<br>
-    By default the output file name is Autosave.tif and is located in the first 
-    light frame folder.<br>
-    Note that the output file will always be a TIFF file even if the extension 
-    is something else, unless /FITS is used.<br>
-    If <A href="technical.htm#channelcombination">Channel Combination</A> is 
-    enabled, the stack for each filter is saved in the same folder with the name 
-    of the filter added, for example Result_Ha.tif.<br>
-    The folder in which the file will be created must exist.<br>
+    <td width="73%"><font face="Arial" size="2">Optionele naam van het uitvoerbestand (houdt /S of /SC in)<br>
+    Standaard heet het uitvoerbestand Autosave.tif en staat het in de map van de
+      eerste light plaat.<br>
+    Het uitvoerbestand is altijd een TIFF-bestand, ook als de extensie anders is,
+      tenzij /FITS wordt gebruikt.<br>
+    Als <A href="technical.htm#channelcombination">Kanaalcombinatie</A> is ingeschakeld, wordt de stapel van elk filter in
+      dezelfde map bewaard met de naam van het filter erachter, bijvoorbeeld
+      Result_Ha.tif.<br>
+    De map waarin het bestand wordt gemaakt, moet bestaan.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -98,11 +90,11 @@ the installation.</font></font></p>
     <br>
     </font><br>
 &nbsp;</td>
-    <td width="73%"><font face="Arial" size="2">Output file format.<br>
-    Possible values are:<br>
-    /OF16 or /OF16i : 16 bit integer precision<br>
-    /OF32 or /OF32i : 32 bit integer precision<br>
-    /OF32r : 32 bit rational precision (this is the default value)<br>
+    <td width="73%"><font face="Arial" size="2">Indeling van het uitvoerbestand.<br>
+    Mogelijke waarden zijn:<br>
+    /OF16 of /OF16i : 16 bits integer<br>
+    /OF32 of /OF32i : 32 bits integer<br>
+    /OF32r : 32 bits rationeel (dit is de standaardwaarde)<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -111,128 +103,115 @@ the installation.</font></font></p>
     <br>
     </font><br>
 &nbsp;</td>
-    <td width="73%"><font face="Arial" size="2">Output compression.<br>
-    Possible values are:<br>
-    /OC0 : no compression (this is the default value)<br>
-    /OC1 : LZW compression<br>
-    /OC2 : ZIP (deflate) compression<br>
+    <td width="73%"><font face="Arial" size="2">Compressie van de uitvoer.<br>
+    Mogelijke waarden zijn:<br>
+    /OC0 : geen compressie (dit is de standaardwaarde)<br>
+    /OC1 : LZW-compressie<br>
+    /OC2 : ZIP-compressie (deflate)<br>
 &nbsp;</font></td>
   </tr>
   <tr>
     <td width="27%" valign="top"><font face="Arial" size="2">/FITS</font></td>
-    <td width="73%"><font face="Arial" size="2">Save the output file in FITS 
-    format (default is TIFF)<br>
+    <td width="73%"><font face="Arial" size="2">Bewaar het uitvoerbestand in FITS-indeling (standaard is TIFF)<br>
 &nbsp;</font></td>
   </tr>
   <tr>
-    <td width="27%"><font face="Arial" size="2">&lt;ListFileName&gt;<br>
+    <td width="27%"><font face="Arial" size="2">&lt;Lijstbestand&gt;<br>
     <br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Full path to a list file like 
-    one created by the stand-alone version of DeepSkyStacker<br>
-    (see format details below).<br>
+    <td width="73%"><font face="Arial" size="2">Volledig pad naar een lijstbestand zoals het gewone programma DeepSkyStacker
+      dat maakt<br>
+    (zie de details van de indeling hieronder).<br>
 &nbsp;</font></td>
   </tr>
 </table>
 <hr color="#0000FF">
-<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>Exit codes and 
-messages</font></b><br>
-<font face="Arial" size="2">DeepSkyStackerCL returns an exit code that can be tested 
-in a script:<br>
-0 : success<br>
-1 : registering, stacking or saving the result failed<br>
-2 : the command line was wrong</font></p>
-<p><font face="Arial" size="2">Errors and warnings are written to the error output. 
-They include the files in the list that could not be found, and the light frames 
-that could not be stacked. Leaving out some of the light frames is not a failure, so 
-the exit code is still 0 if the others were stacked.</font></p>
-<p><font face="Arial" size="2">DeepSkyStackerCL never waits for an answer. When the 
-stand-alone version would ask whether to continue, the question is written to the 
-error output and it continues.</font></p>
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>Afsluitcodes en meldingen</font></b><br>
+<font face="Arial" size="2">DeepSkyStackerCL geeft een afsluitcode terug die in een script kan worden
+      getest:<br>
+0 : geslaagd<br>
+1 : het registreren, stapelen of bewaren van het resultaat is mislukt<br>
+2 : de opdrachtregel was onjuist</font></p>
+<p><font face="Arial" size="2">Fouten en waarschuwingen worden naar de foutuitvoer geschreven. Daarin staan
+      ook de bestanden uit de lijst die niet zijn gevonden en de light platen
+      die niet konden worden gestapeld. Het weglaten van enkele light platen
+      geldt niet als mislukking, dus de afsluitcode is nog steeds 0 als de
+      andere zijn gestapeld.</font></p>
+<p><font face="Arial" size="2">DeepSkyStackerCL wacht nooit op een antwoord. Waar het gewone programma zou
+      vragen of u wilt doorgaan, wordt de vraag naar de foutuitvoer geschreven
+      en gaat het programma door.</font></p>
 <hr color="#0000FF">
-<p><b><font face="Arial" size="4" color="#FF0000">Examples</font></b><font face="Arial"><b><br>
-</b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R 
-c:\MyDSSLists\MyList.txt</b><br>
-</font><font size="2" face="Arial">Will register (even already registered) all 
-the light frames of the </font><font face="Courier New" size="2">c:\MyDSSLists\MyList.txt 
-file list</font><font size="2" face="Arial">.<br>
-If the file list contains offsets/bias, dark and flat frames they will be used 
-(and the masters will be created) by the registering process.<br>
+<p><b><font face="Arial" size="4" color="#FF0000">Voorbeelden</font></b><font face="Arial"><b><br>
+</b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R c:\MyDSSLists\MyList.txt</b><br>
+</font><font size="2" face="Arial">Registreert alle light platen (ook de al geregistreerde) van de
+      </font><font face="Courier New" size="2">bestandslijst c:\MyDSSLists\MyList.txt</font><font size="2" face="Arial">.<br>
+Als de bestandslijst offset/bias, dark en flat platen bevat, worden die bij het
+      registreren gebruikt (en worden de masters gemaakt).<br>
 <br>
-</font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R /S 
-c:\MyDSSLists\MyList.txt</b><br>
-</font><font size="2" face="Arial">Will register (even already registered) then 
-stack all the light frames of the </font><font face="Courier New" size="2">
-c:\MyDSSLists\MyList.txt file list</font><font size="2" face="Arial">.<br>
-If the file list contains offsets/bias, dark and flat frames they will be used 
-(and the masters will be created) by the registering and the stacking processes.<br>
-The output file will be a 32 bit rational TIFF file named Autosave.tif located 
-in the folder of the first light frame of the list.</font></p>
-<p><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /r /SR 
-c:\MyDSSLists\MyList.txt</b><br>
-</font><font size="2" face="Arial">Will register (only not already registered) 
-then stack all the light frames of the </font><font face="Courier New" size="2">
-c:\MyDSSLists\MyList.txt file list</font><font size="2" face="Arial">.<br>
-If the file list contains offsets/bias, dark and flat frames they will be used 
-(and the masters will be created) by the registering and the stacking processes.<br>
-The output file will be a 32 bit rational TIFF file named Autosave.tif located 
-in the folder of the first light frame of the list.<br>
-Furthermore for each stackable light frame a TIFF of FITS file named from the light 
-frame name with a .reg.tif or .reg.fts extension will be created that will contain the 
-registered and calibrated light frame. </font></p>
-<p><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /S /OF16i /OC2 /O:c:\MyDSSResults\Result.tif 
-c:\MyDSSLists\MyList.txt</b><br>
-</font><font size="2" face="Arial">Will stack all the light frames of the </font>
-<font face="Courier New" size="2">c:\MyDSSLists\MyList.txt file list</font><font size="2" face="Arial">.<br>
-If the file list contains offsets/bias, dark and flat frames they will be used 
-(and the masters will be created) by the stacking processes.<br>
-The output file will be a 16 bit integer ZIP(DEFLATE) compressed TIFF file named
-</font><font face="Courier New" size="2">c:\MyDSSResults\Result.tif</font><font size="2" face="Arial">.</font></p>
+</font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R /S c:\MyDSSLists\MyList.txt</b><br>
+</font><font size="2" face="Arial">Registreert alle light platen (ook de al geregistreerde) van de
+      </font><font face="Courier New" size="2">bestandslijst c:\MyDSSLists\MyList.txt</font><font size="2" face="Arial"> en stapelt ze daarna.<br>
+Als de bestandslijst offset/bias, dark en flat platen bevat, worden die bij het
+      registreren en stapelen gebruikt (en worden de masters gemaakt).<br>
+Het uitvoerbestand is een TIFF-bestand van 32 bits (rationeel) met de naam
+      Autosave.tif, in de map van de eerste light plaat van de lijst.</font></p>
+<p><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /r /SR c:\MyDSSLists\MyList.txt</b><br>
+</font><font size="2" face="Arial">Registreert de light platen van de </font><font face="Courier New" size="2">bestandslijst c:\MyDSSLists\MyList.txt</font><font size="2" face="Arial">
+      die nog niet zijn geregistreerd en stapelt daarna alle light platen.<br>
+Als de bestandslijst offset/bias, dark en flat platen bevat, worden die bij het
+      registreren en stapelen gebruikt (en worden de masters gemaakt).<br>
+Het uitvoerbestand is een TIFF-bestand van 32 bits (rationeel) met de naam
+      Autosave.tif, in de map van de eerste light plaat van de lijst.<br>
+Bovendien wordt voor elke light plaat die kan worden gestapeld een TIFF- of
+      FITS-bestand gemaakt met de geregistreerde en gecalibreerde light plaat.
+      Dit bestand krijgt de naam van de light plaat met de extensie .reg.tif of
+      .reg.fts. </font></p>
+<p><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /S /OF16i /OC2 /O:c:\MyDSSResults\Result.tif
+      c:\MyDSSLists\MyList.txt</b><br>
+</font><font size="2" face="Arial">Stapelt alle light platen van de </font>
+<font face="Courier New" size="2">bestandslijst c:\MyDSSLists\MyList.txt</font><font size="2" face="Arial">.<br>
+Als de bestandslijst offset/bias, dark en flat platen bevat, worden die bij het
+      stapelen gebruikt (en worden de masters gemaakt).<br>
+Het uitvoerbestand is een TIFF-bestand van 16 bits (integer) met ZIP-compressie
+      (DEFLATE) en de naam </font><font face="Courier New" size="2">c:\MyDSSResults\Result.tif</font><font size="2" face="Arial">.</font></p>
 <hr color="#0000FF">
 <p><font face="Arial"><b><font size="4" color="#FF0000">
-<a name="filelistformat"></a>File List format</font><br>
-</b><font size="2">A File List is a text file which structure is the following:</font></font></p>
-<p><font face="Arial" size="2">The first line must contain </font><b>
+<a name="filelistformat"></a>Indeling van een bestandslijst</font><br>
+</b><font size="2">Een bestandslijst is een tekstbestand met de volgende opbouw:</font></font></p>
+<p><font face="Arial" size="2">De eerste regel moet dit bevatten: </font><b>
 <font size="2" face="Courier New" color="#0000FF">DSS file list</font></b><font face="Arial" size="2"><br>
-The second line must contain&nbsp; </font><font size="2"><b>
+De tweede regel moet dit bevatten:
+      </font><font size="2"><b>
 <font color="#0000FF" face="Courier New">CHECKED</b>&lt;TAB&gt;<b>TYPE</b>&lt;TAB&gt;<b>FILE</b></font></font><font face="Arial" size="2"><br>
-Where &lt;TAB&gt; is the tabulation character (ASCII 09)<br>
+Hierbij is &lt;TAB&gt; het tabteken (ASCII 09)<br>
 <br>
-The other lines must be in the following form if they are describing a file 
-entry:<br>
-</font><b><font size="2" face="Courier New" color="#0000FF">[checked]</b>&lt;TAB&gt;<b>[type]</b>&lt;TAB&gt;<b>[full 
-path name]</b></font><font face="Arial" size="2"><br>
+De andere regels moeten, als ze een bestand beschrijven, deze vorm hebben:<br>
+</font><b><font size="2" face="Courier New" color="#0000FF">[aangevinkt]</b>&lt;TAB&gt;<b>[type]</b>&lt;TAB&gt;<b>[volledig pad]</b></font><font face="Arial" size="2"><br>
 <br>
-Where </font><font color="#0000FF" face="Courier New" size="2"><b>[checked]</b></font><font face="Arial" size="2"> 
-is </font><font color="#0000FF" face="Courier New" size="2"><b>1</b></font><font face="Arial" size="2"> 
-if the frame is checked and </font>
-<font color="#0000FF" face="Courier New" size="2"><b>0</b></font><font face="Arial" size="2"> 
-if it's not checked.<br>
-(non checked frames are ignored by DeepSkyStackerCL)<br>
-Where </font><b><font color="#0000FF" face="Courier New" size="2">[type]</font></b><font face="Arial" size="2"> 
-is </font><b><font size="2" face="Courier New" color="#0000FF">light</font></b><font face="Arial" size="2"> 
-for a light frame (or </font><b>
-<font face="Courier New" size="2" color="#0000FF">reflight</font></b><font face="Arial" size="2"> 
-for the reference light frame), </font><b><font size="2" face="Courier New" color="#0000FF">
-dark</font></b><font face="Arial" size="2"> or </font><b>
-<font face="Courier New" size="2" color="#0000FF">darkflat</font></b><font face="Arial" size="2"> for a dark frame, </font><b>
-<font size="2" face="Courier New" color="#0000FF">flat</font></b><font face="Arial" size="2"> 
-for a flat frame and </font><b>
-<font size="2" face="Courier New" color="#0000FF">offset</font></b><font face="Arial" size="2"> 
-for an offset/bias frame.<br>
-Where </font><b><font size="2" face="Courier New" color="#0000FF">[full path 
-name]</font></b><font face="Arial" size="2"> is the full path name to the file.<br>
+Hierbij is </font><font color="#0000FF" face="Courier New" size="2"><b>[aangevinkt]</b></font><font face="Arial" size="2"> gelijk aan </font><font color="#0000FF" face="Courier New" size="2"><b>1</b></font><font face="Arial" size="2"> als de plaat is aangevinkt en
+      aan </font>
+<font color="#0000FF" face="Courier New" size="2"><b>0</b></font><font face="Arial" size="2"> als dat niet zo is.<br>
+(platen die niet zijn aangevinkt, worden door DeepSkyStackerCL genegeerd)<br>
+Hierbij is </font><b><font color="#0000FF" face="Courier New" size="2">[type]</font></b><font face="Arial" size="2"> gelijk aan </font><b><font size="2" face="Courier New" color="#0000FF">light</font></b><font face="Arial" size="2"> voor een light plaat (of
+      </font><b>
+<font face="Courier New" size="2" color="#0000FF">reflight</font></b><font face="Arial" size="2"> voor de referentieplaat), </font><b><font size="2" face="Courier New" color="#0000FF">dark</font></b><font face="Arial" size="2"> of </font><b>
+<font face="Courier New" size="2" color="#0000FF">darkflat</font></b><font face="Arial" size="2">
+      voor een dark of dark flat plaat, </font><b>
+<font size="2" face="Courier New" color="#0000FF">flat</font></b><font face="Arial" size="2"> voor een flat plaat en
+      </font><b>
+<font size="2" face="Courier New" color="#0000FF">offset</font></b><font face="Arial" size="2"> voor een offset/bias plaat.<br>
+Hierbij is </font><b><font size="2" face="Courier New" color="#0000FF">[volledig pad]</font></b><font face="Arial" size="2"> het volledige pad naar het bestand.<br>
 <br>
-If a line is describing a group change it must have the following form:<br>
-</font><font face="Courier New" size="2" color="#0000FF"><b>#GROUPID#</b>&lt;Group 
-Number&gt;<br>
-</font><font face="Arial" size="2">All the files located after the line 
-describing the group change and until the next group change will be put in the 
-group &lt;Group Number&gt;. &lt;Group Number&gt; must be a positive integer value.<br>
-When no group is specified the files are put in the Main Group (ID 0).<br>
+Een regel die een andere groep aangeeft, moet deze vorm hebben:<br>
+</font><font face="Courier New" size="2" color="#0000FF"><b>#GROUPID#</b>&lt;Groepsnummer&gt;<br>
+</font><font face="Arial" size="2">Alle bestanden na deze regel worden, tot de volgende regel met een groep, in de
+      groep &lt;Groepsnummer&gt; geplaatst. &lt;Groepsnummer&gt; moet een
+      positief geheel getal zijn.<br>
+Als er geen groep is opgegeven, worden de bestanden in de hoofdgroep (ID 0)
+      geplaatst.<br>
 <br>
-You can very easily create File Lists from DeepSkyStacker by using the Save File 
-List... command.</font></p>
+U kunt heel gemakkelijk bestandslijsten maken in DeepSkyStacker met de opdracht
+      "Bewaar de Bestand Lijst...".</font></p>
 
 <script type="text/javascript">
 var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");

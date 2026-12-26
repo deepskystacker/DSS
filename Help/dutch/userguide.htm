@@ -1,11 +1,11 @@
 ﻿<html>
 
 <head>
-<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Language" content="nl">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>User's Manual</title>
+<title>Gebruikershandleiding</title>
 <style>
 <!--
 .Standard    { text-align: justify; margin-left: 5; margin-right: 10 }
@@ -15,74 +15,53 @@
 
 <body>
 
-<p><b><font face="Arial" size="5">User's Manual<br>
-</font></b><font face="Arial">The command line User's Manual is available
-<A href="commandline.htm">here</A></font></p>
+<p><b><font face="Arial" size="5">Gebruikershandleiding<br>
+</font></b><font face="Arial">De gebruikershandleiding voor de opdrachtregelversie vindt u <A href="commandline.htm">hier</A></font></p>
 
-<p><FONT face=Arial>If you have any 
-problems with DeepSkyStacker, please report them to the DeepSkyStacker mailing 
-list hosted at groups.io:<BR>      
+<p><FONT face=Arial>Als u problemen hebt met DeepSkyStacker, meld deze dan op de
+      DeepSkyStacker-mailinglijst bij groups.io:<BR>      
            
 </FONT><A href="http://groups.io/g/DeepSkyStacker" target=_blank >https://groups.io/g/DeepSkyStacker</A></p>
 <blockquote>
 
-<p><b><font face="Arial"><A href="#Introduction">Introduction</A><br>
-<A href="#QuickStart">Quick Start</A><br>
-<A href="#RegisteringStackingTab">Registering and Stacking Tab</A><br>
-<A href="#batchstacking">Batch Stacking</A><br><A href="#processingtab">Processing Tab</A>
+<p><b><font face="Arial"><A href="#Introduction">Inleiding</A><br>
+<A href="#QuickStart">Snel aan de slag</A><br>
+<A href="#RegisteringStackingTab">Het tabblad Registreren en Stapelen</A><br>
+<A href="#batchstacking">Groeps Stapelen</A><br><A href="#processingtab">Het tabblad Verwerken</A>
  <br>
-<A href="#creatingstarmask">Create a Star Mask</A><br>
-<A href="#imagelist">The Picture List</A><br>
-<A href="#imagepreview">Picture Preview <font size="2">(Stars and Comet editing)</font></A><br>
-<A href="#rawddp">RAW and FITS DDP Settings</A></font></b></p>
+<A href="#creatingstarmask">Een sterrenmasker maken</A><br>
+<A href="#imagelist">De afbeeldinglijst</A><br>
+<A href="#imagepreview">Afbeeldingsvoorbeeld <font size="2">(sterren en kometen bewerken)</font></A><br>
+<A href="#rawddp">DDP-instellingen voor RAW en FITS</A></font></b></p>
 </blockquote>
 <hr color="#0000ff">
-<p><b><font face="Arial" size="4" color="#ff0000"><a name="Introduction"></a>Introduction</font></b><font face="Arial"><b><br>
-</b><font size="2">The purpose of this short manual is to explain the features 
-and principles of DeepSkyStacker.</font></font></p>
+<p><b><font face="Arial" size="4" color="#ff0000"><a name="Introduction"></a>Inleiding</font></b><font face="Arial"><b><br>
+</b><font size="2">Deze korte handleiding legt de functies en de werking van DeepSkyStacker uit.</font></font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="WIDTH: 89%; BORDER-COLLAPSE: collapse" bordercolor="#111111" width="89%" id="AutoNumber9">
   <tr>
     <td width="45%">
-    <p class="Standard"><font face="Arial" size="2">The user interface of 
-    DeepSkyStacker is quite simple and intuitive and all the main features and 
-    commands are 
-    readily available.</font></p>
+    <p class="Standard"><font face="Arial" size="2">De gebruikersinterface van DeepSkyStacker is eenvoudig en intuïtief, en alle
+      belangrijke functies en opdrachten zijn direct beschikbaar.</font></p>
     <p class="Standard"><font face="Arial" size="2"><br>
-    The user interface is divided into two areas:<br>
-    To the left a set of tabs gives access to all the commands and features.<br>
-    To the right a screen  depending of the current tab that is used to 
-    configure and view.</font></p>
-    <p class="Standard"><font face="Arial" size="2">To change the current tab you can click 
-    anywhere in the tab.</font></p>
-    <p class="Standard"><FONT size=2       face=Arial><STRONG>DeepSkyStacker can now Plate-Solve images for 
-      registration and stacking</STRONG></FONT></p>
-    <p class="Standard"><FONT size=2       face=Arial> DeepSkyStacker 6.3.0 now includes a C++ port(*) of the excellent "skyshot-solver" which was designed 
-      and developed by Adam Jesionkiewicz in 
-      the Rust programming language.&nbsp; It 
-      is&nbsp;blindingly&nbsp;fast,&nbsp;taking mere milli-seconds to solve a 
-      typical image.&nbsp;&nbsp; This means that&nbsp;the Registration and 
-      Stacking Code&nbsp;can use it to determine image offsets and rotation very 
-      much more quickly than the old code.&nbsp;&nbsp; To enable it, you simply 
-      tick the plate solve check-box in the Registration Settings dialogue that 
-      pops up when you click on "Register checked pictures", or when you click 
-      on Settings/RegisterSettings.&nbsp;&nbsp; Further information can be found 
-      <A href="technical.htm#Registering">here</A>        
-            
-           
-            
-             
-                 
-                  
-                 
-                   
-             
-      , and <A href="userguide.htm#lightsettings">here</A>         
-           
-       . </FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>(*) The C++ port was done for me by Claude Code, and it 
-      can be found here: <A 
-      href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>   
-          &nbsp;in the cpp directory.</FONT></p>
+    De gebruikersinterface is verdeeld in twee gebieden:<br>
+    Links geeft een aantal tabbladen toegang tot alle opdrachten en functies.<br>
+    Rechts staat een scherm dat afhangt van het gekozen tabblad en dat dient om in
+      te stellen en te bekijken.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Om van tabblad te wisselen, klikt u op een willekeurige plaats in het tabblad.</font></p>
+    <p class="Standard"><FONT size=2       face=Arial><STRONG>DeepSkyStacker kan afbeeldingen nu met plate solving registreren en stapelen</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2       face=Arial> DeepSkyStacker 6.3.0 bevat nu een C++-versie(*) van de uitstekende
+      "skyshot-solver", die door Adam Jesionkiewicz is ontworpen en ontwikkeld
+      in de programmeertaal Rust. Deze is razendsnel: een gemiddelde afbeelding
+      wordt in enkele milliseconden opgelost. Daardoor kan de code voor
+      registreren en stapelen de verschuiving en rotatie van de afbeeldingen
+      veel sneller bepalen dan de oude code. Om dit in te schakelen, vinkt u
+      het selectievakje voor plate solving aan in het venster Registratie
+      Instellingen, dat verschijnt als u op "Registreer gevinkte
+      afbeeldingen..." klikt, of als u op Instellingen.../Registratie
+      Instellingen... klikt. Meer informatie vindt u <A href="technical.htm#Registering">hier</A> en <A href="userguide.htm#lightsettings">hier</A>. </FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>(*) De C++-versie is voor mij gemaakt door Claude Code en staat hier:
+      <A 
+      href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A> in de map cpp.</FONT></p>
     <p>&nbsp;</p>
     <div align="center">
       <center>
@@ -91,9 +70,9 @@ and principles of DeepSkyStacker.</font></font></p>
           <td width="90%" bgcolor="#ebe9ed">
     <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
            ><font face="Arial" size="2"> 
-     If you are a beginner in astrophotography and you are wondering what&nbsp;light, 
-    dark, flat and bias frames are, and how to create them there is a&nbsp;short 
-    explanation <A href="faq.htm#lightdarkflatoffset">here</A>.</font></p>
+     Als u een beginner bent in de astrofotografie en u zich afvraagt wat light,
+      dark, flat en bias platen zijn en hoe u ze maakt, vindt u <A href="faq.htm#lightdarkflatoffset">hier</A> een
+      korte uitleg.</font></p>
           </td>
         </tr>
       </table>
@@ -103,52 +82,49 @@ and principles of DeepSkyStacker.</font></font></p>
     <p>&nbsp;</p>
     <p>&nbsp;</p></td>
     <td width="62%">
-    <IMG style="HEIGHT: 488px; WIDTH: 626px" border =0 alt="DeepSkyStacker's Main Screen" src="../images/english/MainScreen.jpg" width=486 align=right height=415 ></td>
+    <IMG style="HEIGHT: 501px; WIDTH: 626px" border =0 alt="Hoofdscherm van DeepSkyStacker" src="../images/dutch/MainScreen.png" width=626 align=right height=501 ></td>
   </tr>
 </table>
 <hr color="#0000ff">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="QuickStart"></a>Quick Start</font></b><font face="Arial"><b><br>
+<a name="QuickStart"></a>Snel aan de slag</font></b><font face="Arial"><b><br>
 </b>
-<font size="2">You are just out of a busy night and you just have downloaded all 
-your pictures (lights, darks, offsets and flats) to your PC.<br>
+<font size="2">U hebt net een drukke nacht achter de rug en al uw afbeeldingen (lights, darks,
+      offsets en flats) naar uw pc gekopieerd.<br>
 <br>
-The first step is to add all the pictures (accordingly to their type) to the 
-list.<br>
-To do this you use the commands of the left area:<br>
-- add picture files<br>
-- add dark files<br>
-- add flat files<br>
-- add offset/bias files<br>
-- add dark flat files</font></font></p>
-<p align="justify"><font face="Arial" size="2">Then you just launch the registering process,  you check 
-the "Stack after registering" box after entering the percentage of pictures 
-that you wish to keep for the stacking process after the registering process.</font></p>
-<p align="justify"><font face="Arial" size="2">If you are using raw files (which is highly 
-recommended), you just check the Raw DDP settings and you start the registering 
-process. <br>
-You can now go to sleep knowing that after a good night you will view the first 
-results in the processing tab.<br>
-Note that even if your PC crashes after the stacking process, the result is 
-automatically saved in a special file: 
-AutoSave.tif.</font></p>
+De eerste stap is om alle afbeeldingen, volgens hun type, aan de lijst toe te
+      voegen.<br>
+Dat doet u met de opdrachten in het linkergebied:<br>
+- light platen toevoegen (Open afbeelding bestanden...)<br>
+- dark platen toevoegen (dark bestanden...)<br>
+- flat platen toevoegen (flat bestanden...)<br>
+- offset/bias platen toevoegen (offset/bias bestanden...)<br>
+- dark flat platen toevoegen (dark flat bestanden...)</font></font></p>
+<p align="justify"><font face="Arial" size="2">Daarna start u gewoon het registreren. U vinkt "Stapel na registratie" aan en
+      vult het percentage afbeeldingen in dat u na het registreren voor het
+      stapelen wilt behouden.</font></p>
+<p align="justify"><font face="Arial" size="2">Als u RAW-bestanden gebruikt (wat sterk wordt aangeraden), controleert u alleen
+      nog de RAW DDP-instellingen en start u het registreren. <br>
+U kunt nu gaan slapen, in de wetenschap dat u na een goede nachtrust de eerste
+      resultaten in het tabblad Verwerken kunt bekijken.<br>
+Zelfs als uw pc na het stapelen vastloopt, is het resultaat automatisch bewaard
+      in een speciaal bestand: AutoSave.tif.</font></p>
 <hr color="#0000ff">
 <p><b><font face="Arial" size="4" color="#ff0000">
-<a name="RegisteringStackingTab"></a>Registering and Stacking Tab<br>
-</font></b><font face="Arial" size="2">The Registering and Stacking Tab contains all the 
-commands and features pertaining to the registering and stacking processes.</font></p><font face="Arial" size="2">
+<a name="RegisteringStackingTab"></a>Het tabblad Registreren en Stapelen<br>
+</font></b><font face="Arial" size="2">Het tabblad Registreren en Stapelen bevat alle opdrachten en functies voor het
+      registreren en stapelen.</font></p><font face="Arial" size="2">
 <p align="justify">
 <br></p>
 <p align="justify">      
              
  
-<table border="0" cellpadding="0" cellspacing="0" style="HEIGHT: 423px; WIDTH: 1409px; BORDER-COLLAPSE: collapse" bordercolor="#111111" width="1409" id="AutoNumber8">
+<table border="0" cellpadding="0" cellspacing="0" style="HEIGHT: 423px; WIDTH: 1070px; BORDER-COLLAPSE: collapse" bordercolor="#111111" width="1070" id="AutoNumber8">
   <TBODY>
   <tr>
-    <td width="49%"><p class="Standard"><font face="Arial" size="2">From this tab, you can add 
-    frame of each type (light, dark, flat and 
-offset/bias) to the list, save and restore File Lists, preview images and start the 
-    registering or stacking process</font></p>
+    <td width="47%"><p class="Standard"><font face="Arial" size="2">Vanuit dit tabblad kunt u platen van elk type (light, dark, flat en
+      offset/bias) aan de lijst toevoegen, bestandslijsten bewaren en openen,
+      afbeeldingen bekijken en het registreren of stapelen starten</font></p>
     <div align="center">
       <center>
       <table border="1" cellspacing="1" width="90%" id="AutoNumber17" bgcolor="#ebe9ed">
@@ -156,30 +132,28 @@ offset/bias) to the list, save and restore File Lists, preview images and start 
           <td width="100%">
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
            >
-      <font face="Arial" size="2">It is possible to add files to the list by 
-          simply dragging &amp; dropping them from the file explorer.</font></p>
+      <font face="Arial" size="2">U kunt ook bestanden aan de lijst toevoegen door ze vanuit de Verkenner naar de
+      lijst te slepen.</font></p>
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
            >
-          <font face="Arial" size="2">The files type will then be asked before 
-          the files are added to the list.</font></p></td>
+          <font face="Arial" size="2">Er wordt dan naar het type van de bestanden gevraagd voordat ze aan de lijst
+      worden toegevoegd.</font></p></td>
         </tr>
       </table>
       </center>
     </div><font face="Arial" size="2">
     <p class="Standard"><br>
-    The right area contains the <A href="#imagelist">Pictures List</A> and the
-    <A href="#imagepreview">Picture Preview</A>.<br>
+    Het rechtergebied bevat de <A href="#imagelist">afbeeldinglijst</A> en het
+      <A href="#imagepreview">afbeeldingsvoorbeeld</A>.<br>
     <br>
-    On the bottom of the picture list a line of tabs gives access to each file 
-    group. If you click on one group tab the files of the group are shown in the 
-    list.<br>
-    To know more about the file groups you can consult the technical details
-    <A href="technical.htm#filegroup">here</A>.</font></p>
-    <p class="Standard"><font face="Arial" size="2">To the top and the right a slider may be use 
-    to change the gamma of the previewed image which may be useful to view faint 
-    objects.<br>
-    Of course no modification is made to the real image as it is only a 
-    previewing trick.<br>
+    Onder de afbeeldinglijst geeft een rij tabbladen toegang tot elke
+      bestandsgroep. Als u op het tabblad van een groep klikt, worden de
+      bestanden van die groep in de lijst getoond.<br>
+    Meer over bestandsgroepen leest u <A href="technical.htm#filegroup">hier</A> in de technische details.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Rechtsboven staat een schuifregelaar waarmee u de gamma van het voorbeeld kunt
+      veranderen, wat handig is om zwakke objecten te zien.<br>
+    De echte afbeelding wordt hierdoor natuurlijk niet veranderd; het is alleen een
+      hulpmiddel voor het voorbeeld.<br>
 &nbsp;</font></p>
       <center>
       <table border="1" cellspacing="1" width="90%" id="AutoNumber14" bgcolor="#ebe9ed">
@@ -187,11 +161,10 @@ offset/bias) to the list, save and restore File Lists, preview images and start 
           <td width="100%" bordercolor="#ebe9ed">
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
            >
-      <font face="Arial" size="2">It is possible to automatically launch the stacking process after the 
-    registering process by giving the percentage of light frames that will be kept. 
-    The best pictures, based on the
-    <A title="Le score est la note de l'image calculée lors de l'enregistrement." href="faq.htm#score">score</A> 
-          computed by the registering process, will then be stacked.</font></p></td>
+      <font face="Arial" size="2">Het stapelen kan automatisch na het registreren worden gestart als u opgeeft
+      welk percentage van de light platen moet worden behouden. De beste
+      afbeeldingen, op basis van de <A title="De kwaliteit is de waardering van de afbeelding die bij het registreren is berekend." href="faq.htm#score">kwaliteit</A> die bij het registreren is
+      berekend, worden dan gestapeld.</font></p></td>
         </tr>
       </table>
       </center>
@@ -201,36 +174,33 @@ offset/bias) to the list, save and restore File Lists, preview images and start 
       </div></TD>
     <td width="53%">
     
-    <IMG style="HEIGHT: 525px; WIDTH: 600px" border      =0 alt="Registering Tab with preview of the registered stars" src="../images/english/RegisteringStackingTab.jpg" width=447 height=476 ></td></TR></TBODY></TABLE></P>
+    <IMG style="HEIGHT: 524px; WIDTH: 520px" border      =0 alt="Tabblad Registreren met een voorbeeld van de geregistreerde sterren" src="../images/dutch/RegisteringStackingTab.png" width=520 height=524 ></td></TR></TBODY></TABLE></P>
 <p align="justify">
-The "Compute offsets" feature may be used to compute the offsets and rotation 
-angles between the pictures without starting the stacking process. Once computed 
-the dX, dY and angle columns of the pictures list are populated with the 
-computed offsets and rotation angles.<br>
-<u>Note:</u> it is not necessary to 
-compute the offsets manually prior to the stacking process since the offsets and 
-rotation             
-       angles are automatically 
-computed just before the stacking process anyway.<br>
+Met de functie "Bereken afstanden..." kunt u de verschuivingen en rotatiehoeken
+      tussen de afbeeldingen berekenen zonder het stapelen te starten. Na de
+      berekening worden de kolommen dX, dY en Hoek van de afbeeldinglijst
+      gevuld met de berekende verschuivingen en rotatiehoeken.<br>
+<u>Let op:</u> het is niet nodig om de verschuivingen vóór het stapelen zelf te
+      berekenen, omdat de verschuivingen en rotatiehoeken hoe dan ook
+      automatisch vlak voor het stapelen worden berekend.<br>
 <br>
-The "Check above a threshold..." may be used to check all the pictures for which 
-the
-<A title="Le score est la note de l'image calculée lors de l'enregistrement." href="faq.htm#score">score</A> 
-is greater than or equal to the given threshold value. </font></P>
+Met "Selecteer boven een drempel..." kunt u alle afbeeldingen aanvinken waarvan
+      de <A title="De kwaliteit is de waardering van de afbeelding die bij het registreren is berekend." href="faq.htm#score">kwaliteit</A> groter is dan of gelijk is aan de opgegeven
+      drempelwaarde. </font></P>
 <table border="0" cellpadding="0" cellspacing="0" style="WIDTH: 93%; BORDER-COLLAPSE: collapse" bordercolor="#111111" width="93%" id="AutoNumber12">
   <tr>
     <td width="34%" valign="top">
     <p class="Standard"><font face="Arial" size="2">
-    <a name="stackingsteps"></a>Before the stacking process a screen 
-    recapitulates the different steps.<br>
+    <a name="stackingsteps"></a>Voordat het stapelen begint, vat een scherm de verschillende stappen samen.<br>
     <br>
-    It is important to know that the light frames will be automatically 
-    associated with their dark frames using ISO speed and exposure time.<br>
-    Flat frames and Offset/Bias frames will be automatically associated 
-    regarding only the ISO speed.<br>
+    Het is belangrijk om te weten dat de light platen automatisch aan hun dark
+      platen worden gekoppeld op basis van de ISO-waarde en de belichtingstijd.<br>
+    Flat platen en offset/bias platen worden automatisch gekoppeld op basis van
+      alleen de ISO-waarde.<br>
     <br>
-    In each case the best matching frames will be proposed and a warning will be 
-    issued if ISO speed and/or exposure time are not matching.<br>
+    In elk geval worden de best passende platen voorgesteld en verschijnt er een
+      waarschuwing als de ISO-waarde en/of de belichtingstijd niet
+      overeenkomen.<br>
 &nbsp;</font></p>
     <div align="center">
       <center>
@@ -240,51 +210,44 @@ is greater than or equal to the given threshold value. </font></P>
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align="justify" 
            >
       <font face="Arial" size="2">
-          It is possible to temporarily "force" the ISO speed and 
-    exposure time by using the <A href="#contextmenu">context menu</A> of the 
-     
-    files.</font></p></td>
+          U kunt de ISO-waarde en de belichtingstijd tijdelijk "forceren" met het
+      <A href="#contextmenu">contextmenu</A> van de bestanden.</font></p></td>
         </tr>
       </table>
       </center>
     </div>
-    <p class="Standard"><font face="Arial" size="2">From this dialog you can also change the 
-    stacking methods for each type of picture by clicking directly on the link 
-    or on the "Stacking Parameters" button.</font></p>
-    <p class="Standard"><font face="Arial" size="2">When 
-    <A href="#channeltab">Channel Combination</A> is enabled, this screen also 
-    lists the filters that will be used and how many light frames there are for 
-    each of them. Anything that would prevent the frames from being stacked is 
-    displayed in red.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Vanuit dit venster kunt u ook de stapelmethode voor elk type afbeelding
+      veranderen, door direct op de link of op de knop "Stapel Instellingen..."
+      te klikken.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Als <A href="#channeltab">Kanaalcombinatie</A> is ingeschakeld, toont dit scherm ook welke filters
+      worden gebruikt en hoeveel light platen er voor elk filter zijn. Alles
+      wat het stapelen van de platen zou verhinderen, wordt in rood getoond.</font></p>
     </td>
     <td width="66%" align="center">
     &nbsp;
-    <IMG border=0 alt="DeepSkyStacker - Stacking steps" src ="../images/english/StackingSteps.jpg" width=537 height=437 ><p>&nbsp;&nbsp;&nbsp;</p> </td>
+    <IMG border=0 alt="DeepSkyStacker - Stapelstappen" src ="../images/dutch/StackingSteps.png" width=537 height=482 ><p>&nbsp;&nbsp;&nbsp;</p> </td>
   </tr>
   <tr>
-    <td width="34%" valign="top"><p class="Standard"><font face="Arial" size="2">A new dialog is then opened, from which you 
-    can modify the folder into which are created the temporary files needed by 
-    the stacking process and all the settings controlling the stacking process.</font><p class="Standard">&nbsp;<p class="Standard"><font face="Arial" size="2">The first tab is used to set the stacking mode 
-    among which the possibility to use a <A href="technical.htm#customrect">
-    Custom Rectangle</A>.<br>
+    <td width="34%" valign="top"><p class="Standard"><font face="Arial" size="2">Er wordt dan een nieuw venster geopend, waarin u de map voor de tijdelijke
+      bestanden van het stapelen en alle instellingen voor het stapelen kunt
+      veranderen.</font><p class="Standard">&nbsp;<p class="Standard"><font face="Arial" size="2">Op het eerste tabblad stelt u de stapelmodus in, waaronder de mogelijkheid om
+      een <A href="technical.htm#customrect">rechthoek op maat</A> te gebruiken.<br>
     <br>
-    You should note that in all modes the offsets are computed from the 
-    reference frame, so it's not a true mosaic mode but a pseudo mosaic. </font>
-    <p class="Standard"><font face="Arial" size="2">This is also where you can 
-    choose the <A href="technical.htm#Drizzle">Drizzle</A> option 
-    when stacking.</font><p>&nbsp;</p><div align="center" style="HEIGHT: 147px; WIDTH: 272px">
+    Let op: in alle modi worden de verschuivingen ten opzichte van de
+      referentieplaat berekend. Het is dus geen echte mozaïekmodus, maar een
+      pseudo-mozaïek. </font>
+    <p class="Standard"><font face="Arial" size="2">Hier kunt u ook de optie <A href="technical.htm#Drizzle">Drizzle</A> voor het stapelen kiezen.</font><p>&nbsp;</p><div align="center" style="HEIGHT: 147px; WIDTH: 272px">
       <center>
       <table border="1" cellspacing="1" width="90%" id="AutoNumber20" bgcolor="#ffff00">
         <tr>
           <td width="100%">
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align="justify" 
            >
-          <font face="Arial" size="2" color="#ff0000"><b>The drizzle option 
-          creates image 4 or 9 times bigger.</b><br>
+          <font face="Arial" size="2" color="#ff0000"><b>De optie Drizzle maakt een afbeelding die 4 of 9 keer zo groot is.</b><br>
           <br>
-          For already large DSLR images it can create very large images and 
-          DeepSkyStacker&nbsp; may need a lot of memory and disk space to 
-          process them.</font></p> </td>
+          Bij DSLR-afbeeldingen die al groot zijn, kan dit zeer grote afbeeldingen
+      opleveren, en DeepSkyStacker kan veel geheugen en schijfruimte nodig
+      hebben om ze te verwerken.</font></p> </td>
         </tr>
       </table>
       <p>&nbsp;</p>
@@ -295,122 +258,111 @@ is greater than or equal to the given threshold value. </font></P>
     <td width="66%" align="center" valign="top">
     &nbsp;&nbsp;&nbsp;
     <a name="stackingmode"></a>
-    <IMG border=0 src="../images/english/StackingMode.jpg" width=571 height=534><p>&nbsp;</p></td>
+    <IMG border=0 src="../images/dutch/StackingMode.png" width=571 height=508><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><A name=lightsettings></A>The other 
-    light, dark, flat and bias tabs are used to modify the <A href="technical.htm#stackingmethods">stacking method</A> for each type of 
-    frame,  and to 
-    activate the <A href="technical.htm#backgroundcalibration">background 
-    calibration</A> option for the light frames or the automatic
-    <A href="technical.htm#hotpixelsremoval">detection and removal of hot pixels</A> 
-    and <A href="technical.htm#badlinesdetection">bad columns detection and 
-    removal</A> 
-    for the dark frames.</font></p>
-    <p class="Standard"><FONT size=2 face=Arial>  If 
-      all your light frames are FITS files, and they have valid World 
-      Coordinate System (WCS) data in the&nbsp;FITS file headers, then the checkbox "Use&nbsp;WCS 
-      Data" controls whether to use that data to&nbsp;determine the image 
-      offsets and rotation with respect to the reference frame.</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>This checkbox also enables the use of WCS data 
-      created for all images by the embedded plate-solver (skyshot-solver) if it 
-      is enabled in the Register settings dialogue (which if selected enables 
-      this option).&nbsp;&nbsp; In that case, the WCS information&nbsp;(if 
-      present)&nbsp;and other information in the&nbsp;FITS headers is supplied 
-      to the plate-solver as a "hint" to speed up the already very fast 
-      plate-solver (typically milliseconds per image).&nbsp;&nbsp; For more 
-      information see <A href="technical.htm#Registering">here</A>          
-                 
-                   
-                  
-                
-              .</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>If it is checked, then the image offsets and rotation 
-      with respect to the reference frame will be derived from the WCS data 
-      which is very fast, whereas if it is not checked then the offsets and 
-      rotation&nbsp;will be calculated by comparing the location of the stars in 
-      the reference frame and the current image which is much 
-    slower.</FONT></p></td>
+    <p class="Standard"><font face="Arial" size="2"><A name=lightsettings></A>Op de andere tabbladen voor light, dark, flat en bias verandert u de
+      <A href="technical.htm#stackingmethods">stapelmethode</A> voor elk type plaat. Daar schakelt u ook de
+      <A href="technical.htm#backgroundcalibration">achtergrondcalibratie</A> voor de light platen in, of de automatische
+      <A href="technical.htm#hotpixelsremoval">detectie en verwijdering van hete pixels</A> en de <A href="technical.htm#badlinesdetection">detectie en
+      verwijdering van slechte kolommen</A> voor de dark platen.</font></p>
+    <p class="Standard"><FONT size=2 face=Arial>  Als al uw light platen FITS-bestanden zijn met geldige gegevens van het World
+      Coordinate System (WCS) in de FITS-headers, bepaalt het selectievakje
+      "Gebruik WCS-gegevens" of die gegevens worden gebruikt om de verschuiving
+      en rotatie van de afbeeldingen ten opzichte van de referentieplaat te
+      bepalen.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Met dit selectievakje worden ook de WCS-gegevens gebruikt die de ingebouwde
+      plate solver (skyshot-solver) voor alle afbeeldingen maakt, als deze is
+      ingeschakeld in het venster Registratie Instellingen (waardoor ook deze
+      optie wordt ingeschakeld). In dat geval worden de WCS-gegevens (indien
+      aanwezig) en andere gegevens uit de FITS-headers als "hint" aan de plate
+      solver doorgegeven, om de toch al zeer snelle plate solver (meestal
+      enkele milliseconden per afbeelding) nog sneller te maken. Meer
+      informatie vindt u <A href="technical.htm#Registering">hier</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Als het is aangevinkt, worden de verschuiving en rotatie ten opzichte van de
+      referentieplaat uit de WCS-gegevens afgeleid, wat zeer snel gaat. Als het
+      niet is aangevinkt, worden ze berekend door de posities van de sterren in
+      de referentieplaat en de huidige afbeelding te vergelijken, wat veel
+      langzamer is.</FONT></p></td>
     <td width="66%" align="center">
-    <IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src ="../images/english/StackingSettings.jpg" width=571 height=534 ><p>&nbsp;</p></td>
+    <IMG border=0 alt="DeepSkyStacker - Stapelinstellingen" src ="../images/dutch/StackingSettings.png" width=571 height=508 ><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>The 
-    Channel Combination tab is used to stack the light frames taken through 
-    each filter separately, and then combine the stacks into one colour image, 
-    either RGB or LRGB.</font></p>
+    <p class="Standard"><font face="Arial" size="2"><a name="channeltab"></a>Het tabblad Kanaalcombinatie dient om de light platen die door elk filter zijn
+      gemaakt afzonderlijk te stapelen en de stapels daarna te combineren tot
+      één kleurenafbeelding, RGB of LRGB.</font></p>
     <ul>
-      <li><font face="Arial" size="2"><b>Enable channel combination</b> turns 
-      it on. This also turns on plate-solving, because that is how the images 
-      taken through the different filters are aligned. Light frames that were 
-      registered without plate-solving must be registered again.<br>&nbsp;</font>
-      <li><font face="Arial" size="2"><b>Use luminance frames</b> creates an 
-      LRGB image. If it is not checked, an RGB image is created.<br>&nbsp;</font>
-      <li><font face="Arial" size="2"><b>Filter multipliers for each output 
-      channel</b> is a table with a row for each filter. The three values in the 
-      row set how much the stack for that filter contributes to the red (R-Out), 
-      green (G-Out) and blue (B-Out) channels of the image. Use "Add filter" and 
-      "Remove filter" to change which filters are in the table. 
-      You can also right-click a row to add a filter before or after it, to move it 
-      up or down, or to remove it, and right-click anywhere in the table to add a 
-      filter at the end. The filter names 
-      can be edited, and must be the same as the names in the FITS files, 
-      ignoring case.<br>&nbsp;</font>
-      <li><font face="Arial" size="2"><b>Luminance filter</b> and <b>Second 
-      luminance filter (optional)</b> are the names of the filters used for the 
-      luminance frames. Frames with no filter name are also treated as luminance.<br>&nbsp;</font>
-      <li><font face="Arial" size="2"><b>Luminance blend</b> sets how much the 
-      luminance replaces the brightness of the RGB image. At 100% the brightness 
-      is taken from the luminance, and at 0% the luminance has no effect.<br>&nbsp;</font>
-      <li><font face="Arial" size="2"><b>Luminance coefficients (R, G, B)</b> 
-      are the weights used to calculate the brightness of the RGB image. You 
-      will not normally need to change them, and "Reset to defaults" restores 
-      the original values.</font></li>
+      <li><font face="Arial" size="2"><b>Kanaalcombinatie inschakelen</b> zet deze functie aan. Hierdoor wordt ook plate
+      solving ingeschakeld, omdat de afbeeldingen die door de verschillende
+      filters zijn gemaakt op die manier worden uitgelijnd. Light platen die
+      zonder plate solving zijn geregistreerd, moeten opnieuw worden
+      geregistreerd.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminantieplaten gebruiken</b> maakt een LRGB-afbeelding. Als dit niet is
+      aangevinkt, wordt een RGB-afbeelding gemaakt.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Filtervermenigvuldigers voor elk uitvoerkanaal</b> is een tabel met een rij voor
+      elk filter. De drie waarden in de rij bepalen hoeveel de stapel van dat
+      filter bijdraagt aan het rode (R-uit), groene (G-uit) en blauwe (B-uit)
+      kanaal van de afbeelding. Met "Filter toevoegen" en "Filter verwijderen"
+      verandert u welke filters in de tabel staan. U kunt ook met de
+      rechtermuisknop op een rij klikken om er een filter voor of na toe te
+      voegen, de rij omhoog of omlaag te verplaatsen of te verwijderen, en met
+      de rechtermuisknop op een willekeurige plaats in de tabel klikken om aan
+      het einde een filter toe te voegen. De filternamen kunnen worden bewerkt
+      en moeten gelijk zijn aan de namen in de FITS-bestanden; hoofdletters en
+      kleine letters maken niet uit.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminantiefilter</b> en <b>Tweede luminantiefilter (optioneel)</b> zijn de namen
+      van de filters die voor de luminantieplaten zijn gebruikt. Platen zonder
+      filternaam worden ook als luminantie behandeld.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminantiemenging</b> bepaalt in hoeverre de luminantie de helderheid van de
+      RGB-afbeelding vervangt. Bij 100% komt de helderheid van de luminantie,
+      en bij 0% heeft de luminantie geen effect.<br>&nbsp;</font>
+      <li><font face="Arial" size="2"><b>Luminantiecoëfficiënten (R, G, B)</b> zijn de gewichten waarmee de helderheid
+      van de RGB-afbeelding wordt berekend. Normaal hoeft u ze niet te
+      veranderen, en "Standaardwaarden herstellen" zet de oorspronkelijke
+      waarden terug.</font></li>
     </ul>
-    <p class="Standard"><font face="Arial" size="2">A luminance filter 
-    can't also be used in the table. If it is, a message is displayed and the 
-    changes can't be accepted until you have corrected it.</font></p>
-    <p class="Standard"><font face="Arial" size="2">For more information 
-    see <A href="technical.htm#channelcombination">Channel Combination</A> in the 
-    Technical Details.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Een luminantiefilter kan niet ook in de tabel worden gebruikt. Als dat toch zo
+      is, verschijnt er een melding en kunnen de wijzigingen pas worden
+      geaccepteerd nadat u dit hebt gecorrigeerd.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Meer informatie vindt u bij <A href="technical.htm#channelcombination">Kanaalcombinatie</A> in de technische details.</font></p>
     <p>&nbsp;</p></td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 alt="DeepSkyStacker - Channel Combination" src="../images/english/ChannelCombination.png" width=571 height=534><p>&nbsp;</p></td>
+    <IMG border=0 alt="DeepSkyStacker - Kanaalcombinatie" src="../images/dutch/ChannelCombination.png" width=571 height=508><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top"><p class="Standard">
-    <font face="Arial" size="2"><a name="stackingalignment"></a>The Alignment 
-    tab may be used to change the alignment method used to align light frames.</font><p class="Standard">
-    <font face="Arial" size="2">You can choose Bilinear, Bisquared or Bicubic 
-    transformation or you can DeepSkyStacker select the best transformation 
-    based on the number of available stars.</font><p>&nbsp;</p></td>
+    <font face="Arial" size="2"><a name="stackingalignment"></a>Op het tabblad Uitlijning kunt u de methode veranderen waarmee de light platen
+      worden uitgelijnd.</font><p class="Standard">
+    <font face="Arial" size="2">U kunt de transformatie Bi-lineair, Bi-oppervlak of Bi-kubus kiezen, of
+      DeepSkyStacker de beste transformatie laten kiezen op basis van het
+      aantal beschikbare sterren.</font><p>&nbsp;</p></td>
     <td width="66%" align="center">
-    <IMG border=0 src="../images/english/StackingAlignment.jpg" width=571 height=534><p>&nbsp;</p></td>
+    <IMG border=0 src="../images/dutch/StackingAlignment.png" width=571 height=508><p>&nbsp;</p></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2">This tab is used to control the creation 
-    of intermediate files.<br>
+    <p class="Standard"><font face="Arial" size="2">Dit tabblad dient om het maken van tussentijdse bestanden in te stellen.<br>
     <br>
-    Two options may be used to create files 
-    containing intermediate images:<br>
+    Met twee opties kunt u bestanden met tussentijdse afbeeldingen maken:<br>
     <br>
-    The first option may be use to create a file containing the calibrated image 
-    for each light frame.<br>
+    Met de eerste optie maakt u voor elke light plaat een bestand met de
+      gecalibreerde afbeelding.<br>
     <br>
-    The second option may be used to create a file containing the calibrated and registered image for each 
-    light frame.<br>
+    Met de tweede optie maakt u voor elke light plaat een bestand met de
+      gecalibreerde en geregistreerde afbeelding.<br>
     <br>
     <br>
     <br>
-    The created files have the name and location of the matching light frame with 
-    a .cal.tif or .cal.fts extension for the calibrated images and .reg.tif or .reg.fts extension for 
-    the registered and calibrated images.<br>
+    De bestanden krijgen de naam en de locatie van de bijbehorende light plaat, met
+      de extensie .cal.tif of .cal.fts voor de gecalibreerde afbeeldingen en
+      .reg.tif of .reg.fts voor de geregistreerde en gecalibreerde
+      afbeeldingen.<br>
     <br>
-    The files are always  uncompressed TIFF or FITS files, monochrome or 
-    color, 8, 16 or 32 bit depending of the light frame bit depth.<br>
+    De bestanden zijn altijd ongecomprimeerde TIFF- of FITS-bestanden, monochroom
+      of kleur, met 8, 16 of 32 bits, afhankelijk van de bitdiepte van de light
+      plaat.<br>
 &nbsp;</font><div align="center">
       <center>
       <table border="1" cellspacing="1" width="90%" id="AutoNumber18">
@@ -418,8 +370,8 @@ is greater than or equal to the given threshold value. </font></P>
           <td width="100%" bgcolor="#ffff99">
           <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align="justify" 
            >
-    <font face="Arial" size="2" color="#ff0000">When you check one of these options be 
-    sure to have enough free hard disk space to host all the created files.</font></p></td>
+    <font face="Arial" size="2" color="#ff0000">Zorg als u een van deze opties aanvinkt voor genoeg vrije schijfruimte voor
+      alle bestanden die worden gemaakt.</font></p></td>
         </tr>
       </table>
       <p><br>
@@ -428,171 +380,152 @@ is greater than or equal to the given threshold value. </font></P>
     </div>
     </td>
     <td width="66%" align="center" valign="top">
-    <IMG border=0 src="../images/english/StackingFiles.jpg" width=571 height=534></td>
+    <IMG border=0 src="../images/dutch/StackingFiles.png" width=571 height=508></td>
   </tr>
   <tr>
     <td width="34%" valign="top">
-    <p class="Standard"><font face="Arial" size="2"><a name=cosmetictab></a>This 
-    tab is to control the way the calibrated images are cleaned before stacking.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The goal is to detect and clean remaining hot or cold 
-      pixels after calibration.</font></p>
-      <p class=Standard><font size=2 face=Arial       >Checking these options may seriously alter the 
-      resulting image so use them with caution.</font></p>
-      <p class=Standard><font size=2 face=Arial       >Two parameters are needed to define the behavior of the 
-      cosmetic cleaning.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The first parameter is the size of the filter used to 
-      detect and fix the hot/cold pixels. The larger the filter, the longer the 
-      processing time and the smoother the resulting image.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The second parameter is the threshold under which no 
-      correction is done (the pixel value remain the same).<br 
-      >A lower threshold means that more correction are 
-      done.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The last option may be checked to create an image 
-      showing the cleaned pixels for each light frame.<br>In 
-      this image, cleaned hot pixels are white, cleaned cold pixels are dark 
-      gray and all the other pixels are light gray.<br>The 
-      created files have the name and location of the matching light frame with 
-      a .cosmetic.tif or .cosmetic.fts extension as defined in the previous tab. 
+    <p class="Standard"><font face="Arial" size="2"><a name=cosmetictab></a>Dit tabblad bepaalt hoe de gecalibreerde afbeeldingen vóór het stapelen worden
+      schoongemaakt.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Het doel is om hete of koude pixels die na de calibratie zijn overgebleven te
+      detecteren en schoon te maken.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Deze opties kunnen de uiteindelijke afbeelding sterk veranderen; gebruik ze dus
+      voorzichtig.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Twee parameters bepalen hoe de cosmetische schoonmaak werkt.</font></p>
+      <p class=Standard><font size=2 face=Arial       >De eerste parameter is de grootte van het filter waarmee de hete/koude pixels
+      worden gedetecteerd en hersteld. Hoe groter het filter, hoe langer de
+      verwerking duurt en hoe vloeiender de uiteindelijke afbeelding is.</font></p>
+      <p class=Standard><font size=2 face=Arial       >De tweede parameter is de drempel waaronder niet wordt gecorrigeerd (de
+      pixelwaarde blijft dan gelijk).<br 
+      >Een lagere drempel betekent dat er meer correcties worden uitgevoerd.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Met de laatste optie maakt u voor elke light plaat een afbeelding die de
+      schoongemaakte pixels toont.<br>In deze afbeelding zijn schoongemaakte hete pixels wit, schoongemaakte koude
+      pixels donkergrijs en alle andere pixels lichtgrijs.<br>De bestanden krijgen de naam en de locatie van de bijbehorende light plaat, met
+      de extensie .cosmetic.tif of .cosmetic.fts, zoals ingesteld op het vorige
+      tabblad. 
       </font>
       <p class=Standard><font size=2 face=Arial       ><br>&nbsp;</font></p></td>
-    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/english/CosmeticTab.jpg" width=571 height=534 ></td>
+    <td vAlign=top width="66%" align=center><IMG border=0 src="../images/dutch/CosmeticTab.png" width=571 height=508 ></td>
   </tr>
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       ><a name=comettab></a>The Comet tab 
-      is available only when at least two light frames (including the reference 
-      light frame) have a comet registered.</font></p>
-      <p class=Standard><font size=2 face=Arial       >In this case the Comet tab is used to select the comet 
-      stacking mode between the 3 available modes.<br><br 
-      >See the <A href="technical.htm#cometstacking" >Comet 
-      Stacking</A> topic in the Technical Details for information on how to use 
-      Comet Stacking.</font></p></td>
-    <td width="66%" align=center><IMG border=0 src="../images/english/CometTab.jpg" width=571 height=534 ></td></tr>
+      <p class=Standard><font size=2 face=Arial       ><a name=comettab></a>Het tabblad Komeet is alleen beschikbaar als bij minstens twee light platen
+      (waaronder de referentieplaat) een komeet is geregistreerd.</font></p>
+      <p class=Standard><font size=2 face=Arial       >In dat geval kiest u op dit tabblad een van de 3 beschikbare modi voor het
+      stapelen van kometen.<br><br 
+      >Zie het onderwerp <A href="technical.htm#cometstacking" >Kometen stapelen</A> in de technische details voor
+      informatie over het stapelen van kometen.</font></p></td>
+    <td width="66%" align=center><IMG border=0 src="../images/dutch/CometTab.png" width=571 height=508 ></td></tr>
 </table>
-<p><font size=2 face=Arial><br>After the stacking process, the resulting image is saved in 
-the AutoSave.tif file which is created in the folder of the reference light 
-frame..<br>If an Autosave.tif file already exists in the 
-folder, an Autosave001.tif (002, 003, ...) is created.</font></p>
+<p><font size=2 face=Arial><br>Na het stapelen wordt de uiteindelijke afbeelding bewaard in het bestand
+      AutoSave.tif in de map van de referentieplaat.<br>Als er al een bestand Autosave.tif in de map staat, wordt een Autosave001.tif
+      (002, 003, ...) gemaakt.</font></p>
 <hr color=#0000ff>
 
-<p><b><font color=#ff0000 size=4 face=Arial><a name=batchstacking></a>Batch Stacking<br></font></b><font size=2 face=Arial>The Batch Stacking dialog is used to 
-create resulting images from more than one stack.</font></p><font color=#ff0000 size=4 face=Arial>
+<p><b><font color=#ff0000 size=4 face=Arial><a name=batchstacking></a>Groeps Stapelen<br></font></b><font size=2 face=Arial>Met het venster Groeps Stapelen maakt u afbeeldingen van meer dan één stapel.</font></p><font color=#ff0000 size=4 face=Arial>
 <p>
 <table id=AutoNumber23 style="HEIGHT: 381px; WIDTH: 1165px" cellSpacing=0 
 cellPadding=0 width=1165 border=0>
   
   <tr>
     <td vAlign=top width="34%">
-      <p class=Standard><font size=2 face=Arial       >For example it may be used to stack the images of 
-      several targets without the need to load each list then start manually the 
-      stacking process for each one.<br 
-      ><br>To combine red, green, blue and luminance images of the same target, 
-      put them all in one file list and use 
-      <A href="#channeltab">Channel Combination</A>.<br><br 
-      >You just need to add the file lists previously 
-      created by the Save File List command to the list.<br 
-      >Each File List that is checked will be 
-      processed.</font></p>
-      <p class=Standard><font size=2 face=Arial       >At the end of the stacking process, the output file 
-      name replaces the list name for each processed file list.</font></p>
-      <p class=Standard><font size=2 face=Arial       >If a file list can't be stacked, the remaining file lists 
-      are still processed. A message at the end names the file lists that failed, 
-      and its details give the reasons and the names of any light frames that 
-      could not be stacked. If you cancel the stacking process, the file lists 
-      that were not completed stay checked.</font></p>
+      <p class=Standard><font size=2 face=Arial       >U kunt er bijvoorbeeld de afbeeldingen van verschillende objecten mee stapelen,
+      zonder dat u elke lijst hoeft te openen en het stapelen telkens zelf moet
+      starten.<br 
+      ><br>Om rode, groene, blauwe en luminantieafbeeldingen van hetzelfde object te
+      combineren, zet u ze allemaal in één bestandslijst en gebruikt u
+      <A href="#channeltab">Kanaalcombinatie</A>.<br><br 
+      >U hoeft alleen de bestandslijsten die u eerder met "Bewaar de Bestand Lijst..."
+      hebt gemaakt aan de lijst toe te voegen.<br 
+      >Elke bestandslijst die is aangevinkt, wordt verwerkt.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Aan het einde van het stapelen vervangt de naam van het uitvoerbestand de naam
+      van elke verwerkte bestandslijst.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Als een bestandslijst niet kan worden gestapeld, worden de overige
+      bestandslijsten toch verwerkt. Een melding aan het einde noemt de
+      bestandslijsten die zijn mislukt. In de details van de melding staan de
+      redenen en de namen van de light platen die niet konden worden gestapeld.
+      Als u het stapelen annuleert, blijven de bestandslijsten die niet zijn
+      voltooid aangevinkt.</font></p>
       <p class=Standard><u><b 
-      ><font size=2 face=Arial       >Notes:</font></b></u></p>
+      ><font size=2 face=Arial       >Opmerkingen:</font></b></u></p>
       <ul>
         <li>
-        <p class=Standard><font size=2 face=Arial         >It is not possible to define a custom rectangle for 
-        batch stacking. </font></p>
+        <p class=Standard><font size=2 face=Arial         >Bij groepsstapelen kunt u geen rechthoek op maat gebruiken. </font></p>
         <li>
-        <p class=Standard><font size=2 face=Arial         >Batch stacking doesn't wait for an answer to questions such 
-        as whether to continue when only one light frame can be stacked. The 
-        answer is taken to be No, so that file list fails.</font></p></li></ul></td>
+        <p class=Standard><font size=2 face=Arial         >Groepsstapelen wacht niet op antwoord op vragen, zoals of u wilt doorgaan als
+      er maar één light plaat kan worden gestapeld. Er wordt aangenomen dat het
+      antwoord Nee is, zodat die bestandslijst mislukt.</font></p></li></ul></td>
     <td width="56%">
-      <p align=center><IMG style="HEIGHT: 378px; WIDTH: 483px" border=0 src="../images/english/BatchStacking.jpg" width=396 height=323 ></p></td></tr></table></p>
+      <p align=center><IMG style="HEIGHT: 308px; WIDTH: 483px" border=0 src="../images/dutch/BatchStacking.png" width=483 height=308 ></p></td></tr></table></p>
 <hr color=#0000ff>
 
-<p><STRONG>P<A 
-name=processingtab></A>rocessing Tab<br></STRONG></font><font size=2 face=Arial>The processing tab contains the commands and features 
-pertaining to post processing.</font></P>
+<p><STRONG>H<A 
+name=processingtab></A>et tabblad Verwerken<br></STRONG></font><font size=2 face=Arial>Het tabblad Verwerken bevat de opdrachten en functies voor de nabewerking.</font></P>
 <table id=AutoNumber5 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td width="58%" vAlign=top>
-      <p class=Standard><font size=2 face=Arial       >  I would like to 
-      emphasise that&nbsp;DeepSkyStacker only allows simple stretch and colour balance adjustments&nbsp;&nbsp;of the 
-      image to allow you to visualise the result of the stacking process.&nbsp; 
-      However, if there's no background gradient, it may be possible to achieve 
-      a quite acceptable&nbsp;result using just the tools provided here.<BR 
-      ><br>Any complex&nbsp;post 
-      processing should take place in other software specifically designed for 
-      that task.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The processing tab contains a preview of the RGB 
-      histogram,&nbsp;a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
-      a tab&nbsp;that allows an Inverse Hyperbolic Size (ASinH) 
-      image&nbsp;stretch to be applied, and another tab that allows the Colour 
-      Balance to be adjusted.</font></p>
-      <p class=Standard><FONT size=2 face=Arial       >If you want to adjust the colour balance, you should 
-      first adjust the stretch parameters and Apply the stretch, then switch to 
-      the Colour Balance tab, make&nbsp;your adjustments and Apply 
-      them.</FONT></p>
+      <p class=Standard><font size=2 face=Arial       >  Ik wil benadrukken dat DeepSkyStacker alleen eenvoudige aanpassingen van de
+      uitrekking en de kleurbalans van de afbeelding biedt, zodat u het
+      resultaat van het stapelen kunt bekijken. Als er geen achtergrondverloop
+      is, kunt u met alleen de hulpmiddelen hier echter soms al een heel
+      acceptabel resultaat bereiken.<BR 
+      ><br>Ingewikkelde nabewerking hoort thuis in andere software die daarvoor is
+      gemaakt.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Het tabblad Verwerken bevat een voorbeeld van het RGB-histogram, een tabblad om
+      de afbeelding uit te rekken met een Mid-tone Transfer Function (MTF), een
+      tabblad om de afbeelding uit te rekken met een inverse hyperbolische
+      sinus (ASinH), een tabblad om de kleurbalans aan te passen en een tabblad
+      voor de verzadiging.</font></p>
+      <p class=Standard><FONT size=2 face=Arial       >Als u de kleurbalans wilt aanpassen, stelt u eerst de uitrekking in en past u
+      die toe. Ga daarna naar het tabblad Kleurbalans, maak uw aanpassingen en
+      pas ze toe.</FONT></p>
       <p class=Standard><FONT size=2 face=Arial       ></FONT>&nbsp;</p>
       <p class=Standard>&nbsp;</p>
       <p>&nbsp;</p>
       <p>&nbsp;</p>
       <p>&nbsp;</p></td>
-    <td width="42%" vAlign=top><IMG style="HEIGHT: 548px; WIDTH: 530px" border=0 alt="Processing Tab preview, with RGB histogram" src="../images/english/ProcessingTab.png" width=351 height=431 ></td></tr></table>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 441px; WIDTH: 530px" border=0 alt="Tabblad Verwerken met RGB-histogram" src="../images/dutch/ProcessingTab.png" width=530 height=441 ></td></tr></table>
 <p><font size=2 face=Arial>&nbsp;
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
   <tr>
     <td width="58%">
-      <p class=Standard><font size=2 face=Arial       ><STRONG><FONT size=3>The Mid-tone 
-      Transfer Function Transformation or Stretch</FONT>     
+      <p class=Standard><font size=2 face=Arial       ><STRONG><FONT size=3>De Mid-tone Transfer Function-transformatie of -uitrekking</FONT>     
        </STRONG>     
              </font></p>
-      <p class=Standard><font size=2 face=Arial       >The MTF&nbsp;Transformation&nbsp;(or Stretch) is one 
-      of the most powerful image stretching tools available.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The tool is presented in the form of three sliders for 
-      each primary colour which can be moved to transform the image.&nbsp;&nbsp; 
-      If the "link" button (to the left of the Autostretch button)&nbsp;is set 
-      to "linked" then the sliders for the three colours are linked together, 
-      whereas if it is set to "un-linked", then the sliders for each colour are 
-      independent.</font></p>
-      <p class=Standard><font size=2 face=Arial       >The left hand slider changes applies to the shadow 
-      signal, the middle one is the midtone balance adjustment and the right 
-      hand slider adjusts the highlights.&nbsp;&nbsp; The values of these 
-      sliders are displayed below the sliders on the left side of the tab as 
-      spin-boxes that are linked to the slider settings.&nbsp;&nbsp; You can 
-      directly edit the values in the spin-boxes, or use the the Page-Up 
-      and&nbsp;Page-Down keys for coarse changes, or the cursor up and down keys 
-      for finer changes.</font></p>
-      <p class=Standard><font size=2 face=Arial       >If the sliders are linked, then the text to the left 
-      of the spin boxes is displayed in the normal "text" colour.&nbsp;&nbsp; If 
-      they are not linked, then the colour of the text matches the primary 
-      colour for which adjustments are currently active.</font></p>
-      <p class=Standard><FONT size=2>To 
-      the right of the spin-boxes are displayed the percentage of pixels that 
-      are clipped by the transformation, as ideally you want to minimise the 
-      amount of clipping created by the transform.</FONT></p>
-      <p class=Standard><FONT size=2>The shadow (left hand) 
-      slider sets the black clipping point which allows you to darken the image 
-      background by cutting off the extreme left tail of the histogram, thus 
-      removing sensor noise and establishing a true black point.&nbsp;&nbsp; 
-      Dragging this slider slightly to the right or using the Shadows spinbox to 
-      increase the setting will darken the image background.&nbsp;&nbsp; Don't 
-      overdo this as otherwise you could lose faint nebulosity or shadow 
-      detail.</FONT></p>
-      <p class=Standard><FONT size=2>The midtone balance 
-      slider controls the MTF function which </FONT><SPAN class=T286Pc 
-      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2> 
-       maps input pixel values x (between 0 and 1) to output values y. It is 
-      formally expressed </FONT></SPAN><SPAN class=T286Pc 
-      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                             size=2>as:<BR><BR></FONT></SPAN><SPAN class=T286Pc 
+      <p class=Standard><font size=2 face=Arial       >De MTF-transformatie (of -uitrekking) is een van de krachtigste hulpmiddelen om
+      afbeeldingen uit te rekken.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Het hulpmiddel bestaat uit drie schuifregelaars voor elke primaire kleur, die u
+      kunt verplaatsen om de afbeelding te transformeren. Als de knop
+      "koppelen" (links van de knop Autostretch) op "gekoppeld" staat, bewegen
+      de schuifregelaars van de drie kleuren samen. Staat de knop op
+      "ontkoppeld", dan zijn de schuifregelaars van elke kleur onafhankelijk.</font></p>
+      <p class=Standard><font size=2 face=Arial       >De linker schuifregelaar werkt op de schaduwen, de middelste regelt de balans
+      van de midtinten en de rechter past de hooglichten aan. De waarden staan
+      onder de schuifregelaars aan de linkerkant van het tabblad, in
+      invoervakken die aan de schuifregelaars zijn gekoppeld. U kunt de waarden
+      in de invoervakken direct bewerken, of de toetsen Page Up en Page Down
+      gebruiken voor grove wijzigingen en de pijltoetsen omhoog en omlaag voor
+      fijnere wijzigingen.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Als de schuifregelaars zijn gekoppeld, heeft de tekst links van de invoervakken
+      de normale tekstkleur. Als ze niet zijn gekoppeld, heeft de tekst de
+      primaire kleur waarvoor de aanpassingen op dat moment gelden.</font></p>
+      <p class=Standard><FONT size=2>Rechts van de invoervakken staat het percentage pixels dat door de
+      transformatie wordt afgekapt. Dit wilt u het liefst zo klein mogelijk
+      houden.</FONT></p>
+      <p class=Standard><FONT size=2>De (linker) schuifregelaar voor de schaduwen stelt het afkappunt voor zwart in.
+      Hiermee maakt u de achtergrond van de afbeelding donkerder door het
+      uiterste linkerdeel van het histogram af te kappen, wat sensorruis
+      verwijdert en een echt zwart punt vastlegt. Als u deze schuifregelaar
+      iets naar rechts sleept of de waarde in het invoervak Schaduwen verhoogt,
+      wordt de achtergrond donkerder. Overdrijf dit niet, want anders kunt u
+      zwakke nevels of details in de schaduwen verliezen.</FONT></p>
+      <p class=Standard><FONT size=2>De schuifregelaar voor de midtinten stuurt de MTF-functie, die </FONT><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2>invoerwaarden
+      x van pixels (tussen 0 en 1) omzet in uitvoerwaarden y. De formule </FONT></SPAN><SPAN class=T286Pc 
+      style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                             size=2>is:<BR><BR></FONT></SPAN><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT face=Courier><SPAN class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                                                                                                                             face=Courier      >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(m - 
       1)x<BR></FONT></SPAN>&nbsp;y 
@@ -602,126 +535,124 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p class=Standard><SPAN 
       class=T286Pc 
       style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"></SPAN><SPAN class=T286Pc 
-        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2       >&nbsp;</FONT></SPAN><font size=2 face=Arial       >where m is the midtone balance slider 
-value.</font></p>
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2       >&nbsp;</FONT></SPAN><font size=2 face=Arial       >waarbij m de waarde van de schuifregelaar voor de midtinten is.</font></p>
       <UL>
         <LI>
       <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
-        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                                                         size=2>m = 0.5: Leaves the midtones of the image 
-        unchanged (identity function).</FONT></SPAN></font></div>
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT                                                                                                                                         size=2>m = 0,5: laat de midtinten van de afbeelding ongewijzigd (identiteitsfunctie).</FONT></SPAN></font></div>
         <LI>
         <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
         style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"></SPAN><SPAN 
         class=T286Pc 
-        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &lt; 0.5: Brightens the midtones (pushes the 
-        curve to the left).</FONT></SPAN></font></div>
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &lt; 0,5: maakt de midtinten lichter (duwt de curve naar links).</FONT></SPAN></font></div>
         <LI>
         <div class=Standard><font size=2 face=Arial         ><SPAN class=T286Pc 
         style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         ><!--TgQPHd|[]--></FONT></SPAN><!--TgQPHd|[]--><SPAN 
         class=T286Pc 
-        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &gt; 0.5: Darkens the midtones (pushes the curve 
-        to the right</FONT>).</SPAN></font></div></LI></UL>
-      <p class=Standard><font size=2 face=Arial       >The right hand slider or Highlights spin 
-      box&nbsp;sets the&nbsp;white point.</font></p>
-      <p class=Standard><font size=2 face=Arial       >In addition to the manual adjustments described above 
-      there is an "Autostretch" button.&nbsp;&nbsp; It behaves slightly 
-      differently depending on the "link" button (just to the left of the 
-      Autostretch button).&nbsp; &nbsp;When "linked" is true, the image 
-      statistics used to calculate the stretch parameters to apply&nbsp;are 
-      computed as an average across all three channels, which results in the 
-      existing colour balance being preserved.</font></p>
-      <p class=Standard><font size=2 face=Arial       >When "linked" is false, then the statistics are 
-      computed on a per channel basis which means that the colour channels are 
-      stretched independently which results in an implicit background 
-      neutralisation that tends to remove colour casts.</font></p>
-      <p class=Standard><FONT size=2       >Finally it is possible to adjust the parameters used 
-      for calculating the autostretch by right&nbsp;clicking the Autostretch 
-      button.&nbsp; These control the level of non-linearity applied by the auto 
-      stretch process.</FONT></p>
-      <p class=Standard><FONT size=2       >The&nbsp;Target Background parameter defines the 
-      median brightness of the background sky after the stretch.&nbsp;&nbsp; The 
-      theroetical range is [0.0, 1.0] with a default 
-      of&nbsp;0.125.&nbsp;&nbsp;&nbsp;You'd probably set a value in the range 
-      of&nbsp;.125 to .25 for an acceptable result.</FONT></p>
-      <p class=Standard><FONT size=2       >The Shadow Clipping parameter controls how far below 
-      the median the black point should be set.&nbsp; The value is in units of 
-      Median Absolute Deviation (MAD) which is a robust statistical measure of 
-      the variability of the data.&nbsp;&nbsp; Unlike the standard deviation, 
-      which is&nbsp;highly sensitive to extreme values, the MAD measures the 
-      typical distance from the median and is completely resistant to 
-      outliers.</FONT></p>
-      <p class=Standard><font face=Arial       ><FONT size=2>If the Preview 
-      check box is ticked (the default setting), then adjusting the parameters 
-      (by editing the spin box fields directly, or by selecting the spin box or 
-      slider and using the Page-Up and&nbsp;Page-Down keys for coarse changes, 
-      or the cursor up and down keys for finer changes), then the displayed 
-      image and histogram will change to reflect the parameter 
-      changes.&nbsp;&nbsp; However, to actually apply the changes you need to 
-      press the Apply button.</FONT></font></p></td>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 498px; WIDTH: 531px" border=0 alt="MTF stretch image" src="../images/english/mtf.png" width=261  valign="Top"></td></tr></TBODY></table></font></p>
+        style="FONT-SIZE: 16px; TEXT-DECORATION: none; FONT-FAMILY: Google Sans, Arial, sans-serif; BORDER-BOTTOM: rgb(230,232,240) 0px; FONT-WEIGHT: 400; MARGIN: 0px"><FONT size=2         >m &gt; 0,5: maakt de midtinten donkerder (duwt de curve naar rechts</FONT>).</SPAN></font></div></LI></UL>
+      <p class=Standard><font size=2 face=Arial       >De rechter schuifregelaar of het invoervak Hooglichten stelt het witte punt in.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Naast de handmatige aanpassingen hierboven is er een knop "Autostretch". Deze
+      werkt iets anders afhankelijk van de koppelknop (direct links van de knop
+      Autostretch). Als de kleuren zijn gekoppeld, worden de statistieken
+      waarmee de uitrekking wordt bepaald als gemiddelde over de drie kanalen
+      berekend, zodat de bestaande kleurbalans behouden blijft.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Als ze niet zijn gekoppeld, worden de statistieken per kanaal berekend. De
+      kleurkanalen worden dan onafhankelijk uitgerekt, waardoor de achtergrond
+      vanzelf neutraler wordt en kleurzwemen meestal verdwijnen.</font></p>
+      <p class=Standard><FONT size=2       >Ten slotte kunt u de parameters voor de berekening van de autostretch aanpassen
+      door met de rechtermuisknop op de knop Autostretch te klikken. Ze bepalen
+      hoe sterk niet-lineair de autostretch is.</FONT></p>
+      <p class=Standard><FONT size=2       >De parameter Doelachtergrond bepaalt de mediane helderheid van de
+      hemelachtergrond na de uitrekking. Het theoretische bereik is [0,0, 1,0],
+      met 0,125 als standaardwaarde. Voor een acceptabel resultaat kiest u
+      waarschijnlijk een waarde tussen 0,125 en 0,25.</FONT></p>
+      <p class=Standard><FONT size=2       >De parameter Schaduwclipping bepaalt hoe ver onder de mediaan het zwarte punt
+      wordt gezet. De waarde is uitgedrukt in eenheden van de mediane absolute
+      afwijking (MAD), een robuuste statistische maat voor de spreiding van de
+      gegevens. Anders dan de standaardafwijking, die zeer gevoelig is voor
+      extreme waarden, meet de MAD de typische afstand tot de mediaan en is
+      deze volledig ongevoelig voor uitschieters.</FONT></p>
+      <p class=Standard><font face=Arial       ><FONT size=2>Als het selectievakje Voorbeeld is aangevinkt (de standaardinstelling),
+      veranderen de getoonde afbeelding en het histogram mee als u de
+      parameters aanpast. Dat doet u door de waarden in de invoervakken direct
+      te bewerken, of door het invoervak of de schuifregelaar te selecteren en
+      de toetsen Page Up en Page Down te gebruiken voor grove wijzigingen, of
+      de pijltoetsen omhoog en omlaag voor fijnere wijzigingen. Om de
+      wijzigingen echt toe te passen, moet u op de knop Toepassen drukken.</FONT></font></p></td>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 428px; WIDTH: 531px" border=0 alt="MTF-uitrekking" src="../images/dutch/mtf.png" width=531  valign="Top"></td></tr></TBODY></table></font></p>
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td width="58%">
-      <p class=Standard><font face=Arial       ><STRONG>The ASinH Transformation 
-      or Stretch</STRONG></font></p>
-      <p class=Standard><font size=2 face=Arial       >The ASinH&nbsp;Transformation amplifies the darker 
-      areas of the image.&nbsp;&nbsp; The&nbsp;parameters are the 
-      stretch&nbsp;factor (or beta), the black point value, and whether or not 
-      to use "Human-weighted luminance".<BR></font><font 
-      size=2 face=Arial><BR>For 
-      monochrome images, pixel values are modified using the following 
-      function:</p>
+      <p class=Standard><font face=Arial       ><STRONG>De ASinH-transformatie of -uitrekking</STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial       >De ASinH-transformatie versterkt de donkere gebieden van de afbeelding. De
+      parameters zijn de rekfactor (of bèta), de waarde van het zwarte punt, de
+      waarde van het witte punt, of de hemelachtergrond neutraal wordt gemaakt
+      en of de "Mensgewogen luminantie" wordt gebruikt.<BR></font><font 
+      size=2 face=Arial><BR>Bij monochrome afbeeldingen worden de pixelwaarden met de volgende functie
+      veranderd:</p>
       <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
         <tr>
           <td rowSpan=2 noWrap>pixel =&nbsp;</td>
-          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(original - blackpoint) × asinh(original × stretch)</td></tr>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(origineel - zwart punt) × asinh(origineel × rekfactor)</td></tr>
         <tr>
-          <td style="PADDING: 2px 4px 0px 4px">original × asinh(stretch)</td></tr></table>
-      <P><font size=2 face=Arial>For color images, the function becomes:</font></P>
+          <td style="PADDING: 2px 4px 0px 4px">origineel × asinh(rekfactor)</td></tr></table>
+      <P><font size=2 face=Arial>Bij kleurenafbeeldingen wordt de functie:</font></P>
       <table style="FONT-FAMILY: Courier New, monospace; FONT-SIZE: 13px; TEXT-ALIGN: center; MARGIN: 10px 0px 10px 12px" cellSpacing=0 cellPadding=0 border=0>
         <tr>
           <td rowSpan=2 noWrap>pixel =&nbsp;</td>
-          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(original - blackpoint) × asinh(rgb_original × stretch)</td></tr>
+          <td style="BORDER-BOTTOM: black 1px solid; PADDING: 0px 4px 2px 4px">(origineel - zwart punt) × asinh(rgb_origineel × rekfactor)</td></tr>
         <tr>
-          <td style="PADDING: 2px 4px 0px 4px">rgb_original × asinh(stretch)</td></tr></table>
-      <P>The stretch factor (otherwise known as beta) can 
-      take values between 0.0 and 2000.0.&nbsp;&nbsp; Larger values result in a 
-      greater degree of image stretching being applied.<BR 
-      ><BR>The "black point" value has 
-      a range of&nbsp;[0.0000,&nbsp;0.20000].&nbsp;&nbsp; The value of 0.2 
-      implies that the blackpoint is set to 20% of the maximum possible ADU 
-      value.&nbsp;&nbsp;&nbsp; Values below the black point are treated as being 
-      black.</P>
-      <P>As rgb_original is an average of the three colour 
-      channels, one or two channel values will be greater than rgb_original and 
-      could therefore clip.&nbsp; To mitigate this problem the RGB blend 
-      algorithm (which was developed by the authors of the GHSAstro tool&nbsp;to 
-      adjust the "gain" applied to the channels) is used to ensure 
-      that&nbsp;such&nbsp;clipping does not&nbsp;occur.</P>
-      <P>When the Human-weighted luminance option is <EM 
-      ><STRONG>not 
-      ticked</STRONG></EM>, rgb_original is the mean of the three pixel values; 
-      when it is set, the weighting changes to 0.2126 for the red value, 0.7152 
-      for the green value and 0.0722 for the blue value, which gets results 
-      closer to human perceptual color balance.</P>
-      <P>In addition to the manual adjustments described 
-      above there is an "Autostretch" button which automatically estimates the 
-      black point and beta values from the current image.&nbsp;&nbsp; The black 
-      point is set to 2.5 sigma below the sky background level.</P>
-      <P>If the Preview check box is ticked (the default 
-      setting), then adjusting the parameters (by editing the spin box fields 
-      directly, or by selecting the spin box or slider and using the Page-Up 
-      and&nbsp;Page-Down keys for coarse changes, or the cursor up and down keys 
-      for finer changes), then the displayed image and histogram will change to 
-      reflect the parameter changes.&nbsp;&nbsp; However, to actually apply the 
-      changes you need to press the Apply button.</P>
-      <P>You should note that the stretch&nbsp;is 
-      "multiplicative", so if&nbsp; you&nbsp;Apply a&nbsp;stretch of 200.0, and 
-      then Apply&nbsp;a stretch of 10.0 the effective image stretch&nbsp;is 
-      2000.0.</FONT></P></td>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 515px; WIDTH: 533px" border=0 alt="ASinH stretch image" src="../images/english/asinh.png" width=261 height=238 ></TD></tr></table><font size=2 face=Arial>
+          <td style="PADDING: 2px 4px 0px 4px">rgb_origineel × asinh(rekfactor)</td></tr></table>
+      <P>De rekfactor (ook wel bèta genoemd) kan waarden tussen 0,0 en 10000,0 hebben.
+      Hoe groter de waarde, hoe sterker de afbeelding wordt uitgerekt.<BR 
+      ><BR>De waarde van het "zwarte punt" heeft een bereik van [0,00000, 0,50000]. Een
+      waarde van 0,2 betekent dat het zwarte punt op 20% van de maximaal
+      mogelijke ADU-waarde ligt. Waarden onder het zwarte punt worden als zwart
+      behandeld.</P>
+      <P>De waarde van het "witte punt" heeft een bereik van [0,001, 1,0]. Een lagere
+      waarde geeft meer contrast aan de zwakkere delen van de afbeelding, zoals
+      de armen van een sterrenstelsel. Om daar ruimte voor te maken, worden de
+      helderste delen, zoals de kern, zo gecomprimeerd dat hun details behouden
+      blijven. Bij 1,0 wordt niets gecomprimeerd.</P>
+      <P>Omdat rgb_origineel een gemiddelde van de drie kleurkanalen is, zijn een of
+      twee kanaalwaarden groter dan rgb_origineel en kunnen die dus worden
+      afgekapt. Om dit te voorkomen wordt het RGB-mengalgoritme gebruikt
+      (ontwikkeld door de makers van het programma GHSAstro om de op de kanalen
+      toegepaste "versterking" aan te passen).</P>
+      <P>Als de optie Mensgewogen luminantie <EM 
+      ><STRONG>niet is aangevinkt</STRONG></EM>, is rgb_origineel
+      het gemiddelde van de drie pixelwaarden. Als de optie wel is aangevinkt,
+      is de weging 0,2126 voor rood, 0,7152 voor groen en 0,0722 voor blauw,
+      wat resultaten geeft die dichter bij de menselijke kleurwaarneming
+      liggen.</P>
+      <P>Als de optie Neutrale hemelachtergrond is aangevinkt, worden het rode, groene
+      en blauwe kanaal vóór de uitrekking zo verschoven dat de hemelachtergrond
+      in alle drie hetzelfde niveau heeft. Dit verwijdert de kleurzweem die
+      door lichtvervuiling of de camera kan ontstaan. Vink de optie uit als een
+      nevel de hele afbeelding vult, omdat de nevel anders zijn kleur zou
+      verliezen.</P>
+      <P>Naast de handmatige aanpassingen hierboven is er een knop "Autostretch", die
+      het zwarte punt, het witte punt en de bètawaarde automatisch uit de
+      huidige afbeelding schat. Het zwarte punt wordt op 2,8 sigma onder het
+      niveau van de hemelachtergrond gezet, en bèta wordt zo gekozen dat de
+      hemelachtergrond na de uitrekking op 12,5% van de volledige helderheid
+      ligt. Het witte punt wordt op het niveau gezet waar 99,96% van de pixels
+      onder ligt, maar nooit verder dan 20% van de afstand tussen het zwarte
+      punt en de maximale waarde, zodat de sterren in een sterrenveld helder
+      zijn. Als de kern van een sterrenstelsel te helder is, verhoogt u het
+      witte punt.</P>
+      <P>Als het selectievakje Voorbeeld is aangevinkt (de standaardinstelling),
+      veranderen de getoonde afbeelding en het histogram mee als u de
+      parameters aanpast. Dat doet u door de waarden in de invoervakken direct
+      te bewerken, of door het invoervak of de schuifregelaar te selecteren en
+      de toetsen Page Up en Page Down te gebruiken voor grove wijzigingen, of
+      de pijltoetsen omhoog en omlaag voor fijnere wijzigingen. Om de
+      wijzigingen echt toe te passen, moet u op de knop Toepassen drukken.</P>
+      <P>Let op: de uitrekking werkt "vermenigvuldigend". Als u een uitrekking van 200,0
+      toepast en daarna een van 10,0, is de effectieve uitrekking 2000,0.</FONT></P></td>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 443px; WIDTH: 550px" border=0 alt="ASinH-uitrekking" src="../images/dutch/asinh.png" width=550 height=443 ></TD></tr></table><font size=2 face=Arial>
 <p><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
@@ -735,37 +666,32 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <tr>
     <td vAlign=top width="58%">
       <p class=Standard><font face=Arial        valign="Top" width="58%"><STRONG 
-      >RGB Histogram</STRONG></FONT></P>
-      <p class=Standard><font size=2 face=Arial        valign="Top" width="58%">The RGB histogram allows 
-      visualisation of the distribution of pixel values for each channel (R, G, 
-      B) in the image.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >In addition, a Gaussian curve for each channel is 
-      drawn on top of the histogram data.</FONT></P>
+      >RGB-histogram</STRONG></FONT></P>
+      <p class=Standard><font size=2 face=Arial        valign="Top" width="58%">Het RGB-histogram toont de verdeling van de pixelwaarden voor elk kanaal (R, G,
+      B) van de afbeelding.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Bovenop de histogramgegevens wordt voor elk kanaal ook een gausskromme
+      getekend.</FONT></P>
       <p class=Standard><font size=2 face=Arial 
-      >You can use the Colour Balance tab (see below) to 
-      adjust the image colour balance, and that will result in the histogram 
-      being re-drawn.<br></P></FONT></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 268px; WIDTH: 413px" border=0 alt="RGB Histogram" src="../images/histogram.png" width=389 height=233 ></TD></TR></TBODY></TABLE></P></SPAN></SPAN></SPAN></SPAN></SPAN></FONT>
+      >Met het tabblad Kleurbalans (zie hieronder) kunt u de kleurbalans van de
+      afbeelding aanpassen; het histogram wordt dan opnieuw getekend.<br></P></FONT></TD>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 268px; WIDTH: 413px" border=0 alt="RGB-histogram" src="../images/histogram.png" width=389 height=233 ></TD></TR></TBODY></TABLE></P></SPAN></SPAN></SPAN></SPAN></SPAN></FONT>
 <table id=AutoNumber4 
 style="HEIGHT: 392px; WIDTH: 85%; BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td vAlign=top width="50%"><font size=2 face=Arial       >
-      <p><STRONG><FONT size=3       face=Arial>Colour Balance 
-      Adjustment</FONT></STRONG></P>
-      <p class=Standard>The Colour Balance tab allows 
-      adjustment of the image colour balance.&nbsp;&nbsp; You should make this 
-      adjustment after Applying any image stretch.</FONT></P>
+      <p><STRONG><FONT size=3       face=Arial>Aanpassing van de kleurbalans</FONT></STRONG></P>
+      <p class=Standard>Op het tabblad Kleurbalans past u de kleurbalans van de afbeelding aan. Doe dit
+      nadat u een uitrekking hebt toegepast.</FONT></P>
       <p class=Standard><font size=2 face=Arial 
-      >If the Preview check box is ticked (the default 
-      setting), then adjusting the parameters (by selecting the 
-      appropriate&nbsp;slider and using the Page-Up and Page-Down keys for 
-      coarse changes, or the cursor keys for finer changes), then the displayed 
-      image and histogram will change to reflect the Colour Balance 
-      changes.&nbsp;&nbsp; However, as with the image stretch,&nbsp;to actually 
-      apply the changes you need to press the Apply button.</P></FONT></TD>
-    <td vAlign=top width="50%"><IMG style="HEIGHT: 361px; WIDTH: 730px" alt="" src="../images/english/colourbalance.png" width=1060 height=455 ></TD></TR></TABLE><SPAN 
+      >Als het selectievakje Voorbeeld is aangevinkt (de standaardinstelling),
+      veranderen de getoonde afbeelding en het histogram mee als u de
+      kleurbalans aanpast (door de gewenste schuifregelaar te selecteren en de
+      toetsen Page Up en Page Down te gebruiken voor grove wijzigingen, of de
+      pijltoetsen voor fijnere wijzigingen). Net als bij het uitrekken moet u
+      op de knop Toepassen drukken om de wijzigingen echt toe te passen.</P></FONT></TD>
+    <td vAlign=top width="50%"><IMG style="HEIGHT: 286px; WIDTH: 730px" alt="" src="../images/dutch/colourbalance.png" width=730 height=286 ></TD></TR></TABLE><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
@@ -778,206 +704,173 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td vAlign=top width="58%"><font size=2 face=Arial       >
-      <p><STRONG><FONT size=3       face=Arial       >Saturation&nbsp;Adjustment</FONT></STRONG></P>
-      <p class=Standard>The Saturation tab allows 
-      adjustment of the image colour saturation and vibrance. Typically you 
-      would want to use that after Applying an MTF Stretch, as unlike the ASinH 
-      Stretch, that transformation tends to desaturate colour images.</P>
-      <p class=Standard>The Saturation shift slider 
-      controls the overall colour saturation allowing you to either decrease it 
-      slightly or to increase it.&nbsp;&nbsp; The Vibrance slider control allows 
-      you to selectively boost the intensity of muted, less saturated colours in 
-      the image.</P>
-      <p class=Standard>If the Preview check box is ticked 
-      (the default setting), then adjusting the parameters (by selecting the 
-      appropriate&nbsp;slider and using the Page-Up and Page-Down keys for 
-      coarse changes, or the cursor keys for finer changes), then the displayed 
-      image and histogram will change to reflect the changes you have 
-      made.&nbsp;&nbsp; However, as with the image stretch,&nbsp;to actually 
-      apply the changes you need to press the Apply button.</FONT><font size=2       face=Arial></P></FONT></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 386px; WIDTH: 473px" alt="" src="../images/english/saturationtab.png" width=1060 height=455 ></TD></TR></TABLE><STRONG>Undo/Redo adjustment parameters</STRONG></FONT> </FONT></P>
-<p class=MsoNormal style="MARGIN: 0cm" align=justify><FONT size=2><FONT face=Arial>On the bottom 
-of each tab a set of buttons is available:<br>- to apply 
-the last modifications to the picture<br>- to undo the last 
-applied modifications<br>- to redo the last undone 
-modifications<br>- to reset all the values<br></FONT><br><FONT face=Arial>Loading a picture</FONT> </FONT></P>
-<p class=MsoNormal style="MARGIN: 0cm" align=justify><br><FONT size=2 face=Arial>DeepSkyStacker 
-can load&nbsp;</FONT><FONT face=Arial><FONT size=2> TIFF images (8, 16 and 32 bit; monochrome or RGB) or FITS 
-images (8, 16, 32 and 64 bit; monochrome or RGB).<br>At the 
-end of the stacking process the image created by the stacking process 
-is&nbsp;loaded automatically .<br></FONT><br></FONT><br><FONT color=#ff0000 face=Arial>Saving the resulting picture</FONT></P>
+      <p><STRONG><FONT size=3       face=Arial       >Aanpassing van de verzadiging</FONT></STRONG></P>
+      <p class=Standard>Op het tabblad Verzadiging past u de kleurverzadiging en de levendigheid van de
+      afbeelding aan. Meestal gebruikt u dit na een MTF-uitrekking, omdat die
+      kleurenafbeeldingen minder verzadigd maakt, anders dan de
+      ASinH-uitrekking.</P>
+      <p class=Standard>De schuifregelaar Verzadigingsverschuiving regelt de totale kleurverzadiging,
+      die u iets kunt verlagen of kunt verhogen. Met de schuifregelaar
+      Levendigheid versterkt u alleen de doffe, minder verzadigde kleuren in de
+      afbeelding.</P>
+      <p class=Standard>Als het selectievakje Voorbeeld is aangevinkt (de standaardinstelling),
+      veranderen de getoonde afbeelding en het histogram mee als u de
+      parameters aanpast (door de gewenste schuifregelaar te selecteren en de
+      toetsen Page Up en Page Down te gebruiken voor grove wijzigingen, of de
+      pijltoetsen voor fijnere wijzigingen). Net als bij het uitrekken moet u
+      op de knop Toepassen drukken om de wijzigingen echt toe te passen.</FONT><font size=2       face=Arial></P></FONT></TD>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 381px; WIDTH: 473px" alt="" src="../images/dutch/saturationtab.png" width=473 height=381 ></TD></TR></TABLE><STRONG>Aanpassingen ongedaan maken en opnieuw doen</STRONG></FONT> </FONT></P>
+<p class=MsoNormal style="MARGIN: 0cm" align=justify><FONT size=2><FONT face=Arial>Onder aan elk tabblad staan knoppen:<br>- om de laatste wijzigingen op de afbeelding toe te passen<br>- om de laatst toegepaste wijzigingen ongedaan te maken<br>- om de laatst ongedaan gemaakte wijzigingen opnieuw uit te voeren<br>- om alle waarden terug te zetten<br></FONT><br><FONT face=Arial>Een afbeelding openen</FONT> </FONT></P>
+<p class=MsoNormal style="MARGIN: 0cm" align=justify><br><FONT size=2 face=Arial>DeepSkyStacker kan </FONT><FONT face=Arial><FONT size=2> TIFF-afbeeldingen (8, 16 en 32 bits; monochroom of RGB)
+      en FITS-afbeeldingen (8, 16, 32 en 64 bits; monochroom of RGB) openen.<br>Aan het einde van het stapelen wordt de gemaakte afbeelding automatisch
+      geopend.<br></FONT><br></FONT><br><FONT color=#ff0000 face=Arial>De uiteindelijke afbeelding bewaren</FONT></P>
 <table id=AutoNumber7 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="87%" border=0>
   
   <tr>
     <td width="56%">
-      <p class=Standard><font size=2 face=Arial       >DeepSkyStacker can save the resulting image as 16 or 
-      32 bit TIFF or FITS&nbsp; files using two methods:</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >DeepSkyStacker kan de uiteindelijke afbeelding op twee manieren bewaren als
+      TIFF- of FITS-bestand met 16 of 32 bits:</FONT></P>
       <UL>
         <LI>
-        <div class=Standard><font size=2 face=Arial         >Applying the adjustments:&nbsp; This saves the 
-        image with any changes you have made using the&nbsp;"Apply" 
-        button.&nbsp;&nbsp; You should use this if you plan to do further 
-        adjustments in other software.<BR></FONT></DIV>
+        <div class=Standard><font size=2 face=Arial         >Met de aanpassingen: de afbeelding wordt bewaard met alle wijzigingen die u met
+      de knop "Toepassen" hebt gemaakt. Gebruik dit als u in andere software
+      nog verdere aanpassingen wilt maken.<BR></FONT></DIV>
         <LI>
-        <div class=Standard><font size=2 face=Arial         >Not applying the adjustments:&nbsp;&nbsp; This 
-        saves the image without any changes that you have made using 
-        the&nbsp;"Apply" button.&nbsp;&nbsp; You should use this if you plan to 
-        do all post processing in other software.<br 
+        <div class=Standard><font size=2 face=Arial         >Zonder de aanpassingen: de afbeelding wordt bewaard zonder de wijzigingen die u
+      met de knop "Toepassen" hebt gemaakt. Gebruik dit als u de hele
+      nabewerking in andere software wilt doen.<br 
         >&nbsp;</FONT></DIV></LI></UL></TD>
-    <td width="46%"><IMG style="HEIGHT: 123px; WIDTH: 415px" border=0 alt="" src="../images/english/saveoptions.png" width=314 height=84 ></TD></TR></TABLE>
-<p><font size=2 face=Arial>For more 
-information about the saving methods you can read the <A href="faq.htm#saveresult" >faq</A>.</FONT></P>
+    <td width="46%"><IMG style="HEIGHT: 90px; WIDTH: 415px" border=0 alt="" src="../images/dutch/saveoptions.png" width=415 height=90 ></TD></TR></TABLE>
+<p><font size=2 face=Arial>Meer informatie over het bewaren vindt u in de <A href="faq.htm#saveresult" >veelgestelde vragen</A>.</FONT></P>
 <hr color=#0000ff>
 
-<p align=justify><b><font color=#ff0000 size=4 face=Arial><a name=creatingstarmask></A>Create a Star Mask<br></FONT></B><font size=2 face=Arial>Using a Star Mask is often very useful during 
-post-processing to use different processing techniques for the stars and for the 
-rest of the image.<br>The Create a Star Mask feature may be 
-used to create a variety of star masks that can be used later in any software 
-you are using to post process (Photoshop, PixInsight, ...).<br><br><font color=#ff0000>DeepSkyStacker will&nbsp;only creating star mask files. 
-It&nbsp;does not use them in any way.</FONT><br>You can 
-view this feature as a tool intended to provide quickly and simply a star mask 
-file based on real star detection.</FONT></P>
+<p align=justify><b><font color=#ff0000 size=4 face=Arial><a name=creatingstarmask></A>Een sterrenmasker maken<br></FONT></B><font size=2 face=Arial>Een sterrenmasker is bij de nabewerking vaak erg nuttig om de sterren anders te
+      behandelen dan de rest van de afbeelding.<br>Met de functie Maak een Sterren Masker kunt u allerlei sterrenmaskers maken,
+      die u later kunt gebruiken in de software waarmee u de nabewerking doet
+      (Photoshop, PixInsight, ...).<br><br><font color=#ff0000>DeepSkyStacker maakt alleen bestanden met sterrenmaskers en gebruikt ze zelf
+      niet.</FONT><br>U kunt deze functie zien als een hulpmiddel om snel en eenvoudig een
+      sterrenmasker te maken op basis van echte sterdetectie.</FONT></P>
 <table id=AutoNumber21 cellSpacing=1 width="100%" border=0 
   >
   <tr>
     <td vAlign=top width="44%">
-      <p class=Standard><font size=2 face=Arial       ><b>What is a star mask?</B><br 
-      >A star mask is a synthetic grayscale image on which 
-      each bright enough star is replaced by a round white area which is fading 
-      to black following a curve.<br><br 
-      >You can see an example of a star mask on the 
-      right.<br>Mouse over the text to see <b 
-      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Stars.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Field';" href="javascript:void(0);" >the image</A></B> or <b 
-      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Mask.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Star Mask';" href="javascript:void(0);" >the star mask</A></B>.</FONT></P></TD>
+      <p class=Standard><font size=2 face=Arial       ><b>Wat is een sterrenmasker?</B><br 
+      >Een sterrenmasker is een kunstmatige afbeelding in grijstinten waarin elke ster
+      die helder genoeg is, is vervangen door een rond wit gebied dat volgens
+      een curve naar zwart verloopt.<br><br 
+      >Rechts ziet u een voorbeeld van een sterrenmasker.<br>Beweeg de muis over de tekst om <b 
+      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Stars.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Sterrenveld';" href="javascript:void(0);" >de afbeelding</A></B> of <b 
+      ><A onmouseover="document['STARMASK01'].src='../images/StarMask_Mask.jpg';document.getElementById('STARMASK01TEXT').innerHTML='Sterrenmasker';" href="javascript:void(0);" >het sterrenmasker</A></B>
+      te zien.</FONT></P></TD>
     <td width="56%">
       <p align=center><IMG id=STARMASK01 border=0 name=STARMASK01 src="../images/StarMask_Stars.jpg" width=279 align=center height=291 ><br 
       ><font size=2 face=Arial><b 
-      id=STARMASK01TEXT name="STARMASK01TEXT">Star 
-      Field</B></FONT></P></TD></TR>
+      id=STARMASK01TEXT name="STARMASK01TEXT">Sterrenveld</B></FONT></P></TD></TR>
   <tr>
     <td vAlign=top width="44%">
-      <p class=Standard><font size=2 face=Arial       ><b>Star Mask Creation</B><br 
-      >To create a Star Mask you must load an image in the 
-      processing tab.<br>&nbsp;</FONT> 
-      <p class=Standard><font size=2 face=Arial       >Then just click on the Create Star Mask... menu on 
-      the right and the dialog on the right will open.</FONT> 
-      <p class=Standard><font size=2 face=Arial       >From there you can change the shape of the stars in 
-      the mask, the star detection threshold and a few other parameters.</FONT> 
-      <p class=Standard><font size=2 face=Arial       >Once you are done, just click on the OK button and 
-      you will be asked to select a file (either a TIFF or a FITS file) in which 
-      the star mask will be saved.</FONT> 
-      <p class=Standard><font size=2 face=Arial       >The saved file is always a grayscale 16 bit image. It 
-      is not automatically loaded by DeepSkyStacker.</FONT> 
-      <p class=Standard><font size=2 face=Arial       >The star mask is always created from the image as you 
-      see it in DeepSkyStacker which means with the current adjustments 
-      applied.</FONT></P></TD>
+      <p class=Standard><font size=2 face=Arial       ><b>Een sterrenmasker maken</B><br 
+      >Om een sterrenmasker te maken, moet u eerst een afbeelding openen in het
+      tabblad Verwerken.<br>&nbsp;</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Klik daarna links op "Maak een Sterren Masker..."; het venster dat rechts is
+      afgebeeld, wordt geopend.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Hier kunt u de vorm van de sterren in het masker, de drempel voor de
+      sterdetectie en enkele andere parameters veranderen.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Klik op OK als u klaar bent. U wordt dan gevraagd een bestand te kiezen (TIFF
+      of FITS) waarin het sterrenmasker wordt bewaard.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Het bewaarde bestand is altijd een afbeelding in grijstinten met 16 bits. Het
+      wordt niet automatisch door DeepSkyStacker geopend.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >Het sterrenmasker wordt altijd gemaakt van de afbeelding zoals u die in
+      DeepSkyStacker ziet, dus met de huidige aanpassingen.</FONT></P></TD>
     <td width="56%">
-      <p align=center><IMG border=0 src="../images/english/CreateStarMask.jpg" width=407 height=401 ></P></TD></TR></TABLE>
+      <p align=center><IMG border=0 src="../images/dutch/CreateStarMask.png" width=407 height=496 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
 
-<p><font color=#ff0000 size=4 face=Arial><b><a name=imagelist></A>The Picture List<br></B></FONT><font size=2 face=Arial>The 
-picture list, common to Registering and Stacking processes contains all the 
-pictures used by the registering and stacking processes.<br>- Light frames<br>- Dark frames<br>- Flat frames<br>- bias/offsets 
-frames<br><br>Only the checked 
-pictures are used by the registering and stacking processes.<br><br>The list contains the following 
-columns:</FONT></P>
+<p><font color=#ff0000 size=4 face=Arial><b><a name=imagelist></A>De afbeeldinglijst<br></B></FONT><font size=2 face=Arial>De afbeeldinglijst wordt gebruikt voor zowel het registreren als het stapelen
+      en bevat alle afbeeldingen die daarbij worden gebruikt.<br>- Light platen<br>- Dark platen<br>- Flat platen<br>- Offset/bias platen<br><br>Alleen de aangevinkte afbeeldingen worden bij het registreren en stapelen
+      gebruikt.<br><br>De lijst bevat de volgende kolommen:</FONT></P>
 <table id=AutoNumber1 cellSpacing=1 width="100%" border=1 
   >
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Checkbox</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>checked if the picture should be 
-      used</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Selectievakje</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>aangevinkt als de afbeelding moet worden gebruikt</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Path</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Path to the picture file</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial       >Pad</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Pad naar het afbeeldingsbestand</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>File</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Name of the picture file</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Bestand</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Naam van het afbeeldingsbestand</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >Type</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Picture type: <br>Light<br 
+    <td width="83%"><font size=2 face=Arial       >Type afbeelding: <br>Light<br 
       >Dark<br>Flat<br 
       >Dark Flat<br>Bias</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Score</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Picture score computed by the registering 
-      process or <br>N/A for dark, flat and bias/offsets 
-      frames.<br>When you have selected a frame as the 
-      reference frame using the <A href="#contextmenu" >context menu</A>, the score is preceded by 
-      (*). If it has not been registered yet, (*) NC is displayed.</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Kwaliteit</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Kwaliteit van de afbeelding, berekend bij het registreren, of <br>N/A voor dark, flat en offset/bias platen.<br>Als u met het <A href="#contextmenu" >contextmenu</A> een plaat als referentieplaat hebt gekozen,
+      staat er (*) voor de kwaliteit. Als de plaat nog niet is geregistreerd,
+      wordt (*) NC getoond.</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >dX</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >X offset (in pixels) computed for the stacking 
-      process</FONT></TD></TR>
+    <td width="83%"><font size=2 face=Arial       >Verschuiving in X (in pixels), berekend voor het stapelen</FONT></TD></TR>
   <tr>
     <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>dY</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Y offset (in pixels) computed for the 
-      stacking process</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Verschuiving in Y (in pixels), berekend voor het stapelen</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Angle</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Rotation angle (in °) computed for the stacking 
-      process</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial       >Hoek</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Rotatiehoek (in °), berekend voor het stapelen</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Date/Time</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Date and Time of the file</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Datum/Tijd</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Datum en tijd van het bestand</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Size</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Size of the picture in pixel (Width x 
-    Height)</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial       >Grootte</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Grootte van de afbeelding in pixels (breedte x hoogte)</FONT></TD></TR>
   <tr>
     <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>CFA</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Yes if the picture is resulting from a 
-      Color Filter Array (CFA) which is the case of all the RAW pictures using 
-      <A href="technical.htm#rawdecod" >a Bayer matrix</A>.</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Ja als de afbeelding afkomstig is van een kleurfiltermatrix (Color Filter
+      Array, CFA), zoals bij alle RAW-afbeeldingen die <A href="technical.htm#rawdecod" >een Bayer-matrix</A>
+      gebruiken.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Depth</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Type (gray levels or RGB) and number of bits per 
-      channel of the picture.</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial       >Diepte</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >Type (grijstinten of RGB) en aantal bits per kanaal van de afbeelding.</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Infos</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Extra information about the picture (RAW 
-      with DSLR information, TIFF or Other)</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Informatie</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Extra informatie over de afbeelding (RAW met informatie over de DSLR, TIFF of
+      anders)</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >ISO Speed</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >ISO Speed of the picture</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
+    <td width="83%"><font size=2 face=Arial       >ISO-waarde van de afbeelding</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Exposure</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Exposure time of the picture</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Belichting</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Belichtingstijd van de afbeelding</FONT></TD></TR>
   <tr>
     <td width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum value. (in pixel)<br 
-      >This is the average for all the detected 
-    stars</FONT></TD></TR>
+    <td width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum, de breedte op halve hoogte (in pixels)<br 
+      >Dit is het gemiddelde van alle gedetecteerde sterren</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Stars</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Number of detected stars.<br 
-      >When a comet position is set a +(C) is appended to 
-      the number of stars</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Sterren</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Aantal gedetecteerde sterren.<br 
+      >Als er een komeetpositie is ingesteld, wordt +(C) achter het aantal sterren
+      gezet</FONT></TD></TR>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Sky Background</FONT></TD>
-    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Sky background value for registered image 
-      in %</FONT></TD></TR></TABLE>
-<p><font size=2 face=Arial>You can 
-sort the list on any column by clicking on the column header (and by clicking 
-again to reverse the sort order).<br><br>You can change the columns order and each column width. 
-Everything is saved after each use of DeepSkyStacker. The column widths order 
-will be reloaded the next time DeepSkyStacker is used.<br><br>You can preview a picture from the 
-list by selecting it.<br>If the selected picture is a RAW 
-file, the RAW DDP settings will be used to decode the RAW file before previewing 
-it.</FONT></P>
+    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Hemel Achtergrond</FONT></TD>
+    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Waarde van de hemelachtergrond van de geregistreerde afbeelding in %</FONT></TD></TR></TABLE>
+<p><font size=2 face=Arial>U kunt de lijst op elke kolom sorteren door op de kolomkop te klikken (en
+      nogmaals te klikken om de volgorde om te draaien).<br><br>U kunt de volgorde en de breedte van de kolommen veranderen. Alles wordt bij
+      het afsluiten van DeepSkyStacker bewaard en de volgende keer dat u
+      DeepSkyStacker gebruikt weer ingesteld.<br><br>U kunt een afbeelding uit de lijst bekijken door deze te selecteren.<br>Als de geselecteerde afbeelding een RAW-bestand is, worden de RAW
+      DDP-instellingen gebruikt om het bestand voor het voorbeeld te decoderen.</FONT></P>
 <table id=AutoNumber11 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="94%" border=0>
   
   <tr>
     <td vAlign=top width="38%">
-      <p class=Standard><font size=2 face=Arial       ><a name=contextmenu></A>You can 
-      select multiple files in the list.<br><br 
-      >A context menu is available (mouse right button) to 
-      manually select the reference frame of the stack, change the file type, 
-      check or uncheck the files, remove the files from the picture list or 
-      view, edit the properties of the files copy the list content to the 
-      clipboard or definitively erase files from the disk.<br 
+      <p class=Standard><font size=2 face=Arial       ><a name=contextmenu></A>U kunt meerdere bestanden in de lijst selecteren.<br><br 
+      >Met het contextmenu (rechtermuisknop) kunt u zelf de referentieplaat van de
+      stapel kiezen, het type van de bestanden veranderen, bestanden aan- of
+      uitvinken, bestanden uit de lijst of de weergave verwijderen, de
+      eigenschappen van de bestanden bewerken, de inhoud van de lijst naar het
+      klembord kopiëren of bestanden definitief van de schijf verwijderen.<br 
       >&nbsp;</FONT></P>
       <div align=center>
       <center>
@@ -987,231 +880,208 @@ cellSpacing=0 cellPadding=0 width="94%" border=0>
         <tr>
           <td bgColor=#ebe9ed width="100%">
             <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" align=justify 
-            ><font size=2 face=Arial>If 
-            you select a reference frame that is not checked, the offsets will 
-            be computed from this reference frame even if the reference frame 
-            will not be stacked. This is not possible when <A href="#channeltab" >Channel 
-            Combination</A> is enabled.<br><br 
-            >There can only be one reference frame, 
-            whichever groups the frames are in. Selecting another one replaces 
-            it.</FONT></P></TD></TR></TABLE></CENTER></DIV>
+            ><font size=2 face=Arial>Als u een referentieplaat kiest die niet is aangevinkt, worden de
+      verschuivingen ten opzichte van deze referentieplaat berekend, ook al
+      wordt de plaat zelf niet gestapeld. Dit is niet mogelijk als
+      <A href="#channeltab" >Kanaalcombinatie</A> is ingeschakeld.<br><br 
+            >Er kan maar één referentieplaat zijn, in welke groepen de platen ook zitten.
+      Als u een andere kiest, vervangt die de vorige.</FONT></P></TD></TR></TABLE></CENTER></DIV>
       <p>&nbsp;</P></TD>
-    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Context menu" src="../images/english/ContextMenu.jpg" width=182 height=247 ><br 
+    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Contextmenu" src="../images/dutch/ContextMenu.png" width=182 height=212 ><br 
       >&nbsp;</TD></TR>
   <tr>
     <td vAlign=top width="38%">
-      <p class=Standard><font size=2 face=Arial       >The properties dialog may be used to change the 
-      picture type, and temporarily (only for the current session) the ISO speed 
-      and exposure time of one or more pictures.<br><br 
-      >When changing the ISO speed and exposure time, no 
-      change is made to the real files. The values are only stored in memory for 
-      the duration of the current session.</FONT></P></TD>
-    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - File Properties" src="../images/english/Properties.jpg" width=399 height=312 ></TD></TR></TABLE>
+      <p class=Standard><font size=2 face=Arial       >In het venster met eigenschappen kunt u het type afbeelding veranderen, en
+      tijdelijk (alleen voor de huidige sessie) de ISO-waarde en
+      belichtingstijd van een of meer afbeeldingen.<br><br 
+      >Als u de ISO-waarde en belichtingstijd verandert, worden de bestanden zelf niet
+      aangepast. De waarden worden alleen tijdens de huidige sessie in het
+      geheugen bewaard.</FONT></P></TD>
+    <td width="62%" align=center><IMG border=0 alt="DeepSkyStacker - Bestandseigenschappen" src="../images/dutch/Properties.png" width=399 height=275 ></TD></TR></TABLE>
 <hr color=#0000ff>
 
-<p><b><font color=#ff0000 size=4 face=Arial><a name=imagepreview></A>Picture Preview<br></FONT></B><font size=2 face=Arial>The 
-picture preview is used to quickly view a picture from the picture list 
-(Registering and Stacking Tabs) or to view the picture being processed 
-(Processing Tab).<br><br>You can zoom 
-in and zoom out by pointing the mouse and using the wheel. This is the only way 
-to pan and to zoom.</FONT></P>
-<p><font face=Arial><b>Star and Comet editing</B></FONT></P>
+<p><b><font color=#ff0000 size=4 face=Arial><a name=imagepreview></A>Afbeeldingsvoorbeeld<br></FONT></B><font size=2 face=Arial>Met het afbeeldingsvoorbeeld bekijkt u snel een afbeelding uit de
+      afbeeldinglijst (tabblad Registreren en Stapelen) of de afbeelding die
+      wordt verwerkt (tabblad Verwerken).<br><br>U kunt in- en uitzoomen door de muis te plaatsen en het wieltje te gebruiken.
+      Dit is de enige manier om te verschuiven en te zoomen.</FONT></P>
+<p><font face=Arial><b>Sterren en kometen bewerken</B></FONT></P>
 <table id=AutoNumber6 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="78%" border=0>
   
   <tr>
     <td vAlign=top width="53%">
-      <p class=Standard><font size=2 face=Arial       >When a light frame is selected in the registering and 
-      stacking tab it is possible:<BR></FONT></P><font       size=2 face=Arial>
+      <p class=Standard><font size=2 face=Arial       >Als in het tabblad Registreren en Stapelen een light plaat is geselecteerd,
+      zijn deze bewerkingen mogelijk:<BR></FONT></P><font       size=2 face=Arial>
       <UL>
         <LI>
-        <div class=Standard>To edit the star positions: 
-        Stars detected by DeepSkyStacker will be coloured green.&nbsp;&nbsp; You 
-        can select extra stars or deselect the ones DeepSkyStacker detected by 
-        left clicking with the mouse.</DIV>
+        <div class=Standard>De posities van de sterren bewerken. Sterren die DeepSkyStacker heeft
+      gedetecteerd, zijn groen gekleurd. Met de linkermuisknop kunt u extra
+      sterren selecteren of sterren die DeepSkyStacker heeft gedetecteerd
+      deselecteren.</DIV>
         <LI>
-        <div class=Standard></FONT><font size=2 face=Arial         >To edit the comet position</FONT></DIV>
+        <div class=Standard></FONT><font size=2 face=Arial         >De positie van de komeet bewerken</FONT></DIV>
         <LI>
-        <div class=Standard><font size=2 face=Arial         >To create and edit (move/resize) a <A href="technical.htm#customrect" >custom rectangle</A> 
+        <div class=Standard><font size=2 face=Arial         >Maken en bewerken (verplaatsen, grootte veranderen) van een <A href="technical.htm#customrect" >rechthoek op
+      maat</A> 
         </FONT></DIV></LI></UL>
-      <p class=Standard><font size=2 face=Arial       >You can select one of the above modes using the 
-      toolbar in the bottom right corner of the image.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >The last item of the toolbar is used to save the 
-      changes.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >U kiest een van deze modi met de werkbalk in de rechterbenedenhoek van de
+      afbeelding.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Met het laatste onderdeel van de werkbalk bewaart u de wijzigingen.</FONT></P>
       <p>
       <table id=AutoNumber22 cellSpacing=1 width="90%" border=1 
       >
         
         <tr>
           <td bgColor=#ffff99 width="100%">
-            <p class=Standard><font color=#ff0000 size=2             face=Arial><b>Comet 
-            editing note:</B><br>The comet center may not 
-            be automatically detected by DeepSkyStacker.<br 
-            >To <b>force</B> the comet 
-            to a given&nbsp; position hold down the <b 
-            >Shift</B> key while positioning the comet 
-            center.</FONT></P></TD></TR></TABLE></P></TD>
+            <p class=Standard><font color=#ff0000 size=2             face=Arial><b>Opmerking over het bewerken van kometen:</B><br>DeepSkyStacker kan het centrum van de komeet niet altijd automatisch
+      detecteren.<br 
+            >Om de komeet op een bepaalde positie te <b>forceren</B>, houdt u de toets
+      <b 
+            >Shift</B> ingedrukt terwijl u het centrum van de komeet plaatst.</FONT></P></TD></TR></TABLE></P></TD>
     <td width="47%">
       <p align=center><IMG border=0 src="../images/EditToolbar.jpg" width=279 height=265 ></P></TD></TR>
   <tr>
     <td width="53%">
-      <p class=Standard><font size=2 face=Arial       >When used from the processing tab, the picture 
-      preview may be used to select a part of the image by drawing a rectangle 
-      directly on the picture. </FONT></P>
-      <p class=Standard><font size=2 face=Arial       >This rectangle is used on one hand to apply the 
-      adjustments only to this rectangle and on the other hand, optionally, to 
-      save only a part of the image.<br>&nbsp;</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >If no rectangle is defined the adjustments are 
-      applied to the full image.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >In all the cases, when the image is saved to disk the 
-      adjustments are applied to the full image.</FONT> 
+      <p class=Standard><font size=2 face=Arial       >In het tabblad Verwerken kunt u een deel van de afbeelding selecteren door
+      direct op de afbeelding een rechthoek te tekenen. </FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Deze rechthoek dient om de aanpassingen alleen op dit deel toe te passen en,
+      als u dat wilt, om alleen een deel van de afbeelding te bewaren.<br>&nbsp;</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Als er geen rechthoek is getekend, worden de aanpassingen op de hele afbeelding
+      toegepast.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Bij het bewaren van de afbeelding op schijf worden de aanpassingen altijd op de
+      hele afbeelding toegepast.</FONT> 
       <p>&nbsp;</P></TD>
     <td width="47%">
-      <p align=center><IMG border=0 alt="Selection rectangle used to process only a part of the picture" src="../images/PreviewRect.jpg" width=203 height=230 ></P></TD></TR></TABLE>
+      <p align=center><IMG border=0 alt="Selectierechthoek om maar een deel van de afbeelding te verwerken" src="../images/PreviewRect.jpg" width=203 height=230 ></P></TD></TR></TABLE>
 <hr color=#0000ff>
 
-<p><b><font color=#ff0000 size=4 face=Arial>DD<A name=rawddp></A>P 
-(Digital Development Process) settings<br></FONT></B><font size=2 face=Arial>The DDP settings dialog gives access to 
-all the parameters used while developing a&nbsp;image file to transform it into 
-a picture.</FONT></P>
+<p><b><font color=#ff0000 size=4 face=Arial>DD<A name=rawddp></A>P-instellingen (Digital Development Process)<br></FONT></B><font size=2 face=Arial>Het venster met DDP-instellingen geeft toegang tot alle parameters die worden
+      gebruikt om een afbeeldingsbestand tot een afbeelding te ontwikkelen.</FONT></P>
 <p>
 <table id=AutoNumber10 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
   
   <tr>
     <td vAlign=top width="50%">
-      <p class=Standard><font face=Arial       ><b>Image&nbsp;Adjustment (or 
-      Colour Adjustment)<br></B></FONT><br 
-      ><FONT face=Arial><FONT size=2       >The parameters are: </FONT></FONT></P>
+      <p class=Standard><font face=Arial       ><b>Beeldaanpassing (of kleuraanpassing)<br></B></FONT><br 
+      ><FONT face=Arial><FONT size=2       >De parameters zijn: </FONT></FONT></P>
       <UL>
         <LI>
-        <div class=Standard><FONT size=2 face=Arial         >The overall image brightness which applies to the 
-        green channel</FONT></DIV>
+        <div class=Standard><FONT size=2 face=Arial         >De totale helderheid van de afbeelding, die op het groene kanaal wordt
+      toegepast</FONT></DIV>
         <LI>
-        <div class=Standard><FONT size=2 face=Arial         >The brightness of the Red and Blue channels 
-        relative to the Green channel.<BR 
+        <div class=Standard><FONT size=2 face=Arial         >De helderheid van het rode en het blauwe kanaal ten opzichte van het groene
+      kanaal.<BR 
       ></FONT></DIV></LI></UL>
-      <p class=Standard><FONT face=Arial       ><FONT size=2       >Image&nbsp;Adjustment (or Color Adjustment) is 
-      applied after the image has been read and scaled appropriately for the 
-      type of image (Raw, FITS or TIFF), and after all calibration frames have 
-      been applied.&nbsp;&nbsp;&nbsp;<SPAN style="mso-spacerun: yes" 
-      > </SPAN>If you use these adjustments, as you increase 
-      the values beyond the default value of 1.0, more and more pixels will 
-      become saturated. <o:p></O:P></FONT></FONT></P>
+      <p class=Standard><FONT face=Arial       ><FONT size=2       >De beeldaanpassing (of kleuraanpassing) wordt toegepast nadat de afbeelding is
+      gelezen en geschaald zoals bij het type afbeelding (RAW, FITS of TIFF)
+      hoort, en nadat alle calibratieplaten zijn toegepast. <SPAN style="mso-spacerun: yes" 
+      > </SPAN>Als u deze
+      waarden verder verhoogt dan de standaardwaarde 1,0, raken steeds meer
+      pixels verzadigd. <o:p></O:P></FONT></FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT face=Arial><FONT size=2       >The brightness (or luminance) adjustment applies 
-      equally to all three channels.<SPAN style="mso-spacerun: yes" 
-      >&nbsp; </SPAN>The values for the <FONT color=#ff0000       >Red</FONT> and <FONT color=#0000ff       >Blue</FONT> scale factors are relative to the <FONT       color=#008000>Green</FONT> channel whose scale factor 
-      is the brightness value.<o:p></O:P></FONT></FONT></P>
+      ><FONT face=Arial><FONT size=2       >De aanpassing van de helderheid (of luminantie) geldt gelijk voor alle drie de
+      kanalen.<SPAN style="mso-spacerun: yes" 
+      > </SPAN>De waarden van de schaalfactoren voor <FONT color=#ff0000       >rood</FONT> en
+      <FONT color=#0000ff       >blauw</FONT> zijn relatief ten opzichte van het <FONT       color=#008000>groene</FONT> kanaal,
+      waarvan de schaalfactor de helderheidswaarde is.<o:p></O:P></FONT></FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
-      <p><FONT face=Arial><FONT size=2       >If you wish to scale 12 bit TIFF or FITS files to 16 
-      bits, then this can be done by setting a brightness value of 16.<BR 
-      ><BR>This can also be useful if 
-      you want to set the channel balance for FITS or CFA format TIFF files 
-      based on the documentation for your camera. </FONT></FONT></P></TD>
-    <td width="50%"><IMG alt="" src="../images/english/imageadjustment.png" ></TD></TR></TABLE></P>
+      <p><FONT face=Arial><FONT size=2       >Als u TIFF- of FITS-bestanden van 12 bits naar 16 bits wilt schalen, stelt u de
+      helderheid in op 16.<BR 
+      ><BR>Dit kan ook nuttig zijn als u de kanaalbalans voor FITS- of CFA-TIFF-bestanden
+      wilt instellen op basis van de documentatie van uw camera. </FONT></FONT></P></TD>
+    <td width="50%"><IMG alt="" src="../images/dutch/imageadjustment.png" ></TD></TR></TABLE></P>
 <table id=AutoNumber10 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
   
   <tr>
     <td vAlign=top width="50%">
-      <p class=Standard><font face=Arial       ><b>RAW Files<br 
-      ></B></FONT><br><FONT face=Arial       ><FONT size=2>The parameters are: 
+      <p class=Standard><font face=Arial       ><b>RAW-bestanden<br 
+      ></B></FONT><br><FONT face=Arial       ><FONT size=2>De parameters zijn: 
       </FONT></FONT></P>
       <UL>
         <LI>
-        <div class=Standard><FONT size=2 face=Arial         >White balance </FONT></DIV>
+        <div class=Standard><FONT size=2 face=Arial         >Witbalans </FONT></DIV>
         <LI>
-        <div class=Standard><FONT size=2 face=Arial         >Interpolation mode </FONT></DIV></LI></UL>
+        <div class=Standard><FONT size=2 face=Arial         >Interpolatiemodus </FONT></DIV></LI></UL>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial>By 
-      default DeepSkyStacker will use Daylight White Balance, unless either "No 
-      White Balance Processing" or "Use Camera White Balance" is selected.<SPAN 
-      style="mso-spacerun: yes">&nbsp;&nbsp; </SPAN>If you 
-      select "No White Balance Processing", then no white balance scaling is 
-      performed at all, which is desirable if you are using software such as 
-      StarTools to post process your stacked images.<BR><BR 
-      >In most other cases we recommend that you use 
-      Daylight White Balance, as this option minimizes the effort required to 
-      achieve a correct color balance during post-processing.</FONT></P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial><STRONG 
-      >Original manufacture Astrophotography 
-      DSLRs</STRONG></FONT></P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       >For specialised cameras such as the Canon EOS 20Da / 
-      60Da / Ra and the Nikon D801A, you should set the camera to use Daylight 
-      White Balance and&nbsp;select "Use Camera White Balance" in 
-      DeepSkyStacker.&nbsp;&nbsp; The Daylight White Balance coefficients in the 
-      raw file will result in correct colour rendition in this 
-      case.</FONT></FONT></P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       >Choosing&nbsp;"Use Daylight White Balance" for an EOS 
-      60Da (for example), will result in a distinct pink colour 
-      cast.&nbsp;&nbsp; The reason for this is that the raw file reports that 
-      the camera is an EOS 60D (not a 60Da) whch means that LibRaw uses the 
-      white balance coefficients for the EOS 60D which aren't correct for an EOS 
-      60Da.</FONT></FONT></P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT color=#ff0000       face=Arial><STRONG>DSLRs 
-      modified for Astrophotography (H-Alpha 
-      modification)</STRONG></FONT></FONT></P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
-      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial>You 
-      should probably select "Use Daylight White Balance" for this type of 
-      camera, even though it will result in&nbsp;a distinct pink colour cast 
-      which you will need to remove in post processing.&nbsp;&nbsp; There's no 
-      way that DSS can solve this automatically.</FONT></P>
+      ><FONT size=2 face=Arial>Standaard gebruikt DeepSkyStacker de witbalans voor daglicht, tenzij "Geen
+      witbalansverwerkings" of "Gebruik Camera Wit Balans" is gekozen.<SPAN 
+      style="mso-spacerun: yes">
+      </SPAN>Als u "Geen witbalansverwerkings" kiest, wordt de witbalans helemaal
+      niet geschaald. Dat is wenselijk als u de gestapelde afbeeldingen
+      nabewerkt met software zoals StarTools.<BR><BR 
+      >In de meeste andere gevallen raden we de witbalans voor daglicht aan, omdat u
+      dan bij de nabewerking het minste werk hebt om een goede kleurbalans te
+      bereiken.</FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><FONT size=2 face=Arial><STRONG 
-      >Auto White Balance</STRONG></FONT></P>
+      >DSLR's die door de fabrikant voor astrofotografie zijn gemaakt</STRONG></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       >Bij speciale camera's zoals de Canon EOS 20Da / 60Da / Ra en de Nikon D810A
+      stelt u de camera in op de witbalans voor daglicht en kiest u in
+      DeepSkyStacker "Gebruik Camera Wit Balans". De coëfficiënten voor
+      daglicht in het RAW-bestand geven dan de juiste kleurweergave.</FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       >Als u bij bijvoorbeeld een EOS 60Da "Gebruik de witbalans voor daglicht" kiest,
+      krijgt u een duidelijke roze kleurzweem. Dat komt doordat het RAW-bestand
+      meldt dat de camera een EOS 60D is (geen 60Da), zodat LibRaw de
+      witbalanscoëfficiënten van de EOS 60D gebruikt, die voor een EOS 60Da
+      niet kloppen.</FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT color=#ff0000       face=Arial><STRONG>DSLR's die voor astrofotografie zijn omgebouwd (H-alfa-modificatie)</STRONG></FONT></FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2><FONT face=Arial       ></FONT></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial>Voor dit type camera kiest u waarschijnlijk het beste "Gebruik de witbalans
+      voor daglicht", ook al geeft dat een duidelijke roze kleurzweem die u bij
+      de nabewerking moet verwijderen. DSS kan dit niet automatisch oplossen.</FONT></P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
+      <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
+      ><FONT size=2 face=Arial><STRONG 
+      >Automatische witbalans</STRONG></FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><FONT size=2><FONT face=Arial 
       >&nbsp;</P></FONT></FONT></FONT></FONT>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><o:p></O:P></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT face=Arial><FONT size=2       >The option to choose Use Auto White Balance is no 
-      longer supported because it resulted in each frame getting its own unique 
-      white balance which messed up dark and flat frame processing.<SPAN 
-      style="mso-spacerun: yes">&nbsp; </SPAN>However, if 
-      you really want to use Auto White Balance, set your camera to Auto White 
-      Balance and select "Use Camera White Balance".<BR 
+      ><FONT face=Arial><FONT size=2       >De optie voor automatische witbalans wordt niet meer ondersteund, omdat elke
+      plaat daardoor een eigen witbalans kreeg, wat de verwerking van dark en
+      flat platen verstoorde.<SPAN 
+      style="mso-spacerun: yes"> </SPAN>Als u toch echt een automatische witbalans
+      wilt, stelt u uw camera in op automatische witbalans en kiest u "Gebruik
+      Camera Wit Balans".<BR 
       ><o:p></O:P></FONT></FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><o:p><FONT size=2 face=Arial       ></FONT></O:P></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial>The 
-      white balance adjustment values are extracted from the RAW files by LibRaw 
+      ><FONT size=2 face=Arial>De waarden voor de witbalans worden uit de RAW-bestanden gelezen door LibRaw,
       Copyright © 2008-2019 LibRaw LLC.<SPAN style="mso-spacerun: yes" 
-      >&nbsp; </SPAN>LibRaw is based upon the original DCRaw 
-      decoder for RAW files written by Dave Coffin.</FONT></P>
+      > </SPAN>LibRaw is gebaseerd op de
+      oorspronkelijke DCRaw-decoder voor RAW-bestanden, geschreven door Dave
+      Coffin.</FONT></P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
       ><FONT size=2 face=Arial       ></FONT>&nbsp;</P>
       <P class=MsoPlainText style="MARGIN: 0cm 0cm 0pt" 
-      ><FONT size=2 face=Arial>More 
-      information about the interpolation mode and the specific behavior of the 
-      Bayer matrix optimization, is available in the </FONT><A href="technical.htm#rawdecod" ><FONT face=Arial       ><FONT size=2>technical details 
-      </FONT></FONT></A><FONT size=2 face=Arial>.</FONT></P>
+      ><FONT size=2 face=Arial>Meer informatie over de interpolatiemodus en het gedrag van de optimalisatie
+      van de Bayer-matrix vindt u in de </FONT><A href="technical.htm#rawdecod" ><FONT face=Arial       ><FONT size=2>technische details </FONT></FONT></A><FONT size=2 face=Arial>.</FONT></P>
       <p>&nbsp;</P></TD>
-    <td width="50%"><IMG alt="" src="../images/english/rawddp.png" ></TD></TR></TABLE>
+    <td width="50%"><IMG alt="" src="../images/dutch/rawddp.png" ></TD></TR></TABLE>
 <p>&nbsp;</P>
 <table id=AutoNumber13 style="WIDTH: 82%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
@@ -1219,27 +1089,26 @@ borderColor=#111111 cellSpacing=0 cellPadding=5 width="82%" border=0>
   <tr>
     <td vAlign=top width="50%">
       <p class=Standard><b><font       face=Arial><a name=fitssettings 
-      ></A>FITS</FONT></B><font face=Arial       ><b> Files<br 
-      ></B></FONT><font size=2 face=Arial       ><br></FONT><font size=2       face=Arial>If the check box "Single plane 16 bit FITS 
-      files are&nbsp;from ..." is <STRONG>not 
-      selected</STRONG>, DeepSkyStacker will attempt to use automatic detection 
-      of the&nbsp;&nbsp;CFA matrix based upon FITS keywords such as BAYERPAT, 
-      COLORTYP, and MOSAIC (for Meade DSI colour cameras).&nbsp;&nbsp; If the 
-      FITS file doesn't contain these keywords or the incorrect pattern is 
-      specified in the file, you may select the check box and choose the 
-      camera/pattern to be used as in earlier releases of DeepSkyStacker. 
+      ></A>FITS</FONT></B><font face=Arial       ><b>-bestanden<br 
+      ></B></FONT><font size=2 face=Arial       ><br></FONT><font size=2       face=Arial>Als het selectievakje dat aangeeft dat FITS-bestanden van 16 bits met één vlak
+      van een kleurencamera komen <STRONG>niet is aangevinkt</STRONG>, probeert
+      DeepSkyStacker de CFA-matrix automatisch te bepalen uit FITS-trefwoorden
+      zoals BAYERPAT, COLORTYP en MOSAIC (voor Meade DSI-kleurencamera's). Als
+      het FITS-bestand deze trefwoorden niet bevat, of als het patroon in het
+      bestand niet klopt, kunt u het selectievakje aanvinken en zelf de camera
+      of het patroon kiezen, zoals in eerdere versies van DeepSkyStacker. 
       </FONT></P>
-      <p class=Standard><font size=2 face=Arial       >The first step is to select the DSLR or the CCD 
-      camera used to take the images from the list. This is necessary to use the 
-      correct Bayer Filter Pattern that will be used to decode the image 
-      transforming them from B&amp;W to color images.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >The settings control the values used for:<br 
-      >- FITS DATAMIN and DATAMAX values<br 
-      >- interpolation mode<br><br 
-      ></FONT><font size=2 face=Arial       >More information about the interpolation mode and the 
-      specific behavior of the Bayer matrix optimization is available in the <A href="technical.htm#rawdecod" >technical details</A>.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >De eerste stap is om in de lijst de DSLR of CCD-camera te kiezen waarmee de
+      afbeeldingen zijn gemaakt. Dit is nodig om het juiste Bayer-filterpatroon
+      te gebruiken bij het decoderen, dat de zwart-witafbeeldingen in
+      kleurenafbeeldingen omzet.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >De instellingen bepalen de waarden voor:<br 
+      >- FITS-waarden DATAMIN en DATAMAX<br 
+      >- interpolatiemodus<br><br 
+      ></FONT><font size=2 face=Arial       >Meer informatie over de interpolatiemodus en het gedrag van de optimalisatie
+      van de Bayer-matrix vindt u in de <A href="technical.htm#rawdecod" >technische details</A>.</FONT></P>
       <p>&nbsp;</P></TD>
-    <td width="50%"><IMG alt="" src="../images/english/fitsddp.png" ></TD></TR></TABLE>
+    <td width="50%"><IMG alt="" src="../images/dutch/fitsddp.png" ></TD></TR></TABLE>
 <script type=text/javascript>
 var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
 document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));

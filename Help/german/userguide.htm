@@ -619,8 +619,9 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       </SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class=jCAhz><SPAN class=ryNqvb>Die ASinH-Transformation verstärkt die dunkleren Bereiche 
-      eines Bildes.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Parameter sind der Streckungsfaktor (Beta), der 
-      Schwarzpunktwert und die Option, ob die „Human-weighted Luminance“ 
+      eines Bildes.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Die Parameter sind der Streckungsfaktor (Beta), der Schwarzpunktwert, der
+      Weißpunktwert und die Optionen, ob der Himmelshintergrund neutralisiert und ob
+      die „Human-weighted Luminance“ 
       verwendet werden 
       soll.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
@@ -643,17 +644,20 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
         <tr>
           <td style="PADDING: 2px 4px 0px 4px">RGB-Original × asinh(Streckung)</td></tr></table>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
-      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Streckungsfaktor (Beta) kann Werte zwischen 0,0 und 
-      2000,0 annehmen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Größere Werte führen zu einer stärkeren 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Streckungsfaktor (Beta) kann Werte zwischen 0,0 und 10000,0 annehmen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Größere Werte führen zu einer stärkeren 
       Bildstreckung.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> 
 </P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
-      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class=jCAhz><SPAN class=ryNqvb>Der Schwarzpunktwert liegt im Bereich von [0,00000, 
-      0,20000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Wert 0,2 bedeutet, dass der Schwarzpunkt auf 20 % des 
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class=jCAhz><SPAN class=ryNqvb>Der Schwarzpunktwert liegt im Bereich von [0,00000, 0,50000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Wert 0,2 bedeutet, dass der Schwarzpunkt auf 20 % des 
       maximal möglichen ADU-Werts eingestellt ist.</SPAN></SPAN> <SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Werte unterhalb des Schwarzpunkts werden als Schwarz 
       interpretiert.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> 
 </P>
+      <P><font size=2 face=Arial>Der Weißpunktwert („Weißer Punkt“) liegt im Bereich
+      von [0,001, 1,0]. Ein kleinerer Wert gibt den schwächeren Bereichen des Bildes,
+      etwa den Armen einer Galaxie, mehr Kontrast. Um dafür Platz zu schaffen, werden
+      die hellsten Bereiche, etwa ihr Kern, so komprimiert, dass ihre Details
+      erhalten bleiben. Bei 1,0 wird nichts komprimiert.</font></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Da rgb_original der Mittelwert der drei Farbkanäle ist, 
       können ein oder zwei Kanalwerte über rgb_original liegen und daher 
@@ -669,12 +673,22 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       für Rot, 0,7152 für Grün und 0,0722 für Blau, wodurch die Ergebnisse der 
       menschlichen Farbwahrnehmung 
       näherkommen.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P>
+      <P><font size=2 face=Arial>Wenn die Option „Neutraler Himmelshintergrund“
+      aktiviert ist, werden der rote, der grüne und der blaue Kanal vor der Streckung
+      so verschoben, dass der Himmelshintergrund in allen dreien denselben Pegel hat.
+      Das entfernt den Farbstich, den Lichtverschmutzung oder die Kamera verursachen
+      können. Deaktivieren Sie die Option, wenn ein Nebel das ganze Bild ausfüllt, da
+      der Nebel sonst seine Farbe verlieren würde.</font></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Zusätzlich zu den oben beschriebenen manuellen Anpassungen 
-      gibt es eine Schaltfläche „Autostretch“, die den Schwarzpunkt und die 
-      Beta-Werte automatisch anhand des aktuellen Bildes ermittelt. Der 
-      Schwarzpunkt wird auf 2,5 Sigma unterhalb des Himmelshintergrundpegels 
-      festgelegt.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
+      gibt es eine Schaltfläche „Autostretch“, die den Schwarzpunkt, den Weißpunkt und den Beta-Wert automatisch anhand des
+      aktuellen Bildes ermittelt. Der 
+      Schwarzpunkt wird auf 2,8 Sigma unterhalb des Himmelshintergrundpegels
+      festgelegt, und Beta wird so gewählt, dass der Himmelshintergrund nach der
+      Streckung bei 12,5 % der vollen Helligkeit liegt. Der Weißpunkt wird auf den
+      Pegel gesetzt, unter dem 99,96 % der Pixel liegen, jedoch höchstens auf 20 %
+      des Weges vom Schwarzpunkt zum Maximalwert, damit die Sterne in einem Sternfeld
+      hell sind. Ist der Kern einer Galaxie zu hell, erhöhen Sie den Weißpunkt.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Wenn das Kontrollkästchen „Vorschau“ aktiviert ist 
       (Standardeinstellung), werden Bild und Histogramm nach der 
@@ -688,7 +702,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       man beispielsweise zuerst eine Streckung von 200,0 und anschließend eine 
       von 10,0 an, beträgt die effektive Bildstreckung 
       2000,0.</SPAN></SPAN></FONT></SPAN></SPAN></SPAN></SPAN></FONT> </P></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 531px; WIDTH: 531px" border=0 alt="ASinH stretch image" src="../images/german/asinh.png" width=261 height=238 ></TD></TR></TABLE><font 
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt="ASinH stretch image" src="../images/german/asinh.png" width=550 height=442 ></TD></TR></TABLE><font 
 face=Arial></P>
 <p><br><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 

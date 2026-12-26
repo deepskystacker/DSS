@@ -33,7 +33,7 @@
         <location filename="../BitmapExt.cpp" line="1420"/>
         <source>Median</source>
         <comment>IDS_RECAP_MEDIAN</comment>
-        <translation>Rechtlijnig</translation>
+        <translation>Mediaan</translation>
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="1423"/>
@@ -57,13 +57,13 @@
         <location filename="../BitmapExt.cpp" line="1432"/>
         <source>Entropy Weighted Average</source>
         <comment>IDS_RECAP_ENTROPYAVERAGE</comment>
-        <translation>Afnemend Gewogen Gemiddelde</translation>
+        <translation>Entropie-gewogen Gemiddelde</translation>
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="1435"/>
         <source>Median Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_MEDIANSIGMACLIP</comment>
-        <translation>Rechtlijnig Kappa-Sigma (Kappa = %1, Herhaling = %2)</translation>
+        <translation>Mediaan Kappa-Sigma (Kappa = %1, Herhaling = %2)</translation>
     </message>
 </context>
 <context>
@@ -84,7 +84,7 @@
         <location filename="../CosmeticEngine.cpp" line="621"/>
         <source>Creating Median Filtered Image</source>
         <comment>IDS_CREATINGMEDIANIMAGE</comment>
-        <translation>Maken Rechtlijnig Gefilterde Afbeelding</translation>
+        <translation>Maken Mediaan Gefilterde Afbeelding</translation>
     </message>
     <message>
         <location filename="../CosmeticEngine.cpp" line="531"/>
@@ -460,7 +460,7 @@
         <location filename="../DarkFrame.cpp" line="1326"/>
         <source>Creating Median Filtered Image</source>
         <comment>IDS_CREATINGMEDIANIMAGE</comment>
-        <translation>Maken Rechtlijnig Gefilterde Afbeelding</translation>
+        <translation>Maken Mediaan Gefilterde Afbeelding</translation>
     </message>
     <message>
         <location filename="../DarkFrame.cpp" line="1722"/>
@@ -798,7 +798,7 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../BitmapExt.cpp" line="1452"/>
         <source>Median</source>
         <comment>IDS_RECAP_MEDIAN</comment>
-        <translation>Rechtlijnig</translation>
+        <translation>Mediaan</translation>
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="1455"/>
@@ -822,13 +822,13 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../BitmapExt.cpp" line="1470"/>
         <source>Entropy Weighted Average</source>
         <comment>IDS_RECAP_ENTROPYAVERAGE</comment>
-        <translation>Afnemend Gewogen Gemiddelde</translation>
+        <translation>Entropie-gewogen Gemiddelde</translation>
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="1475"/>
         <source>Median Kappa-Sigma (Kappa = %1, Iterations = %2)</source>
         <comment>IDS_RECAP_MEDIANSIGMACLIP</comment>
-        <translation>Rechtlijnig Kappa-Sigma (Kappa = %1, Herhaling = %2)</translation>
+        <translation>Mediaan Kappa-Sigma (Kappa = %1, Herhaling = %2)</translation>
     </message>
     <message>
         <location filename="../ImageListModel.cpp" line="637"/>

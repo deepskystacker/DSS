@@ -644,8 +644,8 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       class="jCAhz ChMk0b C1N51c"><SPAN class=ryNqvb></SPAN></SPAN></SPAN>A 
       transformação ASinH amplifica as áreas mais escuras da 
       imagem.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Os 
-      parâmetros são o fator de alongamento (ou beta), o valor do ponto preto e 
-      se deve ou não usar a "luminância ponderada humana".</SPAN></SPAN><SPAN 
+      parâmetros são o fator de alongamento (ou beta), o valor do ponto preto, o valor do ponto branco, se deve ou não neutralizar o
+      fundo do céu e se deve ou não usar a "luminância ponderada humana".</SPAN></SPAN><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb> 
       Para imagens monocromáticas, os valores dos pixels são modificados usando 
       a seguinte função:</SPAN></SPAN></FONT></SPAN></FONT></P>
@@ -667,17 +667,22 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       <font face=Arial>
       <P><SPAN lang=pt class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>O 
       fator de alongamento (também conhecido como beta) pode assumir valores 
-      entre 0,0 e 2000,0.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Valores 
+      entre 0,0 e 10000,0.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Valores 
       maiores resultam em um maior grau de alongamento da 
       imagem.</SPAN></SPAN></FONT></SPAN></P>
       <P><SPAN lang=pt class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>O 
-      valor do "ponto preto" tem um intervalo de [0,00000, 0,20000].</SPAN></SPAN> 
+      valor do "ponto preto" tem um intervalo de [0,00000, 0,50000].</SPAN></SPAN> 
       <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>O 
       valor 0,2 implica que o ponto preto está definido para 20% do valor ADU 
       máximo possível.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Valores 
       abaixo do ponto preto são tratados como 
       preto.</SPAN></SPAN></FONT></SPAN></P>
+      <P><font size=2 face=Arial>O valor do "ponto branco" tem um intervalo de
+      [0,001, 1,0]. Reduzi-lo dá mais contraste às partes mais fracas da imagem, como
+      os braços de uma galáxia. Para abrir espaço para isso, as partes mais
+      brilhantes, como o seu núcleo, são comprimidas de forma a manter os detalhes.
+      Em 1,0, nada é comprimido.</font></P>
       <P><SPAN lang=pt class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Como 
       o rgb_original é uma média dos três canais de cor, um ou dois valores de 
@@ -695,12 +700,21 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       configurado, o peso muda para 0,2126 para o valor vermelho, 0,7152 para o 
       valor verde e 0,0722 para o valor azul, o que resulta em cores mais 
       próximas da percepção humana.</SPAN></SPAN></FONT></SPAN></P>
+      <P><font size=2 face=Arial>Quando a opção "Fundo do céu neutro" está marcada,
+      os canais vermelho, verde e azul são deslocados antes do alongamento para que o
+      fundo do céu tenha o mesmo nível nos três. Isso remove a dominante de cor que a
+      poluição luminosa ou a câmera podem causar. Desmarque-a se uma nebulosa
+      preencher toda a imagem, pois a nebulosa perderia a sua cor.</font></P>
       <P><SPAN lang=pt class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Além 
-      dos ajustes manuais descritos acima, há um botão “Autostretch” que estima 
-      automaticamente o ponto preto e os valores beta a partir da imagem atual. 
-      O ponto preto é definido em 2,5 sigma abaixo do nível de fundo do 
-      céu.</SPAN></SPAN></FONT></SPAN></P>
+      dos ajustes manuais descritos acima, há um botão “Autoajuste” que estima automaticamente o ponto preto, o ponto
+      branco e o valor beta a partir da imagem atual. 
+      O ponto preto é definido em 2,8 sigma abaixo do nível de fundo do céu, e beta é escolhido de
+      modo que o fundo do céu fique em 12,5% do brilho máximo após o alongamento. O
+      ponto branco é definido no nível abaixo do qual estão 99,96% dos pixels, mas no
+      máximo a 20% do intervalo entre o ponto preto e o valor máximo, para que as
+      estrelas de um campo estelar fiquem brilhantes. Se o núcleo de uma galáxia
+      estiver muito brilhante, aumente o ponto branco.</SPAN></SPAN></FONT></SPAN></P>
       <P><SPAN lang=pt class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Se 
       a caixa de seleção "Visualizar" estiver marcada (configuração padrão), ao 
       ajustar os parâmetros (editando os campos da caixa de seleção diretamente 
@@ -717,7 +731,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       alongamento de 200,0 e, em seguida, aplicar um alongamento de 10,0, o 
       alongamento efetivo da imagem será de 
       2000,0.</SPAN></SPAN></FONT></SPAN></FONT></P></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 516px; WIDTH: 530px" border=0 alt="ASinH stretch image" src="../images/portuguese/asinh.png" width=261 height=238 ></TD></TR></TABLE></P><font size=2 face=Arial><SPAN 
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt="ASinH stretch image" src="../images/portuguese/asinh.png" width=550 height=442 ></TD></TR></TABLE></P><font size=2 face=Arial><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 

@@ -1582,7 +1582,7 @@ afbeelding worden verwerkt</translation>
         <location filename="../PostCalibration.cpp" line="24"/>
         <source>the median</source>
         <comment>ID_COSMETICMETHOD_MEDIAN</comment>
-        <translation>het rechtlijnige filter</translation>
+        <translation>de mediaan</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="25"/>
@@ -2291,7 +2291,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../ui/RegisterSettings.ui" line="350"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
-        <translation>Reduceer de ruis door een Rechtlijnig Filter te gebruiken</translation>
+        <translation>Reduceer de ruis door een mediaanfilter te gebruiken</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="198"/>
@@ -3262,7 +3262,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="57"/>
         <source>Median</source>
         <comment>IDC_MEDIAN</comment>
-        <translation>Rechtlijnig</translation>
+        <translation>Mediaan</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="93"/>
@@ -3280,7 +3280,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="133"/>
         <source>Median Kappa-Sigma clipping</source>
         <comment>IDC_MEDIANSIGMACLIPPING,</comment>
-        <translation>Rechtlijnig Kappa-Sigma afbreken</translation>
+        <translation>Mediaan Kappa-Sigma afbreken</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="166"/>
@@ -3305,7 +3305,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <source>Entropy Weighted Average
 (High Dynamic Range)</source>
         <comment>IDC_ENTROPYAVERAGE</comment>
-        <translation>Afnemend Gewogen Gemiddelde
+        <translation>Entropie-gewogen Gemiddelde
 (Hoog Dynamisch Bereik)</translation>
     </message>
     <message>
@@ -3399,7 +3399,7 @@ The pixels are then averaged.</source>
         <comment>IDS_TOOLTIP_MEDIANKAPPASIGMA</comment>
         <translation>De pixels buiten de drempel:
 [Gemiddelde-%1*%2 , Gemiddelde+%1*%2 ]
-zijn herhaaldelijk vervangen door de gemiddelde waarde.
+zijn herhaaldelijk vervangen door de mediaan.
 
 De pixels zijn daarna gemiddeld.</translation>
     </message>
@@ -3632,7 +3632,7 @@ U kunt waarschijnlijk een andere krijgen of de definitieve versie van de website
         <location filename="../DeepSkyStacker.cpp" line="720"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation type="unfinished"></translation>
+        <translation>DeepSkyStacker Help_NL.chm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStacker.cpp" line="381"/>
@@ -3836,7 +3836,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="631"/>
         <source>Use Median combination method</source>
         <comment>IDS_RECO_USEMEDIAN</comment>
-        <translation>Gebruik Rechtlijnige combinatie methode</translation>
+        <translation>Gebruik Mediaan combinatie methode</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="501"/>
@@ -3862,7 +3862,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="622"/>
         <source>Use Median Kappa-Sigma clipping combination method</source>
         <comment>IDS_RECO_USESIGMAMEDIAN</comment>
-        <translation>Gebruik Kappa-Sigma-Afbreek Rechtlijnige combinatie methode</translation>
+        <translation>Gebruik Mediaan Kappa-Sigma-Afbreek combinatie methode</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="583"/>

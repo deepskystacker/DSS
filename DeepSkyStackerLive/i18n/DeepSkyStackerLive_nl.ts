@@ -388,7 +388,7 @@ Ga naar het Instellingen tabblad om de Gestapelde Afbeelding Uitvoer Map te sele
         <location filename="../ui/SettingsTab.ui" line="648"/>
         <source>Send email to:</source>
         <comment>IDC_WARN_EMAIL</comment>
-        <translation>Enviar e-mail para:</translation>
+        <translation>Stuur e-mail naar:</translation>
     </message>
     <message>
         <location filename="../ui/SettingsTab.ui" line="835"/>
@@ -769,7 +769,7 @@ Vanaf dit moment worden alle binnenkomende (en voorgaande geregistreerde) afbeel
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>DeepSkyStacker Help.chm</translation>
+        <translation>DeepSkyStacker Help_NL.chm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

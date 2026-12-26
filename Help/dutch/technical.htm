@@ -1,12 +1,12 @@
 ﻿<html>
 
 <head>
-<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Language" content="nl">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
 <meta name="keywords" lang="en" content="Deep Sky Stacking Astrophotography Bayer matrix">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>Technical Info</title>
+<title>Technische informatie</title>
 <style>
 <!--
  div.MsoNormal
@@ -22,19 +22,18 @@
 
 <body>
 
-<p><b><span lang="EN-US" style="FONT-SIZE: 18pt; FONT-FAMILY: Arial">Technical 
-details</span></b></p>
+<p><b><span lang="EN-US" style="FONT-SIZE: 18pt; FONT-FAMILY: Arial">Technische details</span></b></p>
 <blockquote>
 
-<p><b><span style="FONT-FAMILY: Arial"><A href="#Registering">Registering</A><br>
-<A href="#Alignment">Alignment</A><br>
-<A href="#FileGroups">File Groups</A><br>
-<A href="#Stacking">Stacking</A><br>
-<A href="#stackingmethods">Stacking Methods</A><br>
+<p><b><span style="FONT-FAMILY: Arial"><A href="#Registering">Registreren</A><br>
+<A href="#Alignment">Uitlijning</A><br>
+<A href="#FileGroups">Bestandsgroepen</A><br>
+<A href="#Stacking">Stapelen</A><br>
+<A href="#stackingmethods">Stapelmethoden</A><br>
 <A href="#Drizzle">Drizzle</A><br>
-<A href="#channelcombination">Channel Combination</A><br>
-<A href="#cometstacking">Comet Stacking</A><br>
-<A href="#rawdecod">RAW images development process</A></span></b></p>
+<A href="#channelcombination">Kanaalcombinatie</A><br>
+<A href="#cometstacking">Kometen stapelen</A><br>
+<A href="#rawdecod">Ontwikkelproces van RAW-afbeeldingen</A></span></b></p>
 </blockquote>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
@@ -42,27 +41,23 @@ details</span></b></p>
 </div>
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
-<a name="Registering"></a>Registering</span></b></p>
-<p align="justify"><SPAN><br></SPAN><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><STRONG>Star 
-detection<BR></STRONG><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">For each 
-picture DeepSkyStacker will attempt to automatically detect&nbsp;the 
-stars.&nbsp; In simple terms, DeepSkyStacker 
-      considers that a star is a round 
-      object whose luminance&nbsp;decreases regularly is every direction, and whose&nbsp;radius 
-      is&nbsp;no more than 50 pixels.&nbsp;&nbsp; Note 
-      that DeepSkyStacker will reject elongated star images which might occur if 
-      your mount isn't tracking correctly.&nbsp;&nbsp; Once the star is detected its exact center is computed&nbsp;by fitting a&nbsp;Gaussian curve&nbsp;to 
-the luminance.</span><FONT size=3> </FONT></p>
-<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">DeepSkyStacker will only stack images that contain at 
-      <STRONG>least</STRONG> eight stars that are common between 
-      <STRONG>all</STRONG> light frames.&nbsp;&nbsp; In practice this means 
-      that you should set the Star Detection Threshold in the Settings.../Register 
-      Settings or Register checked pictures/Register Settings/Advanced dialogue so that 
-      DeepSkyStacker detects 20 or more stars to stand a good
-      chance of finding eight stars in common between all 
-light frames.</span></p><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
+<a name="Registering"></a>Registreren</span></b></p>
+<p align="justify"><SPAN><br></SPAN><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><STRONG>Sterdetectie<BR></STRONG><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">DeepSkyStacker probeert in elke afbeelding automatisch de sterren te
+      detecteren. Eenvoudig gezegd beschouwt DeepSkyStacker een ster als een
+      rond object waarvan de luminantie in alle richtingen gelijkmatig afneemt
+      en waarvan de straal niet groter is dan 50 pixels. DeepSkyStacker
+      verwerpt langgerekte sterren, die kunnen ontstaan als uw montering niet
+      goed volgt. Zodra de ster is gedetecteerd, wordt het exacte centrum
+      berekend door een gausskromme aan de luminantie aan te passen.</span><FONT size=3> </FONT></p>
+<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">DeepSkyStacker stapelt alleen afbeeldingen die <STRONG>minstens</STRONG> acht sterren
+      bevatten die <STRONG>alle</STRONG> light platen gemeen hebben. In de praktijk stelt
+      u de sterdetectiedrempel (in Instellingen.../Registratie Instellingen...
+      of Registreer gevinkte afbeeldingen.../Registratie
+      Instellingen/Ge-avanceerd) het beste zo in dat DeepSkyStacker 20 of meer
+      sterren detecteert, zodat de kans groot is dat er acht gemeenschappelijke
+      sterren in alle light platen worden gevonden.</span></p><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
 <hr color="#0000ff" size="1">
-<p align="justify"><STRONG>Using plate-solving for image registration and stacking</STRONG>
+<p align="justify"><STRONG>Plate solving gebruiken voor het registreren en stapelen</STRONG>
                
  </span>&nbsp;</P>
 <p align="justify">
@@ -71,81 +66,69 @@ cellPadding=5 width="100%" border=1>
   <TBODY>
   <TR>
     <TD width="63%">
-      <P><FONT size=2>If you have sufficient disk space available (*),&nbsp;it 
-      is&nbsp;recommended that you use&nbsp;plate-solving for Registering and 
-      Stacking&nbsp; your images.&nbsp;&nbsp;&nbsp;This wasn't offered in 
-      earlier releases of DeepSkyStacker, because the plate-solvers that were 
-      available then were pretty slow.&nbsp;&nbsp;&nbsp;This has changed with 
-      the availability of the incredibly fast "skyshot-solver" which typically 
-      solves images in milli-seconds.&nbsp;&nbsp; It&nbsp;is much faster than 
-      using the older registration code, and the offset and rotation 
-      calculations are very many times faster.</FONT></P>
-      <P><FONT size=2>To use&nbsp;plate-solving, simply&nbsp;tick the "Plate 
-      solve images ..." check box to plate solve the images.&nbsp;&nbsp; When 
-      you do this&nbsp;for the first time, the necessary index files will be 
-      downloaded and installed.&nbsp;&nbsp; If the download and install fails 
-      part way through, it will resume&nbsp;the next time that you attempt to 
-      use plate-solving.</FONT></P>
-      <P><FONT size=2>When you enable plate-solving, the "Use WCS data" option 
-      is also enabled.&nbsp;&nbsp; Any image type that DeepSkyStacker supports 
-      can be plate-solved.&nbsp;&nbsp; The plate-solving code writes the WCS 
-      information&nbsp;&nbsp;for light frames into&nbsp;the "info.txt" files in 
-      this format:</FONT></P>
-      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 
-      58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = 
-      -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 
-      0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
-      <P><FONT size=2>as well as the 
-      information about all the stars found by the plate-solve.&nbsp;&nbsp; When using these WCS coordinates with 
-      other astronomy software, please do not assume they follow the FITS 
-      standard 1-based coordinate system. DSS uses 0-based coordinates.</FONT></P>
-      <P><FONT size=2>This information isn't written by the original 
-      registration code, so if you have already registered images the "old" way, 
-      you need to tell DeepSkyStacker to "Register already registered 
-      images"&nbsp;on the Actions tab - this forces the images to be registered 
-      using the plate-solving code.</FONT></P>
-      <P><FONT size=2>FITS images that contain WCS data are always plate-solved 
-      again using the WCS data and other information from the FITS headers to 
-      provide a "hint" to the plate-solving code.&nbsp; This is done because 
-      some applications can write stale WCS data to the FITS headers from the 
-      last plate solve that they did rather than plate-solving every 
-      frame.&nbsp;&nbsp; This isn't a performance&nbsp;issue because the 
-      "skyshot-solver"&nbsp;plate-solving code is so fast.</FONT></P>
-      <P><FONT size=2>If you write the final stacking output to a FITS file 
-      (rather than a TIFF file), then it is plate solved and full WCS data is 
-      placed in the FITS file&nbsp;headers.</FONT></P>
+      <P><FONT size=2>Als u genoeg schijfruimte hebt (*), raden we aan om plate solving te gebruiken
+      voor het registreren en stapelen van uw afbeeldingen. Eerdere versies van
+      DeepSkyStacker boden dit niet, omdat de plate solvers van toen vrij traag
+      waren. Dat is veranderd met de komst van de ongelooflijk snelle
+      "skyshot-solver", die afbeeldingen meestal in enkele milliseconden
+      oplost. Dit is veel sneller dan de oudere registratiecode, en de
+      verschuiving en rotatie worden vele malen sneller berekend.</FONT></P>
+      <P><FONT size=2>Om plate solving te gebruiken, vinkt u het selectievakje "Light platen
+      registreren door middel van plate solving" aan. De eerste keer worden de
+      benodigde indexbestanden gedownload en geïnstalleerd. Als het downloaden
+      en installeren halverwege mislukt, gaat het verder als u de volgende keer
+      plate solving wilt gebruiken.</FONT></P>
+      <P><FONT size=2>Als u plate solving inschakelt, wordt ook de optie "Gebruik WCS-gegevens"
+      ingeschakeld. Plate solving werkt met elk type afbeelding dat
+      DeepSkyStacker ondersteunt. De WCS-gegevens van de light platen worden in
+      deze vorm in de bestanden "info.txt" geschreven:</FONT></P>
+      <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>
+      <P><FONT size=2>samen met de gegevens van alle sterren die bij het plate solven zijn gevonden.
+      Als u deze WCS-coördinaten met andere astronomiesoftware gebruikt, ga er
+      dan niet van uit dat ze het coördinatenstelsel van de FITS-standaard
+      volgen, dat bij 1 begint. DSS gebruikt coördinaten die bij 0 beginnen.</FONT></P>
+      <P><FONT size=2>De oorspronkelijke registratiecode schrijft deze gegevens niet. Als u
+      afbeeldingen al op de "oude" manier hebt geregistreerd, moet u op het
+      tabblad Acties "Registreer al geregistreerde platen" aanvinken. De
+      afbeeldingen worden dan opnieuw geregistreerd met plate solving.</FONT></P>
+      <P><FONT size=2>FITS-afbeeldingen die WCS-gegevens bevatten, worden altijd opnieuw met plate
+      solving opgelost, waarbij de WCS-gegevens en andere gegevens uit de
+      FITS-headers als "hint" dienen. Dit is nodig omdat sommige programma's
+      verouderde WCS-gegevens van hun laatste plate solve in de FITS-headers
+      schrijven, in plaats van elke plaat op te lossen. Dit kost nauwelijks
+      tijd, omdat de code van "skyshot-solver" zo snel is.</FONT></P>
+      <P><FONT size=2>Als u de uiteindelijke stapel naar een FITS-bestand schrijft (in plaats van een
+      TIFF-bestand), wordt er plate solving op toegepast en worden de volledige
+      WCS-gegevens in de headers van het FITS-bestand gezet.</FONT></P>
       <P><FONT size=2><font face="Arial" >&nbsp;</P></FONT></FONT>
 <P class=MsoNormal><FONT size=2>  
                    
-               (*) The index 
-      files occupy approximately 4.9GiB, though up to&nbsp;about 9GiB is needed during the download and 
-      installation.<font face="Arial" ></P></FONT></FONT></TD>
+               (*) De indexbestanden nemen ongeveer 4,9 GiB in beslag, maar tijdens het
+      downloaden en installeren is tot ongeveer 9 GiB nodig.<font face="Arial" ></P></FONT></FONT></TD>
     <TD>&nbsp;<IMG style="HEIGHT: 
-  508px; WIDTH: 519px" alt="" src="../images/english/Register_PlateSolve.png" width=520 height=447 ></TD></TR></TBODY></TABLE></p>
+  543px; WIDTH: 519px" alt="" src="../images/dutch/Register_PlateSolve.png" width=519 height=543 ></TD></TR></TBODY></TABLE></p>
 <P></P>
 <p align="justify"></SPAN>
 <hr color="#0000ff" size="1">
 <P></P>
-<p align="justify"><font face="Arial"><b><font size="2">Application of darks, flats and offsets 
-before registering</font><br>
-</b><font size="2">If dark, flat and/or offset frames are checked they are 
-automatically applied before the registering process.<br>
-With light frames containing a lot of hot pixels it is highly recommended to 
-check dark frames in order to avoid false stars detections which may highly 
-perturb the alignment.</font></font></p>
+<p align="justify"><font face="Arial"><b><font size="2">Darks, flats en offsets toepassen vóór het registreren</font><br>
+</b><font size="2">Als er dark, flat en/of offset platen zijn aangevinkt, worden ze automatisch
+      toegepast vóór het registreren.<br>
+Als light platen veel hete pixels bevatten, wordt sterk aangeraden dark platen
+      aan te vinken. Zo voorkomt u dat valse sterren worden gedetecteerd, die
+      de uitlijning ernstig kunnen verstoren.</font></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><b>
-<font size="2"><a name="hotpixels"></a>Automatic detection of hot pixels</font><br>
-</b><font size="2">Optionally DeepSkyStacker tries to detect hot pixels during 
-the registering process to avoid identifying false stars.<br>
-  You should note that this option only works for&nbsp;monochrome images and RAW 
-images in the <A href="#superpixel">Super-pixels</A>, <A href="#bayerdrizzle">
-Bayer.Drizzle</A>, bilinear and AHD interpolation modes.</font></font></p>
+<font size="2"><a name="hotpixels"></a>Automatische detectie van hete pixels</font><br>
+</b><font size="2">Als u dat wilt, probeert DeepSkyStacker bij het registreren hete pixels te
+      detecteren, zodat er geen valse sterren worden gevonden.<br>
+  Let op: deze optie werkt alleen bij monochrome afbeeldingen en bij
+      RAW-afbeeldingen in de interpolatiemodi <A href="#superpixel">Super-pixels</A>, <A href="#bayerdrizzle">Bayer
+      Drizzle</A>, Bi-lineair en AHD.</font></font></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><font face="Arial" size="2"><a name="detectionthreshold"></a>Adjusting the 
-star detection threshold</font></b><font size="2" face="Arial"><b><br>
-</b>The star detection threshold is 10% by default (10% of 
-the maximum luminance).
+<p align="justify"><b><font face="Arial" size="2"><a name="detectionthreshold"></a>De drempel voor de sterdetectie aanpassen</font></b><font size="2" face="Arial"><b><br>
+</b>De drempel voor de sterdetectie is standaard 10% (10% van de maximale
+      luminantie).
                
               
            </font></p><font size="2" face="Arial">
@@ -154,460 +137,439 @@ the maximum luminance).
 cellPadding=5 width="100%" border=1>
   <TBODY>
   <TR>
-    <TD width="63%"><FONT size=2>You 
-      can modify this threshold in the Advanced tab of the "Register checked pictures/Register 
-      Settings" dialog, or by selecting Settings.../Register Settings (if Automatic threshold 
-      is not selected).</FONT><font size="2" face="Arial">
-<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><EM><STRONG>Reducing</STRONG></EM> the Star Detection 
-      Threshold will result in DeepSkyStacker finding 
-      <EM><STRONG>more</STRONG></EM> (fainter) 
-stars, on the other hand if you&nbsp;<EM><STRONG>increase</STRONG></EM>&nbsp;the 
-threshold, then only brighter stars will be detected&nbsp;and so this&nbsp;will 
-<EM><STRONG>reduce</STRONG></EM>       the 
-      number found.<BR><BR>  Setting the threshold so low that many 
-      hundreds of star are found will be counter-productive as there will be much 
-      more data to process for star registration and if&nbsp;too many stars are 
-      detected there is a greater chance of mis-registration.&nbsp;&nbsp; You should 
-      probably&nbsp;aim for over 20-25
-      stars and no more than a couple of hundred 
-or so.</span></p>
-<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">If you 
-      have set the detection threshold low and DeepSkyStacker is still not 
-      finding enough stars because the image is underexposed, you can increase 
-      the image
-      brightness by using the "Brightness" adjustment in the Raw/FITS 
-DDP Settings.</span></p>
-<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">If your images 
-are noisy (as a 
-      result (e.g.) of Light Pollution) you may need
-      to&nbsp;enable the "Reduce the noise by using a Median 
-Filter" option.</span></p>
+    <TD width="63%"><FONT size=2>U kunt deze drempel veranderen op het tabblad Ge-avanceerd van het venster
+      "Registreer gevinkte afbeeldingen.../Registratie Instellingen", of via
+      Instellingen.../Registratie Instellingen... (als de automatische drempel
+      niet is gekozen).</FONT><font size="2" face="Arial">
+<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><EM><STRONG>Een lagere drempel</STRONG></EM> voor de sterdetectie zorgt ervoor dat DeepSkyStacker
+      <EM><STRONG>meer</STRONG></EM> (zwakkere) sterren vindt. Een <EM><STRONG>hogere</STRONG></EM> drempel zorgt
+      ervoor dat alleen helderdere sterren worden gedetecteerd en er dus
+      <EM><STRONG>minder</STRONG></EM> worden gevonden.<BR><BR>  Een zo lage drempel dat er vele honderden sterren worden gevonden, werkt
+      averechts: er moeten dan bij het registreren veel meer gegevens worden
+      verwerkt, en bij te veel sterren is de kans op een verkeerde registratie
+      groter. Streef naar meer dan 20 tot 25 sterren en niet meer dan ongeveer
+      tweehonderd.</span></p>
+<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Als de detectiedrempel laag staat en DeepSkyStacker nog steeds niet genoeg
+      sterren vindt omdat de afbeelding onderbelicht is, kunt u de afbeelding
+      lichter maken met de aanpassing "Helderheid" in de RAW/FITS
+      DDP-instellingen.</span></p>
+<p align="justify"><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Als uw afbeeldingen veel ruis bevatten (bijvoorbeeld door lichtvervuiling),
+      moet u misschien de optie "Reduceer de ruis door een mediaanfilter
+      te gebruiken" inschakelen.</span></p>
 <p align="justify">
-     To help you finding the best threshold for your light 
-frames you can compute the number of stars that will be detected. To do 
-this, DeepSkyStacker&nbsp;uses the first checked light frame and&nbsp;temporarily activates hot pixel detection.</font></p>
-<p align="justify"><font size="2" face="Arial"> You should note that this number is only a&nbsp;guide 
-and that the real number of detected stars may vary if you have checked dark, 
-offset and flat frames.</font></p>
-<p align="justify"><FONT size=2>If you select "Use automatic threshold", 
-&nbsp;DeepSkyStacker will try to determine a good detection threshold using an 
-optimisation algorithm.<BR>           
+     Om de beste drempel voor uw light platen te vinden, kunt u laten berekenen
+      hoeveel sterren er worden gedetecteerd. DeepSkyStacker gebruikt hiervoor
+      de eerste aangevinkte light plaat en schakelt tijdelijk de detectie van
+      hete pixels in.</font></p>
+<p align="justify"><font size="2" face="Arial"> Dit aantal is slechts een richtlijn. Het werkelijke aantal gedetecteerde
+      sterren kan anders zijn als u dark, offset en flat platen hebt
+      aangevinkt.</font></p>
+<p align="justify"><FONT size=2>Als u "Automatische drempel gebruiken" kiest, probeert DeepSkyStacker met een
+      optimalisatie-algoritme een goede detectiedrempel te bepalen.<BR>           
              
-This means there is no longer any need for a manual 
-      adjustment of the "Star Detection Threshold".</FONT>           
+U hoeft de drempel voor de sterdetectie dan niet meer zelf aan te passen.</FONT>           
              
               
   </p>
-<P class=MsoNormal><FONT size=2>This is especially useful for images where the minimum 
-threshold of 1% is still not low enough to find a reasonable number of stars 
-(the automatic threshold can go as low as 0.05%). <BR>The threshold will be set 
-      such that the detected number of stars is at least 50 (if possible, 
-      otherwise a lower number is accepted).</FONT>     
+<P class=MsoNormal><FONT size=2>Dit is vooral nuttig bij afbeeldingen waarvoor de laagste drempel van 1% nog
+      niet laag genoeg is om een redelijk aantal sterren te vinden (de
+      automatische drempel kan tot 0,05% dalen). <BR>De drempel wordt zo gekozen dat er minstens 50 sterren worden gedetecteerd (als
+      dat mogelijk is; anders wordt een lager aantal geaccepteerd).</FONT>     
                
    </P>
-<P class=MsoNormal><FONT size=2>The calculated 
-      threshold of the first image will be used as starting point for finding 
-      the optimum threshold for the following images. If a reference frame has 
-      already been chosen, then this image will be used as the first one to 
-      register.<font face="Arial" ></P></font></FONT></TD>
+<P class=MsoNormal><FONT size=2>De drempel die voor de eerste afbeelding is berekend, is het beginpunt bij het
+      zoeken naar de beste drempel voor de volgende afbeeldingen. Als er al een
+      referentieplaat is gekozen, wordt die als eerste geregistreerd.<font face="Arial" ></P></font></FONT></TD>
     <TD>&nbsp;<IMG style="HEIGHT: 
-  516px; WIDTH: 519px" alt="" src="../images/english/Register_Settings.jpg" width=520 height=447 ></TD></TR></TBODY></TABLE></p></FONT>
+  543px; WIDTH: 519px" alt="" src="../images/dutch/Register_Settings.png" width=519 height=543 ></TD></TR></TBODY></TABLE></p></FONT>
   <span lang="EN-US">
 <p align="justify">
   <hr size="1" noshade color="blue">
 
 <P></P></span>
 <p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Registering results<br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The 
-registering results (number of detected stars, position, luminance of each star) 
-are saved in a text file which name is the name of the picture file with an .Info.txt 
-extension.<br>
-Thus it is not necessary to register the picture again for a future stacking 
-process.</span></p>
+Resultaten van het registreren<br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">De resultaten van het registreren (aantal gedetecteerde sterren, positie en
+      luminantie van elke ster) worden bewaard in een tekstbestand met de naam
+      van het afbeeldingsbestand en de extensie .Info.txt.<br>
+Daardoor hoeft u de afbeelding niet opnieuw te registreren als u later weer
+      gaat stapelen.</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="1" noshade color="blue"></span>
 </div>
 <p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Registering results and parameters<br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The 
-registering results are highly dependant of the selected parameters (especially 
- 
-the <A href="userguide.htm#rawddp">raw development parameters</A>).<br>
-If these parameters are modified it is necessary to register the pictures again.
+Resultaten en parameters van het registreren<br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">De resultaten van het registreren hangen sterk af van de gekozen parameters
+      (vooral van de <A href="userguide.htm#rawddp">parameters voor de RAW-ontwikkeling</A>).<br>
+Als deze parameters worden veranderd, moeten de afbeeldingen opnieuw worden
+      geregistreerd.
 </span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="1" noshade color="blue"></span>
 </div>
-<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Stacking 
-after registering<br>
+<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Stapelen na het registreren<br>
 </span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-DeepSkyStacker can chain registering and stacking processes. You just have to 
-give the percentage of the pictures that you wish to keep at the end of the 
-registering process to start the stacking process. Only the best pictures will 
-be used in the stacking process.<br>
-Thus it is possible to launch the full process then to go to bed knowing that 
-after a good night sleep it will be possible to view the first results.</span></p>
+DeepSkyStacker kan het registreren en stapelen na elkaar uitvoeren. U hoeft
+      alleen op te geven welk percentage van de afbeeldingen u na het
+      registreren voor het stapelen wilt behouden. Alleen de beste afbeeldingen
+      worden dan gestapeld.<br>
+Zo kunt u het hele proces starten en naar bed gaan, in de wetenschap dat u na
+      een goede nachtrust de eerste resultaten kunt bekijken.</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 </div>
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
-<a name="Alignment"></a>Alignment</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
-</span><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Offsets 
-and angle computing</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+<a name="Alignment"></a>Uitlijning</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+</span><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Verschuivingen en hoeken berekenen</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
 </span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-During the alignment process the best picture (the picture with the best score) 
-will be used as the reference frame unless you choose another reference frame 
-using the <A href="userguide.htm#contextmenu">context menu</A>.<br>
-All the offsets and rotation angles are computed relative to this reference 
-frame.<br>
+Bij het uitlijnen wordt de beste afbeelding (die met de hoogste kwaliteit) als
+      referentieplaat gebruikt, tenzij u met het <A href="userguide.htm#contextmenu">contextmenu</A> een andere
+      referentieplaat kiest.<br>
+Alle verschuivingen en rotatiehoeken worden ten opzichte van deze
+      referentieplaat berekend.<br>
 <br>
-The offsets are rotation angles are computed by identifying patterns of stars in 
-the frames.<br>
-To put it simply the algorithm is looking for the largest triangles of which the 
-side distances (and so the angles between the sides) are the closest.<br>
-When a sufficient number of such triangles is detected between the reference 
-frame and the frame to be aligned the offsets and rotation are computed and 
-validated using the least square method.<br>
-Depending of the number of stars a bisquared of bilinear transformation is used.<br>
+De verschuivingen en rotatiehoeken worden berekend door sterpatronen in de
+      platen te herkennen.<br>
+Eenvoudig gezegd zoekt het algoritme de grootste driehoeken waarvan de lengten
+      van de zijden (en dus de hoeken tussen de zijden) het beste overeenkomen.<br>
+Als er tussen de referentieplaat en de uit te lijnen plaat genoeg van zulke
+      driehoeken zijn gevonden, worden de verschuiving en rotatie berekend en
+      met de kleinste-kwadratenmethode gecontroleerd.<br>
+Afhankelijk van het aantal sterren wordt een bi-oppervlak- of een bi-lineaire
+      transformatie gebruikt.<br>
 <br>
-For more information about the algorithms which inspired the one used by 
-DeepSkyStacker you can consult the following 
-sites:</span><font size="2" face="Arial"><br>
+Meer informatie over de algoritmen waarop het algoritme van DeepSkyStacker is
+      gebaseerd, vindt u op de volgende sites:</span><font size="2" face="Arial"><br>
 <a target="_blank" href="http://adsabs.harvard.edu/cgi-bin/nph-bib_query?bibcode=1995PASP..107.1119V&amp;db_key=AST&amp;high=39463d35aa24090">
 FOCAS Automatic Catalog Matching Algorithms</a><br>
-<a target="_blank" href="http://lear.inrialpes.fr/pubs/2004/MR04/">Pattern 
-Matching with Differential Voting and Median Transformation Derivation</a></font></p>
+<a target="_blank" href="http://lear.inrialpes.fr/pubs/2004/MR04/">Pattern Matching with Differential Voting and Median Transformation Derivation</a></font></p>
 <p align="justify"><font face="Arial" size="2"><b><a name="stackinfofile"></a>
-Automatic use of previously computed offsets and angles<br>
-</b>DeepSkyStacker is saving all the transformations between a reference light 
-frame and all the other light frames so that it is not necessary to compute them 
-again if the registering info have not changed.<br>
-The info is saved in a file named after the reference frame (and in the same 
-folder) with an <i>.stackinfo.txt</i> extension.</font></p>
+Automatisch gebruik van eerder berekende verschuivingen en hoeken<br>
+</b>DeepSkyStacker bewaart alle transformaties tussen een referentieplaat en de
+      andere light platen, zodat ze niet opnieuw hoeven te worden berekend als
+      de registratiegegevens niet zijn veranderd.<br>
+De gegevens worden bewaard in een bestand met de naam van de referentieplaat
+      (in dezelfde map) en de extensie <i>.stackinfo.txt</i>.</font></p>
 <hr color="#0000ff">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="FileGroups"></a>File Groups<br>
-</font></b><font size="2" face="Arial"><a name="filegroup"></a>File Groups may 
-be used to simplify multiple nights on the same object file management by logically grouping files for 
-each imaging session.<br>
-<b>If you use only the <i>Main Group</i> DeepSkyStacker is working exactly like 
-before the introduction of File Groups.</b><br>
+<a name="FileGroups"></a>Bestandsgroepen<br>
+</font></b><font size="2" face="Arial"><a name="filegroup"></a>Bestandsgroepen maken het eenvoudiger om opnamen van hetzelfde object uit
+      meerdere nachten te beheren, doordat de bestanden van elke opnamesessie
+      logisch bij elkaar worden gezet.<br>
+<b>Als u alleen de <i>hoofdgroep</i> gebruikt, werkt DeepSkyStacker precies zoals
+      vóór de invoering van bestandsgroepen.</b><br>
 <br>
-There are two kinds of File Groups: the Main Group and all the others groups.</font></p>
+Er zijn twee soorten bestandsgroepen: de hoofdgroep en alle andere groepen.</font></p>
 <ul>
   <li>
-  <p align="justify"><font size="2" face="Arial">Light Frames from the <i>Main Group</i> may 
-  only be associated with Dark, Flat and Offset/Bias Frames from the <i>Main 
-  Group</i>. <br>
-  This is the behavior of DeepSkyStacker before the introduction of the File 
-  Groups.</font></p>
+  <p align="justify"><font size="2" face="Arial">Light platen uit de <i>hoofdgroep</i> kunnen alleen worden gekoppeld aan dark,
+      flat en offset/bias platen uit de <i>hoofdgroep</i>. <br>
+  Zo werkte DeepSkyStacker vóór de invoering van bestandsgroepen.</font></p>
   <li>
-  <p align="justify"><font size="2" face="Arial">Dark, Flat and Offset/Bias Frames from the 
-  Main Group may be associated to Light Frames of any group.</font></p>
+  <p align="justify"><font size="2" face="Arial">Dark, flat en offset/bias platen uit de hoofdgroep kunnen aan light platen uit
+      elke groep worden gekoppeld.</font></p>
   <li>
-  <p align="justify"><font size="2" face="Arial">Dark, Flat and Offset/Bias Frames from others 
-  groups may be associated only with Light Frames of the same group.</font></p></li>
+  <p align="justify"><font size="2" face="Arial">Dark, flat en offset/bias platen uit andere groepen kunnen alleen aan light
+      platen uit dezelfde groep worden gekoppeld.</font></p></li>
 </ul>
-<p align="justify"><font size="2" face="Arial">You can create as many File Groups as you want 
-knowing that a file may belong to only one File Group.<br>
-When you start DeepSkyStacker only the Main Group is available. As soon as you 
-add a file to the last available group a new empty group tab is created.<br>
+<p align="justify"><font size="2" face="Arial">U kunt zoveel bestandsgroepen maken als u wilt, maar een bestand kan maar in
+      één bestandsgroep zitten.<br>
+Als u DeepSkyStacker start, is alleen de hoofdgroep beschikbaar. Zodra u een
+      bestand aan de laatste beschikbare groep toevoegt, wordt er een tabblad
+      voor een nieuwe lege groep gemaakt.<br>
 <br>
-<b>Example:<br>
-</b>You shot the same subject two nights in a row. <br>
-For each night you have a set of Light, Dark and Flat Frames but the temperature 
-was not the same each night and the Dark Frames are not compatible and the 
-orientation was slightly different so your Flat Frames are also different 
-between the two nights.<br>
+<b>Voorbeeld:<br>
+</b>U hebt twee nachten achter elkaar hetzelfde object gefotografeerd. <br>
+Voor elke nacht hebt u een set light, dark en flat platen. De temperatuur was
+      echter niet beide nachten gelijk, zodat de dark platen niet uitwisselbaar
+      zijn, en de stand van de camera was iets anders, zodat ook de flat platen
+      van de twee nachten verschillen.<br>
 <br>
-To associate each Light Frame with the good Dark and Flat Frames you just need 
-to put all the Light+Dark+Flat Frames from the first night in one File Group and 
-all the Light+Dark+Flat Frames of the second night in another File Group.<br>
-Since Offset/Bias Frames are common to all the nights they must be put in the <i>
-Main Group</i>.<br>
+Om elke light plaat aan de juiste dark en flat platen te koppelen, zet u alle
+      light, dark en flat platen van de eerste nacht in één bestandsgroep en
+      die van de tweede nacht in een andere bestandsgroep.<br>
+Offset/bias platen gelden voor alle nachten en moeten dus in de
+      <i>hoofdgroep</i> worden gezet.<br>
 <br>
-DeepSkyStacker will automatically associate the Light Frames of the first night 
-with the Dark and Flat Frames of the first night and the Light Frames of the 
-second night with the Dark and Flat Frames of the second night. <br>
-The Offset/Bias Frames from the Main Group will be associated with the Light 
-Frames of the first <b>and</b> second night.</font></p>
+DeepSkyStacker koppelt de light platen van de eerste nacht automatisch aan de
+      dark en flat platen van de eerste nacht, en de light platen van de tweede
+      nacht aan de dark en flat platen van de tweede nacht. <br>
+De offset/bias platen uit de hoofdgroep worden gekoppeld aan de light platen
+      van de eerste <b>én</b> de tweede nacht.</font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 </div>
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
-<a name="Stacking"></a>Stacking</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
-<font size="2"><a name="backgroundcalibration"></a>Background </font>
-</span></b><font face="Arial"><b><font size="2">Calibration</font><br>
-</b><font size="2">The Background Calibration consists in normalizing the 
-background value of each picture before stacking it.<br>
-The background value is defined as the median value of all the pixels of the 
-picture.</font></font></p>
-<p align="justify"><font face="Arial" size="2">Two options are available.</font></p>
+<a name="Stacking"></a>Stapelen</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+<font size="2"><a name="backgroundcalibration"></a>Calibratie van de </font>
+</span></b><font face="Arial"><b><font size="2">achtergrond</font><br>
+</b><font size="2">Bij de achtergrondcalibratie wordt de achtergrondwaarde van elke afbeelding
+      vóór het stapelen genormaliseerd.<br>
+De achtergrondwaarde is de mediaan van alle pixelwaarden in de afbeelding.</font></font></p>
+<p align="justify"><font face="Arial" size="2">Er zijn twee opties.</font></p>
 <ul>
   <li>
-<p align="justify"><font face="Arial" size="2">With the <b>Per Channel 
-Background Calibration</b> option the background for each channel is adjusted 
-separately to match the background of the reference frame.</font></p>
+<p align="justify"><font face="Arial" size="2">Met de optie <b>Achtergrond Calibratie per Kanaal</b> wordt de achtergrond van
+      elk kanaal afzonderlijk aangepast aan de achtergrond van de
+      referentieplaat.</font></p>
   <li>
-<p align="justify"><font face="Arial" size="2">With the <b>RGB Channels 
-Calibration</b> the three <font color="#ff0000">red</font>,
-<font color="#008000">green</font> and <font color="#0000ff">blue</font> 
-channels of each light frame are normalized to the same background value which is 
-the minimum of the three medians values (one for each channel) computed from the 
-reference frame. On top on creating compatible images (stacking wise) this 
-option is also creating a neutral gray background. A side effect is that the 
-overall saturation of the stacked image is quite low (grayscale look).</font></p>
+<p align="justify"><font face="Arial" size="2">Met de optie <b>Achtergrond Calibratie RGB Kanalen</b> worden de drie kanalen
+      <font color="#ff0000">rood</font>, <font color="#008000">groen</font> en <font color="#0000ff">blauw</font> van elke light plaat
+      genormaliseerd naar dezelfde achtergrondwaarde: de laagste van de drie
+      medianen (één per kanaal) van de referentieplaat. De afbeeldingen worden
+      zo geschikt om te stapelen, en bovendien ontstaat er een neutraal grijze
+      achtergrond. Een neveneffect is dat de verzadiging van de gestapelde
+      afbeelding vrij laag is (de afbeelding lijkt grijs).</font></p>
   </li>
 </ul>
-<p align="justify"><font face="Arial" size="2">It is important to check one of 
-these options when using Kappa-Sigma Clipping or 
-Kappa-Sigma Clipping Median methods to ensure that the pictures being stacked 
-have all the same background value.</font></p>
+<p align="justify"><font face="Arial" size="2">Het is belangrijk om een van deze opties te kiezen als u de methode Kappa-Sigma
+      afbreken of Mediaan Kappa-Sigma afbreken gebruikt, zodat alle
+      afbeeldingen die worden gestapeld dezelfde achtergrondwaarde hebben.</font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><font size="2">
-<b><a name="flatcalibration"></a>Automatic calibration of flat frames</b></font><b><br>
-</b><font size="2">The goal of the automatic calibration of flat frames is to 
-equalize the luminosity differences between the flat frames before combining 
-them into a master flat.<br>
+<b><a name="flatcalibration"></a>Automatische calibratie van flat platen</b></font><b><br>
+</b><font size="2">De automatische calibratie van flat platen heft de verschillen in helderheid
+      tussen de flat platen op voordat ze tot een master flat worden
+      gecombineerd.<br>
 <br>
-The first flat frame is used as a reference. The other flat frames are 
-normalized to match the average luminosity and dynamic range of the first flat 
-frame.</font></font></p>
+De eerste flat plaat dient als referentie. De andere flat platen worden
+      genormaliseerd naar de gemiddelde helderheid en het dynamisch bereik van
+      de eerste.</font></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><font size="2">
-<b><a name="hotpixelsremoval"></a>Automatic Detection and Removal of hot pixels</b></font><b><br>
-</b><font size="2">The goal of the automatic detection and removal of hot pixels 
-is to replace hot pixels with a value computed from neighbor pixels.<br>
+<b><a name="hotpixelsremoval"></a>Automatische detectie en verwijdering van hete pixels</b></font><b><br>
+</b><font size="2">Hierbij worden hete pixels vervangen door een waarde die uit de naburige pixels
+      wordt berekend.<br>
 <br>
-First the very hot pixels are identified by an analysis of the dark frames (or 
-the master dark frame if available). Every pixel which value is greater than 
-[median] + 16 x [standard deviation] (sigma) is marked as a hot pixel.<br>
+Eerst worden de zeer hete pixels gezocht in de dark platen (of in de master
+      dark, als die er is). Elke pixel met een waarde groter dan [mediaan] + 16
+      x [standaardafwijking] (sigma) wordt als hete pixel gemarkeerd.<br>
 <br>
-For all those pixels the value in the calibrated image (after offset/bias 
-subtraction, dark subtraction and flat division) is interpolated from the 
-neighbor pixels.</font></font></p>
+Voor al deze pixels wordt de waarde in de gecalibreerde afbeelding (na aftrek
+      van offset/bias en dark en deling door de flat) uit de naburige pixels
+      geïnterpoleerd.</font></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><font size="2">
-<b><a name="badlinesdetection"></a>Automatic Detection and Removal of </b></font><b>
-<font size="2">bad columns</font><br>
-</b><font size="2">On some monochrome CCD chip some columns are either dead or 
-completely saturated because of blooming created by hot pixels.<br>
+<b><a name="badlinesdetection"></a>Automatische detectie en verwijdering van </b></font><b>
+<font size="2">slechte kolommen</font><br>
+</b><font size="2">Bij sommige monochrome CCD-chips zijn bepaalde kolommen dood of volledig
+      verzadigd door blooming van hete pixels.<br>
 <br>
-The detection and removal of bad columns may be used in these cases.<br>
-It automatically detects 1 pixel wide vertical lines that are either saturated 
-or completely dead and deal with these lines as if they were hot pixels by 
-interpolation their values from neighboring pixels.</font></font></p>
+In zulke gevallen kunt u de detectie en verwijdering van slechte kolommen
+      gebruiken.<br>
+Verticale lijnen van 1 pixel breed die verzadigd of helemaal dood zijn, worden
+      automatisch gedetecteerd en als hete pixels behandeld: hun waarden worden
+      uit de naburige pixels geïnterpoleerd.</font></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font face="Arial"><font size="2">
-<b><a name="darkentropy"></a>Entropy-based Dark Frame Subtraction</b></font><b><br>
-</b><font size="2">Dark subtraction can be optionally optimized so that the 
-entropy of the resulting picture (light frame minus dark frame) is minimized by 
-applying a coefficient between 0 and 1 to the dark frame.<br>
-The main goal of this optimization is the possibility to use dark frames not 
-taken in optimal conditions (especially concerning temperature).<br>
+<b><a name="darkentropy"></a>Aftrek van dark platen op basis van entropie</b></font><b><br>
+</b><font size="2">De aftrek van de dark kan desgewenst zo worden geoptimaliseerd dat de entropie
+      van de uiteindelijke afbeelding (light plaat min dark plaat) zo klein
+      mogelijk is, door de dark plaat met een coëfficiënt tussen 0 en 1 te
+      vermenigvuldigen.<br>
+Het belangrijkste doel van deze optimalisatie is dat u dark platen kunt
+      gebruiken die niet onder de beste omstandigheden zijn gemaakt (vooral wat
+      de temperatuur betreft).<br>
 </font></font><font size="2" face="Arial"><br>
-For more information about this method you can consult the following document:<br>
+Meer informatie over deze methode vindt u in het volgende document:<br>
 <A href="https://www.cs.ubc.ca/labs/imager/tr/2001/goesele2001a/goesele.2001a.pdf" target=_blank>
 Entropy-Based Dark Frame Subtraction</A></font></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
-<span lang="EN-US" style="FONT-FAMILY: Arial">Stacking 
-process<br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The 
-stacking process of DeepSkyStacker is very classical.<br>
-<b>Step 1<br>
-</b>Creation of the master offset from all the offset frames (with the selected 
-method).<br>
-If more than one offset frame is checked, a master offset is created as 
-MasterOffset_ISOxxx.tif (TIFF 8, 16 or 32 bit) in the folder of the first offset frame.<br>
-This file may be used as the only offset frame the next time.<br>
+<span lang="EN-US" style="FONT-FAMILY: Arial">Stapelproces<br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Het stapelproces van DeepSkyStacker is heel klassiek.<br>
+<b>Stap 1<br>
+</b>De master offset wordt gemaakt van alle offset platen (met de gekozen methode).<br>
+Als er meer dan één offset plaat is aangevinkt, wordt in de map van de eerste
+      offset plaat een master offset gemaakt met de naam
+      MasterOffset_ISOxxx.tif (TIFF met 8, 16 of 32 bits).<br>
+De volgende keer kunt u dit bestand als enige offset plaat gebruiken.<br>
 <br>
-<b>Step 2<br>
-</b>Creation of the master dark from all the dark frames (with the selected 
-method). The master offset is 
-subtracted from each dark frame.<br>
-If more than one dark frame is checked, a master dark is created as 
-MasterDark_ISOxxx_yyys.tif (TIFF 8, 16 or 32 bit) in the folder of the first dark frame.<br>
-This file may be used as the only dark frame the next time.<br>
+<b>Stap 2<br>
+</b>De master dark wordt gemaakt van alle dark platen (met de gekozen methode). De
+      master offset wordt van elke dark plaat afgetrokken.<br>
+Als er meer dan één dark plaat is aangevinkt, wordt in de map van de eerste
+      dark plaat een master dark gemaakt met de naam MasterDark_ISOxxx_yyys.tif
+      (TIFF met 8, 16 of 32 bits).<br>
+De volgende keer kunt u dit bestand als enige dark plaat gebruiken.<br>
 <br>
-Creation of the master dark flat from all the dark flat frames (with the selected 
-method). The master offset is 
-subtracted from each dark flat frame.<br>
-If more than one dark flat frame is checked, a master dark flat is created as MasterDarkFlat_ISOxxx_yyys.tif (TIFF 8, 16 or 32 bit) in the folder of the first dark 
-flat frame.<br>
-This file may be used as the only dark flat frame the next time.<br>
+De master dark flat wordt gemaakt van alle dark flat platen (met de gekozen
+      methode). De master offset wordt van elke dark flat plaat afgetrokken.<br>
+Als er meer dan één dark flat plaat is aangevinkt, wordt in de map van de
+      eerste dark flat plaat een master dark flat gemaakt met de naam
+      MasterDarkFlat_ISOxxx_yyys.tif (TIFF met 8, 16 of 32 bits).<br>
+De volgende keer kunt u dit bestand als enige dark flat plaat gebruiken.<br>
 <br>
-<b>Step 3<br>
-</b>Creation of the master flat from all the flat frames (with the selected 
-method). The master offset and dark flat are 
-subtracted from each flat frame. The master flat is automatically calibrated.<br>
-If more than one flat frame is checked, a master flat is created as 
-MasterFlat_ISOxxx.tif (TIFF 8, 16 or 32 bit) in the folder of the first flat frame.<br>
-This file may be used as the only flat frame the next time.<br>
+<b>Stap 3<br>
+</b>De master flat wordt gemaakt van alle flat platen (met de gekozen methode). De
+      master offset en de dark flat worden van elke flat plaat afgetrokken. De
+      master flat wordt automatisch gecalibreerd.<br>
+Als er meer dan één flat plaat is aangevinkt, wordt in de map van de eerste
+      flat plaat een master flat gemaakt met de naam MasterFlat_ISOxxx.tif
+      (TIFF met 8, 16 of 32 bits).<br>
+De volgende keer kunt u dit bestand als enige flat plaat gebruiken.<br>
 <br>
-<b>Step 4<br>
-</b>Computing of all offsets and rotations for all the light frames that will be 
-stacked.<br>
+<b>Stap 4<br>
+</b>De verschuivingen en rotaties van alle light platen die worden gestapeld,
+      worden berekend.<br>
 <br>
-<b>Step 5<br>
-</b>Creation of the final picture by adding all the light frames with the 
-selected method. <br>
-The master 
-offset and the master dark are automatically subtracted from each light frame and the result 
-is divided by the calibrated master flat, then if the option is enabled the hot 
-pixels detected in the dark frame are removed and the value is interpolated from 
-neighbors..<br>
+<b>Stap 5<br>
+</b>De uiteindelijke afbeelding wordt gemaakt door alle light platen met de gekozen
+      methode samen te voegen. <br>
+De master offset en de master dark worden automatisch van elke light plaat
+      afgetrokken en het resultaat wordt door de gecalibreerde master flat
+      gedeeld. Als de optie is ingeschakeld, worden daarna de hete pixels die
+      in de dark plaat zijn gedetecteerd verwijderd en wordt hun waarde uit de
+      naburige pixels geïnterpoleerd.<br>
 <br>
-<b>Step 6<br>
-</b>When the
-<A style="TEXT-DECORATION: underline; COLOR: blue; text-underline: single" href="#bayerdrizzle">Bayer drizzle</A> is enabled, the three RGB components are normalized to avoid 
-the information's holes.<br>
+<b>Stap 6<br>
+</b>Als <A style="TEXT-DECORATION: underline; COLOR: blue; text-underline: single" href="#bayerdrizzle">Bayer Drizzle</A> is ingeschakeld, worden de drie RGB-componenten
+      genormaliseerd om gaten in de informatie te voorkomen.<br>
 <br>
-<b>Step 7<br>
-</b>By default the resulting picture is automatically saved in an AutoSave.tif file 
-which is created in the folder of the first light frame.</span></p>
+<b>Stap 7<br>
+</b>Standaard wordt de uiteindelijke afbeelding automatisch bewaard in het bestand
+      AutoSave.tif in de map van de eerste light plaat.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-FAMILY: Arial"><a name="ChannelsAlignment"></a>
-RGB Channels Alignment<br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">When 
-this option is enabled DeepSkyStacker attempts to align the three channels to 
-reduce the color shift between the channels on the resulting image.<br>
-The main visible effect is that the stars are not anymore red on one side and 
-blue on the other side.<br>
+Uitlijning van de RGB-kanalen<br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Als deze optie is ingeschakeld, probeert DeepSkyStacker de drie kanalen uit te
+      lijnen om de kleurverschuiving tussen de kanalen in de uiteindelijke
+      afbeelding te verminderen.<br>
+Het belangrijkste zichtbare effect is dat de sterren niet meer aan de ene kant
+      rood en aan de andere kant blauw zijn.<br>
 <br>
-Each channel is registered (the stars are detected) and a transformation is 
-computed between the best channel and the two others.<br>
-The transformation is then applied to the two channels which is aligning them on 
-the best channel.</span></p>
+Elk kanaal wordt geregistreerd (de sterren worden gedetecteerd) en er wordt een
+      transformatie berekend tussen het beste kanaal en de twee andere.<br>
+De transformatie wordt daarna op de twee andere kanalen toegepast, zodat ze op
+      het beste kanaal worden uitgelijnd.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-FAMILY: Arial"><a name="reusemasters"></a>
-Automatic use of previously created master files<br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The 
-existing master files (dark, bias, flat and dark flat) created from a list of files are 
-automatically used whenever possible as long as:<br>
-- The list of the files used to create them has not changed.<br>
-- The settings used to create them are not modified. This includes the combining 
-method and parameters and the RAW or FITS DDP settings when RAW or FITS files 
-are used.<br>
+Automatisch gebruik van eerder gemaakte masterbestanden<br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Bestaande masterbestanden (dark, bias, flat en dark flat) die van een lijst
+      bestanden zijn gemaakt, worden waar mogelijk automatisch gebruikt,
+      zolang:<br>
+- de lijst van bestanden waarvan ze zijn gemaakt niet is veranderd.<br>
+- de instellingen waarmee ze zijn gemaakt niet zijn veranderd. Dat geldt ook
+      voor de combinatiemethode met haar parameters en, als er RAW- of
+      FITS-bestanden worden gebruikt, voor de RAW- of FITS DDP-instellingen.<br>
 <br>
-A text file containing the parameters and the list of the files used to create 
-the master image is saved in the folder of the master file.<br>
-The file is named after the master file name with a .Description.txt extension.<br>
+Een tekstbestand met de parameters en de lijst van bestanden waarvan de master
+      is gemaakt, wordt in de map van het masterbestand bewaard.<br>
+Dit bestand heeft de naam van het masterbestand met de extensie
+      .Description.txt.<br>
 <br>
-When the description is not matching the new settings the master files are 
-automatically created again.<br>
+Als de beschrijving niet met de nieuwe instellingen overeenkomt, worden de
+      masterbestanden automatisch opnieuw gemaakt.<br>
 <br>
-This feature is transparent for the user who only sees a faster processing 
-because it is not necessary to create the master files again.</span></p>
+De gebruiker merkt hier alleen van dat de verwerking sneller gaat, omdat de
+      masterbestanden niet opnieuw hoeven te worden gemaakt.</span></p>
 <hr color="#0000ff" size="1">
-<p align="justify"><b><font face="Arial"><a name="customrect"></a>Using a Custom 
-Rectangle</font></b><font face="Arial"><b><br>
-</b><font size="2">You can tell DeepSkyStacker to use a Custom Rectangle which 
-will define the position and the size of the resulting image.<br>
+<p align="justify"><b><font face="Arial"><a name="customrect"></a>Een rechthoek op maat gebruiken</font></b><font face="Arial"><b><br>
+</b><font size="2">U kunt DeepSkyStacker een rechthoek op maat laten gebruiken, die de positie en
+      de grootte van de uiteindelijke afbeelding bepaalt.<br>
 <br>
-First, you need to preview an image by clicking on it in the list. You can 
-select any image, but since you are defining the rectangle of what will be 
-visible in the final image you should select the reference light frame (the one 
-with the highest score or the one you decided to use as the reference light 
-frame by using the <A href="userguide.htm#contextmenu">context menu</A>).<br>
+Bekijk eerst een afbeelding door er in de lijst op te klikken. U kunt elke
+      afbeelding kiezen, maar omdat u bepaalt wat er in de uiteindelijke
+      afbeelding zichtbaar is, kunt u het beste de referentieplaat nemen (de
+      plaat met de hoogste kwaliteit, of de plaat die u met het
+      <A href="userguide.htm#contextmenu">contextmenu</A> als referentieplaat hebt gekozen).<br>
 <br>
-Then you just select on the image the rectangle that you wish to use as a Custom 
-Rectangle.<br>
-When you will start the stacking process, the rectangle you just created will be 
-selected by default as the stacking mode.<br>
+Selecteer daarna op de afbeelding de rechthoek die u wilt gebruiken.<br>
+Als u het stapelen start, is de rechthoek die u net hebt gemaakt standaard als
+      stapelmodus gekozen.<br>
 <br>
-This option may be really helpful when used along with the <A href="#Drizzle">
-Drizzle option</A> that double or triple the size of the resulting image and 
-thus is using much more memory and disk space during the stacking process.<br>
+Dit is vooral handig in combinatie met de <A href="#Drizzle">optie Drizzle</A>, die de
+      uiteindelijke afbeelding twee of drie keer zo groot maakt en dus bij het
+      stapelen veel meer geheugen en schijfruimte gebruikt.<br>
 <br>
-Indeed, when a Custom Rectangle is used, DeepSkyStacker is only using the memory 
-and disk space needed to create an image the size of the Custom Rectangle.</font></font></p>
+Met een rechthoek op maat gebruikt DeepSkyStacker namelijk alleen het geheugen
+      en de schijfruimte die nodig zijn voor een afbeelding ter grootte van die
+      rechthoek.</font></font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 </div>
-<p align="justify"><b><font face="Arial" color="#ff0000"><a name="stackingmethods"></a>Stacking Methods</font><font face="Arial" size="2"><br>
-<font color="#800000">Average</font><br>
+<p align="justify"><b><font face="Arial" color="#ff0000"><a name="stackingmethods"></a>Stapelmethoden</font><font face="Arial" size="2"><br>
+<font color="#800000">Gemiddelde</font><br>
 </font>
-</b><font face="Arial" size="2">This is the simplest method. The mean of all the pixels in the stack is 
-computed for each pixel.<br>
+</b><font face="Arial" size="2">Dit is de eenvoudigste methode. Voor elke pixel wordt het gemiddelde van alle
+      pixels in de stapel berekend.<br>
 <br>
-<b><font color="#800000">Median</font><br>
-</b>This is the default method used when creating the masters dark, flat and 
-offset/bias. The median value of the pixels in the stack is computed for each 
-pixel.<br>
+<b><font color="#800000">Mediaan</font><br>
+</b>Dit is de standaardmethode voor het maken van de master dark, flat en
+      offset/bias. Voor elke pixel wordt de mediaan van de pixels in de stapel
+      berekend.<br>
 <br>
 <b><font color="#800000">Maximum</font><br>
-</b>This is and ultra simple method which should be use with a lot of care. The 
-maximum value of all the pixels in the stack is computed for each pixel.<br>
-It may be useful to find what is wrong in a stack by exhibiting all the defects 
-of all the calibrated images.<br>
+</b>Dit is een uiterst eenvoudige methode die u met veel zorg moet gebruiken. Voor
+      elke pixel wordt de maximale waarde van alle pixels in de stapel genomen.<br>
+De methode kan nuttig zijn om te ontdekken wat er mis is in een stapel, omdat
+      ze alle gebreken van alle gecalibreerde afbeeldingen laat zien.<br>
 <br>
-<b><font color="#800000">Kappa-Sigma Clipping</font><br>
-</b>This method is used to reject deviant pixels iteratively.<br>
-Two parameters are used: the number of iterations and the standard deviation 
-multiplier used (Kappa).<br>
-For each iteration, the mean and standard deviation (Sigma) of the pixels in the 
-stack are computed.<br>
-Each pixel which value is farthest from the mean than more than Kappa * 
-Sigma is rejected.<br>
-The mean of the remaining pixels in the stack is computed for each pixel.</font></p>
+<b><font color="#800000">Kappa-Sigma afbreken</font><br>
+</b>Deze methode verwerpt in een aantal stappen afwijkende pixels.<br>
+Er zijn twee parameters: het aantal herhalingen en de vermenigvuldiger van de
+      standaardafwijking (Kappa).<br>
+Bij elke herhaling worden het gemiddelde en de standaardafwijking (Sigma) van
+      de pixels in de stapel berekend.<br>
+Elke pixel waarvan de waarde meer dan Kappa * Sigma van het gemiddelde afwijkt,
+      wordt verworpen.<br>
+Voor elke pixel wordt het gemiddelde van de overgebleven pixels in de stapel
+      berekend.</font></p>
 <p align="justify"><font face="Arial" size="2">
-<b><font color="#800000">Median Kappa-Sigma Clipping</font><br>
-</b>This method is similar to the Kappa-Sigma Clipping method but instead of 
-rejected the pixel values, they are replaced by the median value.</font></p>
-<p align="justify"><font face="Arial" size="2"><font color="#800000"><b>Auto Adaptive Weighted 
-Average</b></font><br>
-This weighted average is adapted from the work of Dr. Peter 
-B. Stetson (see&nbsp;<A 
-href="https://ned.ipac.caltech.edu/level5/Stetson/Stetson_contents.html">The 
-Techniques of Least Squares and Stellar Photometry with CCDs</A>&nbsp;- Peter B. 
-Stetson 1989).<br>
-This method computes a robust average obtained by iteratively weighting each 
-pixel from the deviation from the mean comparatively to the standard deviation.<br>
+<b><font color="#800000">Mediaan Kappa-Sigma afbreken</font><br>
+</b>Deze methode lijkt op Kappa-Sigma afbreken, maar de afwijkende pixelwaarden
+      worden niet verworpen maar door de mediaan vervangen.</font></p>
+<p align="justify"><font face="Arial" size="2"><font color="#800000"><b>Automatisch Aangepaste Gewogen Gemiddelde</b></font><br>
+Dit gewogen gemiddelde is gebaseerd op het werk van dr. Peter B. Stetson (zie
+      <A 
+href="https://ned.ipac.caltech.edu/level5/Stetson/Stetson_contents.html">The Techniques of Least Squares and Stellar Photometry with CCDs</A> -
+      Peter B. Stetson 1989).<br>
+Deze methode berekent een robuust gemiddelde door elke pixel in een aantal
+      stappen te wegen naar de afwijking van het gemiddelde, vergeleken met de
+      standaardafwijking.<br>
 <br>
-<font color="#800000"><b>Entropy Weighted Average (High Dynamic Range)</b></font><br>
-This method is based on the work of German, Jenkin and Lesperance (<a target="_blank" href="http://doi.ieeecomputersociety.org/10.1109/CRV.2005.38">see 
-Entropy-Based image merging - 2005</a>) and is used to stack the picture while 
-keeping for each pixel the best dynamic.<br>
-It is particularly useful when stacking pictures taken with different exposure 
-times and ISO speeds, and it creates an averaged picture with the best possible 
-dynamic. To put it simply it avoids burning galaxies and nebula centers.<br>
-Note: this method is very CPU and memory intensive.</font></p>
+<font color="#800000"><b>Entropie-gewogen Gemiddelde (Hoog Dynamisch Bereik)</b></font><br>
+Deze methode is gebaseerd op het werk van German, Jenkin en Lesperance (<a target="_blank" href="http://doi.ieeecomputersociety.org/10.1109/CRV.2005.38">zie
+      Entropy-Based image merging - 2005</a>) en stapelt de afbeeldingen waarbij
+      voor elke pixel de beste dynamiek behouden blijft.<br>
+Ze is vooral nuttig bij het stapelen van afbeeldingen met verschillende
+      belichtingstijden en ISO-waarden, en geeft een gemiddelde afbeelding met
+      het best mogelijke dynamisch bereik. Eenvoudig gezegd voorkomt ze dat de
+      kernen van sterrenstelsels en nevels uitgebrand raken.<br>
+Let op: deze methode vraagt veel processortijd en geheugen.</font></p>
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="Drizzle"></a>Drizzle</font></b><br>
-<font face="Arial" size="2">Drizzle is a method developed by the NASA for the 
-Hubble Deep Field observations made by the Hubble Space Telescope.<br>
-The algorithm is also known as Variable Pixel Linear Reconstruction.<br>
+<font face="Arial" size="2">Drizzle is een methode die door NASA is ontwikkeld voor de Hubble Deep
+      Field-waarnemingen met de Hubble-ruimtetelescoop.<br>
+Het algoritme staat ook bekend als Variable Pixel Linear Reconstruction.<br>
 <br>
-It has a wide range of usages among which it can be used to enhance de resolution 
-of a stack of images compared to the resolution of a single image while 
-preserving the characteristics of the image (color, brightness).</font></p>
+Het kent vele toepassingen. Zo kan het de resolutie van een stapel afbeeldingen
+      verbeteren ten opzichte van een enkele afbeelding, terwijl de
+      eigenschappen van de afbeelding (kleur, helderheid) behouden blijven.</font></p>
 <table border="0" cellspacing="1" width="100%" id="AutoNumber4">
   <tr>
     <td width="40%" valign="top">
     <p class="Standard">
   <span lang="EN-US">
-    <font face="Arial" size="2">Basically each image is super sampled just 
-    before being stacked, like twice or thrice enlarged (it can be any value 
-    greater than 1 but DeepSkyStacker is only proposing 2 or 3 which are common 
-    values), then projected on a finer grid of pixels.<br>
+    <font face="Arial" size="2">In wezen wordt elke afbeelding vlak voor het stapelen vergroot, bijvoorbeeld
+      twee of drie keer (elke waarde groter dan 1 is mogelijk, maar
+      DeepSkyStacker biedt alleen de gangbare waarden 2 en 3), en daarna op een
+      fijner pixelraster geprojecteerd.<br>
     <br>
-    The result is that the size of the final image is doubled (or tripled) and 
-    that a small object that was occupying only a few dozens pixels, will be 
-    using twice or thrice the number of pixels and will be easier to post 
-    process.</font></span></p></td>
+    Het resultaat is dat de uiteindelijke afbeelding twee (of drie) keer zo groot
+      is. Een klein object dat maar enkele tientallen pixels besloeg, gebruikt
+      dan twee of drie keer zoveel pixels en is gemakkelijker na te bewerken.</font></span></p></td>
     <td width="60%">
     <p align="center">
     <IMG border=0 src="../images/Drizzle.jpg" width=250 align=center height=250></p></td>
@@ -616,172 +578,181 @@ preserving the characteristics of the image (color, brightness).</font></p>
     <td width="40%" valign="top">
     <p class="Standard"><font face="Arial" size="2">
   <span lang="EN-US">
-    <b>What and when you need to use the drizzle option</b><br>
-    Basically you need only to have a lot of images which must not be perfectly 
-    aligned (a few pixels drift is enough). <br>
-    It makes no sense to 
-    drizzle if you have only a few light frames.<br>
+    <b>Wat u nodig hebt en wanneer u drizzle gebruikt</b><br>
+    U hebt in wezen alleen veel afbeeldingen nodig, die niet precies op elkaar
+      mogen liggen (een verschuiving van enkele pixels is genoeg). <br>
+    Drizzle heeft geen zin als u maar weinig light platen hebt.<br>
     <br>
-    Drizzling is particularly good at enhancing the resolution so it is very 
-    useful when shooting small objects with a short focal length.<br>
+    Drizzle is vooral goed in het verbeteren van de resolutie, en is dus erg nuttig
+      als u kleine objecten met een korte brandpuntsafstand fotografeert.<br>
     <br>
-    On the right is a example of an almost unprocessed M57 (shot using a 10", F/D  
-    4.72 OTA with a Canon DSLR).<br>
+    Rechts ziet u een voorbeeld van een bijna onbewerkte M57 (gemaakt met een 10"
+      f/4,72-telescoop en een Canon DSLR).<br>
     <br>
-    Usually M57 is very small, but by using a 2x drizzle and around 100 light 
-    frames the resulting image is twice bigger and the resolution is much 
-    better.<br>
+    Normaal is M57 heel klein, maar met 2x drizzle en ongeveer 100 light platen is
+      de uiteindelijke afbeelding twee keer zo groot en is de resolutie veel
+      beter.<br>
     <br>
-    Mouse over to see the<br>
-&nbsp;&nbsp; <A onmouseover="document['DRIZZLE01'].src='../images/M57_NoDrizzle.jpg';;document.getElementById('DRIZZLELEGEND01').innerHTML='M57 - No Drizzle - Enlarged 4 times';" href="javascript:void(0);">
-unprocessed M57 - No Drizzle (enlarged 4 times)</A><br>
-&nbsp;&nbsp; <A onmouseover="document['DRIZZLE01'].src='../images/M57_Drizzle.jpg';;document.getElementById('DRIZZLELEGEND01').innerHTML='M57 - 2x Drizzle - Enlarged 2 times';" href="javascript:void(0);">
-unprocessed M57 - 2x Drizzle (enlarged 2 times)</A></span></font></p></td>
+    Beweeg de muis over de tekst voor<br>
+&nbsp;&nbsp; <A onmouseover="document['DRIZZLE01'].src='../images/M57_NoDrizzle.jpg';;document.getElementById('DRIZZLELEGEND01').innerHTML='M57 - geen Drizzle - 4 keer vergroot';" href="javascript:void(0);">
+onbewerkte M57 - geen Drizzle (4 keer vergroot)</A><br>
+&nbsp;&nbsp; <A onmouseover="document['DRIZZLE01'].src='../images/M57_Drizzle.jpg';;document.getElementById('DRIZZLELEGEND01').innerHTML='M57 - 2x Drizzle - 2 keer vergroot';" href="javascript:void(0);">
+onbewerkte M57 - 2x Drizzle (2 keer vergroot)</A></span></font></p></td>
     <td width="60%">
     <p align="center">
     <IMG id=DRIZZLE01 border=0 name=DRIZZLE01 src="../images/M57_NoDrizzle.jpg" width=411 height=353><br>
-    <font face="Arial" size="2"><b id="DRIZZLELEGEND01" name="DRIZZLELEGEND01">M57 - No Drizzle</b></font></p></td>
+    <font face="Arial" size="2"><b id="DRIZZLELEGEND01" name="DRIZZLELEGEND01">M57 - geen Drizzle</b></font></p></td>
   </tr>
 </table>
-<p align="justify"><font face="Arial" size="2"><b>Side effects of drizzling</b><br>
-The main side effect is that the amount of memory and disk space necessary to 
-create and process drizzled images is multiplied by the square of the Drizzle 
-factor. Of course the time needed to create such images is also much longer.<br>
+<p align="justify"><font face="Arial" size="2"><b>Neveneffecten van drizzle</b><br>
+Het belangrijkste neveneffect is dat het geheugen en de schijfruimte voor het
+      maken en verwerken van drizzle-afbeeldingen met het kwadraat van de
+      drizzlefactor toenemen. Het maken van zulke afbeeldingen duurt natuurlijk
+      ook veel langer.<br>
 <br>
-For example, using a 2x Drizzle with 3000x2000 pixel images will create a 
-6000x4000 pixel image, which will need 4 times the memory and disk space size, 
-and will be much longer to create.<br>
+Zo geeft 2x Drizzle bij afbeeldingen van 3000x2000 pixels een afbeelding van
+      6000x4000 pixels, die 4 keer zoveel geheugen en schijfruimte nodig heeft
+      en veel langer duurt om te maken.<br>
 <br>
-When using the 3x Drizzle option, everything is multiplied by 9 (3 squared) and 
-unless you have a very powerful machine and a lot of memory and disk space 
-available you don't want to use this on classic DSLR images.<br>
+Bij 3x Drizzle wordt alles met 9 (3 in het kwadraat) vermenigvuldigd. Tenzij u
+      een zeer krachtige computer met veel geheugen en schijfruimte hebt, wilt
+      u dit niet voor gewone DSLR-afbeeldingen gebruiken.<br>
 <br>
-However, on some small images (like the one created by the first DSI and LPI 
-cameras), it could make  sense to use the 3x Drizzle option to enhance the 
-resolution.<br>
+Bij kleine afbeeldingen (zoals die van de eerste DSI- en LPI-camera's) kan 3x
+      Drizzle wel zinvol zijn om de resolutie te verbeteren.<br>
 <br>
-A good way to limit the increase of memory and disk space necessary to use the 
-Drizzle option is to use a <A href="#customrect">Custom Rectangle</A>.<br>
+Een goede manier om het extra geheugen en de extra schijfruimte voor Drizzle te
+      beperken, is een <A href="#customrect">rechthoek op maat</A> te gebruiken.<br>
 <br>
-<b>Drizzle and Bayer Drizzle</b><br>
-Although they are using  two flavors of the Drizzle method, it is not 
-recommended to use the Drizzle and Bayer Drizzle option together.<br>
-DeepSkyStacker is issuing a warning when you try to do so.</font></p>
+<b>Drizzle en Bayer Drizzle</b><br>
+Hoewel het om twee varianten van de drizzlemethode gaat, wordt afgeraden de
+      opties Drizzle en Bayer Drizzle samen te gebruiken.<br>
+DeepSkyStacker geeft een waarschuwing als u dat probeert.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="channelcombination"></a>Channel Combination</font></b><br>
-<font face="Arial" size="2">Channel Combination creates a colour image from light 
-frames taken through different filters. You add all the light frames to the same 
-file list, and DeepSkyStacker stacks those for each filter separately. All of the 
-stacks are aligned to the same reference frame, and are then combined into one RGB 
-or LRGB image.<br>
-It is enabled in the <A href="userguide.htm#channeltab">Channel Combination tab</A> 
-of the stacking settings.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>What you need</b></font></p>
+<a name="channelcombination"></a>Kanaalcombinatie</font></b><br>
+<font face="Arial" size="2">Kanaalcombinatie maakt een kleurenafbeelding van light platen die door
+      verschillende filters zijn gemaakt. U zet alle light platen in dezelfde
+      bestandslijst, en DeepSkyStacker stapelt de platen van elk filter
+      afzonderlijk. Alle stapels worden op dezelfde referentieplaat uitgelijnd
+      en daarna gecombineerd tot één RGB- of LRGB-afbeelding.<br>
+U schakelt dit in op het <A href="userguide.htm#channeltab">tabblad Kanaalcombinatie</A> van de
+      stapelinstellingen.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Wat u nodig hebt</b></font></p>
 <ul>
-  <li><font face="Arial" size="2">Light frames that have the name of the filter in 
-  the file. DeepSkyStacker reads it from the FILTER keyword in the header of FITS 
-  files, and displays it in the picture list. There is no way to set the filter for 
-  other types of file, so Channel Combination is intended for FITS files.</font></li>
-  <li><font face="Arial" size="2">Monochrome images, or images from a Bayer (CFA) 
-  camera, which are converted to grey. Images that are already in colour can't be 
-  used.</font></li>
-  <li><font face="Arial" size="2">All the light frames must have been registered 
-  using <A href="#Registering">plate-solving</A>. If any of them could not be 
-  solved, a message lists them and nothing is stacked. Remove or uncheck them 
-  to carry on without them.</font></li>
-  <li><font face="Arial" size="2">Light frames for each of the red, green and blue 
-  output channels.</font></li>
+  <li><font face="Arial" size="2">Light platen met de naam van het filter in het bestand. DeepSkyStacker leest
+      die naam uit het trefwoord FILTER in de header van FITS-bestanden en
+      toont hem in de afbeeldinglijst. Bij andere bestandstypen kan het filter
+      niet worden ingesteld, dus Kanaalcombinatie is bedoeld voor
+      FITS-bestanden.</font></li>
+  <li><font face="Arial" size="2">Monochrome afbeeldingen, of afbeeldingen van een Bayer-camera (CFA), die naar
+      grijs worden omgezet. Afbeeldingen die al in kleur zijn, kunnen niet
+      worden gebruikt.</font></li>
+  <li><font face="Arial" size="2">Alle light platen moeten met <A href="#Registering">plate solving</A> zijn geregistreerd. Als er
+      platen niet konden worden opgelost, noemt een melding die platen en wordt
+      er niets gestapeld. Verwijder ze of vink ze uit om zonder die platen door
+      te gaan.</font></li>
+  <li><font face="Arial" size="2">Light platen voor elk van de uitvoerkanalen rood, groen en blauw.</font></li>
 </ul>
-<p align="justify"><font face="Arial" size="2">Comet stacking can't 
-be used with Channel Combination.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Calibration frames</b><br>
-If you use flat frames, there must be some for every filter that is used, and they 
-are matched to the light frames taken through the same filter. Dark flat frames are 
-used for the flat frames of every filter, whatever filter name they have.<br>
-Calibration frames must have the same size as the frames that they are used with, so 
-if you use different binning for some of the filters you need calibration frames for 
-each binning.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Reference frame and binning</b><br>
-One reference frame is used for all of the filters, and sets the pixel scale of the 
-result. If you don't choose one, the best luminance frame is used, or if there are 
-no luminance frames, the best frame of the filter that contributes most to the green 
-channel. If you do choose one it must be checked, and be taken through one of the 
-filters that are used.<br>
-Images can have different binning (for example 1x1 for luminance and 2x2 for the 
-colours). Those with a coarser pixel scale than the reference frame are enlarged to 
-match it. You will be warned if any have a finer scale, as detail in them would be 
-lost.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Combining the stacks</b><br>
-The sky background is removed from each stack. Each output channel is then the sum 
-of the stacks multiplied by the values in the table. With the default values the 
-R, G and B filters go to the red, green and blue channels, Ha and SII are added to 
-the red channel (SII is multiplied by 1.5, as it is usually fainter), and OIII is added to the blue channel. Filters that are not in the 
-table, or that have only zero values, are not stacked.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Luminance</b><br>
-If "Use luminance frames" is checked, the colours come from the RGB image and the 
-brightness from the stack of the luminance frames. If you use two luminance filters, 
-the average of their two stacks is used.</font></p>
-<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Synthetic 
-luminance</b><br>
-If "Use luminance frames" is checked, but there are no luminance frames, a synthetic 
-luminance is built from the stacks of all the filters that contribute to the red, 
-green or blue channels. The stacks are scaled to the same brightness and averaged, 
-with more weight given to those that have less noise. The result has less noise than 
-a single stack, and is used in the same way as real luminance. 
-The filters are stacked in the order of the table on the Channel Combination tab, 
-and the others are scaled to the first of them, so when a synthetic luminance is 
-built it is best to have a filter with a strong signal at the top of the table.<br>
-The screen that is displayed before stacking tells you when this will happen. If you 
-do have luminance frames, check that the name of the luminance filter in the settings 
-is the same as the one in the files. If you don't want any luminance to be used, 
-uncheck "Use luminance frames".</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Files that are created</b><br>
-The stack for each filter is saved in the same folder as the result, with the name of 
-the filter added to the file name. For example, if the result is M31.tif, the 
-stack for the Ha filter is M31_Ha.tif. A synthetic luminance is saved in the same 
-way as M31_SyntheticL.tif. You can use these files to combine the stacks in 
-another application.</font></p>
+<p align="justify"><font face="Arial" size="2">Kometen stapelen kan niet samen met Kanaalcombinatie worden gebruikt.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Calibratieplaten</b><br>
+Als u flat platen gebruikt, moeten er voor elk gebruikt filter flat platen
+      zijn. Ze worden gekoppeld aan de light platen die door hetzelfde filter
+      zijn gemaakt. Dark flat platen worden voor de flat platen van alle
+      filters gebruikt, welke filternaam ze ook hebben.<br>
+Calibratieplaten moeten even groot zijn als de platen waarbij ze worden
+      gebruikt. Als u voor sommige filters een andere binning gebruikt, hebt u
+      dus voor elke binning calibratieplaten nodig.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Referentieplaat en binning</b><br>
+Voor alle filters wordt één referentieplaat gebruikt, die de pixelschaal van
+      het resultaat bepaalt. Als u er geen kiest, wordt de beste
+      luminantieplaat gebruikt of, als er geen luminantieplaten zijn, de beste
+      plaat van het filter dat het meest aan het groene kanaal bijdraagt. Als u
+      er wel een kiest, moet die zijn aangevinkt en door een van de gebruikte
+      filters zijn gemaakt.<br>
+Afbeeldingen mogen een verschillende binning hebben (bijvoorbeeld 1x1 voor
+      luminantie en 2x2 voor de kleuren). Afbeeldingen met een grovere
+      pixelschaal dan de referentieplaat worden vergroot tot dezelfde schaal. U
+      krijgt een waarschuwing als er afbeeldingen met een fijnere schaal zijn,
+      omdat daarvan details verloren zouden gaan.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>De stapels combineren</b><br>
+Van elke stapel wordt de hemelachtergrond verwijderd. Elk uitvoerkanaal is dan
+      de som van de stapels, vermenigvuldigd met de waarden in de tabel. Met de
+      standaardwaarden gaan de filters R, G en B naar het rode, groene en
+      blauwe kanaal, worden Ha en SII bij het rode kanaal opgeteld (SII wordt
+      met 1,5 vermenigvuldigd, omdat het meestal zwakker is) en wordt OIII bij
+      het blauwe kanaal opgeteld. Filters die niet in de tabel staan, of die
+      alleen nullen hebben, worden niet gestapeld.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminantie</b><br>
+Als "Luminantieplaten gebruiken" is aangevinkt, komen de kleuren uit de
+      RGB-afbeelding en komt de helderheid uit de stapel van de
+      luminantieplaten. Als u twee luminantiefilters gebruikt, wordt het
+      gemiddelde van de twee stapels genomen.</font></p>
+<p align="justify"><font face="Arial" size="2"><a name="syntheticluminance"></a><b>Synthetische luminantie</b><br>
+Als "Luminantieplaten gebruiken" is aangevinkt maar er geen luminantieplaten
+      zijn, wordt er een synthetische luminantie gemaakt uit de stapels van
+      alle filters die aan het rode, groene of blauwe kanaal bijdragen. De
+      stapels worden naar dezelfde helderheid geschaald en gemiddeld, waarbij
+      stapels met minder ruis zwaarder wegen. Het resultaat heeft minder ruis
+      dan een enkele stapel en wordt op dezelfde manier gebruikt als echte
+      luminantie. De filters worden gestapeld in de volgorde van de tabel op
+      het tabblad Kanaalcombinatie, en de andere worden naar het eerste
+      geschaald. Als er een synthetische luminantie wordt gemaakt, staat er dus
+      het liefst een filter met een sterk signaal bovenaan in de tabel.<br>
+Het scherm dat vóór het stapelen verschijnt, vertelt u wanneer dit gebeurt. Als
+      u wel luminantieplaten hebt, controleer dan of de naam van het
+      luminantiefilter in de instellingen gelijk is aan die in de bestanden.
+      Als u helemaal geen luminantie wilt gebruiken, vinkt u "Luminantieplaten
+      gebruiken" uit.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Bestanden die worden gemaakt</b><br>
+De stapel van elk filter wordt in dezelfde map als het resultaat bewaard, met
+      de naam van het filter achter de bestandsnaam. Als het resultaat
+      bijvoorbeeld M31.tif is, heet de stapel van het Ha-filter M31_Ha.tif. Een
+      synthetische luminantie wordt op dezelfde manier bewaard als
+      M31_SyntheticL.tif. Met deze bestanden kunt u de stapels in een ander
+      programma combineren.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
-<a name="cometstacking"></a>Comet Stacking</font></b><br>
-<font face="Arial" size="2">Comets are fast moving objects and when comet images 
-are stacked together two things may happen:<br>
-- if the alignment between the images is made using the stars, the comet is 
-fuzzy<br>
-- if the alignment between the images is made using the comet, the stars are 
-showing trails.<br>
+<a name="cometstacking"></a>Kometen stapelen</font></b><br>
+<font face="Arial" size="2">Kometen bewegen snel. Als u afbeeldingen van een komeet stapelt, kunnen er twee
+      dingen gebeuren:<br>
+- als de afbeeldingen op de sterren worden uitgelijnd, is de komeet wazig<br>
+- als de afbeeldingen op de komeet worden uitgelijnd, vormen de sterren sporen.<br>
 <br>
-Starting with version 3.0, DeepSkyStacker is adding two comet stacking options:<br>
-- Create an image aligned on the comet that will have star trails<br>
-- Create an image aligned on the comet and on the stars that will not have star 
-trails.<br>
+Vanaf versie 3.0 heeft DeepSkyStacker twee extra opties voor het stapelen van
+      kometen:<br>
+- een afbeelding maken die op de komeet is uitgelijnd, met stersporen<br>
+- een afbeelding maken die op de komeet en op de sterren is uitgelijnd, zonder
+      stersporen.<br>
 <br>
-Here is an example of the different stacking modes (mouse over the text to see 
-the result)</font></p>
+Hier ziet u een voorbeeld van de verschillende stapelmodi (beweeg de muis over
+      de tekst om het resultaat te zien)</font></p>
 <table border="0" cellspacing="1" width="100%" id="AutoNumber2">
   <tr>
     <td width="41%">
 <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
      ><font face="Arial" size="2"><br>
 <b><A onmouseover="document['COMETSTACK'].src='../images/FuzzyComet.jpg';" href="javascript:void(0);">
-Standard stacking</A></b><br>
-The comet position is ignored.<br>
-The comet is fuzzy and the stars have no trail.</font></p>
+Normaal stapelen</A></b><br>
+De positie van de komeet wordt genegeerd.<br>
+De komeet is wazig en de sterren hebben geen sporen.</font></p>
 <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
      ><font face="Arial" size="2">
 <b><A onmouseover="document['COMETSTACK'].src='../images/StarTrails.jpg';" href="javascript:void(0);">
-Comet stacking : star trails</A></b><br>
-The comet position is used,  the image is aligned on the comet.<br>
-Star positions are used to compensate any field rotation.<br>
+Komeet stapelen: stersporen</A></b><br>
+De positie van de komeet wordt gebruikt en de afbeelding wordt op de komeet
+      uitgelijnd.<br>
+De posities van de sterren worden gebruikt om beeldveldrotatie te compenseren.<br>
 <br>
 <b><A onmouseover="document['COMETSTACK'].src='../images/StarFreeze.jpg';" href="javascript:void(0);">
-Comet and stars stacking : "star freeze effect"</A></b><br>
-The comet position is used.<br>
-A first stack is created to extract the comet from the background.<br>
-Then a second stack is created to freeze the star (the comet is subtracted from 
-each calibrated and registered light frame before stacking it).<br>
-Last, the final image is obtained by inserting the comet back in the image.</font></p>
+Komeet en sterren stapelen: "bevroren sterren"</A></b><br>
+De positie van de komeet wordt gebruikt.<br>
+Eerst wordt een stapel gemaakt om de komeet van de achtergrond te scheiden.<br>
+Daarna wordt een tweede stapel gemaakt om de sterren te bevriezen (de komeet
+      wordt vóór het stapelen van elke gecalibreerde en geregistreerde light
+      plaat afgetrokken).<br>
+Ten slotte wordt de komeet weer in de afbeelding geplaatst, wat de
+      uiteindelijke afbeelding oplevert.</font></p>
 <p style="MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px" 
      >&nbsp;</p>
     </td>
@@ -790,186 +761,174 @@ Last, the final image is obtained by inserting the comet back in the image.</fon
   </tr>
 </table><font face="Arial" size="2">
 <p align="justify"><br>
-If you plan to align the image on the stars, you don't need to do what is 
-described in the following paragraphs since it's the default behavior.<br>
+Als u de afbeelding op de sterren wilt uitlijnen, hoeft u niet te doen wat
+      hieronder is beschreven, want dat is het standaardgedrag.<br>
 <br>
-</font><font face="Arial"><b><font size="2">What you need to do <br>
-Step 1: Register the comet center</font><br>
-</b></font><font face="Arial" size="2">DeepSkyStacker can not automatically detect the comet center 
-in the light frames. So, you need to:<br>   
+</font><font face="Arial"><b><font size="2">Wat u moet doen <br>
+Stap 1: het centrum van de komeet registreren</font><br>
+</b></font><font face="Arial" size="2">DeepSkyStacker kan het centrum van de komeet niet automatisch in de light
+      platen detecteren. U moet dus:<br>   
   </font></P><font face="Arial" size="2">
 <UL>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
   align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">Mark the position of the centre of the comet in 2 
-  lightframes with a large temporal distance (ideally the first and the last 
-  lightframe in chronological order).</p>
+  data-stringify-border="0">De positie van het centrum van de komeet markeren in 2 light platen die in de
+      tijd ver uit elkaar liggen (het liefst de eerste en de laatste light
+      plaat).</p>
   <LI>
   <p style="LIST-STYLE-TYPE: none; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 28px" 
   align="justify" data-stringify-indent="0" 
-  data-stringify-border="0">Marking the comet centre in additional light frames 
-  can potentially improve the results.</p></LI></UL>
-<p align="justify"></font><font face="Arial" size="2">To do this, just select a light frame in the list and using the
-<A href="userguide.htm#imagepreview">Edit Comet Mode</A> set the comet center.<br>
-If the comet center is too faint or too bright you can force DeepSkyStacker to 
-accept any position by holding down the Shift key while positioning the comet 
-center.<br>
+  data-stringify-border="0">Als u het centrum van de komeet in meer light platen markeert, kan het
+      resultaat beter worden.</p></LI></UL>
+<p align="justify"></font><font face="Arial" size="2">Selecteer hiervoor een light plaat in de lijst en stel met de
+      <A href="userguide.htm#imagepreview">bewerkingsmodus voor kometen</A> het centrum van de komeet in.<br>
+Als het centrum van de komeet te zwak of te helder is, kunt u DeepSkyStacker
+      elke positie laten accepteren door de toets Shift ingedrukt te houden
+      terwijl u het centrum van de komeet plaatst.<br>
 <br>
-Then save the result by clicking on the Save Changes button in the toolbar.<br>
-If you don't DeepSkyStacker will ask you and you will have an option to save the 
-changes automatically.<br>
+Bewaar daarna het resultaat door op de knop voor het bewaren van de wijzigingen
+      in de werkbalk te klikken.<br>
+Als u dat niet doet, vraagt DeepSkyStacker of u de wijzigingen wilt bewaren. U
+      kunt ook kiezen om dat voortaan automatisch te doen.<br>
 <br>
-Once the comet position is set and saved you will see a +(C) added to the star 
-count in the #Stars column of the list.<br>
+Zodra de positie van de komeet is ingesteld en bewaard, staat er +(C) achter
+      het aantal sterren in de kolom #Sterren van de lijst.<br>
 <br>
-You must repeat the operation for each light frame. </font></P>
+Herhaal dit voor elke light plaat. </font></P>
 <table border="1" cellspacing="1" width="100%" id="AutoNumber6" cellpadding="10">
   <tr>
   <span>
     <td width="100%" bgcolor="#ffff99"><font face="Arial" size="2">
   <span lang="EN-US">
-    <b>Hint<br>
-    </b> If the date/time of the images is accurate (like when using 
-    DSLRs and some CCD camera) you can sort the images by date/time and set the 
-    position of the comet only to the first and last light frames and reference 
-    frame (the one with the highest score if you have not used the context menu 
-    to force another frame). <br>
-    DeepSkyStacker will then compute automatically (just before stacking) the 
-    position of the comet center in all the light frames in the time span from 
-    which the comet center is not set. <br>
-    To do this it will use the elapsed time between the first image and each 
-    image to interpolate the position of the comet.</span></font></td>
+    <b>Tip<br>
+    </b> Als de datum en tijd van de afbeeldingen nauwkeurig zijn (zoals bij DSLR's en
+      sommige CCD-camera's), kunt u de afbeeldingen op datum/tijd sorteren en
+      de positie van de komeet alleen instellen in de eerste en laatste light
+      plaat en in de referentieplaat (de plaat met de hoogste kwaliteit, als u
+      niet met het contextmenu een andere hebt gekozen). <br>
+    DeepSkyStacker berekent dan vlak voor het stapelen automatisch de positie van
+      het centrum van de komeet in alle tussenliggende light platen waarin die
+      niet is ingesteld. <br>
+    De positie van de komeet wordt daarbij geïnterpoleerd met behulp van de tijd
+      die tussen de eerste afbeelding en elke andere afbeelding is verstreken.</span></font></td>
   </span>
   </tr>
 </table>
-<p align="justify"><font face="Arial" size="2">&nbsp;</font><font face="Arial"><b><font size="2">Step 2: Select the stacking mode</font><br>
-</b></font><font face="Arial" size="2">This is done in the
-<A href="userguide.htm#comettab">Comet tab</A> available in the stacking 
-parameters dialog.<br>
-The Comet tab is available only if at least two light frames (including the 
-reference light frame) have a registered comet.<br>
-From this tab you can select one of the three available Comet Stacking options.<br>
+<p align="justify"><font face="Arial" size="2">&nbsp;</font><font face="Arial"><b><font size="2">Stap 2: de stapelmodus kiezen</font><br>
+</b></font><font face="Arial" size="2">Dit doet u op het <A href="userguide.htm#comettab">tabblad Komeet</A> van het venster met stapelinstellingen.<br>
+Het tabblad Komeet is alleen beschikbaar als bij minstens twee light platen
+      (waaronder de referentieplaat) een komeet is geregistreerd.<br>
+Op dit tabblad kiest u een van de drie opties voor het stapelen van kometen.<br>
 &nbsp;<br>
-<b>Mixing Comet and non Comet images</b><br>
-DeepSkyStacker can use images with a registered comet and images without a 
-registered comet in the same stack.<br>
-This may be very useful to get a better signal to noise ratio on the resulting 
-image especially in faint background details (a comet passing near a galaxy or a 
-nebula for example).</font></p>
-<p align="justify"><font face="Arial" size="2"><b>Which stacking methods<br>
-</b>If you are looking to create images with star trails, average is the best 
-method.<br>
-In all others cases you should use Median stacking with small stacks and 
-kappa-sigma with large stacks.</font></p>
-<p align="justify"><font face="Arial" size="2"><b>What results you can expect</b><br>
-Obviously the most demanding algorithm is the Comet and Stars stacking leading 
-to the star freeze effect.<br>
-Slow moving comets are leading to hard to detect large objects or big stars and 
-in this case the comet extraction process may be less than perfect.<br>
-In all cases, if you take a set of images from the same area without the comet 
-(the day after or before) it will improve a lot the look of the final image.</font></p>
+<b>Afbeeldingen met en zonder komeet mengen</b><br>
+DeepSkyStacker kan afbeeldingen met en zonder geregistreerde komeet in dezelfde
+      stapel gebruiken.<br>
+Dit kan erg nuttig zijn voor een betere signaal-ruisverhouding in de
+      uiteindelijke afbeelding, vooral bij zwakke details in de achtergrond
+      (bijvoorbeeld als een komeet langs een sterrenstelsel of nevel trekt).</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Welke stapelmethoden<br>
+</b>Als u afbeeldingen met stersporen wilt maken, is Gemiddelde de beste methode.<br>
+In alle andere gevallen gebruikt u de mediaan bij kleine stapels
+      en Kappa-Sigma bij grote stapels.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Welke resultaten u kunt verwachten</b><br>
+Het meest veeleisende algoritme is natuurlijk dat voor Sterren + Komeet
+      Stapelen, dat de bevroren sterren oplevert.<br>
+Bij langzaam bewegende kometen zijn grote objecten of grote sterren moeilijk te
+      herkennen; de komeet wordt dan soms niet perfect gescheiden.<br>
+In alle gevallen wordt de uiteindelijke afbeelding veel mooier als u een reeks
+      afbeeldingen van hetzelfde gebied zonder de komeet maakt (de dag ervoor
+      of erna).</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 <p align="justify"><b>
 <span lang="EN-US" style="FONT-SIZE: 13.5pt; FONT-FAMILY: Arial; COLOR: red">
-<a name="rawdecod"></a>RAW images development process</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
-</span><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">RAW 
-files decoding</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">The RAW files 
-created by 
-the DSLRs are decoded using <A href="https://www.libraw.org/" > LibRaw</A>&nbsp;Copyright 
-ï¿½&nbsp;2008-2019 LibRaw LLC, which is based on the original DCRaw by Dave Coffin.<br>
-            DeepSkyStacker uses the 
-latest version of LibRaw available at the time&nbsp;it was&nbsp;released, and will warn you 
-if your camera isn't supported.</span>
+<a name="rawdecod"></a>Ontwikkelproces van RAW-afbeeldingen</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+</span><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">RAW-bestanden decoderen</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">De RAW-bestanden van DSLR's worden gedecodeerd met <A href="https://www.libraw.org/" >LibRaw</A>, Copyright ©
+      2008-2019 LibRaw LLC, dat is gebaseerd op de oorspronkelijke DCRaw van
+      Dave Coffin.<br>
+            DeepSkyStacker gebruikt de nieuwste versie van LibRaw die bij het uitbrengen
+      beschikbaar was, en waarschuwt u als uw camera niet wordt ondersteund.</span>
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 <P></P>
-<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">RAW files 
-development process</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
-</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">A 
-file is the equivalent of the digital negative. Thus, each raw file needs a 
-development process.<br>
-There are two kinds of raw files: the one using a Bayer matrix (most of them) 
-and the one not using a Bayer matrix (for example the one using a Foveon chip).<br>
+<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Ontwikkelproces van RAW-bestanden</span><span lang="EN-US" style="FONT-FAMILY: Arial"><br>
+</span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Een RAW-bestand is te vergelijken met een digitaal negatief. Elk RAW-bestand
+      moet dus worden ontwikkeld.<br>
+Er zijn twee soorten RAW-bestanden: met een Bayer-matrix (de meeste) en zonder
+      Bayer-matrix (bijvoorbeeld van een Foveon-chip).<br>
 <br>
-During the following explanations I will only consider the raw files created by 
-a Bayer matrix based DSLR.</span></p>
+De uitleg hieronder gaat alleen over RAW-bestanden van een DSLR met een
+      Bayer-matrix.</span></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">
   <span lang="EN-US">
   <hr size="2" width="100%" noshade color="blue" align="center"></span>
 </div>
-<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Bayer 
-Matrix<br>
+<p align="justify"><b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">Bayer-matrix<br>
 </span></b><span lang="EN-US" style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-First, a small reminder of what is the Bayer matrix<br>
-When you are using an 8 mega-pixels DSLR, the CMOS or CCD chip is a black and 
-white chip of 8 mega-pixels on which is glued a Bayer matrix which is in fact a 
-pattern of RGBG or CYMK filters in front of each pixel (other patterns are 
-possible) <br>
+Eerst een korte herinnering aan wat de Bayer-matrix is<br>
+In een DSLR van 8 megapixels zit een zwart-wit CMOS- of CCD-chip van 8
+      megapixels. Daarop is een Bayer-matrix aangebracht: een patroon van RGBG-
+      of CYMK-filters, één voor elke pixel (andere patronen zijn mogelijk). <br>
 <br>
-In the case of RGBG filters a fourth of the pixels are capturing
-<span style="COLOR: red">red</span>, another fourth <span style="COLOR: blue">blue</span> 
-and the remaining half <span style="COLOR: green">green</span>.<br>
-So your 8 mega-pixels DSLR is producing pictures with 2 millions red pixels, the 
-same amount of blue pixels and 4 millions green pixels.<br>
+Bij RGBG-filters vangt een kwart van de pixels <span style="COLOR: red">rood</span> op, een ander kwart
+      <span style="COLOR: blue">blauw</span> en de overige helft <span style="COLOR: green">groen</span>.<br>
+Uw DSLR van 8 megapixels maakt dus afbeeldingen met 2 miljoen rode pixels,
+      evenveel blauwe pixels en 4 miljoen groene pixels.<br>
 <br>
-Then how the DSLR is creating "true" colors pictures?<br>
-Very simply by interpolating the missing primary colors from neighboring pixels.
+Hoe maakt de DSLR dan afbeeldingen met "echte" kleuren?<br>
+Heel eenvoudig: door de ontbrekende primaire kleuren uit de naburige pixels te
+      interpoleren.
 </span></p>
 
 <hr color="#0000ff">
-<p><font size="2" face="Arial"><b>Color reconstruction using the Bayer matrix - <font color="#0000ff">
-Interpolation</font></b></font></p>
+<p><font size="2" face="Arial"><b>Kleurreconstructie met de Bayer-matrix - <font color="#0000ff">Interpolatie</font></b></font></p>
 
 <table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="87%" id="AutoNumber1">
   <tr>
     <td width="51%">
-    <p class="Standard"><font size="2" face="Arial">The first way to reconstruct the 
-    colors from the Bayer matrix is to interpolate the missing primaries from 
-    the neighboring pixels.</font></p>
+    <p class="Standard"><font size="2" face="Arial">De eerste manier om de kleuren uit de Bayer-matrix te reconstrueren, is de
+      ontbrekende primaire kleuren uit de naburige pixels te interpoleren.</font></p>
     <p class="Standard">
-    <font size="2" face="Arial">A lot of different interpolation methods are 
-    available producing bad to good results (linear, gradient...) but all are 
-    degrading the quality of the final picture by guessing what the missing 
-    colors should be.</font><p class="Standard">
-    <font face="Arial" size="2">When each picture is slightly blurred by the 
-    interpolating process, the stacking of several pictures is loosing a lot of 
-    fine details.<br>
+    <font size="2" face="Arial">Er zijn veel verschillende interpolatiemethoden, met slechte tot goede
+      resultaten (lineair, gradiënt...), maar ze verminderen allemaal de
+      kwaliteit van de uiteindelijke afbeelding, omdat ze raden wat de
+      ontbrekende kleuren moeten zijn.</font><p class="Standard">
+    <font face="Arial" size="2">Doordat elke afbeelding door de interpolatie iets vager wordt, gaan bij het
+      stapelen van meerdere afbeeldingen veel fijne details verloren.<br>
     <br>
-    If you still plan to use the interpolation method know that the software 
-    coming with your DSLR is probably the worst choice when it comes to 
-    preserving quality in astrophotography pictures. <br>
+    Als u toch de interpolatiemethode wilt gebruiken: de software die bij uw DSLR
+      hoort, is waarschijnlijk de slechtste keuze als het om de kwaliteit van
+      astrofoto's gaat. <br>
     <br>
-    If you were using it to transform your raw files to 16 bit TIFF files you 
-    will instantly see an improvement by using DeepSkyStacker.<br>
+    Als u die software gebruikte om uw RAW-bestanden om te zetten naar
+      TIFF-bestanden van 16 bits, ziet u met DeepSkyStacker meteen een
+      verbetering.<br>
 &nbsp;</font></p></td>
     <td width="51%">
     <IMG border=0 src="../images/BayerInterpolation.jpg" width=375 align=right height=285></td>
   </tr>
 </table>
 <hr color="#0000ff">
-<p><font size="2" face="Arial"><b><a name="superpixel"></a>Color reconstruction using the Bayer matrix - <font color="#0000ff">
-Super-pixel</font></b></font></p>
+<p><font size="2" face="Arial"><b><a name="superpixel"></a>Kleurreconstructie met de Bayer-matrix - <font color="#0000ff">Super-pixel</font></b></font></p>
 
 <table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="87%" id="AutoNumber2">
   <tr>
     <td width="51%">
-    <p class="Standard"><font face="Arial" size="2">With LibRaw it is possible to 
-    access the Bayer matrix before any interpolation. Thus it is possible to use 
-    other methods to reconstruct the true colors without guessing the missing 
-    primaries with interpolation.</font></p>
+    <p class="Standard"><font face="Arial" size="2">Met LibRaw is de Bayer-matrix al vóór de interpolatie toegankelijk. Daardoor
+      kunnen de echte kleuren ook met andere methoden worden gereconstrueerd,
+      zonder de ontbrekende primaire kleuren door interpolatie te raden.</font></p>
     <p class="Standard">
-    <font size="2" face="Arial">The Super Pixel method does not interpolate but 
-    instead creates a single super pixel from each group of four pixels (RGBG).</font></p>
+    <font size="2" face="Arial">De super-pixelmethode interpoleert niet, maar maakt van elke groep van vier
+      pixels (RGBG) één superpixel.</font></p>
     <p class="Standard"><font size="2" face="Arial"><br>
-    Indeed each group of 4 pixels contains all the necessary information for 
-    each primary and the luminance.<br>
-    This method is very simple and has the drawback (or is it a bonus) to divide 
-    the size of the resulting picture by 4.<br>
+    Elke groep van 4 pixels bevat namelijk alle informatie die nodig is voor elke
+      primaire kleur en de luminantie.<br>
+    Deze methode is heel eenvoudig en heeft als nadeel (of is het een voordeel?)
+      dat de afbeelding 4 keer zo klein wordt.<br>
     <br>
-    The Super Pixel method is giving very good results when only a few pictures are 
-    available for the stacking process.</font></p></td>
+    De super-pixelmethode geeft zeer goede resultaten als er maar weinig
+      afbeeldingen zijn om te stapelen.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerSuperPixel.jpg" width=373 align=right height=280></td>
   </tr>
@@ -977,8 +936,7 @@ Super-pixel</font></b></font></p>
 <p>&nbsp;</p>
 
 <hr color="#0000ff">
-<p><font size="2" face="Arial"><b><a name="bayerdrizzle"></a>Color reconstruction 
-using the Bayer matrix - <font color="#0000ff">Bayer drizzle</font></b></font></p>
+<p><font size="2" face="Arial"><b><a name="bayerdrizzle"></a>Kleurreconstructie met de Bayer-matrix - <font color="#0000ff">Bayer Drizzle</font></b></font></p>
 
 <table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="87%" id="AutoNumber3">
   <tr>
@@ -986,25 +944,25 @@ using the Bayer matrix - <font color="#0000ff">Bayer drizzle</font></b></font></
     <p class="Standard"><font size="2" face="Arial">
                 
                  
-          The</font><font size="2" face="Arial"> &nbsp;last method which was 
-    suggested by Dave Coffin uses the property of the stacking process to 
-    compute the true RGB values of each resulting pixel by using the "natural" 
-    drift existing between each picture.<br>
+          De</font><font size="2" face="Arial"> laatste methode, voorgesteld door Dave Coffin, gebruikt het stapelen zelf
+      om de echte RGB-waarden van elke pixel te berekenen, met behulp van de
+      "natuurlijke" verschuiving tussen de afbeeldingen.<br>
     <br>
-    When a large number of pictures is available and with its sub pixel 
-    alignment, DeepSkyStacker computes bit by bit the true values of each 
-    primary for each pixel, all without any interpolation.<br>
+    Als er veel afbeeldingen zijn, berekent DeepSkyStacker dankzij de uitlijning op
+      subpixelniveau stukje bij beetje de echte waarden van elke primaire kleur
+      voor elke pixel, zonder enige interpolatie.<br>
 &nbsp;<br>
-    After the stacking process another algorithm is used to normalize the RGB 
-    values to avoid information's holes.<br>
+    Na het stapelen normaliseert een ander algoritme de RGB-waarden om gaten in de
+      informatie te voorkomen.<br>
     <br>
-    The Bayer Drizzle method gives excellent results when a large number of 
-    light frames is available and when the guiding precision is greater than one 
-    pixel (which is almost always the case).<br>
+    Bayer Drizzle geeft uitstekende resultaten als er veel light platen zijn en de
+      afwijking bij het volgen groter is dan één pixel (wat bijna altijd zo
+      is).<br>
     <br>
-    If there are only a few light frames, some pixels of the resulting image may 
-    have no red or blue data at all, and will be zero in that colour. This is more likely 
-    when it is used with the 2x or 3x Drizzle option.</font></p></td>
+    Als er maar weinig light platen zijn, kunnen sommige pixels van de
+      uiteindelijke afbeelding helemaal geen rode of blauwe gegevens hebben;
+      die kleur is daar dan nul. Dit komt vaker voor in combinatie met 2x of 3x
+      Drizzle.</font></p></td>
     <td width="49%">
     <IMG border=0 src="../images/BayerDrizzle.jpg" width=375 align=right height=287></td>
   </tr>

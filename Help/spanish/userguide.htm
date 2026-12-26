@@ -616,8 +616,8 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       </STRONG></SPAN></SPAN></SPAN></SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=es class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN></SPAN>La transformación ASinH amplifica las 
-      zonas más oscuras de la imagen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Los parámetros son el factor de estiramiento (o beta), el 
-      valor del punto negro y si se utiliza o no la luminancia ponderada para el 
+      zonas más oscuras de la imagen.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Los parámetros son el factor de estiramiento (o beta), el valor del punto negro, el valor del punto blanco, si se neutraliza o no el
+      fondo del cielo y si se utiliza o no la luminancia ponderada para el 
       ojo humano.</SPAN></SPAN></FONT></SPAN></FONT> </P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><FONT size=2>Para imágenes 
@@ -639,14 +639,18 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
         <tr>
           <td style="PADDING: 2px 4px 0px 4px">rgb_original × asinh(estiramiento)</td></tr></table>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>El factor de estiramiento (también conocido como beta) 
-      puede tomar valores entre 0,0 y 2000,0.</SPAN></SPAN> <SPAN 
+      puede tomar valores entre 0,0 y 10000,0.</SPAN></SPAN> <SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Valores mayores resultan en un mayor grado de estiramiento 
       de la imagen.</SPAN></SPAN></FONT></SPAN></FONT> </P>
-      <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>El valor del "punto negro" tiene un rango de [0,0000, 
-      0,20000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>El valor de 0,2 implica que el punto negro se establece en 
+      <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>El valor del "punto negro" tiene un rango de [0,00000, 0,50000].</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>El valor de 0,2 implica que el punto negro se establece en 
       el 20 % del valor ADU máximo posible.</SPAN></SPAN> <SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Los valores inferiores al punto negro se consideran 
       negros.</SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb> </SPAN></SPAN></FONT></SPAN></FONT></P>
+      <P><font size=2 face=Arial>El valor del "punto blanco" tiene un rango de
+      [0,001, 1,0]. Reducirlo da más contraste a las partes más débiles de la imagen,
+      como los brazos de una galaxia. Para dejarles espacio, las partes más
+      brillantes, como su núcleo, se comprimen de forma que conserven sus detalles.
+      Con 1,0 no se comprime nada.</font></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Dado que rgb_original es el promedio de los tres canales 
       de color, uno o dos valores de canal serán mayores que rgb_original y, por 
       lo tanto, podrían recortarse.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Para mitigar este problema, se utiliza el algoritmo de 
@@ -659,11 +663,22 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       el valor rojo, 0,7152 para el valor verde y 0,0722 para el valor azul, lo 
       que proporciona resultados más cercanos al equilibrio de color de la 
       percepción humana.</SPAN></SPAN></FONT></SPAN></FONT> </P>
+      <P><font size=2 face=Arial>Cuando la opción "Fondo de cielo neutro" está
+      marcada, los canales rojo, verde y azul se desplazan antes del estiramiento
+      para que el fondo del cielo tenga el mismo nivel en los tres. Esto elimina el
+      tinte de color que pueden causar la contaminación lumínica o la cámara.
+      Desmárquela si una nebulosa llena toda la imagen, ya que la nebulosa perdería
+      su color.</font></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Además de los ajustes manuales descritos anteriormente, 
-      hay un botón «Autostretch» que calcula automáticamente el punto negro y 
-      los valores beta a partir de la imagen actual. El punto negro se establece 
-      en 2,5 sigma por debajo del nivel de fondo del 
-      cielo.</SPAN></SPAN></FONT></SPAN></FONT></P>
+      hay un botón «Ampliación automática» que calcula automáticamente el punto
+      negro, el punto blanco y el valor beta a partir de la imagen actual. El punto negro se establece 
+      en 2,8 sigma por debajo del nivel de fondo del cielo, y beta se elige de modo
+      que el fondo del cielo quede al 12,5 % del brillo máximo después del
+      estiramiento. El punto blanco se establece en el nivel por debajo del cual está
+      el 99,96 % de los píxeles, pero como máximo al 20 % del intervalo entre el
+      punto negro y el valor máximo, para que las estrellas de un campo estelar sean
+      brillantes. Si el núcleo de una galaxia es demasiado brillante, aumente el
+      punto blanco.</SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Si la casilla de verificación "Vista previa" está marcada 
       (configuración predeterminada), al ajustar los parámetros (editando 
       directamente los campos del cuadro de selección numérica o 
@@ -677,7 +692,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       lo tanto, si aplica un estiramiento de 200,0 y luego uno de 10,0, el 
       estiramiento efectivo de la imagen será de 
       2000,0.</SPAN></SPAN></FONT></SPAN></FONT> </P></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 509px; WIDTH: 533px" border=0 alt="ASinH stretch image" src="../images/spanish/asinh.png" width=261 height=238 ></TD></TR></TABLE><font 
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt="ASinH stretch image" src="../images/spanish/asinh.png" width=550 height=442 ></TD></TR></TABLE><font 
 size=2 face=Arial><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 

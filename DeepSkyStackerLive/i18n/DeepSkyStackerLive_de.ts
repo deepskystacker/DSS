@@ -773,7 +773,7 @@ Ab jetzt werden alle eingehenden (und die zuvor bereits registrierten) Bilder ge
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>DeepSkyStacker Hilfe.chm</translation>
+        <translation>DeepSkyStacker Help_DE.chm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

@@ -659,8 +659,8 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       </SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><SPAN lang=fr class=HwtZe><SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN></SPAN>La transformation ASinH amplifie les 
-      zones sombres de l'image.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Ses paramètres sont le facteur d'étirement (ou bêta), la 
-      valeur du point noir et l'utilisation ou non de la «&nbsp;luminance 
+      zones sombres de l'image.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Ses paramètres sont le facteur d'étirement (ou bêta), la valeur du point noir, celle du point blanc, la neutralisation ou non du fond
+      de ciel et l'utilisation ou non de la «&nbsp;luminance 
       pondérée humaine&nbsp;».<BR 
       ></SPAN></SPAN></FONT></SPAN></FONT><font face=Arial       ><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><BR>Pour les images monochromes, les 
       valeurs des pixels sont modifiées à l'aide de la fonction 
@@ -680,13 +680,18 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
         <tr>
           <td style="PADDING: 2px 4px 0px 4px">rgb_original × asinh(étirement)</td></tr></table>
       <P><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Le facteur d'étirement (ou bêta) peut prendre des valeurs 
-      comprises entre 0,0 et 2000,0.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Plus sa valeur est élevée, plus l'étirement de l'image est 
+      comprises entre 0,0 et 10000,0.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Plus sa valeur est élevée, plus l'étirement de l'image est 
       important.</SPAN></SPAN></FONT></SPAN></P>
       <P><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>La valeur du «&nbsp;point noir&nbsp;» est comprise entre 
-      0.0000 et 0,20000.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>La valeur 0,2 indique que le point noir est fixé à 
+      0,00000 et 0,50000.</SPAN></SPAN> <SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>La valeur 0,2 indique que le point noir est fixé à 
       20&nbsp;% de la valeur ADU maximale possible.</SPAN></SPAN> <SPAN 
       class="jCAhz ChMk0b"><SPAN class=ryNqvb>Les valeurs inférieures au point noir sont considérées 
       comme noires.</SPAN></SPAN></FONT></SPAN></P>
+      <P><font size=2 face=Arial>La valeur du «&nbsp;point blanc&nbsp;» est comprise
+      entre 0,001 et 1,0. La réduire donne plus de contraste aux parties les plus
+      faibles de l'image, comme les bras d'une galaxie. Pour leur faire de la place,
+      les parties les plus lumineuses, comme son cœur, sont compressées de manière à
+      conserver leurs détails. À 1,0, rien n'est compressé.</font></P>
       <P><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Comme rgb_original est une moyenne des trois canaux de 
       couleur, il est possible qu'une ou deux valeurs de canal soient 
       supérieures à rgb_original et entraînent donc une 
@@ -700,11 +705,22 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       0,2126 pour le rouge, 0,7152 pour le vert et 0,0722 pour le bleu, ce qui 
       permet d'obtenir un rendu des couleurs plus proche de la perception 
       humaine.</SPAN></SPAN></FONT></SPAN></P>
+      <P><font size=2 face=Arial>Lorsque l'option «&nbsp;Fond de ciel neutre&nbsp;»
+      est cochée, les canaux rouge, vert et bleu sont décalés avant l'étirement afin
+      que le fond de ciel ait le même niveau dans les trois. Cela supprime la
+      dominante de couleur que peuvent provoquer la pollution lumineuse ou l'appareil
+      photo. Décochez-la si une nébuleuse remplit toute l'image, car la nébuleuse
+      perdrait sa couleur.</font></P>
       <P><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Outre les réglages manuels décrits ci-dessus, un bouton « 
-      Autostretch » permet d'estimer automatiquement le point noir et les 
-      valeurs bêta à partir de l'image actuelle.&nbsp;&nbsp; Le point noir est 
-      défini à 2,5 sigma en dessous du niveau de fond du 
-      ciel.</SPAN></SPAN></FONT></SPAN></P>
+      Autostretch » permet d'estimer automatiquement le point noir, le point blanc et la valeur bêta à
+      partir de l'image actuelle.&nbsp;&nbsp; Le point noir est 
+      défini à 2,8 sigma en dessous du niveau de fond du ciel, et bêta est choisi
+      pour que le fond de ciel se trouve à 12,5&nbsp;% de la luminosité maximale
+      après l'étirement. Le point blanc est placé au niveau en dessous duquel se
+      trouvent 99,96&nbsp;% des pixels, mais jamais à plus de 20&nbsp;% de
+      l'intervalle entre le point noir et la valeur maximale, afin que les étoiles
+      d'un champ d'étoiles soient bien lumineuses. Si le cœur d'une galaxie est trop
+      lumineux, augmentez le point blanc.</SPAN></SPAN></FONT></SPAN></P>
       <P><SPAN lang=fr class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Si la case «&nbsp;Aperçu&nbsp;» est cochée (paramètre par 
       défaut), l'ajustement des paramètres (en modifiant directement les champs 
       numériques, ou en sélectionnant le champ numérique ou le curseur et en 
@@ -717,7 +733,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       appliquez un étirement de 200,0, puis un autre de 10,0, l'étirement 
       effectif de l'image sera de 
     2000,0.</SPAN></SPAN></FONT></SPAN></P></FONT></TD>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 496px; WIDTH: 535px" border=0 alt="ASinH stretch image" src="../images/french/asinh.png" width=261 height=238 ></TD></TR></TABLE><font 
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt="ASinH stretch image" src="../images/french/asinh.png" width=550 height=442 ></TD></TR></TABLE><font 
 size=2 face=Arial><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 

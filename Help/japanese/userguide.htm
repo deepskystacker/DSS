@@ -409,7 +409,7 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p class=Standard><font size=2 ><SPAN lang=ja 
 class="HwtZe"><SPAN class="jCAhz ChMk0b"><SPAN class="ryNqvb"><FONT size=3 face="Arial" ><STRONG>ASinH変換またはストレッチ</STRONG></FONT></SPAN></SPAN></SPAN></font></p>
       <p class=Standard><font size=2 face=Arial><SPAN lang=ja 
-class="HwtZe"><SPAN class="jCAhz ChMk0b"><SPAN class="ryNqvb"></SPAN></SPAN></SPAN>ASinH変換は画像の暗い領域を強調します。パラメータはストレッチ係数（またはベータ）、ブラックポイントの値、および「人間の重み付け輝度」を使用するかどうかです。<BR></font><font size=2 face=Arial><BR>モノクロ画像の場合、ピクセル値は次の関数を使用して変更されます。</p>
+class="HwtZe"><SPAN class="jCAhz ChMk0b"><SPAN class="ryNqvb"></SPAN></SPAN></SPAN>ASinH変換は画像の暗い領域を強調します。パラメータはストレッチ係数（またはベータ）、ブラックポイントの値、ホワイトポイントの値、背景の空を無彩色にするかどうか、および「人間の重み付け輝度」を使用するかどうかです。<BR></font><font size=2 face=Arial><BR>モノクロ画像の場合、ピクセル値は次の関数を使用して変更されます。</p>
       
       <div class="math notranslate nohighlight" style="FONT-SIZE: 13px; MARGIN-BOTTOM: 16px; MARGIN-LEFT: 12px">
         <table style="FONT-FAMILY: monospace; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN: 10px 0px; DISPLAY: inline-table" 
@@ -455,18 +455,22 @@ class="HwtZe"><SPAN class="jCAhz ChMk0b"><SPAN class="ryNqvb"></SPAN></SPAN></SP
         </table>
       </div>
 
-      <P>ストレッチ係数（ベータとも呼ばれます）は、0.0から2000.0までの値を取ることができます。値を大きくすると、より高い画像ストレッチが適用されます。<BR><BR>「ブラックポイント」値の範囲は[0.00000, 0.20000]です。0.2という値は、ブラックポイントが最大可能ADU値の20%に設定されていることを意味します。ブラックポイント未満の値は黒として扱われます。</P>
+      <P>ストレッチ係数（ベータとも呼ばれます）は、0.0から10000.0までの値を取ることができます。値を大きくすると、より高い画像ストレッチが適用されます。<BR><BR>「ブラックポイント」値の範囲は[0.00000, 0.50000]です。0.2という値は、ブラックポイントが最大可能ADU値の20%に設定されていることを意味します。ブラックポイント未満の値は黒として扱われます。</P>
+      
+      <P>「ホワイトポイント」値の範囲は[0.001, 1.0]です。値を小さくすると、銀河の腕など、画像の暗い部分のコントラストが高くなります。そのための余地を作るため、銀河の中心部など最も明るい部分は、細部を保ったまま圧縮されます。1.0では圧縮されません。</P>
       
       <P>rgb_originalは3つのカラーチャネルの平均であるため、1つまたは2つのチャネル値がrgb_originalよりも大きくなり、クリッピングが発生する可能性があります。この問題を緩和するために、RGBブレンドアルゴリズム（チャネルに適用される「ゲイン」を調整するためにGHSAstroツールの開発者によって開発されました）を使用して、そのようなクリッピングが発生しないようにします。</P>
       
       <P>人間加重輝度オプションが<EM><STRONG>チェックされていない</STRONG></EM>場合、rgb_originalは3つのピクセル値の平均になります。チェックされている場合、重みは赤の値が0.2126、緑の値が0.7152、青の値が0.0722に変更され、人間の知覚的な色バランスに近い結果が得られます。</P>
       
-      <P>記の手動調整に加え、「オートストレッチ」ボタンがあり、現在の画像からブラックポイントとベータ値を自動的に推定します。ブラックポイントは、空の背景レベルより2.5シグマ下になるように設定されます。</P>
+      <P>「背景の空を無彩色にする」オプションがチェックされている場合、背景の空のレベルが3つのチャネルで同じになるように、ストレッチの前に赤、緑、青のチャネルがずらされます。これにより、光害やカメラによって生じる色かぶりが取り除かれます。星雲が画像全体を占める場合は、星雲の色が失われるため、チェックを外してください。</P>
+      
+      <P>記の手動調整に加え、「オートストレッチ」ボタンがあり、現在の画像からブラックポイント、ホワイトポイント、ベータ値を自動的に推定します。ブラックポイントは、空の背景レベルより2.8シグマ下になるように設定され、ベータ値は、ストレッチ後に背景の空が最大の明るさの12.5%になるように選ばれます。ホワイトポイントは、ピクセルの99.96%がそれより暗くなるレベルに設定されますが、星野の星が明るく表示されるように、ブラックポイントから最大値までの20%を超えることはありません。銀河の中心部が明るすぎる場合は、ホワイトポイントを大きくしてください。</P>
       
       <P>プレビューチェックボックスがチェックされている場合（デフォルト設定）、パラメータを調整すると（スピンボックスフィールドを直接編集するか、スピンボックスまたはスライダを選択してPage-UpおよびPage-Downキーを使用して粗い変更を行うか、カーソル上下キーを使用して細かい変更を行います）、表示される画像とヒストグラムがパラメータの変更を反映して変化します。ただし、実際に変更を適用するには、適用ボタンを押す必要があります。</P>
       
       <P>ストレッチは「乗算」であることに注意してください。したがって、200.0のストレッチを適用し、次に10.0のストレッチを適用した場合、実質的な画像ストレッチは2000.0になります。</FONT></P></td>
-    <td width="42%" vAlign=top><IMG style="HEIGHT: 533px; WIDTH: 533px" border=0 alt=ASinHストレッチ画像 src="../images/japanese/asinh.png" width=261 height=238 ></td></tr></table><font size=2 face=Arial>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt=ASinHストレッチ画像 src="../images/japanese/asinh.png" width=550 height=442 ></td></tr></table><font size=2 face=Arial>
 <p><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 
