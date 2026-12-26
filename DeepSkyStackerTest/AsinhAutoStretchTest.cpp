@@ -21,7 +21,8 @@ namespace
 	Result autoStretch(const float sky, const float sigma, const double nebula, const double empty, const bool monochrome)
 	{
 		std::mt19937 generator{ 1 };
-		std::normal_distribution<float> noise{ sky, sigma };
+		// Scale unit noise, as a normal_distribution must not have a sigma of zero
+		std::normal_distribution<float> noise{ 0.0f, 1.0f };
 		std::uniform_real_distribution<float> brightness{ 0.0f, 40.0f * sigma };
 
 		// The pixel values are 0 to 1 already, so there is no need to normalise them
@@ -35,7 +36,7 @@ namespace
 				double value = 0.0;
 				if (x >= empty * Width)
 				{
-					value = noise(generator);
+					value = sky + sigma * noise(generator);
 					if (y < nebula * Height)
 						value += brightness(generator);
 				}
