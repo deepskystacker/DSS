@@ -1694,8 +1694,8 @@ Píxeles fríos detectados: %L3 (%L4%)
         <translation>Punto negro</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Los píxeles de este nivel o superior se vuelven blancos.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Redúzcalo para dar más contraste a las partes más débiles. Las partes más brillantes se comprimen.</translation>
     </message>
     <message>
         <source>White Point</source>

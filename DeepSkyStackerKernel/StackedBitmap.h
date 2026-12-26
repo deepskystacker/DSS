@@ -178,7 +178,8 @@ namespace DSS
 		// The offset parameter can be used to adjust the point at which the stretch begins (i.e the black point),
 		// allowing for further fine-tuning of the final image.
 		//
-		// The whitePoint parameter is the level that becomes full brightness: anything above it is clipped.
+		// Lowering the whitePoint parameter gives the fainter pixels more contrast, and compresses the levels
+		// above it.  Nothing is clipped.
 		//
 		// The neutralSky option removes a colour cast of the sky background before the stretch.
 		//

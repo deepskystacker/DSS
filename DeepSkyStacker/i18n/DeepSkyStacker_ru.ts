@@ -1696,8 +1696,8 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>Блэк Пойнт</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Пиксели с этим уровнем и выше становятся белыми.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Уменьшите, чтобы повысить контраст слабых участков. Самые яркие участки сжимаются.</translation>
     </message>
     <message>
         <source>White Point</source>

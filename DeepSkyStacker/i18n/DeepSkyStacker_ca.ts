@@ -1695,8 +1695,8 @@ Píxels freds detectats: %L3 (%L4%)
         <translation>Punt Negre</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Els píxels d'aquest nivell o superior es tornen blancs.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Reduïu-lo per donar més contrast a les parts més febles. Les parts més brillants es comprimeixen.</translation>
     </message>
     <message>
         <source>White Point</source>

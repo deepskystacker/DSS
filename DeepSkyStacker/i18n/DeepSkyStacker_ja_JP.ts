@@ -1680,8 +1680,8 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>ブラックポイント</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>このレベル以上のピクセルは白になります。</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>小さくすると暗い部分のコントラストが上がります。最も明るい部分は圧縮されます。</translation>
     </message>
     <message>
         <source>White Point</source>

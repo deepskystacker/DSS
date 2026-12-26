@@ -1697,8 +1697,8 @@ Zjištěné studené pixely: %L3 (%L4 %)
         <translation>Černý bod</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Pixely na této úrovni nebo nad ní budou bílé.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Snížením zvýšíte kontrast slabších částí. Nejjasnější části se zkomprimují.</translation>
     </message>
     <message>
         <source>White Point</source>

@@ -133,21 +133,37 @@ TEST_CASE("Asinh white point", "[AsinhStretch]")
 	const float beta = GENERATE(0.0f, 50.0f);
 	CAPTURE(beta);
 
-	// The white point becomes 1, as does anything brighter
-	for (const double level : { 0.1, 0.3 })
+	// Nothing is clipped: brighter pixels are always brighter afterwards too, and only full scale becomes 1.
+	// The steps must be smooth, so there is no kink where the compression starts.
+	double previous = 0.0, previousStep = 0.0;
+	for (int i = 1; i <= 100; ++i)
 	{
-		for (const float value : stretch({ level, level, level }, beta, 0.01f, 0.1f))
-			CHECK(value == Catch::Approx(1.0).margin(1e-5));
+		const double level = 0.01 * std::pow(100.0, i / 100.0);
+		const double value = stretch({ level, level, level }, beta, 0.01f, 0.1f)[0];
+		CAPTURE(level);
+		CHECK(value > previous);
+		CHECK(value <= 1.0);
+		if (i > 1)
+			CHECK(std::abs(value - previous - previousStep) < 0.01);
+		previousStep = value - previous;
+		previous = value;
 	}
+	CHECK(previous == Catch::Approx(1.0).margin(1e-5));
+
+	// At the white point the image must still be bright
+	CHECK(stretch({ 0.1, 0.1, 0.1 }, beta, 0.01f, 0.1f)[0] > 0.8f);
+
+	// With the white point at full scale it is the plain asinh function
+	if (beta > 0.0f)
+		CHECK(stretch({ 0.5, 0.5, 0.5 }, beta, 0.0f, 1.0f)[0] == Catch::Approx(std::asinh(beta * 0.5) / std::asinh(beta)).epsilon(1e-4));
 
 	// Below it, the ratio of the colours is kept
 	const auto faint = stretch({ 0.03, 0.02, 0.01 }, beta, 0.0f, 0.1f);
 	CHECK(faint[0] / faint[2] == Catch::Approx(3.0).epsilon(1e-3));
 	CHECK(faint[1] / faint[2] == Catch::Approx(2.0).epsilon(1e-3));
 
-	// If only red would be over 1 it becomes 1, and the order of the colours stays the same
-	const auto red = stretch({ 0.099, 0.05, 0.02 }, 50.0f, 0.0f, 0.1f);
-	CHECK(red[0] == Catch::Approx(1.0).margin(0.01));
+	// A bright, strongly coloured pixel isn't over 1, and keeps the order of its colours
+	const auto red = stretch({ 0.9, 0.2, 0.05 }, beta, 0.0f, 0.1f);
 	CHECK(red[0] <= 1.0f);
 	CHECK(red[1] < red[0]);
 	CHECK(red[2] < red[1]);

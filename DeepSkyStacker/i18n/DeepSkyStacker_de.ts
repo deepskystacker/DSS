@@ -1695,8 +1695,8 @@ Erkannte kalte Pixel: %L3 (%L4%)
         <translation>Schwarzer Punkt</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Pixel mit diesem oder einem höheren Wert werden weiß.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Verringern, um den schwächeren Bereichen mehr Kontrast zu geben. Die hellsten Bereiche werden komprimiert.</translation>
     </message>
     <message>
         <source>White Point</source>

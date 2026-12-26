@@ -1693,8 +1693,8 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>黑点</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>达到或高于此电平的像素将变为白色。</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>减小此值可提高较暗部分的对比度。最亮的部分会被压缩。</translation>
     </message>
     <message>
         <source>White Point</source>

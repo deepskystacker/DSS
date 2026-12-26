@@ -1696,8 +1696,8 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation>Zwart punt</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Pixels op of boven dit niveau worden wit.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Verlaag dit om de zwakkere delen meer contrast te geven. De helderste delen worden gecomprimeerd.</translation>
     </message>
     <message>
         <source>White Point</source>

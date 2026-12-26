@@ -1693,8 +1693,8 @@ Algılanan Soğuk Pikseller: %L3 (%L4%)
         <translation>Siyah Nokta</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Bu seviyedeki veya üzerindeki pikseller beyaz olur.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Sönük bölgelere daha fazla kontrast vermek için azaltın. En parlak bölgeler sıkıştırılır.</translation>
     </message>
     <message>
         <source>White Point</source>

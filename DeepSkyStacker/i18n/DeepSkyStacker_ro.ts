@@ -1696,8 +1696,8 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation>Punct negru</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>Pixelii la acest nivel sau peste el devin albi.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Reduceți pentru a da mai mult contrast părților mai slabe. Părțile cele mai luminoase sunt comprimate.</translation>
     </message>
     <message>
         <source>White Point</source>

@@ -1696,8 +1696,8 @@ Pixel freddi rilevati: %L3 (%L4%)
         <translation>Punto Nero</translation>
     </message>
     <message>
-        <source>Pixels at or above this level become white.</source>
-        <translation>I pixel a questo livello o superiore diventano bianchi.</translation>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Ridurre per dare più contrasto alle parti più deboli. Le parti più luminose vengono compresse.</translation>
     </message>
     <message>
         <source>White Point</source>

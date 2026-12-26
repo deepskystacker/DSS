@@ -694,11 +694,11 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       implies that the blackpoint is set to 20% of the maximum possible ADU 
       value.&nbsp;&nbsp;&nbsp; Values below the black point are treated as being 
       black.</P>
-      <P>The "white point" value has a range of [0.001, 1.0]. Values at or above 
-      the white point become white.&nbsp;&nbsp; Reducing it gives more contrast 
-      to the rest of the image, such as the arms of a galaxy, but the brightest 
-      parts, such as its core, lose their detail.&nbsp;&nbsp; At 1.0 nothing is 
-      cut off.</P>
+      <P>The "white point" value has a range of [0.001, 1.0].&nbsp;&nbsp; Reducing 
+      it gives more contrast to the fainter parts of the image, such as the arms 
+      of a galaxy.&nbsp;&nbsp; To make room for that, the brightest parts, such as 
+      its core, are compressed so that they keep their detail.&nbsp;&nbsp; At 1.0 
+      nothing is compressed.</P>
       <P>As rgb_original is an average of the three colour 
       channels, one or two channel values will be greater than rgb_original and 
       could therefore clip.&nbsp; To mitigate this problem the RGB blend 
@@ -735,7 +735,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       "multiplicative", so if&nbsp; you&nbsp;Apply a&nbsp;stretch of 200.0, and 
       then Apply&nbsp;a stretch of 10.0 the effective image stretch&nbsp;is 
       2000.0.</FONT></P></td>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 515px; WIDTH: 533px" border=0 alt="ASinH stretch image" src="../images/english/asinh.png" width=261 height=238 ></TD></tr></table><font size=2 face=Arial>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 442px; WIDTH: 550px" border=0 alt="ASinH stretch image" src="../images/english/asinh.png" width=550 height=442 ></TD></tr></table><font size=2 face=Arial>
 <p><SPAN 
 style='FONT-SIZE: 12pt; COLOR: black; mso-fareast-font-family: "Times New Roman"'><SPAN 
 style='FONT-SIZE: 12pt; FONT-FAMILY: "Calibri",sans-serif; COLOR: black; mso-fareast-font-family: "Times New Roman"; mso-ansi-language: EN-GB; mso-fareast-language: JA; mso-bidi-language: AR-SA'><SPAN 

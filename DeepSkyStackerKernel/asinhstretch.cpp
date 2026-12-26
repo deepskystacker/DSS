@@ -55,8 +55,10 @@ namespace DSS
 	// The offset parameter can be used to adjust the point at which the stretch begins (i.e the black point),
 	// allowing for further fine-tuning of the final image.
 	//
-	// The whitePoint parameter is the level that becomes full brightness.  Brighter pixels are clipped, but
-	// the fainter ones get more contrast.  At 1.0 nothing is clipped.
+	// The whitePoint parameter is the level that the plain asinh function would take to full brightness.
+	// Lowering it gives the fainter pixels more contrast.  To keep the detail in the brighter ones, such as the
+	// core of a galaxy, the top of the range is compressed so that full scale fits in, rather than clipped.
+	// At 1.0 nothing is compressed.
 	//
 	// The neutralSky option shifts the red, green and blue values so that the sky background is the same in all
 	// three, which makes it grey.  There is only one black point, so without this a strong colour cast would
@@ -101,6 +103,28 @@ namespace DSS
 		float factor_blue = human_luminance ? 0.0722f : 0.3333f;
 		const int RLAYER = 0, GLAYER = 1, BLAYER = 2;
 
+		//
+		// The function that is applied to the luminance.  Up to the shoulder it is the plain asinh function.  Above
+		// that, the rest of its range, up to its value at full scale, is mapped smoothly to what is left below 1:
+		//
+		//		y = shoulder + (1 - shoulder) x slope x t / (1 + (slope - 1) x t)
+		//
+		// where t goes from 0 at the shoulder to 1 at full scale.  The slope is chosen so that the two parts join
+		// without a kink.  With the white point at full scale it is 1, so there is no compression.
+		//
+		constexpr float shoulder{ 0.7f };
+		const auto plain = [=](const float x) { return beta == 0.0f ? x : std::asinh(beta * x) / asinh_beta; };
+		const float highest = std::max(1.0f, plain((1.0f - offset) / range));
+		const float slope = (highest - shoulder) / (1.0f - shoulder);
+		const auto stretch = [=](const float x)
+		{
+			const float y = plain(x);
+			if (y <= shoulder)
+				return y;
+			const float t = std::min(1.0f, (y - shoulder) / (highest - shoulder));
+			return shoulder + (1.0f - shoulder) * slope * t / (1.0f + (slope - 1.0f) * t);
+		};
+
 		std::int64_t i, n = m_lWidth * m_lHeight;
 		if (!m_bMonochrome)		// colour image
 		{
@@ -132,7 +156,8 @@ namespace DSS
 			//         ------------------------------------------------
 			//                (rgb_original x asinh(beta))
 			//
-			// where original and rgb_original have been scaled so that the white point is 1.
+			// where original and rgb_original have been scaled so that the white point is 1.  The bright pixels are
+			// then compressed: see above.
 			//
 			// rgb_original is computed from the pixel values of the three channels using the rgbblend algorithm
 			// rather than using the average of the three  channels.
@@ -161,7 +186,7 @@ namespace DSS
 					prime[chan] = std::max(0.0f, (val[chan] + shift[chan] - offset) / range);
 
 				float x = factor_red * prime[RLAYER] + factor_green * prime[GLAYER] + factor_blue * prime[BLAYER];
-				float k = (x == 0.0f) ? 0.0f : (beta == 0.0f) ? 1.0f : asinhf(beta * x) / (x * asinh_beta);
+				float k = (x == 0.0f) ? 0.0f : stretch(x) / x;
 
 				//
 				// Perform rgbblend processing.  The values stretched by luminance must not be limited to 1, as
@@ -171,7 +196,7 @@ namespace DSS
 				for (int chan = 0; chan < 3; chan++)
 				{
 					data.sf[chan] = prime[chan] * k;
-					data.tf[chan] = std::min(1.0f, (beta == 0.0f) ? prime[chan] : std::asinh(beta * prime[chan]) / asinh_beta);
+					data.tf[chan] = stretch(prime[chan]);
 				}
 				rgbblend(&data, &buf[RLAYER][i], &buf[GLAYER][i], &buf[BLAYER][i], m_CB);
 				// Rounding errors can take the result just over 1
@@ -184,11 +209,9 @@ namespace DSS
 #pragma omp parallel for schedule(static) if (nrProcessors > 1)
 			for (i = 0; i < n; i++)
 			{
-				float x, k;
-				x = buf[RLAYER][i];
+				const float x = buf[RLAYER][i];
 				float xprime = max(0.0f, (x - offset) / range);
-				k = (xprime == 0.0f) ? 0.0f : (beta == 0.0f) ? 1.0f : std::asinh(beta * xprime) / (xprime * asinh_beta);
-				buf[RLAYER][i] = min(1.0f, max(0.0f, (xprime * k)));
+				buf[RLAYER][i] = min(1.0f, stretch(xprime));
 			}
 		}
 	}
