@@ -1695,6 +1695,22 @@ Pixels froids détectés : %L3 (%L4%)</translation>
         <translation>Point noir</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Les pixels à ce niveau ou au-dessus deviennent blancs.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Point blanc</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Supprime la dominante de couleur du fond de ciel. À décocher si une nébuleuse remplit toute l'image.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Fond de ciel neutre</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Luminance pondérée par l&apos;humain</translation>
@@ -1869,8 +1885,8 @@ Clic droit pour modifier les paramètres d&apos;autostretch</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>Étirement ASinH : beta %L1, bp %L2, hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>Étirement ASinH : beta %L1, bp %L2, wp %L3, hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

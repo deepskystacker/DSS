@@ -1693,6 +1693,22 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>黑点</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>达到或高于此电平的像素将变为白色。</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>白点</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>去除天空背景的偏色。如果星云充满整个图像，请取消选中。</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>中性天空背景</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>人为加权亮度</translation>
@@ -1866,8 +1882,8 @@ Right-click to change Autostretch parameters</source>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH 拉伸：β %L1，bp %L2，hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH 拉伸：β %L1，bp %L2, wp %L3，hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

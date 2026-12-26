@@ -68,4 +68,13 @@ namespace DSS
 			value = static_cast<float>(std::abs(value - centre));
 		return median(values);
 	}
+
+	double lowerMedianAbsoluteDeviation(std::vector<float> values)
+	{
+		// median() has moved the lower half of the values to the front.  For an odd
+		// number of values, that includes the median itself.
+		const double centre = median(values);
+		values.resize((values.size() + 1) / 2);
+		return medianAbsoluteDeviation(std::move(values), centre);
+	}
 }

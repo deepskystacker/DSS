@@ -1680,6 +1680,22 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>ブラックポイント</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>このレベル以上のピクセルは白になります。</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>ホワイトポイント</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>背景の空の色かぶりを取り除きます。星雲が画像全体を占める場合はオフにしてください。</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>背景の空を無彩色にする</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>人間工学に基づいた輝度重み付け</translation>
@@ -1853,8 +1869,8 @@ Right-click to change Autostretch parameters</source>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH ストレッチ: beta %L1, bp %L2, hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH ストレッチ: beta %L1, bp %L2, wp %L3, hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

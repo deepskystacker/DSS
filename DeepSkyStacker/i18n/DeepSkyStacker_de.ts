@@ -1695,6 +1695,22 @@ Erkannte kalte Pixel: %L3 (%L4%)
         <translation>Schwarzer Punkt</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Pixel mit diesem oder einem höheren Wert werden weiß.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Weißer Punkt</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Entfernt den Farbstich des Himmelshintergrunds. Deaktivieren, wenn ein Nebel das ganze Bild ausfüllt.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Neutraler Himmelshintergrund</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Vom Menschen gewichtete Leuchtdichte</translation>
@@ -1869,8 +1885,8 @@ Rechts-Klick, um Autostretch parameter zu ändern</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH-Stretch: beta %L1, bp %L2, hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH-Stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

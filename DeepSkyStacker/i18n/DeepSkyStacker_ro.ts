@@ -1696,6 +1696,22 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation>Punct negru</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Pixelii la acest nivel sau peste el devin albi.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Punct alb</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Elimină dominanta de culoare a fundalului cerului. Debifați dacă o nebuloasă umple întreaga imagine.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Fundal de cer neutru</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Luminanță ponderată uman</translation>
@@ -1871,8 +1887,8 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>Întindere ASinH: beta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>Întindere ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

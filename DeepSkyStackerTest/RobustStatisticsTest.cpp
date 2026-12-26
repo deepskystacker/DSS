@@ -42,6 +42,14 @@ TEST_CASE("Median absolute deviation gives the sigma of noise", "[RobustStatisti
 	CHECK(DSS::MadToSigma * DSS::medianAbsoluteDeviation(values, centre) == Catch::Approx(10.0).margin(0.3));
 }
 
+TEST_CASE("Median absolute deviation of the lower half", "[RobustStatistics]")
+{
+	CHECK(DSS::lowerMedianAbsoluteDeviation({}) == 0.0);
+
+	// The median is 5, and the deviations of the lower half are 0, 1, 3
+	CHECK(DSS::lowerMedianAbsoluteDeviation({ 900.0f, 5.0f, 2.0f, 700.0f, 4.0f }) == 1.0);
+}
+
 TEST_CASE("Sampling of pixels", "[RobustStatistics]")
 {
 	const std::vector<float> plane{ 0.0f, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f };

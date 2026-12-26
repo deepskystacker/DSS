@@ -668,7 +668,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       or Stretch</STRONG></font></p>
       <p class=Standard><font size=2 face=Arial       >The ASinH&nbsp;Transformation amplifies the darker 
       areas of the image.&nbsp;&nbsp; The&nbsp;parameters are the 
-      stretch&nbsp;factor (or beta), the black point value, and whether or not 
+      stretch&nbsp;factor (or beta), the black point value, the white point value, and whether or not 
       to use "Human-weighted luminance".<BR></font><font 
       size=2 face=Arial><BR>For 
       monochrome images, pixel values are modified using the following 
@@ -687,13 +687,18 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
         <tr>
           <td style="PADDING: 2px 4px 0px 4px">rgb_original × asinh(stretch)</td></tr></table>
       <P>The stretch factor (otherwise known as beta) can 
-      take values between 0.0 and 2000.0.&nbsp;&nbsp; Larger values result in a 
+      take values between 0.0 and 10000.0.&nbsp;&nbsp; Larger values result in a 
       greater degree of image stretching being applied.<BR 
       ><BR>The "black point" value has 
-      a range of&nbsp;[0.0000,&nbsp;0.20000].&nbsp;&nbsp; The value of 0.2 
+      a range of&nbsp;[0.0000,&nbsp;0.50000].&nbsp;&nbsp; The value of 0.2 
       implies that the blackpoint is set to 20% of the maximum possible ADU 
       value.&nbsp;&nbsp;&nbsp; Values below the black point are treated as being 
       black.</P>
+      <P>The "white point" value has a range of [0.001, 1.0]. Values at or above 
+      the white point become white.&nbsp;&nbsp; Reducing it gives more contrast 
+      to the rest of the image, such as the arms of a galaxy, but the brightest 
+      parts, such as its core, lose their detail.&nbsp;&nbsp; At 1.0 nothing is 
+      cut off.</P>
       <P>As rgb_original is an average of the three colour 
       channels, one or two channel values will be greater than rgb_original and 
       could therefore clip.&nbsp; To mitigate this problem the RGB blend 
@@ -706,10 +711,19 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       when it is set, the weighting changes to 0.2126 for the red value, 0.7152 
       for the green value and 0.0722 for the blue value, which gets results 
       closer to human perceptual color balance.</P>
+      <P>When the Neutral sky background option is ticked, the red, green and blue 
+      channels are shifted before the stretch so that the sky background has the 
+      same level in all three. This removes the colour cast that light pollution 
+      or the camera can cause. Clear it if a nebula fills the whole image, as the 
+      nebula would lose its colour.</P>
       <P>In addition to the manual adjustments described 
       above there is an "Autostretch" button which automatically estimates the 
-      black point and beta values from the current image.&nbsp;&nbsp; The black 
-      point is set to 2.5 sigma below the sky background level.</P>
+      black point, white point and beta values from the current image.&nbsp;&nbsp; The black 
+      point is set to 2.8 sigma below the sky background level, and beta is chosen so 
+      that the sky background is at 12.5% of full brightness after the stretch. The 
+      white point is set to the level that 99.96% of the pixels are below, but no more than 20% of the way from the black 
+      point to full scale, so that the stars in a star field are bright. If the 
+      core of a galaxy is too bright, increase the white point.</P>
       <P>If the Preview check box is ticked (the default 
       setting), then adjusting the parameters (by editing the spin box fields 
       directly, or by selecting the spin box or slider and using the Page-Up 

@@ -1696,6 +1696,22 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation>Zwart punt</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Pixels op of boven dit niveau worden wit.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Wit punt</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Verwijdert de kleurzweem van de hemelachtergrond. Schakel dit uit als een nevel het hele beeld vult.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Neutrale hemelachtergrond</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Mensgewogen luminantie</translation>
@@ -1870,8 +1886,8 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH-rek: bèta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH-rek: bèta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

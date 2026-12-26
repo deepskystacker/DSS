@@ -21,6 +21,7 @@ set(Source_Files
     "AvxEntropyTest.cpp"
     "AvxEntropyTest.h"
     "AvxHistogramTest.cpp"
+    "AsinhAutoStretchTest.cpp"
     "AvxStackingTest.cpp"
     "BilinearParametersTest.cpp"
     "BitMapFillerTest.cpp"

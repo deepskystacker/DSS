@@ -130,6 +130,7 @@ namespace DSS
 		// signal is only emitted when the user has finished changing the value
 		//
 		controls->asinhBPSpinBox->setKeyboardTracking(false);
+		controls->asinhWPSpinBox->setKeyboardTracking(false);
 		controls->asinhStretchSpinBox->setKeyboardTracking(false);
 
 		//
@@ -137,6 +138,7 @@ namespace DSS
 		// only emitted when the user has finished changing the value
 		// 
 		controls->asinhBPSlider->setTracking(false);
+		controls->asinhWPSlider->setTracking(false);
 		controls->asinhStretchSlider->setTracking(false);
 
 		controls->showClipping->setChecked(QSettings{}.value("ShowBlackWhiteClipping", true).toBool());
@@ -174,15 +176,56 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	//
+	// The useful stretch values span several orders of magnitude, so the slider needs a logarithmic scale.
+	// A logarithm can't go down to zero, so the position is asinh(beta / knee) instead: this is linear well
+	// below the knee, and logarithmic well above it.
+	//
+	// Each step of the slider changes the stretch by at least 0.15.  That must be more than the resolution
+	// of the spin box (0.1), as otherwise the rounding could move the slider back to where it was.
+	//
+	int ProcessingDlg::asinhStretchToSlider(const float beta)
+	{
+		return qRound(AsinhStretchSliderMaximum * std::asinh(beta / AsinhStretchSliderKnee)
+			/ std::asinh(StackedBitmap::MaxAsinhBeta / AsinhStretchSliderKnee));
+	}
+
+	float ProcessingDlg::sliderToAsinhStretch(const int position)
+	{
+		const float beta = AsinhStretchSliderKnee * std::sinh(static_cast<float>(position) / AsinhStretchSliderMaximum
+			* std::asinh(StackedBitmap::MaxAsinhBeta / AsinhStretchSliderKnee));
+		// Round to the resolution of the spin box, so that what is shown is what is applied
+		return std::min(std::round(beta * 10.0f) / 10.0f, StackedBitmap::MaxAsinhBeta);
+	}
+
+	//
+	// The scale of the white point slider is logarithmic, from MinAsinhWhitePoint at the left to 1 at the
+	// right.  Each step changes the white point by at least 0.000014, which has to be more than the resolution
+	// of the spin box (0.00001) for the same reason as above.
+	//
+	int ProcessingDlg::asinhWPToSlider(const float whitePoint)
+	{
+		return qRound(AsinhWPSliderMaximum * (1.0f - std::log(whitePoint) / std::log(StackedBitmap::MinAsinhWhitePoint)));
+	}
+
+	float ProcessingDlg::sliderToAsinhWP(const int position)
+	{
+		const float whitePoint = std::pow(StackedBitmap::MinAsinhWhitePoint, 1.0f - static_cast<float>(position) / AsinhWPSliderMaximum);
+		return std::round(whitePoint * 100000.0f) / 100000.0f;
+	}
+
 	void ProcessingDlg::zeroAsinHControls()
 	{
 		const QSignalBlocker betaSpinBoxBlocker(controls->asinhStretchSpinBox);
 		const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 		const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 		const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+		const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+		const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 
 		asinhBeta = 0.0f;
 		asinhBP = 0.0f;
+		asinhWP = 1.0f;		// Full scale, so has no effect
 		controls->asinhStretchSpinBox->setValue(0.0f);
 		controls->asinhStretchSlider->setValue(0);
 		controls->asinhStretchSlider->setSliderPosition(0);
@@ -190,6 +233,9 @@ namespace DSS
 		controls->asinhBPSpinBox->setValue(0.0f);
 		controls->asinhBPSlider->setValue(0);
 		controls->asinhBPSlider->setSliderPosition(0);
+
+		controls->asinhWPSpinBox->setValue(asinhWP);
+		controls->asinhWPSlider->setValue(asinhWPToSlider(asinhWP));
 	}
 
 	void ProcessingDlg::zeroMtfControls()
@@ -258,23 +304,32 @@ namespace DSS
 		const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 		const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 		const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+		const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+		const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 		const QSignalBlocker humanWeightedBlocker(controls->asinhHumanWeighted);
+		const QSignalBlocker neutralSkyBlocker(controls->asinhNeutralSky);
 		const QSignalBlocker previewBlocker(controls->previewCB);
 
 		asinhBeta = DefaultAsinhBeta;
 		asinhBP = DefaultAsinhBP;
+		asinhWP = DefaultAsinhWP;
 
 		controls->asinhStretchSpinBox->setValue(DefaultAsinhBeta);
-		controls->asinhStretchSlider->setValue(qRound(DefaultAsinhBeta * 10.0f));
+		controls->asinhStretchSlider->setValue(asinhStretchToSlider(DefaultAsinhBeta));
 
 		controls->asinhBPSpinBox->setValue(DefaultAsinhBP);
 		controls->asinhBPSlider->setValue(qRound(DefaultAsinhBP * AsinHBPSliderScale));
+
+		controls->asinhWPSpinBox->setValue(DefaultAsinhWP);
+		controls->asinhWPSlider->setValue(asinhWPToSlider(DefaultAsinhWP));
 
 		zeroColourBalanceControls();
 		zeroMtfControls();
 
 		asinhHWLuminance = true;
 		controls->asinhHumanWeighted->setChecked(true);
+		asinhNeutralSky = true;
+		controls->asinhNeutralSky->setChecked(true);
 
 		preview = true;
 		controls->previewCB->setChecked(true);
@@ -313,6 +368,7 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(true);
 				controls->mtfBlueGradient->setVisible(true);
 				controls->mtfLinkButton->setEnabled(true);
+				controls->asinhNeutralSky->setEnabled(true);
 			}
 			else
 			{
@@ -321,6 +377,7 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(false);
 				controls->mtfBlueGradient->setVisible(false);
 				controls->mtfLinkButton->setEnabled(false);
+				controls->asinhNeutralSky->setEnabled(false);
 			}
 			syncMtfSpinBoxesFromModel();
 		}
@@ -397,7 +454,12 @@ namespace DSS
 		connect(controls->asinhBPSlider, &QSlider::valueChanged, this, &ProcessingDlg::asinhBPSliderChanged);
 		connect(this, &ProcessingDlg::asinhBPChanged, this, &ProcessingDlg::asinhBPChangedHandler);
 
+		connect(controls->asinhWPSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::asinhWPSpinBoxChanged);
+		connect(controls->asinhWPSlider, &QSlider::valueChanged, this, &ProcessingDlg::asinhWPSliderChanged);
+		connect(this, &ProcessingDlg::asinhWPChanged, this, &ProcessingDlg::asinhWPChangedHandler);
+
 		connect(controls->asinhHumanWeighted, &QCheckBox::checkStateChanged, this, &ProcessingDlg::asinhHumanWeightedChanged);
+		connect(controls->asinhNeutralSky, &QCheckBox::toggled, this, &ProcessingDlg::asinhNeutralSkyChanged);
 
 		connect(controls->asinhAutostretchButton, &QPushButton::clicked, this, &ProcessingDlg::onAsinhAutostretch);
 
@@ -1290,7 +1352,7 @@ namespace DSS
 			//
 			// Apply the ASinH stretch to the image
 			//
-			bitmap.asinhStretch(asinhBeta, asinhBP, asinhHWLuminance);
+			bitmap.asinhStretch(asinhBeta, asinhBP, asinhWP, asinhHWLuminance, asinhNeutralSky);
 			break;
 
 		case ProcessingFunction::ColourBalance:
@@ -1429,9 +1491,9 @@ namespace DSS
 			//
 			// Apply the ASinH stretch to the image and set the stretch values to zero
 			//
-			bitmap.asinhStretch(asinhBeta, asinhBP, asinhHWLuminance);
-			deepStack.setDescription(tr("ASinH stretch: beta %L1, bp %L2, hw %3")
-				.arg(asinhBeta, 0, 'f', 1).arg(asinhBP, 0, 'f', 4).arg(QVariant(asinhHWLuminance).toString()));
+			bitmap.asinhStretch(asinhBeta, asinhBP, asinhWP, asinhHWLuminance, asinhNeutralSky);
+			deepStack.setDescription(tr("ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5")
+				.arg(asinhBeta, 0, 'f', 1).arg(asinhBP, 0, 'f', 5).arg(asinhWP, 0, 'f', 5).arg(QVariant(asinhHWLuminance).toString()).arg(QVariant(asinhNeutralSky).toString()));
 
 			zeroAsinHControls();
 			break;
@@ -1669,13 +1731,15 @@ namespace DSS
 
 		float beta{ 0.0f };
 		float blackPoint{ 0.0f };
-		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint);
+		float whitePoint{ 1.0f };
+		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint, whitePoint);
 
 		//
 		// Round to the precision the controls can display, so that what is shown is what is applied
 		//
 		asinhBeta = std::round(beta * 10.0f) / 10.0f;
 		asinhBP = std::round(blackPoint * 100000.0f) / 100000.0f;
+		asinhWP = std::round(whitePoint * 100000.0f) / 100000.0f;
 
 		previewTimer.stop();	// Discard any pending slider/spin box change
 
@@ -1684,11 +1748,15 @@ namespace DSS
 			const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 			const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 			const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+			const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+			const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 
 			controls->asinhStretchSpinBox->setValue(asinhBeta);
-			controls->asinhStretchSlider->setValue(qRound(asinhBeta * 10.0f));
+			controls->asinhStretchSlider->setValue(asinhStretchToSlider(asinhBeta));
 			controls->asinhBPSpinBox->setValue(asinhBP);
 			controls->asinhBPSlider->setValue(qRound(asinhBP * AsinHBPSliderScale));
+			controls->asinhWPSpinBox->setValue(asinhWP);
+			controls->asinhWPSlider->setValue(asinhWPToSlider(asinhWP));
 		}
 
 		if (preview) emit onPreview(ProcessingFunction::AsinhStretch);

@@ -571,7 +571,7 @@ Right-click to change Autostretch parameters</string>
                <number>1</number>
               </property>
               <property name="maximum">
-               <double>2000.000000000000000</double>
+               <double>10000.000000000000000</double>
               </property>
               <property name="singleStep">
                <double>1.000000000000000</double>
@@ -589,13 +589,13 @@ Right-click to change Autostretch parameters</string>
              </size>
             </property>
             <property name="maximum">
-             <number>20000</number>
+             <number>500</number>
             </property>
             <property name="singleStep">
-             <number>10</number>
+             <number>1</number>
             </property>
             <property name="pageStep">
-             <number>100</number>
+             <number>25</number>
             </property>
             <property name="orientation">
              <enum>Qt::Orientation::Horizontal</enum>
@@ -642,7 +642,7 @@ Right-click to change Autostretch parameters</string>
                <number>5</number>
               </property>
               <property name="maximum">
-               <double>0.200000000000000</double>
+               <double>0.500000000000000</double>
               </property>
               <property name="singleStep">
                <double>0.000100000000000</double>
@@ -660,10 +660,94 @@ Right-click to change Autostretch parameters</string>
              </size>
             </property>
             <property name="maximum">
-             <number>2000</number>
+             <number>5000</number>
             </property>
             <property name="orientation">
              <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="asinhWPLayout">
+            <item>
+             <widget class="QLabel" name="asinhWPLabel">
+              <property name="text">
+               <string>White Point</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="asinhWPSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>179</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QDoubleSpinBox" name="asinhWPSpinBox">
+              <property name="toolTip">
+               <string>Pixels at or above this level become white.</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>80</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>80</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="decimals">
+               <number>5</number>
+              </property>
+              <property name="minimum">
+               <double>0.001000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>1.000000000000000</double>
+              </property>
+              <property name="singleStep">
+               <double>0.001000000000000</double>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QSlider" name="asinhWPSlider">
+            <property name="maximumSize">
+             <size>
+              <width>400</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="maximum">
+             <number>500</number>
+            </property>
+            <property name="pageStep">
+             <number>25</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="asinhNeutralSky">
+            <property name="toolTip">
+             <string>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</string>
+            </property>
+            <property name="text">
+             <string>Neutral sky background</string>
             </property>
            </widget>
           </item>

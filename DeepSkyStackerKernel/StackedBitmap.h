@@ -149,6 +149,7 @@ namespace DSS
 		int GetGain() const;
 		int GetTotalTime() const;
 		int	GetNrStackedFrames() const;
+		void SetNrStackedFrames(int nrFrames) { m_lNrBitmaps = nrFrames; }
 
 		bool Load(const fs::path& file, QPromise<void>* pProgress = nullptr);
 		void SaveTIFF16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress = nullptr, TIFFCOMPRESSION TiffComp = TC_NONE);
@@ -177,24 +178,39 @@ namespace DSS
 		// The offset parameter can be used to adjust the point at which the stretch begins (i.e the black point),
 		// allowing for further fine-tuning of the final image.
 		//
+		// The whitePoint parameter is the level that becomes full brightness: anything above it is clipped.
+		//
+		// The neutralSky option removes a colour cast of the sky background before the stretch.
+		//
 		// The human_luminance option allows the stretch to be applied in a way that preserves the perceived
 		// luminance of the image, which can help to maintain a more natural appearance.
 		//
 		// Source is in asinhstretch.cpp
 		//
-		void asinhStretch(float beta, float offset, bool human_luminance);
+		void asinhStretch(float beta, float offset, float whitePoint, bool human_luminance, bool neutralSky);
+
+		//
+		// The largest stretch and black point, and the smallest white point, that can be set with the controls.
+		// If these are changed, the limits of the spin boxes and of the black point slider in
+		// ProcessingControls.ui must be too.
+		//
+		static constexpr float MaxAsinhBeta{ 10000.0f };
+		static constexpr float MaxAsinhBlackPoint{ 0.5f };
+		static constexpr float MinAsinhWhitePoint{ 0.001f };
 
 		//
 		// Compute the ASinH stretch parameters for an autostretch:
-		//   - the black point is the 0.1th centile of the luminance distribution,
-		//   - the white point is left at full scale, and
-		//   - beta is chosen so the 90th centile maps to 25% of full intensity.
+		//   - the black point is 2.8 sigma (of the noise) below the sky background,
+		//   - the white point is the level that 99.96% of the pixels are below, but no more than 20% of
+		//     the way from the black point to full scale, and
+		//   - beta is chosen so the sky background maps to 12.5% of full intensity.
+		// The results are limited to MaxAsinhBeta, MaxAsinhBlackPoint and MinAsinhWhitePoint.
 		//
 		// The image data is expected to have been normalised to the range [0.0, 1.0]
 		//
 		// Source is in asinhstretch.cpp
 		//
-		void asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint) const;
+		void asinhComputeAutoStretchParameters(bool human_luminance, float& beta, float& blackPoint, float& whitePoint) const;
 
 		//
 		// Adjust the image colour balance according to the values of:

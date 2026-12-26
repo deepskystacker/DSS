@@ -125,7 +125,20 @@ namespace DSS
 		//
 		static constexpr float DefaultAsinhBeta{ 100.0f };
 		static constexpr float DefaultAsinhBP{ 0.001f };
+		static constexpr float DefaultAsinhWP{ 1.0f };
 		static constexpr float AsinHBPSliderScale{ 10000.0f };
+		static constexpr float AsinhStretchSliderMaximum{ 500.0f };	// As in ProcessingControls.ui
+		static constexpr float AsinhStretchSliderKnee{ 10.0f };		// Where the scale turns from linear to logarithmic
+
+		// Convert between the asinh stretch value and the position of its slider
+		static int asinhStretchToSlider(float beta);
+		static float sliderToAsinhStretch(int position);
+
+		static constexpr float AsinhWPSliderMaximum{ 500.0f };		// As in ProcessingControls.ui
+
+		// Convert between the asinh white point and the position of its slider
+		static int asinhWPToSlider(float whitePoint);
+		static float sliderToAsinhWP(int position);
 
 		bool useLogarithmicHistogram{ false };	// Whether to use a logarithmic scale for the histogram display
 
@@ -154,7 +167,9 @@ namespace DSS
 		//
 		float asinhBeta{ DefaultAsinhBeta };	// Asinh stretch value
 		float asinhBP{ DefaultAsinhBP };		// Asinh black point value
+		float asinhWP{ DefaultAsinhWP };		// Asinh white point value
 		bool asinhHWLuminance{ true };	// Whether to use human weighted luminance for asinh stretch
+		bool asinhNeutralSky{ true };	// Whether to remove the colour cast of the sky for asinh stretch
 		
 		int activeMtfChannel{ 0 }; // 0: Red, 1: Green, 2: Blue
 		bool mtfMonochrome{ false };
@@ -226,6 +241,7 @@ namespace DSS
 
 	signals:
 		void asinhBPChanged(double value);
+		void asinhWPChanged(double value);
 		void asinhStretchChanged(double value);
 
 	public slots:
@@ -249,12 +265,15 @@ namespace DSS
 		// The multipliers and divisors in the slider handlers are to convert between the double values used in the spin boxes
 		// and the integer values used in the sliders.
 		// 
-		// The asinhBP slider and spin box are designed to allow values between 0.00000 and 0.20000.  The spin box has a
+		// The asinhBP slider and spin box are designed to allow values between 0.00000 and 0.50000.  The spin box has a
 		// resolution of 0.00001 and the slider one of 0.0001, hence the multiplier and divisor of 10000.0f
-		// (AsinHBPSliderScale) and the slider maximum of 2000 in ProcessingControls.ui.
+		// (AsinHBPSliderScale) and the slider maximum of 5000 in ProcessingControls.ui.
 		//	
-		// The asinhStretch slider and spin box are designed to allow values between 0.0 and 2000.0f with a resolution of 0.1,
-		// hence the multiplier and divisor of 10.0f.
+		// The asinhStretch slider and spin box are designed to allow values between 0.0 and 10000.0f.  The spin box has a
+		// resolution of 0.1.  The scale of the slider is logarithmic, except near zero: see asinhStretchToSlider().
+		//
+		// The asinhWP slider and spin box are designed to allow values between 0.001 and 1.0.  The spin box has a resolution
+		// of 0.00001, and the scale of the slider is logarithmic: see asinhWPToSlider().
 		//
 		// The slider positions must be rounded: 0.0007f * 10000.0f is just under 7, so a cast to int would move the
 		// slider back to 6.
@@ -317,6 +336,64 @@ namespace DSS
 			setAsinhBP(static_cast<float>(value) / AsinHBPSliderScale);
 		}
 
+		void asinhWPChangedHandler(float value)
+		{
+			if (value != asinhWP)
+			{
+				asinhWP = value;
+				const QSignalBlocker spinBoxBlocker(controls->asinhWPSpinBox);
+				const QSignalBlocker sliderBlocker(controls->asinhWPSlider);
+				controls->asinhWPSpinBox->setValue(value);
+				controls->asinhWPSlider->setValue(asinhWPToSlider(value));
+				//
+				// if preview is enabled, apply the stretch asynchronously to the preview image.
+				// when the preview processing is complete, the apply button will be enabled
+				//
+				if (preview)
+				{
+					// Apply the stretch asynchronously to the preview image.
+					emit onPreview(ProcessingFunction::AsinhStretch);
+				}
+				else controls->asinhApply->setEnabled(true);
+			}
+		}
+
+		void setAsinhWP(double value)
+		{
+			if (value != asinhWP)
+			{
+				previewTimer.stop();	// Stop the timer
+				//
+				// Disconnect the timer so that any previous connections to the asinhWPChanged signal are removed
+				//
+				previewTimer.disconnect();
+
+				//
+				// Now set up so that when the timer expires it will emit the asinhWPChanged signal with the new
+				// value which will call the asinhWPChangedHandler slot to update the preview image with the new
+				// white point value.
+				//
+				previewTimer.callOnTimeout(this, [=, this]() {
+					asinhWPChanged(value);
+						});
+				//
+				// Stop and restart the timer to delay the preview processing until the user has finished
+				// adjusting the slider or spin box.
+				//
+				previewTimer.start();
+			}
+		}
+
+		void asinhWPSpinBoxChanged(double value)
+		{
+			setAsinhWP(value);
+		}
+
+		void asinhWPSliderChanged(int value)
+		{
+			setAsinhWP(sliderToAsinhWP(value));
+		}
+
 		void asinhStretchChangedHandler(float value)
 		{
 			if (value != asinhBeta)
@@ -325,7 +402,7 @@ namespace DSS
 				const QSignalBlocker spinBoxBlocker(controls->asinhStretchSpinBox);
 				const QSignalBlocker sliderBlocker(controls->asinhStretchSlider);
 				controls->asinhStretchSpinBox->setValue(value);
-				controls->asinhStretchSlider->setValue(qRound(value * 10.0f));
+				controls->asinhStretchSlider->setValue(asinhStretchToSlider(value));
 				//
 				// if preview is enabled, apply the stretch asynchronously to the preview image.
 				// when the preview processing is complete, the apply button will be enabled
@@ -372,7 +449,16 @@ namespace DSS
 
 		void asinhStretchSliderChanged(int value)
 		{
-			setAsinhStretch(static_cast<float>(value) / 10.0f);
+			setAsinhStretch(sliderToAsinhStretch(value));
+		}
+
+		void asinhNeutralSkyChanged(bool checked)
+		{
+			asinhNeutralSky = checked;
+			if (preview)
+				emit onPreview(ProcessingFunction::AsinhStretch);
+			else
+				controls->asinhApply->setEnabled(true);
 		}
 
 		void asinhHumanWeightedChanged(Qt::CheckState state)

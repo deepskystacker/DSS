@@ -1696,6 +1696,22 @@ Pixels frios detectados: %L3 (%L4%)
         <translation>Ponto Negro</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Os pixels neste nível ou acima dele ficam brancos.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Ponto Branco</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Remove a dominante de cor do fundo do céu. Desmarque se uma nebulosa preencher toda a imagem.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Fundo do céu neutro</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Luminância ponderada para humanos</translation>
@@ -1870,8 +1886,8 @@ Clique com o botão direito do mouse para alterar os parâmetros de alongamento 
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>Trecho ASinH: beta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>Trecho ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

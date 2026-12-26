@@ -150,6 +150,7 @@
     <ClCompile Include="AvxCfaTest.cpp" />
     <ClCompile Include="AvxEntropyTest.cpp" />
     <ClCompile Include="AvxHistogramTest.cpp" />
+    <ClCompile Include="AsinhAutoStretchTest.cpp" />
     <ClCompile Include="AvxStackingTest.cpp" />
     <ClCompile Include="BilinearParametersTest.cpp" />
     <ClCompile Include="BitMapFillerTest.cpp" />

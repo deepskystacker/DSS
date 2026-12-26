@@ -1693,6 +1693,22 @@ Algılanan Soğuk Pikseller: %L3 (%L4%)
         <translation>Siyah Nokta</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Bu seviyedeki veya üzerindeki pikseller beyaz olur.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Beyaz Nokta</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Gökyüzü arka planının renk sapmasını giderir. Bir bulutsu tüm görüntüyü kaplıyorsa işareti kaldırın.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Nötr gökyüzü arka planı</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>İnsan ağırlıklı parlaklık</translation>
@@ -1866,8 +1882,8 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH germe: beta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH germe: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

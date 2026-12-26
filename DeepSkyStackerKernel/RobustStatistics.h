@@ -84,4 +84,9 @@ namespace DSS
 	// Multiply by MadToSigma to get an estimate of the noise.  The values are taken by
 	// value as they are overwritten: use std::move if they aren't needed afterwards.
 	double medianAbsoluteDeviation(std::vector<float> values, double centre);
+
+	// As medianAbsoluteDeviation, around the median, but using only the lower half of the
+	// values.  It is the same for noise, which is symmetrical, but nebulae and stars are
+	// brighter than the sky, so have less influence on it.
+	double lowerMedianAbsoluteDeviation(std::vector<float> values);
 }

@@ -1696,6 +1696,22 @@ Pixel freddi rilevati: %L3 (%L4%)
         <translation>Punto Nero</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>I pixel a questo livello o superiore diventano bianchi.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Punto Bianco</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Rimuove la dominante di colore del fondo cielo. Deselezionare se una nebulosa riempie l'intera immagine.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Fondo cielo neutro</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Luminanza ponderata umana</translation>
@@ -1870,8 +1886,8 @@ Fai clic con il tasto destro per modificare i parametri di estensione automatica
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>Allungamento ASinH: beta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>Allungamento ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

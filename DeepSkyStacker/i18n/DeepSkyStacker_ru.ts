@@ -1696,6 +1696,22 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>Блэк Пойнт</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Пиксели с этим уровнем и выше становятся белыми.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Точка белого</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Убирает цветовой оттенок фона неба. Снимите флажок, если туманность занимает всё изображение.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Нейтральный фон неба</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Яркость, взвешенная по человеческому признаку</translation>
@@ -1871,8 +1887,8 @@ Right-click to change Autostretch parameters</source>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH stretch: beta %L1, bp %L2, ​​hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH stretch: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>

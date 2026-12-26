@@ -1697,6 +1697,22 @@ Zjištěné studené pixely: %L3 (%L4 %)
         <translation>Černý bod</translation>
     </message>
     <message>
+        <source>Pixels at or above this level become white.</source>
+        <translation>Pixely na této úrovni nebo nad ní budou bílé.</translation>
+    </message>
+    <message>
+        <source>White Point</source>
+        <translation>Bílý bod</translation>
+    </message>
+    <message>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Odstraní barevný nádech pozadí oblohy. Zrušte zaškrtnutí, pokud mlhovina vyplňuje celý snímek.</translation>
+    </message>
+    <message>
+        <source>Neutral sky background</source>
+        <translation>Neutrální pozadí oblohy</translation>
+    </message>
+    <message>
         <location filename="../ui/ProcessingControls.ui" line="675"/>
         <source>Human-weighted luminance</source>
         <translation>Jas vážený lidskou silou</translation>
@@ -1872,8 +1888,8 @@ Klikněte pravým tlačítkem myši pro změnu parametrů automatického roztaž
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1433"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH stretch: beta %L1, bp %L2, hw %3</translation>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</translation>
     </message>
     <message>
         <location filename="../ProcessingDlg.cpp" line="1445"/>
