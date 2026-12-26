@@ -146,6 +146,10 @@ private:
 	QErrorMessage* errorMessageDialog;
 	QLabel* eMDI;		// errorMessageDialogIcon pointer
 	QShortcut* helpShortCut;
+#if !defined(Q_OS_WIN)
+	QProcess* helpProcess{ nullptr };
+#endif // !defined(Q_OS_WIN)
+
 	QString linkColour;
 	QString monitoredFolder;
 	DSS::FolderMonitor* folderMonitor;
