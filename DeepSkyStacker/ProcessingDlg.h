@@ -174,6 +174,9 @@ namespace DSS
 		int activeMtfChannel{ 0 }; // 0: Red, 1: Green, 2: Blue
 		bool mtfMonochrome{ false };
 		MTFStretchParameters mtfParameters {{0.0f, 0.0f, 0.0f}, {0.5f, 0.5f, 0.5f}, {1.0f, 1.0f, 1.0f}};
+		// How much of the colour that the MTF stretch would lose to preserve, in percent
+		static constexpr int DefaultMtfColour{ 60 };
+		int mtfColour{ DefaultMtfColour };
 		float mtfTargetBkg{ 0.125f };
 		float mtfShadowClip{ 2.8f };
 
@@ -580,6 +583,7 @@ namespace DSS
 		void mtfShadowsSpinBoxChanged(double value);
 		void mtfMidtonesSpinBoxChanged(double value);
 		void mtfHighlightsSpinBoxChanged(double value);
+		void mtfColourSliderChanged(int value);
 
 		void onMtfAutostretchSettings();
 

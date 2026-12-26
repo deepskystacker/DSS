@@ -387,6 +387,8 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       <div class=Standard><FONT face=Arial>m &gt; 0.5: 
         中間調を暗くします（カーブを右にシフトさせます）。</FONT></div></LI></UL>
       <p class=Standard><FONT face=Arial>右側のスライダーまたは「ハイライト」スピンボックスでホワイトポイントを設定します。</FONT></p>
+      <p class=Standard><FONT face=Arial>ストレッチを行うと画像の明るい部分の色が薄くなり、たとえば色のついた星が白くなりがちです。「色を保持」スライダーを使うと、これを防ぐことができます。0% では赤、緑、青のチャンネルが別々にストレッチされ、色が最も失われます。100% では各ピクセルの明るさがストレッチされ、色はそのまま保たれます。値を大きくすると画像のカラーノイズも目立ちやすくなるため、デフォルト値の 60% はその中間の設定です。</FONT></p>
+      <p class=Standard><FONT face=Arial>パーセント値はスライダーの右側に表示されます。このスライダーはオートストレッチと手動の設定の両方に適用され、モノクロ画像では使用できません。</FONT></p>
       <p class=Standard><FONT face=Arial>上記の手動調整に加え、「オートストレッチ」ボタンがあります。このボタンの動作は、「リンク」ボタン（「オートストレッチ」ボタンのすぐ左）の設定によって若干異なります。「リンク」がオン（有効）の場合、適用されるストレッチパラメータの計算に使用される画像統計値は、3つのチャンネルすべてにわたる平均として算出されるため、既存の色バランスが維持されます。</FONT></p>
       <p class=Standard><FONT face=Arial>「リンク」がオフ（無効）の場合、統計値はチャンネルごとに計算されるため、各カラーチャンネルが独立して伸縮され、結果として色かぶりを除去する傾向のある暗黙的な背景の中性化が行われます。</FONT></p>
       <p class=Standard><FONT face=Arial>最後に、オートストレッチボタンを右クリックすることで、オートストレッチの計算に使用されるパラメータを調整することができます。これらは、オートストレッチ処理によって適用される非線形性のレベルを制御します。</FONT></p>
@@ -399,7 +401,7 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       Page-Up キーや Page-Down 
       キーで粗い変更を行うか、カーソルキーの上下キーで微調整を行うか）、表示されている画像とヒストグラムがパラメータの変更を反映して変化します。ただし、変更を実際に適用するには 
       [適用] ボタンを押す必要があります。</FONT></FONT></P></td>
-    <td vAlign=top width="42%"><IMG style="HEIGHT: 498px; WIDTH: 531px" border=0 alt="MTF stretch image" src="../images/japanese/mtf.png" width=261  valign="Top"></td></tr></TBODY></table>
+    <td vAlign=top width="42%"><IMG style="HEIGHT: 443px; WIDTH: 562px" border=0 alt="MTF stretch image" src="../images/japanese/mtf.png" width=562 height=443  valign="Top"></td></tr></TBODY></table>
 <P>&nbsp;</P>
 <table id=AutoNumber5 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="85%" border=0>
@@ -517,7 +519,7 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
        <FONT size=3                                           face=Arial>彩度調整</FONT></STRONG></p>
     <p >[彩度] タブでは、画像の彩度とヴィブランスの調整が可能です。通常、この調整は MTF 
       ストレッチを適用した後に実施することをお勧めします。ASinH ストレッチとは異なり、MTF 
-      ストレッチはカラー画像の彩度を下げる傾向があるためです。</p>
+      ストレッチはカラー画像の彩度を下げる傾向があるためです。[MTF ストレッチ] タブの「色を保持」スライダーの値が小さい場合は、特にその傾向が強くなります。</p>
     <p >「彩度シフト」スライダーは、全体的な彩度を制御し、彩度をわずかに下げるか、あるいは上げるかを調整できます。「ヴィブランスのスライダー」を使用すると、画像内のくすんでいて彩度の低い色の彩度を、選択的に高めることができます。</p>
     <p >[プレビュー] 
       チェックボックスがオンになっている場合（デフォルト設定）、パラメータを調整すると（適切なスライダーを選択し、Page Up キーや Page 

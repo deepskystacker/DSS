@@ -34,10 +34,12 @@
 **
 ****************************************************************************/
 #include "pch.h"
+#include <array>
 #include <cstdint>
 #include <algorithm>
 #include <cmath>
 #include <vector>
+#include "DSSTools.h"
 #include "Multitask.h"
 #include "RobustStatistics.h"
 #include "StackedBitmap.h"
@@ -110,6 +112,50 @@ namespace
 			return x;
 
 		return std::clamp(numerator / denominator, 0.0f, 1.0f);
+	}
+
+	//
+	// The weights of red, green and blue in the luminance: those of human vision, as for the asinh stretch
+	//
+	constexpr std::array<float, 3> LuminanceWeights{ 0.2126f, 0.7152f, 0.0722f };
+
+	//
+	// To preserve the colours, all three channels have to be stretched with the same curve, but each has its own
+	// midtone balance.  Fortunately the MTF has a property that solves this.  Written in terms of the "odds" of
+	// a value, x / (1 - x), all it does is to multiply these by a constant:
+	//
+	//		y / (1 - y) = r * x / (1 - x)		where r = (1 - b) / b
+	//
+	// So the curve of each channel can be split into two that are applied one after the other, without changing
+	// the result: first one that is different for each channel, and then one that is the same for all.
+	//
+	// The first ones make the channels match each other, just as the separate curves did.  In particular they make
+	// the sky neutral if Autostretch was used with the channels not linked.  If the three midtone balances are
+	// equal they do nothing.  The common curve does the actual stretching.
+	//
+	struct SplitMidtones
+	{
+		std::array<float, 3> matching;
+		float common;
+	};
+
+	SplitMidtones splitMidtones(const float (&midtoneBalance)[3])
+	{
+		// The constant is zero or infinite at the ends of the range
+		constexpr float Limit = 1.0e-5f;
+		std::array<float, 3> logarithm;
+		float mean = 0.0f;
+		for (size_t channel = 0; channel < 3; ++channel)
+		{
+			const float b = std::clamp(midtoneBalance[channel], Limit, 1.0f - Limit);
+			logarithm[channel] = std::log((1.0f - b) / b);
+			mean += LuminanceWeights[channel] * logarithm[channel];
+		}
+		SplitMidtones result;
+		result.common = 1.0f / (1.0f + std::exp(mean));
+		for (size_t channel = 0; channel < 3; ++channel)
+			result.matching[channel] = 1.0f / (1.0f + std::exp(logarithm[channel] - mean));
+		return result;
 	}
 }
 
@@ -256,7 +302,14 @@ namespace DSS
 	//
 	// Manual MTF Stretch
 	//
-	void StackedBitmap::mtfStretch(const MTFStretchParameters& parameters)
+	// The curve gets flatter towards the bright end, so if red, green and blue are stretched separately, the
+	// differences between them get smaller and the colours of anything bright fade towards white.
+	//
+	// To prevent that the luminance is stretched instead, and all three channels are multiplied by the same
+	// factor, which keeps their ratios.  preserveColour is how much of that result to use: with 0 the channels are
+	// just stretched separately, and with 1 as much colour is kept as fits into the range of brightness.
+	//
+	void StackedBitmap::mtfStretch(const MTFStretchParameters& parameters, const float preserveColour)
 	{
 		const int nrProcessors{ ::Multitask::GetNrProcessors() };
 		const std::int64_t n = static_cast<std::int64_t>(m_lWidth) * m_lHeight;
@@ -281,6 +334,43 @@ namespace DSS
 			{
 				float x = (rangeR > 1.0e-6f) ? std::clamp((buf[0][i] - parameters.clipPoint[0]) / rangeR, 0.0f, 1.0f) : 0.0f;
 				buf[0][i] = applyMTF(parameters.midtoneBalance[0], x);
+			}
+		}
+		else if (preserveColour > 0.0f)
+		{
+			const SplitMidtones midtones = splitMidtones(parameters.midtoneBalance);
+			const float amount = std::min(preserveColour, 1.0f);
+			const float range[3] = { rangeR, rangeG, rangeB };
+			const bool doChannel[3] = { true, true, true };
+
+			#pragma omp parallel for schedule(static) if (nrProcessors > 1)
+			for (std::int64_t i = 0; i < n; i++)
+			{
+				float value[3];
+				float luminance = 0.0f;
+				for (size_t channel = 0; channel < 3; ++channel)
+				{
+					const float x = range[channel] > 1.0e-6f ? (buf[channel][i] - parameters.clipPoint[channel]) / range[channel] : 0.0f;
+					value[channel] = applyMTF(midtones.matching[channel], x);	// Limits it to 0 ... 1
+					luminance += LuminanceWeights[channel] * value[channel];
+				}
+				const float factor = luminance > 0.0f ? applyMTF(midtones.common, luminance) / luminance : 0.0f;
+
+				//
+				// A strongly coloured pixel may need more than full brightness in one channel to keep its colour.
+				// So the values that keep it must not be limited here: rgbblend then mixes in just enough of the
+				// separately stretched ones, which never exceed 1, for the result to fit.
+				//
+				blend_data data{ .sf = { 0.0f }, .tf = { 0.0f }, .do_channel = doChannel };
+				for (size_t channel = 0; channel < 3; ++channel)
+				{
+					data.sf[channel] = value[channel] * factor;
+					data.tf[channel] = applyMTF(midtones.common, value[channel]);
+				}
+				rgbblend(&data, &buf[0][i], &buf[1][i], &buf[2][i], amount);
+				// Rounding errors can take the result just over 1
+				for (size_t channel = 0; channel < 3; ++channel)
+					buf[channel][i] = std::min(1.0f, buf[channel][i]);
 			}
 		}
 		else

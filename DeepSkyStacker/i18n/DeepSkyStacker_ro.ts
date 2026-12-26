@@ -497,7 +497,7 @@ Adăugați listele de fișiere dorite pentru stivuire și apăsați OK pentru a 
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="91"/>
-        <location filename="../ChannelCombination.cpp" line="368"/>
+        <location filename="../ChannelCombination.cpp" line="388"/>
         <source>Remove filter</source>
         <translation>Elimină filtrul</translation>
     </message>
@@ -571,54 +571,54 @@ Faceți clic dreapta oriunde în tabel, chiar dacă este gol, pentru a adăuga u
         <translation>Ieșire B</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="128"/>
+        <location filename="../ChannelCombination.cpp" line="131"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
         <translation>Valoare implicită %L1 (interval permis: de la %L2 la %L3)</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="262"/>
+        <location filename="../ChannelCombination.cpp" line="265"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
         <translation>Combinarea canalelor nu poate fi folosită fără fișierele necesare pentru rezolvarea astrometrică.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="273"/>
+        <location filename="../ChannelCombination.cpp" line="276"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
         <translation>Rezolvarea astrometrică a fost activată, deoarece este necesară pentru combinarea canalelor. Cadrele light înregistrate fără ea trebuie înregistrate din nou.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="358"/>
+        <location filename="../ChannelCombination.cpp" line="378"/>
         <source>Add filter before</source>
         <translation>Adaugă filtru înainte</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="359"/>
+        <location filename="../ChannelCombination.cpp" line="379"/>
         <source>Add filter after</source>
         <translation>Adaugă filtru după</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="361"/>
+        <location filename="../ChannelCombination.cpp" line="381"/>
         <source>Add filter at end</source>
         <translation>Adaugă filtru la sfârșit</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="365"/>
+        <location filename="../ChannelCombination.cpp" line="385"/>
         <source>Move up</source>
         <translation>Mută în sus</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="366"/>
+        <location filename="../ChannelCombination.cpp" line="386"/>
         <source>Move down</source>
         <translation>Mută în jos</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="398"/>
+        <location filename="../ChannelCombination.cpp" line="418"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>Un rând din tabelul canalelor de ieșire nu are nume de filtru. Cadrele fără nume de filtru sunt folosite ca luminanță.
 Dați un nume rândului, eliminați-l sau setați toate valorile lui de ieșire la 0,0 (ceea ce este valid) înainte de a accepta modificările.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="400"/>
+        <location filename="../ChannelCombination.cpp" line="420"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>Filtrul &quot;%1&quot; este un filtru de luminanță și se află și în tabelul canalelor de ieșire.
@@ -1611,12 +1611,12 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="895"/>
         <source>Colour Balance</source>
         <translation>Balansul culorilor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="525"/>
+        <location filename="../ui/ProcessingControls.ui" line="578"/>
         <source>ASinH Image stretch</source>
         <translation>Extinderea imaginii ASinH</translation>
     </message>
@@ -1681,71 +1681,87 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation>Decupare lumini:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="499"/>
+        <location filename="../ui/ProcessingControls.ui" line="552"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Aplicați setările curente de întindere MTF imaginii.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="533"/>
+        <location filename="../ui/ProcessingControls.ui" line="586"/>
         <source>Stretch Factor</source>
         <translation>Factorul de întindere</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="610"/>
+        <location filename="../ui/ProcessingControls.ui" line="663"/>
         <source>Black Point</source>
         <translation>Punct negru</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="748"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Reduceți pentru a da mai mult contrast părților mai slabe. Părțile cele mai luminoase sunt comprimate.</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="728"/>
         <source>White Point</source>
         <translation>Punct alb</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <source>Preserve colour</source>
+        <translation>Păstrează culorile</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
+        <translation>Extinderea face culorile luminoase mai palide. Mutați spre dreapta pentru a preveni acest lucru.
+La 0% canalele roșu, verde și albastru sunt extinse separat. Valorile mai mari fac mai vizibil și zgomotul de culoare.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="800"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Elimină dominanta de culoare a fundalului cerului. Debifați dacă o nebuloasă umple întreaga imagine.</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="803"/>
         <source>Neutral sky background</source>
         <translation>Fundal de cer neutru</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="675"/>
+        <location filename="../ui/ProcessingControls.ui" line="812"/>
         <source>Human-weighted luminance</source>
         <translation>Luminanță ponderată uman</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="832"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Estimează automat punctul de negru și valorile beta din imaginea curentă.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="962"/>
+        <location filename="../ui/ProcessingControls.ui" line="1099"/>
         <source>Saturation</source>
         <translation>Saturație</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="981"/>
+        <location filename="../ui/ProcessingControls.ui" line="1118"/>
         <source>Saturation shift</source>
         <translation>Deplasarea saturației</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1043"/>
+        <location filename="../ui/ProcessingControls.ui" line="1180"/>
         <source>Vibrance</source>
         <translation>Vibranță</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1142"/>
+        <location filename="../ui/ProcessingControls.ui" line="1279"/>
         <source>Preview</source>
         <translation>Previzualizare</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="735"/>
-        <location filename="../ui/ProcessingControls.ui" line="939"/>
-        <location filename="../ui/ProcessingControls.ui" line="1114"/>
+        <location filename="../ui/ProcessingControls.ui" line="555"/>
+        <location filename="../ui/ProcessingControls.ui" line="872"/>
+        <location filename="../ui/ProcessingControls.ui" line="1076"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Aplica</translation>
@@ -1759,22 +1775,22 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="698"/>
+        <location filename="../ui/ProcessingControls.ui" line="835"/>
         <source>Autostretch</source>
         <translation>Reglare automată</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1302"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Afișați pixelii de sub Black Level ca albastru și pixelii de deasupra White Level ca roșu.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1168"/>
+        <location filename="../ui/ProcessingControls.ui" line="1305"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Afișează decuparea umbrelor și a zonelor luminoase</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1385"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reseteaza</translation>
@@ -1783,95 +1799,95 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1248"/>
+        <location filename="../ProcessingDlg.cpp" line="1319"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Vreti sa salvati modificarile?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="583"/>
+        <location filename="../ProcessingDlg.cpp" line="654"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>Imagine TIFF sau FITS (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="469"/>
+        <location filename="../ProcessingDlg.cpp" line="540"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Star Mask creat de DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="470"/>
+        <location filename="../ProcessingDlg.cpp" line="541"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Salvează Mască Stea în %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="656"/>
+        <location filename="../ProcessingDlg.cpp" line="619"/>
+        <location filename="../ProcessingDlg.cpp" line="727"/>
         <source>Failed to load image %1</source>
         <translation>Nu s-a putut încărca imaginea %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="756"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="686"/>
+        <location filename="../ProcessingDlg.cpp" line="757"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 32 bit/ch - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="687"/>
+        <location filename="../ProcessingDlg.cpp" line="758"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 32 bit/ch - rational (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="688"/>
+        <location filename="../ProcessingDlg.cpp" line="759"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="689"/>
+        <location filename="../ProcessingDlg.cpp" line="760"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 32 bit/ch - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="690"/>
+        <location filename="../ProcessingDlg.cpp" line="761"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 32 bit/ch - rational (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="699"/>
+        <location filename="../ProcessingDlg.cpp" line="770"/>
         <source>Save Image</source>
         <translation>Salvați imaginea</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="803"/>
+        <location filename="../ProcessingDlg.cpp" line="874"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Nici o imagine de salvat.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="818"/>
+        <location filename="../ProcessingDlg.cpp" line="889"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Nu exista informatii disponibile</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="841"/>
+        <location filename="../ProcessingDlg.cpp" line="912"/>
         <source>Exposure: %1 </source>
         <translation>Expunere: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="842"/>
+        <location filename="../ProcessingDlg.cpp" line="913"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1881,40 +1897,40 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1420"/>
-        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
-        <translation>Extindere MTF:  R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
+        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
+        <translation>Extindere MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, culori %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1433"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>Întindere ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1445"/>
+        <location filename="../ProcessingDlg.cpp" line="1517"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Balans de culoare: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1456"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Saturație: %L1, Vibranță: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1466"/>
-        <location filename="../ProcessingDlg.cpp" line="1494"/>
-        <location filename="../ProcessingDlg.cpp" line="1533"/>
+        <location filename="../ProcessingDlg.cpp" line="1538"/>
+        <location filename="../ProcessingDlg.cpp" line="1566"/>
+        <location filename="../ProcessingDlg.cpp" line="1605"/>
         <source>Undo %1</source>
         <translation>Anulează %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1483"/>
-        <location filename="../ProcessingDlg.cpp" line="1537"/>
+        <location filename="../ProcessingDlg.cpp" line="1555"/>
+        <location filename="../ProcessingDlg.cpp" line="1609"/>
         <source>Redo %1</source>
         <translation>Refaceți %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1902"/>
+        <location filename="../ProcessingDlg.cpp" line="1988"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Editați parametrii de întindere automată ...</translation>
     </message>

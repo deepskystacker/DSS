@@ -499,7 +499,7 @@ Add the file lists you want to stack and click OK to start the stacking processe
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="91"/>
-        <location filename="../ChannelCombination.cpp" line="368"/>
+        <location filename="../ChannelCombination.cpp" line="388"/>
         <source>Remove filter</source>
         <translation>移除濾光器</translation>
     </message>
@@ -573,54 +573,54 @@ Right-click anywhere in the table, even if it is empty, to add a filter at the e
         <translation>B 輸出</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="128"/>
+        <location filename="../ChannelCombination.cpp" line="131"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
         <translation>預設值 %L1（允許範圍 %L2 至 %L3）</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="262"/>
+        <location filename="../ChannelCombination.cpp" line="265"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
         <translation>缺少天體測量解析所需的檔案，無法使用色版合成。</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="273"/>
+        <location filename="../ChannelCombination.cpp" line="276"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
         <translation>由於色版合成需要，已啟用天體測量解析。未使用天體測量解析進行星點偵測的天體影像必須重新偵測。</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="358"/>
+        <location filename="../ChannelCombination.cpp" line="378"/>
         <source>Add filter before</source>
         <translation>在前面增加濾光器</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="359"/>
+        <location filename="../ChannelCombination.cpp" line="379"/>
         <source>Add filter after</source>
         <translation>在後面增加濾光器</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="361"/>
+        <location filename="../ChannelCombination.cpp" line="381"/>
         <source>Add filter at end</source>
         <translation>在末尾增加濾光器</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="365"/>
+        <location filename="../ChannelCombination.cpp" line="385"/>
         <source>Move up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="366"/>
+        <location filename="../ChannelCombination.cpp" line="386"/>
         <source>Move down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="398"/>
+        <location filename="../ChannelCombination.cpp" line="418"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>輸出色版表格中有一列沒有濾光器名稱。沒有濾光器名稱的影像會當作亮度影像使用。
 請在接受變更之前為該列指定名稱、移除該列，或將其所有輸出值設為 0.0（此值有效）。</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="400"/>
+        <location filename="../ChannelCombination.cpp" line="420"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>濾光器 &quot;%1&quot; 是亮度濾光器，但也出現在輸出色版表格中。
@@ -1611,12 +1611,12 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="895"/>
         <source>Colour Balance</source>
         <translation>色彩平衡</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="525"/>
+        <location filename="../ui/ProcessingControls.ui" line="578"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH 影像拉伸</translation>
     </message>
@@ -1681,71 +1681,87 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation>高光剪裁：</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="499"/>
+        <location filename="../ui/ProcessingControls.ui" line="552"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>將當前的 MTF 拉伸設定套用至影像。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="533"/>
+        <location filename="../ui/ProcessingControls.ui" line="586"/>
         <source>Stretch Factor</source>
         <translation>拉伸係數</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="610"/>
+        <location filename="../ui/ProcessingControls.ui" line="663"/>
         <source>Black Point</source>
         <translation>黑點</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="748"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>減小此值可提高較暗部分的對比度。最亮的部分會被壓縮。</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="728"/>
         <source>White Point</source>
         <translation>白點</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <source>Preserve colour</source>
+        <translation>保留色彩</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
+        <translation>拉伸會使明亮的色彩變淡。向右移動可防止這種情況。
+0% 時，紅、綠、藍色版分別拉伸。數值越高，彩色雜訊也越明顯。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="800"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>去除天空背景的偏色。如果星雲充滿整個影像，請取消選取。</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="803"/>
         <source>Neutral sky background</source>
         <translation>中性天空背景</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="675"/>
+        <location filename="../ui/ProcessingControls.ui" line="812"/>
         <source>Human-weighted luminance</source>
         <translation>人為加權亮度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="832"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>根據目前影像自動估算黑點和 beta 值。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="962"/>
+        <location filename="../ui/ProcessingControls.ui" line="1099"/>
         <source>Saturation</source>
         <translation>飽和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="981"/>
+        <location filename="../ui/ProcessingControls.ui" line="1118"/>
         <source>Saturation shift</source>
         <translation>飽和度偏移</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1043"/>
+        <location filename="../ui/ProcessingControls.ui" line="1180"/>
         <source>Vibrance</source>
         <translation>自然飽和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1142"/>
+        <location filename="../ui/ProcessingControls.ui" line="1279"/>
         <source>Preview</source>
         <translation>預覽</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="735"/>
-        <location filename="../ui/ProcessingControls.ui" line="939"/>
-        <location filename="../ui/ProcessingControls.ui" line="1114"/>
+        <location filename="../ui/ProcessingControls.ui" line="555"/>
+        <location filename="../ui/ProcessingControls.ui" line="872"/>
+        <location filename="../ui/ProcessingControls.ui" line="1076"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>套用</translation>
@@ -1759,22 +1775,22 @@ Right-click to change Autostretch parameters</source>
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="698"/>
+        <location filename="../ui/ProcessingControls.ui" line="835"/>
         <source>Autostretch</source>
         <translation>自動拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1302"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>將低於黑色電平的像素顯示為藍色，將高於白色電平的像素顯示為紅色。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1168"/>
+        <location filename="../ui/ProcessingControls.ui" line="1305"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>顯示陰影和高光剪切</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1385"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>重設</translation>
@@ -1783,95 +1799,95 @@ Right-click to change Autostretch parameters</source>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1248"/>
+        <location filename="../ProcessingDlg.cpp" line="1319"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>要儲存這些改變嗎？</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="583"/>
+        <location filename="../ProcessingDlg.cpp" line="654"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF 或 FITS 影像 (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="469"/>
+        <location filename="../ProcessingDlg.cpp" line="540"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>星點遮罩由DeepSkyStacker製作</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="470"/>
+        <location filename="../ProcessingDlg.cpp" line="541"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>將星點遮罩儲存於 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="656"/>
+        <location filename="../ProcessingDlg.cpp" line="619"/>
+        <location filename="../ProcessingDlg.cpp" line="727"/>
         <source>Failed to load image %1</source>
         <translation>加載圖像 %1 失敗</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="756"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔 每色16 bit (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="686"/>
+        <location filename="../ProcessingDlg.cpp" line="757"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔 每色32 bit - 整數 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="687"/>
+        <location filename="../ProcessingDlg.cpp" line="758"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF檔(每色32 bit - 有理數 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="688"/>
+        <location filename="../ProcessingDlg.cpp" line="759"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS檔 每色16 bit (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="689"/>
+        <location filename="../ProcessingDlg.cpp" line="760"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS檔 每色32 bit - 整數 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="690"/>
+        <location filename="../ProcessingDlg.cpp" line="761"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS 檔 每色32 bit - 有理數 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="699"/>
+        <location filename="../ProcessingDlg.cpp" line="770"/>
         <source>Save Image</source>
         <translation>儲存影像</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="803"/>
+        <location filename="../ProcessingDlg.cpp" line="874"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>沒有可存的照片.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="818"/>
+        <location filename="../ProcessingDlg.cpp" line="889"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>沒有資訊</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="841"/>
+        <location filename="../ProcessingDlg.cpp" line="912"/>
         <source>Exposure: %1 </source>
         <translation>曝光: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="842"/>
+        <location filename="../ProcessingDlg.cpp" line="913"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1879,40 +1895,40 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1420"/>
-        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
-        <translation>MTF 拉伸: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
+        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
+        <translation>MTF 拉伸: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, 色彩 %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1433"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH 拉伸：β %L1，bp %L2, wp %L3，hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1445"/>
+        <location filename="../ProcessingDlg.cpp" line="1517"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>色彩平衡：R %L1，G %L2，B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1456"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>飽和度: %L1, 自然飽和度: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1466"/>
-        <location filename="../ProcessingDlg.cpp" line="1494"/>
-        <location filename="../ProcessingDlg.cpp" line="1533"/>
+        <location filename="../ProcessingDlg.cpp" line="1538"/>
+        <location filename="../ProcessingDlg.cpp" line="1566"/>
+        <location filename="../ProcessingDlg.cpp" line="1605"/>
         <source>Undo %1</source>
         <translation>撤銷 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1483"/>
-        <location filename="../ProcessingDlg.cpp" line="1537"/>
+        <location filename="../ProcessingDlg.cpp" line="1555"/>
+        <location filename="../ProcessingDlg.cpp" line="1609"/>
         <source>Redo %1</source>
         <translation>重做 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1902"/>
+        <location filename="../ProcessingDlg.cpp" line="1988"/>
         <source>Edit autostretch parameters ...</source>
         <translation>編輯自動拉伸參數 ...</translation>
     </message>

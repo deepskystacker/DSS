@@ -498,7 +498,7 @@ Adicione 1º ficheiro da lista que voce quer integrar e clique OK para comecar p
     </message>
     <message>
         <location filename="../ui/ChannelCombination.ui" line="91"/>
-        <location filename="../ChannelCombination.cpp" line="368"/>
+        <location filename="../ChannelCombination.cpp" line="388"/>
         <source>Remove filter</source>
         <translation>Remover filtro</translation>
     </message>
@@ -572,54 +572,54 @@ Clique com o botão direito em qualquer lugar da tabela, mesmo que ela esteja va
         <translation>Saída B</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="128"/>
+        <location filename="../ChannelCombination.cpp" line="131"/>
         <source>Default %L1 (permitted range %L2 to %L3)</source>
         <translation>Padrão: %L1 (intervalo permitido: de %L2 a %L3)</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="262"/>
+        <location filename="../ChannelCombination.cpp" line="265"/>
         <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
         <translation>A combinação de canais não pode ser usada sem os arquivos necessários para a resolução astrométrica.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="273"/>
+        <location filename="../ChannelCombination.cpp" line="276"/>
         <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
         <translation>A resolução astrométrica foi ativada, pois a combinação de canais precisa dela. Os fotogramas de luz registrados sem ela devem ser registrados novamente.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="358"/>
+        <location filename="../ChannelCombination.cpp" line="378"/>
         <source>Add filter before</source>
         <translation>Adicionar filtro antes</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="359"/>
+        <location filename="../ChannelCombination.cpp" line="379"/>
         <source>Add filter after</source>
         <translation>Adicionar filtro depois</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="361"/>
+        <location filename="../ChannelCombination.cpp" line="381"/>
         <source>Add filter at end</source>
         <translation>Adicionar filtro no final</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="365"/>
+        <location filename="../ChannelCombination.cpp" line="385"/>
         <source>Move up</source>
         <translation>Mover para cima</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="366"/>
+        <location filename="../ChannelCombination.cpp" line="386"/>
         <source>Move down</source>
         <translation>Mover para baixo</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="398"/>
+        <location filename="../ChannelCombination.cpp" line="418"/>
         <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
 Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>Uma linha da tabela de canais de saída não tem nome de filtro. Fotogramas sem nome de filtro são usados como luminância.
 Dê um nome à linha, remova-a ou defina todos os seus valores de saída como 0,0 (o que é válido) antes de aceitar as alterações.</translation>
     </message>
     <message>
-        <location filename="../ChannelCombination.cpp" line="400"/>
+        <location filename="../ChannelCombination.cpp" line="420"/>
         <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
 Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
         <translation>O filtro &quot;%1&quot; é um filtro de luminância e também está na tabela de canais de saída.
@@ -1611,12 +1611,12 @@ Pixels frios detectados: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="895"/>
         <source>Colour Balance</source>
         <translation>Equilíbrio de cores</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="525"/>
+        <location filename="../ui/ProcessingControls.ui" line="578"/>
         <source>ASinH Image stretch</source>
         <translation>Estiramento ASinH</translation>
     </message>
@@ -1681,71 +1681,87 @@ Pixels frios detectados: %L3 (%L4%)
         <translation>Recorte de realce:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="499"/>
+        <location filename="../ui/ProcessingControls.ui" line="552"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Aplique as configurações atuais de alongamento MTF à imagem.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="533"/>
+        <location filename="../ui/ProcessingControls.ui" line="586"/>
         <source>Stretch Factor</source>
         <translation>Fator de alongamento</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="610"/>
+        <location filename="../ui/ProcessingControls.ui" line="663"/>
         <source>Black Point</source>
         <translation>Ponto Negro</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="748"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Reduza para dar mais contraste às partes mais fracas. As partes mais brilhantes são comprimidas.</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="728"/>
         <source>White Point</source>
         <translation>Ponto Branco</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <source>Preserve colour</source>
+        <translation>Preservar as cores</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
+        <translation>O estiramento torna as cores brilhantes mais pálidas. Mova para a direita para evitar isso.
+Com 0% os canais vermelho, verde e azul são estirados separadamente. Valores mais altos também tornam o ruído de cor mais visível.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="800"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Remove a dominante de cor do fundo do céu. Desmarque se uma nebulosa preencher toda a imagem.</translation>
     </message>
     <message>
+        <location filename="../ui/ProcessingControls.ui" line="803"/>
         <source>Neutral sky background</source>
         <translation>Fundo do céu neutro</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="675"/>
+        <location filename="../ui/ProcessingControls.ui" line="812"/>
         <source>Human-weighted luminance</source>
         <translation>Luminância ponderada para humanos</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="832"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Estima automaticamente o ponto preto e os valores beta a partir da imagem atual.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="962"/>
+        <location filename="../ui/ProcessingControls.ui" line="1099"/>
         <source>Saturation</source>
         <translation>Saturação</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="981"/>
+        <location filename="../ui/ProcessingControls.ui" line="1118"/>
         <source>Saturation shift</source>
         <translation>Deslocamento de saturação</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1043"/>
+        <location filename="../ui/ProcessingControls.ui" line="1180"/>
         <source>Vibrance</source>
         <translation>Vibratilidade</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1142"/>
+        <location filename="../ui/ProcessingControls.ui" line="1279"/>
         <source>Preview</source>
         <translation>Pré-visualização</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="735"/>
-        <location filename="../ui/ProcessingControls.ui" line="939"/>
-        <location filename="../ui/ProcessingControls.ui" line="1114"/>
+        <location filename="../ui/ProcessingControls.ui" line="555"/>
+        <location filename="../ui/ProcessingControls.ui" line="872"/>
+        <location filename="../ui/ProcessingControls.ui" line="1076"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Aplicar</translation>
@@ -1759,22 +1775,22 @@ Clique com o botão direito do mouse para alterar os parâmetros de alongamento 
     </message>
     <message>
         <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="698"/>
+        <location filename="../ui/ProcessingControls.ui" line="835"/>
         <source>Autostretch</source>
         <translation>Autoajuste</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1302"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Mostre os pixels abaixo do Black Level como azuis e os pixels acima do White Level como vermelhos.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1168"/>
+        <location filename="../ui/ProcessingControls.ui" line="1305"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Mostrar recorte de sombras e realces</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1385"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Anular</translation>
@@ -1783,95 +1799,95 @@ Clique com o botão direito do mouse para alterar os parâmetros de alongamento 
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1248"/>
+        <location filename="../ProcessingDlg.cpp" line="1319"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Guardar as modificacoes?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="583"/>
+        <location filename="../ProcessingDlg.cpp" line="654"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>Imagem TIFF ou FITS (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="469"/>
+        <location filename="../ProcessingDlg.cpp" line="540"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Mascara d estrela criado por DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="470"/>
+        <location filename="../ProcessingDlg.cpp" line="541"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Guardando mascara estrela em %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="656"/>
+        <location filename="../ProcessingDlg.cpp" line="619"/>
+        <location filename="../ProcessingDlg.cpp" line="727"/>
         <source>Failed to load image %1</source>
         <translation>Falha ao carregar a imagem %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="756"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Imagem 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="686"/>
+        <location filename="../ProcessingDlg.cpp" line="757"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Imagem 32 bit/ch - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="687"/>
+        <location filename="../ProcessingDlg.cpp" line="758"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Imagem 32 bit/ch - rational (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="688"/>
+        <location filename="../ProcessingDlg.cpp" line="759"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Imagem 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="689"/>
+        <location filename="../ProcessingDlg.cpp" line="760"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Imagem 32 bit/ch - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="690"/>
+        <location filename="../ProcessingDlg.cpp" line="761"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Imagem 32 bit/ch - rational (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="699"/>
+        <location filename="../ProcessingDlg.cpp" line="770"/>
         <source>Save Image</source>
         <translation>Salvar imagem</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="803"/>
+        <location filename="../ProcessingDlg.cpp" line="874"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Nao existe foto para guardar.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="818"/>
+        <location filename="../ProcessingDlg.cpp" line="889"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Sem informacao disponivel</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="841"/>
+        <location filename="../ProcessingDlg.cpp" line="912"/>
         <source>Exposure: %1 </source>
         <translation>Exposicao: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="842"/>
+        <location filename="../ProcessingDlg.cpp" line="913"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1880,40 +1896,40 @@ Clique com o botão direito do mouse para alterar os parâmetros de alongamento 
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1420"/>
-        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
-        <translation>Estiramento MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
+        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
+        <translation>Estiramento MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, cor %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1433"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>Trecho ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1445"/>
+        <location filename="../ProcessingDlg.cpp" line="1517"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Equilíbrio de cores: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1456"/>
+        <location filename="../ProcessingDlg.cpp" line="1528"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Saturação: %L1, Vibratilidade: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1466"/>
-        <location filename="../ProcessingDlg.cpp" line="1494"/>
-        <location filename="../ProcessingDlg.cpp" line="1533"/>
+        <location filename="../ProcessingDlg.cpp" line="1538"/>
+        <location filename="../ProcessingDlg.cpp" line="1566"/>
+        <location filename="../ProcessingDlg.cpp" line="1605"/>
         <source>Undo %1</source>
         <translation>Desfazer %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1483"/>
-        <location filename="../ProcessingDlg.cpp" line="1537"/>
+        <location filename="../ProcessingDlg.cpp" line="1555"/>
+        <location filename="../ProcessingDlg.cpp" line="1609"/>
         <source>Redo %1</source>
         <translation>Refazer %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1902"/>
+        <location filename="../ProcessingDlg.cpp" line="1988"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Editar parâmetros de alongamento automático ...</translation>
     </message>

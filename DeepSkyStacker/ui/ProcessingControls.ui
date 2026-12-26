@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>993</width>
+    <width>1003</width>
     <height>418</height>
    </rect>
   </property>
@@ -18,13 +18,13 @@
     <widget class="QWidget" name="widget" native="true">
      <property name="minimumSize">
       <size>
-       <width>450</width>
+       <width>460</width>
        <height>370</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>450</width>
+       <width>460</width>
        <height>370</height>
       </size>
      </property>
@@ -33,13 +33,13 @@
        <widget class="QTabWidget" name="tabWidget">
         <property name="minimumSize">
          <size>
-          <width>440</width>
+          <width>450</width>
           <height>0</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>440</width>
+          <width>450</width>
           <height>16777215</height>
          </size>
         </property>
@@ -220,7 +220,7 @@ Right-click to change Autostretch parameters</string>
                <widget class="QLabel" name="mtfShadowClipLabel">
                 <property name="minimumSize">
                  <size>
-                  <width>180</width>
+                  <width>190</width>
                   <height>0</height>
                  </size>
                 </property>
@@ -396,7 +396,7 @@ Right-click to change Autostretch parameters</string>
                <widget class="QLabel" name="mtfHighlightClipLabel">
                 <property name="minimumSize">
                  <size>
-                  <width>180</width>
+                  <width>190</width>
                   <height>0</height>
                  </size>
                 </property>
@@ -462,6 +462,59 @@ Right-click to change Autostretch parameters</string>
                </widget>
               </item>
              </layout>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_MTFColour">
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="mtfColourLabel">
+              <property name="text">
+               <string>Preserve colour</string>
+              </property>
+              <property name="indent">
+               <number>5</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="mtfColourSlider">
+              <property name="toolTip">
+               <string>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</string>
+              </property>
+              <property name="maximum">
+               <number>100</number>
+              </property>
+              <property name="pageStep">
+               <number>10</number>
+              </property>
+              <property name="value">
+               <number>60</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="mtfColourValueLabel">
+              <property name="minimumSize">
+               <size>
+                <width>40</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">60%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+              </property>
+             </widget>
             </item>
            </layout>
           </item>
@@ -584,7 +637,7 @@ Right-click to change Autostretch parameters</string>
            <widget class="QSlider" name="asinhStretchSlider">
             <property name="maximumSize">
              <size>
-              <width>400</width>
+              <width>410</width>
               <height>16777215</height>
              </size>
             </property>
@@ -655,7 +708,7 @@ Right-click to change Autostretch parameters</string>
            <widget class="QSlider" name="asinhBPSlider">
             <property name="maximumSize">
              <size>
-              <width>400</width>
+              <width>410</width>
               <height>16777215</height>
              </size>
             </property>
@@ -726,7 +779,7 @@ Right-click to change Autostretch parameters</string>
            <widget class="QSlider" name="asinhWPSlider">
             <property name="maximumSize">
              <size>
-              <width>400</width>
+              <width>410</width>
               <height>16777215</height>
              </size>
             </property>
@@ -1259,13 +1312,13 @@ Right-click to change Autostretch parameters</string>
        <widget class="QWidget" name="buttonWidget" native="true">
         <property name="minimumSize">
          <size>
-          <width>430</width>
+          <width>440</width>
           <height>0</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>430</width>
+          <width>440</width>
           <height>16777215</height>
          </size>
         </property>

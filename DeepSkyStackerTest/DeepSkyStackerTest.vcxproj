@@ -160,6 +160,7 @@
     <ClCompile Include="MatchingStarsTest.cpp" />
     <ClCompile Include="MosaicAlignTest.cpp" />
     <ClCompile Include="MosaicSkyTest.cpp" />
+    <ClCompile Include="MtfStretchTest.cpp" />
     <ClCompile Include="RobustStatisticsTest.cpp" />
     <ClCompile Include="OpenMpTest.cpp" />
     <ClCompile Include="PixelIteratorTest.cpp" />

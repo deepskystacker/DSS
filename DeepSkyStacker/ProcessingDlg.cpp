@@ -326,6 +326,12 @@ namespace DSS
 		zeroColourBalanceControls();
 		zeroMtfControls();
 
+		// Like the check boxes below this is a preference, so zeroMtfControls() leaves it as it is
+		const QSignalBlocker mtfColourBlocker(controls->mtfColourSlider);
+		mtfColour = DefaultMtfColour;
+		controls->mtfColourSlider->setValue(mtfColour);
+		controls->mtfColourValueLabel->setText(QString{ "%L1%" }.arg(mtfColour));
+
 		asinhHWLuminance = true;
 		controls->asinhHumanWeighted->setChecked(true);
 		asinhNeutralSky = true;
@@ -368,6 +374,7 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(true);
 				controls->mtfBlueGradient->setVisible(true);
 				controls->mtfLinkButton->setEnabled(true);
+				controls->mtfColourSlider->setEnabled(true);
 				controls->asinhNeutralSky->setEnabled(true);
 			}
 			else
@@ -377,6 +384,7 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(false);
 				controls->mtfBlueGradient->setVisible(false);
 				controls->mtfLinkButton->setEnabled(false);
+				controls->mtfColourSlider->setEnabled(false);
 				controls->asinhNeutralSky->setEnabled(false);
 			}
 			syncMtfSpinBoxesFromModel();
@@ -426,6 +434,7 @@ namespace DSS
 		connect(controls->mtfShadowsSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfShadowsSpinBoxChanged);
 		connect(controls->mtfMidtonesSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfMidtonesSpinBoxChanged);
 		connect(controls->mtfHighlightsSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfHighlightsSpinBoxChanged);
+		connect(controls->mtfColourSlider, &QSlider::valueChanged, this, &ProcessingDlg::mtfColourSliderChanged);
 
 		connect(&mtfSliderTimer, &QTimer::timeout, this, [this]() {
 			if (preview) emit onPreview(ProcessingFunction::MtfStretch);
@@ -1345,7 +1354,7 @@ namespace DSS
 			//
 			// Apply the MTF stretch using specific shadow, midtone, and highlight parameters
 			//
-			bitmap.mtfStretch(mtfParameters);
+			bitmap.mtfStretch(mtfParameters, static_cast<float>(mtfColour) / 100.0f);
 			break;
 
 		case ProcessingFunction::AsinhStretch:
@@ -1478,11 +1487,12 @@ namespace DSS
 			//
 			// Apply the MTF stretch and set the stretch values to zero
 			//
-			bitmap.mtfStretch(mtfParameters);
-			deepStack.setDescription(tr("MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9")
+			bitmap.mtfStretch(mtfParameters, static_cast<float>(mtfColour) / 100.0f);
+			deepStack.setDescription(tr("MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%")
 				.arg(mtfParameters.clipPoint[0], 0, 'f', 4).arg(mtfParameters.midtoneBalance[0], 0, 'f', 4).arg(mtfParameters.whitePoint[0], 0, 'f', 4)
 				.arg(mtfParameters.clipPoint[1], 0, 'f', 4).arg(mtfParameters.midtoneBalance[1], 0, 'f', 4).arg(mtfParameters.whitePoint[1], 0, 'f', 4)
-				.arg(mtfParameters.clipPoint[2], 0, 'f', 4).arg(mtfParameters.midtoneBalance[2], 0, 'f', 4).arg(mtfParameters.whitePoint[2], 0, 'f', 4));
+				.arg(mtfParameters.clipPoint[2], 0, 'f', 4).arg(mtfParameters.midtoneBalance[2], 0, 'f', 4).arg(mtfParameters.whitePoint[2], 0, 'f', 4)
+				.arg(mtfColour));
 
 			zeroMtfControls();
 			break;
@@ -1682,6 +1692,14 @@ namespace DSS
 				emit onPreview(ProcessingFunction::ColourBalance);
 			}
 		}
+	}
+
+	void ProcessingDlg::mtfColourSliderChanged(const int value)
+	{
+		mtfColour = value;
+		controls->mtfColourValueLabel->setText(QString{ "%L1%" }.arg(value));
+		// Wait until the slider stops moving before doing the work
+		mtfSliderTimer.start(mtfPreviewDelay);
 	}
 
 	void ProcessingDlg::onLinkToggled()

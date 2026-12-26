@@ -152,6 +152,11 @@ Changes for DeepSkyStacker 6.3.1 Beta 2
 21. Correct about 100 labels and messages in the Dutch translation that were wrong or misspelt.   For example, "Median"
     was translated as "Rechtlijnig", which means rectilinear, and is now "Mediaan".
 
+22. Add a "Preserve colour" slider to the MTF stretch tab.   The MTF stretch made the colours of anything bright, such
+    as stars and the cores of galaxies, fade towards white.   The slider sets how much of that to prevent: at 0% the
+    result is the same as before, and at 100% as much of the colour as possible is kept.   The default is 60%, so
+    images will look more colourful than before.   Higher values also make colour noise in the sky more visible.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 

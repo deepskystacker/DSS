@@ -268,9 +268,12 @@ namespace DSS
 		// Apply a manual MTF stretch using specific shadow (black point), midtone, and highlight (white point)
 		// parameters, similar to a Levels adjustment.
 		//
+		// Stretching the three channels separately makes bright colours paler.  The preserveColour parameter,
+		// from 0 to 1, says how much of that to prevent.  It has no effect on monochrome images.
+		//
 		// Source is in mtfstretch.cpp
 		//
-		void mtfStretch(const MTFStretchParameters& parameters);
+		void mtfStretch(const MTFStretchParameters& parameters, float preserveColour);
 
 		void Clear();
 		int	GetWidth() const;
