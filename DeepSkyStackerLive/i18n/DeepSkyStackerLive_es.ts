@@ -774,7 +774,12 @@ En este punto todas las imágenes que van llegando serán apiladas (y previament
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>Ayuda DeepSkyStacker.chm</translation>
+        <translation>DeepSkyStacker Help_ES.chm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>spanish/live.htm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

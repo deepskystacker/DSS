@@ -769,7 +769,12 @@ Aqui todas as entradas (primeiro registadas) serao integradas.
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>DeepSkyStacker Ajuda.chm</translation>
+        <translation>DeepSkyStacker Help_PT.chm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>portuguese/live.htm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

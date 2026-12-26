@@ -774,7 +774,12 @@ A partir de ce moment toutes les images entrantes (et celles déjà enregistrée
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>Aide DeepSkyStacker.chm</translation>
+        <translation>DeepSkyStacker Help_FR.chm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>french/live.htm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

@@ -776,6 +776,11 @@ Ab jetzt werden alle eingehenden (und die zuvor bereits registrierten) Bilder ge
         <translation>DeepSkyStacker Help_DE.chm</translation>
     </message>
     <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>german/live.htm</translation>
+    </message>
+    <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>
         <source>You cannot change the monitored folder while monitoring.</source>
         <comment>IDS_CANTCHANGEMONITOREDFOLDER</comment>

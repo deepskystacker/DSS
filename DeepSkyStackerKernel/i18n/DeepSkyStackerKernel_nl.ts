@@ -21,7 +21,7 @@
     <message>
         <location filename="../BitmapExt.cpp" line="1064"/>
         <source>%1 does not exist or is not a file</source>
-        <translation>%1 niet bestaat of geen bestand is</translation>
+        <translation>%1 bestaat niet of is geen bestand</translation>
     </message>
     <message>
         <location filename="../BitmapExt.cpp" line="1417"/>
@@ -379,7 +379,7 @@
         <location filename="../DSSProgress.cpp" line="129"/>
         <source>Estimated remaining time: Unknown</source>
         <comment>IDS_ESTIMATEDUNKNOWN</comment>
-        <translation>Geen informatie beschikbaar</translation>
+        <translation>Geschatte resterende tijd: onbekend</translation>
     </message>
     <message>
         <location filename="../DSSProgress.cpp" line="144"/>
@@ -454,7 +454,7 @@
         <location filename="../DarkFrame.cpp" line="586"/>
         <source>Computing Dark Optimization parameters</source>
         <comment>IDS_COMPUTINGDARKOPTIMIZATIONFACTOR</comment>
-        <translation>Berekenen Dark Optimatisatie parameters</translation>
+        <translation>Berekenen Dark Optimalisatie parameters</translation>
     </message>
     <message>
         <location filename="../DarkFrame.cpp" line="1326"/>
@@ -582,7 +582,7 @@ U kunt de instellingen voor DATAMIN en DATAMAX wijzigen op het tabblad FITS van 
         <location filename="../FITSUtil.cpp" line="1318"/>
         <source>DeepSkyStacker will not de-Bayer 8 bit images</source>
         <comment>IDS_8BIT_FITS_NODEBAYER</comment>
-        <translation>DeepSkyStacker non de-Bayer immagini a 8 bit</translation>
+        <translation>DeepSkyStacker debayert geen 8-bits afbeeldingen</translation>
     </message>
     <message>
         <location filename="../FITSUtil.cpp" line="1723"/>
@@ -606,7 +606,7 @@ heeft de status %2 geretourneerd, de fouttekst is:
         <location filename="../FlatFrame.cpp" line="125"/>
         <source>Calibrating Master Flat</source>
         <comment>IDS_NORMALIZINGMASTERFLAT</comment>
-        <translation>Kalibreren Master Flat</translation>
+        <translation>Calibreren Master Flat</translation>
     </message>
 </context>
 <context>
@@ -670,7 +670,7 @@ heeft de status %2 geretourneerd, de fouttekst is:
         <location filename="../RAWUtils.cpp" line="446"/>
         <source>Sorry, LibRaw doesn&apos;t support your %1 camera</source>
         <comment>IDS_CAMERA_NOT_SUPPORTED</comment>
-        <translation>Sorry, LibRaw ondersteund uw %1 camera niet</translation>
+        <translation>Sorry, LibRaw ondersteunt uw %1 camera niet</translation>
     </message>
 </context>
 <context>
@@ -712,7 +712,7 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../RegisterEngine.cpp" line="1385"/>
         <source>Computing luminances %1</source>
         <comment>IDS_COMPUTINGLUMINANCE</comment>
-        <translation>Berekening verlichtingen %1</translation>
+        <translation>Berekenen luminanties %1</translation>
     </message>
     <message>
         <location filename="../RegisterEngine.cpp" line="1646"/>
@@ -746,7 +746,7 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../RegisterEngine.cpp" line="1899"/>
         <source>Registering %1 of %2</source>
         <comment>IDS_REGISTERINGPICTURE</comment>
-        <translation>Registreren %1 op %2</translation>
+        <translation>Registreren %1 van %2</translation>
     </message>
 </context>
 <context>
@@ -834,13 +834,13 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../ImageListModel.cpp" line="637"/>
         <source>%1 hr %2 mn %3 s </source>
         <comment>IDS_EXPOSURETIME3</comment>
-        <translation>Belichting: %1 uur %2 mn %3 s </translation>
+        <translation>%1 uur %2 mn %3 s </translation>
     </message>
     <message>
         <location filename="../ImageListModel.cpp" line="642"/>
         <source>%1 mn %2 s </source>
         <comment>IDS_EXPOSURETIME2</comment>
-        <translation>Belichting: %1 mn %2 s </translation>
+        <translation>%1 mn %2 s </translation>
     </message>
     <message>
         <location filename="../ImageListModel.cpp" line="646"/>
@@ -859,13 +859,13 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../FrameInfoSupport.h" line="22"/>
         <source>%1 hr %2 mn %3 s</source>
         <comment>IDS_EXPOSURETIME3</comment>
-        <translation>Belichting: %1 uur %2 mn %3 s</translation>
+        <translation>%1 uur %2 mn %3 s</translation>
     </message>
     <message>
         <location filename="../FrameInfoSupport.h" line="27"/>
         <source>%1 mn %2 s</source>
         <comment>IDS_EXPOSURETIME2</comment>
-        <translation>Belichting: %1 mn %2 s</translation>
+        <translation>%1 mn %2 s</translation>
     </message>
     <message>
         <location filename="../FrameInfoSupport.h" line="31"/>
@@ -925,13 +925,13 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../StackingEngine.cpp" line="3193"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
-        <translation>Bi-oppervlak</translation>
+        <translation>Bi-kwadratisch</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3196"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
-        <translation>Bi-kubus</translation>
+        <translation>Bi-kubisch</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3199"/>
@@ -1026,7 +1026,7 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../StackingEngine.cpp" line="3313"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
-        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemidddeld.</translation>
+        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemiddeld.</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3326"/>
@@ -1039,20 +1039,20 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../StackingEngine.cpp" line="3379"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3348"/>
         <location filename="../StackingEngine.cpp" line="3384"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
-        <translation>Waarschuwing: Gain komt niet overeen met Light foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3387"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3404"/>
@@ -1065,20 +1065,20 @@ Gebruik de registratie-instellingen in DeepSkyStacker om ze te downloaden of om 
         <location filename="../StackingEngine.cpp" line="3453"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3426"/>
         <location filename="../StackingEngine.cpp" line="3458"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: Donker Flat foto gain komt niet overeen met Flat foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3461"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="3354"/>
@@ -1192,7 +1192,7 @@ Ze moeten kleiner zijn dan %L3 pixels, dus controleer de gedefinieerde komeetcen
         <location filename="../StackingEngine.cpp" line="1007"/>
         <source>Computing offsets</source>
         <comment>IDS_COMPUTINGOFFSETS</comment>
-        <translation>Berekenen van de compensatie</translation>
+        <translation>Berekenen afstanden</translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="948"/>
@@ -1300,7 +1300,7 @@ Wilt u echt doorgaan?</translation>
         <location filename="../StackingEngine.cpp" line="2736"/>
         <source>Stacking %1 of %2 - Offset [%3,%4] - Angle : %5° </source>
         <comment>IDS_STACKING_PICTURE</comment>
-        <translation>Stapel %1 van %2 - Variatie [%3,%4] - Hoek : %5° </translation>
+        <translation>Stapel %1 van %2 - Verschuiving [%3,%4] - Hoek : %5° </translation>
     </message>
     <message>
         <location filename="../StackingEngine.cpp" line="2743"/>
@@ -1327,7 +1327,7 @@ and help DeepSkyStacker find a transformation between the reference frame and th
 </source>
         <comment>IDS_WARNING_ONLYONEFRAME</comment>
         <translation>Maar één afbeelding (van de %1) wordt gestapeld.
-U kunt de ster detectie drempel kunnen controleren/veranderen om meer sterren te
+U kunt de ster detectie drempel controleren/veranderen om meer sterren te
 detecteren en om DeepSkyStacker te helpen een transformatie te vinden tussen de
 referentie afbeelding en de anderen.
 </translation>
@@ -1545,7 +1545,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <source>Master Offset created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANOFFSETINFO</comment>
         <translation>
-            <numerusform>Hoofd Compensatie gemaakt van één afbeelding (%1)</numerusform>
+            <numerusform>Master Offset gemaakt van één afbeelding (%1)</numerusform>
             <numerusform>Master Offset gemaakt van %n afbeeldingen (%1)</numerusform>
         </translation>
     </message>
@@ -1586,7 +1586,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <source>Master Dark created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKINFO</comment>
         <translation>
-            <numerusform>Hoofd Donker gemaakt van één afbeelding (%1)</numerusform>
+            <numerusform>Master Dark gemaakt van één afbeelding (%1)</numerusform>
             <numerusform>Master Dark gemaakt van %n afbeeldingen (%1)</numerusform>
         </translation>
     </message>
@@ -1595,7 +1595,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <source>Master Dark Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKFLATINFO</comment>
         <translation>
-            <numerusform>Hoofd Donkere Platte gemaakt van één afbeelding (%1)</numerusform>
+            <numerusform>Master Dark Flat gemaakt van één afbeelding (%1)</numerusform>
             <numerusform>Master Dark Flat gemaakt van %n afbeeldingen (%1)</numerusform>
         </translation>
     </message>
@@ -1604,7 +1604,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <source>Master Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANFLATINFO</comment>
         <translation>
-            <numerusform>Hoofd Platte gemaakt van één afbeelding (%1)</numerusform>
+            <numerusform>Master Flat gemaakt van één afbeelding (%1)</numerusform>
             <numerusform>Master Flat gemaakt van %n afbeeldingen (%1)</numerusform>
         </translation>
     </message>
@@ -1673,7 +1673,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <location filename="../StackingTasks.cpp" line="1131"/>
         <source>Subtracting Dark Frame</source>
         <comment>IDS_SUBSTRACTINGDARK</comment>
-        <translation>Aftrekken Dark Flat</translation>
+        <translation>Aftrekken Dark Plaat</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="1176"/>
@@ -1713,7 +1713,7 @@ Mogelijk zijn ze niet geregistreerd, tonen ze een ander deel van de hemel of zij
         <location filename="../TIFFUtil.cpp" line="454"/>
         <source>DeepSkyStacker will not de-Bayer 8 bit images</source>
         <comment>IDS_8BIT_FITS_NODEBAYER</comment>
-        <translation>DeepSkyStacker non de-Bayer immagini a 8 bit</translation>
+        <translation>DeepSkyStacker debayert geen 8-bits afbeeldingen</translation>
     </message>
 </context>
 </TS>

@@ -755,6 +755,13 @@ void DeepSkyStackerLive::help()
 
 	QString helpFile{ QCoreApplication::applicationDirPath() + "/Help/" + tr("DeepSkyStacker Help.chm","IDS_HELPFILE") };
 
+	//
+	// Open the help at the section about DeepSkyStacker Live rather than at the
+	// first page. The pages are in a different folder in the help file for each
+	// language, so the path of the page has to be translated as well.
+	//
+	helpFile += "::/" + tr("english/live.htm");
+
 	::HtmlHelp(::GetDesktopWindow(), helpFile.toStdWString().c_str(), HH_DISPLAY_TOPIC, 0);
 #else
 	QMessageBox::information(this, "DeepSkyStacker", "Sorry, there's no help available for Linux yet");

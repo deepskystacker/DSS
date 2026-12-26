@@ -45,7 +45,7 @@
         <location filename="../StackingDlg.cpp" line="130"/>
         <source>JPEG or PNG Files (*.jpg *.jpeg *.png)</source>
         <comment>IDS_FILTER_INPUT</comment>
-        <translation>JPEG or PNG Bestanden (*.jpg *.jpeg *.png)</translation>
+        <translation>JPEG of PNG Bestanden (*.jpg *.jpeg *.png)</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="131"/>
@@ -255,12 +255,12 @@ De C++-port is gemaakt door Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="20"/>
         <source>Transformation used during alignment</source>
-        <translation>Verplaatsing tijdens uitlijnen gebruikt</translation>
+        <translation>Transformatie gebruikt tijdens het uitlijnen</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="26"/>
         <source>Bisquared</source>
-        <translation>Bi-oppervlak</translation>
+        <translation>Bi-kwadratisch</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="33"/>
@@ -275,7 +275,7 @@ De C++-port is gemaakt door Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="66"/>
         <source>Bicubic</source>
-        <translation>Bi-kubus</translation>
+        <translation>Bi-kubisch</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="73"/>
@@ -290,7 +290,7 @@ The alignment method is automatically selected depending on the number of availa
         <comment>IDS_ALIGNMENT_AUTO</comment>
         <translation>Automatisch
 
-De uitlijnmethode wordt automatisch geselecteerd afhankeijk van het aantal beschikbare sterren.</translation>
+De uitlijnmethode wordt automatisch geselecteerd afhankelijk van het aantal beschikbare sterren.</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="38"/>
@@ -308,9 +308,9 @@ Het Bi-lineair Uitlijnen wordt gebruikt in alle gevallen.</translation>
 
 The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
-        <translation>Bi-oppervlakte Uitlijning
+        <translation>Bi-kwadratische Uitlijning
 
-De Bi-oppervlakte Uitlijning wordt gebruikt wanneer er minimaal 25 sterren beschikbaar zijn, anders wordt de Bi-lineaire Uitlijning methode gebruikt.</translation>
+De Bi-kwadratische Uitlijning wordt gebruikt wanneer er minimaal 25 sterren beschikbaar zijn, anders wordt de Bi-lineaire Uitlijning methode gebruikt.</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="49"/>
@@ -318,9 +318,9 @@ De Bi-oppervlakte Uitlijning wordt gebruikt wanneer er minimaal 25 sterren besch
 
 The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
-        <translation>Bi-kubus Uitlijning
+        <translation>Bi-kubische Uitlijning
 
-De Bi-kubus methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zijn, de Bi-oppervlakte methode wordt gebruikt als er 25 tot 39 sterren beschikbaar zijn, en de Bi-lineair methode wordt gebruikt als er minder dan 25 sterren beschikbaar zijn.</translation>
+De Bi-kubische methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zijn, de Bi-kwadratische methode wordt gebruikt als er 25 tot 39 sterren beschikbaar zijn, en de Bi-lineair methode wordt gebruikt als er minder dan 25 sterren beschikbaar zijn.</translation>
     </message>
 </context>
 <context>
@@ -336,7 +336,7 @@ De Bi-kubus methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zi
 (the stars have not been detected).
 
 Do you want...</source>
-        <translation>Deze licht plaat is niet geregistreerd
+        <translation>Deze light plaat is niet geregistreerd
 (de sterren zijn niet gedetecteerd).
 
 Wilt u...</translation>
@@ -354,7 +354,7 @@ Wilt u...</translation>
     <message>
         <location filename="../ui/AskRegistering.ui" line="83"/>
         <source>to continue without registering the light frame</source>
-        <translation>om door te gaan zonder registratie van de licht platen</translation>
+        <translation>om door te gaan zonder registratie van de light platen</translation>
     </message>
 </context>
 <context>
@@ -637,7 +637,7 @@ Verwijder het uit de tabel met uitvoerkanalen of zet alle uitvoerwaarden ervan o
         <location filename="../ui/CheckAbove.ui" line="20"/>
         <source>Minimum quality:</source>
         <comment>IDD_CHECKABOVE</comment>
-        <translation>Minimale score waarde:</translation>
+        <translation>Minimale kwaliteit:</translation>
     </message>
 </context>
 <context>
@@ -655,7 +655,7 @@ Verwijder het uit de tabel met uitvoerkanalen of zet alle uitvoerwaarden ervan o
     <message>
         <location filename="../ui/CometStacking.ui" line="37"/>
         <source>Standard Stacking</source>
-        <translation>Normaal Stapele</translation>
+        <translation>Normaal Stapelen</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="53"/>
@@ -1179,18 +1179,18 @@ Ctrl+4 om de 4-Hoeken-modus in te schakelen</translation>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="38"/>
         <source>Create a calibrated file for each light frame</source>
-        <translation>Maak een gecalibreerd bestand voor elke licht plaat</translation>
+        <translation>Maak een gecalibreerd bestand voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="69"/>
         <source>Save a debayered image when processing RAW images</source>
         <translation>Bewaar een gedebayerizeerde afbeelding wanneer RAW
-afbeelding worden verwerkt</translation>
+afbeeldingen worden verwerkt</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="91"/>
         <source>Create a registered/calibrated file for each light frame</source>
-        <translation>Maak een registratie/calibratie bestand voor elke licht plaat</translation>
+        <translation>Maak een registratie/calibratie bestand voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="113"/>
@@ -1314,7 +1314,7 @@ afbeelding worden verwerkt</translation>
     <message>
         <location filename="../ui/OutputTab.ui" line="83"/>
         <source>Output Location</source>
-        <translation>Uitvoer Lokatie</translation>
+        <translation>Uitvoer Locatie</translation>
     </message>
     <message>
         <location filename="../ui/OutputTab.ui" line="94"/>
@@ -1344,7 +1344,7 @@ afbeelding worden verwerkt</translation>
         <location filename="../OutputTab.cpp" line="138"/>
         <source>Select Output Folder</source>
         <comment>IDS_SELECTOUTPUTFOLDER</comment>
-        <translation>Selekteer Uitvoer Map</translation>
+        <translation>Selecteer Uitvoer Map</translation>
     </message>
 </context>
 <context>
@@ -1520,7 +1520,7 @@ afbeelding worden verwerkt</translation>
     <message>
         <location filename="../ui/PostCalibration.ui" line="20"/>
         <source>Post Calibration Cosmetic settings</source>
-        <translation>Postuum instellingen Cosmetische Calibratie</translation>
+        <translation>Cosmetische instellingen na de calibratie</translation>
     </message>
     <message>
         <location filename="../ui/PostCalibration.ui" line="27"/>
@@ -1576,7 +1576,7 @@ afbeelding worden verwerkt</translation>
         <location filename="../ui/PostCalibration.ui" line="339"/>
         <source>Save an image showing the cleaned pixels for each light frame</source>
         <comment>IDC_SAVEDELTAIMAGE</comment>
-        <translation>Bewaar een afbeelding die de schoongemaakte pixels vertoont voor elke licht plaat</translation>
+        <translation>Bewaar een afbeelding die de schoongemaakte pixels vertoont voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="24"/>
@@ -1588,7 +1588,7 @@ afbeelding worden verwerkt</translation>
         <location filename="../PostCalibration.cpp" line="25"/>
         <source>a gaussian filter</source>
         <comment>ID_COSMETICMETHOD_GAUSSIAN</comment>
-        <translation>de gauskromme filter</translation>
+        <translation>een gaussfilter</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="400"/>
@@ -1597,7 +1597,7 @@ Detected Hot Pixels: %L1 (%L2%)
 Detected Cold Pixels: %L3 (%L4%)
 </source>
         <comment>IDS_COSMETICSTATS</comment>
-        <translation>Kunstmatig
+        <translation>Cosmetisch
 Gedetecteerde hotpixels: %L1 (%L2%)
 Gedetecteerde koude pixels: %L3 (%L4%)
 </translation>
@@ -1875,7 +1875,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
-            <numerusform>%n plater</numerusform>
+            <numerusform>%n plaat</numerusform>
             <numerusform>%n platen</numerusform>
         </translation>
     </message>
@@ -2026,7 +2026,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="94"/>
         <source>No White Balance Processing</source>
-        <translation>Geen witbalansverwerkings</translation>
+        <translation>Geen witbalansverwerking</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="101"/>
@@ -2042,7 +2042,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../ui/RawDDPSettings.ui" line="133"/>
         <location filename="../ui/RawDDPSettings.ui" line="487"/>
         <source>Bayer Matrix Transformation</source>
-        <translation>Bayer Matrix Verplaatsing</translation>
+        <translation>Bayer Matrix Transformatie</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="139"/>
@@ -2088,7 +2088,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="288"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Single plane 16 bit FITS Files are from a &amp;quot;One-Shot-Colour&amp;quot; camera (DSLR, mirrorless, CCD or CMOS) that need to be de-Bayered.&lt;br/&gt;Leave &lt;span style=&quot; font-style:italic;&quot;&gt;unchecked&lt;/span&gt; to attempt automatic detection based on FITS keywords.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;16-bits FITS-bestanden met één vlak zijn afkomstig van een &amp;quot;One-Shot-Colour&amp;quot;-camera (DSLR, spiegelloos, CCD of CMOS) die van de Bayer moeten worden ontdaan.&lt;br/&gt;Laat &lt;span style=&quot; font-style:italic;&quot;&gt;niet aangevinkt&lt;/span&gt; om automatische detectie op basis van FITS-trefwoorden te proberen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;16-bits FITS-bestanden met één vlak zijn afkomstig van een &amp;quot;One-Shot-Colour&amp;quot;-camera (DSLR, spiegelloos, CCD of CMOS) die nog gedebayerizeerd moeten worden.&lt;br/&gt;Laat &lt;span style=&quot; font-style:italic;&quot;&gt;niet aangevinkt&lt;/span&gt; om automatische detectie op basis van FITS-trefwoorden te proberen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="311"/>
@@ -2182,7 +2182,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../RecommendedSettings.cpp" line="190"/>
         <source>These are recommended settings.&lt;br&gt;They may not work in all the situations but they are often a good starting point.</source>
         <comment>IDS_RECO_DISCLAIMER</comment>
-        <translation>Dit zijn aanbevolen instellingen.&lt;br&gt;Deze instellingen zijn een uitgangs punt om te beginnen maar kunnen niet altijd werken.</translation>
+        <translation>Dit zijn aanbevolen instellingen.&lt;br&gt;Deze instellingen zijn een uitgangspunt om te beginnen maar kunnen niet altijd werken.</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="194"/>
@@ -2264,7 +2264,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RegisterSettings.ui" line="219"/>
         <source>Advanced</source>
-        <translation>Ge-avanceerd</translation>
+        <translation>Geavanceerd</translation>
     </message>
     <message>
         <location filename="../ui/RegisterSettings.ui" line="225"/>
@@ -2339,7 +2339,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../RegisterSettings.cpp" line="241"/>
         <source>darks, flats and offsets/bias checked.</source>
         <comment>IDS_CHECK_ALLOK</comment>
-        <translation>donkere, platte en compensatie/verstoring aangevinkt.</translation>
+        <translation>darks, flats en offsets/bias aangevinkt.</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="317"/>
@@ -2397,7 +2397,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/ResultParameters.ui" line="70"/>
         <source>Intersection Mode</source>
-        <translation>Snijdings Mode</translation>
+        <translation>Doorsnijding Modus</translation>
     </message>
     <message>
         <location filename="../ui/ResultParameters.ui" line="90"/>
@@ -2424,14 +2424,14 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../ResultParameters.cpp" line="132"/>
         <source>The result of the stacking process is framed by the reference light frame.</source>
         <comment>IDS_STACKINGMODE_NORMAL</comment>
-        <translation>Het resultaat van het stapelproces is gekaderd door de referentie licht afbeelding.</translation>
+        <translation>Het resultaat van het stapelproces is gekaderd door de referentie light afbeelding.</translation>
     </message>
     <message>
         <location filename="../ResultParameters.cpp" line="80"/>
         <location filename="../ResultParameters.cpp" line="145"/>
         <source>The result of the stacking process contains all the light frames of the stack.</source>
         <comment>IDS_STACKINGMODE_MOSAIC</comment>
-        <translation>Het resultaat van het stapel proces bevat alle licht platen uit de stapel.</translation>
+        <translation>Het resultaat van het stapel proces bevat alle light platen uit de stapel.</translation>
     </message>
     <message>
         <location filename="../ResultParameters.cpp" line="90"/>
@@ -2480,7 +2480,7 @@ Wilt u ze bewaren?</translation>
         <location filename="../ui/SaveEditChanges.ui" line="52"/>
         <source>Always ask</source>
         <comment>IDC_ASKAGAIN</comment>
-        <translation>Vraag nog een keer</translation>
+        <translation>Altijd vragen</translation>
     </message>
     <message>
         <location filename="../ui/SaveEditChanges.ui" line="71"/>
@@ -2612,13 +2612,13 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="233"/>
         <source>Dark optimization: %1</source>
         <comment>IDS_RECAP_DARKOPTIMIZATION</comment>
-        <translation>Donker optimalisatie: %1</translation>
+        <translation>Dark optimalisatie: %1</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="238"/>
         <source>Dark Multiplication Factor: %1</source>
         <comment>IDS_RECAP_DARKMULTIPLICATIONFACTOR</comment>
-        <translation>Donker Vermenigvuldigings Factor: %1</translation>
+        <translation>Dark Vermenigvuldigings Factor: %1</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="242"/>
@@ -2643,7 +2643,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
-        <translation>Waarschuwing: U gebruikt donkere, platte of compensatie platen samen met JPEG bestanden.&lt;br&gt;Omdat de compressie niet constant is zal de calibratie niet werken met JPEG bestanden.</translation>
+        <translation>Waarschuwing: U gebruikt dark, flat of bias platen samen met JPEG bestanden.&lt;br&gt;Omdat de compressie niet constant is zal de calibratie niet werken met JPEG bestanden.</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="302"/>
@@ -2697,13 +2697,13 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="339"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
-        <translation>Bi-oppervlak</translation>
+        <translation>Bi-kwadratisch</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="342"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
-        <translation>Bi-kubus</translation>
+        <translation>Bi-kubisch</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="345"/>
@@ -2721,7 +2721,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="363"/>
         <source>The selected drizzle option is not compatible with Bayer Drizzle mode.</source>
         <comment>IDS_RECAP_WARNINGDRIZZLE</comment>
-        <translation>De geselcteerde drizzle optie komt niet overeen met de Bayer Drizzle modus.</translation>
+        <translation>De geselecteerde drizzle optie komt niet overeen met de Bayer Drizzle modus.</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="375"/>
@@ -2797,7 +2797,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="493"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
-        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemidddeld.</translation>
+        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemiddeld.</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="513"/>
@@ -2810,14 +2810,14 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="608"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="548"/>
         <location filename="../StackRecap.cpp" line="618"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
-        <translation>Waarschuwing: Gain komt niet overeen met Light foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="559"/>
@@ -2835,7 +2835,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="626"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met light platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="635"/>
@@ -2860,20 +2860,20 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="721"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="683"/>
         <location filename="../StackRecap.cpp" line="731"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: Donker Flat foto gain komt niet overeen met Flat foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="739"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met flat platen</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="751"/>
@@ -2891,7 +2891,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackRecap.cpp" line="792"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
-        <translation>Geschatte Totale belichting tijd: %1&lt;br&gt;(de totale belichting tijd is berekend rekeninghoudend dat alle aangevinkte licht platen worden behouden voor het stapel proces)</translation>
+        <translation>Geschatte Totale belichting tijd: %1&lt;br&gt;(de totale belichting tijd is berekend rekeninghoudend dat alle aangevinkte light platen worden behouden voor het stapel proces)</translation>
     </message>
     <message>
         <location filename="../StackRecap.cpp" line="802"/>
@@ -2977,7 +2977,7 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <location filename="../StackSettings.cpp" line="214"/>
         <source>Select Temporary Files Folder</source>
         <comment>IDS_RECAP_SELECTTEMPFOLDER</comment>
-        <translation>Selecteer a.u.b. de map die alle tijdelijke bestanden bevattten</translation>
+        <translation>Selecteer de map voor de tijdelijke bestanden</translation>
     </message>
 </context>
 <context>
@@ -3027,7 +3027,7 @@ Dit kan niet worden omgekeerd of gestopt.</numerusform>
         <location filename="../StackingDlg.cpp" line="703"/>
         <source>Copy to clipboard</source>
         <comment>IDM_COPYTOCLIPBOARD</comment>
-        <translation>Kopier naar klembord</translation>
+        <translation>Kopieer naar klembord</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="706"/>
@@ -3050,7 +3050,7 @@ Rechtermuisknop om het menu weer te geven</translation>
         <location filename="../StackingDlg.cpp" line="574"/>
         <location filename="../StackingDlg.cpp" line="1524"/>
         <source>%1 does not exist or is not a file</source>
-        <translation>%1 niet bestaat of geen bestand is</translation>
+        <translation>%1 bestaat niet of is geen bestand</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="1533"/>
@@ -3066,7 +3066,7 @@ Rechtermuisknop om het menu weer te geven</translation>
     <message>
         <location filename="../StackingDlg.cpp" line="2274"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
-        <translation>Niet al uw gecontroleerde lichtframes hebben een berekende kwaliteit. U moet uw lichtframes opnieuw registreren.</translation>
+        <translation>Niet voor al uw aangevinkte light platen is een kwaliteit berekend. U moet uw light platen opnieuw registreren.</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="1489"/>
@@ -3337,7 +3337,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="324"/>
         <source>Dark Optimisation</source>
         <comment>IDC_DARKOPTIMIZATION</comment>
-        <translation>Donker Optimalisatie</translation>
+        <translation>Dark Optimalisatie</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="331"/>
@@ -3355,7 +3355,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="358"/>
         <source>Dark Multiplication Factor</source>
         <comment>IDC_USEDARKFACTOR</comment>
-        <translation>Donker Vermenigvuldigings Factor</translation>
+        <translation>Dark Vermenigvuldigings Factor</translation>
     </message>
     <message>
         <location filename="../StackingParameters.cpp" line="18"/>
@@ -3454,7 +3454,7 @@ in vergelijking tot de standaard deviatie (%1).</translation>
     <message>
         <location filename="../ui/StarMaskDlg.ui" line="185"/>
         <source>Maximum size of a star</source>
-        <translation>Maximum Afmating van een Ster</translation>
+        <translation>Maximum Afmeting van een Ster</translation>
     </message>
     <message>
         <location filename="../ui/StarMaskDlg.ui" line="245"/>
@@ -3596,7 +3596,7 @@ Klik met de rechtermuisknop om gedrag te veranderen.</translation>
         <location filename="../toolbar.cpp" line="174"/>
         <source>Don&apos;t save</source>
         <comment>ID_SAVECONTEXT_DONTSAVEWITHOUTASKING</comment>
-        <translation>Niet bewaren zonder te vragen</translation>
+        <translation>Niet bewaren</translation>
     </message>
     <message>
         <location filename="../toolbar.cpp" line="178"/>
@@ -3619,7 +3619,7 @@ U kunt waarschijnlijk een andere krijgen of de definitieve versie van de website
         <source>Do you want DeepSkyStacker to check if a newer version is available at startup?
 (You can enable or disable this option later from the About box)</source>
         <comment>IDS_CHECKVERSION</comment>
-        <translation>Wilt u dat DeepSkyStacker bij het opstarten controleerd of er een nieuwe versie beschikbaar is?
+        <translation>Wilt u dat DeepSkyStacker bij het opstarten controleert of er een nieuwe versie beschikbaar is?
 (U kan deze optie later aan of uit zetten in het &quot;Over DeepSkyStacker&quot; venster)</translation>
     </message>
     <message>
@@ -3637,7 +3637,7 @@ U kunt waarschijnlijk een andere krijgen of de definitieve versie van de website
     <message>
         <location filename="../DeepSkyStacker.cpp" line="381"/>
         <source>%1 does not exist or is not a file</source>
-        <translation>%1 niet bestaat of geen bestand is</translation>
+        <translation>%1 bestaat niet of is geen bestand</translation>
     </message>
 </context>
 <context>
@@ -3819,7 +3819,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="468"/>
         <source>You are trying to create a comet image aligned on the stars and the comet from %1 light frame(s)</source>
         <comment>IDS_RECO_COMETSTARSMANY_REASON</comment>
-        <translation>U probeert een komeet afbeelding te maken uitgelijnd  op de sterren en de komeet uit %1 licht afbeelding(en)</translation>
+        <translation>U probeert een komeet afbeelding te maken uitgelijnd  op de sterren en de komeet uit %1 light afbeelding(en)</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="475"/>
@@ -3868,7 +3868,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="583"/>
         <source>You are creating a master bias from %1 bias frame(s)</source>
         <comment>IDS_RECO_BIAS_REASON</comment>
-        <translation>U maakt een master bais uit %1 bias afbeelding(en)</translation>
+        <translation>U maakt een master bias uit %1 bias afbeelding(en)</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="615"/>

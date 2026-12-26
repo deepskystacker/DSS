@@ -850,7 +850,12 @@ At this point all the incoming (and all previously registered) images will be st
         <location filename="../DeepSkyStackerLive.cpp" line="756"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation>DeepSkyStacker Help.chm</translation>
+        <translation>DeepSkyStacker Help_JP.chm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>japanese/live.htm</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>

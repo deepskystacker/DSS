@@ -142,21 +142,21 @@
         <location filename="../fileregistrar.cpp" line="247"/>
         <location filename="../fileregistrar.cpp" line="298"/>
         <source>Star count(%L1) is less than %L2</source>
-        <translation>Ster telling (%L1) minder is dan %L2</translation>
+        <translation>Ster telling (%L1) is minder dan %L2</translation>
     </message>
     <message>
         <location filename="../fileregistrar.cpp" line="257"/>
         <location filename="../fileregistrar.cpp" line="308"/>
         <source>FWHM (%L1 pixels) is greater than %L2 pixels</source>
         <comment>IDS_NOSTACK_FWHM</comment>
-        <translation>FWHM (%L1 pixels) groter is dan %L2 pixels</translation>
+        <translation>FWHM (%L1 pixels) is groter dan %L2 pixels</translation>
     </message>
     <message>
         <location filename="../fileregistrar.cpp" line="267"/>
         <location filename="../fileregistrar.cpp" line="318"/>
         <source>Sky Background (%L1%) is greater than %L2%</source>
         <comment>IDS_NOSTACK_SKYBACKGROUND</comment>
-        <translation>Hemel Achtergrond (%L1%) groter is dan %L2%</translation>
+        <translation>Hemel Achtergrond (%L1%) is groter dan %L2%</translation>
     </message>
 </context>
 <context>
@@ -186,14 +186,14 @@
         <location filename="../filestacker.cpp" line="340"/>
         <source>dX (%L1 pixels) or dY (%L2 pixels) is greater than %L3 pixels</source>
         <comment>IDS_NOSTACK_OFFSET</comment>
-        <translation>dx (%L1 pixels) of dY (%L2 pixels) groter is dan %L3 pixels</translation>
+        <translation>dx (%L1 pixels) of dY (%L2 pixels) is groter dan %L3 pixels</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="320"/>
         <location filename="../filestacker.cpp" line="359"/>
         <source>Angle (%L1°) is greater than %L2°</source>
         <comment>IDS_NOSTACK_ANGLE</comment>
-        <translation>Hoek (%L1°) groter is dan %L2°</translation>
+        <translation>Hoek (%L1°) is groter dan %L2°</translation>
     </message>
     <message>
         <location filename="../filestacker.cpp" line="385"/>
@@ -661,7 +661,7 @@ Vanaf dit moment worden alle binnenkomende (en voorgaande geregistreerde) afbeel
     <message>
         <source>Score</source>
         <comment>IDS_COLUMN_SCORE</comment>
-        <translation type="vanished">Scoren</translation>
+        <translation>Kwaliteit</translation>
     </message>
     <message>
         <location filename="../DeepSkyStackerLive.cpp" line="583"/>
@@ -772,6 +772,11 @@ Vanaf dit moment worden alle binnenkomende (en voorgaande geregistreerde) afbeel
         <translation>DeepSkyStacker Help_NL.chm</translation>
     </message>
     <message>
+        <location filename="../DeepSkyStackerLive.cpp" line="763"/>
+        <source>english/live.htm</source>
+        <translation>dutch/live.htm</translation>
+    </message>
+    <message>
         <location filename="../DeepSkyStackerLive.cpp" line="874"/>
         <source>You cannot change the monitored folder while monitoring.</source>
         <comment>IDS_CANTCHANGEMONITOREDFOLDER</comment>
@@ -828,7 +833,7 @@ Wil je ze verwerken?</numerusform>
 </source>
         <comment>IDS_LOG_NEWFILESFOUND</comment>
         <translation>
-            <numerusform>%n nieuwe bestand gevonden
+            <numerusform>%n nieuw bestand gevonden
 </numerusform>
             <numerusform>%n nieuwe bestanden gevonden
 </numerusform>
@@ -979,17 +984,17 @@ Wil je ze verwerken?</numerusform>
         <location filename="../ui/EmailSettings.ui" line="33"/>
         <source>Send an Email only for the first warning</source>
         <comment>IDC_SENDONCE</comment>
-        <translation>Verzend een email alleen voor de eerste waarschuwin</translation>
+        <translation>Verzend een email alleen voor de eerste waarschuwing</translation>
     </message>
     <message>
         <location filename="../ui/EmailSettings.ui" line="43"/>
         <source>Subject:</source>
-        <translation>Object:</translation>
+        <translation>Onderwerp:</translation>
     </message>
     <message>
         <location filename="../ui/EmailSettings.ui" line="66"/>
         <source>Email Account settings</source>
-        <translation>Lidmaatschap instellingen</translation>
+        <translation>E-mailaccount instellingen</translation>
     </message>
     <message>
         <location filename="../ui/EmailSettings.ui" line="14"/>
@@ -1004,7 +1009,7 @@ Wil je ze verwerken?</numerusform>
     <message>
         <location filename="../ui/EmailSettings.ui" line="82"/>
         <source>Port:</source>
-        <translation>Port:</translation>
+        <translation>Poort:</translation>
     </message>
     <message>
         <location filename="../ui/EmailSettings.ui" line="126"/>
@@ -1029,7 +1034,7 @@ Wil je ze verwerken?</numerusform>
     <message>
         <location filename="../ui/EmailSettings.ui" line="152"/>
         <source>Account (From):</source>
-        <translation>Lidmaatschap (Van):</translation>
+        <translation>Account (Van):</translation>
     </message>
     <message>
         <location filename="../ui/EmailSettings.ui" line="165"/>
