@@ -812,7 +812,7 @@ void DeepSkyStackerLive::help()
 				helpProcess = nullptr;
 			});
 	}
-	QStringList arguments{ "-token", "com.github.deepskystacker", "-showPage", tr("english/live.htm"), helpFile};
+	QStringList arguments{ "-token", "com.github.deepskystackerlive", "-showPage", tr("english/live.htm"), helpFile};
 	if (QProcess::NotRunning == helpProcess->state())
 	{
 		//
