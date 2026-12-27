@@ -30,6 +30,8 @@
               ".git",
               "*.exe",
 			  "*.qm",
+			  "*.vcxproj",
+			  "*.vcxproj.user",
               "build",
 			  "GeneratedFiles/",
 			  "out/",
