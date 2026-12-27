@@ -1611,186 +1611,186 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="895"/>
+        <location filename="../ui/ProcessingControls.ui" line="841"/>
         <source>Colour Balance</source>
         <translation>Balansul culorilor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="578"/>
+        <location filename="../ui/ProcessingControls.ui" line="542"/>
         <source>ASinH Image stretch</source>
         <translation>Extinderea imaginii ASinH</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="51"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
         <source>MTF Stretch</source>
         <translation>Extindere MTF</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="152"/>
+        <location filename="../ui/ProcessingControls.ui" line="146"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>Conectați canalele RGB astfel încât, atunci când mutați un glisor MTF, toate canalele să fie actualizate împreună.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="363"/>
+        <location filename="../ui/ProcessingControls.ui" line="339"/>
         <source>Shadows</source>
         <translation>Umbre</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="256"/>
+        <location filename="../ui/ProcessingControls.ui" line="238"/>
         <source>MTF shadow point.</source>
         <translation>Punctul de umbră MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="457"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Midtones</source>
         <translation>Tonuri medii</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="338"/>
+        <location filename="../ui/ProcessingControls.ui" line="314"/>
         <source>MTF midtone balance point.</source>
         <translation>Punctul de echilibru al tonurilor medii MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="316"/>
+        <location filename="../ui/ProcessingControls.ui" line="292"/>
         <source>Highlights</source>
         <translation>Lumini</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="432"/>
+        <location filename="../ui/ProcessingControls.ui" line="396"/>
         <source>MTF highlight point.</source>
         <translation>Punctul de lumină MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="228"/>
+        <location filename="../ui/ProcessingControls.ui" line="210"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Procentul estimat de pixeli sub punctul de umbră MTF curent.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="231"/>
+        <location filename="../ui/ProcessingControls.ui" line="213"/>
         <source>Shadow Clipping:</source>
         <translation>Decuparea umbrelor:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="404"/>
+        <location filename="../ui/ProcessingControls.ui" line="368"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Procentul estimat de pixeli peste punctul de lumină MTF curent.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="407"/>
+        <location filename="../ui/ProcessingControls.ui" line="371"/>
         <source>Highlight Clipping:</source>
         <translation>Decupare lumini:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="552"/>
+        <location filename="../ui/ProcessingControls.ui" line="516"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Aplicați setările curente de întindere MTF imaginii.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="586"/>
+        <location filename="../ui/ProcessingControls.ui" line="550"/>
         <source>Stretch Factor</source>
         <translation>Factorul de întindere</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="663"/>
+        <location filename="../ui/ProcessingControls.ui" line="621"/>
         <source>Black Point</source>
         <translation>Punct negru</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="748"/>
+        <location filename="../ui/ProcessingControls.ui" line="700"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Reduceți pentru a da mai mult contrast părților mai slabe. Părțile cele mai luminoase sunt comprimate.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="728"/>
+        <location filename="../ui/ProcessingControls.ui" line="680"/>
         <source>White Point</source>
         <translation>Punct alb</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <location filename="../ui/ProcessingControls.ui" line="440"/>
         <source>Preserve colour</source>
         <translation>Păstrează culorile</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <location filename="../ui/ProcessingControls.ui" line="450"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>Extinderea face culorile luminoase mai palide. Mutați spre dreapta pentru a preveni acest lucru.
 La 0% canalele roșu, verde și albastru sunt extinse separat. Valorile mai mari fac mai vizibil și zgomotul de culoare.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="800"/>
+        <location filename="../ui/ProcessingControls.ui" line="746"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Elimină dominanta de culoare a fundalului cerului. Debifați dacă o nebuloasă umple întreaga imagine.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="803"/>
+        <location filename="../ui/ProcessingControls.ui" line="749"/>
         <source>Neutral sky background</source>
         <translation>Fundal de cer neutru</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="812"/>
+        <location filename="../ui/ProcessingControls.ui" line="758"/>
         <source>Human-weighted luminance</source>
         <translation>Luminanță ponderată uman</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="832"/>
+        <location filename="../ui/ProcessingControls.ui" line="778"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Estimează automat punctul de negru și valorile beta din imaginea curentă.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1099"/>
+        <location filename="../ui/ProcessingControls.ui" line="1045"/>
         <source>Saturation</source>
         <translation>Saturație</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1118"/>
+        <location filename="../ui/ProcessingControls.ui" line="1064"/>
         <source>Saturation shift</source>
         <translation>Deplasarea saturației</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1180"/>
+        <location filename="../ui/ProcessingControls.ui" line="1126"/>
         <source>Vibrance</source>
         <translation>Vibranță</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1279"/>
+        <location filename="../ui/ProcessingControls.ui" line="1225"/>
         <source>Preview</source>
         <translation>Previzualizare</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="555"/>
-        <location filename="../ui/ProcessingControls.ui" line="872"/>
-        <location filename="../ui/ProcessingControls.ui" line="1076"/>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="519"/>
+        <location filename="../ui/ProcessingControls.ui" line="818"/>
+        <location filename="../ui/ProcessingControls.ui" line="1022"/>
+        <location filename="../ui/ProcessingControls.ui" line="1197"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Aplica</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="196"/>
+        <location filename="../ui/ProcessingControls.ui" line="184"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Estimați automat valorile MTF pentru umbre, tonuri medii și lumini din imaginea curentă.
 Faceți clic dreapta pentru a modifica parametrii de întindere automată</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="835"/>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <location filename="../ui/ProcessingControls.ui" line="781"/>
         <source>Autostretch</source>
         <translation>Reglare automată</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1302"/>
+        <location filename="../ui/ProcessingControls.ui" line="1248"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Afișați pixelii de sub Black Level ca albastru și pixelii de deasupra White Level ca roșu.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1305"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Afișează decuparea umbrelor și a zonelor luminoase</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1385"/>
+        <location filename="../ui/ProcessingControls.ui" line="1325"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reseteaza</translation>
@@ -1799,7 +1799,7 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1319"/>
+        <location filename="../ProcessingDlg.cpp" line="1333"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Vreti sa salvati modificarile?</translation>
@@ -1876,18 +1876,18 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         <translation>Nici o imagine de salvat.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="889"/>
+        <location filename="../ProcessingDlg.cpp" line="903"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Nu exista informatii disponibile</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="912"/>
+        <location filename="../ProcessingDlg.cpp" line="926"/>
         <source>Exposure: %1 </source>
         <translation>Expunere: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="913"/>
+        <location filename="../ProcessingDlg.cpp" line="927"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1897,40 +1897,40 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>Extindere MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, culori %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1519"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>Întindere ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1517"/>
+        <location filename="../ProcessingDlg.cpp" line="1531"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Balans de culoare: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1542"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Saturație: %L1, Vibranță: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1538"/>
-        <location filename="../ProcessingDlg.cpp" line="1566"/>
-        <location filename="../ProcessingDlg.cpp" line="1605"/>
+        <location filename="../ProcessingDlg.cpp" line="1552"/>
+        <location filename="../ProcessingDlg.cpp" line="1580"/>
+        <location filename="../ProcessingDlg.cpp" line="1619"/>
         <source>Undo %1</source>
         <translation>Anulează %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1555"/>
-        <location filename="../ProcessingDlg.cpp" line="1609"/>
+        <location filename="../ProcessingDlg.cpp" line="1569"/>
+        <location filename="../ProcessingDlg.cpp" line="1623"/>
         <source>Redo %1</source>
         <translation>Refaceți %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1988"/>
+        <location filename="../ProcessingDlg.cpp" line="2002"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Editați parametrii de întindere automată ...</translation>
     </message>

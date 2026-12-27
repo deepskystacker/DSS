@@ -1608,186 +1608,186 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="895"/>
+        <location filename="../ui/ProcessingControls.ui" line="841"/>
         <source>Colour Balance</source>
         <translation>色彩平衡</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="578"/>
+        <location filename="../ui/ProcessingControls.ui" line="542"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH 图像拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="51"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
         <source>MTF Stretch</source>
         <translation>MTF 拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="152"/>
+        <location filename="../ui/ProcessingControls.ui" line="146"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>将 RGB 通道关联起来，以便移动 MTF 滑块时，所有通道同步更新。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="363"/>
+        <location filename="../ui/ProcessingControls.ui" line="339"/>
         <source>Shadows</source>
         <translation>阴影</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="256"/>
+        <location filename="../ui/ProcessingControls.ui" line="238"/>
         <source>MTF shadow point.</source>
         <translation>MTF 阴影点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="457"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Midtones</source>
         <translation>中间调</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="338"/>
+        <location filename="../ui/ProcessingControls.ui" line="314"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF 中间调平衡点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="316"/>
+        <location filename="../ui/ProcessingControls.ui" line="292"/>
         <source>Highlights</source>
         <translation>高光</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="432"/>
+        <location filename="../ui/ProcessingControls.ui" line="396"/>
         <source>MTF highlight point.</source>
         <translation>MTF高光点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="228"/>
+        <location filename="../ui/ProcessingControls.ui" line="210"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>低于当前MTF阴影点的像素估计百分比。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="231"/>
+        <location filename="../ui/ProcessingControls.ui" line="213"/>
         <source>Shadow Clipping:</source>
         <translation>阴影剪切：</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="404"/>
+        <location filename="../ui/ProcessingControls.ui" line="368"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>高于当前MTF高光点的像素估计百分比。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="407"/>
+        <location filename="../ui/ProcessingControls.ui" line="371"/>
         <source>Highlight Clipping:</source>
         <translation>高光剪切：</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="552"/>
+        <location filename="../ui/ProcessingControls.ui" line="516"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>将当前MTF拉伸设置应用到图像。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="586"/>
+        <location filename="../ui/ProcessingControls.ui" line="550"/>
         <source>Stretch Factor</source>
         <translation>拉伸系数</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="663"/>
+        <location filename="../ui/ProcessingControls.ui" line="621"/>
         <source>Black Point</source>
         <translation>黑点</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="748"/>
+        <location filename="../ui/ProcessingControls.ui" line="700"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>减小此值可提高较暗部分的对比度。最亮的部分会被压缩。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="728"/>
+        <location filename="../ui/ProcessingControls.ui" line="680"/>
         <source>White Point</source>
         <translation>白点</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <location filename="../ui/ProcessingControls.ui" line="440"/>
         <source>Preserve colour</source>
         <translation>保留颜色</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <location filename="../ui/ProcessingControls.ui" line="450"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>拉伸会使明亮的颜色变淡。向右移动可防止这种情况。
 0% 时，红、绿、蓝通道分别拉伸。数值越高，彩色噪点也越明显。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="800"/>
+        <location filename="../ui/ProcessingControls.ui" line="746"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>去除天空背景的偏色。如果星云充满整个图像，请取消选中。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="803"/>
+        <location filename="../ui/ProcessingControls.ui" line="749"/>
         <source>Neutral sky background</source>
         <translation>中性天空背景</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="812"/>
+        <location filename="../ui/ProcessingControls.ui" line="758"/>
         <source>Human-weighted luminance</source>
         <translation>人为加权亮度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="832"/>
+        <location filename="../ui/ProcessingControls.ui" line="778"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>根据当前图像自动估算黑点和 beta 值。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1099"/>
+        <location filename="../ui/ProcessingControls.ui" line="1045"/>
         <source>Saturation</source>
         <translation>饱和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1118"/>
+        <location filename="../ui/ProcessingControls.ui" line="1064"/>
         <source>Saturation shift</source>
         <translation>饱和度偏移</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1180"/>
+        <location filename="../ui/ProcessingControls.ui" line="1126"/>
         <source>Vibrance</source>
         <translation>自然饱和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1279"/>
+        <location filename="../ui/ProcessingControls.ui" line="1225"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="555"/>
-        <location filename="../ui/ProcessingControls.ui" line="872"/>
-        <location filename="../ui/ProcessingControls.ui" line="1076"/>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="519"/>
+        <location filename="../ui/ProcessingControls.ui" line="818"/>
+        <location filename="../ui/ProcessingControls.ui" line="1022"/>
+        <location filename="../ui/ProcessingControls.ui" line="1197"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="196"/>
+        <location filename="../ui/ProcessingControls.ui" line="184"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>根据当前图像自动估算MTF阴影、中间调和高光值。
 右键单击以更改自动扩展参数</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="835"/>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <location filename="../ui/ProcessingControls.ui" line="781"/>
         <source>Autostretch</source>
         <translation>阴影</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1302"/>
+        <location filename="../ui/ProcessingControls.ui" line="1248"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>将低于黑电平的像素显示为蓝色，将高于白电平的像素显示为红色。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1305"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>显示阴影和高光剪切</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1385"/>
+        <location filename="../ui/ProcessingControls.ui" line="1325"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>重置</translation>
@@ -1796,7 +1796,7 @@ Right-click to change Autostretch parameters</source>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1319"/>
+        <location filename="../ProcessingDlg.cpp" line="1333"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>要保存这些修改吗？</translation>
@@ -1873,18 +1873,18 @@ Right-click to change Autostretch parameters</source>
         <translation>没有可保存的图像</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="889"/>
+        <location filename="../ProcessingDlg.cpp" line="903"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>没有可用的信息</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="912"/>
+        <location filename="../ProcessingDlg.cpp" line="926"/>
         <source>Exposure: %1 </source>
         <translation>曝光: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="913"/>
+        <location filename="../ProcessingDlg.cpp" line="927"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1892,40 +1892,40 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>MTF 拉伸: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, 颜色 %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1519"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH 拉伸：β %L1，bp %L2, wp %L3，hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1517"/>
+        <location filename="../ProcessingDlg.cpp" line="1531"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>色彩平衡：R %L1，G %L2，B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1542"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>饱和度: %L1, 自然饱和度: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1538"/>
-        <location filename="../ProcessingDlg.cpp" line="1566"/>
-        <location filename="../ProcessingDlg.cpp" line="1605"/>
+        <location filename="../ProcessingDlg.cpp" line="1552"/>
+        <location filename="../ProcessingDlg.cpp" line="1580"/>
+        <location filename="../ProcessingDlg.cpp" line="1619"/>
         <source>Undo %1</source>
         <translation>撤销 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1555"/>
-        <location filename="../ProcessingDlg.cpp" line="1609"/>
+        <location filename="../ProcessingDlg.cpp" line="1569"/>
+        <location filename="../ProcessingDlg.cpp" line="1623"/>
         <source>Redo %1</source>
         <translation>重做 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1988"/>
+        <location filename="../ProcessingDlg.cpp" line="2002"/>
         <source>Edit autostretch parameters ...</source>
         <translation>编辑自动拉伸参数 ...</translation>
     </message>

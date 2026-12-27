@@ -1611,186 +1611,186 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="895"/>
+        <location filename="../ui/ProcessingControls.ui" line="841"/>
         <source>Colour Balance</source>
         <translation>Kleurbalans</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="578"/>
+        <location filename="../ui/ProcessingControls.ui" line="542"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH-beeldvervorming</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="51"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
         <source>MTF Stretch</source>
         <translation>MTF-uitrekking</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="152"/>
+        <location filename="../ui/ProcessingControls.ui" line="146"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>Koppel RGB-kanalen zodat het verplaatsen van één MTF-schuifregelaar alle kanalen tegelijk bijwerkt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="363"/>
+        <location filename="../ui/ProcessingControls.ui" line="339"/>
         <source>Shadows</source>
         <translation>Schaduwen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="256"/>
+        <location filename="../ui/ProcessingControls.ui" line="238"/>
         <source>MTF shadow point.</source>
         <translation>MTF-schaduwpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="457"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Midtones</source>
         <translation>Midtinten</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="338"/>
+        <location filename="../ui/ProcessingControls.ui" line="314"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF-balanspunt voor midtinten.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="316"/>
+        <location filename="../ui/ProcessingControls.ui" line="292"/>
         <source>Highlights</source>
         <translation>Hooglichten</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="432"/>
+        <location filename="../ui/ProcessingControls.ui" line="396"/>
         <source>MTF highlight point.</source>
         <translation>MTF-hooglichtpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="228"/>
+        <location filename="../ui/ProcessingControls.ui" line="210"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Geschat percentage pixels onder het huidige MTF-schaduwpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="231"/>
+        <location filename="../ui/ProcessingControls.ui" line="213"/>
         <source>Shadow Clipping:</source>
         <translation>Schaduwclipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="404"/>
+        <location filename="../ui/ProcessingControls.ui" line="368"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Geschat percentage pixels boven het huidige MTF-hooglichtpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="407"/>
+        <location filename="../ui/ProcessingControls.ui" line="371"/>
         <source>Highlight Clipping:</source>
         <translation>Hooglichtclipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="552"/>
+        <location filename="../ui/ProcessingControls.ui" line="516"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Pas de huidige MTF-stretch-instellingen toe op de afbeelding.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="586"/>
+        <location filename="../ui/ProcessingControls.ui" line="550"/>
         <source>Stretch Factor</source>
         <translation>Rekfactor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="663"/>
+        <location filename="../ui/ProcessingControls.ui" line="621"/>
         <source>Black Point</source>
         <translation>Zwart punt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="748"/>
+        <location filename="../ui/ProcessingControls.ui" line="700"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Verlaag dit om de zwakkere delen meer contrast te geven. De helderste delen worden gecomprimeerd.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="728"/>
+        <location filename="../ui/ProcessingControls.ui" line="680"/>
         <source>White Point</source>
         <translation>Wit punt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="476"/>
+        <location filename="../ui/ProcessingControls.ui" line="440"/>
         <source>Preserve colour</source>
         <translation>Kleur behouden</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="486"/>
+        <location filename="../ui/ProcessingControls.ui" line="450"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>Door het uitrekken worden heldere kleuren bleker. Schuif dit naar rechts om dat te voorkomen.
 Bij 0% worden het rode, groene en blauwe kanaal afzonderlijk uitgerekt. Hogere waarden maken ook de kleurruis beter zichtbaar.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="800"/>
+        <location filename="../ui/ProcessingControls.ui" line="746"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Verwijdert de kleurzweem van de hemelachtergrond. Schakel dit uit als een nevel het hele beeld vult.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="803"/>
+        <location filename="../ui/ProcessingControls.ui" line="749"/>
         <source>Neutral sky background</source>
         <translation>Neutrale hemelachtergrond</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="812"/>
+        <location filename="../ui/ProcessingControls.ui" line="758"/>
         <source>Human-weighted luminance</source>
         <translation>Mensgewogen luminantie</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="832"/>
+        <location filename="../ui/ProcessingControls.ui" line="778"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Schat automatisch het zwartpunt en de bètawaarden op basis van de huidige afbeelding.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1099"/>
+        <location filename="../ui/ProcessingControls.ui" line="1045"/>
         <source>Saturation</source>
         <translation>Verzadiging</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1118"/>
+        <location filename="../ui/ProcessingControls.ui" line="1064"/>
         <source>Saturation shift</source>
         <translation>Verzadigingsverschuiving</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1180"/>
+        <location filename="../ui/ProcessingControls.ui" line="1126"/>
         <source>Vibrance</source>
         <translation>Levendigheid</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1279"/>
+        <location filename="../ui/ProcessingControls.ui" line="1225"/>
         <source>Preview</source>
         <translation>Voorbeeld</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="555"/>
-        <location filename="../ui/ProcessingControls.ui" line="872"/>
-        <location filename="../ui/ProcessingControls.ui" line="1076"/>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="519"/>
+        <location filename="../ui/ProcessingControls.ui" line="818"/>
+        <location filename="../ui/ProcessingControls.ui" line="1022"/>
+        <location filename="../ui/ProcessingControls.ui" line="1197"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Toepassen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="196"/>
+        <location filename="../ui/ProcessingControls.ui" line="184"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Schat automatisch de MTF-waarden voor schaduw, middentonen en hooglichten op basis van de huidige afbeelding.
 Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="835"/>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <location filename="../ui/ProcessingControls.ui" line="781"/>
         <source>Autostretch</source>
         <translation>Autostretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1302"/>
+        <location filename="../ui/ProcessingControls.ui" line="1248"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Geef pixels onder het Black Level weer als blauw en pixels boven het White Level als rood.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1305"/>
+        <location filename="../ui/ProcessingControls.ui" line="1251"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Schaduw- en hooglichtclipping weergeven</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1385"/>
+        <location filename="../ui/ProcessingControls.ui" line="1325"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reset</translation>
@@ -1799,7 +1799,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1319"/>
+        <location filename="../ProcessingDlg.cpp" line="1333"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Wilt u de veranderingen bewaren?</translation>
@@ -1876,18 +1876,18 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <translation>Er is geen afbeelding om te bewaren.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="889"/>
+        <location filename="../ProcessingDlg.cpp" line="903"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Geen informatie beschikbaar</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="912"/>
+        <location filename="../ProcessingDlg.cpp" line="926"/>
         <source>Exposure: %1 </source>
         <translation>Belichting: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="913"/>
+        <location filename="../ProcessingDlg.cpp" line="927"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1896,40 +1896,40 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1491"/>
+        <location filename="../ProcessingDlg.cpp" line="1505"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>MTF-uitrekking: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, kleur %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1519"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH-rek: bèta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1517"/>
+        <location filename="../ProcessingDlg.cpp" line="1531"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Kleurbalans: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1542"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Verzadiging: %L1, Levendigheid: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1538"/>
-        <location filename="../ProcessingDlg.cpp" line="1566"/>
-        <location filename="../ProcessingDlg.cpp" line="1605"/>
+        <location filename="../ProcessingDlg.cpp" line="1552"/>
+        <location filename="../ProcessingDlg.cpp" line="1580"/>
+        <location filename="../ProcessingDlg.cpp" line="1619"/>
         <source>Undo %1</source>
         <translation>Ongedaan maken %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1555"/>
-        <location filename="../ProcessingDlg.cpp" line="1609"/>
+        <location filename="../ProcessingDlg.cpp" line="1569"/>
+        <location filename="../ProcessingDlg.cpp" line="1623"/>
         <source>Redo %1</source>
         <translation>Opnieuw doen %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1988"/>
+        <location filename="../ProcessingDlg.cpp" line="2002"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Bewerk autostretch-parameters ...</translation>
     </message>
