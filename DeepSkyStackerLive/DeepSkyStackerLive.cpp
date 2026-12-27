@@ -204,7 +204,7 @@ DeepSkyStackerLive::DeepSkyStackerLive() :
 	baseTitle{ QString("DeepSkyStackerLive %1").arg(VERSION_DEEPSKYSTACKER) },
 	errorMessageDialog{ new QErrorMessage(this) },
 	eMDI{ nullptr },		// errorMessageDialogIcon pointer
-	helpShortCut{ new QShortcut(QKeySequence::HelpContents, this) },
+	helpShortCut{ new QShortcut(this) },
 	linkColour{ palette().color(QPalette::ColorRole::Link).name() },
 	folderMonitor { nullptr },
 	fileRegistrar { nullptr },
@@ -226,8 +226,12 @@ DeepSkyStackerLive::DeepSkyStackerLive() :
 
 
 	//
-	// Set to F1 (Windows) or Command + ? (MacOs) or ?? to invoke help
+	// Set F1 or Command + Shift + H to invoke help
 	//
+	helpShortCut->setKeys({
+		QKeySequence(Qt::Key_F1),
+		QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_H)
+		});	// Cmd+Shift+H on macOS
 	helpShortCut->setContext(Qt::ApplicationShortcut);
 }
 
@@ -760,7 +764,15 @@ void DeepSkyStackerLive::stopStacking()
 void DeepSkyStackerLive::help()
 {
 	ZFUNCTRACE_RUNTIME();
+#if defined(Q_OS_MACOS)
+	QDir applicationDir{ QCoreApplication::applicationDirPath() };
+	applicationDir.cdUp(); applicationDir.cdUp(); applicationDir.cdUp();	// Move up to the containing folder on macOS
+	applicationDir.cd("DeepSkyStacker.app/Contents/MacOS");
+	QString appPath{ applicationDir.absolutePath() };
+#else
 	QString appPath{ QCoreApplication::applicationDirPath() };
+#endif
+
 #if defined(Q_OS_WIN) || defined(Q_OS_LINUX)
 	QString helpFile{ appPath + "/Help/" + tr("DeepSkyStacker Help.chm","IDS_HELPFILE") };
 	//	QString helpFile{ appPath + "/Help/" + "DeepSkyStacker Help.chm" };

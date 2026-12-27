@@ -278,17 +278,23 @@ DeepSkyStacker::DeepSkyStacker() :
 	statusBarText{ new QLabel("") },
 	errorMessageDialog{ new QErrorMessage(this) },
 	eMDI{ nullptr },		// errorMessageDialogIcon pointer
-	helpShortCut{ new QShortcut(QKeySequence::HelpContents, this) }
+	helpShortCut{ new QShortcut(this) }
 	// progressDlg{ new DSS::ProgressDlg(this)}
 {
 	ZFUNCTRACE_RUNTIME();
+
 	DSSBase::setInstance(this);
 	ZTRACE_RUNTIME(baseTitle);		// Report version in the trace file
 	
 	//
-	// Set to F1 (Windows) or Command + ? (MacOs) or ?? to invoke help
+	// Set F1 or Command + Shift + H to invoke help
 	//
+	helpShortCut->setKeys({
+		QKeySequence(Qt::Key_F1),
+		QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_H)
+		});	// Cmd+Shift+H on macOS
 	helpShortCut->setContext(Qt::ApplicationShortcut);
+
 	setAcceptDrops(true);
 
 	errorMessageDialog->setWindowTitle("DeepSkyStacker");
