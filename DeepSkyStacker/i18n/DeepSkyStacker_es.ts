@@ -3638,19 +3638,24 @@ Probablemente puedas obtener otra o desgarcar la versión final del sitio web.</
 (Ud. puede habilitar o deshabilitar esta opción más tarde en la ventana de Acerca de)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="550"/>
+        <location filename="../DeepSkyStacker.cpp" line="556"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Patrocinador DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="717"/>
-        <location filename="../DeepSkyStacker.cpp" line="720"/>
+        <location filename="../DeepSkyStacker.cpp" line="723"/>
+        <location filename="../DeepSkyStacker.cpp" line="726"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation>DeepSkyStacker Help_ES.chm</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="381"/>
+        <location filename="../DeepSkyStacker.cpp" line="754"/>
+        <source>english/userguide.htm</source>
+        <translation>spanish/userguide.htm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStacker.cpp" line="387"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 no existe o no es un archivo</translation>
     </message>

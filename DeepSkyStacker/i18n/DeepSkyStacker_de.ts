@@ -3637,19 +3637,24 @@ Sie können möglicherweise eine weitere bekommen oder die endgültige Version v
 (Sie können diese Option später in der Über DeepSkyStacker Dialogbox an und abschalten)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="550"/>
+        <location filename="../DeepSkyStacker.cpp" line="556"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Sponsern Sie DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="717"/>
-        <location filename="../DeepSkyStacker.cpp" line="720"/>
+        <location filename="../DeepSkyStacker.cpp" line="723"/>
+        <location filename="../DeepSkyStacker.cpp" line="726"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation>DeepSkyStacker Help_DE.chm</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="381"/>
+        <location filename="../DeepSkyStacker.cpp" line="754"/>
+        <source>english/userguide.htm</source>
+        <translation>german/userguide.htm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStacker.cpp" line="387"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 existiert nicht oder ist keine Datei</translation>
     </message>
