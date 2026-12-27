@@ -503,6 +503,15 @@ void DeepSkyStackerLive::onInitialise()
 	{
 		ZTRACE_RUNTIME("Loading DSSLive settings from: %s", fileName.generic_u8string().c_str());
 		workspace.ReadFromFile(fileName);
+		//
+		// DSSLive doesn't support Channel Combination, so, if it is set active in the workspace,
+		// quietly clear it and rewrite the DSSLive settings file.
+		//
+		if (workspace.value("Stacking/Channel_Enabled").toBool())
+		{
+			workspace.setValue("Stacking/Channel_Enabled", false);
+		}
+		workspace.SaveToFile(fileName);
 	}
 
 	if (liveSettings->IsProcess_RAW()) validExtensions += rawExtensions;
