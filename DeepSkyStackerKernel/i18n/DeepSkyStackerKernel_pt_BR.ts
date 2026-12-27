@@ -121,45 +121,45 @@
     <name>DSS::Group</name>
     <message>
         <location filename="../group.cpp" line="120"/>
+        <location filename="../StackingEngine.cpp" line="3531"/>
         <location filename="../ImageListModel.cpp" line="433"/>
         <location filename="../ImageListModel.cpp" line="684"/>
-        <location filename="../StackingEngine.cpp" line="3531"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="122"/>
+        <location filename="../StackingEngine.cpp" line="3553"/>
         <location filename="../ImageListModel.cpp" line="443"/>
         <location filename="../ImageListModel.cpp" line="686"/>
-        <location filename="../StackingEngine.cpp" line="3553"/>
         <source>Dark Flat</source>
         <comment>IDS_TYPE_DARKFLAT</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="124"/>
+        <location filename="../StackingEngine.cpp" line="3564"/>
         <location filename="../ImageListModel.cpp" line="438"/>
         <location filename="../ImageListModel.cpp" line="688"/>
-        <location filename="../StackingEngine.cpp" line="3564"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="126"/>
+        <location filename="../StackingEngine.cpp" line="3520"/>
         <location filename="../ImageListModel.cpp" line="448"/>
         <location filename="../ImageListModel.cpp" line="690"/>
-        <location filename="../StackingEngine.cpp" line="3520"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="128"/>
+        <location filename="../StackingEngine.cpp" line="3512"/>
         <location filename="../ImageListModel.cpp" line="429"/>
         <location filename="../ImageListModel.cpp" line="692"/>
-        <location filename="../StackingEngine.cpp" line="3512"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation></translation>
@@ -180,33 +180,33 @@
     </message>
     <message>
         <location filename="../group.cpp" line="109"/>
-        <location filename="../ImageListModel.cpp" line="673"/>
         <location filename="../StackingEngine.cpp" line="3533"/>
+        <location filename="../ImageListModel.cpp" line="673"/>
         <source>Master Dark</source>
         <comment>IDS_TYPE_MASTERDARK</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="111"/>
-        <location filename="../ImageListModel.cpp" line="675"/>
         <location filename="../StackingEngine.cpp" line="3555"/>
+        <location filename="../ImageListModel.cpp" line="675"/>
         <source>Master Dark Flat</source>
         <comment>IDS_TYPE_MASTERDARKFLAT</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="113"/>
-        <location filename="../ImageListModel.cpp" line="677"/>
         <location filename="../StackingEngine.cpp" line="3566"/>
+        <location filename="../ImageListModel.cpp" line="677"/>
         <source>Master Flat</source>
         <comment>IDS_TYPE_MASTERFLAT</comment>
         <translation></translation>
     </message>
     <message>
         <location filename="../group.cpp" line="115"/>
-        <location filename="../ImageListModel.cpp" line="679"/>
         <location filename="../StackingEngine.cpp" line="3522"/>
         <location filename="../StackingEngine.cpp" line="3544"/>
+        <location filename="../ImageListModel.cpp" line="679"/>
         <source>Master Offset</source>
         <comment>IDS_TYPE_MASTEROFFSET</comment>
         <translation></translation>
@@ -699,10 +699,6 @@ Use the register settings in DeepSkyStacker to download them, or to turn plate s
 Use as configurações de registro do DeepSkyStacker para baixá-los ou para desativar a resolução astrométrica.</translation>
     </message>
     <message>
-        <source>Plate solving %1</source>
-        <translation type="vanished">Resolução astrométrica de %1</translation>
-    </message>
-    <message>
         <location filename="../RegisterEngine.cpp" line="1130"/>
         <location filename="../RegisterEngine.cpp" line="1199"/>
         <source>Plate solving failed: %1</source>
@@ -849,8 +845,8 @@ Use as configurações de registro do DeepSkyStacker para baixá-los ou para des
         <translation></translation>
     </message>
     <message>
-        <location filename="../FrameInfoSupport.h" line="37"/>
         <location filename="../ImageListModel.cpp" line="652"/>
+        <location filename="../FrameInfoSupport.h" line="37"/>
         <source>1/%1 s</source>
         <comment>IDS_EXPOSUREFORMAT_INF</comment>
         <translation></translation>
@@ -1120,25 +1116,10 @@ Use as configurações de registro do DeepSkyStacker para baixá-los ou para des
 <context>
     <name>StackedBitmap</name>
     <message>
-        <source>Loading %1</source>
-        <comment>IDS_LOADPICTURE</comment>
-        <translation type="vanished">Carregando %1</translation>
-    </message>
-    <message>
         <location filename="../StackedBitmap.cpp" line="512"/>
         <source>Processing Image...</source>
         <comment>IDS_PROCESSINGIMAGE</comment>
         <translation>Processando Imagem...</translation>
-    </message>
-    <message>
-        <source>Saving TIFF %1 bit</source>
-        <comment>IDS_SAVINGTIFF</comment>
-        <translation type="vanished">Guardando TIFF %1 bit</translation>
-    </message>
-    <message>
-        <source>Saving %1</source>
-        <comment>IDS_SAVINGPICTURE</comment>
-        <translation type="vanished">Guardando %1</translation>
     </message>
     <message>
         <location filename="../StackedBitmap.cpp" line="1008"/>
@@ -1151,31 +1132,6 @@ Use as configurações de registro do DeepSkyStacker para baixá-los ou para des
         <source>Picture saved with settings embedded.</source>
         <comment>IDS_SAVEWITHSETTINGSEMBEDDED</comment>
         <translation>Foto guardada - com configuracoes defenidas.</translation>
-    </message>
-    <message>
-        <source>Saving FITS %1 bit</source>
-        <comment>IDS_SAVINGFITS</comment>
-        <translation type="vanished">Guardando FITS %1 bit</translation>
-    </message>
-    <message>
-        <source>Loading TIFF %1 bit monochrome</source>
-        <comment>IDS_LOADGRAYTIFF</comment>
-        <translation type="vanished">Carregando TIFF %1 bit monocromtico</translation>
-    </message>
-    <message>
-        <source>Loading TIFF %1 bit/ch</source>
-        <comment>IDS_LOADRGBTIFF</comment>
-        <translation type="vanished">Carregando TIFF %1 bit/ch</translation>
-    </message>
-    <message>
-        <source>Loading FITS %1 bit monochrome</source>
-        <comment>IDS_LOADGRAYFITS</comment>
-        <translation type="vanished">Carregando FITS %1 bit monocromatico</translation>
-    </message>
-    <message>
-        <source>Loading FITS %1 bit/ch</source>
-        <comment>IDS_LOADRGBFITS</comment>
-        <translation type="vanished">Carregando FITS %1 bit/ch</translation>
     </message>
 </context>
 <context>
@@ -1460,69 +1416,6 @@ Eles podem não estar registrados, ser de outra parte do céu ou ser imagens esp
 <context>
     <name>StackingTasks</name>
     <message>
-        <source>Loading %1 bits gray %2 dark frame
-%3</source>
-        <comment>IDS_LOADGRAYDARK</comment>
-        <translation type="vanished">Carregando %1 bits gray %2 dark frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bit/ch %2 dark flat frame
-%3</source>
-        <comment>IDS_LOADRGBDARKFLAT</comment>
-        <translation type="vanished">Carregando %1 bit/ch %2 dark flat frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bits gray %2 dark flat frame
-%3</source>
-        <comment>IDS_LOADGRAYDARKFLAT</comment>
-        <translation type="vanished">Carregando %1 bits gray %2 dark flat frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bit/ch %2 offset frame
-%3</source>
-        <comment>IDS_LOADRGBOFFSET</comment>
-        <translation type="vanished">Carregando %1 bit/ch %2 offset frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bits gray %2 offset frame
-%3</source>
-        <comment>IDS_LOADGRAYOFFSET</comment>
-        <translation type="vanished">Carregando %1 bits gray %2 offset frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bit/ch %2 flat frame
-%3</source>
-        <comment>IDS_LOADRGBFLAT</comment>
-        <translation type="vanished">Carregando %1 bit/ch %2 flat frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bits gray %2 flat frame
-%3</source>
-        <comment>IDS_LOADGRAYFLAT</comment>
-        <translation type="vanished">Carregando %1 bits gray %2 flat frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bit/ch %2 light frame
-%3</source>
-        <comment>IDS_LOADRGBLIGHT</comment>
-        <translation type="vanished">Carregando %1 bit/ch %2 light frame
-%3</translation>
-    </message>
-    <message>
-        <source>Loading %1 bits gray %2 light frame
-%3</source>
-        <comment>IDS_LOADGRAYLIGHT</comment>
-        <translation type="vanished">Carregando %1 bits gray %2 light frame
-%3</translation>
-    </message>
-    <message>
         <location filename="../StackingTasks.cpp" line="295"/>
         <source>Create Master Offset Frame</source>
         <comment>IDS_CREATEMASTEROFFSET</comment>
@@ -1613,13 +1506,6 @@ Eles podem não estar registrados, ser de outra parte do céu ou ser imagens esp
         <source>Saving Master Dark</source>
         <comment>IDS_SAVINGMASTERDARK</comment>
         <translation>Guardando Master Dark</translation>
-    </message>
-    <message>
-        <source>Loading %1 bit/ch %2 dark frame
-%3</source>
-        <comment>IDS_LOADRGBDARK</comment>
-        <translation type="vanished">Carregando %1 bit/ch %2 dark frame
-%3</translation>
     </message>
     <message>
         <location filename="../StackingTasks.cpp" line="649"/>
