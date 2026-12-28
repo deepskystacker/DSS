@@ -14,6 +14,10 @@ DeepSkyStacker (DSS) is a C++23 / Qt 6.12.1 astrophotography stacking applicatio
 - Dependencies are declared in `vcpkg.json` (cfitsio, exiv2, libraw, tiff, brotli, boost, smtpmime, …) with pinned versions/overlays in `vcpkg_overlay_ports/`.
 - Each project is dual-maintained: a `.vcxproj` (+ `.filters`) **and** a `CMakeLists.txt`. When adding/removing a source file, update both.
 
+## Branches
+
+`master` is the development branch: work directly on it, there is no need to create a separate branch for changes.
+
 ## Tests
 
 Tests are in `DeepSkyStackerTest` using the bundled Catch2 amalgamated header (`catch_amalgamated.hpp`); each test file registers its own `TEST_CASE`s and `DeepSkyStackerTest.cpp` is just the entry stub. Build the `DeepSkyStackerTest` project, then run the executable; Catch2 CLI filters work for a single test, e.g. `DeepSkyStackerTest.exe "test name"` or `DeepSkyStackerTest.exe "[tag]"`. New test files must be added to the test project's source lists (vcxproj and CMake). Warnings are treated as errors in the test project.
@@ -42,6 +46,7 @@ Each project has an `i18n/` directory of Qt `.ts` translation files (ca, cs, de,
 
 ## Coding conventions (from `Coding Guidelines.md`)
 
+- New source files are UTF-8, preferably with a byte order mark (BOM): MSVC, GCC and Clang all accept it.
 - C++ casts only (no C casts); `qobject_cast` for QObjects, never `dynamic_cast`.
 - camelCase names; **no Hungarian notation**.
 - if it is necessary to avoid clashes with member function names, member variables may use a trailing underscore (`image_`) (or `m_name` at worst).
