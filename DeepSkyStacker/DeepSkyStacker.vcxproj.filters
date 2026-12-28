@@ -81,6 +81,9 @@
     <ClCompile Include="PlateSolveDownloader.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
+    <ClCompile Include="StarColourDownload.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PlateSolveElevation.cpp">
       <Filter>Dialogs\Settings</Filter>
     </ClCompile>
@@ -655,6 +658,9 @@
     <QtMoc Include="PlateSolveDownloader.h">
       <Filter>Dialogs\Settings</Filter>
     </QtMoc>
+    <ClInclude Include="StarColourDownload.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="PlateSolveElevation.h">
       <Filter>Dialogs\Settings</Filter>
     </ClInclude>

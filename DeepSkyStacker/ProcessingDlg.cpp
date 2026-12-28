@@ -43,6 +43,7 @@
 #include "exclusionrects.h"
 #include "PhotometricColour.h"
 #include "PlateSolveDownloadDlg.h"
+#include "StarColourDownload.h"
 #include "FrameInfoSupport.h"
 #include "SavePicture.h"
 #include "StarMaskDlg.h"
@@ -2628,7 +2629,7 @@ namespace DSS
 
 	void ProcessingDlg::photometricCalculateClicked()
 	{
-		if (PlateSolveDownloadDlg::ensureDataAvailable(this) && photometricActive)
+		if (PlateSolveDownloadDlg::ensureDataAvailable(this) && ensureStarColoursAvailable(this) && photometricActive)
 			startPhotometricJob(true);
 	}
 

@@ -68,6 +68,9 @@ namespace DSS
 		// Where the file is expected, which is shared by all users of the computer
 		std::filesystem::path defaultFile();
 
+		// Whether the file is present and complete
+		bool isUsable(const std::filesystem::path& file);
+
 		// The stars within radius degrees of a position, the brightest first.
 		// Throws std::runtime_error if the file can't be used.
 		std::vector<CatalogueStar> read(const std::filesystem::path& file, double ra, double dec, double radius);

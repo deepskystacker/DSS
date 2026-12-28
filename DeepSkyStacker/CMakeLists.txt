@@ -43,6 +43,8 @@ set(Dialogs__Registering
     "PlateSolveDownloader.h"
     "PlateSolveElevation.cpp"
     "PlateSolveElevation.h"
+    "StarColourDownload.cpp"
+    "StarColourDownload.h"
     "RegisterSettings.cpp"
     "RegisterSettings.h"
 )

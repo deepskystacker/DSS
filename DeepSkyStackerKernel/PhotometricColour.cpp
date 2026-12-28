@@ -76,6 +76,20 @@ namespace
 	};
 	static_assert(sizeof(Record) == 8);
 
+	// Open the file, and read the numbers of the first stars of the cells.  The stars themselves follow.
+	std::vector<std::uint32_t> openCatalogue(std::ifstream& stream, const std::filesystem::path& file)
+	{
+		stream.open(file, std::ios::binary);
+		std::array<char, Magic.size()> magic{};
+		std::vector<std::uint32_t> first(NrCells + 1);
+		stream.read(magic.data(), magic.size());
+		stream.read(reinterpret_cast<char*>(first.data()), static_cast<std::streamsize>(first.size() * sizeof(first[0])));
+		if (!stream || magic != Magic || !std::ranges::is_sorted(first)
+			|| std::filesystem::file_size(file) != Magic.size() + first.size() * sizeof(first[0]) + first.back() * sizeof(Record))
+			throw std::runtime_error{ "The file of star colours is missing or damaged" };
+		return first;
+	}
+
 	size_t cellIndex(const int ra, const int dec)
 	{
 		return static_cast<size_t>(dec) * CellsRa + static_cast<size_t>(ra);
@@ -339,15 +353,24 @@ namespace DSS
 		return std::filesystem::path{ shared.filePath(QStringLiteral("DeepSkyStacker/GaiaStarColours.dat")).toStdU16String() };
 	}
 
+	bool StarColours::isUsable(const std::filesystem::path& file)
+	{
+		try
+		{
+			std::ifstream stream;
+			openCatalogue(stream, file);
+			return true;
+		}
+		catch (const std::runtime_error&)
+		{
+			return false;
+		}
+	}
+
 	std::vector<CatalogueStar> StarColours::read(const std::filesystem::path& file, const double ra, const double dec, const double radius)
 	{
-		std::ifstream stream{ file, std::ios::binary };
-		std::array<char, Magic.size()> magic{};
-		std::vector<std::uint32_t> first(NrCells + 1);
-		stream.read(magic.data(), magic.size());
-		stream.read(reinterpret_cast<char*>(first.data()), static_cast<std::streamsize>(first.size() * sizeof(first[0])));
-		if (!stream || magic != Magic || !std::ranges::is_sorted(first))
-			throw std::runtime_error{ "The file of star colours is missing or damaged" };
+		std::ifstream stream;
+		const std::vector<std::uint32_t> first = openCatalogue(stream, file);
 		const std::streamoff start = stream.tellg();
 
 		// The range of RA gets larger towards the poles, and is everything if one is in the area

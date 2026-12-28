@@ -298,10 +298,13 @@ TEST_CASE("A damaged file of star colours", "[Photometric]")
 	REQUIRE(directory.isValid());
 	const fs::path file = inDirectory(directory, "stars.bin");
 	REQUIRE_THROWS_AS(DSS::StarColours::read(file, 10.0, 10.0, 1.0), std::runtime_error);
+	REQUIRE_FALSE(DSS::StarColours::isUsable(file));
 
 	DSS::StarColours::write(file, { { 10.0, 10.0, 8.0, 1.0 }, { 10.1, 10.1, 9.0, 1.0 } });
 	REQUIRE(DSS::StarColours::read(file, 10.0, 10.0, 1.0).size() == 2);
+	REQUIRE(DSS::StarColours::isUsable(file));
 	fs::resize_file(file, fs::file_size(file) - 4);
+	REQUIRE_FALSE(DSS::StarColours::isUsable(file));
 	REQUIRE_THROWS_AS(DSS::StarColours::read(file, 10.0, 10.0, 1.0), std::runtime_error);
 	std::ofstream{ file } << "Something else";
 	REQUIRE_THROWS_AS(DSS::StarColours::read(file, 10.0, 10.0, 1.0), std::runtime_error);
