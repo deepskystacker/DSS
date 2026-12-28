@@ -645,6 +645,8 @@ namespace DSS
 
 			picture->clear();
 			setAdjustmentControlDefaults();
+			// Removing a gradient is the first step in processing an image
+			controls->tabWidget->setCurrentWidget(controls->gradientTab);
 
 			updateControls();
 
@@ -754,6 +756,8 @@ namespace DSS
 
 					picture->clear();
 					setAdjustmentControlDefaults();
+					// Removing a gradient is the first step in processing an image
+					controls->tabWidget->setCurrentWidget(controls->gradientTab);
 
 					updateControls();
 
@@ -1906,9 +1910,14 @@ namespace DSS
 		float s, m, h;
 		getCurrentChannelValues(s, m, h);
 
-		QColor labelColour{ Qt::black };
+		//
+		// If the channels are adjusted separately, the labels show which of them the values are
+		// for.  Otherwise there is no style, so that they have the same colour as other labels.
+		//
+		QString style;
 		if (!controls->mtfLinkButton->isChecked() && !mtfMonochrome)
 		{
+			QColor labelColour;
 			switch (activeMtfChannel)
 			{
 			case 0: labelColour = Qt::red; break;
@@ -1916,8 +1925,9 @@ namespace DSS
 			case 2: labelColour = QColorConstants::Svg::deepskyblue; break;
 			default: break;
 			}
+			if (labelColour.isValid())
+				style = QString("color: %1;").arg(labelColour.name());
 		}
-		const QString style{ QString("color: %1;").arg(labelColour.name()) };
 		controls->mtfShadowsSpinLabel->setStyleSheet(style);
 		controls->mtfMidtonesSpinLabel->setStyleSheet(style);
 		controls->mtfHighlightsSpinLabel->setStyleSheet(style);
