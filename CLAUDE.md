@@ -18,6 +18,12 @@ DeepSkyStacker (DSS) is a C++23 / Qt 6.12.1 astrophotography stacking applicatio
 
 `master` is the development branch: work directly on it, there is no need to create a separate branch for changes.
 
+## Help files
+
+The help is written in `Help/<language>/*.htm`, with pictures in `Help/images/<language>/`, and is compiled into the `.chm` files by WinCHM: `"C:\Program Files (x86)\Softany\WinCHM\winchm.exe" "<full path of the .wcp file>" /h`.
+
+Always run WinCHM for one `.wcp` file at a time, waiting for each run to finish before starting the next. Runs in parallel mix up each other's files: the `.chm` files then contain pages and pictures of other languages, and are far too big, but no error is reported.
+
 ## Tests
 
 Tests are in `DeepSkyStackerTest` using the bundled Catch2 amalgamated header (`catch_amalgamated.hpp`); each test file registers its own `TEST_CASE`s and `DeepSkyStackerTest.cpp` is just the entry stub. Build the `DeepSkyStackerTest` project, then run the executable; Catch2 CLI filters work for a single test, e.g. `DeepSkyStackerTest.exe "test name"` or `DeepSkyStackerTest.exe "[tag]"`. New test files must be added to the test project's source lists (vcxproj and CMake). Warnings are treated as errors in the test project.
