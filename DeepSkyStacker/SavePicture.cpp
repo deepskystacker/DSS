@@ -38,13 +38,25 @@
 #include "pch.h"
 
 #include <QCheckBox>
+#include <QComboBox>
+#include <QDir>
+#include <QEvent>
+#include <QFileInfo>
 #include <QGroupBox>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QLineEdit>
+#include <QListView>
 #include <QRadioButton>
 #include <QVBoxLayout>
 
 #include "SavePicture.h"
+
+namespace
+{
+	const QStringList tiffSuffixes{ "tif", "tiff" };
+	const QStringList fitsSuffixes{ "fits", "fit", "fts" };
+}
 
 namespace DSS
 {
@@ -136,6 +148,37 @@ namespace DSS
 		connect(noAdjustments, &QRadioButton::clicked, this, &SavePicture::onEmbed);
 		connect(useRectangle, &QCheckBox::clicked, this, &SavePicture::onRect);
 		connect(this, &QFileDialog::filterSelected, this, &SavePicture::onFilter);
+
+		//
+		// When a file type is chosen, QFileDialog replaces whatever follows the
+		// last '.' in the file name, so "M31.x5" would become "M31.fits". It does
+		// that before it emits filterSelected, so remember the name beforehand
+		// to allow onFilter() to put it back.
+		//
+		// currentIndexChanged is emitted before QFileDialog alters the name, but
+		// not if the current file type is chosen again: the event filter is
+		// there to handle that case.
+		//
+		if (auto* typeCombo{ findChild<QComboBox*>("fileTypeCombo") })
+		{
+			connect(typeCombo, &QComboBox::currentIndexChanged, this, &SavePicture::rememberName);
+			typeCombo->installEventFilter(this);
+		}
+	}
+
+	bool SavePicture::eventFilter(QObject* watched, QEvent* event)
+	{
+		// The file type combo box is the only object we are watching
+		if (QEvent::MouseButtonPress == event->type() || QEvent::KeyPress == event->type())
+			rememberName();
+
+		return QFileDialog::eventFilter(watched, event);
+	}
+
+	void SavePicture::rememberName()
+	{
+		if (const auto* nameEdit{ findChild<QLineEdit*>("fileNameEdit") })
+			rememberedName_ = nameEdit->text();
 	}
 
 	//
@@ -172,21 +215,92 @@ namespace DSS
 	}
 
 
+	bool SavePicture::isFITSFilter(const QString& filter) const
+	{
+		// The first three filters are the TIFF formats, the rest are FITS
+		return nameFilters().indexOf(filter) > 2;
+	}
+
 	void SavePicture::onFilter(const QString& filter)
 	{
-		auto index{ nameFilters().indexOf(filter) };
-		if (index > 2)		// FITS files
+		const bool isFITS{ isFITSFilter(filter) };
+
+		setDefaultSuffix(isFITS ? "fits" : "tif");
+
+		//
+		// The compression chosen here is only used for TIFF files. Whether FITS
+		// files are compressed is set on the "Intermediate Files" tab of the
+		// stacking settings.
+		//
+		compressionGroup->setVisible(!isFITS);
+
+		//
+		// If what followed the last '.' wasn't a TIFF or FITS extension, it was
+		// part of the name, so undo the change made by QFileDialog. The correct
+		// extension will be added by accept().
+		//
+		const QString suffix{ QFileInfo(rememberedName_).suffix().toLower() };
+		if (!suffix.isEmpty() && !tiffSuffixes.contains(suffix) && !fitsSuffixes.contains(suffix))
 		{
-			compression_ = TC_NONE;
-			compressionNone->setChecked(true);
-			compressionZIP->setEnabled(false);
-			compressionLZW->setEnabled(false);
+			if (auto* nameEdit{ findChild<QLineEdit*>("fileNameEdit") })
+				nameEdit->setText(rememberedName_);
 		}
-		else                // TIF files
+		rememberedName_.clear();
+	}
+
+	//
+	// QFileDialog only adds the default suffix if there is no '.' anywhere in
+	// the file name, so a name such as "M31 f5.6" would be saved without a
+	// usable extension.  So make sure here that the name has an extension that
+	// matches the selected format.
+	//
+	// This must be done before QFileDialog::accept() is called, so that its
+	// check for overwriting an existing file uses the final name.
+	//
+	void SavePicture::accept()
+	{
+		const QStringList files{ selectedFiles() };
+		auto* nameEdit{ findChild<QLineEdit*>("fileNameEdit") };
+
+		if (!files.isEmpty() && nullptr != nameEdit)
 		{
-			compressionZIP->setEnabled(true);
-			compressionLZW->setEnabled(true);
+			const QFileInfo info{ files.first() };
+			//
+			// If it's a folder, QFileDialog::accept() will just navigate to it
+			//
+			if (!info.isDir() && !info.fileName().isEmpty())
+			{
+				const bool isFITS{ isFITSFilter(selectedNameFilter()) };
+				const QString suffix{ info.suffix().toLower() };
+
+				if (!(isFITS ? fitsSuffixes : tiffSuffixes).contains(suffix))
+				{
+					//
+					// Replace the extension if it's one for the other format,
+					// otherwise it's just part of the name so add to it.
+					//
+					QString name{ info.fileName() };
+					if ((isFITS ? tiffSuffixes : fitsSuffixes).contains(suffix))
+						name = info.completeBaseName();
+					while (name.endsWith('.'))
+						name.chop(1);
+					name += isFITS ? ".fits" : ".tif";
+
+					//
+					// A file selected in the list takes precedence over the name
+					// in the edit control, so clear the selection first.
+					//
+					if (auto* listView{ findChild<QListView*>("listView") })
+						listView->clearSelection();
+
+					const QDir folder{ info.absoluteDir() };
+					nameEdit->setText(folder == directory() ? name :
+						QDir::toNativeSeparators(folder.absoluteFilePath(name)));
+				}
+			}
 		}
+
+		QFileDialog::accept();
 	}
 
 }

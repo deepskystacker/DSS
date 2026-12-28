@@ -107,7 +107,14 @@ namespace DSS
 
 		inline bool useRect() const { return useRect_; }
 
+	protected:
+		void accept() override;
+		bool eventFilter(QObject* watched, QEvent* event) override;
+
 	private:
+		bool isFITSFilter(const QString& filter) const;
+		void rememberName();
+
 		QGroupBox* compressionGroup;
 		QHBoxLayout* compressionLayout;
 		QRadioButton* compressionNone;
@@ -123,6 +130,7 @@ namespace DSS
 		TIFFCOMPRESSION compression_;
 		bool apply_;
 		bool useRect_;
+		QString rememberedName_;	// File name before the file type was changed
 
 	public slots:
 		void onFilter(const QString& filter);
