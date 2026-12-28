@@ -48,7 +48,15 @@ groups.io:</SPAN></SPAN></SPAN><BR></FONT><A href="https://groups.io/g/DeepSkySt
     Auf der linken Seite befinden sich eine Reihe von Register, die Zugriff auf alle Funktionen und Befehle bieten.<br>
     Auf der rechten Seite finden Sie ein Bild, abhängig von dem jeweilig verwendeten Register, zur Ansicht und zum Konfigurieren.</font></p>
     <p class="Standard"><font face="Arial" size="2">Zum Wechsel des laufenden Registers können Sie jederzeit einfach auf ein anderes Register klicken.</font></p>
-        <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker kann Bilder jetzt per Plate-Solving für Registrierung und Stacking lösen</STRONG></FONT></p>
+        <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker kann Bilder jetzt per Plate-Solving für Registrierung und Stacking lösen und mit der Kanalkombination nun auch z. B. LRGB-Bildsätze stacken</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.1 brachte viele neue Funktionen. Die wichtigste ist die
+      Unterstützung der Kanalkombination: Dabei werden die mit den einzelnen Filtern
+      aufgenommenen Lightframes getrennt gestackt und die Stacks dann zu einem
+      Farbbild kombiniert (RGB, oder LRGB, wenn Luminanzframes verwendet
+      werden).&nbsp;&nbsp; Sie wird auf der neuen Registerkarte „Kanalkombination“ der
+      Stacking-Einstellungen eingeschaltet. Dort legt eine Tabelle fest, wie stark
+      jeder Filter zum roten, grünen und blauen Kanal beiträgt, sodass auch
+      Schmalbandfilter wie Ha, SII und OIII verwendet werden können.</FONT></p>
     <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0 enthält jetzt eine C++-Portierung (*) des hervorragenden „skyshot-solver“, der von Adam Jesionkiewicz in der Programmiersprache Rust entworfen und entwickelt wurde.&nbsp; Er ist blitzschnell und benötigt nur wenige Millisekunden, um ein typisches Bild zu lösen.&nbsp;&nbsp; Dadurch kann der Registrierungs- und Stacking-Code ihn nutzen, um Bildversätze und Drehung wesentlich schneller zu bestimmen als mit dem alten Code.&nbsp;&nbsp; Zum Aktivieren markieren Sie einfach das Plate-Solving-Kontrollkästchen im Dialog „Registrierungs-Einstellungen“, der erscheint, wenn Sie auf „Ausgewählte Bilder registrieren...“ klicken oder Einstellungen/Registrierungs-Einstellungen wählen.&nbsp;&nbsp; Weitere Informationen finden Sie <A href="technical.htm#Registering">hier</A> und <A href="userguide.htm#lightsettings">hier</A>.</FONT></p>
     <p class="Standard"><FONT size=2 face=Arial>(*) Die C++-Portierung wurde für mich von Claude Code erstellt und ist hier zu finden: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;im Verzeichnis cpp.</FONT></p>
     <p>&nbsp;</p>
@@ -436,18 +444,16 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Ich möchte betonen, dass DeepSkyStacker lediglich eine 
       einfache Streckung und Farbanpassung des Bildes ermöglicht, um das 
       Ergebnis des Stacking-Prozesses zu visualisieren.</SPAN></SPAN> <SPAN 
-      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Bei fehlendem Hintergrundverlauf lässt sich jedoch mit den 
-      hier bereitgestellten Werkzeugen möglicherweise ein durchaus 
-      zufriedenstellendes Ergebnis 
-      erzielen.</SPAN></SPAN></FONT></SPAN></FONT></P>
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Mit den hier bereitgestellten Werkzeugen lässt sich jedoch möglicherweise ein durchaus
+      zufriedenstellendes Ergebnis erzielen.</SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Komplexere Nachbearbeitungen sollten mit speziell dafür 
       entwickelter Software durchgeführt 
       werden.</SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Bearbeitungsreiter enthält eine Vorschau des 
-      RGB-Histogramms, einen Reiter&nbsp;zur Anwendung der Midtone Transfer 
-      Function (MTF) Streckung, einen Reiter zur Anwendung der inversen 
-      Hyperbel-Sinus Streckung (ASinH) sowie einen weiteren Reiter zur Anpassung 
-      des Farbabgleichs.</SPAN></SPAN></FONT></SPAN></FONT></P>
+      <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Der Bearbeitungsreiter enthält eine Vorschau des RGB-Histogramms, einen Reiter zum
+      Entfernen eines Gradienten des Himmelshintergrunds, einen Reiter zur Korrektur der
+      Farben durch das Messen von Sternen, einen Reiter zur Anwendung der Midtone Transfer
+      Function (MTF) Streckung, einen Reiter zur Anwendung der inversen Hyperbel-Sinus
+      Streckung (ASinH) sowie einen weiteren Reiter zur Anpassung des Farbabgleichs.</SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=de class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Um den Farbabgleich anzupassen, sollten Sie zunächst die 
       Streckparameter ändern und die Streckung anwenden. Wechseln Sie 
       anschließend zum Reiter „Farbabgleich“, nehmen Sie die gewünschten 
@@ -462,6 +468,84 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
 <p><font size=3 face=Arial><SPAN 
 lang=de class=HwtZe><SPAN 
 class="jCAhz ChMk0b"><SPAN class=ryNqvb>
+<table id=GradientRemoval style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Gradientenentfernung</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Durch Lichtverschmutzung und Mondlicht ist oft eine Seite des Himmels heller als die
+      andere. Die Registerkarte „Gradientenentfernung“ misst den Himmelshintergrund und zieht
+      den Gradienten vom Bild ab.</font></p>
+      <p class=Standard><font size=2 face=Arial>Das muss vor der Streckung des Bildes geschehen. Die Registerkarte kann daher nicht
+      verwendet werden, nachdem Sie eine Streckung oder eine Änderung der Sättigung angewendet
+      haben. Machen Sie diese zuerst rückgängig.</font></p>
+      <p class=Standard><font size=2 face=Arial>Solange diese Registerkarte ausgewählt ist, wird das Bild stark gestreckt angezeigt,
+      damit Sie den Gradienten sehen können. Das Bild selbst wird dadurch nicht verändert, und
+      es gibt keine Vorschau.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nebel und Galaxien dürfen nicht für Himmel gehalten werden. DeepSkyStacker sucht nach
+      ihnen, wenn Sie die Registerkarte zum ersten Mal auswählen, und markiert die gefundenen
+      mit orangefarbenen Rahmen. Bitte überprüfen Sie diese. Ziehen Sie mit der Maus im Bild,
+      um einen Rahmen hinzuzufügen, und ziehen Sie an den Rändern oder der Mitte eines
+      Rahmens, um ihn zu ändern. Um einen Rahmen zu entfernen, klicken Sie auf sein Kreuz,
+      oder wählen Sie ihn aus und drücken Sie Entf. Rahmen, die Sie hinzugefügt oder geändert
+      haben, sind blau. „Nebel erkennen“ sucht erneut nach Nebeln, behält aber Ihre eigenen
+      Rahmen bei, und „Alle löschen“ entfernt alle Rahmen.</font></p>
+      <p class=Standard><font size=2 face=Arial>Der Gradient wird auch innerhalb der Rahmen entfernt, aber ihr Inhalt wird nicht zum
+      Messen des Gradienten verwendet.</font></p>
+      <p class=Standard><font size=2 face=Arial>„Komplexität des Gradienten“ sollte so niedrig wie möglich sein. 1 steht für einen
+      gleichmäßigen Verlauf über das Bild. Höhere Werte können einem komplizierteren
+      Gradienten folgen, entfernen aber möglicherweise auch schwache Nebel.</font></p>
+      <p class=Standard><font size=2 face=Arial>Klicken Sie auf „Gradient entfernen“, um das Ergebnis zu sehen, das mit derselben
+      Streckung wie zuvor angezeigt wird. Wenn Sie nicht zufrieden sind, ändern Sie die Rahmen
+      oder die Komplexität und versuchen Sie es erneut: Es wird immer vom ursprünglichen Bild
+      ausgegangen. Das Ändern oder Entfernen von Rahmen ändert das angezeigte Ergebnis erst,
+      wenn Sie erneut auf „Gradient entfernen“ klicken. Sie können die Rahmen also entfernen,
+      um das Bild besser zu sehen. Übernehmen Sie das Ergebnis dann mit „Anwenden“.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nebel, die das ganze Bild ausfüllen, sehen genauso aus wie ein Gradient. DeepSkyStacker
+      kann den Unterschied nicht erkennen. Verwenden Sie diese Funktion daher nicht für solche
+      Bilder.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Gradientenentfernung" src="../images/german/gradientremoval.png" width=530 height=544 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
+<table id=PhotometricColour style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Photometrische Farbe</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Kameras und Filter sind für Rot, Grün und Blau nicht gleich empfindlich, daher stimmen
+      die Farben eines gestackten Bildes selten. Die Registerkarte „Photometrische Farbe“
+      misst die Sterne im Bild, vergleicht sie mit ihren bekannten Farben im Gaia-Sternkatalog
+      und korrigiert das Bild. Ein sonnenähnlicher Stern wird weiß und der Himmelshintergrund
+      neutral.</font></p>
+      <p class=Standard><font size=2 face=Arial>Am besten geschieht das nach dem Entfernen eines Gradienten und vor der Streckung des
+      Bildes. Solange diese Registerkarte ausgewählt ist, wird ein lineares Bild mit einer
+      Streckung angezeigt, die seine Farben nicht verändert. Das Bild selbst wird dadurch
+      nicht verändert, und es gibt keine Vorschau.</font></p>
+      <p class=Standard><font size=2 face=Arial>Klicken Sie auf „Berechnen“, um das Ergebnis zu sehen. DeepSkyStacker ermittelt zuerst
+      durch Plate-Solving die Position des Bildes am Himmel. Wenn die dafür benötigten Dateien
+      oder die Datei mit den Sternfarben (58 MB) nicht installiert sind, werden Sie gefragt,
+      ob sie heruntergeladen werden sollen. Übernehmen Sie das Ergebnis dann mit „Anwenden“.</font></p>
+      <p class=Standard><font size=2 face=Arial>Die Sternfarben stammen von der Gaia-Mission der Europäischen Weltraumorganisation.
+      Quelle: ESA/Gaia/DPAC. Die Lizenz dieser Daten (CC BY-NC 3.0 IGO) erlaubt keine
+      kommerzielle Nutzung.</font></p>
+      <p class=Standard><font size=2 face=Arial>Die Registerkarte zeigt an, wie viele Sterne verwendet wurden und wie stark ihre Farben
+      typischerweise von den erwarteten abweichen: Einige Prozent oder weniger sind gut.
+      Außerdem werden die Faktoren angezeigt, mit denen Rot, Grün und Blau multipliziert
+      wurden. Gesättigte, sehr schwache oder dicht bei anderen stehende Sterne werden nicht
+      verwendet. Wenn zu wenige Sterne übrig bleiben, können die Farben nicht korrigiert
+      werden.</font></p>
+      <p class=Standard><font size=2 face=Arial>Sie können diese Funktion auch nach der Streckung des Bildes verwenden. Die Sterne
+      werden dann in dem Bild gemessen, wie es vor der Streckung war, aber das Ergebnis ist
+      nur ungefähr. Bei einem Bild, das beim Öffnen bereits gestreckt war, ist das nicht
+      möglich.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nach „Anwenden“ sind die Schieberegler der Registerkarte „MTF Stretch“ verknüpft, da die
+      drei Farben nun gleich gestreckt werden sollten. Mit Schmalbandfiltern aufgenommene
+      Bilder haben keine natürlichen Farben. Verwenden Sie diese Funktion daher nicht für sie.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 373px; WIDTH: 473px" border=0 alt="Photometrische Farbe" src="../images/german/photometriccolour.png" width=473 height=373 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
@@ -583,11 +667,10 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       anzuwendenden Stretch-Parameter herangezogen werden, als Durchschnitt über 
       alle drei Kanäle berechnet, wodurch die vorhandene Farbbalance erhalten 
       bleibt.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >Wenn „linked“ auf „false“ gesetzt ist, werden die 
-      Statistiken kanalweise berechnet, was bedeutet, dass die Farbkanäle 
-      unabhängig voneinander gestreckt werden, was zu einer impliziten 
-      Hintergrundneutralisierung führt, die Farbstiche tendenziell entfernt. 
-      </FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Wenn „Link“ deaktiviert ist, erhält jeder Farbkanal seinen eigenen Schwarzpunkt, wodurch
+      der Himmelshintergrund neutral wird. Alle drei Kanäle werden trotzdem gleich stark
+      gestreckt, sodass die Farben der Sterne, Nebel und Galaxien über dem Himmelshintergrund
+      denen des Bildes entsprechen.</FONT></P>
       <p class=Standard><font size=2 face=Arial       >Schließlich ist es möglich, die für die Berechnung 
       des Autostretch verwendeten Parameter anzupassen, indem man mit der 
       rechten Maustaste auf die Schaltfläche „Autostretch“ klickt.&nbsp; Diese 

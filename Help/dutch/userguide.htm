@@ -48,7 +48,14 @@
     Rechts staat een scherm dat afhangt van het gekozen tabblad en dat dient om in
       te stellen en te bekijken.</font></p>
     <p class="Standard"><font face="Arial" size="2">Om van tabblad te wisselen, klikt u op een willekeurige plaats in het tabblad.</font></p>
-    <p class="Standard"><FONT size=2       face=Arial><STRONG>DeepSkyStacker kan afbeeldingen nu met plate solving registreren en stapelen</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2       face=Arial><STRONG>DeepSkyStacker kan afbeeldingen nu met plate solving registreren en stapelen, en kan nu met kanaalcombinatie ook bijvoorbeeld LRGB-afbeeldingen stapelen</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.1 heeft veel nieuwe functies gekregen. De belangrijkste is
+      kanaalcombinatie: de lightplaten die met elk filter zijn gemaakt, worden apart
+      gestapeld, waarna de stapels tot één kleurenafbeelding worden gecombineerd (RGB,
+      of LRGB als er luminantieplaten worden gebruikt).&nbsp;&nbsp; U zet dit aan op
+      het nieuwe tabblad "Kanaalcombinatie" van de stapelinstellingen. Een tabel
+      bepaalt daar hoeveel elk filter bijdraagt aan het rode, groene en blauwe kanaal,
+      zodat ook smalbandfilters zoals Ha, SII en OIII kunnen worden gebruikt.</FONT></p>
     <p class="Standard"><FONT size=2       face=Arial> DeepSkyStacker 6.3.0 bevat nu een C++-versie(*) van de uitstekende
       "skyshot-solver", die door Adam Jesionkiewicz is ontworpen en ontwikkeld
       in de programmeertaal Rust. Deze is razendsnel: een gemiddelde afbeelding
@@ -465,17 +472,17 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
   
   <tr>
     <td width="58%" vAlign=top>
-      <p class=Standard><font size=2 face=Arial       >  Ik wil benadrukken dat DeepSkyStacker alleen eenvoudige aanpassingen van de
-      uitrekking en de kleurbalans van de afbeelding biedt, zodat u het
-      resultaat van het stapelen kunt bekijken. Als er geen achtergrondverloop
-      is, kunt u met alleen de hulpmiddelen hier echter soms al een heel
-      acceptabel resultaat bereiken.<BR 
+      <p class=Standard><font size=2 face=Arial       >Ik wil benadrukken dat DeepSkyStacker alleen eenvoudige aanpassingen van de uitrekking
+      en de kleurbalans van de afbeelding biedt, zodat u het resultaat van het stapelen kunt
+      bekijken. Met alleen de hulpmiddelen hier kunt u echter soms al een heel acceptabel
+      resultaat bereiken.<BR 
       ><br>Ingewikkelde nabewerking hoort thuis in andere software die daarvoor is
       gemaakt.</font></p>
-      <p class=Standard><font size=2 face=Arial       >Het tabblad Verwerken bevat een voorbeeld van het RGB-histogram, een tabblad om
-      de afbeelding uit te rekken met een Mid-tone Transfer Function (MTF), een
-      tabblad om de afbeelding uit te rekken met een inverse hyperbolische
-      sinus (ASinH), een tabblad om de kleurbalans aan te passen en een tabblad
+      <p class=Standard><font size=2 face=Arial       >Het tabblad Verwerken bevat een voorbeeld van het RGB-histogram, een tabblad om een
+      gradiënt van de hemelachtergrond te verwijderen, een tabblad om de kleuren te corrigeren
+      door sterren te meten, een tabblad om de afbeelding uit te rekken met een Mid-tone
+      Transfer Function (MTF), een tabblad om de afbeelding uit te rekken met een inverse
+      hyperbolische sinus (ASinH), een tabblad om de kleurbalans aan te passen en een tabblad
       voor de verzadiging.</font></p>
       <p class=Standard><FONT size=2 face=Arial       >Als u de kleurbalans wilt aanpassen, stelt u eerst de uitrekking in en past u
       die toe. Ga daarna naar het tabblad Kleurbalans, maak uw aanpassingen en
@@ -487,6 +494,81 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p>&nbsp;</p></td>
     <td width="42%" vAlign=top><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Tabblad Verwerken met RGB-histogram" src="../images/dutch/ProcessingTab.png" width=530 height=544 ></td></tr></table>
 <p><font size=2 face=Arial>&nbsp;
+<table id=GradientRemoval style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Gradiëntverwijdering</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Door lichtvervuiling en maanlicht is de ene kant van de hemel vaak helderder dan de
+      andere. Het tabblad Gradiëntverwijdering meet de hemelachtergrond en trekt de gradiënt
+      van de afbeelding af.</font></p>
+      <p class=Standard><font size=2 face=Arial>Dit moet gebeuren voordat de afbeelding wordt uitgerekt. U kunt het tabblad dus niet
+      gebruiken nadat u een uitrekking of een wijziging van de verzadiging hebt toegepast.
+      Maak die eerst ongedaan.</font></p>
+      <p class=Standard><font size=2 face=Arial>Zolang dit tabblad is geselecteerd, wordt de afbeelding sterk uitgerekt weergegeven,
+      zodat u de gradiënt kunt zien. De afbeelding zelf verandert hierdoor niet, en er is geen
+      voorbeeldweergave.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nevels en sterrenstelsels mogen niet voor hemel worden aangezien. DeepSkyStacker zoekt
+      ernaar wanneer u het tabblad voor het eerst selecteert en markeert wat het vindt met
+      oranje kaders. Controleer deze. Sleep over de afbeelding om een kader toe te voegen, en
+      sleep de randen of het midden van een kader om het te wijzigen. Om een kader te
+      verwijderen klikt u op het kruisje, of selecteert u het en drukt u op Delete. Kaders die
+      u hebt toegevoegd of gewijzigd, zijn blauw. "Nevels detecteren" zoekt opnieuw naar
+      nevels, maar behoudt uw eigen kaders, en "Alles wissen" verwijdert ze allemaal.</font></p>
+      <p class=Standard><font size=2 face=Arial>De gradiënt wordt ook binnen de kaders verwijderd, maar wat erin staat, wordt niet
+      gebruikt om de gradiënt te meten.</font></p>
+      <p class=Standard><font size=2 face=Arial>"Complexiteit van de gradiënt" moet zo laag mogelijk zijn. 1 is voor een gelijkmatig
+      verloop over de afbeelding. Hogere waarden kunnen een ingewikkelder gradiënt volgen,
+      maar kunnen ook zwakke nevels verwijderen.</font></p>
+      <p class=Standard><font size=2 face=Arial>Klik op "Gradiënt verwijderen" om het resultaat te zien, dat met dezelfde uitrekking als
+      daarvoor wordt weergegeven. Bent u niet tevreden, wijzig dan de kaders of de
+      complexiteit en probeer het opnieuw: er wordt altijd van de oorspronkelijke afbeelding
+      uitgegaan. Als u kaders wijzigt of verwijdert, verandert het weergegeven resultaat pas
+      als u opnieuw op "Gradiënt verwijderen" klikt. U kunt ze dus verwijderen om de
+      afbeelding beter te zien. Gebruik daarna "Toepassen" om het resultaat te bewaren.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nevels die de hele afbeelding vullen, zien er net zo uit als een gradiënt.
+      DeepSkyStacker kan het verschil niet zien, dus gebruik dit niet voor zulke afbeeldingen.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Gradiëntverwijdering" src="../images/dutch/gradientremoval.png" width=530 height=544 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
+<table id=PhotometricColour style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Fotometrische kleur</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Camera's en filters zijn niet even gevoelig voor rood, groen en blauw, dus de kleuren
+      van een gestapelde afbeelding kloppen zelden. Het tabblad Fotometrische kleur meet de
+      sterren in de afbeelding, vergelijkt ze met hun bekende kleuren in de Gaia-stercatalogus
+      en corrigeert de afbeelding. Een ster zoals de zon wordt wit en de hemelachtergrond
+      neutraal.</font></p>
+      <p class=Standard><font size=2 face=Arial>Dit kunt u het beste doen na het verwijderen van een eventuele gradiënt en vóór het
+      uitrekken van de afbeelding. Zolang dit tabblad is geselecteerd, wordt een lineaire
+      afbeelding weergegeven met een uitrekking die de kleuren niet verandert. De afbeelding
+      zelf verandert hierdoor niet, en er is geen voorbeeldweergave.</font></p>
+      <p class=Standard><font size=2 face=Arial>Klik op "Berekenen" om het resultaat te zien. DeepSkyStacker bepaalt eerst met plate
+      solving de positie van de afbeelding aan de hemel. Als de bestanden die daarvoor nodig
+      zijn, of het bestand met sterkleuren (58 MB), niet zijn geïnstalleerd, wordt u gevraagd
+      of u ze wilt downloaden. Gebruik daarna "Toepassen" om het resultaat te bewaren.</font></p>
+      <p class=Standard><font size=2 face=Arial>De sterkleuren komen van de Gaia-missie van de Europese Ruimtevaartorganisatie. Bron:
+      ESA/Gaia/DPAC. De licentie van deze gegevens (CC BY-NC 3.0 IGO) staat geen commercieel
+      gebruik toe.</font></p>
+      <p class=Standard><font size=2 face=Arial>Het tabblad toont hoeveel sterren zijn gebruikt en hoeveel hun kleuren gewoonlijk
+      afwijken van wat werd verwacht: een paar procent of minder is goed. Het toont ook de
+      factoren waarmee rood, groen en blauw zijn vermenigvuldigd. Sterren die verzadigd of erg
+      zwak zijn of dicht bij andere staan, worden niet gebruikt. Als er te weinig sterren
+      overblijven, kunnen de kleuren niet worden gecorrigeerd.</font></p>
+      <p class=Standard><font size=2 face=Arial>U kunt dit ook gebruiken nadat u de afbeelding hebt uitgerekt. De sterren worden dan
+      gemeten in de afbeelding zoals die vóór het uitrekken was, maar het resultaat is slechts
+      een benadering. Het is niet mogelijk voor een afbeelding die al was uitgerekt toen u die
+      opende.</font></p>
+      <p class=Standard><font size=2 face=Arial>Na "Toepassen" zijn de schuifregelaars van het tabblad MTF-uitrekking gekoppeld, omdat
+      de drie kleuren nu gelijk moeten worden uitgerekt. Afbeeldingen die met smalbandfilters
+      zijn gemaakt, hebben geen natuurlijke kleuren, dus gebruik dit daar niet voor.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 373px; WIDTH: 473px" border=0 alt="Fotometrische kleur" src="../images/dutch/photometriccolour.png" width=473 height=373 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
@@ -567,9 +649,10 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       Autostretch). Als de kleuren zijn gekoppeld, worden de statistieken
       waarmee de uitrekking wordt bepaald als gemiddelde over de drie kanalen
       berekend, zodat de bestaande kleurbalans behouden blijft.</font></p>
-      <p class=Standard><font size=2 face=Arial       >Als ze niet zijn gekoppeld, worden de statistieken per kanaal berekend. De
-      kleurkanalen worden dan onafhankelijk uitgerekt, waardoor de achtergrond
-      vanzelf neutraler wordt en kleurzwemen meestal verdwijnen.</font></p>
+      <p class=Standard><font size=2 face=Arial       >Als de kleuren niet zijn gekoppeld, heeft elk kleurkanaal een eigen zwartpunt, waardoor
+      de hemelachtergrond neutraal wordt. Alle drie de kanalen worden nog steeds even sterk
+      uitgerekt, zodat de kleuren van de sterren, nevels en sterrenstelsels boven de
+      hemelachtergrond die van de afbeelding zijn.</font></p>
       <p class=Standard><FONT size=2       >Ten slotte kunt u de parameters voor de berekening van de autostretch aanpassen
       door met de rechtermuisknop op de knop Autostretch te klikken. Ze bepalen
       hoe sterk niet-lineair de autostretch is.</FONT></p>

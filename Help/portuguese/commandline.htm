@@ -1,10 +1,10 @@
-<html>
+ï»¿<html>
 
 <head>
 <meta http-equiv="Conteudo-Linguagem" content="Pt-Br">
 <meta name="GERADOR" content="Microsoft FrontPage 5.0">
 <meta name="ProgId" content="FrontPage.Editor.Document">
-<meta http-equiv="Conteudo-Tipo" content="text/html; charset=windows-1252">
+<meta http-equiv="Conteudo-Tipo" content="text/html; charset=UTF-8">
 <title>DeepSkyStacker - Manual do Usuario da Linha de Comandos</title>
 </head>
 
@@ -84,8 +84,8 @@ instalado.</font></font></p>
     a pasta dos fotogramas de luz.<br>
     Atencao. Os ficheiros de producao terao sempre a extencao TIFF mesmo que esteja
     designado por outro nome, exceto se /FITS for usado.<br>
-Se a <A href="technical.htm#channelcombination">Combinaç&#227;o de canais</A> estiver 
-ativada, a integraç&#227;o de cada filtro é salva na mesma pasta com o nome do filtro 
+Se a <A href="technical.htm#channelcombination">CombinaÃ§&#227;o de canais</A> estiver 
+ativada, a integraÃ§&#227;o de cada filtro Ã© salva na mesma pasta com o nome do filtro 
 acrescentado, por exemplo Result_Ha.tif.<br>
     A pasta de qualquer ficheiro tem que existir.<br>
 &nbsp;</font></td>
@@ -136,14 +136,14 @@ acrescentado, por exemplo Result_Ha.tif.<br>
 <p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>C&#243;digos de sa&#237;da e mensagens</font></b><br>
 <font face="Arial" size="2">O DeepSkyStackerCL devolve um c&#243;digo de sa&#237;da que pode ser testado em um script:<br>
 0 : sucesso<br>
-1 : o registro, a integraç&#227;o ou a gravaç&#227;o do resultado falhou<br>
+1 : o registro, a integraÃ§&#227;o ou a gravaÃ§&#227;o do resultado falhou<br>
 2 : a linha de comandos estava errada</font></p>
 <p><font face="Arial" size="2">Os erros e avisos s&#227;o escritos na sa&#237;da de erros. Eles 
 incluem os arquivos da lista que n&#227;o foram encontrados e as fotografias que n&#227;o puderam 
-ser integradas. Deixar de fora algumas fotografias n&#227;o é uma falha, portanto o c&#243;digo de 
+ser integradas. Deixar de fora algumas fotografias n&#227;o Ã© uma falha, portanto o c&#243;digo de 
 sa&#237;da continua sendo 0 se as outras foram integradas.</font></p>
 <p><font face="Arial" size="2">O DeepSkyStackerCL nunca espera por uma resposta. Quando 
-a vers&#227;o normal perguntaria se deve continuar, a pergunta é escrita na sa&#237;da de erros e 
+a vers&#227;o normal perguntaria se deve continuar, a pergunta Ã© escrita na sa&#237;da de erros e 
 o processamento continua.</font></p>
 <hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#FF0000">Examples</font></b><font face="Arial"><b><br>
@@ -152,7 +152,7 @@ c:\MyDSSLists\MinhaLista.txt</b><br>
 </font><font size="2" face="Arial">Registarei (mesmo que registado) todos
 os fotogramas de luz de </font><font face="Courier New" size="2">c:\MeuDSSLista\MinhaLista.txt
 lista ficheiros</font><font size="2" face="Arial">.<br>
-Se a lista de ficheiros contém offsets/bias, dark e fotogramas flats serao usados
+Se a lista de ficheiros contÃ©m offsets/bias, dark e fotogramas flats serao usados
 (e o Master sera criado) por processo de registo.<br>
 <br>
 </font><font face="Courier New" size="2"><b>DeepSkyStacker.exe /R /S
@@ -218,11 +218,11 @@ para fotograma flat e </font><b>
 Onde </font><b><font size="2" face="Courier New" color="#0000FF">[full path
 name]</font></b><font face="Arial" size="2"> e o caminho completo para ficheiro.<br>
 <br>
-Se a linha mostra mudança de grupo it tera a seguinte forma:<br>
+Se a linha mostra mudanÃ§a de grupo it tera a seguinte forma:<br>
 </font><font face="Courier New" size="2" color="#0000FF"><b>#GROUPID#</b>&lt;Group 
 Number&gt;<br>
 </font><font face="Arial" size="2">Todos os ficheiros localizados depois
-da mudança de grupo e ate ao proximo grupo tem que ser um valor integrado positivo.<br>
+da mudanÃ§a de grupo e ate ao proximo grupo tem que ser um valor integrado positivo.<br>
 Quando nao ha grupo especificadosera posto no grupo principal (ID 0).<br>
 <br>
 Pode criar facilmente uma lista ficheiros desde DeepSkyStacker usando a  Lista Ficheiros

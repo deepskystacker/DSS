@@ -41,7 +41,15 @@ cellSpacing=0 cellPadding=0 width="89%" border=0>
       pestaña actual que es utilizada para configurar y ver.</font></p>
       <p class=Standard><font size=2 face=Arial       >Para cambiar la pestaña actual puede pinchar en 
       cualquier lado de la pestaña.</font></p>
-          <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker ahora puede resolver astrométricamente (plate-solving) las imágenes para el registrado y el apilado</STRONG></FONT></p>
+          <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker ahora puede resolver astrométricamente (plate-solving) las imágenes para el registrado y el apilado, y ahora también puede apilar con la combinación de canales, por ejemplo para conjuntos de imágenes LRGB</STRONG></FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.1 añadió muchas funciones nuevas. La más importante es la
+      combinación de canales, que apila por separado las imágenes light tomadas con
+      cada filtro y después combina los apilados en una sola imagen en color (RGB, o
+      LRGB si se utilizan imágenes de luminancia).&nbsp;&nbsp; Se activa en la nueva
+      pestaña «Combinación de canales» de la configuración de apilado, donde una tabla
+      determina cuánto contribuye cada filtro a los canales rojo, verde y azul, de
+      modo que también se pueden utilizar filtros de banda estrecha como Ha, SII y
+      OIII.</FONT></p>
     <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.0 incluye ahora una versión en C++ (*) del excelente «skyshot-solver», diseñado y desarrollado por Adam Jesionkiewicz en el lenguaje de programación Rust.&nbsp; Es increíblemente rápido: tarda apenas unos milisegundos en resolver una imagen típica.&nbsp;&nbsp; Esto significa que el código de registrado y apilado puede utilizarlo para determinar los desplazamientos y la rotación de las imágenes mucho más rápidamente que con el código anterior.&nbsp;&nbsp; Para activarlo, simplemente marque la casilla de resolución astrométrica en el cuadro de diálogo Configuración de Registrado que aparece al hacer clic en «Registrar imágenes seleccionadas...» o en Configuración/Configuración de Registrado.&nbsp;&nbsp; Encontrará más información <A href="technical.htm#Registering">aquí</A> y <A href="userguide.htm#lightsettings">aquí</A>.</FONT></p>
     <p class="Standard"><FONT size=2 face=Arial>(*) La versión en C++ fue realizada para mí por Claude Code y se puede encontrar aquí: <A href="https://github.com/perdrix52/skyshot-solver" target=_blank >https://github.com/perdrix52/skyshot-solver</A>&nbsp;en el directorio cpp.</FONT></p>
     <p>&nbsp;</p>
@@ -438,19 +446,17 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Me gustaría recalcar que DeepSkyStacker solo permite un 
       ajuste sencillo de estiramiento y balance de color de la imagen para 
       visualizar el resultado del proceso de apilamiento.</SPAN></SPAN> <SPAN 
-      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Sin embargo, si no hay un gradiente de fondo, es posible 
-      obtener un resultado bastante aceptable utilizando únicamente las 
-      herramientas que se proporcionan 
-      aquí.</SPAN></SPAN></FONT></SPAN></FONT></P>
+      class="jCAhz ChMk0b"><SPAN class=ryNqvb>Sin embargo, es posible obtener un resultado bastante aceptable utilizando únicamente
+      las herramientas que se proporcionan aquí.</SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Cualquier procesamiento posterior complejo debe realizarse 
       con otro software diseñado específicamente para esa 
       tarea.</SPAN></SPAN></FONT></SPAN></FONT></P>
-      <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>La pestaña de procesamiento contiene una vista previa del 
-      histograma RVA, una pestaña que permite aplicar un estiramiento de imagen 
-      de función de transferencia de tono medio (MTF), una pestaña que permite 
-      aplicar un estiramiento de imagen de tamaño hiperbólico inverso (ASinH) y 
-      otra pestaña que permite ajustar el balance de 
-      color.</SPAN></SPAN></FONT></SPAN></FONT></P>
+      <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>La pestaña de procesamiento contiene una vista previa del histograma RVA, una pestaña
+      que elimina un gradiente del fondo del cielo, una pestaña que corrige los colores
+      midiendo estrellas, una pestaña que permite aplicar un estiramiento de imagen de función
+      de transferencia de tono medio (MTF), una pestaña que permite aplicar un estiramiento de
+      imagen de tamaño hiperbólico inverso (ASinH) y otra pestaña que permite ajustar el
+      balance de color.</SPAN></SPAN></FONT></SPAN></FONT></P>
       <p class=Standard><font face=Arial       ><SPAN lang=es class=HwtZe><FONT       size=2><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb></SPAN></SPAN><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb>Si desea ajustar el balance de color, primero debe ajustar 
       los parámetros de estiramiento y aplicarlo, luego ir a la pestaña de 
       balance de color, realizar los ajustes y 
@@ -463,6 +469,81 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
     <td vAlign=top width="42%"><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Processing Tab preview, with RGB histogram" src="../images/spanish/ProcessingTab.png" width=530 height=544 ></TD></TR></TABLE><font size=3 face=Arial><SPAN lang=es class=HwtZe><SPAN class="jCAhz ChMk0b"><SPAN class=ryNqvb><STRONG></STRONG></SPAN></SPAN></SPAN></FONT></P>
 <p>&nbsp;</P>
 <p>
+<table id=GradientRemoval style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Eliminación del gradiente</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>La contaminación lumínica y la luz de la Luna suelen hacer que un lado del cielo sea más
+      brillante que el otro. La pestaña «Eliminación del gradiente» mide el fondo del cielo y
+      resta el gradiente de la imagen.</font></p>
+      <p class=Standard><font size=2 face=Arial>Esto debe hacerse antes de estirar la imagen, por lo que la pestaña no se puede usar
+      después de haber aplicado un estiramiento o un cambio de saturación. Deshágalos primero.</font></p>
+      <p class=Standard><font size=2 face=Arial>Mientras esta pestaña está seleccionada, la imagen se muestra con un estiramiento fuerte
+      para que pueda ver el gradiente. Esto no modifica la imagen en sí, y no hay vista
+      previa.</font></p>
+      <p class=Standard><font size=2 face=Arial>Las nebulosas y galaxias no deben confundirse con el cielo. DeepSkyStacker las busca
+      cuando selecciona la pestaña por primera vez y marca las que encuentra con recuadros
+      naranjas. Compruébelos. Arrastre el ratón sobre la imagen para añadir un recuadro, y
+      arrastre los bordes o el centro de un recuadro para modificarlo. Para eliminar uno, haga
+      clic en su cruz, o selecciónelo y pulse Supr. Los recuadros que haya añadido o
+      modificado son azules. «Detectar nebulosas» busca de nuevo nebulosas, pero conserva sus
+      propios recuadros, y «Borrar todo» los elimina todos.</font></p>
+      <p class=Standard><font size=2 face=Arial>El gradiente también se elimina dentro de los recuadros, pero su contenido no se utiliza
+      para medirlo.</font></p>
+      <p class=Standard><font size=2 face=Arial>«Complejidad del gradiente» debe ser lo más baja posible. 1 corresponde a una pendiente
+      uniforme en toda la imagen. Los valores más altos pueden seguir un gradiente más
+      complicado, pero también pueden eliminar nebulosidad débil.</font></p>
+      <p class=Standard><font size=2 face=Arial>Haga clic en «Eliminar gradiente» para ver el resultado, que se muestra con el mismo
+      estiramiento que antes. Si no está satisfecho, cambie los recuadros o la complejidad e
+      inténtelo de nuevo: siempre se parte de la imagen original. Modificar o eliminar
+      recuadros no altera el resultado mostrado hasta que vuelva a hacer clic en «Eliminar
+      gradiente», por lo que puede eliminarlos para ver mejor la imagen. Después use «Aplicar»
+      para conservar el resultado.</font></p>
+      <p class=Standard><font size=2 face=Arial>La nebulosidad que llena toda la imagen tiene el mismo aspecto que un gradiente.
+      DeepSkyStacker no puede distinguirlos, así que no use esta función con esas imágenes.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Eliminación del gradiente" src="../images/spanish/gradientremoval.png" width=530 height=544 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
+<table id=PhotometricColour style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td width="58%" vAlign=top>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Color fotométrico</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Las cámaras y los filtros no son igual de sensibles al rojo, al verde y al azul, por lo
+      que los colores de una imagen apilada rara vez son correctos. La pestaña «Color
+      fotométrico» mide las estrellas de la imagen, las compara con sus colores conocidos en
+      el catálogo de estrellas Gaia y corrige la imagen. Una estrella como el Sol se vuelve
+      blanca, y el fondo del cielo, neutro.</font></p>
+      <p class=Standard><font size=2 face=Arial>Es mejor hacerlo después de eliminar cualquier gradiente y antes de estirar la imagen.
+      Mientras esta pestaña está seleccionada, una imagen lineal se muestra con un
+      estiramiento que no cambia sus colores. Esto no modifica la imagen en sí, y no hay vista
+      previa.</font></p>
+      <p class=Standard><font size=2 face=Arial>Haga clic en «Calcular» para ver el resultado. DeepSkyStacker encuentra primero la
+      posición de la imagen en el cielo mediante resolución astrométrica. Si los archivos
+      necesarios para ello, o el archivo de colores de estrellas (58 MB), no están instalados,
+      se le preguntará si desea descargarlos. Después use «Aplicar» para conservar el
+      resultado.</font></p>
+      <p class=Standard><font size=2 face=Arial>Los colores de las estrellas proceden de la misión Gaia de la Agencia Espacial Europea.
+      Crédito: ESA/Gaia/DPAC. La licencia de estos datos (CC BY-NC 3.0 IGO) no permite el uso
+      comercial.</font></p>
+      <p class=Standard><font size=2 face=Arial>La pestaña muestra cuántas estrellas se han usado y cuánto difieren normalmente sus
+      colores de los esperados: un pequeño porcentaje o menos es un buen resultado. También
+      muestra los factores por los que se han multiplicado el rojo, el verde y el azul. No se
+      usan las estrellas saturadas, muy débiles o cercanas a otras. Si quedan muy pocas
+      estrellas, los colores no se pueden corregir.</font></p>
+      <p class=Standard><font size=2 face=Arial>También puede usar esta función después de estirar la imagen. En ese caso, las estrellas
+      se miden en la imagen tal como era antes del estiramiento, pero el resultado es solo
+      aproximado. No es posible con una imagen que ya estaba estirada cuando la abrió.</font></p>
+      <p class=Standard><font size=2 face=Arial>Después de «Aplicar», los controles deslizantes de la pestaña «Ampliación MTF» quedan
+      vinculados, ya que los tres colores deben estirarse ahora por igual. Las imágenes
+      tomadas con filtros de banda estrecha no tienen colores naturales, así que no use esta
+      función con ellas.</font></p>
+    </td>
+    <td width="42%" vAlign=top><IMG style="HEIGHT: 373px; WIDTH: 473px" border=0 alt="Color fotométrico" src="../images/spanish/photometriccolour.png" width=473 height=373 ></td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;</font></p>
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
   <TBODY>
@@ -585,11 +666,10 @@ sombras.</FONT></P>
       estiramiento que se aplicarán se calculan como una media de los tres 
       canales, lo que da como resultado la conservación del equilibrio de color 
       existente.</FONT></P>
-      <p class=Standard><font size=2 face=Arial       >Cuando «linked» es falso, las estadísticas se 
-      calculan por canal, lo que significa que los canales de color se estiran 
-      de forma independiente, lo que da como resultado una neutralización 
-      implícita del fondo que tiende a eliminar los dominantes de 
-      color.</FONT></P>
+      <p class=Standard><font size=2 face=Arial       >Cuando «linked» es falso, cada canal de color tiene su propio punto negro, lo que hace
+      neutro el fondo del cielo. Aun así, los tres canales se estiran en la misma medida, de
+      modo que los colores de las estrellas, nebulosas y galaxias por encima del fondo del
+      cielo son los de la imagen.</FONT></P>
       <p class=Standard><FONT size=2       >Por último, es posible ajustar los parámetros 
       utilizados para calcular el autoajuste haciendo clic con el botón derecho 
       del ratón sobre el botón «Autoajuste». Estos parámetros controlan el nivel 
