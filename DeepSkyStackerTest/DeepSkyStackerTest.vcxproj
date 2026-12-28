@@ -161,6 +161,7 @@
     <ClCompile Include="MosaicAlignTest.cpp" />
     <ClCompile Include="MosaicSkyTest.cpp" />
     <ClCompile Include="GradientRemovalTest.cpp" />
+    <ClCompile Include="PhotometricColourTest.cpp" />
     <ClCompile Include="MtfStretchTest.cpp" />
     <ClCompile Include="RobustStatisticsTest.cpp" />
     <ClCompile Include="OpenMpTest.cpp" />

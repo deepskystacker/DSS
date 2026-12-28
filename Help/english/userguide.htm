@@ -531,7 +531,7 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       processing should take place in other software specifically designed for 
       that task.</font></p>
       <p class=Standard><font size=2 face=Arial       >The processing tab contains a preview of the RGB 
-      histogram,&nbsp;a tab that removes a gradient of the sky background, a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
+      histogram,&nbsp;a tab that removes a gradient of the sky background, a tab that corrects the colours by measuring stars, a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
       a tab&nbsp;that allows an Inverse Hyperbolic Size (ASinH) 
       image&nbsp;stretch to be applied, and another tab that allows the Colour 
       Balance to be adjusted.</font></p>
@@ -577,6 +577,34 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
       better. Then use Apply to keep the result.</font></p>
       <p class=Standard><font size=2 face=Arial>Nebulosity that fills the whole image looks just like a gradient. DeepSkyStacker can't
       tell the difference, so don't use this for such images.</font></p>
+    </td></tr></TBODY></table>
+<p><font size=2 face=Arial>&nbsp;
+<table id=PhotometricColour style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Photometric Colour</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Cameras and filters aren't equally sensitive to red, green and blue, so the colours of
+      a stacked image are rarely right. The Photometric Colour tab measures the stars in the image, compares
+      them with their known colours in the Gaia star catalogue, and corrects the image. A star like the
+      Sun becomes white, and the sky background neutral.</font></p>
+      <p class=Standard><font size=2 face=Arial>This is best done after removing any gradient, and before stretching the image. While this
+      tab is selected, a linear image is displayed with a stretch that doesn't change its colours. The image
+      itself isn't changed by that, and there is no preview.</font></p>
+      <p class=Standard><font size=2 face=Arial>Click on "Calculate" to see the result. DeepSkyStacker first finds the position of the image
+      in the sky by plate solving. If the files needed for that aren't installed, you will be asked
+      whether to download them. Then use Apply to keep the result.</font></p>
+      <p class=Standard><font size=2 face=Arial>The tab shows how many stars were used, and how much their colours typically differ from what
+      was expected: a few percent or less is good. It also shows the factors by which red, green and blue were
+      multiplied. Stars that are saturated, very faint or close to others aren't used. If there are too
+      few stars left, the colours can't be corrected.</font></p>
+      <p class=Standard><font size=2 face=Arial>You can also use this after stretching the image. The stars are then measured in the image
+      as it was before the stretch, but the result is only approximate. It isn't possible for an image that
+      had already been stretched when you opened it.</font></p>
+      <p class=Standard><font size=2 face=Arial>After Apply the sliders of the MTF Stretch tab are linked, as the three colours should now
+      be stretched alike. Images taken with narrowband filters don't have natural colours, so don't
+      use this for them.</font></p>
     </td></tr></TBODY></table>
 <p><font size=2 face=Arial>&nbsp;
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 

@@ -5,6 +5,7 @@
 #include "ColorRef.h"
 #include "BitmapInfo.h"
 #include "dssrect.h"
+#include "wcsinfo.h"
 
 
 class CMemoryBitmap;
@@ -100,6 +101,9 @@ namespace DSS
 		// the pixel values aren't proportional to the light received.  As it is copied
 		// with the image, undo and redo restore it.
 		bool linear_{ true };
+		// True if colour gains were applied after the image was stretched.  The stars of the linear
+		// image don't show that, so it is needed to avoid applying them twice.
+		bool stretchedColourCorrected_{ false };
 
 		BitmapInfo bmpInfo{};
 	public:
@@ -310,10 +314,33 @@ namespace DSS
 		bool removeGradient(const std::vector<DSSRect>& excluded, int order);
 		static constexpr int MaxGradientOrder{ 4 };
 
+		//
+		// Multiply the light above the sky background by a factor for each channel, and make the sky neutral.
+		// See PhotometricColour.h for how to find the factors, none of which should be below 1.
+		//
+		// This is exact for a linear image, and approximate for one that has been stretched.
+		//
+		// The image data is expected to have been normalised to the range [0.0, 1.0].  Monochrome images
+		// aren't changed.
+		//
+		// Source is in PhotometricColour.cpp
+		//
+		void applyColourGains(const std::array<double, 3>& gains);
+
+		//
+		// Plate solve the image, which must not have been normalised.  linear.ok is false in the result if that
+		// isn't possible.  The name of the file is only used in messages.
+		//
+		TanSipSolution plateSolve(const fs::path& file) const;
+
 		void Clear();
 		inline bool isLinear() const
 		{
 			return linear_;
+		}
+		inline bool isStretchedColourCorrected() const
+		{
+			return stretchedColourCorrected_;
 		}
 		int	GetWidth() const;
 		int	GetHeight() const;

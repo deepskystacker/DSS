@@ -38,7 +38,7 @@
       <item>
        <widget class="QTabWidget" name="tabWidget">
         <property name="currentIndex">
-         <number>1</number>
+         <number>2</number>
         </property>
         <widget class="QWidget" name="gradientTab">
          <attribute name="title">
@@ -189,6 +189,93 @@
             </item>
             <item>
              <spacer name="gradientSpacer4">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="photometricTab">
+         <attribute name="title">
+          <string>Photometric Colour</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="photometricLayout">
+          <item>
+           <widget class="QLabel" name="photometricHelp">
+            <property name="text">
+             <string>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="photometricNote">
+            <property name="text">
+             <string notr="true"/>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="photometricVerticalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="photometricApplyLayout">
+            <item>
+             <spacer name="photometricSpacer1">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="photometricCalculate">
+              <property name="toolTip">
+               <string>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</string>
+              </property>
+              <property name="text">
+               <string>Calculate</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="photometricApply">
+              <property name="text">
+               <string>Apply</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="photometricSpacer2">
               <property name="orientation">
                <enum>Qt::Orientation::Horizontal</enum>
               </property>

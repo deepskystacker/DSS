@@ -31,6 +31,7 @@ set(Source_Files
     "GradientRemovalTest.cpp"
     "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
+    "PhotometricColourTest.cpp"
     "MosaicAlignTest.cpp"
     "MosaicSkyTest.cpp"
     "MtfStretchTest.cpp"

@@ -99,6 +99,7 @@ namespace DSS
 			ColourBalance,
 			Saturation,
 			GradientRemoval,	// Has no preview: see the section about gradient removal below
+			PhotometricColour,	// Nor has this
 		};
 
 		// The function that belongs to the current tab
@@ -293,6 +294,40 @@ namespace DSS
 		std::shared_ptr<StackedBitmap> gradientResult;	// The linear image without the gradient, not applied yet
 		int gradientResultOrder{ 0 };
 		QTimer gradientDisplayTimer;	// Combines several requests to update the display into one
+
+		//
+		// Photometric colour.
+		//
+		// This works like gradient removal: while its tab is selected and the image is in colour ("active"), a
+		// copy is displayed, which is stretched if the image is linear.  The stretch has the same parameters for
+		// all channels, so that it doesn't change the colours.
+		//
+		// The stars must be measured in linear data.  If the image has been stretched, that is the last
+		// linear image before it in the undo stack.
+		//
+		struct PhotometricJob;
+		struct PhotometricOutcome;
+
+		static std::shared_ptr<PhotometricOutcome> runPhotometricJob(const PhotometricJob& job);
+		void startPhotometricJob(bool calculate);
+		void photometricJobFinished(const PhotometricOutcome& outcome);
+
+		void updateToolModes();			// Both this and gradient removal
+		void updatePhotometricMode();	// Become active or inactive as necessary
+		void updatePhotometricControls();
+		const StackedBitmap* lastLinearImage();	// nullptr if there is none
+
+		void photometricCalculateClicked();
+		void photometricApplyClicked();
+
+		std::atomic<bool> photometricActive{ false };	// See gradientActive
+		bool photometricBusy{ false };
+		int photometricJobNumber{ 0 };
+		std::shared_ptr<const TanSipSolution> photometricSolution;	// Of the current image, once it is known
+		std::shared_ptr<DeepStack> photometricDisplay;		// The ImageView refers to its image
+		std::shared_ptr<StackedBitmap> photometricResult;	// Not applied yet
+		std::array<double, 3> photometricGains{ 1.0, 1.0, 1.0 };
+		QTimer photometricDisplayTimer;
 
 	signals:
 		void asinhBPChanged(double value);
@@ -684,7 +719,7 @@ namespace DSS
 			default:
 				break;
 			}
-			updateGradientMode();
+			updateToolModes();
 		}
 
 #if (0)

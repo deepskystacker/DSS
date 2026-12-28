@@ -75,6 +75,9 @@
     <ClCompile Include="GradientRemovalTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PhotometricColourTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MtfStretchTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

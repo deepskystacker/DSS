@@ -998,6 +998,17 @@ void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, con
 	fitsWriter.plateSolution = plateSolveImage(right - left, bottom - top, luminance, bmpInfo.m_ExtraInfo, file, pProgress);
 }
 
+TanSipSolution StackedBitmap::plateSolve(const fs::path& file) const
+{
+	const auto luminance = [this](const int x, const int y) -> double
+	{
+		double red = 0, green = 0, blue = 0;
+		GetPixel(x, y, red, green, blue);
+		return (red + green + blue) / 3.0;
+	};
+	return plateSolveImage(m_lWidth, m_lHeight, luminance, bmpInfo.m_ExtraInfo, file, nullptr);
+}
+
 /* ------------------------------------------------------------------- */
 
 void StackedBitmap::SaveFITS16Bitmap(const fs::path& file, const DSSRect& rect, QPromise<void>* pProgress, bool bApplySettings)

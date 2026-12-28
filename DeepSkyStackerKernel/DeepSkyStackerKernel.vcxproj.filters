@@ -71,6 +71,9 @@
     <ClCompile Include="GradientRemoval.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PhotometricColour.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\RobustStatistics.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -329,6 +332,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LeastSquares.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PhotometricColour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\RobustStatistics.h">
