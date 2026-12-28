@@ -34,6 +34,7 @@ public:
 	int				m_bitPix;
 	QString			m_filterName;
 	int				m_nrframes;
+	bool			stretched{ false };	// The pixel values aren't linear any more
 	DSS::WCSInfo	wcsInfo;
 
 	CFITSHeader();

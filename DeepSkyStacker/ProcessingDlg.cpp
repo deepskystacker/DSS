@@ -40,6 +40,7 @@
 #include "MtfAutostretchSettings.h"
 #include "progressdlg.h"
 #include "selectrect.h"
+#include "exclusionrects.h"
 #include "FrameInfoSupport.h"
 #include "SavePicture.h"
 #include "StarMaskDlg.h"
@@ -47,6 +48,7 @@
 #include "FITSUtil.h"
 #include "TIFFUtil.h"
 #include "QLinearGradientCtrl.h"
+#include "RobustStatistics.h"
 #include <QMenu>
 #define dssApp DeepSkyStacker::instance()
 
@@ -102,7 +104,9 @@ namespace DSS
 		blueSliderTimer{ this },
 		mtfSliderTimer{ this },
 		saturationTimer{ this },
-		vibranceTimer{ this }
+		vibranceTimer{ this },
+		exclusionRects{ nullptr },
+		gradientDisplayTimer{ this }
 	{
 		ZFUNCTRACE_RUNTIME();
 		setupUi(this);
@@ -113,6 +117,11 @@ namespace DSS
 		selectRect = new SelectRect(picture);
 		selectRect->setShowDrizzle(false);
 		selectRect->rectButtonPressed();
+
+		exclusionRects = new ExclusionRects(picture);
+		controls->gradientOrder->setMaximum(StackedBitmap::MaxGradientOrder);
+		gradientDisplayTimer.setInterval(0);
+		gradientDisplayTimer.setSingleShot(true);
 
 		previewTimer.setInterval(200);		// 200ms
 		previewTimer.setSingleShot(true);	// Fires only once after started
@@ -341,9 +350,11 @@ namespace DSS
 		controls->previewCB->setChecked(true);
 
 		//
-		// Finally select the stretch tab
+		// Finally select the stretch tab, unless the user is removing a gradient: then an undo or
+		// a reset is most likely for trying that again
 		//
-		controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
+		if (currentFunction() != ProcessingFunction::GradientRemoval)
+			controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -393,6 +404,7 @@ namespace DSS
 		{
 			controls->setEnabled(false);
 		};
+		updateGradientMode();
 	};
 
 
@@ -500,6 +512,18 @@ namespace DSS
 		
 		connect(controls->tabWidget, &QTabWidget::currentChanged,
 			this, &ProcessingDlg::tabChanged);
+
+		connect(controls->gradientDetect, &QPushButton::clicked, this, &ProcessingDlg::gradientDetectClicked);
+		connect(controls->gradientClear, &QPushButton::clicked, exclusionRects, &ExclusionRects::clear);
+		connect(controls->gradientRemove, &QPushButton::clicked, this, &ProcessingDlg::gradientRemoveClicked);
+		connect(controls->gradientApply, &QPushButton::clicked, this, &ProcessingDlg::gradientApplyClicked);
+		connect(controls->gradientOrder, &QSpinBox::valueChanged, this, &ProcessingDlg::gradientSettingsChanged);
+		connect(exclusionRects, &ExclusionRects::rectsChanged, this, &ProcessingDlg::gradientSettingsChanged);
+		connect(&gradientDisplayTimer, &QTimer::timeout, this, [this]()
+			{
+				if (gradientActive)
+					startGradientJob(!nebulaeDetected, false);
+			});
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -566,6 +590,7 @@ namespace DSS
 	void ProcessingDlg::loadStackedImage(const fs::path& file)
 	{
 		ZFUNCTRACE_RUNTIME();
+		resetGradientState();
 		imageLoaded = false;
 
 		//
@@ -683,6 +708,7 @@ namespace DSS
 				settings.setValue("Folders/SaveDSIFolder", directory);
 				settings.setValue("Folders/SavePictureExtension", extension);
 
+				resetGradientState();
 				undoRedoStack.clear();
 				//
 				// Initialize the undo-redo image stack with an unpopulated DeepStack
@@ -812,12 +838,7 @@ namespace DSS
 				// current image from the undo-redo stack, otherwise use the original
 				// stacked bitmap
 				//
-				StackedBitmap& stackedBitmap{ undoRedoStack.at(0).GetStackedBitmap() };
-
-				if (apply)
-				{
-					stackedBitmap = undoRedoStack.current().GetStackedBitmap();
-				}
+				StackedBitmap& stackedBitmap{ apply ? undoRedoStack.current().GetStackedBitmap() : undoRedoStack.at(0).GetStackedBitmap() };
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
@@ -886,7 +907,10 @@ namespace DSS
 		// if there is one it has to be created again in the new language.
 		//
 		if (event->type() == QEvent::LanguageChange && imageLoaded)
+		{
 			updateInformation();
+			updateGradientControls();
+		}
 
 		QWidget::changeEvent(event);
 	}
@@ -940,7 +964,10 @@ namespace DSS
 
 	void ProcessingDlg::showHistogram()
 	{
-		
+		// That of the stretched copy is shown along with it
+		if (gradientActive)
+			return;
+
 		// Adjust Histogram
 		RGBHistogram histogram{};
 		histogram.SetSize(65535.0, static_cast<size_t>(controls->histogram->width()));
@@ -1297,6 +1324,13 @@ namespace DSS
 
 	void ProcessingDlg::processAndShow()
 	{
+		// Show a stretched copy instead
+		if (gradientActive)
+		{
+			gradientDisplayTimer.start();
+			return;
+		}
+
 		DSSRect			cell;
 		//
 		// selectionRect is set whenever signal SelectRect::selectRectChanged is emitted
@@ -1351,6 +1385,10 @@ namespace DSS
 	void ProcessingDlg::doPreview(ProcessingFunction function)
 	{
 		QMutexLocker locker(&displayMutex);
+		// This may have been waiting since before the gradient removal tab was selected
+		if (gradientActive)
+			return;
+
 		// Copy the current DeepStack object from the undo-redo stack and process it with the current settings	
 		previewDeepStack = undoRedoStack.current();
 
@@ -1569,6 +1607,7 @@ namespace DSS
 		controls->redoButton->setToolTip(tr("Redo %1").arg(undoRedoStack.current().description()));
 
 		undoRedoStack.moveBackward();
+		forgetGradientStretch();
 
 		if (undoRedoStack.backwardAvailable())
 		{
@@ -1590,24 +1629,8 @@ namespace DSS
 		}
 
 		updateControls();
-		auto index = controls->tabWidget->currentIndex();
-		if (undoRedoStack.index() == 0 && preview)
-		{
-			switch (index)
-			{
-			case 0: // MTF stretch tab
-				emit onPreview(ProcessingFunction::MtfStretch);
-				break;
-			case 1:	// Asinh stretch tab
-				emit onPreview(ProcessingFunction::AsinhStretch);
-				break;
-			case 2: // Colour balance tab
-				emit onPreview(ProcessingFunction::ColourBalance);
-				break;
-			default:
-				break;
-			}
-		}
+		if (undoRedoStack.index() == 0)
+			previewCurrentTab();
 		processAndShow();
 		showHistogram();
 	}
@@ -1644,6 +1667,7 @@ namespace DSS
 		// Reset the undo-redo stack to the original image, which is the first entry in the stack
 		//
 		undoRedoStack.reset();
+		forgetGradientStretch();
 
 		//
 		// Restore the processing settings for the image to the original values and update the controls to match.
@@ -1657,24 +1681,7 @@ namespace DSS
 		// 
 		setDirty(false);
 
-		auto index = controls->tabWidget->currentIndex();
-		if (preview)
-		{
-			switch (index)
-			{
-			case 0: // MTF stretch tab
-				emit onPreview(ProcessingFunction::MtfStretch);
-				break;
-			case 1:	// Asinh stretch tab
-				emit onPreview(ProcessingFunction::AsinhStretch);
-				break;
-			case 2: // Colour balance tab
-				emit onPreview(ProcessingFunction::ColourBalance);
-				break;
-			default:
-				break;
-			}
-		}
+		previewCurrentTab();
 
 		processAndShow();
 		showHistogram();
@@ -1688,24 +1695,10 @@ namespace DSS
 	{
 		Qt::CheckState checked{ static_cast<Qt::CheckState>(state) };
 		QSettings{}.setValue("ShowBlackWhiteClipping", (Qt::Checked == checked));
-		if (preview)
-		{
-			if (controls->tabWidget->currentWidget() == controls->mtfStretchTab)
-			{
-				// Apply the stretch asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::MtfStretch);
-			}
-			if (controls->tabWidget->currentWidget() == controls->asinhStretchTab)
-			{
-				// Apply the stretch asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::AsinhStretch);
-			}
-			if (controls->tabWidget->currentWidget() == controls->colourBalanceTab)
-			{
-				// Apply the adjustment asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::ColourBalance);
-			}
-		}
+		if (gradientActive)
+			processAndShow();
+		else
+			previewCurrentTab();
 	}
 
 	void ProcessingDlg::mtfColourSliderChanged(const int value)
@@ -2032,5 +2025,301 @@ namespace DSS
 		controls->mtfApply->setEnabled(false);
 		emit onApply(ProcessingFunction::MtfStretch);
 		zeroMtfControls();
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	ProcessingDlg::ProcessingFunction ProcessingDlg::currentFunction() const
+	{
+		const QWidget* const tab = controls->tabWidget->currentWidget();
+		if (tab == controls->gradientTab)
+			return ProcessingFunction::GradientRemoval;
+		if (tab == controls->asinhStretchTab)
+			return ProcessingFunction::AsinhStretch;
+		if (tab == controls->colourBalanceTab)
+			return ProcessingFunction::ColourBalance;
+		if (tab == controls->saturationTab)
+			return ProcessingFunction::Saturation;
+		return ProcessingFunction::MtfStretch;
+	}
+
+	void ProcessingDlg::previewCurrentTab()
+	{
+		const ProcessingFunction function = currentFunction();
+		if (preview && function != ProcessingFunction::Saturation && function != ProcessingFunction::GradientRemoval)
+			emit onPreview(function);
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	//
+	// Gradient removal: see the explanation in ProcessingDlg.h
+	//
+	struct ProcessingDlg::GradientJob
+	{
+		std::shared_ptr<const StackedBitmap> source;
+		bool detect;
+		bool remove;
+		std::vector<DSSRect> excluded;
+		int order;
+		std::optional<MTFStretchParameters> stretch;	// Determined from the image if there are none yet
+	};
+
+	struct ProcessingDlg::GradientOutcome
+	{
+		bool detected{ false };
+		std::vector<DSSRect> nebulae;
+		bool limited{ false };		// There were too many nebulae
+		bool failed{ false };		// Too little sky to remove the gradient: there is no image
+		bool brightSky{ false };	// The image may have been stretched by another program
+		int order{ 0 };
+		MTFStretchParameters stretch{};
+		std::shared_ptr<DeepStack> display;
+		std::shared_ptr<StackedBitmap> result;	// If the gradient was removed
+	};
+
+	// This runs in another thread, so must not use any member variables
+	std::shared_ptr<ProcessingDlg::GradientOutcome> ProcessingDlg::runGradientJob(const GradientJob& job)
+	{
+		ZFUNCTRACE_RUNTIME();
+		// Brighter than for a normal autostretch, to show the gradient well
+		constexpr float TargetBackground{ 0.25f };
+		constexpr float ShadowClip{ 2.8f };
+		// The sky of a linear image is rarely brighter than this fraction of full scale
+		constexpr double BrightSkyLevel{ 0.12 };
+
+		auto outcome = std::make_shared<GradientOutcome>();
+		outcome->order = job.order;
+		auto bitmap = std::make_shared<StackedBitmap>(*job.source);
+		bitmap->normalise();
+
+		if (job.stretch)
+			outcome->stretch = *job.stretch;
+		else
+			// Not linked, so that the gradient can be seen in all the channels whatever the colour of the sky
+			bitmap->mtfComputeAutoStretchParameters(false, outcome->stretch, TargetBackground, ShadowClip);
+
+		std::vector<float> samples = samplePixels(bitmap->getRedPixels());
+		outcome->brightSky = median(samples) > BrightSkyLevel;
+
+		if (job.detect)
+		{
+			outcome->nebulae = bitmap->detectNebulae(outcome->limited);
+			outcome->detected = true;
+		}
+
+		if (job.remove && !bitmap->removeGradient(job.excluded, job.order))
+		{
+			outcome->failed = true;
+			return outcome;
+		}
+
+		outcome->display = std::make_shared<DeepStack>();
+		StackedBitmap& stretched{ outcome->display->GetStackedBitmap() };
+		stretched = *bitmap;
+		stretched.mtfStretch(outcome->stretch, 0.0f);
+		stretched.deNormalise();
+		outcome->display->computeHistogram();
+		DSSRect all;	// Empty means everything
+		outcome->display->PartialProcess(all);
+
+		if (job.remove)
+		{
+			bitmap->deNormalise();
+			outcome->result = std::move(bitmap);
+		}
+		return outcome;
+	}
+
+	void ProcessingDlg::startGradientJob(const bool detect, const bool remove)
+	{
+		gradientDisplayTimer.stop();
+		gradientResult.reset();
+		gradientBusy = true;
+		controls->gradientNote->setText(remove ? tr("Removing the gradient ...") : detect ? tr("Looking for nebulae ...") : QString{});
+		updateGradientControls();
+
+		GradientJob job{ std::make_shared<StackedBitmap>(undoRedoStack.current().GetStackedBitmap()), detect, remove,
+			exclusionRects->rects(), controls->gradientOrder->value(), gradientStretch };
+
+		// If something else has been started, or another image loaded, the outcome isn't wanted any more
+		const int jobNumber = ++gradientJobNumber;
+		QtConcurrent::run([job = std::move(job)]() { return runGradientJob(job); })
+			.then(this, [this, jobNumber](const std::shared_ptr<GradientOutcome>& outcome)
+				{
+					if (jobNumber == gradientJobNumber)
+						gradientJobFinished(*outcome);
+				})
+			.onFailed(this, [this, jobNumber](const std::exception& e)
+				{
+					ZTRACE_RUNTIME("Gradient removal failed: %s", e.what());
+					if (jobNumber != gradientJobNumber)
+						return;
+					gradientBusy = false;
+					controls->gradientNote->setText(tr("This failed, probably because there isn't enough memory."));
+					updateGradientControls();
+				});
+	}
+
+	void ProcessingDlg::gradientJobFinished(const GradientOutcome& outcome)
+	{
+		gradientBusy = false;
+		gradientStretch = outcome.stretch;
+
+		QString note;
+		if (outcome.failed)
+			note = tr("There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.");
+		else if (outcome.result)
+			note = tr("The gradient has been removed. Use Apply to keep this.");
+		else if (outcome.limited)
+			note = tr("Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.");
+		else if (outcome.detected && outcome.nebulae.empty())
+			note = tr("No nebulae were found. If there are any, please mark them yourself.");
+		else if (outcome.detected)
+			note = tr("The nebulae that were found have been marked. Please check the boxes.");
+		if (outcome.brightSky && !outcome.result && !outcome.failed)
+			note += (note.isEmpty() ? "" : "\n") + tr("The sky is very bright. Has this image been stretched by another program? Then its gradient can't be removed correctly.");
+
+		if (outcome.detected)
+		{
+			nebulaeDetected = true;
+			exclusionRects->setAutomaticRects(outcome.nebulae);
+		}
+
+		if (outcome.display)
+		{
+			// The ImageView must have the new image before the old one is destroyed
+			picture->setImage(outcome.display->getImage());
+			gradientDisplay = outcome.display;
+
+			RGBHistogram histogram{};
+			histogram.SetSize(65535.0, static_cast<size_t>(controls->histogram->width()));
+			gradientDisplay->computeDisplayHistogram(histogram);
+			drawHistogram(histogram);
+		}
+		gradientResult = outcome.result;
+		gradientResultOrder = outcome.order;
+		controls->gradientNote->setText(note);
+		updateGradientControls();
+	}
+
+	void ProcessingDlg::updateGradientMode()
+	{
+		const bool loaded = imageLoaded && !undoRedoStack.empty() && undoRedoStack.current().IsLoaded();
+		const bool active = loaded && currentFunction() == ProcessingFunction::GradientRemoval
+			&& undoRedoStack.current().GetStackedBitmap().isLinear();
+
+		if (active && !gradientActive)
+		{
+			{
+				// Wait until any preview has finished: it uses the same display
+				QMutexLocker locker(&displayMutex);
+				gradientActive = true;
+			}
+			gradientStretch.reset();
+			controls->gradientNote->clear();
+			selectRect->starsButtonPressed();	// This hides it, and stops it from using the mouse
+			exclusionRects->setActive(true);
+			processAndShow();
+		}
+		else if (!active && gradientActive)
+		{
+			gradientActive = false;
+			gradientBusy = false;
+			++gradientJobNumber;
+			gradientDisplayTimer.stop();
+			gradientResult.reset();
+			exclusionRects->setActive(false);
+			selectRect->rectButtonPressed();
+			if (loaded)
+			{
+				processAndShow();
+				showHistogram();
+			}
+			else
+				picture->clear();
+			gradientDisplay.reset();	// Nothing refers to its image any more
+		}
+		updateGradientControls();
+	}
+
+	void ProcessingDlg::updateGradientControls()
+	{
+		const bool ready = gradientActive && !gradientBusy;
+		controls->previewCB->setEnabled(!gradientActive);
+		controls->gradientDetect->setEnabled(ready);
+		controls->gradientClear->setEnabled(ready);
+		controls->gradientOrder->setEnabled(ready);
+		controls->gradientRemove->setEnabled(ready);
+		controls->gradientApply->setEnabled(ready && gradientResult);
+		exclusionRects->setEditable(ready);
+
+		if (!gradientActive)
+		{
+			const bool stretched = imageLoaded && !undoRedoStack.empty() && !undoRedoStack.current().GetStackedBitmap().isLinear();
+			controls->gradientNote->setText(stretched
+				? tr("A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.")
+				: QString{});
+		}
+	}
+
+	void ProcessingDlg::gradientSettingsChanged()
+	{
+		//
+		// Keep the result if the gradient has already been removed: the user may only have
+		// removed a box to see the image better.  Apply always uses what is displayed.  The
+		// changed settings aren't used until the user asks for that.
+		//
+		if (gradientResult)
+			controls->gradientNote->setText(tr("Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings."));
+	}
+
+	void ProcessingDlg::forgetGradientStretch()
+	{
+		//
+		// Going back to an image that still has its gradient: a stretch that was
+		// worked out for the flattened one is much too strong for it. This isn't
+		// done for redo, so that undo and redo compare the two images fairly.
+		//
+		gradientStretch.reset();
+		// Don't let a job that is still running put the old stretch back
+		++gradientJobNumber;
+	}
+
+	void ProcessingDlg::resetGradientState()
+	{
+		// This also stops the gradient removal if it is active
+		controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
+		exclusionRects->clear();
+		nebulaeDetected = false;
+	}
+
+	void ProcessingDlg::gradientDetectClicked()
+	{
+		startGradientJob(true, false);
+	}
+
+	void ProcessingDlg::gradientRemoveClicked()
+	{
+		startGradientJob(false, true);
+	}
+
+	void ProcessingDlg::gradientApplyClicked()
+	{
+		if (!gradientActive || !gradientResult)
+			return;
+
+		undoRedoStack.add(undoRedoStack.current());
+		DeepStack& deepStack = undoRedoStack.current();
+		deepStack.GetStackedBitmap() = std::move(*gradientResult);
+		gradientResult.reset();
+		deepStack.setDescription(tr("Gradient removal: complexity %L1").arg(gradientResultOrder));
+		controls->undoButton->setToolTip(tr("Undo %1").arg(deepStack.description()));
+		controls->redoButton->setToolTip("");
+
+		// What is displayed is already right
+		updateControls();
+		controls->gradientNote->clear();
+		setDirty(true);
 	}
 } // namespace DSS

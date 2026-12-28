@@ -5,6 +5,13 @@
 #include "cfa.h"
 #include "DSSCommon.h"
 
+//
+// The value of TIFFTAG_PHOTOMETRIC that DNG and TIFF/EP files use for linear data, which has not been
+// stretched.  We read such files but don't write them, as many other programs can't open them.  The
+// files we write use TIFFTAG_DSS_SETTINGSAPPLIED instead to say whether the image is linear.
+//
+constexpr int PhotometricLinearRaw = 34892;
+
 constexpr int TIFFTAG_DSS_BASE             = 50000;
 constexpr int TIFFTAG_DSS_NRFRAMES         = (TIFFTAG_DSS_BASE + 0);
 constexpr int TIFFTAG_DSS_TOTALEXPOSUREOLD = (TIFFTAG_DSS_BASE + 1);

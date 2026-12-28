@@ -383,6 +383,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <ClCompile Include="SaveEditChanges.cpp" />
     <ClCompile Include="SavePicture.cpp" />
     <ClCompile Include="selectrect.cpp" />
+    <ClCompile Include="exclusionrects.cpp" />
     <ClCompile Include="StackingDlg.cpp">
       <DynamicSource Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">input</DynamicSource>
       <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(Filename).moc</QtMocFileName>
@@ -459,6 +460,7 @@ $(QtToolsPath)\windeployqt --pdb $(TargetPath)</Command>
     <QtMoc Include="SaveEditChanges.h" />
     <QtMoc Include="SavePicture.h" />
     <QtMoc Include="selectrect.h" />
+    <QtMoc Include="exclusionrects.h" />
     <QtMoc Include="QMTFSlider.h" />
     <QtMoc Include="StackingDlg.h" />
     <QtMoc Include="StackingParameters.h" />

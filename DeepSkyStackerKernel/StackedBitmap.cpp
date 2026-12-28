@@ -563,6 +563,7 @@ bool StackedBitmap::Load(const fs::path& file, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 
+	linear_ = true;		// Unless the file says that it isn't
 	if (GetPictureInfo(file, bmpInfo) && bmpInfo.CanLoad())
 	{
 		QString strFileType = bmpInfo.m_strFileType.left(4);
@@ -594,6 +595,13 @@ void StackedBitmap::ReadSpecificTags(CTIFFReader * tiffReader)
 			m_lNrBitmaps = nrbitmaps;
 		else
 			m_lNrBitmaps = 1;
+
+		uint32_t settingsApplied = 0;
+		if (TIFFGetField(tiffReader->m_tiff, TIFFTAG_DSS_SETTINGSAPPLIED, &settingsApplied))
+			linear_ = (0 == settingsApplied);
+		std::uint16_t photometric = 0;
+		if (TIFFGetField(tiffReader->m_tiff, TIFFTAG_PHOTOMETRIC, &photometric) && PhotometricLinearRaw == photometric)
+			linear_ = true;
 	}
 }
 
@@ -614,6 +622,7 @@ void StackedBitmap::ReadSpecificTags(CFITSReader * fitsReader)
 		//
 		m_lNrBitmaps = fitsReader->m_nrframes;
 		if (0 == m_lNrBitmaps) m_lNrBitmaps = 1;
+		linear_ = !fitsReader->stretched;
 	}
 }
 
@@ -625,6 +634,7 @@ void StackedBitmap::WriteSpecificTags(CTIFFWriter * tiffWriter)
 	{
 		// Set specific tags
 		TIFFSetField(tiffWriter->m_tiff, TIFFTAG_DSS_NRFRAMES, m_lNrBitmaps);
+		TIFFSetField(tiffWriter->m_tiff, TIFFTAG_DSS_SETTINGSAPPLIED, linear_ ? 0 : 1);
 	}
 }
 
@@ -633,7 +643,7 @@ void StackedBitmap::WriteSpecificTags(CTIFFWriter * tiffWriter)
 void StackedBitmap::WriteSpecificTags(CFITSWriter* fitsWriter)
 {
 	if (fitsWriter)
-	{}
+		fitsWriter->stretched = !linear_;
 }
 
 void StackedBitmap::Clear()
@@ -649,6 +659,7 @@ void StackedBitmap::Clear()
 	m_lTotalTime = 0;
 	m_lISOSpeed = 0;
 	m_lGain = -1;
+	linear_ = true;
 }
 
 int	StackedBitmap::GetWidth() const

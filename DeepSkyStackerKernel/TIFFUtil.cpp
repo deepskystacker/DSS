@@ -299,9 +299,9 @@ bool CTIFFReader::Open()
 			if (bResult)
 			{
 				if ((spp == 3) || (spp == 4))
-					bResult = (PHOTOMETRIC_RGB == photo);
+					bResult = (PHOTOMETRIC_RGB == photo || PhotometricLinearRaw == photo);
 				else if (spp == 1)
-					bResult = (PHOTOMETRIC_MINISBLACK == photo || PHOTOMETRIC_CFA == photo);
+					bResult = (PHOTOMETRIC_MINISBLACK == photo || PHOTOMETRIC_CFA == photo || PhotometricLinearRaw == photo);
 			}
 		}
 
@@ -327,6 +327,7 @@ bool CTIFFReader::Open()
 		if (bResult && 1 == spp)
 		{
 			if (PHOTOMETRIC_CFA == photo) ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to PHOTOMETRIC_CFA");
+			else if (PhotometricLinearRaw == photo) ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to LinearRaw");
 			else ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to PHOTOMETRIC_MINISBLACK");
 			int count{ 0 };
 
@@ -916,7 +917,7 @@ bool CTIFFWriter::Open()
 				if (cfa && cfatype >= static_cast<uint32_t>(CFATYPE_BGGR) && cfatype <= static_cast<uint32_t>(CFATYPE_RGGB))
 				{
 					cfaDimPat = {};
-					// TIFFSetField(m_tiff, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_CFA);  // Don't use this - breaks too many things
+					// TIFFSetField(m_tiff, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_CFA);  // Don't use this - breaks too many things, such as Photoshop
 					cfaDimPat.dim[0] = 2; cfaDimPat.dim[1] = 2;
 					TIFFSetField(m_tiff, TIFFTAG_CFAREPEATPATTERNDIM, cfaDimPat.dim);
 					//

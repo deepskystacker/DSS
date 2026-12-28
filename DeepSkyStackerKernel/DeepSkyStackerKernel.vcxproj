@@ -269,6 +269,7 @@
     <ClCompile Include=".\MemoryBitmap.cpp" />
     <ClCompile Include=".\MosaicAlign.cpp" />
     <ClCompile Include=".\MosaicSky.cpp" />
+    <ClCompile Include="GradientRemoval.cpp" />
     <ClCompile Include=".\RobustStatistics.cpp" />
     <ClCompile Include=".\MultiBitmapProcess.cpp" />
     <ClCompile Include=".\Multitask.cpp" />
@@ -370,6 +371,7 @@
     <ClInclude Include=".\MemoryBitmap.h" />
     <ClInclude Include=".\MosaicAlign.h" />
     <ClInclude Include=".\MosaicSky.h" />
+    <ClInclude Include="LeastSquares.h" />
     <ClInclude Include=".\RobustStatistics.h" />
     <ClInclude Include=".\Multitask.h" />
     <ClInclude Include=".\PixelTransform.h" />

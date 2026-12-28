@@ -37,6 +37,7 @@
 #include <map>
 #include <numeric>
 #include "MosaicSky.h"
+#include "LeastSquares.h"
 #include "cfa.h"
 #include "CFABitmapInfo.h"
 #include "MemoryBitmap.h"
@@ -101,41 +102,6 @@ namespace
 		for (size_t channel = 0; channel < 3; ++channel)
 			overlap.difference[channel] = middleMean(differences[channel]);
 		return overlap;
-	}
-
-	// Solves matrix * x = b for the three right hand sides in b, which is replaced by the solution.
-	// The matrix must be symmetric and positive definite (Cholesky decomposition).
-	void solve(std::vector<double>& matrix, std::vector<std::array<double, 3>>& b)
-	{
-		const size_t n = b.size();
-		const auto at = [&matrix, n](const size_t row, const size_t column) -> double& { return matrix[row * n + column]; };
-
-		for (size_t row = 0; row < n; ++row)
-		{
-			for (size_t column = 0; column <= row; ++column)
-			{
-				double sum = at(row, column);
-				for (size_t k = 0; k < column; ++k)
-					sum -= at(row, k) * at(column, k);
-				at(row, column) = row == column ? std::sqrt(sum) : sum / at(column, column);
-			}
-		}
-
-		for (size_t channel = 0; channel < 3; ++channel)
-		{
-			for (size_t row = 0; row < n; ++row)
-			{
-				for (size_t k = 0; k < row; ++k)
-					b[row][channel] -= at(row, k) * b[k][channel];
-				b[row][channel] /= at(row, row);
-			}
-			for (size_t row = n; row-- > 0;)
-			{
-				for (size_t k = row + 1; k < n; ++k)
-					b[row][channel] -= at(k, row) * b[k][channel];
-				b[row][channel] /= at(row, row);
-			}
-		}
 	}
 }
 
@@ -290,7 +256,7 @@ std::vector<std::optional<DSS::SkyOffset>> DSS::matchSky(const std::vector<SkyMa
 				offsets[j][channel] += weighted;
 		}
 	}
-	solve(matrix, offsets);
+	DSS::solveSymmetric(matrix, offsets);
 
 	for (size_t i = 1; i < frames.size(); ++i)
 	{

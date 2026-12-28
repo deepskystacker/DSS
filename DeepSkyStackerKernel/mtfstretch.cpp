@@ -170,8 +170,11 @@ namespace DSS
 	// When 'linked' is true, statistics are computed as the average across all channels,
 	// preserving the existing colour balance of the image.
 	//
-	// When 'linked' is false, statistics are computed independently for each channel,
-	// performing an implicit background neutralisation that removes colour casts.
+	// When 'linked' is false, each channel has its own black point, which makes the sky background
+	// neutral, but all are stretched by the same amount.  The usual method also takes that amount
+	// from the MAD of each channel, but the MAD depends on any gradient as well as on the noise, and
+	// these are hardly ever the same in all channels.  So the colours of the stars and nebulae would
+	// depend on the gradient, and would change if that was removed.
 	//
 	void StackedBitmap::mtfComputeAutoStretchParameters(bool linked, MTFStretchParameters& parameters, float targetMedian, float shadowClipFactor)
 	{
@@ -238,10 +241,16 @@ namespace DSS
 		}
 		else
 		{
-			// Unlinked mode: independent per-channel computation
+			//
+			// Unlinked mode: the black point is the same distance below the sky in all channels.
+			// That distance is what determines how much a channel is stretched, so if it was limited
+			// for just one of them (as the black point can't be negative) that one would differ.
+			//
+			const float distance = std::min(shadowClipFactor * (mad[0] + mad[1] + mad[2]) / 3.0f,
+				std::min({ median[0], median[1], median[2] }));
 			for (int ch = 0; ch < numChannels; ch++)
 			{
-				clipPoint[ch] = std::max(0.0f, median[ch] - shadowClipFactor * mad[ch]);
+				clipPoint[ch] = std::max(0.0f, median[ch] - distance);
 
 				float medNorm = (1.0f - clipPoint[ch] > 1.0e-6f)
 					? (median[ch] - clipPoint[ch]) / (1.0f - clipPoint[ch])
@@ -316,6 +325,12 @@ namespace DSS
 
 		if (n == 0)
 			return;
+
+		// With the default parameters nothing changes, so the image can still be linear
+		if (std::ranges::any_of(parameters.clipPoint, [](const float value) { return value != 0.0f; })
+			|| std::ranges::any_of(parameters.midtoneBalance, [](const float value) { return value != 0.5f; })
+			|| std::ranges::any_of(parameters.whitePoint, [](const float value) { return value != 1.0f; }))
+			linear_ = false;
 
 		float* buf[3] = {
 			m_vRedPlane.data(),

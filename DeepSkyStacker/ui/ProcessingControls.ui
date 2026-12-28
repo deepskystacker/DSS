@@ -40,6 +40,170 @@
         <property name="currentIndex">
          <number>1</number>
         </property>
+        <widget class="QWidget" name="gradientTab">
+         <attribute name="title">
+          <string>Gradient Removal</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="gradientLayout">
+          <item>
+           <widget class="QLabel" name="gradientHelp">
+            <property name="text">
+             <string>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="gradientBoxLayout">
+            <item>
+             <widget class="QPushButton" name="gradientDetect">
+              <property name="toolTip">
+               <string>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</string>
+              </property>
+              <property name="text">
+               <string>Detect nebulae</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="gradientClear">
+              <property name="toolTip">
+               <string>Remove all the boxes.</string>
+              </property>
+              <property name="text">
+               <string>Clear all</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="gradientSpacer1">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="gradientOrderLayout">
+            <item>
+             <widget class="QLabel" name="gradientOrderLabel">
+              <property name="text">
+               <string>Complexity of the gradient</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="gradientOrder">
+              <property name="toolTip">
+               <string>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</string>
+              </property>
+              <property name="minimum">
+               <number>1</number>
+              </property>
+              <property name="maximum">
+               <number>4</number>
+              </property>
+              <property name="value">
+               <number>2</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="gradientSpacer2">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="gradientNote">
+            <property name="text">
+             <string notr="true"/>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="gradientVerticalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="gradientApplyLayout">
+            <item>
+             <spacer name="gradientSpacer3">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="gradientRemove">
+              <property name="toolTip">
+               <string>Remove the gradient and show the result. It is not kept until you use Apply.</string>
+              </property>
+              <property name="text">
+               <string>Remove gradient</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="gradientApply">
+              <property name="text">
+               <string>Apply</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="gradientSpacer4">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
         <widget class="QWidget" name="mtfStretchTab">
          <attribute name="title">
           <string>MTF Stretch</string>

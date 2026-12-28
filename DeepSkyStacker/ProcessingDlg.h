@@ -35,6 +35,9 @@
 **
 ****************************************************************************/
 
+#include <atomic>
+#include <memory>
+#include <optional>
 #include <QDialog>
 #include "dssrect.h"
 #include "histogram.h"
@@ -45,6 +48,7 @@
 
 namespace DSS
 {
+	class ExclusionRects;
 	class SelectRect;
 	class ProcessingControls;
 
@@ -85,9 +89,8 @@ namespace DSS
 
 
 		//
-		// Enum to identify the image processing function to be applied to the preview image
-		// the enum values *must* correspond to the tab index of the tab widget in the
-		// ProcessingControls UI
+		// Enum to identify the image processing function to be applied to the preview image.
+		// There is one for each tab of the ProcessingControls UI: see currentFunction().
 		//
 		enum class ProcessingFunction
 		{
@@ -95,7 +98,14 @@ namespace DSS
 			AsinhStretch,
 			ColourBalance,
 			Saturation,
+			GradientRemoval,	// Has no preview: see the section about gradient removal below
 		};
+
+		// The function that belongs to the current tab
+		ProcessingFunction currentFunction() const;
+
+		// Update the preview if it is enabled and the current tab is for one of the stretches or the colour balance
+		void previewCurrentTab();
 
 		//
 		// Set the default image adjustment parameters and the default state of the preview checkbox
@@ -244,6 +254,45 @@ namespace DSS
 		void doPreview(ProcessingFunction function);
 
 		void updatePixelInfo(QPoint pos, QRgb colour);
+
+		//
+		// Gradient removal.
+		//
+		// This needs linear data, on which a gradient is hard to see.  So while its tab is selected and the
+		// image is linear ("active"), a stretched copy is displayed instead of the image itself.  The
+		// parameters of that stretch stay the same until the tab is left, so that the image can be compared
+		// before and after the removal.
+		//
+		// All the slow work is done by runGradientJob() in another thread, on a copy of the image.
+		//
+		struct GradientJob;
+		struct GradientOutcome;
+
+		static std::shared_ptr<GradientOutcome> runGradientJob(const GradientJob& job);
+		void startGradientJob(bool detect, bool remove);
+		void gradientJobFinished(const GradientOutcome& outcome);
+
+		void updateGradientMode();		// Become active or inactive as necessary
+		void updateGradientControls();
+		void gradientSettingsChanged();	// The boxes or the complexity: this keeps the result
+		void resetGradientState();		// Before another image is loaded
+		void forgetGradientStretch();	// Work out the display stretch again
+
+		void gradientDetectClicked();
+		void gradientRemoveClicked();
+		void gradientApplyClicked();
+
+		ExclusionRects* exclusionRects;
+		// Written with displayMutex locked if it is set, as doPreview() reads it in another thread
+		std::atomic<bool> gradientActive{ false };
+		bool gradientBusy{ false };
+		bool nebulaeDetected{ false };		// Whether they have been looked for in this image
+		int gradientJobNumber{ 0 };			// To recognise the outcome of a job that isn't wanted any more
+		std::optional<MTFStretchParameters> gradientStretch;
+		std::shared_ptr<DeepStack> gradientDisplay;		// The stretched copy.  The ImageView refers to its image
+		std::shared_ptr<StackedBitmap> gradientResult;	// The linear image without the gradient, not applied yet
+		int gradientResultOrder{ 0 };
+		QTimer gradientDisplayTimer;	// Combines several requests to update the display into one
 
 	signals:
 		void asinhBPChanged(double value);
@@ -501,7 +550,7 @@ namespace DSS
 			}
 			if (preview)
 			{
-				emit onPreview(static_cast<ProcessingFunction>(controls->tabWidget->currentIndex()));
+				emit onPreview(currentFunction());
 			}
 		}
 		
@@ -616,29 +665,26 @@ namespace DSS
 		//
 		void clippingStateChanged(int);
 
-		void tabChanged(int index)
+		void tabChanged(int)
 		{
-			switch (index)
+			switch (currentFunction())
 			{
-			case 0:
+			case ProcessingFunction::MtfStretch:
 				controls->mtfApply->setEnabled(false);
 				break;
-			case 1:
+			case ProcessingFunction::AsinhStretch:
 				controls->asinhApply->setEnabled(false);
 				break;
-			case 2:
+			case ProcessingFunction::ColourBalance:
 				controls->cbApply->setEnabled(false);
 				break;
-			case 3:
+			case ProcessingFunction::Saturation:
 				controls->saApply->setEnabled(false);
 				break;
 			default:
 				break;
 			}
-			//if (preview)
-			//{
-			//	emit onPreview(static_cast<ProcessingFunction>(index));
-			//}
+			updateGradientMode();
 		}
 
 #if (0)

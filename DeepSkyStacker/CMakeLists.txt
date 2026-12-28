@@ -116,6 +116,7 @@ set(Header_Files
     "mrulist.h"
     "pch.h"
     "selectrect.h"
+    "exclusionrects.h"
     "toolbar.h"
 
 )
@@ -128,6 +129,7 @@ set(Source_Files
     "editstars.cpp"
     "lowerdockwidget.cpp"
     "selectrect.cpp"
+    "exclusionrects.cpp"
     "toolbar.cpp"
 )
 if (LINUX)

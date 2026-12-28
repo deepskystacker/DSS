@@ -525,13 +525,13 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p class=Standard><font size=2 face=Arial       >  I would like to 
       emphasise that&nbsp;DeepSkyStacker only allows simple stretch and colour balance adjustments&nbsp;&nbsp;of the 
       image to allow you to visualise the result of the stacking process.&nbsp; 
-      However, if there's no background gradient, it may be possible to achieve 
+      However, it may be possible to achieve 
       a quite acceptable&nbsp;result using just the tools provided here.<BR 
       ><br>Any complex&nbsp;post 
       processing should take place in other software specifically designed for 
       that task.</font></p>
       <p class=Standard><font size=2 face=Arial       >The processing tab contains a preview of the RGB 
-      histogram,&nbsp;a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
+      histogram,&nbsp;a tab that removes a gradient of the sky background, a tab that allows a Mid-tone Transfer Function (MTF) image stretch to be applied, 
       a tab&nbsp;that allows an Inverse Hyperbolic Size (ASinH) 
       image&nbsp;stretch to be applied, and another tab that allows the Colour 
       Balance to be adjusted.</font></p>
@@ -545,6 +545,39 @@ cellSpacing=0 cellPadding=0 width="85%" border=0>
       <p>&nbsp;</p>
       <p>&nbsp;</p></td>
     <td width="42%" vAlign=top><IMG style="HEIGHT: 544px; WIDTH: 530px" border=0 alt="Processing Tab preview, with RGB histogram" src="../images/english/ProcessingTab.png" width=530 height=544 ></td></tr></table>
+<p><font size=2 face=Arial>&nbsp;
+<table id=GradientRemoval style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
+borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
+  <TBODY>
+  <tr>
+    <td>
+      <p class=Standard><font size=2 face=Arial><STRONG><FONT size=3>Gradient Removal</FONT></STRONG></font></p>
+      <p class=Standard><font size=2 face=Arial>Light pollution and moonlight often make one side of the sky brighter than
+      the other. The Gradient Removal tab measures the sky background, and subtracts
+      the gradient from the image.</font></p>
+      <p class=Standard><font size=2 face=Arial>This must be done before the image is stretched, so the tab can't be used
+      after you have applied a stretch or a change of saturation. Undo these first.</font></p>
+      <p class=Standard><font size=2 face=Arial>While this tab is selected, the image is displayed with a strong stretch so that
+      you can see the gradient. This doesn't change the image itself, and there is no preview.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nebulae and galaxies must not be mistaken for sky. DeepSkyStacker looks for them
+      when you first select the tab, and marks those it finds with orange boxes. Please
+      check these. Drag on the image to add a box, and drag the edges or the middle of a box
+      to change it. To remove one, click on its cross or select it and press Delete. Boxes that you
+      have added or changed are blue. "Detect nebulae" looks for nebulae again but keeps
+      your own boxes, and "Clear all" removes all of them.</font></p>
+      <p class=Standard><font size=2 face=Arial>The gradient is also removed inside the boxes, but what is in them isn't used to
+      measure it.</font></p>
+      <p class=Standard><font size=2 face=Arial>"Complexity of the gradient" should be as low as possible. 1 is for an even slope across the
+      image. Higher values can follow a more complicated gradient, but may also remove faint
+      nebulosity.</font></p>
+      <p class=Standard><font size=2 face=Arial>Click on "Remove gradient" to see the result, which is displayed with the same stretch as
+      before. If you aren't satisfied, change the boxes or the complexity and try again: this always starts
+      from the original image. Changing or removing boxes doesn't alter the result that is
+      displayed until you click on "Remove gradient" again, so you can remove them to see the image
+      better. Then use Apply to keep the result.</font></p>
+      <p class=Standard><font size=2 face=Arial>Nebulosity that fills the whole image looks just like a gradient. DeepSkyStacker can't
+      tell the difference, so don't use this for such images.</font></p>
+    </td></tr></TBODY></table>
 <p><font size=2 face=Arial>&nbsp;
 <table id=AutoNumber2 style="WIDTH: 85%; BORDER-COLLAPSE: collapse" 
 borderColor=#111111 cellSpacing=0 cellPadding=0 width="85%" border=0>
@@ -640,10 +673,10 @@ value.</font></p>
       statistics used to calculate the stretch parameters to apply&nbsp;are 
       computed as an average across all three channels, which results in the 
       existing colour balance being preserved.</font></p>
-      <p class=Standard><font size=2 face=Arial       >When "linked" is false, then the statistics are 
-      computed on a per channel basis which means that the colour channels are 
-      stretched independently which results in an implicit background 
-      neutralisation that tends to remove colour casts.</font></p>
+      <p class=Standard><font size=2 face=Arial       >When "linked" is false, each colour channel has its 
+      own black point, which makes the sky background neutral. All three channels are 
+      still stretched by the same amount, so the colours of the stars, nebulae and 
+      galaxies above the sky are those of the image.</font></p>
       <p class=Standard><FONT size=2       >Finally it is possible to adjust the parameters used 
       for calculating the autostretch by right&nbsp;clicking the Autostretch 
       button.&nbsp; These control the level of non-linearity applied by the auto 

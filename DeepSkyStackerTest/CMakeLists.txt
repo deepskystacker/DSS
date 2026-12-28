@@ -28,6 +28,7 @@ set(Source_Files
     "catch_amalgamated.cpp"
     "DeepSkyStackerTest.cpp"
     "DssRectTest.cpp"
+    "GradientRemovalTest.cpp"
     "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
     "MosaicAlignTest.cpp"

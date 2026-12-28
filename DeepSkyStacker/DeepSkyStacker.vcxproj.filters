@@ -108,6 +108,9 @@
     <ClCompile Include="selectrect.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="exclusionrects.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="toolbar.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -680,6 +683,9 @@
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="selectrect.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="exclusionrects.h">
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="toolbar.h">

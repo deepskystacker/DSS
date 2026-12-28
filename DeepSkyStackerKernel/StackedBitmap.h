@@ -96,6 +96,10 @@ namespace DSS
 		int m_lGain{ -1 };
 		int m_lTotalTime{ 0 };
 		bool m_bMonochrome{ false };
+		// False once the image has been stretched, or changed in any other way after which
+		// the pixel values aren't proportional to the light received.  As it is copied
+		// with the image, undo and redo restore it.
+		bool linear_{ true };
 
 		BitmapInfo bmpInfo{};
 	public:
@@ -255,7 +259,8 @@ namespace DSS
 		// making faint detail visible while preserving overall structure.
 		//
 		// The 'linked' parameter controls whether the stretch is applied identically across all
-		// channels to preserve colour balance, or independently per channel to neutralise colour casts.
+		// channels to preserve colour balance, or with a black point for each channel, which makes the sky neutral.
+		// The amount of stretch is the same for all channels in either case.
 		//
 		// The image data is expected to have been normalised to the range [0.0, 1.0]
 		//
@@ -275,7 +280,41 @@ namespace DSS
 		//
 		void mtfStretch(const MTFStretchParameters& parameters, float preserveColour);
 
+		//
+		// Look for nebulae and large galaxies, which removeGradient() should ignore.  The result is
+		// a list of rectangles around them.
+		//
+		// There has to be enough sky left to measure the gradient.  If the rectangles would cover too much
+		// of the image, only those around the strongest are returned, and limited is set to true.
+		// Nebulosity that fills the whole image can't be told from a gradient, so it isn't found.
+		//
+		// Source is in GradientRemoval.cpp
+		//
+		std::vector<DSSRect> detectNebulae(bool& limited) const;
+
+		//
+		// Remove a gradient of the sky background, such as that from light pollution or moonlight.
+		//
+		// A smooth surface, a polynomial of the given order (1 to MaxGradientOrder), is fitted to the sky and
+		// subtracted from the whole image.  The average level of the sky doesn't change.
+		//
+		// What is inside the excluded rectangles isn't used to measure the sky.  The gradient is still
+		// removed there, as otherwise their edges would show.
+		//
+		// The image data is expected to have been normalised to the range [0.0, 1.0], and must be linear.
+		//
+		// Returns false, with the image unchanged, if there is too little sky to measure.
+		//
+		// Source is in GradientRemoval.cpp
+		//
+		bool removeGradient(const std::vector<DSSRect>& excluded, int order);
+		static constexpr int MaxGradientOrder{ 4 };
+
 		void Clear();
+		inline bool isLinear() const
+		{
+			return linear_;
+		}
 		int	GetWidth() const;
 		int	GetHeight() const;
 		inline bool isMonochrome() const

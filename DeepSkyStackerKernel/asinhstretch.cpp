@@ -85,6 +85,8 @@ namespace DSS
 		if (0.0f == beta && 0.0f == offset && whitePoint >= 1.0f)
 			return;
 
+		linear_ = false;
+
 		// The white point has to be above the black point
 		const float range = std::max(whitePoint - offset, MinAsinhWhitePoint);
 
