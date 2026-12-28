@@ -1,5 +1,5 @@
-Welcome to DeepSkyStacker 6.3.1 Beta 2
-======================================
+Welcome to DeepSkyStacker 6.3.1
+===============================
 
 Reporting problems:
 
@@ -14,8 +14,8 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.3.1 Beta 2
-=======================================
+Changes for DeepSkyStacker 6.3.1
+================================
 
 1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
 
@@ -156,6 +156,37 @@ Changes for DeepSkyStacker 6.3.1 Beta 2
     as stars and the cores of galaxies, fade towards white.   The slider sets how much of that to prevent: at 0% the
     result is the same as before, and at 100% as much of the colour as possible is kept.   The default is 60%, so
     images will look more colourful than before.   Higher values also make colour noise in the sky more visible.
+
+23. Add a "Gradient Removal" tab to the processing panel.   It measures the sky background, and subtracts the gradient
+    caused by light pollution or moonlight.
+    - It must be used before the image is stretched, so it is the tab that is selected when an image is opened.   The
+      image is displayed with a strong stretch while the tab is selected, so that the gradient can be seen.   This
+      doesn't change the image itself.
+    - Nebulae and galaxies must not be mistaken for sky.   DeepSkyStacker looks for them and marks those it finds with
+      boxes, which can be moved, resized or removed, and more can be added by dragging on the image.
+    - "Complexity of the gradient" sets how complicated a gradient can be followed.   It should be as low as possible,
+      as higher values may also remove faint nebulosity.
+    - Click on "Remove gradient" to see the result, and then use Apply to keep it.
+    - Don't use it if nebulosity fills the whole image, as that can't be distinguished from a gradient.
+
+24. Add a "Photometric Colour" tab to the processing panel.   It measures the stars in the image, compares them with
+    their known colours in the Gaia star catalogue, and corrects the colours of the image.   A star like the Sun
+    becomes white, and the sky background neutral.
+    - It is best used after removing any gradient, and before stretching the image.   It can also be used after
+      stretching, but then the result is only approximate.   That isn't possible if the image had already been
+      stretched when it was opened.
+    - Click on "Calculate" to see the result, and then use Apply to keep it.   The tab shows how many stars were used,
+      and how closely their colours match the expected ones.
+    - The image is plate-solved to identify its stars.   If the files needed for that, or the file of star colours
+      (58 MB), are not installed, DeepSkyStacker asks whether to download them.
+    - Don't use it for images taken with narrowband filters, as they don't have natural colours.
+    - The star colours come from the Gaia mission of the European Space Agency.   Credit: ESA/Gaia/DPAC.   The licence
+      of this data (CC BY-NC 3.0 IGO) doesn't allow commercial use.
+
+25. The MTF Autostretch now keeps the colours right when the sliders are not linked.   Previously each channel was
+    stretched by a different amount, so the colours of stars and galaxies depended on any gradient in the sky.   Now
+    only the black points differ, which makes the sky background neutral, and all the channels are stretched by the
+    same amount.
 
 Changes for DeepSkyStacker 6.3.0
 ================================
