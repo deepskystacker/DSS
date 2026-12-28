@@ -107,6 +107,12 @@ namespace DSS
 
 		inline bool useRect() const { return useRect_; }
 
+		//
+		// Return the file name with an extension that matches the format,
+		// adding or replacing the extension if necessary.
+		//
+		static QString withExtension(const QString& fileName, const bool isFITS);
+
 	protected:
 		void accept() override;
 		bool eventFilter(QObject* watched, QEvent* event) override;

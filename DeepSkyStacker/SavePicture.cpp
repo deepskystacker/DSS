@@ -221,6 +221,26 @@ namespace DSS
 		return nameFilters().indexOf(filter) > 2;
 	}
 
+	QString SavePicture::withExtension(const QString& fileName, const bool isFITS)
+	{
+		const QFileInfo info{ fileName };
+		const QString suffix{ info.suffix().toLower() };
+
+		if ((isFITS ? fitsSuffixes : tiffSuffixes).contains(suffix))
+			return fileName;
+
+		//
+		// Replace the extension if it's one for the other format, otherwise
+		// it's just part of the name so add to it.
+		//
+		QString name{ fileName };
+		if ((isFITS ? tiffSuffixes : fitsSuffixes).contains(suffix))
+			name.chop(suffix.size());
+		while (name.endsWith('.'))
+			name.chop(1);
+		return name + (isFITS ? ".fits" : ".tif");
+	}
+
 	void SavePicture::onFilter(const QString& filter)
 	{
 		const bool isFITS{ isFITSFilter(filter) };
@@ -270,22 +290,10 @@ namespace DSS
 			//
 			if (!info.isDir() && !info.fileName().isEmpty())
 			{
-				const bool isFITS{ isFITSFilter(selectedNameFilter()) };
-				const QString suffix{ info.suffix().toLower() };
+				const QString name{ withExtension(info.fileName(), isFITSFilter(selectedNameFilter())) };
 
-				if (!(isFITS ? fitsSuffixes : tiffSuffixes).contains(suffix))
+				if (name != info.fileName())
 				{
-					//
-					// Replace the extension if it's one for the other format,
-					// otherwise it's just part of the name so add to it.
-					//
-					QString name{ info.fileName() };
-					if ((isFITS ? tiffSuffixes : fitsSuffixes).contains(suffix))
-						name = info.completeBaseName();
-					while (name.endsWith('.'))
-						name.chop(1);
-					name += isFITS ? ".fits" : ".tif";
-
 					//
 					// A file selected in the list takes precedence over the name
 					// in the edit control, so clear the selection first.
