@@ -2177,7 +2177,7 @@ namespace DSS
 
 		// If something else has been started, or another image loaded, the outcome isn't wanted any more
 		const int jobNumber = ++gradientJobNumber;
-		QtConcurrent::run([job = std::move(job)]() { return runGradientJob(job); })
+		QtConcurrent::run([gradientJob = std::move(job)]() { return runGradientJob(gradientJob); })
 			.then(this, [this, jobNumber](const std::shared_ptr<GradientOutcome>& outcome)
 				{
 					if (jobNumber == gradientJobNumber)
@@ -2494,7 +2494,7 @@ namespace DSS
 
 		// If something else has been started, or another image loaded, the outcome isn't wanted any more
 		const int jobNumber = ++photometricJobNumber;
-		QtConcurrent::run([job = std::move(job)]() { return runPhotometricJob(job); })
+		QtConcurrent::run([photometricJob = std::move(job)]() { return runPhotometricJob(photometricJob); })
 			.then(this, [this, jobNumber](const std::shared_ptr<PhotometricOutcome>& outcome)
 				{
 					if (jobNumber == photometricJobNumber)
@@ -2557,6 +2557,9 @@ namespace DSS
 					+ "\n" + (outcome.result->isLinear() ? tr("Use Apply to keep this.")
 						: tr("This is approximate, as the image has already been stretched. Use Apply to keep it."));
 			}
+			break;
+		default:
+			ZASSERT(false);	// Invalid problem
 			break;
 		}
 		if (outcome.brightSky)
