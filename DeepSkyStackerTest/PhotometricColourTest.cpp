@@ -14,7 +14,7 @@ namespace
 {
 	constexpr int Width = 1200;
 	constexpr int Height = 900;
-	constexpr double Sun = 0.818;
+	constexpr double Sun = 0.825;
 	constexpr std::array<double, 3> Sky{ 0.030, 0.020, 0.025 };
 	constexpr std::array<double, 3> Camera{ 0.8, 1.0, 0.6 };	// The sensitivity that has to be corrected
 

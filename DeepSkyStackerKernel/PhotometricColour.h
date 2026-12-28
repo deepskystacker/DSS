@@ -56,7 +56,8 @@ namespace DSS
 	};
 
 	//
-	// The file of star colours, which is an extract from the Gaia catalogue.
+	// The file of star colours, which is an extract from Gaia Data Release 4: the stars brighter than
+	// magnitude 13.  Tools/gaiastarcolours.py creates it.
 	//
 	// The sky is divided into cells of one degree of RA by one degree of Dec.  The file has a header, the
 	// number of the first star of each cell (and one more for the end), and then eight bytes for each star:
@@ -64,7 +65,7 @@ namespace DSS
 	//
 	namespace StarColours
 	{
-		// Where the file is expected: with the index files for plate solving
+		// Where the file is expected, which is shared by all users of the computer
 		std::filesystem::path defaultFile();
 
 		// The stars within radius degrees of a position, the brightest first.

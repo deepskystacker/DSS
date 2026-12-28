@@ -44,7 +44,6 @@
 #include <stdexcept>
 #include "Multitask.h"
 #include "PhotometricColour.h"
-#include "PlateSolveDirectory.h"
 #include "RobustStatistics.h"
 #include "StackedBitmap.h"
 #include "ztrace.h"
@@ -61,7 +60,7 @@ namespace
 	//
 	static_assert(std::endian::native == std::endian::little, "The star colour file is little endian");
 
-	constexpr std::array<char, 8> Magic{ 'D', 'S', 'S', 'C', 'O', 'L', '0', '1' };
+	constexpr std::array<char, 8> Magic{ 'D', 'S', 'S', 'G', 'A', 'I', 'A', '4' };
 	constexpr int CellsRa = 360;
 	constexpr int CellsDec = 180;
 	constexpr size_t NrCells = static_cast<size_t>(CellsRa) * CellsDec;
@@ -330,7 +329,14 @@ namespace DSS
 {
 	std::filesystem::path StarColours::defaultFile()
 	{
-		return std::filesystem::path{ QDir{ PlateSolveDirectory::current() }.filePath(QStringLiteral("star-colours.bin")).toStdU16String() };
+#if defined(Q_OS_WIN)
+		const QDir shared{ QDir::fromNativeSeparators(qEnvironmentVariable("ProgramData", "C:/ProgramData")) };
+#elif defined(Q_OS_MACOS)
+		const QDir shared{ QStringLiteral("/Library/Application Support") };
+#else
+		const QDir shared{ QStringLiteral("/usr/local/share") };
+#endif
+		return std::filesystem::path{ shared.filePath(QStringLiteral("DeepSkyStacker/GaiaStarColours.dat")).toStdU16String() };
 	}
 
 	std::vector<CatalogueStar> StarColours::read(const std::filesystem::path& file, const double ra, const double dec, const double radius)
@@ -432,8 +438,9 @@ namespace DSS
 	ColourCalibration calibrateColour(const StackedBitmap& bitmap, const TanSipSolution& solution, const std::vector<CatalogueStar>& catalogue)
 	{
 		ZFUNCTRACE_RUNTIME();
-		// The colour of the Sun in the Gaia system, which is the reference for white
-		constexpr double Sun = 0.818;
+		// The colour of the Sun in the Gaia system, which is the reference for white.  It is 0.818 in
+		// DR3, and stars of that colour are 0.007 redder in DR4.
+		constexpr double Sun = 0.825;
 		// Between these the logarithms of the ratios are nearly proportional to the colour
 		constexpr double Bluest = 0.4;
 		constexpr double Reddest = 1.6;
