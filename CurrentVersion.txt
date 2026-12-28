@@ -1,1 +1,1 @@
-DeepSkyStackerVersion=6.3.0
+DeepSkyStackerVersion=6.3.1
