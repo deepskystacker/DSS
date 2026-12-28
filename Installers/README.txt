@@ -188,6 +188,19 @@ Changes for DeepSkyStacker 6.3.1
     only the black points differ, which makes the sky background neutral, and all the channels are stretched by the
     same amount.
 
+26. Changes to saving the final image:
+    - Bug fix: The image could be saved without a ".tif" or ".fits" extension if there was a '.' in the file name, or
+      with the wrong one if the file type was changed.   The extension now always matches the file type, so "M31.x5"
+      is saved as "M31.x5.tif" or "M31.x5.fits".   The extensions ".tiff", ".fit" and ".fts" can still be used.
+    - The Compression options are now only displayed for TIFF files.   Compression of FITS files is controlled by the
+      "Intermediate Files" tab of the Stacking Settings.
+
+27. Changes to saving a star mask:
+    - Bug fix: The file could be saved with an extension that didn't match the file type, for example a TIFF file with
+      the name "mask.fits".   The extension is now corrected if necessary.
+    - Bug fix: If the file dialogue was cancelled, DeepSkyStacker still tried to create the star mask, but without a
+      file name.   Now it returns to the star mask dialogue.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
