@@ -57,7 +57,8 @@ namespace DSS
 
 	//
 	// The file of star colours, which is an extract from Gaia Data Release 4: the stars brighter than
-	// magnitude 13.  Tools/gaiastarcolours.py creates it.
+	// magnitude 13.  It is created by gaiastarcolours.py, which is in the repository
+	// https://github.com/deepskystacker/GaiaStarColours
 	//
 	// The sky is divided into cells of one degree of RA by one degree of Dec.  The file has a header, the
 	// number of the first star of each cell (and one more for the end), and then eight bytes for each star:
