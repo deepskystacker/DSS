@@ -16,7 +16,7 @@
 <context>
     <name>DSS::ProcessingDlg</name>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="927"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>

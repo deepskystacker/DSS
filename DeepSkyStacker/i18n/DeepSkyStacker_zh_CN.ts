@@ -1608,186 +1608,262 @@ Detected Cold Pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="841"/>
+        <location filename="../ui/ProcessingControls.ui" line="1116"/>
         <source>Colour Balance</source>
         <translation>色彩平衡</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="542"/>
+        <location filename="../ui/ProcessingControls.ui" line="817"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH 图像拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <location filename="../ui/ProcessingControls.ui" line="320"/>
         <source>MTF Stretch</source>
         <translation>MTF 拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="146"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>将 RGB 通道关联起来，以便移动 MTF 滑块时，所有通道同步更新。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="339"/>
+        <location filename="../ui/ProcessingControls.ui" line="614"/>
         <source>Shadows</source>
         <translation>阴影</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="238"/>
+        <location filename="../ui/ProcessingControls.ui" line="513"/>
         <source>MTF shadow point.</source>
         <translation>MTF 阴影点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="421"/>
+        <location filename="../ui/ProcessingControls.ui" line="696"/>
         <source>Midtones</source>
         <translation>中间调</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="314"/>
+        <location filename="../ui/ProcessingControls.ui" line="589"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF 中间调平衡点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="292"/>
+        <location filename="../ui/ProcessingControls.ui" line="567"/>
         <source>Highlights</source>
         <translation>高光</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="396"/>
+        <location filename="../ui/ProcessingControls.ui" line="671"/>
         <source>MTF highlight point.</source>
         <translation>MTF高光点。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="210"/>
+        <location filename="../ui/ProcessingControls.ui" line="485"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>低于当前MTF阴影点的像素估计百分比。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="213"/>
+        <location filename="../ui/ProcessingControls.ui" line="488"/>
         <source>Shadow Clipping:</source>
         <translation>阴影剪切：</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="368"/>
+        <location filename="../ui/ProcessingControls.ui" line="643"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>高于当前MTF高光点的像素估计百分比。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="371"/>
+        <location filename="../ui/ProcessingControls.ui" line="646"/>
         <source>Highlight Clipping:</source>
         <translation>高光剪切：</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="516"/>
+        <location filename="../ui/ProcessingControls.ui" line="791"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>将当前MTF拉伸设置应用到图像。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="550"/>
+        <location filename="../ui/ProcessingControls.ui" line="825"/>
         <source>Stretch Factor</source>
         <translation>拉伸系数</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="621"/>
+        <location filename="../ui/ProcessingControls.ui" line="896"/>
         <source>Black Point</source>
         <translation>黑点</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="700"/>
+        <location filename="../ui/ProcessingControls.ui" line="975"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>减小此值可提高较暗部分的对比度。最亮的部分会被压缩。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="680"/>
+        <location filename="../ui/ProcessingControls.ui" line="955"/>
         <source>White Point</source>
         <translation>白点</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="440"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <source>Gradient Removal</source>
+        <translation>去除梯度</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="57"/>
+        <source>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</source>
+        <translation>方框用于标记星云和星系，以免将其误认为天空。在图像上拖动可添加方框，拖动方框的边缘或中间可更改它。要删除方框，请单击其叉号或按 Delete 键。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="69"/>
+        <source>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</source>
+        <translation>重新查找星云和星系。您添加或更改过的方框会保留。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="72"/>
+        <source>Detect nebulae</source>
+        <translation>检测星云</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="79"/>
+        <source>Remove all the boxes.</source>
+        <translation>删除所有方框。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="82"/>
+        <source>Clear all</source>
+        <translation>全部清除</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="106"/>
+        <source>Complexity of the gradient</source>
+        <translation>梯度的复杂度</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="113"/>
+        <source>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</source>
+        <translation>1 表示整幅图像上的均匀倾斜。较高的值可以适应更复杂的梯度，但也可能去除暗弱的星云。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <source>Remove the gradient and show the result. It is not kept until you use Apply.</source>
+        <translation>去除梯度并显示结果。使用“应用”之后才会保留结果。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="191"/>
+        <source>Remove gradient</source>
+        <translation>去除梯度</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="198"/>
+        <location filename="../ui/ProcessingControls.ui" line="297"/>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="221"/>
+        <source>Photometric Colour</source>
+        <translation>测光颜色</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="233"/>
+        <source>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</source>
+        <translation>通过将图像中的恒星与星表比较来校正颜色。类似太阳的恒星会变为白色，天空会变为中性。最好在去除梯度之后、拉伸之前进行。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="287"/>
+        <source>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</source>
+        <translation>测量恒星、校正颜色并显示结果。使用“应用”之后才会保留结果。</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="290"/>
+        <source>Calculate</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="715"/>
         <source>Preserve colour</source>
         <translation>保留颜色</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="450"/>
+        <location filename="../ui/ProcessingControls.ui" line="725"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>拉伸会使明亮的颜色变淡。向右移动可防止这种情况。
 0% 时，红、绿、蓝通道分别拉伸。数值越高，彩色噪点也越明显。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="746"/>
+        <location filename="../ui/ProcessingControls.ui" line="1021"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>去除天空背景的偏色。如果星云充满整个图像，请取消选中。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="749"/>
+        <location filename="../ui/ProcessingControls.ui" line="1024"/>
         <source>Neutral sky background</source>
         <translation>中性天空背景</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="1033"/>
         <source>Human-weighted luminance</source>
         <translation>人为加权亮度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="778"/>
+        <location filename="../ui/ProcessingControls.ui" line="1053"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>根据当前图像自动估算黑点和 beta 值。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1045"/>
+        <location filename="../ui/ProcessingControls.ui" line="1320"/>
         <source>Saturation</source>
         <translation>饱和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1064"/>
+        <location filename="../ui/ProcessingControls.ui" line="1339"/>
         <source>Saturation shift</source>
         <translation>饱和度偏移</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1126"/>
+        <location filename="../ui/ProcessingControls.ui" line="1401"/>
         <source>Vibrance</source>
         <translation>自然饱和度</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1225"/>
+        <location filename="../ui/ProcessingControls.ui" line="1500"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="519"/>
-        <location filename="../ui/ProcessingControls.ui" line="818"/>
-        <location filename="../ui/ProcessingControls.ui" line="1022"/>
-        <location filename="../ui/ProcessingControls.ui" line="1197"/>
+        <location filename="../ui/ProcessingControls.ui" line="794"/>
+        <location filename="../ui/ProcessingControls.ui" line="1093"/>
+        <location filename="../ui/ProcessingControls.ui" line="1297"/>
+        <location filename="../ui/ProcessingControls.ui" line="1472"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="184"/>
+        <location filename="../ui/ProcessingControls.ui" line="459"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>根据当前图像自动估算MTF阴影、中间调和高光值。
 右键单击以更改自动扩展参数</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="188"/>
-        <location filename="../ui/ProcessingControls.ui" line="781"/>
+        <location filename="../ui/ProcessingControls.ui" line="463"/>
+        <location filename="../ui/ProcessingControls.ui" line="1056"/>
         <source>Autostretch</source>
-        <translation>阴影</translation>
+        <translation>自动拉伸</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1523"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>将低于黑电平的像素显示为蓝色，将高于白电平的像素显示为红色。</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="1526"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>显示阴影和高光剪切</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1325"/>
+        <location filename="../ui/ProcessingControls.ui" line="1600"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>重置</translation>
@@ -1796,95 +1872,95 @@ Right-click to change Autostretch parameters</source>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1333"/>
+        <location filename="../ProcessingDlg.cpp" line="1387"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>要保存这些修改吗？</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="654"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF 或 FITS 图像 (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="540"/>
+        <location filename="../ProcessingDlg.cpp" line="579"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>星点蒙版由 DeepSkyStacker 制作</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="541"/>
+        <location filename="../ProcessingDlg.cpp" line="580"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>保存星点蒙版到 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="619"/>
-        <location filename="../ProcessingDlg.cpp" line="727"/>
+        <location filename="../ProcessingDlg.cpp" line="659"/>
+        <location filename="../ProcessingDlg.cpp" line="768"/>
         <source>Failed to load image %1</source>
         <translation>加载图像 %1 失败</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="756"/>
+        <location filename="../ProcessingDlg.cpp" line="797"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF 文件 16 位每通道 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="757"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF 文件 32 位每通道整数 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="758"/>
+        <location filename="../ProcessingDlg.cpp" line="799"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF 文件 32 位每通道浮点数 (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="759"/>
+        <location filename="../ProcessingDlg.cpp" line="800"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS 文件 16 位每通道 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="760"/>
+        <location filename="../ProcessingDlg.cpp" line="801"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS 文件 32 位每通道整数 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="761"/>
+        <location filename="../ProcessingDlg.cpp" line="802"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS 文件 32 位每通道浮点数 (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="770"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>Save Image</source>
         <translation>保存图像</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="874"/>
+        <location filename="../ProcessingDlg.cpp" line="910"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>没有可保存的图像</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="903"/>
+        <location filename="../ProcessingDlg.cpp" line="942"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>没有可用的信息</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="926"/>
+        <location filename="../ProcessingDlg.cpp" line="965"/>
         <source>Exposure: %1 </source>
         <translation>曝光: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="927"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1892,42 +1968,167 @@ Right-click to change Autostretch parameters</source>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1563"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>MTF 拉伸: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, 颜色 %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1519"/>
+        <location filename="../ProcessingDlg.cpp" line="1577"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH 拉伸：β %L1，bp %L2, wp %L3，hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1531"/>
+        <location filename="../ProcessingDlg.cpp" line="1589"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>色彩平衡：R %L1，G %L2，B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1542"/>
+        <location filename="../ProcessingDlg.cpp" line="1600"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>饱和度: %L1, 自然饱和度: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1552"/>
-        <location filename="../ProcessingDlg.cpp" line="1580"/>
-        <location filename="../ProcessingDlg.cpp" line="1619"/>
+        <location filename="../ProcessingDlg.cpp" line="1610"/>
+        <location filename="../ProcessingDlg.cpp" line="1639"/>
+        <location filename="../ProcessingDlg.cpp" line="1662"/>
+        <location filename="../ProcessingDlg.cpp" line="2341"/>
+        <location filename="../ProcessingDlg.cpp" line="2647"/>
         <source>Undo %1</source>
         <translation>撤销 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1569"/>
-        <location filename="../ProcessingDlg.cpp" line="1623"/>
+        <location filename="../ProcessingDlg.cpp" line="1627"/>
+        <location filename="../ProcessingDlg.cpp" line="1666"/>
         <source>Redo %1</source>
         <translation>重做 %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="2002"/>
+        <location filename="../ProcessingDlg.cpp" line="2015"/>
         <source>Edit autostretch parameters ...</source>
         <translation>编辑自动拉伸参数 ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Removing the gradient ...</source>
+        <translation>正在去除梯度 ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Looking for nebulae ...</source>
+        <translation>正在查找星云 ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2182"/>
+        <location filename="../ProcessingDlg.cpp" line="2500"/>
+        <source>This failed, probably because there isn&apos;t enough memory.</source>
+        <translation>操作失败，可能是因为内存不足。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2194"/>
+        <source>There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.</source>
+        <translation>方框外的天空太少，无法测量梯度。请删除一些方框或将其缩小。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2196"/>
+        <source>The gradient has been removed. Use Apply to keep this.</source>
+        <translation>梯度已去除。使用“应用”可保留此结果。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2198"/>
+        <source>Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.</source>
+        <translation>星云似乎覆盖了图像的大部分，因此只标记了最亮的部分。请检查方框。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2200"/>
+        <source>No nebulae were found. If there are any, please mark them yourself.</source>
+        <translation>未找到星云。如果有星云，请自行标记。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2202"/>
+        <source>The nebulae that were found have been marked. Please check the boxes.</source>
+        <translation>已标记找到的星云。请检查方框。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2204"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its gradient can&apos;t be removed correctly.</source>
+        <translation>天空非常亮。此图像是否已被其他程序拉伸？如果是，则无法正确去除其梯度。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2284"/>
+        <source>A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.</source>
+        <translation>只能在拉伸图像之前去除梯度。请先撤消拉伸或饱和度更改。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2297"/>
+        <source>Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings.</source>
+        <translation>使用“应用”可保留当前显示的结果，使用“去除梯度”可按更改后的设置重新开始。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2340"/>
+        <source>Gradient removal: complexity %L1</source>
+        <translation>去除梯度: 复杂度 %L1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2477"/>
+        <source>Measuring the colours of the stars ...</source>
+        <translation>正在测量恒星的颜色 ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2530"/>
+        <source>The position of this image in the sky couldn&apos;t be found by plate solving, so its stars can&apos;t be identified.</source>
+        <translation>无法通过天体测量解析找到此图像在天空中的位置，因此无法识别其中的恒星。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2533"/>
+        <source>The file of star colours is missing or damaged: %1</source>
+        <translation>恒星颜色文件缺失或已损坏：%1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2537"/>
+        <source>Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can&apos;t be used.</source>
+        <translation>可测量的恒星太少，无法得出正确的颜色 (%L1)。饱和、非常暗弱或靠近其他恒星的恒星无法使用。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2543"/>
+        <source>Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.
+Factors: red %L4, green %L5, blue %L6.</source>
+        <translation>使用的恒星：%L1 / %L2。与预期颜色的典型差异：%L3%。
+系数：红 %L4，绿 %L5，蓝 %L6。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2547"/>
+        <source>Use Apply to keep this.</source>
+        <translation>使用“应用”可保留此结果。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2548"/>
+        <source>This is approximate, as the image has already been stretched. Use Apply to keep it.</source>
+        <translation>由于图像已被拉伸，此结果只是近似值。使用“应用”可保留它。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2553"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its colours can&apos;t be measured correctly.</source>
+        <translation>天空非常亮。此图像是否已被其他程序拉伸？如果是，则无法正确测量其颜色。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2615"/>
+        <source>This image had already been stretched when it was loaded, so the colours of its stars can&apos;t be measured.</source>
+        <translation>此图像在加载时已被拉伸，因此无法测量其中恒星的颜色。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2617"/>
+        <source>The colours of this image have already been corrected.</source>
+        <translation>此图像的颜色已经校正过。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2620"/>
+        <source>This is only for colour images.</source>
+        <translation>此功能仅适用于彩色图像。</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2645"/>
+        <source>Photometric colour: R %L1, G %L2, B %L3</source>
+        <translation>测光颜色: R %L1, G %L2, B %L3</translation>
     </message>
 </context>
 <context>
@@ -3904,6 +4105,47 @@ Please create the directory yourself with:
         <source>You are stacking grayscale images and they may have slightly different background values</source>
         <comment>IDS_RECO_PERCHANNELCALIBRATIONGRAY_REASON</comment>
         <translation>正在堆栈灰度图像，它们可能具有稍微不同的背景值</translation>
+    </message>
+</context>
+<context>
+    <name>StarColourDownload</name>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="111"/>
+        <location filename="../StarColourDownload.cpp" line="138"/>
+        <source>The download is not the expected file.</source>
+        <translation>下载的文件不是预期的文件。</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="158"/>
+        <source>To correct the colours, DeepSkyStacker needs a file of the colours of stars from the Gaia catalogue. Do you want to download it now?
+
+Size: %1
+Location: %2
+
+Credit: ESA/Gaia/DPAC. The licence of this data (CC BY-NC 3.0 IGO) doesn&apos;t allow commercial use.</source>
+        <translation>要校正颜色，DeepSkyStacker 需要一个包含 Gaia 星表中恒星颜色的文件。是否现在下载？
+
+大小：%1
+位置：%2
+
+来源：ESA/Gaia/DPAC。此数据的许可 (CC BY-NC 3.0 IGO) 不允许商业使用。</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="166"/>
+        <source>Downloading the star colours ...</source>
+        <translation>正在下载恒星颜色 ...</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="167"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="193"/>
+        <source>The star colours couldn&apos;t be downloaded.
+%1</source>
+        <translation>无法下载恒星颜色。
+%1</translation>
     </message>
 </context>
 </TS>

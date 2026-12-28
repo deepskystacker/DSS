@@ -1608,186 +1608,262 @@ Algılanan Soğuk Pikseller: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="841"/>
+        <location filename="../ui/ProcessingControls.ui" line="1116"/>
         <source>Colour Balance</source>
         <translation>Renk Dengesi</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="542"/>
+        <location filename="../ui/ProcessingControls.ui" line="817"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH Görüntü germe</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <location filename="../ui/ProcessingControls.ui" line="320"/>
         <source>MTF Stretch</source>
         <translation>MTF Genişletme</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="146"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>RGB kanallarını birbirine bağlayın, böylece bir MTF kaydırıcısını hareket ettirdiğinizde tüm kanallar birlikte güncellenir.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="339"/>
+        <location filename="../ui/ProcessingControls.ui" line="614"/>
         <source>Shadows</source>
         <translation>Gölgeler</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="238"/>
+        <location filename="../ui/ProcessingControls.ui" line="513"/>
         <source>MTF shadow point.</source>
         <translation>MTF gölge noktası.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="421"/>
+        <location filename="../ui/ProcessingControls.ui" line="696"/>
         <source>Midtones</source>
         <translation>Orta Tonlar</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="314"/>
+        <location filename="../ui/ProcessingControls.ui" line="589"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF orta ton denge noktası.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="292"/>
+        <location filename="../ui/ProcessingControls.ui" line="567"/>
         <source>Highlights</source>
         <translation>Vurgular</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="396"/>
+        <location filename="../ui/ProcessingControls.ui" line="671"/>
         <source>MTF highlight point.</source>
         <translation>MTF vurgu noktası.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="210"/>
+        <location filename="../ui/ProcessingControls.ui" line="485"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Mevcut MTF gölge noktasının altındaki piksellerin tahmini yüzdesi.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="213"/>
+        <location filename="../ui/ProcessingControls.ui" line="488"/>
         <source>Shadow Clipping:</source>
         <translation>Gölge kırpma:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="368"/>
+        <location filename="../ui/ProcessingControls.ui" line="643"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Mevcut MTF vurgu noktasının üzerindeki piksellerin tahmini yüzdesi.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="371"/>
+        <location filename="../ui/ProcessingControls.ui" line="646"/>
         <source>Highlight Clipping:</source>
         <translation>Vurgu kırpma:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="516"/>
+        <location filename="../ui/ProcessingControls.ui" line="791"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Mevcut MTF genişletme ayarlarını görüntüye uygula.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="550"/>
+        <location filename="../ui/ProcessingControls.ui" line="825"/>
         <source>Stretch Factor</source>
         <translation>Esneme Faktörü</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="621"/>
+        <location filename="../ui/ProcessingControls.ui" line="896"/>
         <source>Black Point</source>
         <translation>Siyah Nokta</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="700"/>
+        <location filename="../ui/ProcessingControls.ui" line="975"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Sönük bölgelere daha fazla kontrast vermek için azaltın. En parlak bölgeler sıkıştırılır.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="680"/>
+        <location filename="../ui/ProcessingControls.ui" line="955"/>
         <source>White Point</source>
         <translation>Beyaz Nokta</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="440"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <source>Gradient Removal</source>
+        <translation>Gradyan Kaldırma</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="57"/>
+        <source>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</source>
+        <translation>Kutular, gökyüzü sanılmamaları için bulutsuları ve gökadaları işaretler. Kutu eklemek için görüntü üzerinde sürükleyin; değiştirmek için kenarlarını veya ortasını sürükleyin. Kaldırmak için çarpı işaretine tıklayın veya Delete tuşuna basın.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="69"/>
+        <source>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</source>
+        <translation>Bulutsuları ve gökadaları yeniden ara. Eklediğiniz veya değiştirdiğiniz kutular korunur.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="72"/>
+        <source>Detect nebulae</source>
+        <translation>Bulutsuları bul</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="79"/>
+        <source>Remove all the boxes.</source>
+        <translation>Tüm kutuları kaldır.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="82"/>
+        <source>Clear all</source>
+        <translation>Tümünü temizle</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="106"/>
+        <source>Complexity of the gradient</source>
+        <translation>Gradyanın karmaşıklığı</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="113"/>
+        <source>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</source>
+        <translation>1, görüntü boyunca düzgün bir eğim içindir. Daha yüksek değerler daha karmaşık bir gradyanı izleyebilir, ancak soluk bulutsuları da kaldırabilir.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <source>Remove the gradient and show the result. It is not kept until you use Apply.</source>
+        <translation>Gradyanı kaldır ve sonucu göster. &quot;Uygula&quot; düğmesini kullanana kadar sonuç korunmaz.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="191"/>
+        <source>Remove gradient</source>
+        <translation>Gradyanı kaldır</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="198"/>
+        <location filename="../ui/ProcessingControls.ui" line="297"/>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="221"/>
+        <source>Photometric Colour</source>
+        <translation>Fotometrik Renk</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="233"/>
+        <source>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</source>
+        <translation>Yıldızlarını bir katalogla karşılaştırarak görüntünün renklerini düzeltir. Güneş benzeri bir yıldız beyaz, gökyüzü ise nötr olur. Bunu en iyisi varsa gradyanı kaldırdıktan sonra ve genişletmeden önce yapmaktır.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="287"/>
+        <source>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</source>
+        <translation>Yıldızları ölç, renkleri düzelt ve sonucu göster. &quot;Uygula&quot; düğmesini kullanana kadar sonuç korunmaz.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="290"/>
+        <source>Calculate</source>
+        <translation>Hesapla</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="715"/>
         <source>Preserve colour</source>
         <translation>Rengi koru</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="450"/>
+        <location filename="../ui/ProcessingControls.ui" line="725"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>Genişletme, parlak renkleri soluklaştırır. Bunu önlemek için sağa kaydırın.
 %0 değerinde kırmızı, yeşil ve mavi kanallar ayrı ayrı genişletilir. Yüksek değerler renk gürültüsünü de daha görünür yapar.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="746"/>
+        <location filename="../ui/ProcessingControls.ui" line="1021"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Gökyüzü arka planının renk sapmasını giderir. Bir bulutsu tüm görüntüyü kaplıyorsa işareti kaldırın.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="749"/>
+        <location filename="../ui/ProcessingControls.ui" line="1024"/>
         <source>Neutral sky background</source>
         <translation>Nötr gökyüzü arka planı</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="1033"/>
         <source>Human-weighted luminance</source>
         <translation>İnsan ağırlıklı parlaklık</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="778"/>
+        <location filename="../ui/ProcessingControls.ui" line="1053"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Geçerli görüntüden siyah noktayı ve beta değerlerini otomatik olarak tahmin eder.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1045"/>
+        <location filename="../ui/ProcessingControls.ui" line="1320"/>
         <source>Saturation</source>
         <translation>Doygunluk</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1064"/>
+        <location filename="../ui/ProcessingControls.ui" line="1339"/>
         <source>Saturation shift</source>
         <translation>Doygunluk kayması</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1126"/>
+        <location filename="../ui/ProcessingControls.ui" line="1401"/>
         <source>Vibrance</source>
         <translation>Canlılık</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1225"/>
+        <location filename="../ui/ProcessingControls.ui" line="1500"/>
         <source>Preview</source>
         <translation>Önizleme</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="519"/>
-        <location filename="../ui/ProcessingControls.ui" line="818"/>
-        <location filename="../ui/ProcessingControls.ui" line="1022"/>
-        <location filename="../ui/ProcessingControls.ui" line="1197"/>
+        <location filename="../ui/ProcessingControls.ui" line="794"/>
+        <location filename="../ui/ProcessingControls.ui" line="1093"/>
+        <location filename="../ui/ProcessingControls.ui" line="1297"/>
+        <location filename="../ui/ProcessingControls.ui" line="1472"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Uygula</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="184"/>
+        <location filename="../ui/ProcessingControls.ui" line="459"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Mevcut görüntüden MTF gölge, orta ton ve vurgu değerlerini otomatik olarak tahmin edin.
 Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="188"/>
-        <location filename="../ui/ProcessingControls.ui" line="781"/>
+        <location filename="../ui/ProcessingControls.ui" line="463"/>
+        <location filename="../ui/ProcessingControls.ui" line="1056"/>
         <source>Autostretch</source>
         <translation>Otomatik Genişletme</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1523"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Black Levelnin altındaki pikselleri mavi, White Levelnin üstündeki pikselleri kırmızı olarak göster.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="1526"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Gölge ve Vurgu kırpmasını göster</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1325"/>
+        <location filename="../ui/ProcessingControls.ui" line="1600"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Sıfırla</translation>
@@ -1796,95 +1872,95 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1333"/>
+        <location filename="../ProcessingDlg.cpp" line="1387"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Değişiklikleri kaydetmek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="654"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF veya FITS görüntüsü (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="540"/>
+        <location filename="../ProcessingDlg.cpp" line="579"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>DeepSkyStacker&apos;la Yıldız Maskesini oluşturuyor</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="541"/>
+        <location filename="../ProcessingDlg.cpp" line="580"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Yıldız Maskesini Kaydediyor %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="619"/>
-        <location filename="../ProcessingDlg.cpp" line="727"/>
+        <location filename="../ProcessingDlg.cpp" line="659"/>
+        <location filename="../ProcessingDlg.cpp" line="768"/>
         <source>Failed to load image %1</source>
         <translation>%1 resmi yüklenemedi</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="756"/>
+        <location filename="../ProcessingDlg.cpp" line="797"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="757"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü 32 bit/ch -tamsayı (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="758"/>
+        <location filename="../ProcessingDlg.cpp" line="799"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Görüntüsü  32 bit/ch - rasyonel (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="759"/>
+        <location filename="../ProcessingDlg.cpp" line="800"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="760"/>
+        <location filename="../ProcessingDlg.cpp" line="801"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 32 bit/ch - tamsayı (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="761"/>
+        <location filename="../ProcessingDlg.cpp" line="802"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Görüntüsü 32 bit/ch -rasyonel (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="770"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>Save Image</source>
         <translation>Resmi Kaydet</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="874"/>
+        <location filename="../ProcessingDlg.cpp" line="910"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Kaydedilecek dosya yok.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="903"/>
+        <location filename="../ProcessingDlg.cpp" line="942"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Herhangi bir bilgi mevcut değil</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="926"/>
+        <location filename="../ProcessingDlg.cpp" line="965"/>
         <source>Exposure: %1 </source>
         <translation>Poz süresi: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="927"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1892,42 +1968,167 @@ Otomatik uzatma parametrelerini değiştirmek için sağ tıklayın</translation
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1563"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>MTF Genişletme: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, renk %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1519"/>
+        <location filename="../ProcessingDlg.cpp" line="1577"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH germe: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1531"/>
+        <location filename="../ProcessingDlg.cpp" line="1589"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Renk Dengesi: Kırmızı %L1, Yeşil %L2, ​​Mavi %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1542"/>
+        <location filename="../ProcessingDlg.cpp" line="1600"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Doygunluk: %L1, Canlılık: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1552"/>
-        <location filename="../ProcessingDlg.cpp" line="1580"/>
-        <location filename="../ProcessingDlg.cpp" line="1619"/>
+        <location filename="../ProcessingDlg.cpp" line="1610"/>
+        <location filename="../ProcessingDlg.cpp" line="1639"/>
+        <location filename="../ProcessingDlg.cpp" line="1662"/>
+        <location filename="../ProcessingDlg.cpp" line="2341"/>
+        <location filename="../ProcessingDlg.cpp" line="2647"/>
         <source>Undo %1</source>
         <translation>Geri Al %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1569"/>
-        <location filename="../ProcessingDlg.cpp" line="1623"/>
+        <location filename="../ProcessingDlg.cpp" line="1627"/>
+        <location filename="../ProcessingDlg.cpp" line="1666"/>
         <source>Redo %1</source>
         <translation>Yeniden Yap %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="2002"/>
+        <location filename="../ProcessingDlg.cpp" line="2015"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Otomatik uzatma parametrelerini düzenle ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Removing the gradient ...</source>
+        <translation>Gradyan kaldırılıyor ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Looking for nebulae ...</source>
+        <translation>Bulutsular aranıyor ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2182"/>
+        <location filename="../ProcessingDlg.cpp" line="2500"/>
+        <source>This failed, probably because there isn&apos;t enough memory.</source>
+        <translation>İşlem başarısız oldu; büyük olasılıkla yeterli bellek yok.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2194"/>
+        <source>There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.</source>
+        <translation>Kutuların dışında gradyanı ölçmek için çok az gökyüzü var. Bazı kutuları kaldırın veya küçültün.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2196"/>
+        <source>The gradient has been removed. Use Apply to keep this.</source>
+        <translation>Gradyan kaldırıldı. Sonucu korumak için &quot;Uygula&quot; düğmesini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2198"/>
+        <source>Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.</source>
+        <translation>Bulutsular görüntünün büyük bölümünü kaplıyor gibi görünüyor, bu nedenle yalnızca en parlak kısımlar işaretlendi. Lütfen kutuları kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2200"/>
+        <source>No nebulae were found. If there are any, please mark them yourself.</source>
+        <translation>Hiç bulutsu bulunamadı. Varsa lütfen kendiniz işaretleyin.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2202"/>
+        <source>The nebulae that were found have been marked. Please check the boxes.</source>
+        <translation>Bulunan bulutsular işaretlendi. Lütfen kutuları kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2204"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its gradient can&apos;t be removed correctly.</source>
+        <translation>Gökyüzü çok parlak. Bu görüntü başka bir programla mı genişletildi? O zaman gradyanı doğru şekilde kaldırılamaz.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2284"/>
+        <source>A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.</source>
+        <translation>Gradyan yalnızca görüntü genişletilmeden önce kaldırılabilir. Önce genişletmeyi veya doygunluk değişikliğini geri alın.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2297"/>
+        <source>Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings.</source>
+        <translation>Görüntüleneni korumak için &quot;Uygula&quot;, değiştirilen ayarlarla yeniden başlamak için &quot;Gradyanı kaldır&quot; düğmesini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2340"/>
+        <source>Gradient removal: complexity %L1</source>
+        <translation>Gradyan kaldırma: karmaşıklık %L1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2477"/>
+        <source>Measuring the colours of the stars ...</source>
+        <translation>Yıldızların renkleri ölçülüyor ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2530"/>
+        <source>The position of this image in the sky couldn&apos;t be found by plate solving, so its stars can&apos;t be identified.</source>
+        <translation>Bu görüntünün gökyüzündeki konumu plaka çözümleme ile bulunamadı, bu nedenle yıldızları tanımlanamıyor.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2533"/>
+        <source>The file of star colours is missing or damaged: %1</source>
+        <translation>Yıldız renkleri dosyası eksik veya hasarlı: %1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2537"/>
+        <source>Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can&apos;t be used.</source>
+        <translation>Doğru renkleri bulmak için çok az yıldız ölçülebildi (%L1). Doygun, çok soluk veya başka yıldızlara yakın olan yıldızlar kullanılamaz.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2543"/>
+        <source>Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.
+Factors: red %L4, green %L5, blue %L6.</source>
+        <translation>Kullanılan yıldızlar: %L1 / %L2. Beklenen renkten tipik fark: yüzde %L3.
+Çarpanlar: kırmızı %L4, yeşil %L5, mavi %L6.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2547"/>
+        <source>Use Apply to keep this.</source>
+        <translation>Sonucu korumak için &quot;Uygula&quot; düğmesini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2548"/>
+        <source>This is approximate, as the image has already been stretched. Use Apply to keep it.</source>
+        <translation>Görüntü zaten genişletilmiş olduğundan sonuç yaklaşıktır. Korumak için &quot;Uygula&quot; düğmesini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2553"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its colours can&apos;t be measured correctly.</source>
+        <translation>Gökyüzü çok parlak. Bu görüntü başka bir programla mı genişletildi? O zaman renkleri doğru şekilde ölçülemez.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2615"/>
+        <source>This image had already been stretched when it was loaded, so the colours of its stars can&apos;t be measured.</source>
+        <translation>Bu görüntü yüklendiğinde zaten genişletilmişti, bu nedenle yıldızlarının renkleri ölçülemez.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2617"/>
+        <source>The colours of this image have already been corrected.</source>
+        <translation>Bu görüntünün renkleri zaten düzeltildi.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2620"/>
+        <source>This is only for colour images.</source>
+        <translation>Bu yalnızca renkli görüntüler içindir.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2645"/>
+        <source>Photometric colour: R %L1, G %L2, B %L3</source>
+        <translation>Fotometrik renk: R %L1, G %L2, B %L3</translation>
     </message>
 </context>
 <context>
@@ -3911,6 +4112,47 @@ Lütfen klasörü şu komutla kendiniz oluşturun:
         <source>You are stacking grayscale images and they may have slightly different background values</source>
         <comment>IDS_RECO_PERCHANNELCALIBRATIONGRAY_REASON</comment>
         <translation>Siyah-beyaz görüntüleri istifliyorsunuz, bunlar biraz farklı arkaplan değerinlerine sahip olabilir</translation>
+    </message>
+</context>
+<context>
+    <name>StarColourDownload</name>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="111"/>
+        <location filename="../StarColourDownload.cpp" line="138"/>
+        <source>The download is not the expected file.</source>
+        <translation>İndirilen dosya beklenen dosya değil.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="158"/>
+        <source>To correct the colours, DeepSkyStacker needs a file of the colours of stars from the Gaia catalogue. Do you want to download it now?
+
+Size: %1
+Location: %2
+
+Credit: ESA/Gaia/DPAC. The licence of this data (CC BY-NC 3.0 IGO) doesn&apos;t allow commercial use.</source>
+        <translation>Renkleri düzeltmek için DeepSkyStacker&apos;ın Gaia kataloğundaki yıldızların renklerini içeren bir dosyaya ihtiyacı var. Şimdi indirmek istiyor musunuz?
+
+Boyut: %1
+Konum: %2
+
+Kaynak: ESA/Gaia/DPAC. Bu verilerin lisansı (CC BY-NC 3.0 IGO) ticari kullanıma izin vermez.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="166"/>
+        <source>Downloading the star colours ...</source>
+        <translation>Yıldız renkleri indiriliyor ...</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="167"/>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="193"/>
+        <source>The star colours couldn&apos;t be downloaded.
+%1</source>
+        <translation>Yıldız renkleri indirilemedi.
+%1</translation>
     </message>
 </context>
 </TS>

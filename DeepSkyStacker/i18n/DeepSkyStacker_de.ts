@@ -1610,186 +1610,262 @@ Erkannte kalte Pixel: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="841"/>
+        <location filename="../ui/ProcessingControls.ui" line="1116"/>
         <source>Colour Balance</source>
         <translation>Farbbalance</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="542"/>
+        <location filename="../ui/ProcessingControls.ui" line="817"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH Bildstreckung</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <location filename="../ui/ProcessingControls.ui" line="320"/>
         <source>MTF Stretch</source>
         <translation>MTF Stretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="146"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>RGB-Kanäle verbinden, sodass alle Kanäle gemeinsam variieren, wenn Sie einen MTF-Regler bewegen.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="339"/>
+        <location filename="../ui/ProcessingControls.ui" line="614"/>
         <source>Shadows</source>
         <translation>Shadows</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="238"/>
+        <location filename="../ui/ProcessingControls.ui" line="513"/>
         <source>MTF shadow point.</source>
         <translation>MTF Shadow Punkt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="421"/>
+        <location filename="../ui/ProcessingControls.ui" line="696"/>
         <source>Midtones</source>
         <translation>Midtones</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="314"/>
+        <location filename="../ui/ProcessingControls.ui" line="589"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF Midtones Gleichgewichtspunkt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="292"/>
+        <location filename="../ui/ProcessingControls.ui" line="567"/>
         <source>Highlights</source>
         <translation>Highlights</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="396"/>
+        <location filename="../ui/ProcessingControls.ui" line="671"/>
         <source>MTF highlight point.</source>
         <translation>MTF Highlights Punkt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="210"/>
+        <location filename="../ui/ProcessingControls.ui" line="485"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Geschätzter Anteil an Pixel unterhalb des aktuellen MTF Shadow Punkts.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="213"/>
+        <location filename="../ui/ProcessingControls.ui" line="488"/>
         <source>Shadow Clipping:</source>
         <translation>Shadow Clipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="368"/>
+        <location filename="../ui/ProcessingControls.ui" line="643"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Geschätzter Anteil an Pixel oberhalb des aktuellen MTF Highlight Punkts.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="371"/>
+        <location filename="../ui/ProcessingControls.ui" line="646"/>
         <source>Highlight Clipping:</source>
         <translation>Highlight Clipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="516"/>
+        <location filename="../ui/ProcessingControls.ui" line="791"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Anwendung der aktuellen MTF Stretch Parameter auf das Bild.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="550"/>
+        <location filename="../ui/ProcessingControls.ui" line="825"/>
         <source>Stretch Factor</source>
         <translation>Dehnungsfaktor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="621"/>
+        <location filename="../ui/ProcessingControls.ui" line="896"/>
         <source>Black Point</source>
         <translation>Schwarzer Punkt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="700"/>
+        <location filename="../ui/ProcessingControls.ui" line="975"/>
         <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
         <translation>Verringern, um den schwächeren Bereichen mehr Kontrast zu geben. Die hellsten Bereiche werden komprimiert.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="680"/>
+        <location filename="../ui/ProcessingControls.ui" line="955"/>
         <source>White Point</source>
         <translation>Weißer Punkt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="440"/>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <source>Gradient Removal</source>
+        <translation>Gradientenentfernung</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="57"/>
+        <source>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</source>
+        <translation>Rahmen markieren Nebel und Galaxien, damit sie nicht für Himmel gehalten werden. Ziehen Sie mit der Maus im Bild, um einen Rahmen hinzuzufügen, und ziehen Sie an seinen Rändern oder seiner Mitte, um ihn zu ändern. Um ihn zu entfernen, klicken Sie auf sein Kreuz oder drücken Sie Entf.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="69"/>
+        <source>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</source>
+        <translation>Erneut nach Nebeln und Galaxien suchen. Rahmen, die Sie hinzugefügt oder geändert haben, bleiben erhalten.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="72"/>
+        <source>Detect nebulae</source>
+        <translation>Nebel erkennen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="79"/>
+        <source>Remove all the boxes.</source>
+        <translation>Alle Rahmen entfernen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="82"/>
+        <source>Clear all</source>
+        <translation>Alle löschen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="106"/>
+        <source>Complexity of the gradient</source>
+        <translation>Komplexität des Gradienten</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="113"/>
+        <source>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</source>
+        <translation>1 steht für einen gleichmäßigen Verlauf über das Bild. Höhere Werte können einem komplizierteren Gradienten folgen, entfernen aber möglicherweise auch schwache Nebel.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <source>Remove the gradient and show the result. It is not kept until you use Apply.</source>
+        <translation>Den Gradienten entfernen und das Ergebnis anzeigen. Es wird erst mit „Anwenden“ übernommen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="191"/>
+        <source>Remove gradient</source>
+        <translation>Gradient entfernen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="198"/>
+        <location filename="../ui/ProcessingControls.ui" line="297"/>
+        <source>Apply</source>
+        <translation>Anwenden</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="221"/>
+        <source>Photometric Colour</source>
+        <translation>Photometrische Farbe</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="233"/>
+        <source>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</source>
+        <translation>Korrigiert die Farben des Bildes, indem seine Sterne mit einem Katalog verglichen werden. Ein sonnenähnlicher Stern wird weiß und der Himmel neutral. Am besten geschieht das nach dem Entfernen eines Gradienten und vor der Streckung.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="287"/>
+        <source>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</source>
+        <translation>Die Sterne messen, die Farben korrigieren und das Ergebnis anzeigen. Es wird erst mit „Anwenden“ übernommen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="290"/>
+        <source>Calculate</source>
+        <translation>Berechnen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="715"/>
         <source>Preserve colour</source>
         <translation>Farben erhalten</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="450"/>
+        <location filename="../ui/ProcessingControls.ui" line="725"/>
         <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
 At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
         <translation>Durch die Streckung werden helle Farben blasser. Schieben Sie den Regler nach rechts, um das zu verhindern.
 Bei 0 % werden der rote, grüne und blaue Kanal getrennt gestreckt. Höhere Werte machen auch das Farbrauschen stärker sichtbar.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="746"/>
+        <location filename="../ui/ProcessingControls.ui" line="1021"/>
         <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
         <translation>Entfernt den Farbstich des Himmelshintergrunds. Deaktivieren, wenn ein Nebel das ganze Bild ausfüllt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="749"/>
+        <location filename="../ui/ProcessingControls.ui" line="1024"/>
         <source>Neutral sky background</source>
         <translation>Neutraler Himmelshintergrund</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="758"/>
+        <location filename="../ui/ProcessingControls.ui" line="1033"/>
         <source>Human-weighted luminance</source>
         <translation>Vom Menschen gewichtete Leuchtdichte</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="778"/>
+        <location filename="../ui/ProcessingControls.ui" line="1053"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Schätzt den Schwarzpunkt und den Beta-Wert automatisch aus dem aktuellen Bild.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1045"/>
+        <location filename="../ui/ProcessingControls.ui" line="1320"/>
         <source>Saturation</source>
         <translation>Sättigung</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1064"/>
+        <location filename="../ui/ProcessingControls.ui" line="1339"/>
         <source>Saturation shift</source>
         <translation>Sättigungsverschiebung</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1126"/>
+        <location filename="../ui/ProcessingControls.ui" line="1401"/>
         <source>Vibrance</source>
         <translation>Dynamik</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1225"/>
+        <location filename="../ui/ProcessingControls.ui" line="1500"/>
         <source>Preview</source>
         <translation>Vorschau</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="519"/>
-        <location filename="../ui/ProcessingControls.ui" line="818"/>
-        <location filename="../ui/ProcessingControls.ui" line="1022"/>
-        <location filename="../ui/ProcessingControls.ui" line="1197"/>
+        <location filename="../ui/ProcessingControls.ui" line="794"/>
+        <location filename="../ui/ProcessingControls.ui" line="1093"/>
+        <location filename="../ui/ProcessingControls.ui" line="1297"/>
+        <location filename="../ui/ProcessingControls.ui" line="1472"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Anwenden</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="184"/>
+        <location filename="../ui/ProcessingControls.ui" line="459"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Automatische Schätzung von MTF Shadow-, Midtone- und Highlight-Werten mit dem aktuellen Bild.
 Rechts-Klick, um Autostretch parameter zu ändern</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="188"/>
-        <location filename="../ui/ProcessingControls.ui" line="781"/>
+        <location filename="../ui/ProcessingControls.ui" line="463"/>
+        <location filename="../ui/ProcessingControls.ui" line="1056"/>
         <source>Autostretch</source>
         <translation>Autostretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1248"/>
+        <location filename="../ui/ProcessingControls.ui" line="1523"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Zeige Pixel kleiner als der Black Level in blau und größer als der White Level in rot.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1251"/>
+        <location filename="../ui/ProcessingControls.ui" line="1526"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Schatten- und Lichterbeschneidung anzeigen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1325"/>
+        <location filename="../ui/ProcessingControls.ui" line="1600"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Zurück</translation>
@@ -1798,95 +1874,95 @@ Rechts-Klick, um Autostretch parameter zu ändern</translation>
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1333"/>
+        <location filename="../ProcessingDlg.cpp" line="1387"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="654"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF und FITS Imagen (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="540"/>
+        <location filename="../ProcessingDlg.cpp" line="579"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Sternmaske von DeepSkyStacker erstellt</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="541"/>
+        <location filename="../ProcessingDlg.cpp" line="580"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Sternmaske in %1 speichern</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="619"/>
-        <location filename="../ProcessingDlg.cpp" line="727"/>
+        <location filename="../ProcessingDlg.cpp" line="659"/>
+        <location filename="../ProcessingDlg.cpp" line="768"/>
         <source>Failed to load image %1</source>
         <translation>Bild %1 konnte nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="756"/>
+        <location filename="../ProcessingDlg.cpp" line="797"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Bild 16 bit/k (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="757"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Bild 32 bit/k - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="758"/>
+        <location filename="../ProcessingDlg.cpp" line="799"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Bild 32 bit/k - rational (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="759"/>
+        <location filename="../ProcessingDlg.cpp" line="800"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Bild 16 bit/k (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="760"/>
+        <location filename="../ProcessingDlg.cpp" line="801"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Bild 32 bit/k - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="761"/>
+        <location filename="../ProcessingDlg.cpp" line="802"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Bild 32 bit/k - rational (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="770"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>Save Image</source>
         <translation>Bild speichern</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="874"/>
+        <location filename="../ProcessingDlg.cpp" line="910"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Da ist kein Bild zum Speichern.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="903"/>
+        <location filename="../ProcessingDlg.cpp" line="942"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Keine Info verfügbar</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="926"/>
+        <location filename="../ProcessingDlg.cpp" line="965"/>
         <source>Exposure: %1 </source>
         <translation>Belichtung: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="927"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1895,42 +1971,167 @@ Rechts-Klick, um Autostretch parameter zu ändern</translation>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1505"/>
+        <location filename="../ProcessingDlg.cpp" line="1563"/>
         <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
         <translation>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, Farben %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1519"/>
+        <location filename="../ProcessingDlg.cpp" line="1577"/>
         <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
         <translation>ASinH-Stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1531"/>
+        <location filename="../ProcessingDlg.cpp" line="1589"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Farbbalance: R %L1, G %L2, B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1542"/>
+        <location filename="../ProcessingDlg.cpp" line="1600"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Sättigung: %L1, Dynamik: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1552"/>
-        <location filename="../ProcessingDlg.cpp" line="1580"/>
-        <location filename="../ProcessingDlg.cpp" line="1619"/>
+        <location filename="../ProcessingDlg.cpp" line="1610"/>
+        <location filename="../ProcessingDlg.cpp" line="1639"/>
+        <location filename="../ProcessingDlg.cpp" line="1662"/>
+        <location filename="../ProcessingDlg.cpp" line="2341"/>
+        <location filename="../ProcessingDlg.cpp" line="2647"/>
         <source>Undo %1</source>
         <translation>Rückgängig %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1569"/>
-        <location filename="../ProcessingDlg.cpp" line="1623"/>
+        <location filename="../ProcessingDlg.cpp" line="1627"/>
+        <location filename="../ProcessingDlg.cpp" line="1666"/>
         <source>Redo %1</source>
         <translation>Wiederholen %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="2002"/>
+        <location filename="../ProcessingDlg.cpp" line="2015"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Autostretch Parameter editieren ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Removing the gradient ...</source>
+        <translation>Gradient wird entfernt ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Looking for nebulae ...</source>
+        <translation>Nebel werden gesucht ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2182"/>
+        <location filename="../ProcessingDlg.cpp" line="2500"/>
+        <source>This failed, probably because there isn&apos;t enough memory.</source>
+        <translation>Das ist fehlgeschlagen, wahrscheinlich weil nicht genügend Arbeitsspeicher vorhanden ist.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2194"/>
+        <source>There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.</source>
+        <translation>Außerhalb der Rahmen ist zu wenig Himmel, um den Gradienten zu messen. Entfernen Sie einige Rahmen oder verkleinern Sie sie.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2196"/>
+        <source>The gradient has been removed. Use Apply to keep this.</source>
+        <translation>Der Gradient wurde entfernt. Mit „Anwenden“ übernehmen Sie das Ergebnis.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2198"/>
+        <source>Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.</source>
+        <translation>Nebel scheinen den größten Teil des Bildes zu bedecken, daher wurden nur die hellsten Bereiche markiert. Bitte überprüfen Sie die Rahmen.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2200"/>
+        <source>No nebulae were found. If there are any, please mark them yourself.</source>
+        <translation>Es wurden keine Nebel gefunden. Falls welche vorhanden sind, markieren Sie sie bitte selbst.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2202"/>
+        <source>The nebulae that were found have been marked. Please check the boxes.</source>
+        <translation>Die gefundenen Nebel wurden markiert. Bitte überprüfen Sie die Rahmen.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2204"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its gradient can&apos;t be removed correctly.</source>
+        <translation>Der Himmel ist sehr hell. Wurde dieses Bild mit einem anderen Programm gestreckt? Dann kann sein Gradient nicht richtig entfernt werden.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2284"/>
+        <source>A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.</source>
+        <translation>Ein Gradient kann nur vor der Streckung des Bildes entfernt werden. Machen Sie zuerst die Streckung oder die Änderung der Sättigung rückgängig.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2297"/>
+        <source>Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings.</source>
+        <translation>Mit „Anwenden“ übernehmen Sie das angezeigte Ergebnis, mit „Gradient entfernen“ beginnen Sie mit den geänderten Einstellungen von vorn.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2340"/>
+        <source>Gradient removal: complexity %L1</source>
+        <translation>Gradientenentfernung: Komplexität %L1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2477"/>
+        <source>Measuring the colours of the stars ...</source>
+        <translation>Die Farben der Sterne werden gemessen ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2530"/>
+        <source>The position of this image in the sky couldn&apos;t be found by plate solving, so its stars can&apos;t be identified.</source>
+        <translation>Die Position dieses Bildes am Himmel konnte durch Plate-Solving nicht ermittelt werden, daher können seine Sterne nicht identifiziert werden.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2533"/>
+        <source>The file of star colours is missing or damaged: %1</source>
+        <translation>Die Datei mit den Sternfarben fehlt oder ist beschädigt: %1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2537"/>
+        <source>Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can&apos;t be used.</source>
+        <translation>Es konnten zu wenige Sterne gemessen werden, um die richtigen Farben zu ermitteln (%L1). Gesättigte, sehr schwache oder dicht beieinanderstehende Sterne können nicht verwendet werden.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2543"/>
+        <source>Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.
+Factors: red %L4, green %L5, blue %L6.</source>
+        <translation>Verwendete Sterne: %L1 von %L2. Typische Abweichung von der erwarteten Farbe: %L3 %.
+Faktoren: Rot %L4, Grün %L5, Blau %L6.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2547"/>
+        <source>Use Apply to keep this.</source>
+        <translation>Mit „Anwenden“ übernehmen Sie das Ergebnis.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2548"/>
+        <source>This is approximate, as the image has already been stretched. Use Apply to keep it.</source>
+        <translation>Das Ergebnis ist nur ungefähr, da das Bild bereits gestreckt wurde. Mit „Anwenden“ übernehmen Sie es.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2553"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its colours can&apos;t be measured correctly.</source>
+        <translation>Der Himmel ist sehr hell. Wurde dieses Bild mit einem anderen Programm gestreckt? Dann können seine Farben nicht richtig gemessen werden.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2615"/>
+        <source>This image had already been stretched when it was loaded, so the colours of its stars can&apos;t be measured.</source>
+        <translation>Dieses Bild war beim Laden bereits gestreckt, daher können die Farben seiner Sterne nicht gemessen werden.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2617"/>
+        <source>The colours of this image have already been corrected.</source>
+        <translation>Die Farben dieses Bildes wurden bereits korrigiert.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2620"/>
+        <source>This is only for colour images.</source>
+        <translation>Das ist nur für Farbbilder möglich.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2645"/>
+        <source>Photometric colour: R %L1, G %L2, B %L3</source>
+        <translation>Photometrische Farbe: R %L1, G %L2, B %L3</translation>
     </message>
 </context>
 <context>
@@ -3918,6 +4119,47 @@ Bitte legen Sie das Verzeichnis selbst an mit:
         <source>You are stacking grayscale images and they may have slightly different background values</source>
         <comment>IDS_RECO_PERCHANNELCALIBRATIONGRAY_REASON</comment>
         <translation>Sie stacken Graustufenbilder mit leicht unterschiedlichen Hintergrundwerten</translation>
+    </message>
+</context>
+<context>
+    <name>StarColourDownload</name>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="111"/>
+        <location filename="../StarColourDownload.cpp" line="138"/>
+        <source>The download is not the expected file.</source>
+        <translation>Der Download ist nicht die erwartete Datei.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="158"/>
+        <source>To correct the colours, DeepSkyStacker needs a file of the colours of stars from the Gaia catalogue. Do you want to download it now?
+
+Size: %1
+Location: %2
+
+Credit: ESA/Gaia/DPAC. The licence of this data (CC BY-NC 3.0 IGO) doesn&apos;t allow commercial use.</source>
+        <translation>Um die Farben zu korrigieren, benötigt DeepSkyStacker eine Datei mit den Farben von Sternen aus dem Gaia-Katalog. Möchten Sie sie jetzt herunterladen?
+
+Größe: %1
+Speicherort: %2
+
+Quelle: ESA/Gaia/DPAC. Die Lizenz dieser Daten (CC BY-NC 3.0 IGO) erlaubt keine kommerzielle Nutzung.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="166"/>
+        <source>Downloading the star colours ...</source>
+        <translation>Die Sternfarben werden heruntergeladen ...</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="167"/>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="193"/>
+        <source>The star colours couldn&apos;t be downloaded.
+%1</source>
+        <translation>Die Sternfarben konnten nicht heruntergeladen werden.
+%1</translation>
     </message>
 </context>
 </TS>

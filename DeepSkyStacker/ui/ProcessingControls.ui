@@ -47,6 +47,12 @@
          <layout class="QVBoxLayout" name="gradientLayout">
           <item>
            <widget class="QLabel" name="gradientHelp">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="text">
              <string>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</string>
             </property>
@@ -134,6 +140,12 @@
           </item>
           <item>
            <widget class="QLabel" name="gradientNote">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="text">
              <string notr="true"/>
             </property>
@@ -211,6 +223,12 @@
          <layout class="QVBoxLayout" name="photometricLayout">
           <item>
            <widget class="QLabel" name="photometricHelp">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="text">
              <string>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</string>
             </property>
@@ -221,6 +239,12 @@
           </item>
           <item>
            <widget class="QLabel" name="photometricNote">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="text">
              <string notr="true"/>
             </property>
