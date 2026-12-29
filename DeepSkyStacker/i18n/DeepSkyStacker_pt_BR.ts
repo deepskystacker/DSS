@@ -3530,8 +3530,8 @@ Quer que guarde essas alteracoes?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>Usar dados WCS</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>Usar dados WCS dos arquivos FITS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

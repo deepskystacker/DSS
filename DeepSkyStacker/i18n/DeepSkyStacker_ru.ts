@@ -3539,8 +3539,8 @@ Do you want to save the changes?</source>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>Использовать данные WCS</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>Использовать данные WCS из файлов FITS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

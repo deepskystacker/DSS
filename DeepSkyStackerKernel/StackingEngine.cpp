@@ -744,8 +744,16 @@ namespace
 			}
 		}
 		Workspace workspace;
-		// Channel combination aligns everything on the one reference frame by WCS, always
-		bool useWCS = pStackingEngine->channelMode() || workspace.value("Stacking/UseWCS", true).toBool();
+		//
+		// Channel combination aligns everything on the one reference frame by WCS, always.
+		//
+		// If plate solving is enabled our own solutions are used, whatever "Use WCS" is set to: that setting is only
+		// for the WCS data in FITS files.  CLightFrameInfo::chooseWcs() ensures that with plate solving the frames
+		// never have the WCS data of the file, so if one wasn't solved haveWCS is false, and the stars are matched.
+		//
+		const bool useWCS = pStackingEngine->channelMode() ||
+			workspace.value("Register/PlateSolve", false).toBool() ||
+			workspace.value("Stacking/UseWCS", false).toBool();
 
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
 		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.

@@ -276,13 +276,14 @@ Met "Selecteer boven een drempel..." kunt u alle afbeeldingen aanvinken waarvan
       verwijdering van slechte kolommen</A> voor de dark platen.</font></p>
     <p class="Standard"><FONT size=2 face=Arial>  Als al uw light platen FITS-bestanden zijn met geldige gegevens van het World
       Coordinate System (WCS) in de FITS-headers, bepaalt het selectievakje
-      "Gebruik WCS-gegevens" of die gegevens worden gebruikt om de verschuiving
+      "Gebruik WCS-gegevens uit FITS-bestanden" of die gegevens worden gebruikt om de verschuiving
       en rotatie van de afbeeldingen ten opzichte van de referentieplaat te
       bepalen.</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>Met dit selectievakje worden ook de WCS-gegevens gebruikt die de ingebouwde
-      plate solver (skyshot-solver) voor alle afbeeldingen maakt, als deze is
-      ingeschakeld in het venster Registratie Instellingen (waardoor ook deze
-      optie wordt ingeschakeld). In dat geval worden de WCS-gegevens (indien
+    <p class="Standard"><FONT size=2 face=Arial>Dit selectievakje heeft geen effect, en is grijs, als de ingebouwde plate
+      solver (skyshot-solver) is ingeschakeld in het venster Registratie
+      Instellingen. DeepSkyStacker gebruikt dan altijd zijn eigen oplossingen, of
+      vergelijkt de sterren als een van de afbeeldingen niet kon worden opgelost.
+      Bij plate solving worden de WCS-gegevens (indien
       aanwezig) en andere gegevens uit de FITS-headers als "hint" aan de plate
       solver doorgegeven, om de toch al zeer snelle plate solver (meestal
       enkele milliseconden per afbeelding) nog sneller te maken. Meer

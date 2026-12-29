@@ -261,10 +261,10 @@ impediria a integração das fotografias é exibido em vermelho.</font></p>
       artefatos </A>para os Dark Frames.</font></p>
       <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Se todos os seus quadros de luz forem ficheiros FITS 
       e tiverem dados válidos do Sistema de Coordenadas Mundiais (WCS) nos 
-      cabeçalhos dos ficheiros FITS, a caixa de seleção «Usar dados WCS» 
+      cabeçalhos dos ficheiros FITS, a caixa de seleção «Usar dados WCS dos arquivos FITS» 
       determina se esses dados serão utilizados para calcular os deslocamentos e 
       a rotação da imagem em relação ao quadro de referência.</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>Esta caixa de seleção também ativa o uso dos dados WCS criados para todas as imagens pelo resolvedor incorporado (skyshot-solver), se ele estiver ativado na caixa de diálogo Configurações de registro (marcá-lo ativa esta opção).&nbsp;&nbsp; Nesse caso, as informações WCS (se existirem) e outras informações dos cabeçalhos FITS são fornecidas ao resolvedor como «dica» para acelerar ainda mais esse resolvedor já muito rápido (normalmente milissegundos por imagem).&nbsp;&nbsp; Para mais informações, consulte <A href="technical.htm#Registering">aqui</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Esta caixa de seleção fica desativada e não tem efeito se o resolvedor incorporado (skyshot-solver) estiver ativado na caixa de diálogo Configurações de registro.&nbsp;&nbsp; O DeepSkyStacker usa então sempre as suas próprias soluções, ou compara as estrelas se alguma das imagens não puder ser resolvida.&nbsp;&nbsp; Durante a resolução, as informações WCS (se existirem) e outras informações dos cabeçalhos FITS são fornecidas ao resolvedor como «dica» para acelerar ainda mais esse resolvedor já muito rápido (normalmente milissegundos por imagem).&nbsp;&nbsp; Para mais informações, consulte <A href="technical.htm#Registering">aqui</A>.</FONT></p>
 
       <p class=Standard><FONT size=2 face=Arial       >Se estiver marcada, os deslocamentos e a rotação da 
       imagem em relação ao quadro de referência serão derivados dos dados WCS, o 

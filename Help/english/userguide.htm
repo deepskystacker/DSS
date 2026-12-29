@@ -284,13 +284,13 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="93%" border=0>
       columns detection and removal</A> for the dark frames.</FONT></P>
       <p class=Standard><FONT size=2 face=Arial >If all your light frames are FITS files, and they have 
       valid World Coordinate System (WCS) data in the&nbsp;FITS file headers, 
-      then the checkbox "Use&nbsp;WCS Data" controls whether to use that data 
+      then the checkbox "Use WCS data from FITS files" controls whether to use that data 
       to&nbsp;determine the image offsets and rotation with respect to the 
       reference frame.</FONT></P>
-      <p class=Standard><FONT size=2 face=Arial >This checkbox also enables the use of WCS data created 
-      for all images by the embedded plate-solver (skyshot-solver) if it is 
-      enabled in the Register settings dialogue (which if selected enables this 
-      option).&nbsp;&nbsp; In that case, the WCS information&nbsp;(if 
+      <p class=Standard><FONT size=2 face=Arial >This checkbox has no effect, and is greyed out, if the 
+      embedded plate-solver (skyshot-solver) is enabled in the Register settings 
+      dialogue.&nbsp;&nbsp; DeepSkyStacker then always uses its own plate solutions, or 
+      compares the stars if any of the images could not be solved.&nbsp;&nbsp; When plate-solving, the WCS information&nbsp;(if 
       present)&nbsp;and other information in the&nbsp;FITS headers is supplied 
       to the plate-solver as a "hint" to speed up the already very fast 
       plate-solver (typically milliseconds per image).&nbsp;&nbsp; For more 

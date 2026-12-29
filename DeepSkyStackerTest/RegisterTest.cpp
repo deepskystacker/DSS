@@ -5,6 +5,8 @@
 #include "RegisterEngine.h"
 #include "FrameList.h"
 #include "GrayBitmap.h"
+#include "StackingEngine.h"
+#include "StackingTasks.h"
 #include "TIFFUtil.h"
 #include "Workspace.h"
 #include <QFile>
@@ -556,6 +558,18 @@ TEST_CASE("Frames registered without plate solving are registered again with it"
 		registered.plateSolveTried = true;
 		save();
 		check(false, false);
+
+		// Test versions of 6.3.2 used another name, and saved no stars
+		QFile file{ folder / "frame.info.txt" };
+		REQUIRE(file.open(QIODevice::ReadOnly));
+		QByteArray text = file.readAll();
+		file.close();
+		REQUIRE(text.contains("PlateSolveAttempted"));
+		text.replace("PlateSolveAttempted", "PlateSolveTried");
+		REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+		file.write(text);
+		file.close();
+		check(false, true);
 	}
 	SECTION("Plate solved, by a version that didn't save plateSolveTried")
 	{
@@ -563,6 +577,150 @@ TEST_CASE("Frames registered without plate solving are registered again with it"
 		registered.solvedWcs_.ok = true;
 		save();
 		check(false, false);
+	}
+}
+
+// Such a frame used to have no stars, so it couldn't be aligned by star matching either
+TEST_CASE("The stars are detected if plate solving fails", "[Register][WCS]")
+{
+	constexpr int W = 400;
+	constexpr int H = 300;
+	C16BitGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(W, H));
+	std::ranges::fill(bitmap.m_vPixels, static_cast<std::uint16_t>(10 * 256));
+	// Three stars are too few to solve
+	for (const auto& [starX, starY] : { std::pair{ 120, 100 }, std::pair{ 200, 180 }, std::pair{ 290, 130 } })
+	{
+		for (int y = starY - 12; y <= starY + 12; ++y)
+		{
+			for (int x = starX - 12; x <= starX + 12; ++x)
+			{
+				const double r2 = (x - starX) * (x - starX) + (y - starY) * (y - starY);
+				bitmap.m_vPixels[static_cast<size_t>(y) * W + x] += static_cast<std::uint16_t>(150.0 * 256.0 * std::exp(-r2 / 8.0));
+			}
+		}
+	}
+
+	Workspace workspace;
+	workspace.Push();
+	const auto restore = qScopeGuard([&workspace] { workspace.Pop(); });
+	workspace.setValue("Register/DetectHotPixels", false);
+	const bool medianFilter = GENERATE(false, true);
+	workspace.setValue("Register/ApplyMedianFilter", medianFilter);
+	const double threshold = GENERATE(0.1, 0.0);	// 0 means automatic
+	CAPTURE(medianFilter, threshold);
+
+	const auto registerBitmap = [&](const bool plateSolve)
+	{
+		workspace.setValue("Register/PlateSolve", plateSolve);
+		CLightFrameInfo frame;
+		frame.SetDetectionThreshold(threshold);
+		frame.RegisterPicture(&bitmap, -1);
+		return frame;
+	};
+
+	const auto detected = registerBitmap(false);
+	const auto unsolved = registerBitmap(true);
+	CHECK_FALSE(unsolved.solvedWcs_.ok);
+	REQUIRE(detected.m_vStars.size() == 3);
+	CHECK(unsolved.m_vStars == detected.m_vStars);
+	CHECK(unsolved.quality == detected.quality);
+}
+
+// The three ways to align give different offsets here, which shows which one was used
+TEST_CASE("Which information is used to align the frames", "[Register][WCS]")
+{
+	constexpr double StarOffset = 10.0;
+	constexpr double SolvedOffset = 20.0;
+	constexpr double FileOffset = 40.0;
+
+	Workspace workspace;
+	workspace.Push();
+	const auto restore = qScopeGuard([&workspace] { workspace.Pop(); });
+
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+
+	const auto makeWcs = [](const double offset)
+	{
+		DSS::WCSInfo wcs;
+		wcs.crval1 = 50.0;
+		wcs.crval2 = 20.0;
+		wcs.crpix1 = 500.0 - offset;
+		wcs.crpix2 = 400.0;
+		wcs.cd11 = wcs.cd22 = 0.0003;
+		wcs.ok = true;
+		return wcs;
+	};
+
+	// Returns the offset of the last of three frames, of which the first is the reference
+	const auto align = [&](const int unsolvedFrame)
+	{
+		CAllStackingTasks tasks;
+		for (int i = 0; i < 3; ++i)
+		{
+			const double shift = i == 2 ? 1.0 : 0.0;
+			const std::string name = "frame" + std::to_string(i);
+
+			CRegisteredFrame registered;
+			registered.plateSolveTried = true;
+			if (i != unsolvedFrame)
+				registered.solvedWcs_ = makeWcs(shift * SolvedOffset);
+			// Scattered, but the same every time
+			for (int s = 0; s < 40; ++s)
+			{
+				CStar star{ 100.0 + (s * 379) % 797 - shift * StarOffset, 100.0 + (s * s * 53 + s * 211) % 601 };
+				star.m_fIntensity = 0.9 - 0.01 * s;
+				star.m_fMeanRadius = 2.0;
+				star.m_fCircularity = 100.0;
+				registered.m_vStars.push_back(star);
+			}
+			std::ranges::sort(registered.m_vStars);
+			registered.quality = 100.0 - i;		// The best is the reference frame
+			REQUIRE(registered.SaveRegisteringInfo(folder / (name + ".info.txt")));
+
+			CFrameInfo frame;
+			frame.filePath = folder / (name + ".fits");
+			frame.m_PictureType = PICTURETYPE_LIGHTFRAME;
+			frame.m_lWidth = 1000;
+			frame.m_lHeight = 800;
+			frame.m_lNrChannels = 1;
+			frame.wcsInfo = makeWcs(shift * FileOffset);
+			tasks.AddFileToTask(frame, 0);
+		}
+		tasks.ResolveTasks();
+
+		CStackingEngine engine;
+		engine.ComputeOffsets(tasks, nullptr);
+		REQUIRE(engine.LightFrames().size() == 3);
+		const CLightFrameInfo& last = engine.LightFrames()[2];
+		REQUIRE(last.filePath == folder / "frame2.fits");
+		CHECK_FALSE(last.m_bDisabled);
+		return last.m_fXOffset;
+	};
+
+	const bool useWcs = GENERATE(false, true);
+	workspace.setValue("Stacking/UseWCS", useWcs);
+	CAPTURE(useWcs);
+
+	SECTION("Plate solving: its solutions, whatever the setting for WCS data")
+	{
+		workspace.setValue("Register/PlateSolve", true);
+		CHECK(align(-1) == Catch::Approx(SolvedOffset).margin(0.1));
+	}
+	SECTION("Plate solving, but one frame wasn't solved: all by star matching")
+	{
+		workspace.setValue("Register/PlateSolve", true);
+		const int unsolvedFrame = GENERATE(0, 1, 2);
+		CAPTURE(unsolvedFrame);
+		CHECK(align(unsolvedFrame) == Catch::Approx(StarOffset).margin(0.1));
+	}
+	SECTION("No plate solving: the WCS data of the file only if selected")
+	{
+		workspace.setValue("Register/PlateSolve", false);
+		// The last frame has no solution of its own, so it has the WCS of the file
+		CHECK(align(2) == Catch::Approx(useWcs ? FileOffset : StarOffset).margin(0.1));
 	}
 }
 

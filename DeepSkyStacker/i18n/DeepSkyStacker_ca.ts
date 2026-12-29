@@ -3533,8 +3533,8 @@ Vol desar els canvis?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>Utilitza les dades WCS</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>Utilitza les dades WCS dels fitxers FITS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

@@ -201,7 +201,9 @@ namespace {
 	}
 
 	constexpr char ThresholdParam[] = "ThresholdPercent";
-	constexpr char PlateSolveTriedParam[] = "PlateSolveTried";
+	// Not "PlateSolveTried", which test versions of 6.3.2 wrote: they saved no
+	// stars for a frame that couldn't be solved, so it must be registered again.
+	constexpr char PlateSolveTriedParam[] = "PlateSolveAttempted";
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
 	constexpr char WhiteBalanceParam[] = "WhiteBalance";
@@ -1430,17 +1432,19 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 
 	CComputeLuminanceTask{ pBitmap, pGrayBitmap.get(), m_pProgress }.process();
 
+	return pGrayBitmap;
+}
 
-	if (m_bApplyMedianFilter)
-	{
-		std::shared_ptr<const CGrayBitmap> pFiltered = std::dynamic_pointer_cast<const CGrayBitmap>(CMedianImageFilter{}.ApplyFilter(pGrayBitmap.get(), m_pProgress));
-		if (static_cast<bool>(pFiltered))
-			return pFiltered;
-		else
-			throw std::runtime_error("ComputeLuminanceBitmap: Median Image Filter did not return a GrayBitmap.");
-	}
-	else
-		return pGrayBitmap;
+// Returns the bitmap unchanged if the median filter isn't selected
+std::shared_ptr<const CGrayBitmap> CLightFrameInfo::applyMedianFilter(std::shared_ptr<const CGrayBitmap> bitmap) const
+{
+	if (!m_bApplyMedianFilter || !static_cast<bool>(bitmap))
+		return bitmap;
+
+	std::shared_ptr<const CGrayBitmap> filtered = std::dynamic_pointer_cast<const CGrayBitmap>(CMedianImageFilter{}.ApplyFilter(bitmap.get(), m_pProgress));
+	if (!static_cast<bool>(filtered))
+		throw std::runtime_error("applyMedianFilter: Median Image Filter did not return a GrayBitmap.");
+	return filtered;
 }
 
 //
@@ -1476,6 +1480,7 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 // Add a new setting to the GUI that requests that the image be plate-solved to extract the star positions and magnitudes.
 // 
 // This will be used instead of the original star detection code in RegisterPicture, and will be used to register the image.
+// If the image can't be solved, its stars are found by the original star detection code after all.
 // 
 void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex)
 {
@@ -1493,10 +1498,6 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 
 	const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
 
-	// The median filter is for star detection, so isn't used when plate solving
-	if (plateSolve)
-		m_bApplyMedianFilter = false;
-
 	solvedWcs_ = {};
 	plateSolveTried = false;
 
@@ -1504,7 +1505,10 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 	const bool isRaw = GetPictureInfo(filePath, pictureInfo) && pictureInfo.m_strFileType == "RAW";
 	whiteBalance = isRaw ? rawWhiteBalanceSetting() : QString{};
 
-	const std::shared_ptr<const CGrayBitmap> pGrayBitmap = ComputeLuminanceBitmap(pBitmap);
+	// The median filter is for star detection, so isn't used when plate solving
+	std::shared_ptr<const CGrayBitmap> pGrayBitmap = ComputeLuminanceBitmap(pBitmap);
+	if (!plateSolve)
+		pGrayBitmap = applyMedianFilter(std::move(pGrayBitmap));
 
 	if (static_cast<bool>(pGrayBitmap))
 	{
@@ -1531,6 +1535,22 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 
 			PlateSolvePicture(grayImage, sourceInfo);
 			chooseWcs();	// Whether or not it was solved
+
+			//
+			// If it wasn't solved there are no stars, so detect them as if plate
+			// solving was turned off.  Then the frames can be aligned by matching
+			// their stars instead.
+			//
+			// previousThreshold is neither used nor changed: the frames before this
+			// one were probably solved, so it may be from an unrelated image.
+			//
+			if (m_vStars.empty())
+			{
+				ZTRACE_RUNTIME("File # %d wasn't plate solved, so detecting its stars instead", bitmapIndex);
+				pGrayBitmap = applyMedianFilter(std::move(pGrayBitmap));
+				this->usedDetectionThreshold = RegisterPicture(*pGrayBitmap,
+					thresholdOptimization ? ThresholdStartingValue : threshold, numberWantedStars, thresholdOptimization);
+			}
 
 			//
 			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value

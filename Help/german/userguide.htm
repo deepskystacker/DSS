@@ -237,10 +237,10 @@ Alles, was das Stacken der Bilder verhindern würde, wird rot angezeigt.</font><
       fehlerhafter Zeilen</A> für die Darkframes aktivieren.</font></p><FONT                                   size=2 face=Arial>
       <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Wenn alle Ihre Einzelbilder FITS-Dateien sind und 
       gültige WCS-Daten (World Coordinate System) in den FITS-Dateiköpfen 
-      enthalten, bestimmt das Kontrollkästchen „WCS-Daten verwenden“, ob 
+      enthalten, bestimmt das Kontrollkästchen „WCS-Daten aus FITS-Dateien verwenden“, ob 
       diese Daten zur Bestimmung der Bildverschiebungen und der Drehung in Bezug 
       auf den Referenzrahmen verwendet werden sollen.</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>Dieses Kontrollkästchen aktiviert außerdem die Verwendung von WCS-Daten, die der integrierte Plate-Solver (skyshot-solver) für alle Bilder erzeugt hat, sofern er im Dialog „Registrierungs-Einstellungen“ aktiviert ist (dessen Auswahl aktiviert diese Option).&nbsp;&nbsp; In diesem Fall werden die (vorhandenen) WCS-Informationen und weitere Informationen aus den FITS-Dateiköpfen dem Plate-Solver als „Hinweis“ übergeben, um den ohnehin sehr schnellen Plate-Solver (typischerweise Millisekunden pro Bild) weiter zu beschleunigen.&nbsp;&nbsp; Weitere Informationen finden Sie <A href="technical.htm#Registering">hier</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Dieses Kontrollkästchen ist ausgegraut und hat keine Wirkung, wenn der integrierte Plate-Solver (skyshot-solver) im Dialog „Registrierungs-Einstellungen“ aktiviert ist.&nbsp;&nbsp; DeepSkyStacker verwendet dann immer seine eigenen Lösungen oder vergleicht die Sterne, wenn eines der Bilder nicht gelöst werden konnte.&nbsp;&nbsp; Beim Plate-Solving werden die (vorhandenen) WCS-Informationen und weitere Informationen aus den FITS-Dateiköpfen dem Plate-Solver als „Hinweis“ übergeben, um den ohnehin sehr schnellen Plate-Solver (typischerweise Millisekunden pro Bild) weiter zu beschleunigen.&nbsp;&nbsp; Weitere Informationen finden Sie <A href="technical.htm#Registering">hier</A>.</FONT></p>
 
       <p class=Standard><FONT size=2 face=Arial       >Ist das Kontrollkästchen aktiviert, werden die 
       Bildversätze und die Drehung in Bezug auf den Referenzrahmen aus den 

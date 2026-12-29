@@ -78,8 +78,15 @@ cellPadding=5 width="100%" border=1>
       benodigde indexbestanden gedownload en geïnstalleerd. Als het downloaden
       en installeren halverwege mislukt, gaat het verder als u de volgende keer
       plate solving wilt gebruiken.</FONT></P>
-      <P><FONT size=2>Als u plate solving inschakelt, wordt ook de optie "Gebruik WCS-gegevens"
-      ingeschakeld. Plate solving werkt met elk type afbeelding dat
+      <P><FONT size=2>Als plate solving is ingeschakeld, worden de afbeeldingen uitgelijnd met de
+      oplossingen die DeepSkyStacker zelf heeft gevonden, en heeft de optie "Gebruik
+      WCS-gegevens uit FITS-bestanden" geen effect. Als plate solving voor een
+      afbeelding niet lukt, worden de sterren op de oorspronkelijke manier
+      gedetecteerd, met de instellingen voor sterdetectie. Alle afbeeldingen worden
+      dan uitgelijnd door hun sterren te vergelijken, behalve bij een mozaïek, waar dat
+      alleen gebeurt met de afbeeldingen die niet zijn opgelost. Voor
+      kanaalcombinatie moet plate solving voor elke afbeelding lukken.</FONT></P>
+      <P><FONT size=2> Plate solving werkt met elk type afbeelding dat
       DeepSkyStacker ondersteunt. De WCS-gegevens van de light platen worden in
       deze vorm in de bestanden "info.txt" geschreven:</FONT></P>
       <P><FONT size=2 face=Courier>CRVAL1 = 19.9155835813<BR>CRVAL2 = 58.2825984251<BR>CRPIX1 = 2600.5<BR>CRPIX2 = 1731.5<BR>CD1_1 = -0.000160386233698<BR>CD1_2 = -0.000187408745275<BR>CD2_1 = 0.000187399187971<BR>CD2_2 = -0.000160388056315</FONT></P>

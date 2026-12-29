@@ -285,15 +285,6 @@ namespace DSS
 
 		workspace->setValue("Register/PlateSolve", plateSolve);
 
-		//
-		// Plate solving records where each frame is on the sky, so have stacking
-		// use that to align them.  The user can still turn it off again in the
-		// stacking settings, and turning plate solving off leaves it alone
-		// because it also applies to files that already contain WCS data.
-		//
-		if (plateSolve)
-			workspace->setValue("Stacking/UseWCS", true);
-
 		updatePlateSolve();
 		updateDetectionControls();
 	}
@@ -333,19 +324,18 @@ namespace DSS
 	}
 
 	//
-	// The star detection controls don't apply when plate solving
+	// The star detection settings also apply when plate solving, as they are used
+	// for the frames that can't be solved.  But the number of stars can't be
+	// computed then, as that would plate solve the frame.
 	//
 	void RegisterSettings::updateDetectionControls()
 	{
-		const bool detect = !ui->plateSolve->isChecked();
-		const bool manualThreshold = detect && !ui->checkBox_autoThreshold->isChecked();
+		const bool manualThreshold = !ui->checkBox_autoThreshold->isChecked();
 
 		ui->luminanceThreshold->setEnabled(manualThreshold);
 		ui->label_4->setEnabled(manualThreshold);
-		ui->checkBox_autoThreshold->setEnabled(detect);
 		// Computing the number of stars needs a light frame to work on
-		ui->computeDetectedStars->setEnabled(detect && !firstLightFrame.empty());
-		ui->medianFilter->setEnabled(detect);
+		ui->computeDetectedStars->setEnabled(!ui->plateSolve->isChecked() && !firstLightFrame.empty());
 	}
 
 	void RegisterSettings::hotPixels_stateChanged(const int state)
@@ -455,8 +445,7 @@ namespace DSS
 		//
 		// Enabling channel combination in that dialog turns on plate solving, and
 		// disabling it allows plate solving to be turned off, so show it here.  The
-		// signal is blocked as nothing is to be changed: the slot would turn "use
-		// WCS" back on if the user has just turned it off.
+		// signal is blocked as the setting has already been changed.
 		//
 		{
 			const QSignalBlocker blocker{ ui->plateSolve };

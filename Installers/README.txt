@@ -219,6 +219,17 @@ Changes for DeepSkyStacker 6.3.2
     - Frames that could not be solved are not tried again each time, unless "Register already registered pictures" is
       checked.
 
+30. Plate-solving and the use of WCS data from FITS files are now separate settings:
+    - When plate-solving is enabled, the light frames are always aligned using the solutions found by DeepSkyStacker.
+      Previously that also needed "Use WCS Data" to be checked in the stacking settings.
+    - That setting is now called "Use WCS data from FITS files", and only applies when plate-solving is turned off.
+      Enabling plate-solving or channel combination no longer turns it on.   It may still be on because an earlier
+      version did that, so uncheck it if the WCS data in your files isn't reliable.
+    - If a light frame can't be plate-solved, its stars are now found by star detection, using the detection threshold
+      and median filter settings.   Previously it had no stars, so it was never stacked.   If any light frame isn't
+      solved, all of them are aligned by matching their stars, except in a mosaic (see item 14).   Channel combination
+      still needs all the frames to be solved.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 

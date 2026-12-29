@@ -270,9 +270,6 @@ namespace DSS
 			if (!workspace.value("Register/PlateSolve", false).toBool())
 			{
 				workspace.setValue("Register/PlateSolve", true);
-				// As the Register settings do, align the frames using the solution.  This is for
-				// stacking without channel combination later, as that always uses it.
-				workspace.setValue("Stacking/UseWCS", true);
 				plateSolveNote->setText(tr("Plate solving has been turned on, as channel combination needs it.  "
 					"Light frames that were registered without it must be registered again."));
 			}

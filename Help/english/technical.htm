@@ -86,8 +86,14 @@ cellPadding=5 width="100%" border=1>
       downloaded and installed.&nbsp;&nbsp; If the download and install fails 
       part way through, it will resume&nbsp;the next time that you attempt to 
       use plate-solving.</FONT></P>
-      <P><FONT size=2>When you enable plate-solving, the "Use WCS data" option 
-      is also enabled.&nbsp;&nbsp; Any image type that DeepSkyStacker supports 
+      <P><FONT size=2>While plate-solving is enabled, the images are aligned 
+      using the plate solutions that DeepSkyStacker found itself, and the "Use WCS data from FITS 
+      files" option has no effect.&nbsp; If an image can't be plate-solved, its stars are 
+      detected in the original way instead, using the star detection settings.&nbsp; All 
+      the images are then aligned by matching their stars, except in a mosaic, where 
+      this is only done for the images that weren't solved.&nbsp; Channel combination needs 
+      every image to be plate-solved.</FONT></P>
+      <P><FONT size=2> Any image type that DeepSkyStacker supports 
       can be plate-solved.&nbsp;&nbsp; The plate-solving code writes the WCS 
       information&nbsp;&nbsp;for light frames into&nbsp;the "info.txt" files in 
       this format:</FONT></P>

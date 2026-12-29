@@ -247,6 +247,7 @@ private:
 	double ComputeMedianValue(const CGrayBitmap& Bitmap) const;
 	bool ComputeStarShifts(CMemoryBitmap * pBitmap, CStar & star, double & fRedXShift, double & fRedYShift, double & fBlueXShift, double & fBlueYShift);
 	std::shared_ptr<const CGrayBitmap> ComputeLuminanceBitmap(CMemoryBitmap* pBitmap);
+	std::shared_ptr<const CGrayBitmap> applyMedianFilter(std::shared_ptr<const CGrayBitmap> bitmap) const;
 };
 
 
