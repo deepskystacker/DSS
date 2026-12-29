@@ -314,19 +314,11 @@ Die C++-Portierung wurde von Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp
       <location filename="../AlignmentParameters.cpp" line="43"/>
       <source>
         Bisquared Alignment
-
-<<<<<<< HEAD
         The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.
       </source>
       <comment>IDS_ALIGNMENT_BISQUARED</comment>
       <translation>
         Bisquared Ausrichtung
-=======
-The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
-        <comment>IDS_ALIGNMENT_BISQUARED</comment>
-        <translation>Bisquared Ausrichtung
->>>>>>> master
-
         Für die bisquared Ausrichtungmethode müssen mindestens 25 Sterne zur Verfügung stehen, sonst wird die bilineare Ausrichtung verwendet.
       </translation>
     </message>
@@ -334,19 +326,12 @@ The Bisquared Alignment is used when at least 25 stars are available, else the B
       <location filename="../AlignmentParameters.cpp" line="49"/>
       <source>
         Bicubic Alignment
-
-<<<<<<< HEAD
         The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.
       </source>
       <comment>IDS_ALIGNMENT_BICUBIC</comment>
-      <translation>
-        Bikubische Ausrichtung
-=======
-The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
-        <translation>Bikubische Ausrichtung
->>>>>>> master
-
+        <translation>
+        Bikubische Ausrichtung
         Für die bikubische Ausrichtungsmethode müssen mindestens 40 Sterne zur Verfügung stehen. Bei 25 bis 39 Sternen wird bisquared gewählt, bei noch weniger Sternen ist nur die bilineare Methode möglich.
       </translation>
     </message>
@@ -474,10 +459,8 @@ The Bicubic method is used when at least 40 stars are available, then the Bisqua
       <comment>IDC_CLEARLIST</comment>
       <translation></translation>
     </message>
-<<<<<<< HEAD
   </context>
   <context>
-=======
     <message>
         <location filename="../BatchStacking.cpp" line="170"/>
         <source>The file list could not be found.</source>
