@@ -638,7 +638,7 @@ Supprimez-le du tableau des canaux de sortie ou mettez toutes ses valeurs de sor
         <location filename="../ui/CheckAbove.ui" line="20"/>
         <source>Minimum quality:</source>
         <comment>IDD_CHECKABOVE</comment>
-        <translation>Score minimum :</translation>
+        <translation>Qualité minimale :</translation>
     </message>
 </context>
 <context>

@@ -4,17 +4,6 @@
 <context>
     <name>DSS::FileRegistrar</name>
     <message numerus="yes">
-        <source>Image %1 registered: %n star(s) detected - FWHM = %L2 - Score = %L3
-</source>
-        <comment>IDS_LOG_REGISTERRESULTS</comment>
-        <translation type="vanished">
-            <numerusform>Image %1 registered: %n star detected - FWHM = %L2 - Score = %L3
-</numerusform>
-            <numerusform>Image %1 registered: %n stars detected - FWHM = %L2 - Score = %L3
-</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <location filename="../fileregistrar.cpp" line="183"/>
         <source>Image %1 registered: %n star(s) detected - FWHM = %L2 - Quality = %L3
 </source>
@@ -49,41 +38,6 @@ Do you want to process them?</numerusform>
 </numerusform>
             <numerusform>%n new files found
 </numerusform>
-        </translation>
-    </message>
-</context>
-<context>
-    <name>StackingTasks</name>
-    <message numerus="yes">
-        <source>Master Offset created from %n picture(s) (%1)</source>
-        <comment>IDS_MEDIANOFFSETINFO</comment>
-        <translation type="vanished">
-            <numerusform>Master Offset created from %n picture (%1)</numerusform>
-            <numerusform>Master Offset created from %n pictures (%1)</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Master Dark created from %n picture(s) (%1)</source>
-        <comment>IDS_MEDIANDARKINFO</comment>
-        <translation type="vanished">
-            <numerusform>Master Dark created from %n picture (%1)</numerusform>
-            <numerusform>Master Dark created from %n pictures (%1)</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Master Dark Flat created from %n picture(s) (%1)</source>
-        <comment>IDS_MEDIANDARKFLATINFO</comment>
-        <translation type="vanished">
-            <numerusform>Master Dark Flat created from %n picture (%1)</numerusform>
-            <numerusform>Master Dark Flat created from %n pictures (%1)</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Master Flat created from %n picture(s) (%1)</source>
-        <comment>IDS_MEDIANFLATINFO</comment>
-        <translation type="vanished">
-            <numerusform>Master Flat created from %n picture (%1)</numerusform>
-            <numerusform>Master Flat created from %n pictures (%1)</numerusform>
         </translation>
     </message>
 </context>
