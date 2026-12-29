@@ -4,7 +4,7 @@
 <context>
     <name>StackingTasks</name>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="357"/>
+        <location filename="../StackingTasks.cpp" line="365"/>
         <source>Master Offset created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANOFFSETINFO</comment>
         <translation>
@@ -13,7 +13,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="545"/>
+        <location filename="../StackingTasks.cpp" line="553"/>
         <source>Master Dark created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKINFO</comment>
         <translation>
@@ -22,7 +22,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="726"/>
+        <location filename="../StackingTasks.cpp" line="734"/>
         <source>Master Dark Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANDARKFLATINFO</comment>
         <translation>
@@ -31,7 +31,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingTasks.cpp" line="1190"/>
+        <location filename="../StackingTasks.cpp" line="1198"/>
         <source>Master Flat created from %n picture(s) (%1)</source>
         <comment>IDS_MEDIANFLATINFO</comment>
         <translation>

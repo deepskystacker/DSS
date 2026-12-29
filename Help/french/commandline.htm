@@ -38,7 +38,7 @@ utilisant DeepSkyStackerCL.exe situé dans le répertoire DeepSkyStacker défini
 moment de l'installation.</font></font></p>
 <p><font face="Arial" size="2">Une ligne de commande doit ressembler à :</font></p>
 <p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] &lt;ListFileName&gt;</font></b></p>
+[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] [/FITS] &lt;ListFileName&gt;</font></b></p>
 <p><font face="Arial" size="2">Où les paramètres sont :</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
@@ -59,7 +59,7 @@ moment de l'installation.</font></font></p>
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">Empile les images<br>
+    <td width="73%"><font face="Arial" size="2">Empile les images. Celles qui ne sont pas encore enregistrées le sont d'abord.<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -85,7 +85,10 @@ moment de l'installation.</font></font></p>
     Par défaut le nom du fichier de sortie est Autosave.tif et il est situé dans 
     le même répertoire que la première image.<br>
     Il faut noter que le fichier sera toujours un fichier TIFF même si 
-    l'extension est différente.<br>
+    l'extension est différente, sauf si /FITS est utilisé.<br>
+Si la <A href="technical.htm#channelcombination">Combinaison des canaux</A> est activée, 
+la pile de chaque filtre est enregistrée dans le même répertoire avec le nom du filtre 
+ajouté, par exemple Result_Ha.tif.<br>
     Le répertoire dans lequel le fichier de sortie sera situé doit exister.<br>
 &nbsp;</font></td>
   </tr>
@@ -133,6 +136,20 @@ moment de l'installation.</font></font></p>
   </tr>
 </table>
 <hr color="#0000ff">
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>Codes de retour et messages</font></b><br>
+<font face="Arial" size="2">DeepSkyStackerCL renvoie un code de retour qui peut être testé dans un script :<br>
+0 : succès<br>
+1 : l'enregistrement des images, l'empilement ou la sauvegarde du résultat a échoué<br>
+2 : la ligne de commande était incorrecte</font></p>
+<p><font face="Arial" size="2">Les erreurs et les avertissements sont écrits sur la 
+sortie d'erreur. Ils indiquent notamment les fichiers de la liste qui n'ont pas été 
+trouvés et les images qui n'ont pas pu être empilées. Laisser de côté certaines images 
+n'est pas un échec : le code de retour est tout de même 0 si les autres ont été 
+empilées.</font></p>
+<p><font face="Arial" size="2">DeepSkyStackerCL n'attend jamais de réponse. Lorsque la 
+version standard demanderait s'il faut continuer, la question est écrite sur la sortie 
+d'erreur et le traitement continue.</font></p>
+<hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#ff0000">Exemples</font></b><font face="Arial"><b><br>
 </b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R c:\MyDSSLists\MyList.txt</b><br>
 </font><font size="2" face="Arial">Va enregistrer (y compris celles déjà 

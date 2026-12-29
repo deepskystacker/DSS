@@ -3,9 +3,9 @@ vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO perdrix52/skyshot-solver
-    REF 97f65a400852ff4cc3aba0328910509a34e4fbdc
-    SHA512 6693e9a1ba0b5e96a423391d0ebfb16db302e016ddb0ed66c3184e2eb58724e21b8b5199b8784376af43179d81041dcd435b5a9796066e00c798120bfec58cd0
-    HEAD_REF cpp
+    REF 742525996ffdec60e9c643f8514bace02ac17c94
+    SHA512 ae3da8c2dfb6a89a47cf69dca6b1eef5325b307e8397ae7b62eee84c7dc46238992656146c87151462e6e76e7a6718e186b9f733cd1a493fc485c21ce5abf2d4
+    HEAD_REF main
 )
 
 # the C++ port lives in the cpp/ subdirectory of the repository

@@ -24,7 +24,7 @@ DeepSkyStackerのコマンドライン版は、DeepSkyStackerの登録（位置�
 </b><font size="2">DeepSkyStackerのコマンドライン版は、インストール時にDeepSkyStackerフォルダに配置されるDeepSkyStackerCL.exeを使用して呼び出されます。</font></font></p>
 <p><font face="Arial" size="2">コマンドラインは以下のようになります。</font></p>
 <p><b><font face="Courier New" size="2">DeepSkyStackerCL.exe [/r|R] [/S] [/SC] 
-[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] &lt;ListFileName&gt;</font></b></p>
+[/SR] [/O:&lt;OutputFileName&gt;] [/OFxxx] [/OCx] [/FITS] &lt;ListFileName&gt;</font></b></p>
 <p><font face="Arial" size="2">パラメータは以下の通りです。</font></p>
 <table border="0" cellpadding="0" cellspacing="0" style="BORDER-COLLAPSE: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
   <tr>
@@ -42,7 +42,7 @@ DeepSkyStackerのコマンドライン版は、DeepSkyStackerの登録（位置�
   <tr>
     <td width="27%"><font face="Arial" size="2">/S<br>
 &nbsp;</font></td>
-    <td width="73%"><font face="Arial" size="2">ライトフレームをスタック<br>
+    <td width="73%"><font face="Arial" size="2">ライトフレームをスタック。まだ登録されていないものは、先に登録されます。<br>
 &nbsp;</font></td>
   </tr>
   <tr>
@@ -63,7 +63,9 @@ DeepSkyStackerのコマンドライン版は、DeepSkyStackerの登録（位置�
 </td>
     <td width="73%"><font face="Arial" size="2">出力ファイル名のオプション指定（/S または /SC を意味します）<br>
     デフォルトでは、出力ファイル名は Autosave.tif であり、最初のライトフレームフォルダに保存されます。<br>
-    拡張子が別のものであっても、出力ファイルは常にTIFFファイルになります。<br>
+    拡張子が別のものであっても、/FITS を使用しない限り、出力ファイルは常にTIFFファイルになります。<br>
+<A 
+href="technical.htm#channelcombination">チャンネル合成</A>が有効な場合、各フィルターのスタックは、フィルター名を付加した名前（例：Result_Ha.tif）で同じフォルダに保存されます。<br>
     ファイルが作成されるフォルダが存在している必要があります。<br>
 &nbsp;</font></td>
   </tr>
@@ -108,6 +110,16 @@ DeepSkyStackerのコマンドライン版は、DeepSkyStackerの登録（位置�
   </tr>
 </table>
 <hr color="#0000ff">
+<p><b><font face="Arial" size="4" color="#FF0000"><a name="exitcodes"></a>終了コードとメッセージ</font></b><br>
+<font face="Arial" size="2">DeepSkyStackerCLは、スクリプトで判定できる終了コードを返します。<br>
+0 : 成功<br>
+1 : 登録、スタッキング、または結果の保存に失敗<br>
+2 : コマンドラインの誤り</font></p>
+<p><font face="Arial" 
+size="2">エラーと警告は標準エラー出力に書き込まれます。これには、リスト内で見つからなかったファイルや、スタックできなかったライトフレームが含まれます。一部のライトフレームが除外されても失敗とはみなされず、残りがスタックされていれば終了コードは0になります。</font></p>
+<p><font face="Arial" 
+size="2">DeepSkyStackerCLが回答を待つことはありません。単体版で続行するかどうかを確認する場面では、質問が標準エラー出力に書き込まれ、処理が続行されます。</font></p>
+<hr color="#0000FF">
 <p><b><font face="Arial" size="4" color="#ff0000">使用例</font></b><font face="Arial"><b><br>
 </b></font><font face="Courier New" size="2"><b>DeepSkyStackerCL.exe /R 
 c:\MyDSSLists\MyList.txt</b><br>

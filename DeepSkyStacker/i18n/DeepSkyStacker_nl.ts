@@ -4,10 +4,15 @@
 <context>
     <name>BatchStacking</name>
     <message>
-        <location filename="../BatchStacking.cpp" line="108"/>
+        <location filename="../BatchStacking.cpp" line="131"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Bewaren Uiteindelijke afbeelding in %1</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="150"/>
+        <source>The final image could not be saved in %1</source>
+        <translation>De uiteindelijke afbeelding kon niet worden bewaard in %1</translation>
     </message>
 </context>
 <context>
@@ -40,7 +45,7 @@
         <location filename="../StackingDlg.cpp" line="130"/>
         <source>JPEG or PNG Files (*.jpg *.jpeg *.png)</source>
         <comment>IDS_FILTER_INPUT</comment>
-        <translation>JPEG or PNG Bestanden (*.jpg *.jpeg *.png)</translation>
+        <translation>JPEG of PNG Bestanden (*.jpg *.jpeg *.png)</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="131"/>
@@ -250,12 +255,12 @@ De C++-port is gemaakt door Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="20"/>
         <source>Transformation used during alignment</source>
-        <translation>Verplaatsing tijdens uitlijnen gebruikt</translation>
+        <translation>Transformatie gebruikt tijdens het uitlijnen</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="26"/>
         <source>Bisquared</source>
-        <translation>Bi-oppervlak</translation>
+        <translation>Bi-kwadratisch</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="33"/>
@@ -270,7 +275,7 @@ De C++-port is gemaakt door Claude Sonnet 5.5 &amp;lt;noreply@anthropic.com&amp;
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="66"/>
         <source>Bicubic</source>
-        <translation>Bi-kubus</translation>
+        <translation>Bi-kubisch</translation>
     </message>
     <message>
         <location filename="../ui/AlignmentParameters.ui" line="73"/>
@@ -285,7 +290,7 @@ The alignment method is automatically selected depending on the number of availa
         <comment>IDS_ALIGNMENT_AUTO</comment>
         <translation>Automatisch
 
-De uitlijnmethode wordt automatisch geselecteerd afhankeijk van het aantal beschikbare sterren.</translation>
+De uitlijnmethode wordt automatisch geselecteerd afhankelijk van het aantal beschikbare sterren.</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="38"/>
@@ -301,21 +306,21 @@ Het Bi-lineair Uitlijnen wordt gebruikt in alle gevallen.</translation>
         <location filename="../AlignmentParameters.cpp" line="43"/>
         <source>Bisquared Alignment
 
-The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
+The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
-        <translation>Bi-oppervlakte Uitlijning
+        <translation>Bi-kwadratische Uitlijning
 
-De Bi-oppervlakte Uitlijning wordt gebruikt wanneer er minimaal 25 sterren beschikbaar zijn, anders wordt de Bi-lineaire Uitlijning methode gebruikt.</translation>
+De Bi-kwadratische Uitlijning wordt gebruikt wanneer er minimaal 25 sterren beschikbaar zijn, anders wordt de Bi-lineaire Uitlijning methode gebruikt.</translation>
     </message>
     <message>
         <location filename="../AlignmentParameters.cpp" line="49"/>
         <source>Bicubic Alignment
 
-The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
+The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
-        <translation>Bi-kubus Uitlijning
+        <translation>Bi-kubische Uitlijning
 
-De Bi-kubus methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zijn, de Bi-oppervlakte methode wordt gebruikt als er 25 tot 39 sterren beschikbaar zijn, en de Bi-lineair methode wordt gebruikt als er minder dan 25 sterren beschikbaar zijn.</translation>
+De Bi-kubische methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zijn, de Bi-kwadratische methode wordt gebruikt als er 25 tot 39 sterren beschikbaar zijn, en de Bi-lineair methode wordt gebruikt als er minder dan 25 sterren beschikbaar zijn.</translation>
     </message>
 </context>
 <context>
@@ -331,7 +336,7 @@ De Bi-kubus methode wordt gebruikt wanneer er minimaal 40 sterren beschikbaar zi
 (the stars have not been detected).
 
 Do you want...</source>
-        <translation>Deze licht plaat is niet geregistreerd
+        <translation>Deze light plaat is niet geregistreerd
 (de sterren zijn niet gedetecteerd).
 
 Wilt u...</translation>
@@ -349,7 +354,7 @@ Wilt u...</translation>
     <message>
         <location filename="../ui/AskRegistering.ui" line="83"/>
         <source>to continue without registering the light frame</source>
-        <translation>om door te gaan zonder registratie van de licht platen</translation>
+        <translation>om door te gaan zonder registratie van de light platen</translation>
     </message>
 </context>
 <context>
@@ -433,6 +438,192 @@ Voeg de bestand lijsten die u wilt stapelen toe en klik OK om het stapel proces 
         <comment>IDC_CLEARLIST</comment>
         <translation>Lijst Leegmaken</translation>
     </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="170"/>
+        <source>The file list could not be found.</source>
+        <translation>De bestandslijst is niet gevonden.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="172"/>
+        <source>There are no light frames to stack in the file list.</source>
+        <translation>De bestandslijst bevat geen light platen om te stapelen.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="216"/>
+        <source>The light frames could not be stacked.</source>
+        <translation>De light platen konden niet worden gestapeld.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="233"/>
+        <source>There were warnings about some of the file lists.</source>
+        <translation>Er waren waarschuwingen over sommige bestandslijsten.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="234"/>
+        <source>These file lists could not be stacked:
+
+%1</source>
+        <translation>Deze bestandslijsten konden niet worden gestapeld:
+
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>DSS::ChannelCombination</name>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="14"/>
+        <source>Channel Combination</source>
+        <translation>Kanaalcombinatie</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="20"/>
+        <source>Enable channel combination</source>
+        <translation>Kanaalcombinatie inschakelen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="27"/>
+        <source>Use luminance frames</source>
+        <translation>Luminantieplaten gebruiken</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="57"/>
+        <source>Filter multipliers for each output channel</source>
+        <translation>Filtervermenigvuldigers voor elk uitvoerkanaal</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="84"/>
+        <source>Add filter</source>
+        <translation>Filter toevoegen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="91"/>
+        <location filename="../ChannelCombination.cpp" line="388"/>
+        <source>Remove filter</source>
+        <translation>Filter verwijderen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="119"/>
+        <source>Right-click a row to add a filter before or after it, to move it up or down, or to remove it.
+
+Right-click anywhere in the table, even if it is empty, to add a filter at the end.</source>
+        <translation>Klik met de rechtermuisknop op een rij om er een filter vóór of na toe te voegen, om de rij omhoog of omlaag te verplaatsen, of om de rij te verwijderen.
+
+Klik met de rechtermuisknop ergens in de tabel, ook als deze leeg is, om aan het einde een filter toe te voegen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="137"/>
+        <source>Luminance</source>
+        <translation>Luminantie</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="143"/>
+        <source>Luminance filter</source>
+        <translation>Luminantiefilter</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="153"/>
+        <source>Second luminance filter (optional)</source>
+        <translation>Tweede luminantiefilter (optioneel)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="163"/>
+        <source>Frames with no filter name are also treated as luminance.</source>
+        <translation>Platen zonder filternaam worden ook als luminantie behandeld.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="173"/>
+        <source>Luminance blend</source>
+        <translation>Luminantiemenging</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="180"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="190"/>
+        <source>Luminance coefficients (R, G, B)</source>
+        <translation>Luminantiecoëfficiënten (R, G, B)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="227"/>
+        <source>Reset to defaults</source>
+        <translation>Standaardwaarden herstellen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>R-Out</source>
+        <translation>R-uit</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>G-Out</source>
+        <translation>G-uit</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>B-Out</source>
+        <translation>B-uit</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="131"/>
+        <source>Default %L1 (permitted range %L2 to %L3)</source>
+        <translation>Standaard %L1 (toegestaan bereik %L2 tot %L3)</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="265"/>
+        <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
+        <translation>Kanaalcombinatie kan niet worden gebruikt zonder de bestanden die nodig zijn voor plate solving.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="276"/>
+        <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
+        <translation>Plate solving is ingeschakeld, omdat kanaalcombinatie dit nodig heeft. Light platen die zonder plate solving zijn geregistreerd, moeten opnieuw worden geregistreerd.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="378"/>
+        <source>Add filter before</source>
+        <translation>Filter ervoor toevoegen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="379"/>
+        <source>Add filter after</source>
+        <translation>Filter erna toevoegen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="381"/>
+        <source>Add filter at end</source>
+        <translation>Filter aan het einde toevoegen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="385"/>
+        <source>Move up</source>
+        <translation>Omhoog verplaatsen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="386"/>
+        <source>Move down</source>
+        <translation>Omlaag verplaatsen</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="418"/>
+        <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
+Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>Een rij van de tabel met uitvoerkanalen heeft geen filternaam. Platen zonder filternaam worden als luminantie gebruikt.
+Geef de rij een naam, verwijder de rij of zet alle uitvoerwaarden ervan op 0,0 (dat is geldig) voordat u de wijzigingen accepteert.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="420"/>
+        <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
+Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>Het filter &quot;%1&quot; is een luminantiefilter en staat ook in de tabel met uitvoerkanalen.
+Verwijder het uit de tabel met uitvoerkanalen of zet alle uitvoerwaarden ervan op 0,0 (dat is geldig) voordat u de wijzigingen accepteert.</translation>
+    </message>
 </context>
 <context>
     <name>DSS::CheckAbove</name>
@@ -446,7 +637,7 @@ Voeg de bestand lijsten die u wilt stapelen toe en klik OK om het stapel proces 
         <location filename="../ui/CheckAbove.ui" line="20"/>
         <source>Minimum quality:</source>
         <comment>IDD_CHECKABOVE</comment>
-        <translation>Minimale score waarde:</translation>
+        <translation>Minimale kwaliteit:</translation>
     </message>
 </context>
 <context>
@@ -464,7 +655,7 @@ Voeg de bestand lijsten die u wilt stapelen toe en klik OK om het stapel proces 
     <message>
         <location filename="../ui/CometStacking.ui" line="37"/>
         <source>Standard Stacking</source>
-        <translation>Normaal Stapele</translation>
+        <translation>Normaal Stapelen</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="53"/>
@@ -482,7 +673,8 @@ De komeet zal wazig zijn.</translation>
         <location filename="../ui/CometStacking.ui" line="102"/>
         <source>The comet position is used.
 The comet will be sharp and the stars will have trails.</source>
-        <translation>Komeet positie wordt gebruikt.\nDe komeet is scherp en de sterren krijgen sporen.</translation>
+        <translation>Komeet positie wordt gebruikt.
+De komeet is scherp en de sterren krijgen sporen.</translation>
     </message>
     <message>
         <location filename="../ui/CometStacking.ui" line="135"/>
@@ -493,7 +685,8 @@ The comet will be sharp and the stars will have trails.</source>
         <location filename="../ui/CometStacking.ui" line="151"/>
         <source>The comet position is used.
 The comet and the stars will be sharp. This process takes twice as long.</source>
-        <translation>Komeet positie wordt gebruikt.\nDe komeet en de sterren zijn scherp. Dit proces duurt twee maal langer.</translation>
+        <translation>Komeet positie wordt gebruikt.
+De komeet en de sterren zijn scherp. Dit proces duurt twee maal langer.</translation>
     </message>
 </context>
 <context>
@@ -782,7 +975,7 @@ Vink dit vakje aan om het tracebestand te behouden.</translation>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="623"/>
         <source>Retain the trace file on exit</source>
-        <translation>Bewaar het traceringsbestand bij het afsluiten</translation>
+        <translation>Traceringsbestand bewaren</translation>
     </message>
     <message>
         <location filename="../ui/ExplorerBar.ui" line="643"/>
@@ -839,13 +1032,13 @@ Vink dit vakje aan om het tracebestand te behouden.</translation>
     </message>
     <message>
         <location filename="../ExplorerBar.cpp" line="583"/>
-        <location filename="../ExplorerBar.cpp" line="638"/>
+        <location filename="../ExplorerBar.cpp" line="643"/>
         <source>DSS Settings Files (*.dsssettings)</source>
         <comment>IDS_FILTER_SETTINGFILE</comment>
         <translation>DeepSkyStacker Instellingen (*.dsssettings)</translation>
     </message>
     <message>
-        <location filename="../ExplorerBar.cpp" line="633"/>
+        <location filename="../ExplorerBar.cpp" line="638"/>
         <source>Save DeepSkyStacker Settings</source>
         <comment>IDS_TITLE_SAVESETTINGS</comment>
         <translation>Bewaar DeepSkyStacker Instellingen</translation>
@@ -986,18 +1179,18 @@ Ctrl+4 om de 4-Hoeken-modus in te schakelen</translation>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="38"/>
         <source>Create a calibrated file for each light frame</source>
-        <translation>Maak een gecalibreerd bestand voor elke licht plaat</translation>
+        <translation>Maak een gecalibreerd bestand voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="69"/>
         <source>Save a debayered image when processing RAW images</source>
         <translation>Bewaar een gedebayerizeerde afbeelding wanneer RAW
-afbeelding worden verwerkt</translation>
+afbeeldingen worden verwerkt</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="91"/>
         <source>Create a registered/calibrated file for each light frame</source>
-        <translation>Maak een registratie/calibratie bestand voor elke licht plaat</translation>
+        <translation>Maak een registratie/calibratie bestand voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../ui/IntermediateFiles.ui" line="113"/>
@@ -1121,7 +1314,7 @@ afbeelding worden verwerkt</translation>
     <message>
         <location filename="../ui/OutputTab.ui" line="83"/>
         <source>Output Location</source>
-        <translation>Uitvoer Lokatie</translation>
+        <translation>Uitvoer Locatie</translation>
     </message>
     <message>
         <location filename="../ui/OutputTab.ui" line="94"/>
@@ -1148,10 +1341,10 @@ afbeelding worden verwerkt</translation>
         <translation>&lt;Uitvoer Map&gt;</translation>
     </message>
     <message>
-        <location filename="../OutputTab.cpp" line="135"/>
+        <location filename="../OutputTab.cpp" line="138"/>
         <source>Select Output Folder</source>
         <comment>IDS_SELECTOUTPUTFOLDER</comment>
-        <translation>Selekteer Uitvoer Map</translation>
+        <translation>Selecteer Uitvoer Map</translation>
     </message>
 </context>
 <context>
@@ -1178,52 +1371,52 @@ afbeelding worden verwerkt</translation>
     </message>
     <message>
         <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>Download</source>
         <translation>Downloaden</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="94"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Selecteer de map voor de bestanden voor plate solving</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Voer het volledige pad van een map in.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>The files are already present in this directory.</source>
         <translation>De bestanden zijn al aanwezig in deze map.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="119"/>
         <source>Use</source>
         <translation>Gebruiken</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="131"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>De vrije ruimte voor deze map kan niet worden bepaald.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="137"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>De bestanden gebruiken %1.  Vrije ruimte nodig tijdens de installatie: %2.  Beschikbaar: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="143"/>
         <source>There is not enough free space.</source>
         <translation>Er is niet genoeg vrije ruimte.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="187"/>
         <source>Connecting...</source>
         <translation>Verbinding maken...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="233"/>
         <source>Cancelling...</source>
         <translation>Annuleren...</translation>
     </message>
@@ -1327,7 +1520,7 @@ afbeelding worden verwerkt</translation>
     <message>
         <location filename="../ui/PostCalibration.ui" line="20"/>
         <source>Post Calibration Cosmetic settings</source>
-        <translation>Postuum instellingen Cosmetische Calibratie</translation>
+        <translation>Cosmetische instellingen na de calibratie</translation>
     </message>
     <message>
         <location filename="../ui/PostCalibration.ui" line="27"/>
@@ -1383,19 +1576,19 @@ afbeelding worden verwerkt</translation>
         <location filename="../ui/PostCalibration.ui" line="339"/>
         <source>Save an image showing the cleaned pixels for each light frame</source>
         <comment>IDC_SAVEDELTAIMAGE</comment>
-        <translation>Bewaar een afbeelding die de schoongemaakte pixels vertoont voor elke licht plaat</translation>
+        <translation>Bewaar een afbeelding die de schoongemaakte pixels vertoont voor elke light plaat</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="24"/>
         <source>the median</source>
         <comment>ID_COSMETICMETHOD_MEDIAN</comment>
-        <translation>het rechtlijnige filter</translation>
+        <translation>de mediaan</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="25"/>
         <source>a gaussian filter</source>
         <comment>ID_COSMETICMETHOD_GAUSSIAN</comment>
-        <translation>de gauskromme filter</translation>
+        <translation>een gaussfilter</translation>
     </message>
     <message>
         <location filename="../PostCalibration.cpp" line="400"/>
@@ -1404,7 +1597,7 @@ Detected Hot Pixels: %L1 (%L2%)
 Detected Cold Pixels: %L3 (%L4%)
 </source>
         <comment>IDS_COSMETICSTATS</comment>
-        <translation>Kunstmatig
+        <translation>Cosmetisch
 Gedetecteerde hotpixels: %L1 (%L2%)
 Gedetecteerde koude pixels: %L3 (%L4%)
 </translation>
@@ -1418,154 +1611,262 @@ Gedetecteerde koude pixels: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="755"/>
+        <location filename="../ui/ProcessingControls.ui" line="1116"/>
         <source>Colour Balance</source>
         <translation>Kleurbalans</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="525"/>
+        <location filename="../ui/ProcessingControls.ui" line="817"/>
         <source>ASinH Image stretch</source>
         <translation>ASinH-beeldvervorming</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="51"/>
+        <location filename="../ui/ProcessingControls.ui" line="320"/>
         <source>MTF Stretch</source>
         <translation>MTF-uitrekking</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="152"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>Koppel RGB-kanalen zodat het verplaatsen van één MTF-schuifregelaar alle kanalen tegelijk bijwerkt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="363"/>
+        <location filename="../ui/ProcessingControls.ui" line="614"/>
         <source>Shadows</source>
         <translation>Schaduwen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="256"/>
+        <location filename="../ui/ProcessingControls.ui" line="513"/>
         <source>MTF shadow point.</source>
         <translation>MTF-schaduwpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="457"/>
+        <location filename="../ui/ProcessingControls.ui" line="696"/>
         <source>Midtones</source>
         <translation>Midtinten</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="338"/>
+        <location filename="../ui/ProcessingControls.ui" line="589"/>
         <source>MTF midtone balance point.</source>
         <translation>MTF-balanspunt voor midtinten.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="316"/>
+        <location filename="../ui/ProcessingControls.ui" line="567"/>
         <source>Highlights</source>
         <translation>Hooglichten</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="432"/>
+        <location filename="../ui/ProcessingControls.ui" line="671"/>
         <source>MTF highlight point.</source>
         <translation>MTF-hooglichtpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="228"/>
+        <location filename="../ui/ProcessingControls.ui" line="485"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Geschat percentage pixels onder het huidige MTF-schaduwpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="231"/>
+        <location filename="../ui/ProcessingControls.ui" line="488"/>
         <source>Shadow Clipping:</source>
         <translation>Schaduwclipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="404"/>
+        <location filename="../ui/ProcessingControls.ui" line="643"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Geschat percentage pixels boven het huidige MTF-hooglichtpunt.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="407"/>
+        <location filename="../ui/ProcessingControls.ui" line="646"/>
         <source>Highlight Clipping:</source>
         <translation>Hooglichtclipping:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="499"/>
+        <location filename="../ui/ProcessingControls.ui" line="791"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Pas de huidige MTF-stretch-instellingen toe op de afbeelding.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="533"/>
+        <location filename="../ui/ProcessingControls.ui" line="825"/>
         <source>Stretch Factor</source>
         <translation>Rekfactor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="607"/>
+        <location filename="../ui/ProcessingControls.ui" line="896"/>
         <source>Black Point</source>
         <translation>Zwart punt</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="672"/>
+        <location filename="../ui/ProcessingControls.ui" line="975"/>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Verlaag dit om de zwakkere delen meer contrast te geven. De helderste delen worden gecomprimeerd.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="955"/>
+        <source>White Point</source>
+        <translation>Wit punt</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <source>Gradient Removal</source>
+        <translation>Gradiëntverwijdering</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="57"/>
+        <source>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</source>
+        <translation>Kaders markeren nevels en sterrenstelsels, zodat die niet voor hemel worden aangezien. Sleep over de afbeelding om een kader toe te voegen, en sleep de randen of het midden ervan om het te wijzigen. Klik op het kruisje of druk op Delete om het te verwijderen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="69"/>
+        <source>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</source>
+        <translation>Opnieuw zoeken naar nevels en sterrenstelsels. Kaders die u hebt toegevoegd of gewijzigd, blijven behouden.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="72"/>
+        <source>Detect nebulae</source>
+        <translation>Nevels detecteren</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="79"/>
+        <source>Remove all the boxes.</source>
+        <translation>Alle kaders verwijderen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="82"/>
+        <source>Clear all</source>
+        <translation>Alles wissen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="106"/>
+        <source>Complexity of the gradient</source>
+        <translation>Complexiteit van de gradiënt</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="113"/>
+        <source>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</source>
+        <translation>1 is voor een gelijkmatig verloop over de afbeelding. Hogere waarden kunnen een ingewikkelder gradiënt volgen, maar kunnen ook zwakke nevels verwijderen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <source>Remove the gradient and show the result. It is not kept until you use Apply.</source>
+        <translation>De gradiënt verwijderen en het resultaat tonen. Het wordt pas bewaard als u &quot;Toepassen&quot; gebruikt.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="191"/>
+        <source>Remove gradient</source>
+        <translation>Gradiënt verwijderen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="198"/>
+        <location filename="../ui/ProcessingControls.ui" line="297"/>
+        <source>Apply</source>
+        <translation>Toepassen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="221"/>
+        <source>Photometric Colour</source>
+        <translation>Fotometrische kleur</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="233"/>
+        <source>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</source>
+        <translation>Corrigeert de kleuren van de afbeelding door de sterren met een catalogus te vergelijken. Een ster zoals de zon wordt wit en de hemel neutraal. Dit kunt u het beste doen na het verwijderen van een eventuele gradiënt en vóór het uitrekken.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="287"/>
+        <source>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</source>
+        <translation>De sterren meten, de kleuren corrigeren en het resultaat tonen. Het wordt pas bewaard als u &quot;Toepassen&quot; gebruikt.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="290"/>
+        <source>Calculate</source>
+        <translation>Berekenen</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="715"/>
+        <source>Preserve colour</source>
+        <translation>Kleur behouden</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="725"/>
+        <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
+        <translation>Door het uitrekken worden heldere kleuren bleker. Schuif dit naar rechts om dat te voorkomen.
+Bij 0% worden het rode, groene en blauwe kanaal afzonderlijk uitgerekt. Hogere waarden maken ook de kleurruis beter zichtbaar.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1021"/>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Verwijdert de kleurzweem van de hemelachtergrond. Schakel dit uit als een nevel het hele beeld vult.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1024"/>
+        <source>Neutral sky background</source>
+        <translation>Neutrale hemelachtergrond</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1033"/>
         <source>Human-weighted luminance</source>
         <translation>Mensgewogen luminantie</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <location filename="../ui/ProcessingControls.ui" line="1053"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Schat automatisch het zwartpunt en de bètawaarden op basis van de huidige afbeelding.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="959"/>
+        <location filename="../ui/ProcessingControls.ui" line="1320"/>
         <source>Saturation</source>
         <translation>Verzadiging</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="978"/>
+        <location filename="../ui/ProcessingControls.ui" line="1339"/>
         <source>Saturation shift</source>
         <translation>Verzadigingsverschuiving</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1040"/>
+        <location filename="../ui/ProcessingControls.ui" line="1401"/>
         <source>Vibrance</source>
         <translation>Levendigheid</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1139"/>
+        <location filename="../ui/ProcessingControls.ui" line="1500"/>
         <source>Preview</source>
         <translation>Voorbeeld</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="732"/>
-        <location filename="../ui/ProcessingControls.ui" line="936"/>
-        <location filename="../ui/ProcessingControls.ui" line="1111"/>
+        <location filename="../ui/ProcessingControls.ui" line="794"/>
+        <location filename="../ui/ProcessingControls.ui" line="1093"/>
+        <location filename="../ui/ProcessingControls.ui" line="1297"/>
+        <location filename="../ui/ProcessingControls.ui" line="1472"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Toepassen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="196"/>
+        <location filename="../ui/ProcessingControls.ui" line="459"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Schat automatisch de MTF-waarden voor schaduw, middentonen en hooglichten op basis van de huidige afbeelding.
 Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="463"/>
+        <location filename="../ui/ProcessingControls.ui" line="1056"/>
         <source>Autostretch</source>
         <translation>Autostretch</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1162"/>
+        <location filename="../ui/ProcessingControls.ui" line="1523"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Geef pixels onder het Black Level weer als blauw en pixels boven het White Level als rood.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1526"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Schaduw- en hooglichtclipping weergeven</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1245"/>
+        <location filename="../ui/ProcessingControls.ui" line="1600"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reset</translation>
@@ -1574,139 +1875,264 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1243"/>
+        <location filename="../ProcessingDlg.cpp" line="1387"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Wilt u de veranderingen bewaren?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="583"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>TIFF en FITS-afbeelding (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="469"/>
+        <location filename="../ProcessingDlg.cpp" line="579"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Ster Masker gemaakt door DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="470"/>
+        <location filename="../ProcessingDlg.cpp" line="580"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Bewaren van Ster Masker in %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="651"/>
+        <location filename="../ProcessingDlg.cpp" line="659"/>
+        <location filename="../ProcessingDlg.cpp" line="768"/>
         <source>Failed to load image %1</source>
         <translation>Kan afbeelding %1 niet laden</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="797"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 16 bit/kan (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 32 bit/kan - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="799"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>TIFF Afbeelding 32 bit/kan - rationeel (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="800"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 16 bit/kan (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="684"/>
+        <location filename="../ProcessingDlg.cpp" line="801"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 32 bit/kan - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="802"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>FITS Afbeelding 32 bit/kan - rationeel (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="694"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>Save Image</source>
         <translation>Bewaar afbeelding</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="798"/>
+        <location filename="../ProcessingDlg.cpp" line="910"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Er is geen afbeelding om te bewaren.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="813"/>
+        <location filename="../ProcessingDlg.cpp" line="942"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Geen informatie beschikbaar</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="836"/>
+        <location filename="../ProcessingDlg.cpp" line="965"/>
         <source>Exposure: %1 </source>
         <translation>Belichting: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="837"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
-            <numerusform>%n plater</numerusform>
+            <numerusform>%n plaat</numerusform>
             <numerusform>%n platen</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1415"/>
-        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
-        <translation>MTF-uitrekking: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
+        <location filename="../ProcessingDlg.cpp" line="1563"/>
+        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
+        <translation>MTF-uitrekking: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, kleur %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1428"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>ASinH-rek: bèta %L1, bp %L2, ​​hw %3</translation>
+        <location filename="../ProcessingDlg.cpp" line="1577"/>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>ASinH-rek: bèta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1440"/>
+        <location filename="../ProcessingDlg.cpp" line="1589"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Kleurbalans: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1451"/>
+        <location filename="../ProcessingDlg.cpp" line="1600"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Verzadiging: %L1, Levendigheid: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1461"/>
-        <location filename="../ProcessingDlg.cpp" line="1489"/>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1610"/>
+        <location filename="../ProcessingDlg.cpp" line="1639"/>
+        <location filename="../ProcessingDlg.cpp" line="1662"/>
+        <location filename="../ProcessingDlg.cpp" line="2341"/>
+        <location filename="../ProcessingDlg.cpp" line="2647"/>
         <source>Undo %1</source>
         <translation>Ongedaan maken %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1478"/>
-        <location filename="../ProcessingDlg.cpp" line="1532"/>
+        <location filename="../ProcessingDlg.cpp" line="1627"/>
+        <location filename="../ProcessingDlg.cpp" line="1666"/>
         <source>Redo %1</source>
         <translation>Opnieuw doen %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1897"/>
+        <location filename="../ProcessingDlg.cpp" line="2015"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Bewerk autostretch-parameters ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Removing the gradient ...</source>
+        <translation>De gradiënt wordt verwijderd ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Looking for nebulae ...</source>
+        <translation>Er wordt naar nevels gezocht ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2182"/>
+        <location filename="../ProcessingDlg.cpp" line="2500"/>
+        <source>This failed, probably because there isn&apos;t enough memory.</source>
+        <translation>Dit is mislukt, waarschijnlijk omdat er niet genoeg geheugen is.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2194"/>
+        <source>There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.</source>
+        <translation>Er is buiten de kaders te weinig hemel om de gradiënt te meten. Verwijder enkele kaders of maak ze kleiner.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2196"/>
+        <source>The gradient has been removed. Use Apply to keep this.</source>
+        <translation>De gradiënt is verwijderd. Gebruik &quot;Toepassen&quot; om dit te bewaren.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2198"/>
+        <source>Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.</source>
+        <translation>Nevels lijken het grootste deel van de afbeelding te bedekken, daarom zijn alleen de helderste delen gemarkeerd. Controleer de kaders.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2200"/>
+        <source>No nebulae were found. If there are any, please mark them yourself.</source>
+        <translation>Er zijn geen nevels gevonden. Als ze er wel zijn, markeer ze dan zelf.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2202"/>
+        <source>The nebulae that were found have been marked. Please check the boxes.</source>
+        <translation>De gevonden nevels zijn gemarkeerd. Controleer de kaders.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2204"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its gradient can&apos;t be removed correctly.</source>
+        <translation>De hemel is erg helder. Is deze afbeelding met een ander programma uitgerekt? Dan kan de gradiënt niet correct worden verwijderd.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2284"/>
+        <source>A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.</source>
+        <translation>Een gradiënt kan alleen worden verwijderd voordat de afbeelding wordt uitgerekt. Maak eerst het uitrekken of de wijziging van de verzadiging ongedaan.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2297"/>
+        <source>Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings.</source>
+        <translation>Gebruik &quot;Toepassen&quot; om te bewaren wat wordt weergegeven, of &quot;Gradiënt verwijderen&quot; om opnieuw te beginnen met de gewijzigde instellingen.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2340"/>
+        <source>Gradient removal: complexity %L1</source>
+        <translation>Gradiëntverwijdering: complexiteit %L1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2477"/>
+        <source>Measuring the colours of the stars ...</source>
+        <translation>De kleuren van de sterren worden gemeten ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2530"/>
+        <source>The position of this image in the sky couldn&apos;t be found by plate solving, so its stars can&apos;t be identified.</source>
+        <translation>De positie van deze afbeelding aan de hemel kon niet met plate solving worden bepaald, dus de sterren kunnen niet worden geïdentificeerd.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2533"/>
+        <source>The file of star colours is missing or damaged: %1</source>
+        <translation>Het bestand met sterkleuren ontbreekt of is beschadigd: %1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2537"/>
+        <source>Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can&apos;t be used.</source>
+        <translation>Er konden te weinig sterren worden gemeten om de juiste kleuren te bepalen (%L1). Sterren die verzadigd of erg zwak zijn of dicht bij andere staan, kunnen niet worden gebruikt.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2543"/>
+        <source>Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.
+Factors: red %L4, green %L5, blue %L6.</source>
+        <translation>Gebruikte sterren: %L1 van %L2. Typische afwijking van de verwachte kleur: %L3%.
+Factoren: rood %L4, groen %L5, blauw %L6.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2547"/>
+        <source>Use Apply to keep this.</source>
+        <translation>Gebruik &quot;Toepassen&quot; om dit te bewaren.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2548"/>
+        <source>This is approximate, as the image has already been stretched. Use Apply to keep it.</source>
+        <translation>Dit is een benadering, omdat de afbeelding al is uitgerekt. Gebruik &quot;Toepassen&quot; om het te bewaren.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2553"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its colours can&apos;t be measured correctly.</source>
+        <translation>De hemel is erg helder. Is deze afbeelding met een ander programma uitgerekt? Dan kunnen de kleuren niet correct worden gemeten.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2615"/>
+        <source>This image had already been stretched when it was loaded, so the colours of its stars can&apos;t be measured.</source>
+        <translation>Deze afbeelding was al uitgerekt toen ze werd geladen, dus de kleuren van de sterren kunnen niet worden gemeten.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2617"/>
+        <source>The colours of this image have already been corrected.</source>
+        <translation>De kleuren van deze afbeelding zijn al gecorrigeerd.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2620"/>
+        <source>This is only for colour images.</source>
+        <translation>Dit is alleen voor kleurenafbeeldingen.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2645"/>
+        <source>Photometric colour: R %L1, G %L2, B %L3</source>
+        <translation>Fotometrische kleur: R %L1, G %L2, B %L3</translation>
     </message>
 </context>
 <context>
@@ -1730,18 +2156,18 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         </translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="253"/>
-        <location filename="../progressdlg.cpp" line="257"/>
+        <location filename="../progressdlg.cpp" line="226"/>
+        <source>This was answered with No, as nobody may have been there to ask.</source>
+        <translation>Dit is met Nee beantwoord, omdat er mogelijk niemand was om te antwoorden.</translation>
+    </message>
+    <message>
+        <location filename="../progressdlg.cpp" line="260"/>
+        <location filename="../progressdlg.cpp" line="279"/>
         <source>Unknown error</source>
         <translation>Onbekende fout</translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="267"/>
-        <source>Error</source>
-        <translation>Fout</translation>
-    </message>
-    <message>
-        <location filename="../progressdlg.cpp" line="268"/>
+        <location filename="../progressdlg.cpp" line="291"/>
         <source>The operation failed: %1</source>
         <translation>De bewerking is mislukt: %1</translation>
     </message>
@@ -1817,7 +2243,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="94"/>
         <source>No White Balance Processing</source>
-        <translation>Geen witbalansverwerkings</translation>
+        <translation>Geen witbalansverwerking</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="101"/>
@@ -1833,7 +2259,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../ui/RawDDPSettings.ui" line="133"/>
         <location filename="../ui/RawDDPSettings.ui" line="487"/>
         <source>Bayer Matrix Transformation</source>
-        <translation>Bayer Matrix Verplaatsing</translation>
+        <translation>Bayer Matrix Transformatie</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="139"/>
@@ -1879,7 +2305,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="288"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Single plane 16 bit FITS Files are from a &amp;quot;One-Shot-Colour&amp;quot; camera (DSLR, mirrorless, CCD or CMOS) that need to be de-Bayered.&lt;br/&gt;Leave &lt;span style=&quot; font-style:italic;&quot;&gt;unchecked&lt;/span&gt; to attempt automatic detection based on FITS keywords.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;16-bits FITS-bestanden met één vlak zijn afkomstig van een &amp;quot;One-Shot-Colour&amp;quot;-camera (DSLR, spiegelloos, CCD of CMOS) die van de Bayer moeten worden ontdaan.&lt;br/&gt;Laat &lt;span style=&quot; font-style:italic;&quot;&gt;niet aangevinkt&lt;/span&gt; om automatische detectie op basis van FITS-trefwoorden te proberen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;16-bits FITS-bestanden met één vlak zijn afkomstig van een &amp;quot;One-Shot-Colour&amp;quot;-camera (DSLR, spiegelloos, CCD of CMOS) die nog gedebayerizeerd moeten worden.&lt;br/&gt;Laat &lt;span style=&quot; font-style:italic;&quot;&gt;niet aangevinkt&lt;/span&gt; om automatische detectie op basis van FITS-trefwoorden te proberen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../ui/RawDDPSettings.ui" line="311"/>
@@ -1973,7 +2399,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../RecommendedSettings.cpp" line="190"/>
         <source>These are recommended settings.&lt;br&gt;They may not work in all the situations but they are often a good starting point.</source>
         <comment>IDS_RECO_DISCLAIMER</comment>
-        <translation>Dit zijn aanbevolen instellingen.&lt;br&gt;Deze instellingen zijn een uitgangs punt om te beginnen maar kunnen niet altijd werken.</translation>
+        <translation>Dit zijn aanbevolen instellingen.&lt;br&gt;Deze instellingen zijn een uitgangspunt om te beginnen maar kunnen niet altijd werken.</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="194"/>
@@ -2055,7 +2481,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/RegisterSettings.ui" line="219"/>
         <source>Advanced</source>
-        <translation>Ge-avanceerd</translation>
+        <translation>Geavanceerd</translation>
     </message>
     <message>
         <location filename="../ui/RegisterSettings.ui" line="225"/>
@@ -2063,26 +2489,26 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <translation>Light platen registreren door middel van plate solving</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="232"/>
+        <location filename="../ui/RegisterSettings.ui" line="242"/>
         <source>Star detection threshold</source>
         <translation>Ster detectie drempel</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="275"/>
+        <location filename="../ui/RegisterSettings.ui" line="285"/>
         <source>Use automatic threshold</source>
         <translation>Automatische drempel gebruiken</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="297"/>
+        <location filename="../ui/RegisterSettings.ui" line="307"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Bereken het aantal gedetecteerde sterren</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="340"/>
+        <location filename="../ui/RegisterSettings.ui" line="350"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
-        <translation>Reduceer de ruis door een Rechtlijnig Filter te gebruiken</translation>
+        <translation>Reduceer de ruis door een mediaanfilter te gebruiken</translation>
     </message>
     <message>
         <location filename="../RegisterSettings.cpp" line="198"/>
@@ -2130,16 +2556,26 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../RegisterSettings.cpp" line="241"/>
         <source>darks, flats and offsets/bias checked.</source>
         <comment>IDS_CHECK_ALLOK</comment>
-        <translation>donkere, platte en compensatie/verstoring aangevinkt.</translation>
+        <translation>darks, flats en offsets/bias aangevinkt.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="374"/>
+        <location filename="../RegisterSettings.cpp" line="317"/>
+        <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
+        <translation>Kanaalcombinatie heeft plate solving nodig. Om het uit te schakelen, schakelt u eerst kanaalcombinatie uit in &quot;Stapel Instellingen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="319"/>
+        <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
+        <translation>Kanaalcombinatie kan niet zonder plate solving worden gebruikt. Schakel plate solving in of schakel kanaalcombinatie uit in &quot;Stapel Instellingen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="391"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Registreren %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="387"/>
+        <location filename="../RegisterSettings.cpp" line="404"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 ster(ren)</translation>
@@ -2178,7 +2614,7 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
     <message>
         <location filename="../ui/ResultParameters.ui" line="70"/>
         <source>Intersection Mode</source>
-        <translation>Snijdings Mode</translation>
+        <translation>Doorsnijding Modus</translation>
     </message>
     <message>
         <location filename="../ui/ResultParameters.ui" line="90"/>
@@ -2205,14 +2641,14 @@ Klik met de rechtermuisknop om de Autostretch-parameters te wijzigen</translatio
         <location filename="../ResultParameters.cpp" line="132"/>
         <source>The result of the stacking process is framed by the reference light frame.</source>
         <comment>IDS_STACKINGMODE_NORMAL</comment>
-        <translation>Het resultaat van het stapelproces is gekaderd door de referentie licht afbeelding.</translation>
+        <translation>Het resultaat van het stapelproces is gekaderd door de referentie light afbeelding.</translation>
     </message>
     <message>
         <location filename="../ResultParameters.cpp" line="80"/>
         <location filename="../ResultParameters.cpp" line="145"/>
         <source>The result of the stacking process contains all the light frames of the stack.</source>
         <comment>IDS_STACKINGMODE_MOSAIC</comment>
-        <translation>Het resultaat van het stapel proces bevat alle licht platen uit de stapel.</translation>
+        <translation>Het resultaat van het stapel proces bevat alle light platen uit de stapel.</translation>
     </message>
     <message>
         <location filename="../ResultParameters.cpp" line="90"/>
@@ -2261,7 +2697,7 @@ Wilt u ze bewaren?</translation>
         <location filename="../ui/SaveEditChanges.ui" line="52"/>
         <source>Always ask</source>
         <comment>IDC_ASKAGAIN</comment>
-        <translation>Vraag nog een keer</translation>
+        <translation>Altijd vragen</translation>
     </message>
     <message>
         <location filename="../ui/SaveEditChanges.ui" line="71"/>
@@ -2354,329 +2790,334 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <translation>Stapel Instellingen...</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="187"/>
+        <location filename="../StackRecap.cpp" line="189"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="188"/>
+        <location filename="../StackRecap.cpp" line="190"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Gain</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="206"/>
+        <location filename="../StackRecap.cpp" line="208"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="207"/>
+        <location filename="../StackRecap.cpp" line="209"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Nee</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="221"/>
+        <location filename="../StackRecap.cpp" line="223"/>
         <source>RGB Channels Background Calibration : %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>Achtergrond Calibratie RGB Kanalen: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="226"/>
+        <location filename="../StackRecap.cpp" line="228"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Per Kanaal Achtergrond Calibratie: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="231"/>
+        <location filename="../StackRecap.cpp" line="233"/>
         <source>Dark optimization: %1</source>
         <comment>IDS_RECAP_DARKOPTIMIZATION</comment>
-        <translation>Donker optimalisatie: %1</translation>
+        <translation>Dark optimalisatie: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="236"/>
+        <location filename="../StackRecap.cpp" line="238"/>
         <source>Dark Multiplication Factor: %1</source>
         <comment>IDS_RECAP_DARKMULTIPLICATIONFACTOR</comment>
-        <translation>Donker Vermenigvuldigings Factor: %1</translation>
+        <translation>Dark Vermenigvuldigings Factor: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="240"/>
+        <location filename="../StackRecap.cpp" line="242"/>
         <source>Hot Pixel detection and removal: %1</source>
         <comment>IDS_RECAP_HOTPIXELS</comment>
         <translation>Hete Pixel detectie en verwijdering: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="249"/>
+        <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
-        <translation>Het proces heeft tijdelijk %1 aan vrije ruimte nodig op de %2 schijf.\nEr is %3 beschikbaar op deze schijf.</translation>
+        <translation>Het proces heeft tijdelijk %1 aan vrije ruimte nodig op de %2 schijf.&lt;br&gt;Er is %3 beschikbaar op deze schijf.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="779"/>
+        <location filename="../StackRecap.cpp" line="261"/>
+        <location filename="../StackRecap.cpp" line="811"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Let op: de benodigde schijfruimte wordt berekend met behulp van de referentie plaat. Afhankelijk van de grootte van de resulterende afbeelding is er misschien meer ruimte nodig.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="271"/>
+        <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
-        <translation>Waarschuwing: U gebruikt donkere, platte of compensatie platen samen met JPEG bestanden.&lt;br&gt;Omdat de compressie niet constant is zal de calibratie niet werken met JPEG bestanden.</translation>
+        <translation>Waarschuwing: U gebruikt dark, flat of bias platen samen met JPEG bestanden.&lt;br&gt;Omdat de compressie niet constant is zal de calibratie niet werken met JPEG bestanden.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="279"/>
+        <location filename="../StackRecap.cpp" line="302"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>Stapel modus: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="284"/>
+        <location filename="../StackRecap.cpp" line="307"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Standaard</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="287"/>
+        <location filename="../StackRecap.cpp" line="310"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mozaïek</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="290"/>
+        <location filename="../StackRecap.cpp" line="313"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Rechthoek op maat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="293"/>
+        <location filename="../StackRecap.cpp" line="316"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Doorsnijding</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="302"/>
+        <location filename="../StackRecap.cpp" line="325"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Uitlijning methode: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="310"/>
+        <location filename="../StackRecap.cpp" line="333"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Automatisch</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="313"/>
+        <location filename="../StackRecap.cpp" line="336"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Bi-lineair</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="316"/>
+        <location filename="../StackRecap.cpp" line="339"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
-        <translation>Bi-oppervlak</translation>
+        <translation>Bi-kwadratisch</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="319"/>
+        <location filename="../StackRecap.cpp" line="342"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
-        <translation>Bi-kubus</translation>
+        <translation>Bi-kubisch</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="322"/>
+        <location filename="../StackRecap.cpp" line="345"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Geen Uitlijning</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="334"/>
+        <location filename="../StackRecap.cpp" line="357"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Drizzle x%1 ingeschakeld</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="340"/>
+        <location filename="../StackRecap.cpp" line="363"/>
         <source>The selected drizzle option is not compatible with Bayer Drizzle mode.</source>
         <comment>IDS_RECAP_WARNINGDRIZZLE</comment>
-        <translation>De geselcteerde drizzle optie komt niet overeen met de Bayer Drizzle modus.</translation>
+        <translation>De geselecteerde drizzle optie komt niet overeen met de Bayer Drizzle modus.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="352"/>
+        <location filename="../StackRecap.cpp" line="375"/>
         <source>%1 processors detected - %2 used</source>
         <comment>IDS_RECAP_DETECTEDANDUSEDPROCESSORS</comment>
         <translation>%1 processors gedetecteerd - %2 gebruikt</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="356"/>
+        <location filename="../StackRecap.cpp" line="379"/>
         <source>%1 processors detected - only one used</source>
         <comment>IDS_RECAP_DETECTEDNOTUSEDPROCESSORS</comment>
         <translation>%1 gevonden processoren - slechts één gebruikt</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="368"/>
+        <location filename="../StackRecap.cpp" line="391"/>
         <source>Comet processing : </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Komeet verwerking : </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="373"/>
+        <location filename="../StackRecap.cpp" line="396"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Lijn uit op sterren (geen specifieke verwerking)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="376"/>
+        <location filename="../StackRecap.cpp" line="399"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Lijn uit op komeet</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="379"/>
+        <location filename="../StackRecap.cpp" line="402"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Lijn uit op sterren en komeet</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="395"/>
+        <location filename="../StackRecap.cpp" line="418"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Cosmetica op hete pixels wordt toegepast (Filter = %1 px, Detectie Drempel = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="403"/>
+        <location filename="../StackRecap.cpp" line="426"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
-        <translation>Cosmetica op koude pixels wordt toegepast (Filter = %1 px, Detectie Drempel = %L1%)&lt;br&gt;</translation>
+        <translation>Cosmetica op koude pixels wordt toegepast (Filter = %1 px, Detectie Drempel = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="432"/>
+        <location filename="../StackRecap.cpp" line="462"/>
+        <source>no filter</source>
+        <translation>geen filter</translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="467"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>Stapel stap %1&lt;br&gt;  -&gt;%2 platen (%3: %4) - totale belichting: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="450"/>
-        <location filename="../StackRecap.cpp" line="494"/>
-        <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="629"/>
-        <location filename="../StackRecap.cpp" line="676"/>
-        <location filename="../StackRecap.cpp" line="731"/>
+        <location filename="../StackRecap.cpp" line="482"/>
+        <location filename="../StackRecap.cpp" line="526"/>
+        <location filename="../StackRecap.cpp" line="581"/>
+        <location filename="../StackRecap.cpp" line="661"/>
+        <location filename="../StackRecap.cpp" line="708"/>
+        <location filename="../StackRecap.cpp" line="763"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Methode: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="461"/>
+        <location filename="../StackRecap.cpp" line="493"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
-        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemidddeld.</translation>
+        <translation>Waarschuwing: De Bayer Drizzle optie is geselecteerd in de RAW DDP en kan leiden tot vreemde resultaten met een methode anders dan gemiddeld.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="481"/>
+        <location filename="../StackRecap.cpp" line="513"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; Offset: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="506"/>
-        <location filename="../StackRecap.cpp" line="576"/>
+        <location filename="../StackRecap.cpp" line="538"/>
+        <location filename="../StackRecap.cpp" line="608"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met light platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="516"/>
-        <location filename="../StackRecap.cpp" line="586"/>
+        <location filename="../StackRecap.cpp" line="548"/>
+        <location filename="../StackRecap.cpp" line="618"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
-        <translation>Waarschuwing: Gain komt niet overeen met Light foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met light platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="527"/>
+        <location filename="../StackRecap.cpp" line="559"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Geen Offset</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="536"/>
+        <location filename="../StackRecap.cpp" line="568"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Dark: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="594"/>
+        <location filename="../StackRecap.cpp" line="626"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met licht platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met light platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="603"/>
+        <location filename="../StackRecap.cpp" line="635"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Geen Dark</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="616"/>
+        <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="663"/>
+        <location filename="../StackRecap.cpp" line="695"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Dark Flat: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="641"/>
-        <location filename="../StackRecap.cpp" line="689"/>
+        <location filename="../StackRecap.cpp" line="673"/>
+        <location filename="../StackRecap.cpp" line="721"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: ISO snelheid komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: ISO snelheid komt niet overeen met flat platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="651"/>
-        <location filename="../StackRecap.cpp" line="699"/>
+        <location filename="../StackRecap.cpp" line="683"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: Donker Flat foto gain komt niet overeen met Flat foto gain</translation>
+        <translation>Waarschuwing: Gain komt niet overeen met flat platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="707"/>
+        <location filename="../StackRecap.cpp" line="739"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
-        <translation>Waarschuwing: belichting tijd komt niet overeen met platte platen</translation>
+        <translation>Waarschuwing: belichting tijd komt niet overeen met flat platen</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="719"/>
+        <location filename="../StackRecap.cpp" line="751"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Flat: %1 platen (%2: %3) belichting: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="745"/>
+        <location filename="../StackRecap.cpp" line="777"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Geen Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="760"/>
+        <location filename="../StackRecap.cpp" line="792"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
-        <translation>Geschatte Totale belichting tijd: %1&lt;br&gt;(de totale belichting tijd is berekend rekeninghoudend dat alle aangevinkte licht platen worden behouden voor het stapel proces)</translation>
+        <translation>Geschatte Totale belichting tijd: %1&lt;br&gt;(de totale belichting tijd is berekend rekeninghoudend dat alle aangevinkte light platen worden behouden voor het stapel proces)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="770"/>
+        <location filename="../StackRecap.cpp" line="802"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Het proces zal tijdelijk %1 op de %2 schijf gebruiken (%3 vrij).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="787"/>
+        <location filename="../StackRecap.cpp" line="819"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Waarschuwing: de optie om geregistreerde en gecalibreerde afbeeldingen te bewaren is geselecteerd. Let op dat u genoeg schijfruimte over heeft om de bestanden te bewaren.</translation>
@@ -2721,34 +3162,39 @@ Gebruik deze optie als u van plan bent alle bewerkingen in andere software uit t
         <translation>SIMD vectorisatie</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="51"/>
+        <location filename="../StackSettings.cpp" line="53"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="52"/>
+        <location filename="../StackSettings.cpp" line="54"/>
+        <source>Channel Combination</source>
+        <translation>Kanaalcombinatie</translation>
+    </message>
+    <message>
+        <location filename="../StackSettings.cpp" line="60"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="53"/>
+        <location filename="../StackSettings.cpp" line="61"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>Flat</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="54"/>
+        <location filename="../StackSettings.cpp" line="62"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>Bias/Offset</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="201"/>
+        <location filename="../StackSettings.cpp" line="214"/>
         <source>Select Temporary Files Folder</source>
         <comment>IDS_RECAP_SELECTTEMPFOLDER</comment>
-        <translation>Selecteer a.u.b. de map die alle tijdelijke bestanden bevattten</translation>
+        <translation>Selecteer de map voor de tijdelijke bestanden</translation>
     </message>
 </context>
 <context>
@@ -2798,7 +3244,7 @@ Dit kan niet worden omgekeerd of gestopt.</numerusform>
         <location filename="../StackingDlg.cpp" line="703"/>
         <source>Copy to clipboard</source>
         <comment>IDM_COPYTOCLIPBOARD</comment>
-        <translation>Kopier naar klembord</translation>
+        <translation>Kopieer naar klembord</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="706"/>
@@ -2819,57 +3265,57 @@ Rechtermuisknop om het menu weer te geven</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="574"/>
-        <location filename="../StackingDlg.cpp" line="1538"/>
+        <location filename="../StackingDlg.cpp" line="1524"/>
         <source>%1 does not exist or is not a file</source>
-        <translation>%1 niet bestaat of geen bestand is</translation>
+        <translation>%1 bestaat niet of is geen bestand</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1547"/>
+        <location filename="../StackingDlg.cpp" line="1533"/>
         <source>Failed to load image %1</source>
         <translation>Kan afbeelding %1 niet laden</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1870"/>
+        <location filename="../StackingDlg.cpp" line="1857"/>
         <source>Light Frames: %1      -      Dark Frames: %2      -      Flat Frames: %3      -   Dark Flat Frames: %4   -      Offset/Bias Frames: %5</source>
         <comment>IDS_LISTINFO</comment>
         <translation>Light Platen:%1      -      Dark Platen: %2      -      Flat Platen:%3      -   Dark Flat Platen: %4   -      Offset/Bias Platen: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2278"/>
+        <location filename="../StackingDlg.cpp" line="2274"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
-        <translation>Niet al uw gecontroleerde lichtframes hebben een berekende kwaliteit. U moet uw lichtframes opnieuw registreren.</translation>
+        <translation>Niet voor al uw aangevinkte light platen is een kwaliteit berekend. U moet uw light platen opnieuw registreren.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1503"/>
+        <location filename="../StackingDlg.cpp" line="1489"/>
         <source>Loading %1</source>
         <comment>IDS_LOADPICTURE</comment>
         <translation>Laden %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1611"/>
+        <location filename="../StackingDlg.cpp" line="1597"/>
         <source>File %1 was not loaded because it was already loaded in group %2 (%3)</source>
         <translation>Bestand %1 is niet geladen omdat het al was geladen in groep %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1642"/>
+        <location filename="../StackingDlg.cpp" line="1628"/>
         <source>Open Light Frames...</source>
         <comment>IDS_TITLE_OPENLIGHTFRAMES</comment>
         <translation>Open Light Platen...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1645"/>
+        <location filename="../StackingDlg.cpp" line="1631"/>
         <source>Open Dark Frames...</source>
         <comment>IDS_TITLE_OPENDARKFRAMES</comment>
         <translation>Open Dark Platen...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1663"/>
+        <location filename="../StackingDlg.cpp" line="1649"/>
         <source>Open Dark Flat Frames...</source>
         <comment>IDS_TITLE_OPENDARKFLATFRAMES</comment>
         <translation>Open Dark Flat Platen...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1651"/>
+        <location filename="../StackingDlg.cpp" line="1637"/>
         <source>Open Flat Frames...</source>
         <comment>IDS_TITLE_OPENFLATFRAMES</comment>
         <translation>Open Flat Platen...</translation>
@@ -2891,7 +3337,7 @@ Rechtermuisknop om het menu weer te geven</translation>
         <translation>Vlakke contourgrafiek</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingDlg.cpp" line="1033"/>
+        <location filename="../StackingDlg.cpp" line="1019"/>
         <source>%n files selected</source>
         <comment>IDS_MULTIPLEFILESELECTED</comment>
         <translation>
@@ -2900,13 +3346,13 @@ Rechtermuisknop om het menu weer te geven</translation>
         </translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1657"/>
+        <location filename="../StackingDlg.cpp" line="1643"/>
         <source>Open Bias Frames...</source>
         <comment>IDS_TITLE_OPENBIASFRAMES</comment>
         <translation>Open Offset Platen...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1883"/>
+        <location filename="../StackingDlg.cpp" line="1870"/>
         <source>Light Frames: %1
 Dark Frames: %2
 Flat Frames: %3
@@ -2920,42 +3366,42 @@ Dark Flat Platen: %4
 Offset/Bias Platen: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1966"/>
+        <location filename="../StackingDlg.cpp" line="1953"/>
         <source>Open another File List...</source>
         <comment>ID_FILELIST_OPENANOTHERFILELIST</comment>
         <translation>Open andere Bestand Lijst...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2114"/>
+        <location filename="../StackingDlg.cpp" line="2105"/>
         <source>Save file list</source>
         <translation>Bestandenlijst opslaan</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2149"/>
+        <location filename="../StackingDlg.cpp" line="2141"/>
         <source>DeepSkyStacker version %1 is available for download.</source>
         <comment>IDS_VERSIONAVAILABLE</comment>
         <translation>DeepSkyStacker versie %1 is beschikbaar om te downloaden.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2166"/>
+        <location filename="../StackingDlg.cpp" line="2158"/>
         <source>Internet version check error code %1:
 %2</source>
         <translation>Versie controle internetfoutcode %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2267"/>
+        <location filename="../StackingDlg.cpp" line="2263"/>
         <source>Total registering time: %1 %2</source>
         <translation>Totale registratietijd: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2294"/>
+        <location filename="../StackingDlg.cpp" line="2290"/>
         <source>You must check light frames to register them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED2</comment>
         <translation>U moet light platen aanvinken om te registreren.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2354"/>
+        <location filename="../StackingDlg.cpp" line="2347"/>
         <source>The following folder(s) are read-only:
 %1
 DeepSkyStacker needs to create files in these folders during its processing.</source>
@@ -2965,19 +3411,19 @@ DeepSkyStacker needs to create files in these folders during its processing.</so
 DeepSkyStacker moet bestanden aanmaken in deze map(pen) gedurende de bewerking.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2375"/>
+        <location filename="../StackingDlg.cpp" line="2368"/>
         <source>The checked pictures are not compatible: %1.</source>
         <comment>IDS_ERROR_NOTCOMPATIBLE</comment>
         <translation>De aangevinkte afbeeldingen zijn niet compatibel: %1.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2379"/>
+        <location filename="../StackingDlg.cpp" line="2372"/>
         <source>You must check light frames to stack them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED</comment>
         <translation>U moet light platen aanvinken om te stapelen.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2427"/>
+        <location filename="../StackingDlg.cpp" line="2420"/>
         <source>You have made some changes to the %1 file list and/or to the settings.
 
 Do you want to save the changes?</source>
@@ -2987,18 +3433,18 @@ Do you want to save the changes?</source>
 Wilt u deze veranderingen bewaren?</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2554"/>
+        <location filename="../StackingDlg.cpp" line="2573"/>
         <source>Total stacking time: %1 %2</source>
         <translation>Totale stapeltijd: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2581"/>
+        <location filename="../StackingDlg.cpp" line="2600"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Bewaren Uiteindelijke afbeelding in %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2651"/>
+        <location filename="../StackingDlg.cpp" line="2670"/>
         <source>Exception caught in function: %1
 %2 (line %3):
 
@@ -3033,7 +3479,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="57"/>
         <source>Median</source>
         <comment>IDC_MEDIAN</comment>
-        <translation>Rechtlijnig</translation>
+        <translation>Mediaan</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="93"/>
@@ -3051,7 +3497,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="133"/>
         <source>Median Kappa-Sigma clipping</source>
         <comment>IDC_MEDIANSIGMACLIPPING,</comment>
-        <translation>Rechtlijnig Kappa-Sigma afbreken</translation>
+        <translation>Mediaan Kappa-Sigma afbreken</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="166"/>
@@ -3076,7 +3522,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <source>Entropy Weighted Average
 (High Dynamic Range)</source>
         <comment>IDC_ENTROPYAVERAGE</comment>
-        <translation>Afnemend Gewogen Gemiddelde
+        <translation>Entropie-gewogen Gemiddelde
 (Hoog Dynamisch Bereik)</translation>
     </message>
     <message>
@@ -3108,7 +3554,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="324"/>
         <source>Dark Optimisation</source>
         <comment>IDC_DARKOPTIMIZATION</comment>
-        <translation>Donker Optimalisatie</translation>
+        <translation>Dark Optimalisatie</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="331"/>
@@ -3126,7 +3572,7 @@ Wilt u deze veranderingen bewaren?</translation>
         <location filename="../ui/StackingParameters.ui" line="358"/>
         <source>Dark Multiplication Factor</source>
         <comment>IDC_USEDARKFACTOR</comment>
-        <translation>Donker Vermenigvuldigings Factor</translation>
+        <translation>Dark Vermenigvuldigings Factor</translation>
     </message>
     <message>
         <location filename="../StackingParameters.cpp" line="18"/>
@@ -3170,7 +3616,7 @@ The pixels are then averaged.</source>
         <comment>IDS_TOOLTIP_MEDIANKAPPASIGMA</comment>
         <translation>De pixels buiten de drempel:
 [Gemiddelde-%1*%2 , Gemiddelde+%1*%2 ]
-zijn herhaaldelijk vervangen door de gemiddelde waarde.
+zijn herhaaldelijk vervangen door de mediaan.
 
 De pixels zijn daarna gemiddeld.</translation>
     </message>
@@ -3225,7 +3671,7 @@ in vergelijking tot de standaard deviatie (%1).</translation>
     <message>
         <location filename="../ui/StarMaskDlg.ui" line="185"/>
         <source>Maximum size of a star</source>
-        <translation>Maximum Afmating van een Ster</translation>
+        <translation>Maximum Afmeting van een Ster</translation>
     </message>
     <message>
         <location filename="../ui/StarMaskDlg.ui" line="245"/>
@@ -3367,7 +3813,7 @@ Klik met de rechtermuisknop om gedrag te veranderen.</translation>
         <location filename="../toolbar.cpp" line="174"/>
         <source>Don&apos;t save</source>
         <comment>ID_SAVECONTEXT_DONTSAVEWITHOUTASKING</comment>
-        <translation>Niet bewaren zonder te vragen</translation>
+        <translation>Niet bewaren</translation>
     </message>
     <message>
         <location filename="../toolbar.cpp" line="178"/>
@@ -3390,25 +3836,30 @@ U kunt waarschijnlijk een andere krijgen of de definitieve versie van de website
         <source>Do you want DeepSkyStacker to check if a newer version is available at startup?
 (You can enable or disable this option later from the About box)</source>
         <comment>IDS_CHECKVERSION</comment>
-        <translation>Wilt u dat DeepSkyStacker bij het opstarten controleerd of er een nieuwe versie beschikbaar is?
+        <translation>Wilt u dat DeepSkyStacker bij het opstarten controleert of er een nieuwe versie beschikbaar is?
 (U kan deze optie later aan of uit zetten in het &quot;Over DeepSkyStacker&quot; venster)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="516"/>
+        <location filename="../DeepSkyStacker.cpp" line="556"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Sponsor DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="683"/>
-        <location filename="../DeepSkyStacker.cpp" line="686"/>
+        <location filename="../DeepSkyStacker.cpp" line="723"/>
+        <location filename="../DeepSkyStacker.cpp" line="726"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
-        <translation type="unfinished"></translation>
+        <translation>DeepSkyStacker Help_NL.chm</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="375"/>
+        <location filename="../DeepSkyStacker.cpp" line="754"/>
+        <source>english/userguide.htm</source>
+        <translation>dutch/userguide.htm</translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStacker.cpp" line="387"/>
         <source>%1 does not exist or is not a file</source>
-        <translation>%1 niet bestaat of geen bestand is</translation>
+        <translation>%1 bestaat niet of is geen bestand</translation>
     </message>
 </context>
 <context>
@@ -3590,7 +4041,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="468"/>
         <source>You are trying to create a comet image aligned on the stars and the comet from %1 light frame(s)</source>
         <comment>IDS_RECO_COMETSTARSMANY_REASON</comment>
-        <translation>U probeert een komeet afbeelding te maken uitgelijnd  op de sterren en de komeet uit %1 licht afbeelding(en)</translation>
+        <translation>U probeert een komeet afbeelding te maken uitgelijnd  op de sterren en de komeet uit %1 light afbeelding(en)</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="475"/>
@@ -3607,7 +4058,7 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="631"/>
         <source>Use Median combination method</source>
         <comment>IDS_RECO_USEMEDIAN</comment>
-        <translation>Gebruik Rechtlijnige combinatie methode</translation>
+        <translation>Gebruik Mediaan combinatie methode</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="501"/>
@@ -3633,13 +4084,13 @@ Maak de map zelf met:
         <location filename="../RecommendedSettings.cpp" line="622"/>
         <source>Use Median Kappa-Sigma clipping combination method</source>
         <comment>IDS_RECO_USESIGMAMEDIAN</comment>
-        <translation>Gebruik Kappa-Sigma-Afbreek Rechtlijnige combinatie methode</translation>
+        <translation>Gebruik Mediaan Kappa-Sigma-Afbreek combinatie methode</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="583"/>
         <source>You are creating a master bias from %1 bias frame(s)</source>
         <comment>IDS_RECO_BIAS_REASON</comment>
-        <translation>U maakt een master bais uit %1 bias afbeelding(en)</translation>
+        <translation>U maakt een master bias uit %1 bias afbeelding(en)</translation>
     </message>
     <message>
         <location filename="../RecommendedSettings.cpp" line="615"/>
@@ -3670,6 +4121,47 @@ Maak de map zelf met:
         <source>You are stacking grayscale images and they may have slightly different background values</source>
         <comment>IDS_RECO_PERCHANNELCALIBRATIONGRAY_REASON</comment>
         <translation>U stapelt grijstint afbeeldingen deze kunnen een klein verschil hebben in achtergrond waarden</translation>
+    </message>
+</context>
+<context>
+    <name>StarColourDownload</name>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="111"/>
+        <location filename="../StarColourDownload.cpp" line="138"/>
+        <source>The download is not the expected file.</source>
+        <translation>De download is niet het verwachte bestand.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="158"/>
+        <source>To correct the colours, DeepSkyStacker needs a file of the colours of stars from the Gaia catalogue. Do you want to download it now?
+
+Size: %1
+Location: %2
+
+Credit: ESA/Gaia/DPAC. The licence of this data (CC BY-NC 3.0 IGO) doesn&apos;t allow commercial use.</source>
+        <translation>Om de kleuren te corrigeren heeft DeepSkyStacker een bestand nodig met de kleuren van sterren uit de Gaia-catalogus. Wilt u dit nu downloaden?
+
+Grootte: %1
+Locatie: %2
+
+Bron: ESA/Gaia/DPAC. De licentie van deze gegevens (CC BY-NC 3.0 IGO) staat geen commercieel gebruik toe.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="166"/>
+        <source>Downloading the star colours ...</source>
+        <translation>De sterkleuren worden gedownload ...</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="167"/>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="193"/>
+        <source>The star colours couldn&apos;t be downloaded.
+%1</source>
+        <translation>De sterkleuren konden niet worden gedownload.
+%1</translation>
     </message>
 </context>
 </TS>

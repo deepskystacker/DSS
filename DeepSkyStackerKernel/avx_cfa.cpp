@@ -101,7 +101,6 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 	std::uint16_t* pRed = REVERSE == 0 ? cfaData.redCfaLine(0) : cfaData.blueCfaLine(0); // REVERSE==0: RGGB/GBRG, REVERSE==1: BGGR/GRBG
 	std::uint16_t* pGreen = cfaData.greenCfaLine(0);
 	std::uint16_t* pBlue = REVERSE == 0 ? cfaData.blueCfaLine(0) : cfaData.redCfaLine(0);
-	std::int16_t prevRowMask = lineStart == 0 ? 0x0 : -1;
 
 	const auto extract0 = [](const __m256i x) -> int { return _mm256_cvtsi256_si32(x); };
 	const auto extract15 = [](const __m256i x) -> int { return _mm256_extract_epi16(x, 15); };
@@ -112,13 +111,17 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 		_mm256_storeu_si256(reinterpret_cast<__m256i*>(pGreen), g);
 		_mm256_storeu_si256(reinterpret_cast<__m256i*>(pBlue), b);
 	};
-	const auto loadRemainingPixels = [remainingPixels](const std::uint16_t* pgray, const bool doLoad) -> __m256i
+	const auto loadRemainingPixels = [remainingPixels](const std::uint16_t* pgray) -> __m256i
 	{
-		if (!doLoad)
-			return _mm256_setzero_si256();
-		__m256i vec = _mm256_setzero_si256();
-		memcpy(&vec, pgray, remainingPixels * sizeof(pGray[0]));
-		return vec;
+		std::array<std::uint16_t, VecSize> pixels{};
+		memcpy(pixels.data(), pgray, remainingPixels * sizeof(pgray[0]));
+		// Right neighbour of the last pixel of the line: mirrored, see below.
+		pixels[remainingPixels] = *(pgray + remainingPixels - 2);
+		return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(pixels.data()));
+	};
+	const auto loadVector = [](const std::uint16_t* const pgray) -> __m256i
+	{
+		return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(pgray));
 	};
 	const auto storeRemainingPixel = [remainingPixels, &pRed, &pGreen, &pBlue](const auto rgbVec) -> void
 	{
@@ -163,17 +166,20 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 			}
 		};
 
-		const std::int16_t nextRowMask = lineNdx == height - 1 ? 0x0 : -1; // Prevent loading pixels of the following row if the current one is already the last.
+		// The pixels at the borders of the frame have no neighbours on one side. The frame is mirrored there, e.g. column 1 is
+		// used in place of column -1. As both have the same Bayer colors, the missing colors are interpolated from the neighbours
+		// that do exist. (With zeros instead, the border pixels would get only about half of the missing colors.)
+		const std::ptrdiff_t lineLength = static_cast<std::ptrdiff_t>(width);
+		const std::ptrdiff_t prevRow = lineNdx == 0 ? lineLength : -lineLength; // Offsets to the previous and to the following row.
+		const std::ptrdiff_t nextRow = lineNdx == height - 1 ? -lineLength : lineLength;
 
-		thisRowCurrent = _mm256_setzero_si256();
-		thisRowNext = _mm256_loadu_si256(reinterpret_cast<__m256i*>(const_cast<std::uint16_t *>(pGray)));
-		thisRowLast = 0;
-		prevRowCurrent = _mm256_setzero_si256();
-		prevRowNext = _mm256_maskload_epi32(reinterpret_cast<int*>(const_cast<std::uint16_t*>(pGray - width)), _mm256_set1_epi32(prevRowMask)); // Load entire vector or nothing.
-		prevRowLast = 0;
-		nextRowCurrent = _mm256_setzero_si256();
-		nextRowNext = _mm256_maskload_epi32(reinterpret_cast<int*>(const_cast<std::uint16_t*>(pGray + width)), _mm256_set1_epi32(nextRowMask)); // Load entire vector or nothing.
-		nextRowLast = 0;
+		// The last element of the "current" vectors becomes the left neighbour of the first pixel -> pixel 1 of the line.
+		thisRowCurrent = _mm256_set1_epi16(static_cast<std::int16_t>(pGray[1]));
+		thisRowNext = loadVector(pGray);
+		prevRowCurrent = _mm256_set1_epi16(static_cast<std::int16_t>(pGray[prevRow + 1]));
+		prevRowNext = loadVector(pGray + prevRow);
+		nextRowCurrent = _mm256_set1_epi16(static_cast<std::int16_t>(pGray[nextRow + 1]));
+		nextRowNext = loadVector(pGray + nextRow);
 
 		pRed = REVERSE == 0 ? cfaData.redCfaLine(row) : cfaData.blueCfaLine(row); // REVERSE==0: RGGB/GBRG, REVERSE==1: BGGR/GRBG
 		pGreen = cfaData.greenCfaLine(row);
@@ -183,13 +189,13 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 		{
 			thisRowLast = extract15(thisRowCurrent);
 			thisRowCurrent = thisRowNext;
-			thisRowNext = _mm256_loadu_si256(reinterpret_cast<__m256i*>(const_cast<std::uint16_t*>(pGray + VecSize)));
+			thisRowNext = loadVector(pGray + VecSize);
 			prevRowLast = extract15(prevRowCurrent);
 			prevRowCurrent = prevRowNext;
-			prevRowNext = _mm256_maskload_epi32(reinterpret_cast<int*>(const_cast<std::uint16_t*>(pGray + VecSize - width)), _mm256_set1_epi32(prevRowMask));
+			prevRowNext = loadVector(pGray + VecSize + prevRow);
 			nextRowLast = extract15(nextRowCurrent);
 			nextRowCurrent = nextRowNext;
-			nextRowNext = _mm256_maskload_epi32(reinterpret_cast<int*>(const_cast<std::uint16_t*>(pGray + VecSize + width)), _mm256_set1_epi32(nextRowMask));
+			nextRowNext = loadVector(pGray + VecSize + nextRow);
 
 			storePixel(debayer(thisRowLast, thisRowCurrent, extract0(thisRowNext), prevRowLast, prevRowCurrent, extract0(prevRowNext), nextRowLast, nextRowCurrent, extract0(nextRowNext)));
 		}
@@ -203,15 +209,17 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 
 		if (remainingPixels == 0)
 		{
-			// Last full vector
-			storePixel(debayer(thisRowLast, thisRowCurrent, 0, prevRowLast, prevRowCurrent, 0, nextRowLast, nextRowCurrent, 0));
+			// Last full vector, the right neighbour of its last pixel is mirrored.
+			constexpr size_t Mirrored = VecSize - 2;
+			storePixel(debayer(thisRowLast, thisRowCurrent, pGray[Mirrored], prevRowLast, prevRowCurrent, *(pGray + prevRow + Mirrored),
+				nextRowLast, nextRowCurrent, *(pGray + nextRow + Mirrored)));
 			pGray += VecSize;
 		}
 		else
 		{
-			thisRowNext = loadRemainingPixels(pGray + VecSize, true);
-			prevRowNext = loadRemainingPixels(pGray + VecSize - width, prevRowMask != 0);
-			nextRowNext = loadRemainingPixels(pGray + VecSize + width, nextRowMask != 0);
+			thisRowNext = loadRemainingPixels(pGray + VecSize);
+			prevRowNext = loadRemainingPixels(pGray + VecSize + prevRow);
+			nextRowNext = loadRemainingPixels(pGray + VecSize + nextRow);
 
 			// Last full vector
 			storePixel(debayer(thisRowLast, thisRowCurrent, extract0(thisRowNext), prevRowLast, prevRowCurrent, extract0(prevRowNext), nextRowLast, nextRowCurrent, extract0(nextRowNext)));
@@ -224,8 +232,6 @@ int Avx256CfaProcessing::interpolateGrayCFA2Color(const size_t lineStart, const 
 			// Process last few pixels that are less than a full vector.
 			storeRemainingPixel(debayer(extract15(thisRowCurrent), thisRowNext, 0, extract15(prevRowCurrent), prevRowNext, 0, extract15(nextRowCurrent), nextRowNext, 0));
 		}
-
-		prevRowMask = -1;
 	}
 	return 0;
 }

@@ -54,6 +54,9 @@
 #include "PlateSolveDirectory.h"
 #include "BitmapExt.h"
 #include "dssbase.h"
+#include "ChannelStackingEngine.h"
+#include "RobustStatistics.h"
+#include <QScopeGuard>
 
 #include <skyshot/hints.hpp>
 #include <skyshot/image_io.hpp>
@@ -516,11 +519,10 @@ namespace
 		diffs.reserve((height / RowStep + 1) * (width / ColumnStep + 1));
 		for (size_t y = 0; y < height; y += RowStep)
 			for (size_t x = 0; x + 1 < width; x += ColumnStep)
-				diffs.push_back(static_cast<float>(std::abs(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y))));
+				diffs.push_back(static_cast<float>(bitmap.getUncheckedValue(x + 1, y) - bitmap.getUncheckedValue(x, y)));
 
-		const auto median = diffs.begin() + diffs.size() / 2;
-		std::ranges::nth_element(diffs, median);
-		return 1.4826 * static_cast<double>(*median) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
+		// The differences are as likely to be positive as negative, so their centre is 0
+		return DSS::MadToSigma * DSS::medianAbsoluteDeviation(std::move(diffs), 0.0) / std::numbers::sqrt2 / 256.0; // getUncheckedValue() is in [0, 256).
 	}
 }
 
@@ -1137,10 +1139,10 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 }
 
 //
-// Register the picture by plate solving it.  The stars recorded are those that
-// the solver identified in its catalogue, so noise, hot pixels, satellite
-// trails and the like are left out.  Their positions and brightness are as
-// measured in this image.
+// Register the picture by plate solving it.  The stars recorded are the
+// brightest of those that the solver identified in its catalogue, so noise,
+// hot pixels, satellite trails and the like are left out.  Their positions and
+// brightness are as measured in this image.
 //
 // grayImage holds the luminance in the range [0, 65536).  If the image can't
 // be solved no stars are recorded.
@@ -1294,7 +1296,14 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 		stars.insert(std::move(star));
 	}
 
-	m_vStars.assign(stars.cbegin(), stars.cend());
+	//
+	// The solver can identify a very large number of stars, so only keep the
+	// brightest ones, still ordered by position.
+	//
+	m_vStars.resize(std::min(stars.size(), MaxNumberOfConsideredStars));
+	std::ranges::partial_sort_copy(stars, m_vStars, CompareStarLuminancy);
+	std::ranges::sort(m_vStars);
+
 	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
 }
@@ -1972,6 +1981,20 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		return true;
 	};
 
+	//
+	// With channel combination each stack has the lights of one filter, so the title says which.
+	// Only the title is set, as the bar goes on through the lights of all the filters.
+	//
+	const std::vector<QString> filters = tasks.isChannelCombining() ? tasks.lightFilters() : std::vector<QString>{};
+	const auto showFilter = [pProgress, &filters, &strText](const CStackingInfo& stack)
+	{
+		if (pProgress == nullptr || filters.empty())
+			return;
+		pProgress->setSubject(DSS::filterSubject(stack.m_pLightTask->m_filterName, filters));
+		pProgress->setTitle(strText);
+	};
+	const auto removeFilter = qScopeGuard([pProgress] { if (pProgress != nullptr) pProgress->setSubject({}); });
+
 	bool bResult = true;
 	//
 	// Check if there is a reference frame set by the user.
@@ -1984,6 +2007,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		{
 			if (referenceFrame.compare(frame.filePath.generic_u16string()) == 0)
 			{
+				showFilter(*it);
 				CMasterFrames masterFrames;
 				masterFrames.LoadMasters(*it, subBar(pProgress));
 				DoRegister(ReadTask(&frame, subBar(pProgress)), masterFrames, *it, 0, true); // true = this is the reference frame.
@@ -1999,6 +2023,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (it->m_pLightTask == nullptr || it->m_pLightTask->m_vBitmaps.empty())
 			continue;
 
+		showFilter(*it);
 		CMasterFrames MasterFrames;
 		MasterFrames.LoadMasters(*it, subBar(pProgress));
 

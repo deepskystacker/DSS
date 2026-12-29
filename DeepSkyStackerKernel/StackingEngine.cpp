@@ -4,6 +4,8 @@
 
 #include "MasterFrames.h"
 #include "MatchingStars.h"
+#include "MosaicAlign.h"
+#include "MosaicSky.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -25,6 +27,7 @@
 #include "AHDDemosaicing.h"
 #include "BitmapIterator.h"
 #include "wcsinfo.h"
+#include "ChannelCombine.h"
 
 #if !defined(__cpp_lib_atomic_ref)
 #include <boost/atomic/atomic_ref.hpp>
@@ -697,10 +700,27 @@ namespace
 		return true;
 	}
 
+	// How many times bigger the pixels of the frame must be made to match the pixel scale of the
+	// reference.  The scale of a rendered pixel is the WCS pixel scale times the super-pixel binning.
+	double resampleFactorFor(const CLightFrameInfo& frame, const CLightFrameInfo& reference)
+	{
+		if (!frame.wcsInfo.ok || !reference.wcsInfo.ok)
+			return 1.0;
+		const double frameScale = frame.wcsInfo.pixelScale() * (frame.IsSuperPixel() ? 2 : 1);
+		const double referenceScale = reference.wcsInfo.pixelScale() * (reference.IsSuperPixel() ? 2 : 1);
+		if (referenceScale <= 0.0 || frameScale <= 0.0)
+			return 1.0;
+		const double factor = frameScale / referenceScale;
+		// Within 1 % is the same scale
+		return std::fabs(factor - 1.0) < 0.01 ? 1.0 : factor;
+	}
+
 	// Returns:
 	//   true:  offsets have been computed.
 	//   false: offset calculation was stopped by pressing "Cancel".
-	bool computeOffsets(CStackingEngine* const pStackingEngine, DSS::ProgressBars* const pProg, const int nrBitmaps)
+	//
+	// mosaic: frames may be aligned in different ways, see below.
+	bool computeOffsets(CStackingEngine* const pStackingEngine, DSS::ProgressBars* const pProg, const int nrBitmaps, const bool mosaic)
 	{
 		ZFUNCTRACE_RUNTIME();
 		const int nrProcessors = Multitask::GetNrProcessors();
@@ -711,7 +731,8 @@ namespace
 
 		//
 		// Check if all the bitmaps have valid WCS valid information.
-		// If not, we will not use the WCS information for the offset calculation, even for those bitmaps that have it.
+		// If not, we will not use the WCS information for the offset calculation, even for those bitmaps that have it,
+		// except for a mosaic (see mixedAlignment below).
 		//
 		bool haveWCS = true;
 		for (const auto& bitmap : pStackingEngine->LightFrames())
@@ -723,10 +744,32 @@ namespace
 			}
 		}
 		Workspace workspace;
-		bool useWCS = workspace.value("Stacking/UseWCS", true).toBool();
+		// Channel combination aligns everything on the one reference frame by WCS, always
+		bool useWCS = pStackingEngine->channelMode() || workspace.value("Stacking/UseWCS", true).toBool();
 
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
 		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
+
+		//
+		// In a mosaic where only some of the frames have WCS information, use it for those, and match the stars of
+		// the others.
+		//
+		// Normally it is all or nothing, because the two ways of aligning don't give exactly the same result: a plate
+		// solution may be off by a fraction of a pixel, or more if the optics have a lot of distortion.  If all the
+		// frames show the same stars nothing is gained by mixing the two, but the stars might get less sharp.
+		//
+		// In a mosaic there is much to gain: many frames don't overlap the reference frame, so star matching can't
+		// align them directly, whereas a plate solution places a frame wherever it is.  The frames that neither of
+		// the two can align now are aligned later, using their neighbours (alignRemainingMosaicFrames()).
+		//
+		// This needs a plate solved reference frame: a plate solution says where a frame is in the sky, and that only
+		// tells us where it is in relation to the reference frame if we know where that is in the sky too.
+		//
+		// Channel combination is excluded as it never uses star matching.
+		//
+		const bool mixedAlignment = mosaic && useWCS && !haveWCS && referenceWCSInfo.ok && !pStackingEngine->channelMode();
+		if (mixedAlignment)
+			ZTRACE_RUNTIME("Mosaic with only some plate solved frames: using WCS information for those, and star matching for the others");
 
 		if (pProg != nullptr)
 			pProg->setMainProgress(0, strText);
@@ -743,8 +786,16 @@ namespace
 				pProg->setMainProgress(nLoopCount.load(), strText);
 
 			bool offsetComputed = false;
-			
-			if (haveWCS && useWCS)
+
+			// Whether both this frame and the reference frame have WCS information that is to be used.  With mixed
+			// alignment this differs from frame to frame, otherwise it is the same for all of them.
+			const bool frameHasWCS = haveWCS || (mixedAlignment && lightFrames[i].wcsInfo.ok);
+			lightFrames[i].alignedByWCS = false;
+
+			// In channel mode the WCS is the only way: star matching can't match frames of
+			// different filters, or scales, and what it found would be for the frame before
+			// it was resampled.  A frame the WCS can't place is left out instead.
+			if ((frameHasWCS && useWCS) || pStackingEngine->channelMode())
 			{
 				// Get a reference to the current Frameinfo of this bitmap
 				CLightFrameInfo& frameInfo = lightFrames[i];
@@ -755,9 +806,15 @@ namespace
 				// reference frame from the WCS information of the two frames.
 				// There is none if e.g. a matrix is singular, or one frame is
 				// a mirror image of the other.
-				const auto wcsTransformation = wcsInfo.transformationTo(referenceWCSInfo,
-					frameInfo.RenderedWidth(), frameInfo.RenderedHeight(),
-					frameInfo.IsSuperPixel() ? 2 : 1, lightFrames[0].IsSuperPixel() ? 2 : 1);
+				// With channel combination frames of a different scale to the reference
+				// are resampled to it before stacking, so the transformation is for the
+				// resampled image: its pixels are 1 / resampleFactor of a rendered pixel.
+				if (pStackingEngine->channelMode())
+					frameInfo.resampleFactor = resampleFactorFor(frameInfo, lightFrames[0]);
+				const auto wcsTransformation = frameHasWCS ? wcsInfo.transformationTo(referenceWCSInfo,
+					frameInfo.StackedWidth(), frameInfo.StackedHeight(),
+					(frameInfo.IsSuperPixel() ? 2.0 : 1.0) / frameInfo.resampleFactor, lightFrames[0].IsSuperPixel() ? 2 : 1)
+					: std::nullopt;
 				const bool wcsUsable = wcsTransformation.has_value();
 
 				if (wcsUsable)
@@ -768,16 +825,17 @@ namespace
 					// transformation that star matching produces.
 					//
 					frameInfo.m_BilinearParameters = *wcsTransformation;
+					frameInfo.alignedByWCS = true;
 					wcsTransformation->Offsets(frameInfo.m_fXOffset, frameInfo.m_fYOffset);
-					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.RenderedWidth());
+					frameInfo.m_fAngle = wcsTransformation->Angle(frameInfo.StackedWidth());
 					ZTRACE_RUNTIME("Frame %d WCS offset to reference frame: x=%.3f, y=%.3f, rotation: %.3f deg",
 						i, frameInfo.m_fXOffset, frameInfo.m_fYOffset, frameInfo.m_fAngle * 180.0 / std::numbers::pi);
 				}
 				else
-					ZTRACE_RUNTIME("Frame %d: no usable transformation from WCS information, using star matching", i);
+					ZTRACE_RUNTIME("Frame %d: no usable transformation from WCS information", i);
 
-				// If the WCS was unusable, fall back to star matching.
-				offsetComputed = wcsUsable || pStackingEngine->ComputeLightFrameOffset(i);
+				// If the WCS was unusable, fall back to star matching (but not in channel mode).
+				offsetComputed = wcsUsable || (!pStackingEngine->channelMode() && pStackingEngine->ComputeLightFrameOffset(i));
 			}
 			else
 			{
@@ -822,7 +880,119 @@ namespace
 	};
 }
 
-void CStackingEngine::ComputeOffsets()
+//
+// In a mosaic, frames may not overlap the reference frame at all (or not enough),
+// in particular if the reference frame is not in the centre.  This aligns them by
+// means of the frames between them and the reference frame, see MosaicAlign.h.
+//
+// It also improves the frames that do match the reference frame, but only have a
+// narrow overlap with it.  So it is needed even if there are no frames missing.
+//
+// If the mosaic has plate solved frames, these have been placed already, wherever
+// they are, and help to align the frames around them that could not be solved.
+//
+// It is only done in mosaic mode: in the other modes the result does not extend
+// beyond the reference frame, or is even limited to what all the frames have in
+// common, so there such frames are of no use.
+//
+// The first nrBitmaps of bitmapsToStack are those that are to be stacked.
+//
+// Returns false if it was cancelled.
+//
+bool CStackingEngine::alignRemainingMosaicFrames(const int nrBitmaps)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	const size_t nrWanted = std::min(static_cast<size_t>(std::max(nrBitmaps, 0)), bitmapsToStack.size());
+
+	// If all the frames were placed by their plate solutions there is nothing to do, as
+	// those are never changed.  Frame 0 is the reference frame, which needs no alignment.
+	if (std::ranges::all_of(bitmapsToStack | std::views::take(nrWanted) | std::views::drop(1),
+		[](const CLightFrameInfo& bitmap) { return !bitmap.m_bDisabled && bitmap.alignedByWCS; }))
+		return true;
+
+	const int width = bitmapsToStack[0].RenderedWidth();
+	const int height = bitmapsToStack[0].RenderedHeight();
+
+	// The elements have the same index as in bitmapsToStack, which is already sorted
+	// by quality.  The frames that aren't among the best x % are included too, as
+	// one of them may be the only link between two parts of the mosaic.
+	std::vector<DSS::MosaicFrame> frames(bitmapsToStack.size());
+	for (size_t i = 0; i < frames.size(); ++i)
+	{
+		const CLightFrameInfo& bitmap = bitmapsToStack[i];
+		DSS::MosaicFrame& frame = frames[i];
+		frame.wanted = i < nrWanted;
+		if (i == 0)
+			frame.toReference = CBilinearParameters{};	// The identity
+		else if (frame.wanted && !bitmap.m_bDisabled)
+		{
+			frame.toReference = bitmap.m_BilinearParameters;
+			// Makes sure that a transformation from a plate solution isn't changed
+			frame.plateSolved = bitmap.alignedByWCS;
+		}
+
+		// Frames of a different size are left without stars, so they are ignored: all the
+		// transformations here are in units of the one frame size.
+		if (bitmap.RenderedWidth() != width || bitmap.RenderedHeight() != height)
+			continue;
+
+		// Sort a copy, as the order of the stars in the frame matters elsewhere
+		STARVECTOR stars = bitmap.m_vStars;
+		std::ranges::sort(stars, CompareStarLuminancy);
+		frame.stars.reserve(stars.size());
+		for (const CStar& star : stars)
+			frame.stars.emplace_back(star.m_fX, star.m_fY);
+	}
+
+	const QString strText(QCoreApplication::translate("StackingEngine", "Aligning the frames that don't overlap the reference frame"));
+	bool started = false;
+	const auto progress = [this, &strText, &started](const int aligned, const int total) -> bool
+	{
+		if (m_pProgress == nullptr)
+			return true;
+		if (!started)
+			m_pProgress->beginMain(strText, total, true);
+		started = true;
+		m_pProgress->setMainProgress(aligned, strText);
+		return !m_pProgress->isCanceled();
+	};
+
+	// With the "bilinear" setting and above more than linear transformations are allowed.
+	// The choice between "bilinear", "bisquared" and "bicubic" makes no difference: which
+	// kind is safe to use for a frame depends on where in the frame the overlaps are.
+	const bool allowBilinear = GetTransformationType() != TT_LINEAR;
+	const bool completed = DSS::alignMosaicFrames(frames, width, height, allowBilinear, progress);
+
+	for (size_t i = 1; i < nrWanted; ++i)
+	{
+		if (!frames[i].alignedIndirectly && !frames[i].refined)
+			continue;
+
+		CLightFrameInfo& bitmap = bitmapsToStack[i];
+		bitmap.m_BilinearParameters = *frames[i].toReference;
+		bitmap.m_BilinearParameters.Offsets(bitmap.m_fXOffset, bitmap.m_fYOffset);
+		bitmap.m_fAngle = bitmap.m_BilinearParameters.Angle(width);
+
+		// A frame that was only refined has been counted already, and its star pairs are
+		// still right.
+		if (!frames[i].alignedIndirectly)
+			continue;
+
+		// These are pairs of stars of this frame and the reference frame: there are none
+		bitmap.m_vVotedPairs.clear();
+		bitmap.m_bDisabled = false;
+		incStackable();
+		incCometStackableIfBitmapHasComet(static_cast<int>(i));
+
+		// The transformation is deliberately not added to m_StackingInfo.  What is saved
+		// there is used whatever the mode, so afterwards these frames would also be
+		// stacked in e.g. intersection mode, where they would leave no common area.
+	}
+	return completed;
+}
+
+void CStackingEngine::ComputeOffsets(const bool mosaic)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -836,7 +1006,18 @@ void CStackingEngine::ComputeOffsets()
 
 	const QString strText(QCoreApplication::translate("StackingEngine", "Computing offsets", "IDS_COMPUTINGOFFSETS"));
 
-	const int lLast = static_cast<int>(static_cast<double>(bitmapsToStack.size()) * m_fKeptPercentage / 100.0);
+	// In channel mode the reference frame is the first, but if it is of another filter it is only
+	// there to be aligned to and isn't stacked.  It mustn't count towards the percentage kept (or a
+	// filter with few frames would have none, and the whole stack would fail), so the percentage
+	// is of the frames of this filter, with at least one kept.
+	int lLast;
+	if (m_bChannelMode && bitmapsToStack[0].m_bDisabled)
+	{
+		const double ownFrames = static_cast<double>(bitmapsToStack.size() - 1);
+		lLast = 1 + std::max(1, static_cast<int>(ownFrames * m_fKeptPercentage / 100.0));
+	}
+	else
+		lLast = static_cast<int>(static_cast<double>(bitmapsToStack.size()) * m_fKeptPercentage / 100.0);
 
 	if (m_pProgress)
 		m_pProgress->beginMain(strText, lLast, true);
@@ -854,11 +1035,18 @@ void CStackingEngine::ComputeOffsets()
 
 		m_StackingInfo.SetReferenceFrame(bitmapZero.filePath);
 
-		if (computeOffsets(this, this->m_pProgress, lLast)) // Offset calculation was successful (not stopped by pressing "Cancel")
+		if (computeOffsets(this, this->m_pProgress, lLast, mosaic)) // Offset calculation was successful (not stopped by pressing "Cancel")
 		{
+			// Save the offsets first, so that they are kept if the next step is cancelled.
+			m_StackingInfo.Save();
+
+			// This has to be done before the comet positions are interpolated, as that
+			// needs the final transformations of all the frames.
+			if (mosaic && !m_bChannelMode && !alignRemainingMosaicFrames(lLast))
+				return;
+
 			interpolateCometPositions(*this);
 //			ComputeMissingCometPositions();
-			m_StackingInfo.Save();
 		}
 	}
 }
@@ -884,6 +1072,25 @@ bool CStackingEngine::isLightFrameStackable(const fs::path& file) const
 
 	return false;
 */
+}
+
+
+// Frames are left out if they aren't registered (because they couldn't be read) or can't be
+// aligned.  The stacking itself only says so if there is just one frame left.
+QString CStackingEngine::describeUnstacked(const std::vector<fs::path>& wanted) const
+{
+	QStringList unstacked;
+	for (const fs::path& file : wanted)
+	{
+		if (!isLightFrameStackable(file))
+			unstacked.append(QString::fromStdU16String(file.generic_u16string()));
+	}
+	if (unstacked.isEmpty())
+		return {};
+
+	return QCoreApplication::translate("StackingEngine",
+		"%1 of %2 light frames were not stacked, as they could not be registered or aligned:\n%3")
+		.arg(QString::number(unstacked.size()), QString::number(wanted.size()), DSS::fileNamesForMessage(unstacked));
 }
 
 
@@ -992,13 +1199,13 @@ DSSRect CStackingEngine::computeLargestRectangle()
 		if (!bitmap.m_bDisabled)
 		{
 			QPointF pt1(0, 0);
-			QPointF pt2(0, bitmap.RenderedHeight());
-			QPointF pt3(bitmap.RenderedWidth(), 0);
-			QPointF pt4(bitmap.RenderedWidth(), bitmap.RenderedHeight());
-			QPointF pt5(0, bitmap.RenderedHeight() / 2);
-			QPointF pt6(bitmap.RenderedWidth(), bitmap.RenderedHeight() / 2);
-			QPointF pt7(bitmap.RenderedWidth() / 2, 0);
-			QPointF pt8(bitmap.RenderedWidth()/2, bitmap.RenderedHeight());
+			QPointF pt2(0, bitmap.StackedHeight());
+			QPointF pt3(bitmap.StackedWidth(), 0);
+			QPointF pt4(bitmap.StackedWidth(), bitmap.StackedHeight());
+			QPointF pt5(0, bitmap.StackedHeight() / 2);
+			QPointF pt6(bitmap.StackedWidth(), bitmap.StackedHeight() / 2);
+			QPointF pt7(bitmap.StackedWidth() / 2, 0);
+			QPointF pt8(bitmap.StackedWidth()/2, bitmap.StackedHeight());
 
 			CPixelTransform PixTransform(bitmap.m_BilinearParameters);
 
@@ -1055,9 +1262,9 @@ bool CStackingEngine::computeSmallestRectangle(DSSRect& rc)
 		if (!bitmap.m_bDisabled)
 		{
 			QPointF pt1(0, 0);
-			QPointF pt2(0, bitmap.RenderedHeight());
-			QPointF pt3(bitmap.RenderedWidth(), 0);
-			QPointF pt4(bitmap.RenderedWidth(), bitmap.RenderedHeight());
+			QPointF pt2(0, bitmap.StackedHeight());
+			QPointF pt3(bitmap.StackedWidth(), 0);
+			QPointF pt4(bitmap.StackedWidth(), bitmap.StackedHeight());
 
 			CPixelTransform PixTransform(bitmap.m_BilinearParameters);
 
@@ -1242,11 +1449,136 @@ bool CStackingEngine::AdjustEntropyCoverage()
 
 /* ------------------------------------------------------------------- */
 
+// Bayer drizzle gives each output pixel a different amount of each colour, so the
+// stack has to be divided by those amounts.  They are only right if they are added up
+// exactly as AvxStacking::stack() adds the pixels, so this goes over the pixels of the
+// input frame, and spreads each of them over the same output pixels.
+void DSS::addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerDrizzleFrame& frame, QPromise<void>* const progress)
+{
+	const int width = coverage.Width();
+	const int height = coverage.Height();
+	const DSSRect resultRect{ 0, 0, width, height };
+
+	float* const pRed = coverage.GetRedPixel(0, 0);
+	float* const pGreen = coverage.GetGreenPixel(0, 0);
+	float* const pBlue = coverage.GetBluePixel(0, 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed + 1) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pGreen) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pBlue) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
+
+#pragma omp parallel default(shared) if(Multitask::GetNrProcessors() > 1)
+	{
+		// One for each thread, so that memory isn't allocated for every pixel
+		PIXELDISPATCHVECTOR dispatches;
+		dispatches.reserve(16);
+
+#pragma omp for schedule(static, 250)
+		for (int j = 0; j < frame.height; ++j)
+		{
+			for (int i = 0; i < frame.width; ++i)
+			{
+				const QPointF ptOut = frame.transform.transform(QPointF(i, j));
+				if (!resultRect.contains(ptOut))
+					continue;
+
+				// Each pixel of the frame only has one colour
+				float* plane = nullptr;
+				switch (GetBayerColor(i, j, frame.cfaType, frame.xOffset, frame.yOffset))
+				{
+				case BAYER_RED:
+					plane = pRed; break;
+				case BAYER_GREEN:
+					plane = pGreen; break;
+				case BAYER_BLUE:
+					plane = pBlue; break;
+				default:
+					continue;
+				}
+
+				// With 2x or 3x drizzle a pixel is spread over a larger area
+				dispatches.clear();
+				ComputePixelDispatch(ptOut, frame.transform.m_lPixelSizeMultiplier, dispatches);
+
+				for (const CPixelDispatch& pixel : dispatches)
+				{
+					if (pixel.m_lX >= 0 && pixel.m_lX < width && pixel.m_lY >= 0 && pixel.m_lY < height)
+					{
+						// Atomic, as other threads can be adding to the same output pixel
+						const size_t offset = static_cast<size_t>(width) * pixel.m_lY + pixel.m_lX;
+						STD_or_BOOST::atomic_ref{ plane[offset] } += static_cast<float>(pixel.m_fPercentage);
+					}
+				}
+			}
+			if (progress != nullptr && omp_get_thread_num() == 0)
+				progress->setProgressValue(j);
+		}
+	}
+}
+
+/* ------------------------------------------------------------------- */
+
+// Each pixel of a frame is spread over the output pixels that it overlaps.  Those along
+// the edge of the frame get only a part of the light, as there are no more pixels beyond
+// the edge that would add the rest.  Most stacking methods ignore zeros, but would use
+// such a pixel as if it were a complete, but much darker one.  Where only a few frames
+// overlap, as in a mosaic, that is visible as a dark line along the edge of each frame.
+//
+// To find these pixels, imagine that the frame had one more row or column on each side:
+// the output pixels that would get light from there are the ones that are incomplete.
+//
+void DSS::clearIncompleteEdges(CMemoryBitmap& registered, const CPixelTransform& transform, const int width, const int height, const int margin)
+{
+	// Rounding errors must not clear pixels that are complete
+	constexpr double MinimumFraction = 1e-3;
+	const int outputWidth = registered.Width();
+	const int outputHeight = registered.Height();
+	const bool isColor = !registered.IsMonochrome();
+
+	PIXELDISPATCHVECTOR dispatches;
+	dispatches.reserve(16);
+
+	const auto clearPixelsUnder = [&](const int x, const int y)
+	{
+		dispatches.clear();
+		ComputePixelDispatch(transform.transform(QPointF(x, y)), transform.m_lPixelSizeMultiplier, dispatches);
+		for (const CPixelDispatch& pixel : dispatches)
+		{
+			if (pixel.m_fPercentage < MinimumFraction || pixel.m_lX < 0 || pixel.m_lX >= outputWidth
+				|| pixel.m_lY < 0 || pixel.m_lY >= outputHeight)
+				continue;
+			if (isColor)
+				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0, 0.0, 0.0);
+			else
+				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0);
+		}
+	};
+
+	// Ring -1 is just outside of the frame, 0 is its outermost row or column
+	for (int ring = -1; ring < margin; ++ring)
+	{
+		const int right = width - 1 - ring;
+		const int bottom = height - 1 - ring;
+		for (int x = ring; x <= right; ++x)
+		{
+			clearPixelsUnder(x, ring);
+			clearPixelsUnder(x, bottom);
+		}
+		for (int y = ring; y <= bottom; ++y)
+		{
+			clearPixelsUnder(ring, y);
+			clearPixelsUnder(right, y);
+		}
+	}
+}
+
+/* ------------------------------------------------------------------- */
+
 bool CStackingEngine::AdjustBayerDrizzleCoverage()
 {
 	ZFUNCTRACE_RUNTIME();
 
-	if (m_vPixelTransforms.empty())
+	if (bayerDrizzleFrames.empty())
 		return false;
 
 	ZTRACE_RUNTIME("Adjust Bayer Drizzle Coverage");
@@ -1256,78 +1588,25 @@ bool CStackingEngine::AdjustBayerDrizzleCoverage()
 
 	QString strText = QCoreApplication::translate("StackingEngine", "Stacking - Adjust Bayer - Compute adjustment", "IDS_STACKING_COMPUTINGADJUSTMENT");
 	if (m_pProgress != nullptr)
-		m_pProgress->beginMain(strText, static_cast<int>(m_vPixelTransforms.size()), false);
+		m_pProgress->beginMain(strText, static_cast<int>(bayerDrizzleFrames.size()), false);
 
-	float* const pRed = pCover->GetRedPixel(0, 0);
-	float* const pGreen = pCover->GetGreenPixel(0, 0);
-	float* const pBlue = pCover->GetBluePixel(0, 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pRed + 1) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pGreen) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-	ZASSERTSTATE((reinterpret_cast<ptrdiff_t>(pBlue) & (STD_or_BOOST::atomic_ref<float>::required_alignment - 1)) == 0);
-
-	for (int lNrBitmaps = 1; const CPixelTransform& PixTransform : m_vPixelTransforms)
+	for (int lNrBitmaps = 1; const DSS::BayerDrizzleFrame& frame : bayerDrizzleFrames)
 	{
 		if (m_pProgress != nullptr)
 		{
-			strText = QCoreApplication::translate("StackingEngine", "Compute adjustment %1 of %2", "IDS_COMPUTINGADJUSTMENT").arg(lNrBitmaps).arg(m_vPixelTransforms.size());
+			strText = QCoreApplication::translate("StackingEngine", "Compute adjustment %1 of %2", "IDS_COMPUTINGADJUSTMENT").arg(lNrBitmaps).arg(bayerDrizzleFrames.size());
 			m_pProgress->setMainProgress(lNrBitmaps, strText);
-			subBar(m_pProgress)->setProgressRange(0, m_rcResult.width() * m_rcResult.height());
+			subBar(m_pProgress)->setProgressRange(0, frame.height);
 		}
 
-#pragma omp parallel for schedule(static, 250) default(shared) shared(PixTransform) if(Multitask::GetNrProcessors() > 1)
-		for (int j = 0; j < m_rcResult.height(); ++j)
-		{
-			for (const int i : std::views::iota(0, m_rcResult.width()))
-			{
-				const QPointF ptOut = PixTransform.transform(QPointF(i, j));
-
-				if (DSSRect{ 0, 0, m_rcResult.width(), m_rcResult.height() }.contains(ptOut))
-				{
-					std::array<int, 4> xcoords, ycoords;
-					std::array<double, 4> percents = ComputeAll4PixelDispatches(ptOut, xcoords, ycoords);
-
-					for (const int n : { 0, 1, 2, 3 })
-					{
-						const int x = xcoords[n];
-						const int y = ycoords[n];
-
-						// For each plane adjust the values
-						if (const float percent = static_cast<float>(percents[n]);
-							percent > 0.0f
-							&& x >= 0 && x < m_rcResult.width()
-							&& y >= 0 && y < m_rcResult.height())
-						{
-							const auto update = [offset = static_cast<size_t>(m_rcResult.width()) * y + x, percent](float* const vals)
-							{
-								STD_or_BOOST::atomic_ref{ vals[offset] } += percent;
-							};
-
-							switch (GetBayerColor(i, j, m_InputCFAType))
-							{
-							case BAYER_RED:   //fRedCover   += pixDispatch.m_fPercentage; break;
-								update(pRed); break;
-							case BAYER_GREEN: //fGreenCover += pixDispatch.m_fPercentage; break;
-								update(pGreen); break;
-							case BAYER_BLUE:  //fBlueCover  += pixDispatch.m_fPercentage; break;
-								update(pBlue); break;
-							default:
-								break;
-							}
-						}
-					}
-				}
-			}
-			if (m_pProgress != nullptr && omp_get_thread_num() == 0)
-				subBar(m_pProgress)->setProgressValue(j * m_rcResult.width());
-		}
+		DSS::addBayerDrizzleCoverage(*pCover, frame, subBar(m_pProgress));
 
 		if (m_pProgress != nullptr && omp_get_thread_num() == 0)
 			m_pProgress->endSub();
 		++lNrBitmaps;
 	}
 
-	m_vPixelTransforms.clear();
+	bayerDrizzleFrames.clear();
 
 	if (m_pProgress != nullptr)
 	{
@@ -1740,7 +2019,7 @@ std::shared_ptr<CMultiBitmap> CStackingEngine::CreateMasterLightMultiBitmap(cons
 
 template <class FutureType>
 std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
-	std::shared_ptr<CMemoryBitmap> pInBitmap, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite
+	std::shared_ptr<CMemoryBitmap> pInBitmap, const size_t bitmapIndex, CPixelTransform& PixTransform, double fExposure, bool bComet, FutureType futureForWrite
 )
 {
 	ZFUNCTRACE_RUNTIME();
@@ -1777,12 +2056,24 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 		ProgressStart2([] { return QCoreApplication::translate("StackingEngine", "Computing Background Calibration parameters", "IDS_COMPUTINGBACKGROUNDCALIBRATION"); }, 1);
 
-		if (isFirstLightframe)
+		// In a mosaic the sky backgrounds have been matched already, and backgroundCalib has been set
+		// up with the reference frame.
+		const bool isSkyMatched = bitmapIndex < mosaicSkyOffsets.size();
+		if (isFirstLightframe && !isSkyMatched)
 		{
 			this->backgroundCalib = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
 				CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), 1.0));
 		}
-		backgroundCalib->calculateModelParameters(*pBitmap, isFirstLightframe, isFirstLightframe ? currentLightFrame.generic_u8string().c_str() : nullptr);
+		if (isSkyMatched && mosaicSkyOffsets[bitmapIndex].has_value())
+		{
+			const auto& offset = *mosaicSkyOffsets[bitmapIndex];
+			backgroundCalib->setSkyOffsets(offset[0], offset[1], offset[2]);
+		}
+		else
+		{
+			const bool isReference = isFirstLightframe && !isSkyMatched;
+			backgroundCalib->calculateModelParameters(*pBitmap, isReference, isReference ? currentLightFrame.generic_u8string().c_str() : nullptr);
+		}
 
 		CStackTask StackTask{ pBitmap, *backgroundCalib, subBar(m_pProgress) };
 
@@ -1795,8 +2086,8 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			if (pGrayBitmap->GetCFATransformation() == CFAT_RAWBAYER)
 			{
 				// A coverage is needed with Bayer Drizzle
-				m_InputCFAType = pGrayBitmap->GetCFAType();
-				m_vPixelTransforms.push_back(PixTransform);
+				bayerDrizzleFrames.emplace_back(PixTransform, pBitmap->Width(), pBitmap->Height(),
+					pGrayBitmap->GetCFAType(), pGrayBitmap->xOffset(), pGrayBitmap->yOffset());
 			}
 		}
 		else if (pTaskInfo->m_Method == MBP_ENTROPYAVERAGE)
@@ -1872,6 +2163,21 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 			StackTask.init(PixTransform, pTaskInfo, m_rcResult, m_lPixelSizeMultiplier, m_pOutput, std::addressof(avxEntropy));
 			StackTask.process();
+
+			//
+			// Some methods must keep the incomplete pixels: entropy average takes into account how much
+			// of them the frame covers, fast average divides by the number of frames, zeros included
+			// (or by the coverage for Bayer drizzle), and for the maximum a pixel that is too dark does
+			// no harm.
+			//
+			if (pTaskInfo->m_Method != MBP_ENTROPYAVERAGE && pTaskInfo->m_Method != MBP_FASTAVERAGE && pTaskInfo->m_Method != MBP_MAXIMUM)
+			{
+				// The bilinear interpolation gives correct colours up to the border, but super pixels
+				// leaves the outermost pixels empty, and AHD has less to go by there.
+				const bool isBilinear = pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_BILINEAR;
+				const int margin = pInBitmap->IsCFA() && !isBilinear ? 1 : 0;
+				DSS::clearIncompleteEdges(*StackTask.m_pTempBitmap, PixTransform, pBitmap->Width(), pBitmap->Height(), margin);
+			}
 
 			if (m_bCreateCometImage)
 			{
@@ -1993,20 +2299,9 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 	return std::make_pair(bResult, std::move(futureForWrite));
 }
 
-bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 {
-	ZFUNCTRACE_RUNTIME();
-	bool bResult = false;
 	bool bContinue = true;
-
-	m_lNrStacked = 0;
-	GetResultISOSpeed();
-	GetResultGain();
-	GetResultDateTime();
-	GetResultExtraInfo();
-
-	m_vCometShifts.clear();
-	try
 	{
 		STACKINGMODE stackingMode = tasks.getStackingMode();
 
@@ -2045,7 +2340,8 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 			if (!computeSmallestRectangle(m_rcResult))
 			{
 				// Fall back to normal rectangle
-				const size_t lBitmapIndice = bitmapsToStack[0].m_bDisabled ? 1 : 0;
+				// In colour mode the reference frame (always first) sets the size, even if it is not stacked
+				const size_t lBitmapIndice = (!m_bChannelMode && bitmapsToStack[0].m_bDisabled) ? 1 : 0;
 				
 				m_rcResult.setCoords(0, 0,
 					bitmapsToStack[lBitmapIndice].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2067,7 +2363,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 		case SM_NORMAL:
 		{
-			const size_t lBitmapIndex = bitmapsToStack.cbegin()->m_bDisabled ? 1 : 0;
+			const size_t lBitmapIndex = (!m_bChannelMode && bitmapsToStack.cbegin()->m_bDisabled) ? 1 : 0;
 
 			m_rcResult.setCoords(0, 0,
 				bitmapsToStack[lBitmapIndex].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2082,6 +2378,204 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 		ZTRACE_RUNTIME("Computed image rectangle m_rcResult. left = %ld, top = %ld, right = %ld, bottom = %ld",
 			m_rcResult.left, m_rcResult.top, m_rcResult.right, m_rcResult.bottom);
+	}
+	return bContinue;
+}
+
+namespace {
+	// Applies the brightness and the red and blue scales of the RAW/FITS settings
+	void applyImageAdjustment(CMemoryBitmap* const rawPtr)
+	{
+		ZTRACE_RUNTIME("Apply image adjustment");
+		Workspace workspace{};
+
+		auto greenFactor = workspace.value("RawDDP/Brightness", 1.0).toDouble();
+		auto redFactor = greenFactor * workspace.value("RawDDP/RedScale", 1.0).toDouble();
+		auto blueFactor = greenFactor * workspace.value("RawDDP/BlueScale", 1.0).toDouble();
+		ZTRACE_RUNTIME("Image adjustment factors: R=%f, G=%f, B=%f", redFactor, greenFactor, blueFactor);
+
+		if (1.0 != redFactor || 1.0 != greenFactor || 1.0 != blueFactor)
+		{
+			CGrayBitmap* pGrayBitmap = dynamic_cast<CGrayBitmap*>(rawPtr);
+			C8BitGrayBitmap* p8BitGrayBitmap = dynamic_cast<C8BitGrayBitmap*>(rawPtr);
+			C16BitGrayBitmap* p16BitGrayBitmap = dynamic_cast<C16BitGrayBitmap*>(rawPtr);
+			C32BitGrayBitmap* p32BitGrayBitmap = dynamic_cast<C32BitGrayBitmap*>(rawPtr);
+			C32BitFloatGrayBitmap* p32BitFloatGrayBitmap = dynamic_cast<C32BitFloatGrayBitmap*>(rawPtr);
+
+			C24BitColorBitmap* p24BitColorBitmap = dynamic_cast<C24BitColorBitmap*>(rawPtr);
+			C48BitColorBitmap* p48BitColorBitmap = dynamic_cast<C48BitColorBitmap*>(rawPtr);
+			C96BitColorBitmap* p96BitColorBitmap = dynamic_cast<C96BitColorBitmap*>(rawPtr);
+			C96BitFloatColorBitmap* p96BitFloatColorBitmap = dynamic_cast<C96BitFloatColorBitmap*>(rawPtr);
+
+			if (nullptr != pGrayBitmap)
+				pGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p8BitGrayBitmap)
+				p8BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p16BitGrayBitmap)
+				p16BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p32BitGrayBitmap)
+				p32BitGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p32BitFloatGrayBitmap)
+				p32BitFloatGrayBitmap->applyImageScaling(greenFactor);
+			else if (nullptr != p24BitColorBitmap)
+				p24BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p48BitColorBitmap)
+				p48BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p96BitColorBitmap)
+				p96BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+			else if (nullptr != p96BitFloatColorBitmap)
+				p96BitFloatColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
+		}
+	}
+}
+
+//
+// Works out by how much the sky background of the frames of a mosaic differs, using the areas
+// where they overlap, see MosaicSky.h.  The offsets are applied by the background calibration.
+//
+// As the offset of a frame depends on all the others, the frames need to be read and calibrated
+// here once before the stacking starts.  Does nothing if there is no background calibration.
+//
+// Returns false if it was cancelled.
+//
+bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	mosaicSkyOffsets.clear();
+	// Channel combination scales the frames to the reference frame, and stacks each filter by itself
+	if (tasks.getStackingMode() != SM_MOSAIC || m_bChannelMode || m_lNrStackable < 2 || bitmapsToStack[0].m_bDisabled
+		|| CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
+		return true;
+
+	const QString strText(QCoreApplication::translate("StackingEngine", "Matching the sky background of the frames"));
+	if (m_pProgress != nullptr)
+		m_pProgress->beginMain(strText, m_lNrStackable, true);
+
+	auto calibrator = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
+		CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), 1.0));
+
+	const auto readFrame = [this](const int index) -> std::shared_ptr<CMemoryBitmap>
+	{
+		std::shared_ptr<CMemoryBitmap> bitmap;
+		if (!::LoadFrame(bitmapsToStack[index].filePath, PICTURETYPE_LIGHTFRAME, nullptr, bitmap))
+			bitmap.reset();
+		return bitmap;
+	};
+
+	std::vector<DSS::SkyMap> skyMaps(bitmapsToStack.size());
+	int cellSize = 0;
+	int nrMeasured = 0;
+
+	// The frames whose masters are the same are measured together. Those of the reference frame need to be
+	// the first ones, as its size determines the size of the cells.
+	const int referenceStack = tasks.FindStackID(bitmapsToStack[0].filePath);
+	std::vector<const CStackingInfo*> stacks;
+	for (const CStackingInfo& stack : tasks.m_vStacks)
+	{
+		if (stack.m_pLightTask == nullptr || stack.m_pLightTask->m_vBitmaps.empty())
+			continue;
+		if (stack.m_pLightTask->m_dwTaskID == static_cast<uint>(referenceStack))
+			stacks.insert(stacks.begin(), &stack);
+		else
+			stacks.push_back(&stack);
+	}
+
+	for (const CStackingInfo* const stack : stacks)
+	{
+		std::vector<int> indexes;
+		for (const CFrameInfo& frame : stack->m_pLightTask->m_vBitmaps)
+		{
+			const int index = findBitmapIndex(frame.filePath);
+			if (index >= 0 && !bitmapsToStack[index].m_bDisabled && skyMaps[index].empty())
+				indexes.push_back(index);
+		}
+		if (indexes.empty())
+			continue;
+		std::ranges::sort(indexes);	// So the reference frame is the first one
+
+		CMasterFrames masterFrames;
+		masterFrames.LoadMasters(*stack, subBar(m_pProgress));
+
+		// Read the next frame while the current one is processed
+		auto nextFrame = std::async(std::launch::async, readFrame, indexes[0]);
+		for (size_t i = 0; i < indexes.size(); ++i)
+		{
+			const std::shared_ptr<CMemoryBitmap> bitmap = nextFrame.get();
+			if (i + 1 < indexes.size())
+				nextFrame = std::async(std::launch::async, readFrame, indexes[i + 1]);
+
+			if (m_pProgress != nullptr)
+			{
+				m_pProgress->setMainProgress(++nrMeasured, strText);
+				if (m_pProgress->isCanceled())
+					return false;
+			}
+
+			const int index = indexes[i];
+			const CLightFrameInfo& lightFrame = bitmapsToStack[index];
+			if (bitmap != nullptr)
+			{
+				masterFrames.ApplyAllMasters(bitmap, std::addressof(lightFrame.m_vStars), subBar(m_pProgress));
+				applyImageAdjustment(bitmap.get());
+			}
+			if (index == 0)
+			{
+				if (bitmap == nullptr)
+					return true;	// Nothing to compare with
+				cellSize = DSS::skyCellSize(bitmap->Width(), bitmap->Height());
+				calibrator->calculateModelParameters(*bitmap, true, lightFrame.filePath.generic_u8string().c_str());
+			}
+			if (cellSize == 0)
+				return true;	// The reference frame isn't among the frames to be stacked
+			if (bitmap != nullptr)
+				skyMaps[index] = DSS::measureSky(*bitmap, CPixelTransform{ lightFrame.m_BilinearParameters }, cellSize);
+		}
+	}
+
+	mosaicSkyOffsets = DSS::matchSky(skyMaps);
+	backgroundCalib = std::move(calibrator);
+
+	for (size_t i = 0; i < mosaicSkyOffsets.size(); ++i)
+	{
+		if (bitmapsToStack[i].m_bDisabled)
+			continue;
+		const std::string file = bitmapsToStack[i].filePath.filename().string();
+		if (const auto& offset = mosaicSkyOffsets[i])
+			ZTRACE_RUNTIME("Sky offsets of %s: red = %.2f, green = %.2f, blue = %.2f", file.c_str(), (*offset)[0], (*offset)[1], (*offset)[2]);
+		else
+			ZTRACE_RUNTIME("%s doesn't overlap the other frames enough to match its sky background, using its median", file.c_str());
+	}
+	return true;
+}
+
+bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+{
+	ZFUNCTRACE_RUNTIME();
+	bool bResult = false;
+	bool bContinue = true;
+
+	m_lNrStacked = 0;
+	GetResultISOSpeed();
+	GetResultGain();
+	GetResultDateTime();
+	GetResultExtraInfo();
+
+	m_vCometShifts.clear();
+	try
+	{
+		if (m_hasFixedRect)
+			m_rcResult = m_rcFixed;
+		else
+			bContinue = computeResultRectangle(tasks);
+
+		// With comet + stars this function is called twice, but the offsets stay the same
+		if (bContinue && mosaicSkyOffsets.empty())
+		{
+			bContinue = matchMosaicSky(tasks);
+			if (bContinue && !mosaicSkyOffsets.empty() && m_pProgress != nullptr)
+				m_pProgress->beginMain(QCoreApplication::translate("StackingEngine", "Stacking", "IDS_STACKING"), m_lNrCurrentStackable + 1, true);
+		}
 
 		if (bContinue)
 		{
@@ -2254,51 +2748,8 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						// First apply transformations
 						MasterFrames.ApplyAllMasters(pBitmap, std::addressof(lightframeInfo.m_vStars), subBar(m_pProgress));
 
-						//
-						// Apply image scaling here.
-						// 
-						ZTRACE_RUNTIME("Apply image adjustment");
-						Workspace workspace{};
+						applyImageAdjustment(pBitmap.get());
 
-						auto greenFactor = workspace.value("RawDDP/Brightness", 1.0).toDouble();
-						auto redFactor = greenFactor * workspace.value("RawDDP/RedScale", 1.0).toDouble();
-						auto blueFactor = greenFactor * workspace.value("RawDDP/BlueScale", 1.0).toDouble();
-						ZTRACE_RUNTIME("Image adjustment factors: R=%f, G=%f, B=%f", redFactor, greenFactor, blueFactor);
-
-						if (1.0 != redFactor || 1.0 != greenFactor || 1.0 != blueFactor)
-						{
-							CMemoryBitmap* rawPtr = pBitmap.get();
-							CGrayBitmap* pGrayBitmap = dynamic_cast<CGrayBitmap*>(rawPtr);
-							C8BitGrayBitmap* p8BitGrayBitmap = dynamic_cast<C8BitGrayBitmap*>(rawPtr);
-							C16BitGrayBitmap* p16BitGrayBitmap = dynamic_cast<C16BitGrayBitmap*>(rawPtr);
-							C32BitGrayBitmap* p32BitGrayBitmap = dynamic_cast<C32BitGrayBitmap*>(rawPtr);
-							C32BitFloatGrayBitmap* p32BitFloatGrayBitmap = dynamic_cast<C32BitFloatGrayBitmap*>(rawPtr);
-
-							C24BitColorBitmap* p24BitColorBitmap = dynamic_cast<C24BitColorBitmap*>(rawPtr);
-							C48BitColorBitmap* p48BitColorBitmap = dynamic_cast<C48BitColorBitmap*>(rawPtr);
-							C96BitColorBitmap* p96BitColorBitmap = dynamic_cast<C96BitColorBitmap*>(rawPtr);
-							C96BitFloatColorBitmap* p96BitFloatColorBitmap = dynamic_cast<C96BitFloatColorBitmap*>(rawPtr);
-
-							if (nullptr != pGrayBitmap)
-								pGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p8BitGrayBitmap)
-								p8BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p16BitGrayBitmap)
-								p16BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p32BitGrayBitmap)
-								p32BitGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p32BitFloatGrayBitmap)
-								p32BitFloatGrayBitmap->applyImageScaling(greenFactor);
-							else if (nullptr != p24BitColorBitmap)
-								p24BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p48BitColorBitmap)
-								p48BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p96BitColorBitmap)
-								p96BitColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-							else if (nullptr != p96BitFloatColorBitmap)
-								p96BitFloatColorBitmap->applyImageScaling(redFactor, greenFactor, blueFactor);
-						}
-						
 						// Here save the calibrated light frame if needed
 						currentLightFrame = lightframeInfo.filePath;
 
@@ -2307,6 +2758,11 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 							SaveCalibratedLightFrame(pBitmap);
 						if (static_cast<bool>(pDelta))
 							SaveDeltaImage(pDelta.get());
+
+						// Every light is stacked as a grey image when combining colours,
+						// at the pixel scale of the reference frame.
+						if (m_bChannelMode)
+							pBitmap = DSS::makeStackingGrey(pBitmap, lightframeInfo.StackedWidth(), lightframeInfo.StackedHeight(), subBar(m_pProgress));
 
 #if (0)
 						qDebug() << "Calibrated light:";
@@ -2329,7 +2785,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 
 						// Stack
-						auto [stackSuccess, f] = StackLightFrame<T>(pBitmap, PixTransform, lightframeInfo.m_fExposure, lightframeInfo.m_bComet, std::move(futureForWriteTempFile));
+						auto [stackSuccess, f] = StackLightFrame<T>(pBitmap, static_cast<size_t>(bitmapNdx), PixTransform, lightframeInfo.m_fExposure, lightframeInfo.m_bComet, std::move(futureForWriteTempFile));
 						futureForWriteTempFile = std::move(f);
 						bStop = !stackSuccess;
 						m_lNrStacked++;
@@ -2427,16 +2883,21 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
+	// Channel combination stacks each filter by itself, using this function for the stacking
+	if (tasks.isChannelCombining() && !m_bChannelMode)
+		return stackChannels(tasks, pProgress, rpBitmap);
+
 	bool bResult = false;
 	bool bContinue = true;
 
-	m_InputCFAType = CFATYPE_NONE;
+	bayerDrizzleFrames.clear();
+	mosaicSkyOffsets.clear();
 	m_pProgress = pProgress;
 
 	// 1. compute light frames offsets
 	// Only for registered light frame
 	AddLightFramesToList(tasks);
-	ComputeOffsets();
+	ComputeOffsets(tasks.getStackingMode() == SM_MOSAIC);
 
 	// 2. disable non stackable light frames
 	RemoveNonStackableLightFrames(tasks);
@@ -2544,9 +3005,22 @@ void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars
 	m_pProgress = pProgress;
 
 	AddLightFramesToList(tasks);
-	ComputeOffsets();
+	ComputeOffsets(tasks.getStackingMode() == SM_MOSAIC);
 
 	m_pProgress = nullptr;
+}
+
+
+bool CStackingEngine::ComputeRectangle(CAllStackingTasks& tasks, DSS::ProgressBars* pProgress, DSSRect& rc)
+{
+	ZFUNCTRACE_RUNTIME();
+
+	ComputeOffsets(tasks, pProgress);
+	m_pProgress = pProgress;
+	const bool ok = !bitmapsToStack.empty() && !bitmapsToStack.front().m_bDisabled && computeResultRectangle(tasks);
+	m_pProgress = nullptr;
+	rc = m_rcResult;
+	return ok;
 }
 
 

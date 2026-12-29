@@ -65,6 +65,15 @@ namespace DSS
 		delete downloader;		// Cancels and waits for the thread
 	}
 
+	bool PlateSolveDownloadDlg::ensureDataAvailable(QWidget* parent)
+	{
+		if (PlateSolveData::isInstalled(PlateSolveData::directory()))
+			return true;
+
+		PlateSolveDownloadDlg dlg{ parent };
+		return dlg.exec() == QDialog::Accepted;
+	}
+
 	QString PlateSolveDownloadDlg::chosenDirectory() const
 	{
 		const QString text = directoryEdit->text().trimmed();

@@ -131,12 +131,8 @@ No entanto, existem muitas variantes de formato dos arquivos TIFF e as vezes a d
 especialmente quando decodificando a informação do EXIF do arquivo.<br>
 É conveniente por isso, saber o protocolo das câmeras que a sua versão do DSS suporta.
 Outra alternativa é desativar o EXIF decoding quando se carrega o arquivo TIFF. Isto é feito
-adicionando a seguinte frase na chave registry <b>HKEY_CURRENT_USER\Software\DeepSkyStacker</b>:
-SkipTIFFExifInfo (DWORD) com o valor de 1.<br>
-<br>
-Se não sabe como adicionar a chave do registry, faça o download deste 
-<A href="../download/DSS_SkipTIFFExifInfo.reg">pequeno arquivo</A> e clique duas vezes
-seguidas sobre ele. Este programa modificará a chave de registro conforme acima mencionado.</span></p>
+adicionando a seguinte frase na chave registry <b>HKEY_CURRENT_USER\Software\DeepSkyStacker\DeepSkyStacker5</b>:
+SkipTIFFExifInfo (DWORD) com o valor de 1.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify">
 <font size="2" face="Arial"><b>Os meus Arquivos FITS não estão corretamente descodificados.<br>
@@ -295,7 +291,12 @@ Aba de Processamento</A>.</span></p>
 <p align="justify"><font size="2"><span style="FONT-FAMILY: Arial"><b>Como 
 alinhar o resultado de 4 imagens integradas(vermelho,verde,azul e luminância)?<br
  span <></b></font><span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial">
-Para alinhar o resultado das imagens, empregando a mesma fotografia de referência, apenas adicione
+A maneira mais fácil é colocar todas as fotografias em uma única lista de arquivos e 
+usar a <A href="technical.htm#channelcombination">Combinação de canais</A>, que integra 
+cada filtro separadamente, alinha os resultados e os combina em uma única imagem 
+colorida.<br>
+<br>
+Se preferir integrá-las você mesmo, desative a Combinação de canais. Para alinhar o resultado das imagens, empregando a mesma fotografia de referência, apenas adicione
 a fotografia de referência na lista, mesmo que não seja do conjunto de integração, forçando o
 DeepSkyStacker a usa-la como fotografia de referência (use o
 <A href="userguide.htm#contextmenu">contexto menu</A>) mas deixe-o por verificar (unchecked). <br>

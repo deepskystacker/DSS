@@ -4,10 +4,15 @@
 <context>
     <name>BatchStacking</name>
     <message>
-        <location filename="../BatchStacking.cpp" line="108"/>
+        <location filename="../BatchStacking.cpp" line="131"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Salvează imaginea finală în %1</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="150"/>
+        <source>The final image could not be saved in %1</source>
+        <translation>Imaginea finală nu a putut fi salvată în %1</translation>
     </message>
 </context>
 <context>
@@ -301,7 +306,7 @@ Alinierea biliniară este folosită în toate cazurile.</translation>
         <location filename="../AlignmentParameters.cpp" line="43"/>
         <source>Bisquared Alignment
 
-The Bisquared Alignment is used when at least 25 stars areavailable, else the Bilinear Alignment method is used.</source>
+The Bisquared Alignment is used when at least 25 stars are available, else the Bilinear Alignment method is used.</source>
         <comment>IDS_ALIGNMENT_BISQUARED</comment>
         <translation>Aliniere bipătrată
 
@@ -311,7 +316,7 @@ Alinierea bipătrată este folosită atunci când sunt disponibile cel puțin 25
         <location filename="../AlignmentParameters.cpp" line="49"/>
         <source>Bicubic Alignment
 
-The Bicubic method is used when at least 40 stars areavailable, then the Bisquared method is used if 25 to 39 stars are available, then theBilinear method is used when less than 25 stars are available.</source>
+The Bicubic method is used when at least 40 stars are available, then the Bisquared method is used if 25 to 39 stars are available, then the Bilinear method is used when less than 25 stars are available.</source>
         <comment>IDS_ALIGNMENT_BICUBIC</comment>
         <translation>Aliniere bicubică
 
@@ -432,6 +437,192 @@ Adăugați listele de fișiere dorite pentru stivuire și apăsați OK pentru a 
         <source>Clear List</source>
         <comment>IDC_CLEARLIST</comment>
         <translation>Golește lista</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="170"/>
+        <source>The file list could not be found.</source>
+        <translation>Lista de fișiere nu a fost găsită.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="172"/>
+        <source>There are no light frames to stack in the file list.</source>
+        <translation>Lista de fișiere nu conține cadre light de stivuit.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="216"/>
+        <source>The light frames could not be stacked.</source>
+        <translation>Cadrele light nu au putut fi stivuite.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="233"/>
+        <source>There were warnings about some of the file lists.</source>
+        <translation>Au existat avertismente pentru unele liste de fișiere.</translation>
+    </message>
+    <message>
+        <location filename="../BatchStacking.cpp" line="234"/>
+        <source>These file lists could not be stacked:
+
+%1</source>
+        <translation>Aceste liste de fișiere nu au putut fi stivuite:
+
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>DSS::ChannelCombination</name>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="14"/>
+        <source>Channel Combination</source>
+        <translation>Combinarea canalelor</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="20"/>
+        <source>Enable channel combination</source>
+        <translation>Activează combinarea canalelor</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="27"/>
+        <source>Use luminance frames</source>
+        <translation>Folosește cadre de luminanță</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="57"/>
+        <source>Filter multipliers for each output channel</source>
+        <translation>Multiplicatorii filtrelor pentru fiecare canal de ieșire</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="84"/>
+        <source>Add filter</source>
+        <translation>Adaugă filtru</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="91"/>
+        <location filename="../ChannelCombination.cpp" line="388"/>
+        <source>Remove filter</source>
+        <translation>Elimină filtrul</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="119"/>
+        <source>Right-click a row to add a filter before or after it, to move it up or down, or to remove it.
+
+Right-click anywhere in the table, even if it is empty, to add a filter at the end.</source>
+        <translation>Faceți clic dreapta pe un rând pentru a adăuga un filtru înainte sau după acesta, pentru a-l muta în sus sau în jos, sau pentru a-l elimina.
+
+Faceți clic dreapta oriunde în tabel, chiar dacă este gol, pentru a adăuga un filtru la sfârșit.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="137"/>
+        <source>Luminance</source>
+        <translation>Luminanță</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="143"/>
+        <source>Luminance filter</source>
+        <translation>Filtru de luminanță</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="153"/>
+        <source>Second luminance filter (optional)</source>
+        <translation>Al doilea filtru de luminanță (opțional)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="163"/>
+        <source>Frames with no filter name are also treated as luminance.</source>
+        <translation>Cadrele fără nume de filtru sunt tratate tot ca luminanță.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="173"/>
+        <source>Luminance blend</source>
+        <translation>Proporția de luminanță</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="180"/>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="190"/>
+        <source>Luminance coefficients (R, G, B)</source>
+        <translation>Coeficienți de luminanță (R, G, B)</translation>
+    </message>
+    <message>
+        <location filename="../ui/ChannelCombination.ui" line="227"/>
+        <source>Reset to defaults</source>
+        <translation>Revino la valorile implicite</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="90"/>
+        <source>Filter</source>
+        <translation>Filtru</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>R-Out</source>
+        <translation>Ieșire R</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>G-Out</source>
+        <translation>Ieșire G</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="91"/>
+        <source>B-Out</source>
+        <translation>Ieșire B</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="131"/>
+        <source>Default %L1 (permitted range %L2 to %L3)</source>
+        <translation>Valoare implicită %L1 (interval permis: de la %L2 la %L3)</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="265"/>
+        <source>Channel combination can&apos;t be used without the files that plate solving needs.</source>
+        <translation>Combinarea canalelor nu poate fi folosită fără fișierele necesare pentru rezolvarea astrometrică.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="276"/>
+        <source>Plate solving has been turned on, as channel combination needs it.  Light frames that were registered without it must be registered again.</source>
+        <translation>Rezolvarea astrometrică a fost activată, deoarece este necesară pentru combinarea canalelor. Cadrele light înregistrate fără ea trebuie înregistrate din nou.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="378"/>
+        <source>Add filter before</source>
+        <translation>Adaugă filtru înainte</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="379"/>
+        <source>Add filter after</source>
+        <translation>Adaugă filtru după</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="381"/>
+        <source>Add filter at end</source>
+        <translation>Adaugă filtru la sfârșit</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="385"/>
+        <source>Move up</source>
+        <translation>Mută în sus</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="386"/>
+        <source>Move down</source>
+        <translation>Mută în jos</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="418"/>
+        <source>A row of the output channel table has no filter name.  Frames with no filter name are used as luminance.
+Give the row a name, remove it, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>Un rând din tabelul canalelor de ieșire nu are nume de filtru. Cadrele fără nume de filtru sunt folosite ca luminanță.
+Dați un nume rândului, eliminați-l sau setați toate valorile lui de ieșire la 0,0 (ceea ce este valid) înainte de a accepta modificările.</translation>
+    </message>
+    <message>
+        <location filename="../ChannelCombination.cpp" line="420"/>
+        <source>The filter &quot;%1&quot; is a luminance filter and is also in the output channel table.
+Remove it from the output channel table, or set all its output values to 0.0 (which is valid), before accepting the changes.</source>
+        <translation>Filtrul &quot;%1&quot; este un filtru de luminanță și se află și în tabelul canalelor de ieșire.
+Eliminați-l din tabelul canalelor de ieșire sau setați toate valorile lui de ieșire la 0,0 (ceea ce este valid) înainte de a accepta modificările.</translation>
     </message>
 </context>
 <context>
@@ -842,13 +1033,13 @@ Bifați această casetă pentru a păstra fișierul de urmărire.</translation>
     </message>
     <message>
         <location filename="../ExplorerBar.cpp" line="583"/>
-        <location filename="../ExplorerBar.cpp" line="638"/>
+        <location filename="../ExplorerBar.cpp" line="643"/>
         <source>DSS Settings Files (*.dsssettings)</source>
         <comment>IDS_FILTER_SETTINGFILE</comment>
         <translation>Fișiere Setări DSS (*.dsssettings)</translation>
     </message>
     <message>
-        <location filename="../ExplorerBar.cpp" line="633"/>
+        <location filename="../ExplorerBar.cpp" line="638"/>
         <source>Save DeepSkyStacker Settings</source>
         <comment>IDS_TITLE_SAVESETTINGS</comment>
         <translation>Salvează Setări DeepSkyStacker</translation>
@@ -1150,7 +1341,7 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
         <translation>&lt;Director salvare&gt;</translation>
     </message>
     <message>
-        <location filename="../OutputTab.cpp" line="135"/>
+        <location filename="../OutputTab.cpp" line="138"/>
         <source>Select Output Folder</source>
         <comment>IDS_SELECTOUTPUTFOLDER</comment>
         <translation>Selectează director rezultat</translation>
@@ -1180,52 +1371,52 @@ Ctrl+4 pentru a comuta în modul 4-Colțuri</translation>
     </message>
     <message>
         <location filename="../PlateSolveDownloadDlg.cpp" line="48"/>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="82"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="94"/>
         <source>Select the directory for the plate solving files</source>
         <translation>Selectați directorul pentru fișierele de rezolvare astrometrică</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="98"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="111"/>
         <source>Please enter the full path of a directory.</source>
         <translation>Introduceți calea completă a unui director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="105"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
         <source>The files are already present in this directory.</source>
         <translation>Fișierele există deja în acest director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="106"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="119"/>
         <source>Use</source>
         <translation>Utilizează</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="118"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="131"/>
         <source>Unable to determine the free space for this directory.</source>
         <translation>Nu se poate determina spațiul liber pentru acest director.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="124"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="137"/>
         <source>The files will use %1.  Free space needed while installing: %2.  Available: %3.</source>
         <translation>Fișierele vor ocupa %1.  Spațiu liber necesar în timpul instalării: %2.  Disponibil: %3.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="130"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="143"/>
         <source>There is not enough free space.</source>
         <translation>Nu există suficient spațiu liber.</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="174"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="187"/>
         <source>Connecting...</source>
         <translation>Se conectează...</translation>
     </message>
     <message>
-        <location filename="../PlateSolveDownloadDlg.cpp" line="220"/>
+        <location filename="../PlateSolveDownloadDlg.cpp" line="233"/>
         <source>Cancelling...</source>
         <translation>Se anulează...</translation>
     </message>
@@ -1420,154 +1611,262 @@ Pixeli reci detectați: %L3 (%L4%)
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="755"/>
+        <location filename="../ui/ProcessingControls.ui" line="1116"/>
         <source>Colour Balance</source>
         <translation>Balansul culorilor</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="525"/>
+        <location filename="../ui/ProcessingControls.ui" line="817"/>
         <source>ASinH Image stretch</source>
         <translation>Extinderea imaginii ASinH</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="51"/>
+        <location filename="../ui/ProcessingControls.ui" line="320"/>
         <source>MTF Stretch</source>
         <translation>Extindere MTF</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="152"/>
+        <location filename="../ui/ProcessingControls.ui" line="421"/>
         <source>Link RGB channels so moving one MTF slider updates all channels together.</source>
         <translation>Conectați canalele RGB astfel încât, atunci când mutați un glisor MTF, toate canalele să fie actualizate împreună.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="363"/>
+        <location filename="../ui/ProcessingControls.ui" line="614"/>
         <source>Shadows</source>
         <translation>Umbre</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="256"/>
+        <location filename="../ui/ProcessingControls.ui" line="513"/>
         <source>MTF shadow point.</source>
         <translation>Punctul de umbră MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="457"/>
+        <location filename="../ui/ProcessingControls.ui" line="696"/>
         <source>Midtones</source>
         <translation>Tonuri medii</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="338"/>
+        <location filename="../ui/ProcessingControls.ui" line="589"/>
         <source>MTF midtone balance point.</source>
         <translation>Punctul de echilibru al tonurilor medii MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="316"/>
+        <location filename="../ui/ProcessingControls.ui" line="567"/>
         <source>Highlights</source>
         <translation>Lumini</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="432"/>
+        <location filename="../ui/ProcessingControls.ui" line="671"/>
         <source>MTF highlight point.</source>
         <translation>Punctul de lumină MTF.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="228"/>
+        <location filename="../ui/ProcessingControls.ui" line="485"/>
         <source>Estimated percentage of pixels below the current MTF shadow point.</source>
         <translation>Procentul estimat de pixeli sub punctul de umbră MTF curent.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="231"/>
+        <location filename="../ui/ProcessingControls.ui" line="488"/>
         <source>Shadow Clipping:</source>
         <translation>Decuparea umbrelor:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="404"/>
+        <location filename="../ui/ProcessingControls.ui" line="643"/>
         <source>Estimated percentage of pixels above the current MTF highlight point.</source>
         <translation>Procentul estimat de pixeli peste punctul de lumină MTF curent.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="407"/>
+        <location filename="../ui/ProcessingControls.ui" line="646"/>
         <source>Highlight Clipping:</source>
         <translation>Decupare lumini:</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="499"/>
+        <location filename="../ui/ProcessingControls.ui" line="791"/>
         <source>Apply the current MTF stretch settings to the image.</source>
         <translation>Aplicați setările curente de întindere MTF imaginii.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="533"/>
+        <location filename="../ui/ProcessingControls.ui" line="825"/>
         <source>Stretch Factor</source>
         <translation>Factorul de întindere</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="607"/>
+        <location filename="../ui/ProcessingControls.ui" line="896"/>
         <source>Black Point</source>
         <translation>Punct negru</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="672"/>
+        <location filename="../ui/ProcessingControls.ui" line="975"/>
+        <source>Reduce this to give the fainter parts more contrast. The brightest parts are compressed.</source>
+        <translation>Reduceți pentru a da mai mult contrast părților mai slabe. Părțile cele mai luminoase sunt comprimate.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="955"/>
+        <source>White Point</source>
+        <translation>Punct alb</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="45"/>
+        <source>Gradient Removal</source>
+        <translation>Eliminarea gradientului</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="57"/>
+        <source>Boxes mark nebulae and galaxies, so that they are not mistaken for sky. Drag on the image to add a box, and drag its edges or its middle to change it. To remove it, click on its cross or press Delete.</source>
+        <translation>Chenarele marchează nebuloasele și galaxiile, ca să nu fie confundate cu cerul. Trageți cu mouse-ul pe imagine pentru a adăuga un chenar și trageți de marginile sau de mijlocul lui pentru a-l modifica. Pentru a-l elimina, faceți clic pe crucea lui sau apăsați Delete.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="69"/>
+        <source>Look for nebulae and galaxies again. Boxes that you have added or changed are kept.</source>
+        <translation>Caută din nou nebuloase și galaxii. Chenarele adăugate sau modificate de dumneavoastră se păstrează.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="72"/>
+        <source>Detect nebulae</source>
+        <translation>Detectează nebuloase</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="79"/>
+        <source>Remove all the boxes.</source>
+        <translation>Elimină toate chenarele.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="82"/>
+        <source>Clear all</source>
+        <translation>Șterge tot</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="106"/>
+        <source>Complexity of the gradient</source>
+        <translation>Complexitatea gradientului</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="113"/>
+        <source>1 is for an even slope across the image. Higher values can follow a more complicated gradient, but may also remove faint nebulosity.</source>
+        <translation>1 corespunde unei pante uniforme pe toată imaginea. Valorile mai mari pot urmări un gradient mai complicat, dar pot elimina și nebulozitatea slabă.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="188"/>
+        <source>Remove the gradient and show the result. It is not kept until you use Apply.</source>
+        <translation>Elimină gradientul și afișează rezultatul. Acesta se păstrează numai după ce folosiți „Aplica”.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="191"/>
+        <source>Remove gradient</source>
+        <translation>Elimină gradientul</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="198"/>
+        <location filename="../ui/ProcessingControls.ui" line="297"/>
+        <source>Apply</source>
+        <translation>Aplica</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="221"/>
+        <source>Photometric Colour</source>
+        <translation>Culoare fotometrică</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="233"/>
+        <source>Corrects the colours of the image by comparing its stars with a catalogue. A star like the Sun becomes white, and the sky neutral. This is best done after removing any gradient, and before stretching.</source>
+        <translation>Corectează culorile imaginii comparând stelele ei cu un catalog. O stea ca Soarele devine albă, iar cerul neutru. Cel mai bine se face după eliminarea unui eventual gradient și înainte de extindere.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="287"/>
+        <source>Measure the stars, correct the colours and show the result. It is not kept until you use Apply.</source>
+        <translation>Măsoară stelele, corectează culorile și afișează rezultatul. Acesta se păstrează numai după ce folosiți „Aplica”.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="290"/>
+        <source>Calculate</source>
+        <translation>Calculează</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="715"/>
+        <source>Preserve colour</source>
+        <translation>Păstrează culorile</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="725"/>
+        <source>Stretching makes bright colours paler.  Move this to the right to prevent that.
+At 0% the red, green and blue channels are stretched separately.  Higher values also make colour noise more visible.</source>
+        <translation>Extinderea face culorile luminoase mai palide. Mutați spre dreapta pentru a preveni acest lucru.
+La 0% canalele roșu, verde și albastru sunt extinse separat. Valorile mai mari fac mai vizibil și zgomotul de culoare.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1021"/>
+        <source>Remove the colour cast of the sky background. Clear this if a nebula fills the whole image.</source>
+        <translation>Elimină dominanta de culoare a fundalului cerului. Debifați dacă o nebuloasă umple întreaga imagine.</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1024"/>
+        <source>Neutral sky background</source>
+        <translation>Fundal de cer neutru</translation>
+    </message>
+    <message>
+        <location filename="../ui/ProcessingControls.ui" line="1033"/>
         <source>Human-weighted luminance</source>
         <translation>Luminanță ponderată uman</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="692"/>
+        <location filename="../ui/ProcessingControls.ui" line="1053"/>
         <source>Automatically estimate the black point and beta values from the current image.</source>
         <translation>Estimează automat punctul de negru și valorile beta din imaginea curentă.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="959"/>
+        <location filename="../ui/ProcessingControls.ui" line="1320"/>
         <source>Saturation</source>
         <translation>Saturație</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="978"/>
+        <location filename="../ui/ProcessingControls.ui" line="1339"/>
         <source>Saturation shift</source>
         <translation>Deplasarea saturației</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1040"/>
+        <location filename="../ui/ProcessingControls.ui" line="1401"/>
         <source>Vibrance</source>
         <translation>Vibranță</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1139"/>
+        <location filename="../ui/ProcessingControls.ui" line="1500"/>
         <source>Preview</source>
         <translation>Previzualizare</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="502"/>
-        <location filename="../ui/ProcessingControls.ui" line="732"/>
-        <location filename="../ui/ProcessingControls.ui" line="936"/>
-        <location filename="../ui/ProcessingControls.ui" line="1111"/>
+        <location filename="../ui/ProcessingControls.ui" line="794"/>
+        <location filename="../ui/ProcessingControls.ui" line="1093"/>
+        <location filename="../ui/ProcessingControls.ui" line="1297"/>
+        <location filename="../ui/ProcessingControls.ui" line="1472"/>
         <source>Apply</source>
         <comment>IDC_PROCESS</comment>
         <translation>Aplica</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="196"/>
+        <location filename="../ui/ProcessingControls.ui" line="459"/>
         <source>Automatically estimate MTF shadow, midtone, and highlight values from the current image.
 Right-click to change Autostretch parameters</source>
         <translation>Estimați automat valorile MTF pentru umbre, tonuri medii și lumini din imaginea curentă.
 Faceți clic dreapta pentru a modifica parametrii de întindere automată</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="200"/>
-        <location filename="../ui/ProcessingControls.ui" line="695"/>
+        <location filename="../ui/ProcessingControls.ui" line="463"/>
+        <location filename="../ui/ProcessingControls.ui" line="1056"/>
         <source>Autostretch</source>
         <translation>Reglare automată</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1162"/>
+        <location filename="../ui/ProcessingControls.ui" line="1523"/>
         <source>Show pixels below the Black Level as blue and pixels above the White Level as red.</source>
         <translation>Afișați pixelii de sub Black Level ca albastru și pixelii de deasupra White Level ca roșu.</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1165"/>
+        <location filename="../ui/ProcessingControls.ui" line="1526"/>
         <source>Show Shadow and Highlight clipping</source>
         <translation>Afișează decuparea umbrelor și a zonelor luminoase</translation>
     </message>
     <message>
-        <location filename="../ui/ProcessingControls.ui" line="1245"/>
+        <location filename="../ui/ProcessingControls.ui" line="1600"/>
         <source>Reset</source>
         <comment>IDC_RESET</comment>
         <translation>Reseteaza</translation>
@@ -1576,95 +1875,95 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
 <context>
     <name>DSS::ProcessingDlg</name>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1243"/>
+        <location filename="../ProcessingDlg.cpp" line="1387"/>
         <source>Do you want to save the modifications?</source>
         <comment>IDS_MSG_SAVEMODIFICATIONS</comment>
         <translation>Vreti sa salvati modificarile?</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="583"/>
+        <location filename="../ProcessingDlg.cpp" line="694"/>
         <source>TIFF and FITS Files (*.tif *.tiff *.fits *.fit *.fts)</source>
         <comment>IDS_FILTER_DSIIMAGETIFF</comment>
         <translation>Imagine TIFF sau FITS (*.tif *.tiff *.fits *.fit *.fts)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="469"/>
+        <location filename="../ProcessingDlg.cpp" line="579"/>
         <source>Star Mask created by DeepSkyStacker</source>
         <comment>IDS_STARMASKDESCRIPTION</comment>
         <translation>Star Mask creat de DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="470"/>
+        <location filename="../ProcessingDlg.cpp" line="580"/>
         <source>Saving the Star Mask in %1</source>
         <comment>IDS_SAVINGSTARMASK</comment>
         <translation>Salvează Mască Stea în %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="548"/>
-        <location filename="../ProcessingDlg.cpp" line="651"/>
+        <location filename="../ProcessingDlg.cpp" line="659"/>
+        <location filename="../ProcessingDlg.cpp" line="768"/>
         <source>Failed to load image %1</source>
         <translation>Nu s-a putut încărca imaginea %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="680"/>
+        <location filename="../ProcessingDlg.cpp" line="797"/>
         <source>TIFF Image 16 bit/ch (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 16 bit/ch (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="681"/>
+        <location filename="../ProcessingDlg.cpp" line="798"/>
         <source>TIFF Image 32 bit/ch - integer (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 32 bit/ch - integer (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="682"/>
+        <location filename="../ProcessingDlg.cpp" line="799"/>
         <source>TIFF Image 32 bit/ch - rational (*.tif)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine TIFF 32 bit/ch - rational (*.tif)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="683"/>
+        <location filename="../ProcessingDlg.cpp" line="800"/>
         <source>FITS Image 16 bit/ch (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 16 bit/ch (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="684"/>
+        <location filename="../ProcessingDlg.cpp" line="801"/>
         <source>FITS Image 32 bit/ch - integer (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 32 bit/ch - integer (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="685"/>
+        <location filename="../ProcessingDlg.cpp" line="802"/>
         <source>FITS Image 32 bit/ch - rational (*.fits)</source>
         <comment>IDS_FILTER_OUTPUT</comment>
         <translation>Imagine FITS 32 bit/ch - rational (*.fits)</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="694"/>
+        <location filename="../ProcessingDlg.cpp" line="811"/>
         <source>Save Image</source>
         <translation>Salvați imaginea</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="798"/>
+        <location filename="../ProcessingDlg.cpp" line="910"/>
         <source>There is no picture to save.</source>
         <comment>IDS_MSG_NOPICTURETOSAVE</comment>
         <translation>Nici o imagine de salvat.</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="813"/>
+        <location filename="../ProcessingDlg.cpp" line="942"/>
         <source>No information available</source>
         <comment>IDS_NOINFO</comment>
         <translation>Nu exista informatii disponibile</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="836"/>
+        <location filename="../ProcessingDlg.cpp" line="965"/>
         <source>Exposure: %1 </source>
         <translation>Expunere: %1 </translation>
     </message>
     <message numerus="yes">
-        <location filename="../ProcessingDlg.cpp" line="837"/>
+        <location filename="../ProcessingDlg.cpp" line="966"/>
         <source>%n frames</source>
         <comment>IDS_NRFRAMES</comment>
         <translation>
@@ -1674,42 +1973,167 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         </translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1415"/>
-        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</source>
-        <translation>Extindere MTF:  R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9</translation>
+        <location filename="../ProcessingDlg.cpp" line="1563"/>
+        <source>MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%</source>
+        <translation>Extindere MTF: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, culori %L10%</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1428"/>
-        <source>ASinH stretch: beta %L1, bp %L2, hw %3</source>
-        <translation>Întindere ASinH: beta %L1, bp %L2, ​​hw %3</translation>
+        <location filename="../ProcessingDlg.cpp" line="1577"/>
+        <source>ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5</source>
+        <translation>Întindere ASinH: beta %L1, bp %L2, wp %L3, ​​hw %4, ns %5</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1440"/>
+        <location filename="../ProcessingDlg.cpp" line="1589"/>
         <source>Colour Balance: R %L1, G %L2, B %L3</source>
         <translation>Balans de culoare: R %L1, G %L2, ​​B %L3</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1451"/>
+        <location filename="../ProcessingDlg.cpp" line="1600"/>
         <source>Saturation: %L1, Vibrance: %L2</source>
         <translation>Saturație: %L1, Vibranță: %L2</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1461"/>
-        <location filename="../ProcessingDlg.cpp" line="1489"/>
-        <location filename="../ProcessingDlg.cpp" line="1528"/>
+        <location filename="../ProcessingDlg.cpp" line="1610"/>
+        <location filename="../ProcessingDlg.cpp" line="1639"/>
+        <location filename="../ProcessingDlg.cpp" line="1662"/>
+        <location filename="../ProcessingDlg.cpp" line="2341"/>
+        <location filename="../ProcessingDlg.cpp" line="2647"/>
         <source>Undo %1</source>
         <translation>Anulează %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1478"/>
-        <location filename="../ProcessingDlg.cpp" line="1532"/>
+        <location filename="../ProcessingDlg.cpp" line="1627"/>
+        <location filename="../ProcessingDlg.cpp" line="1666"/>
         <source>Redo %1</source>
         <translation>Refaceți %1</translation>
     </message>
     <message>
-        <location filename="../ProcessingDlg.cpp" line="1897"/>
+        <location filename="../ProcessingDlg.cpp" line="2015"/>
         <source>Edit autostretch parameters ...</source>
         <translation>Editați parametrii de întindere automată ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Removing the gradient ...</source>
+        <translation>Se elimină gradientul ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2162"/>
+        <source>Looking for nebulae ...</source>
+        <translation>Se caută nebuloase ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2182"/>
+        <location filename="../ProcessingDlg.cpp" line="2500"/>
+        <source>This failed, probably because there isn&apos;t enough memory.</source>
+        <translation>Operația a eșuat, probabil pentru că nu există suficientă memorie.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2194"/>
+        <source>There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.</source>
+        <translation>În afara chenarelor este prea puțin cer pentru a măsura gradientul. Eliminați câteva chenare sau micșorați-le.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2196"/>
+        <source>The gradient has been removed. Use Apply to keep this.</source>
+        <translation>Gradientul a fost eliminat. Folosiți „Aplica” pentru a păstra rezultatul.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2198"/>
+        <source>Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.</source>
+        <translation>Nebulozitatea pare să acopere cea mai mare parte a imaginii, așa că au fost marcate numai părțile cele mai luminoase. Verificați chenarele.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2200"/>
+        <source>No nebulae were found. If there are any, please mark them yourself.</source>
+        <translation>Nu au fost găsite nebuloase. Dacă există, marcați-le manual.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2202"/>
+        <source>The nebulae that were found have been marked. Please check the boxes.</source>
+        <translation>Nebuloasele găsite au fost marcate. Verificați chenarele.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2204"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its gradient can&apos;t be removed correctly.</source>
+        <translation>Cerul este foarte luminos. Imaginea a fost extinsă cu alt program? În acest caz gradientul nu poate fi eliminat corect.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2284"/>
+        <source>A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.</source>
+        <translation>Un gradient poate fi eliminat numai înainte de extinderea imaginii. Anulați mai întâi extinderea sau modificarea saturației.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2297"/>
+        <source>Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings.</source>
+        <translation>Folosiți „Aplica” pentru a păstra ceea ce este afișat sau „Elimină gradientul” pentru a începe din nou cu setările modificate.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2340"/>
+        <source>Gradient removal: complexity %L1</source>
+        <translation>Eliminarea gradientului: complexitate %L1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2477"/>
+        <source>Measuring the colours of the stars ...</source>
+        <translation>Se măsoară culorile stelelor ...</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2530"/>
+        <source>The position of this image in the sky couldn&apos;t be found by plate solving, so its stars can&apos;t be identified.</source>
+        <translation>Poziția acestei imagini pe cer nu a putut fi găsită prin rezolvare astrometrică, așa că stelele ei nu pot fi identificate.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2533"/>
+        <source>The file of star colours is missing or damaged: %1</source>
+        <translation>Fișierul cu culorile stelelor lipsește sau este deteriorat: %1</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2537"/>
+        <source>Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can&apos;t be used.</source>
+        <translation>Au putut fi măsurate prea puține stele pentru a găsi culorile corecte (%L1). Stelele saturate, foarte slabe sau apropiate de altele nu pot fi folosite.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2543"/>
+        <source>Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.
+Factors: red %L4, green %L5, blue %L6.</source>
+        <translation>Stele folosite: %L1 din %L2. Diferența tipică față de culoarea așteptată: %L3%.
+Factori: roșu %L4, verde %L5, albastru %L6.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2547"/>
+        <source>Use Apply to keep this.</source>
+        <translation>Folosiți „Aplica” pentru a păstra rezultatul.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2548"/>
+        <source>This is approximate, as the image has already been stretched. Use Apply to keep it.</source>
+        <translation>Rezultatul este aproximativ, deoarece imaginea a fost deja extinsă. Folosiți „Aplica” pentru a-l păstra.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2553"/>
+        <source>The sky is very bright. Has this image been stretched by another program? Then its colours can&apos;t be measured correctly.</source>
+        <translation>Cerul este foarte luminos. Imaginea a fost extinsă cu alt program? În acest caz culorile nu pot fi măsurate corect.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2615"/>
+        <source>This image had already been stretched when it was loaded, so the colours of its stars can&apos;t be measured.</source>
+        <translation>Această imagine era deja extinsă când a fost încărcată, așa că nu pot fi măsurate culorile stelelor ei.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2617"/>
+        <source>The colours of this image have already been corrected.</source>
+        <translation>Culorile acestei imagini au fost deja corectate.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2620"/>
+        <source>This is only for colour images.</source>
+        <translation>Această funcție este numai pentru imagini color.</translation>
+    </message>
+    <message>
+        <location filename="../ProcessingDlg.cpp" line="2645"/>
+        <source>Photometric colour: R %L1, G %L2, B %L3</source>
+        <translation>Culoare fotometrică: R %L1, G %L2, B %L3</translation>
     </message>
 </context>
 <context>
@@ -1734,18 +2158,18 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         </translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="253"/>
-        <location filename="../progressdlg.cpp" line="257"/>
+        <location filename="../progressdlg.cpp" line="226"/>
+        <source>This was answered with No, as nobody may have been there to ask.</source>
+        <translation>S-a răspuns cu Nu, deoarece este posibil să nu fi fost nimeni care să răspundă.</translation>
+    </message>
+    <message>
+        <location filename="../progressdlg.cpp" line="260"/>
+        <location filename="../progressdlg.cpp" line="279"/>
         <source>Unknown error</source>
         <translation>Eroare necunoscută</translation>
     </message>
     <message>
-        <location filename="../progressdlg.cpp" line="267"/>
-        <source>Error</source>
-        <translation>Eroare</translation>
-    </message>
-    <message>
-        <location filename="../progressdlg.cpp" line="268"/>
+        <location filename="../progressdlg.cpp" line="291"/>
         <source>The operation failed: %1</source>
         <translation>Operațiunea a eșuat: %1</translation>
     </message>
@@ -2067,23 +2491,23 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         <translation>Înregistrează cadrele light prin rezolvarea astrometrică a imaginilor</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="232"/>
+        <location filename="../ui/RegisterSettings.ui" line="242"/>
         <source>Star detection threshold</source>
         <translation>Nivel detectie stele</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="275"/>
+        <location filename="../ui/RegisterSettings.ui" line="285"/>
         <source>Use automatic threshold</source>
         <translation>Utilizați pragul automat</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="297"/>
+        <location filename="../ui/RegisterSettings.ui" line="307"/>
         <source>Compute the number of detected stars</source>
         <comment>IDC_COMPUTEDETECTEDSTARS</comment>
         <translation>Calculez numarul de stele detectate</translation>
     </message>
     <message>
-        <location filename="../ui/RegisterSettings.ui" line="340"/>
+        <location filename="../ui/RegisterSettings.ui" line="350"/>
         <source>Reduce noise by using a median filter</source>
         <comment>IDC_MEDIANFILTER</comment>
         <translation>Redu zgomotul folosind un filtru median</translation>
@@ -2137,13 +2561,23 @@ Faceți clic dreapta pentru a modifica parametrii de întindere automată</trans
         <translation>darks, flats si offset/bias selectate.</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="374"/>
+        <location filename="../RegisterSettings.cpp" line="317"/>
+        <source>Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.</source>
+        <translation>Combinarea canalelor necesită rezolvarea astrometrică. Pentru a o dezactiva, dezactivați mai întâi combinarea canalelor în „Setari stackare”.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="319"/>
+        <source>Channel combination can&apos;t be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.</source>
+        <translation>Combinarea canalelor nu poate fi folosită fără rezolvarea astrometrică. Activați rezolvarea astrometrică sau dezactivați combinarea canalelor în „Setari stackare”.</translation>
+    </message>
+    <message>
+        <location filename="../RegisterSettings.cpp" line="391"/>
         <source>Registering %1</source>
         <comment>IDS_REGISTERINGNAME</comment>
         <translation>Inregistrez %1</translation>
     </message>
     <message>
-        <location filename="../RegisterSettings.cpp" line="387"/>
+        <location filename="../RegisterSettings.cpp" line="404"/>
         <source>%1 star(s)</source>
         <comment>IDC_NRSTARS</comment>
         <translation>%1 stele</translation>
@@ -2358,329 +2792,334 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
         <translation>Setari stackare...</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="187"/>
+        <location filename="../StackRecap.cpp" line="189"/>
         <source>ISO</source>
         <comment>IDS_ISO</comment>
         <translation>ISO</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="188"/>
+        <location filename="../StackRecap.cpp" line="190"/>
         <source>Gain</source>
         <comment>IDS_GAIN</comment>
         <translation>Gain</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="206"/>
+        <location filename="../StackRecap.cpp" line="208"/>
         <source>Yes</source>
         <comment>IDS_YES</comment>
         <translation>Da</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="207"/>
+        <location filename="../StackRecap.cpp" line="209"/>
         <source>No</source>
         <comment>IDS_NO</comment>
         <translation>Nu</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="221"/>
+        <location filename="../StackRecap.cpp" line="223"/>
         <source>RGB Channels Background Calibration : %1</source>
         <comment>IDS_RECAP_BACKGROUNDCALIBRATION</comment>
         <translation>Calibrare fundal canale RGB: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="226"/>
+        <location filename="../StackRecap.cpp" line="228"/>
         <source>Per Channel Background Calibration: %1</source>
         <comment>IDS_RECAP_PERCHANNELBACKGROUNDCALIBRATION</comment>
         <translation>Calibrare fundal pe canal: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="231"/>
+        <location filename="../StackRecap.cpp" line="233"/>
         <source>Dark optimization: %1</source>
         <comment>IDS_RECAP_DARKOPTIMIZATION</comment>
         <translation>Optimizare Dark: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="236"/>
+        <location filename="../StackRecap.cpp" line="238"/>
         <source>Dark Multiplication Factor: %1</source>
         <comment>IDS_RECAP_DARKMULTIPLICATIONFACTOR</comment>
         <translation>Factor multiplicare Dark: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="240"/>
+        <location filename="../StackRecap.cpp" line="242"/>
         <source>Hot Pixel detection and removal: %1</source>
         <comment>IDS_RECAP_HOTPIXELS</comment>
         <translation>Detectie si indepartare Pixeli hot: %1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="249"/>
+        <location filename="../StackRecap.cpp" line="251"/>
         <source>The process temporarily requires %1 of free space on the %2 drive.&lt;br&gt;Only %3 are available on this drive.</source>
         <comment>IDS_RECAP_WARNINGDISKSPACE</comment>
         <translation>Procesul necesita %1 de spatiu liber pe disc %2.&lt;br&gt;Doar %3 sunt disponibili pe acest disc.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="259"/>
-        <location filename="../StackRecap.cpp" line="779"/>
+        <location filename="../StackRecap.cpp" line="261"/>
+        <location filename="../StackRecap.cpp" line="811"/>
         <source>Note: the necessary disk space is computed using an image the size of the reference frame. Depending of the resulting image total size more space may be necessary.</source>
         <comment>IDS_RECAP_MOSAICWARNING</comment>
         <translation>Nota: spatiul necesar pe disc este calculat folosind dimensiunea cadrului de referinta. In functie de marimea totala a imaginii rezultate poate fi necesar mai mult spatiu.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="271"/>
+        <location filename="../StackRecap.cpp" line="273"/>
         <source>Warning: you are using dark, flat or bias frames with JPEG files.&lt;br&gt;Because of the lossy compression, calibration doesn&apos;t work with JPEG files.</source>
         <comment>IDS_RECAP_WARNINGJPEG</comment>
         <translation>Atentie: folositi cadre Dark, Flat sau Bias impreuna cu fisiere JPEG.&lt;br&gt;Calibrarea cu fisiere JPEG nu functioneaza datorita comprimarii cu pierderi.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="279"/>
+        <location filename="../StackRecap.cpp" line="302"/>
         <source>Stacking mode: </source>
         <comment>IDS_RECAP_STACKINGMODE</comment>
         <translation>Mod stackare: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="284"/>
+        <location filename="../StackRecap.cpp" line="307"/>
         <source>Standard</source>
         <comment>IDS_RECAP_STACKINGMODE_NORMAL</comment>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="287"/>
+        <location filename="../StackRecap.cpp" line="310"/>
         <source>Mosaic</source>
         <comment>IDS_RECAP_STACKINGMODE_MOSAIC</comment>
         <translation>Mosaic</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="290"/>
+        <location filename="../StackRecap.cpp" line="313"/>
         <source>Custom Rectangle</source>
         <comment>IDS_RECAP_STACKINGMODE_CUSTOM</comment>
         <translation>Dreptunghi definit</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="293"/>
+        <location filename="../StackRecap.cpp" line="316"/>
         <source>Intersection</source>
         <comment>IDS_RECAP_STACKINGMODE_INTERSECTION</comment>
         <translation>Intersectie</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="302"/>
+        <location filename="../StackRecap.cpp" line="325"/>
         <source>Alignment method: </source>
         <comment>IDS_RECAP_ALIGNMENT</comment>
         <translation>Metoda aliniament: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="310"/>
+        <location filename="../StackRecap.cpp" line="333"/>
         <source>Automatic</source>
         <comment>IDS_ALIGN_AUTO</comment>
         <translation>Automata</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="313"/>
+        <location filename="../StackRecap.cpp" line="336"/>
         <source>Bilinear</source>
         <comment>IDS_ALIGN_BILINEAR</comment>
         <translation>Biliniara</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="316"/>
+        <location filename="../StackRecap.cpp" line="339"/>
         <source>Bisquared</source>
         <comment>IDS_ALIGN_BISQUARED</comment>
         <translation>Bipatrata</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="319"/>
+        <location filename="../StackRecap.cpp" line="342"/>
         <source>Bicubic</source>
         <comment>IDS_ALIGN_BICUBIC</comment>
         <translation>Bicubica</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="322"/>
+        <location filename="../StackRecap.cpp" line="345"/>
         <source>No Alignment</source>
         <comment>IDS_ALIGN_NONE</comment>
         <translation>Fara aliniere</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="334"/>
+        <location filename="../StackRecap.cpp" line="357"/>
         <source>Drizzle x%1 enabled</source>
         <comment>IDS_RECAP_DRIZZLE</comment>
         <translation>Drizzle activat x%1</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="340"/>
+        <location filename="../StackRecap.cpp" line="363"/>
         <source>The selected drizzle option is not compatible with Bayer Drizzle mode.</source>
         <comment>IDS_RECAP_WARNINGDRIZZLE</comment>
         <translation>Optiunea Drizzle selectata nu este compatibila cu modul Drizzle Bayer.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="352"/>
+        <location filename="../StackRecap.cpp" line="375"/>
         <source>%1 processors detected - %2 used</source>
         <comment>IDS_RECAP_DETECTEDANDUSEDPROCESSORS</comment>
         <translation>%1 procesoare detectate - %2 utilizate</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="356"/>
+        <location filename="../StackRecap.cpp" line="379"/>
         <source>%1 processors detected - only one used</source>
         <comment>IDS_RECAP_DETECTEDNOTUSEDPROCESSORS</comment>
         <translation>Procesoare detectate %1 - doar unul folosit&quot;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="368"/>
+        <location filename="../StackRecap.cpp" line="391"/>
         <source>Comet processing : </source>
         <comment>IDS_RECAP_COMETSTACKING</comment>
         <translation>Procesare Cometa: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="373"/>
+        <location filename="../StackRecap.cpp" line="396"/>
         <source>Align on stars (no specific processing)</source>
         <comment>IDS_RECAP_COMETSTACKING_NONE</comment>
         <translation>Aliniaza pe Stele (fara procesare specificata)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="376"/>
+        <location filename="../StackRecap.cpp" line="399"/>
         <source>Align on comet</source>
         <comment>IDS_RECAP_COMETSTACKING_COMET</comment>
         <translation>Aliniaza pe cometa</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="379"/>
+        <location filename="../StackRecap.cpp" line="402"/>
         <source>Align on stars and comet</source>
         <comment>IDS_RECAP_COMETSTACKING_BOTH</comment>
         <translation>Aliniaza pe stele si cometa</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="395"/>
+        <location filename="../StackRecap.cpp" line="418"/>
         <source>Cosmetic applied to hot pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICHOT</comment>
         <translation>Efect cosmetic aplicat asupra pixelilor hot (Filtru = %1 px, Prag Detectie  = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="403"/>
+        <location filename="../StackRecap.cpp" line="426"/>
         <source>Cosmetic applied to cold pixels (Filter = %1 px, Detection Threshold = %L2%)&lt;br&gt;</source>
         <comment>IDS_RECAP_COSMETICCOLD</comment>
         <translation>Efect cosmetic aplicat asupra pixelilor cold (Filtru = %1 px, Prag Detectie  = %L2%)&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="432"/>
+        <location filename="../StackRecap.cpp" line="462"/>
+        <source>no filter</source>
+        <translation>fără filtru</translation>
+    </message>
+    <message>
+        <location filename="../StackRecap.cpp" line="467"/>
         <source>Stacking step %1&lt;br&gt;  -&gt;%2 frames (%3: %4) - total exposure: </source>
         <comment>IDS_RECAP_STEP</comment>
         <translation>Pasi stackare %1&lt;br&gt;  -&gt;%2 cadre (%3: %4) - expunere totala: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="450"/>
-        <location filename="../StackRecap.cpp" line="494"/>
-        <location filename="../StackRecap.cpp" line="549"/>
-        <location filename="../StackRecap.cpp" line="629"/>
-        <location filename="../StackRecap.cpp" line="676"/>
-        <location filename="../StackRecap.cpp" line="731"/>
+        <location filename="../StackRecap.cpp" line="482"/>
+        <location filename="../StackRecap.cpp" line="526"/>
+        <location filename="../StackRecap.cpp" line="581"/>
+        <location filename="../StackRecap.cpp" line="661"/>
+        <location filename="../StackRecap.cpp" line="708"/>
+        <location filename="../StackRecap.cpp" line="763"/>
         <source>Method: </source>
         <comment>IDS_RECAP_METHOD</comment>
         <translation>Metoda: </translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="461"/>
+        <location filename="../StackRecap.cpp" line="493"/>
         <source>Warning: the Bayer Drizzle option selected in the RAW DDP settings may lead to strange results with a method other than average.</source>
         <comment>IDS_RECAP_WARNINGBAYERDRIZZLE</comment>
         <translation>Atentie: Optiunea Drizzle Bayer selectata in setarile RAW DDP poate duce la rezultate ciudate cu o alta metoda decat cea medie.</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="481"/>
+        <location filename="../StackRecap.cpp" line="513"/>
         <source>-&gt; Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_OFFSET</comment>
         <translation>-&gt; Offset: %1 cadre  (%2: %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="506"/>
-        <location filename="../StackRecap.cpp" line="576"/>
+        <location filename="../StackRecap.cpp" line="538"/>
+        <location filename="../StackRecap.cpp" line="608"/>
         <source>Warning: ISO speed does not match that of the light frames</source>
         <comment>IDS_RECAP_ISOWARNING</comment>
         <translation>Atentie: Sensibilitatea ISO nu corespunde cu cadrele Light</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="516"/>
-        <location filename="../StackRecap.cpp" line="586"/>
+        <location filename="../StackRecap.cpp" line="548"/>
+        <location filename="../StackRecap.cpp" line="618"/>
         <source>Warning: Gain does not match that of the light frames</source>
         <comment>IDS_RECAP_GAINWARNING</comment>
         <translation>Atentie: Gain-ul nu corespunde cu gain-ul cadrelor Light</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="527"/>
+        <location filename="../StackRecap.cpp" line="559"/>
         <source>-&gt; No Offset</source>
         <comment>IDS_RECAP_NOOFFSET</comment>
         <translation>-&gt; Lipsa Offset</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="536"/>
+        <location filename="../StackRecap.cpp" line="568"/>
         <source>-&gt; Dark: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARK</comment>
         <translation>-&gt; Dark: %1 cadre (%2 : %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="594"/>
+        <location filename="../StackRecap.cpp" line="626"/>
         <source>Warning: Exposure does not match that of the Light frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNING</comment>
         <translation>Atentie: timpul de expunere nu corespunde cu cadrele Light</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="603"/>
+        <location filename="../StackRecap.cpp" line="635"/>
         <source>-&gt; No Dark</source>
         <comment>IDS_RECAP_NODARK</comment>
         <translation>-&gt; Lipsa Dark</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="616"/>
+        <location filename="../StackRecap.cpp" line="648"/>
         <source>-&gt; Flat Offset: %1 frames (%2: %3) exposure: %4</source>
         <comment>IDS_RECAP_FLATOFFSET</comment>
-        <translation type="unfinished"></translation>
+        <translation>-&gt; Flat Offset: %1 cadre (%2: %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="663"/>
+        <location filename="../StackRecap.cpp" line="695"/>
         <source>-&gt; Dark Flat: %1 frames (%2 : %3) exposure: %4</source>
         <comment>IDS_RECAP_DARKFLAT</comment>
         <translation>-&gt; Dark Flat: %1 cadre (%2 : %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="641"/>
-        <location filename="../StackRecap.cpp" line="689"/>
+        <location filename="../StackRecap.cpp" line="673"/>
+        <location filename="../StackRecap.cpp" line="721"/>
         <source>Warning: ISO speed does not match that of the flat frames</source>
         <comment>IDS_RECAP_ISOWARNINGDARKFLAT</comment>
         <translation>Atentie: Sensibilitatea ISO nu corespunde cu cadrele Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="651"/>
-        <location filename="../StackRecap.cpp" line="699"/>
+        <location filename="../StackRecap.cpp" line="683"/>
+        <location filename="../StackRecap.cpp" line="731"/>
         <source>Warning: Gain does not match that of the flat frames</source>
         <comment>IDS_RECAP_GAINWARNINGDARKFLAT</comment>
         <translation>Atentie: Gain-ul cadrelor Dark Flat nu corespunde cu gain-ul cadrelor Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="707"/>
+        <location filename="../StackRecap.cpp" line="739"/>
         <source>Warning: Exposure does not match that of the flat frames</source>
         <comment>IDS_RECAP_EXPOSUREWARNINGDARKFLAT</comment>
         <translation>Atentie: timpul de expunere nu corespunde cu cadrele Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="719"/>
+        <location filename="../StackRecap.cpp" line="751"/>
         <source>-&gt;Flat: %1 frames(%2: %3) exposure : %4</source>
         <comment>IDS_RECAP_FLAT</comment>
         <translation>-&gt; Flat: %1 cadre (%2: %3) expunere: %4</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="745"/>
+        <location filename="../StackRecap.cpp" line="777"/>
         <source>-&gt; No Flat</source>
         <comment>IDS_RECAP_NOFLAT</comment>
         <translation>-&gt; Lipsa Flat</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="760"/>
+        <location filename="../StackRecap.cpp" line="792"/>
         <source>Estimated Total exposure time: %1&lt;br&gt;(the total exposure time is computed assuming that all the checked light frames are kept for the stacking process)</source>
         <comment>IDS_RECAP_TOTALEXPOSURETIME</comment>
         <translation>Timpul total estimat de expunere: %1&lt;br&gt;(timpul total de expunere este calculat considerand ca toate cadrele Light selectate se vor pastra pentru procesul de stackare)</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="770"/>
+        <location filename="../StackRecap.cpp" line="802"/>
         <source>The process will temporarily use %1 on the %2 drive (%3 free).</source>
         <comment>IDS_RECAP_INFODISKSPACE</comment>
         <translation>Procesul va utiliza temporar %1 pe discul %2 (%3 liberi).</translation>
     </message>
     <message>
-        <location filename="../StackRecap.cpp" line="787"/>
+        <location filename="../StackRecap.cpp" line="819"/>
         <source>Warning: the save registered and calibrated images option is checked. Please check that you have enough free disk space to store these files.</source>
         <comment>IDS_RECAP_WARNINGINTERMEDIATESAVE</comment>
         <translation>Atentie: optiunea de salvare a imaginilor inregistrate si calibrate este activata. Verificati daca aveti suficient spatiu pe disc pentru a pastra aceste fisiere.</translation>
@@ -2725,31 +3164,36 @@ Folosește-o dacă intenționezi să faci toată procesarea în alt software.</t
         <translation>Vectorizare SIMD</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="51"/>
+        <location filename="../StackSettings.cpp" line="53"/>
         <source>Light</source>
         <comment>IDS_TYPE_LIGHT</comment>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="52"/>
+        <location filename="../StackSettings.cpp" line="54"/>
+        <source>Channel Combination</source>
+        <translation>Combinarea canalelor</translation>
+    </message>
+    <message>
+        <location filename="../StackSettings.cpp" line="60"/>
         <source>Dark</source>
         <comment>IDS_TYPE_DARK</comment>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="53"/>
+        <location filename="../StackSettings.cpp" line="61"/>
         <source>Flat</source>
         <comment>IDS_TYPE_FLAT</comment>
         <translation>Flat</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="54"/>
+        <location filename="../StackSettings.cpp" line="62"/>
         <source>Bias/Offset</source>
         <comment>IDS_TYPE_OFFSET</comment>
         <translation>Bias/Offset</translation>
     </message>
     <message>
-        <location filename="../StackSettings.cpp" line="201"/>
+        <location filename="../StackSettings.cpp" line="214"/>
         <source>Select Temporary Files Folder</source>
         <comment>IDS_RECAP_SELECTTEMPFOLDER</comment>
         <translation>Selectați directorul care va conține toate fișierele temporare</translation>
@@ -2824,57 +3268,57 @@ Butonul dreapta al mouse-ului pentru a afișa meniul</translation>
     </message>
     <message>
         <location filename="../StackingDlg.cpp" line="574"/>
-        <location filename="../StackingDlg.cpp" line="1538"/>
+        <location filename="../StackingDlg.cpp" line="1524"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 nu există sau nu este un fișier</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1547"/>
+        <location filename="../StackingDlg.cpp" line="1533"/>
         <source>Failed to load image %1</source>
         <translation>Nu s-a putut încărca imaginea %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1870"/>
+        <location filename="../StackingDlg.cpp" line="1857"/>
         <source>Light Frames: %1      -      Dark Frames: %2      -      Flat Frames: %3      -   Dark Flat Frames: %4   -      Offset/Bias Frames: %5</source>
         <comment>IDS_LISTINFO</comment>
         <translation>Cadre Light: %1      -      Cadre Dark: %2      -      Cadre Flat: %3      -   Cadre Dark Flat: %4   -      Cadre Offset/Bias: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2278"/>
+        <location filename="../StackingDlg.cpp" line="2274"/>
         <source>Not all of your checked light frames have a quality calculated. You should re-register your light frames.</source>
         <translation>Nu toate cadrele dvs. luminoase verificate au o calitate calculată. Ar trebui să vă reînregistrați cadrele luminoase.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1503"/>
+        <location filename="../StackingDlg.cpp" line="1489"/>
         <source>Loading %1</source>
         <comment>IDS_LOADPICTURE</comment>
         <translation>Se încarcă %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1611"/>
+        <location filename="../StackingDlg.cpp" line="1597"/>
         <source>File %1 was not loaded because it was already loaded in group %2 (%3)</source>
         <translation>Fișierul %1 nu a fost încărcat deoarece a fost deja încărcat în grupul %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1642"/>
+        <location filename="../StackingDlg.cpp" line="1628"/>
         <source>Open Light Frames...</source>
         <comment>IDS_TITLE_OPENLIGHTFRAMES</comment>
         <translation>Încarcă Cadre Light...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1645"/>
+        <location filename="../StackingDlg.cpp" line="1631"/>
         <source>Open Dark Frames...</source>
         <comment>IDS_TITLE_OPENDARKFRAMES</comment>
         <translation>Încarcă Cadre Dark...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1663"/>
+        <location filename="../StackingDlg.cpp" line="1649"/>
         <source>Open Dark Flat Frames...</source>
         <comment>IDS_TITLE_OPENDARKFLATFRAMES</comment>
         <translation>Încarcă Cadre Dark Flat...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1651"/>
+        <location filename="../StackingDlg.cpp" line="1637"/>
         <source>Open Flat Frames...</source>
         <comment>IDS_TITLE_OPENFLATFRAMES</comment>
         <translation>Încarcă Cadre Flat...</translation>
@@ -2896,7 +3340,7 @@ Butonul dreapta al mouse-ului pentru a afișa meniul</translation>
         <translation>Diagramă de contur plat</translation>
     </message>
     <message numerus="yes">
-        <location filename="../StackingDlg.cpp" line="1033"/>
+        <location filename="../StackingDlg.cpp" line="1019"/>
         <source>%n files selected</source>
         <comment>IDS_MULTIPLEFILESELECTED</comment>
         <translation>
@@ -2906,13 +3350,13 @@ Butonul dreapta al mouse-ului pentru a afișa meniul</translation>
         </translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1657"/>
+        <location filename="../StackingDlg.cpp" line="1643"/>
         <source>Open Bias Frames...</source>
         <comment>IDS_TITLE_OPENBIASFRAMES</comment>
         <translation>Încarcă Cadre Bias...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1883"/>
+        <location filename="../StackingDlg.cpp" line="1870"/>
         <source>Light Frames: %1
 Dark Frames: %2
 Flat Frames: %3
@@ -2926,42 +3370,42 @@ Cadre Dark Flat: %4
 Cadre Offset/Bias: %5</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="1966"/>
+        <location filename="../StackingDlg.cpp" line="1953"/>
         <source>Open another File List...</source>
         <comment>ID_FILELIST_OPENANOTHERFILELIST</comment>
         <translation>Încarcă o altă Listă de Fișiere...</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2114"/>
+        <location filename="../StackingDlg.cpp" line="2105"/>
         <source>Save file list</source>
         <translation>Salvați lista de fișiere</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2149"/>
+        <location filename="../StackingDlg.cpp" line="2141"/>
         <source>DeepSkyStacker version %1 is available for download.</source>
         <comment>IDS_VERSIONAVAILABLE</comment>
         <translation>DeepSkyStacker versiunea %1 este disponibil pentru a fi descărcat.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2166"/>
+        <location filename="../StackingDlg.cpp" line="2158"/>
         <source>Internet version check error code %1:
 %2</source>
         <translation>Cod de eroare verificare version Internet %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2267"/>
+        <location filename="../StackingDlg.cpp" line="2263"/>
         <source>Total registering time: %1 %2</source>
         <translation>Timp total de înregistrare: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2294"/>
+        <location filename="../StackingDlg.cpp" line="2290"/>
         <source>You must check light frames to register them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED2</comment>
         <translation>Trebuie să bifați cadrele light pentru a le înregistra.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2354"/>
+        <location filename="../StackingDlg.cpp" line="2347"/>
         <source>The following folder(s) are read-only:
 %1
 DeepSkyStacker needs to create files in these folders during its processing.</source>
@@ -2971,19 +3415,19 @@ DeepSkyStacker needs to create files in these folders during its processing.</so
 DeepSkyStacker are nevoie sa creeze fișiere în aceste directoare în timpul procesării.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2375"/>
+        <location filename="../StackingDlg.cpp" line="2368"/>
         <source>The checked pictures are not compatible: %1.</source>
         <comment>IDS_ERROR_NOTCOMPATIBLE</comment>
         <translation>Imaginile bifate nu sunt compatibile: %1.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2379"/>
+        <location filename="../StackingDlg.cpp" line="2372"/>
         <source>You must check light frames to stack them.</source>
         <comment>IDS_ERROR_NOTLIGHTCHECKED</comment>
         <translation>Trebuie să bifați cadrele light pentru a le stivui.</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2427"/>
+        <location filename="../StackingDlg.cpp" line="2420"/>
         <source>You have made some changes to the %1 file list and/or to the settings.
 
 Do you want to save the changes?</source>
@@ -2993,18 +3437,18 @@ Do you want to save the changes?</source>
 Vreți să salvați modificările?</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2554"/>
+        <location filename="../StackingDlg.cpp" line="2573"/>
         <source>Total stacking time: %1 %2</source>
         <translation>Timp total de stivuire: %1 %2</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2581"/>
+        <location filename="../StackingDlg.cpp" line="2600"/>
         <source>Saving Final image in %1</source>
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Salvează imaginea finală în %1</translation>
     </message>
     <message>
-        <location filename="../StackingDlg.cpp" line="2651"/>
+        <location filename="../StackingDlg.cpp" line="2670"/>
         <source>Exception caught in function: %1
 %2 (line %3):
 
@@ -3402,19 +3846,24 @@ Probabil că puteți obține alta sau puteți descărca versiunea finală de pe 
 (Puteți modifica această opțiune mai târziu din fereastra Despre)</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="516"/>
+        <location filename="../DeepSkyStacker.cpp" line="556"/>
         <source>Sponsor DeepSkyStacker</source>
         <translation>Sponsorizează DeepSkyStacker</translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="683"/>
-        <location filename="../DeepSkyStacker.cpp" line="686"/>
+        <location filename="../DeepSkyStacker.cpp" line="723"/>
+        <location filename="../DeepSkyStacker.cpp" line="726"/>
         <source>DeepSkyStacker Help.chm</source>
         <comment>IDS_HELPFILE</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DeepSkyStacker.cpp" line="375"/>
+        <location filename="../DeepSkyStacker.cpp" line="754"/>
+        <source>english/userguide.htm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DeepSkyStacker.cpp" line="387"/>
         <source>%1 does not exist or is not a file</source>
         <translation>%1 nu există sau nu este un fișier</translation>
     </message>
@@ -3678,6 +4127,47 @@ Creați singur directorul cu:
         <source>You are stacking grayscale images and they may have slightly different background values</source>
         <comment>IDS_RECO_PERCHANNELCALIBRATIONGRAY_REASON</comment>
         <translation>Stivuiți imagini A/N ce ar putea avea valori diferite pentru nivelul de fundal</translation>
+    </message>
+</context>
+<context>
+    <name>StarColourDownload</name>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="111"/>
+        <location filename="../StarColourDownload.cpp" line="138"/>
+        <source>The download is not the expected file.</source>
+        <translation>Fișierul descărcat nu este cel așteptat.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="158"/>
+        <source>To correct the colours, DeepSkyStacker needs a file of the colours of stars from the Gaia catalogue. Do you want to download it now?
+
+Size: %1
+Location: %2
+
+Credit: ESA/Gaia/DPAC. The licence of this data (CC BY-NC 3.0 IGO) doesn&apos;t allow commercial use.</source>
+        <translation>Pentru a corecta culorile, DeepSkyStacker are nevoie de un fișier cu culorile stelelor din catalogul Gaia. Doriți să îl descărcați acum?
+
+Dimensiune: %1
+Locație: %2
+
+Credit: ESA/Gaia/DPAC. Licența acestor date (CC BY-NC 3.0 IGO) nu permite utilizarea comercială.</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="166"/>
+        <source>Downloading the star colours ...</source>
+        <translation>Se descarcă culorile stelelor ...</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="167"/>
+        <source>Cancel</source>
+        <translation>Întrerupe</translation>
+    </message>
+    <message>
+        <location filename="../StarColourDownload.cpp" line="193"/>
+        <source>The star colours couldn&apos;t be downloaded.
+%1</source>
+        <translation>Culorile stelelor nu au putut fi descărcate.
+%1</translation>
     </message>
 </context>
 </TS>

@@ -21,19 +21,28 @@ set(Source_Files
     "AvxEntropyTest.cpp"
     "AvxEntropyTest.h"
     "AvxHistogramTest.cpp"
+    "AsinhAutoStretchTest.cpp"
     "AvxStackingTest.cpp"
     "BilinearParametersTest.cpp"
     "BitMapFillerTest.cpp"
     "catch_amalgamated.cpp"
     "DeepSkyStackerTest.cpp"
     "DssRectTest.cpp"
+    "GradientRemovalTest.cpp"
+    "MasterReuseTest.cpp"
     "MatchingStarsTest.cpp"
+    "PhotometricColourTest.cpp"
+    "MosaicAlignTest.cpp"
+    "MosaicSkyTest.cpp"
+    "MtfStretchTest.cpp"
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"
     "RegisterTest.cpp"
+    "RobustStatisticsTest.cpp"
     "SkyBackGroupTest.cpp"
     "TimeStampTest.cpp"
+    "ChannelCombinationTest.cpp"
     "WcsInfoTest.cpp"
 )
 source_group("Source Files" FILES ${Source_Files})
@@ -82,6 +91,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
+	CFITSIO::cfitsio
 	libraw::raw_r
     TIFF::TIFF
     #Exiv2::exiv2lib

@@ -67,6 +67,7 @@ namespace DSS
 	private:
 		QLabel* dockTitle;
 		QStackedWidget* stackedWidget;
-
+		QString frameCounts;	// The title for the stacking panel
+		ActivePanel activePanel{ ActivePanel::StackingPanel };
 	};
 }

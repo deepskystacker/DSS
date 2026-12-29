@@ -1,4 +1,5 @@
 #pragma once
+#include <atomic>
 #include "dssbase.h"
 #include "DSSCommon.h"
 #include "tracecontrol.h"
@@ -55,11 +56,20 @@ protected:
 	QString m_outputFile;
 };
 
+// What the program returns, so that scripts can tell whether it worked.
+// These are described in the help text, so change that too if they change.
+enum class ExitCode : int
+{
+	OK = 0,
+	FAILED = 1,			// Registering, stacking or saving the result failed
+	BAD_COMMAND_LINE = 2
+};
+
 class StackingTask : public QObject
 {
 	Q_OBJECT
 public:
-	StackingTask(QObject* parent, std::function<void(StackingParams&, QTextStream&)> func, StackingParams& params, QTextStream& consoleOut) :
+	StackingTask(QObject* parent, std::function<bool(StackingParams&, QTextStream&)> func, StackingParams& params, QTextStream& consoleOut) :
 		QObject(parent),
 		stackFunction(func),
 		m_parameters(params),
@@ -71,15 +81,19 @@ public slots:
 	{
 		// Do processing here
 		if (stackFunction)
-			stackFunction(m_parameters, m_consoleOut);
+			succeeded_ = stackFunction(m_parameters, m_consoleOut);
 		emit finished();
 	}
+
+public:
+	bool succeeded() const { return succeeded_; }
 
 signals:
 	void finished();
 
 protected:
-	std::function<void(StackingParams&, QTextStream&)> stackFunction;
+	std::function<bool(StackingParams&, QTextStream&)> stackFunction;
+	bool succeeded_{ false };
 	StackingParams& m_parameters;
 	QTextStream& m_consoleOut;
 };
@@ -95,7 +109,7 @@ public:
 	~DeepSkyStackerCommandLine() override = default;
 
 	bool Initialise();
-	bool Run();
+	ExitCode Run();
 
 	void reportError(const QString& message, const QString& type, Severity severity,
 		Method method, bool terminate) override;
@@ -112,11 +126,12 @@ protected:
 protected:
 	static bool fileExists(const QString& path);
 	static bool checkFileCanBeWrittenTo(const QString& path);
-	static void SaveBitmap(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap> pBitmap);
-	static void SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress);
-	static void Process(StackingParams& stackingParams, QTextStream& consoleOut);
+	static bool SaveBitmap(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap> pBitmap);
+	static bool SaveBitmapWithProgress(StackingParams& stackingParams, const std::shared_ptr<CMemoryBitmap>& pBitmap, QPromise<void>* progress);
+	static bool Process(StackingParams& stackingParams, QTextStream& consoleOut);
 
 protected:
 	StackingParams stackingParams;
 	QTextStream m_consoleOut;
+	std::atomic_bool fatalError{ false };	// Errors can be reported by any thread
 };

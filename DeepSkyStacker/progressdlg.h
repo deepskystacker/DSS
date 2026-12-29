@@ -126,9 +126,18 @@ namespace DSS
 	//
 	// An exception from the work is reported to the user in a message box.
 	//
+	// The work can ask whether to go on in spite of a problem.  With
+	// Questions::AnswerNo the user isn't asked, as they may not be there: the
+	// problem is given to reportError() and the answer is No.
+	//
 	// Returns false if the user cancelled or the work failed.
 	//
-	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work);
+	enum class Questions
+	{
+		Ask,
+		AnswerNo
+	};
+	bool runWithProgress(QWidget* parent, std::function<void(ProgressBars*)> work, Questions questions = Questions::Ask);
 
 	// For use by the work: run fn on the GUI thread and wait for it to finish.
 	void runOnGuiThread(const std::function<void()>& fn);

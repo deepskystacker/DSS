@@ -128,6 +128,8 @@ namespace DSS
 		if (m_bMonochrome || (0.0f == saturationShift && 0.0f == vibranceFactor))
 			return;
 
+		linear_ = false;
+
 		//
 		// Convert the RGB values to HSL, so we can adjust the saturation
 		//

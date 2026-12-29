@@ -107,8 +107,6 @@ public:
 	}
 };
 
-typedef std::vector<CPixelTransform> PIXELTRANSFORMVECTOR;
-
 /* ------------------------------------------------------------------- */
 
 class CPixelDispatch final

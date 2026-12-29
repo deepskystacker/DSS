@@ -11,6 +11,7 @@ namespace DSS
 	class IntermediateFiles;
 	class PostCalibration;
 	class OutputTab;
+	class ChannelCombination;
 	class StackingParameters;
 
 	namespace Ui {
@@ -82,6 +83,7 @@ namespace DSS
 		IntermediateFiles* m_intermediateFiles;
 		PostCalibration* m_postCalibration;
 		OutputTab* m_outputTab;
+		ChannelCombination* m_channelCombination;
 		StackingParameters* m_lightFrames;
 		StackingParameters* m_darkFrames;
 		StackingParameters* m_flatFrames;
@@ -90,6 +92,7 @@ namespace DSS
 		int	resultTab;
 		int cometTab;
 		int lightTab;
+		int channelTab;
 		int darkTab;
 		int flatTab;
 		int biasTab;

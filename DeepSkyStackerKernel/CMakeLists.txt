@@ -77,6 +77,10 @@ set(Header_Files
     "matrix.h"
     "MedianFilterEngine.h"
     "MemoryBitmap.h"
+    "MosaicAlign.h"
+    "MosaicSky.h"
+    "LeastSquares.h"
+    "PhotometricColour.h"
     "MultiBitmap.h"
     "Multitask.h"
     "PixelTransform.h"
@@ -84,6 +88,7 @@ set(Header_Files
     "QMessageLogger.h"
     "RAWUtils.h"
     "RegisterEngine.h"
+    "RobustStatistics.h"
     "RunningStackingEngine.h"
     "Settings.h"
     "SkyBackground.h"
@@ -98,6 +103,9 @@ set(Header_Files
     "tracecontrol.h"
     "wcsinfo.h"
     "Workspace.h"
+    "ChannelCombinationSettings.h"
+    "ChannelCombine.h"
+    "ChannelStackingEngine.h"
 )
 if(WIN32)
 set(Header_Files
@@ -204,12 +212,17 @@ set(Source_Files
     "MatchingStars.cpp"
     "MedianFilterEngine.cpp"
     "MemoryBitmap.cpp"
+    "MosaicAlign.cpp"
+    "MosaicSky.cpp"
+    "GradientRemoval.cpp"
+    "PhotometricColour.cpp"
     "MultiBitmapProcess.cpp"
     "Multitask.cpp"
     "QEventLogger.cpp"
     "RAWUtils.cpp"
     "RegisterCore.cpp"
     "RegisterEngine.cpp"
+    "RobustStatistics.cpp"
     "RunningStackingEngine.cpp"
 	"saturation.cpp"
     "Settings.cpp"
@@ -222,6 +235,9 @@ set(Source_Files
     "tracecontrol.cpp"
     "wcsinfo.cpp"
     "Workspace.cpp"
+    "ChannelCombinationSettings.cpp"
+    "ChannelCombine.cpp"
+    "ChannelStackingEngine.cpp"
 )
 if(WIN32)
     set (Source_Files

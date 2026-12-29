@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Makes Visual Studio build a project when only its translations (.ts files) have changed.
+
+    Before it builds a project, Visual Studio decides whether there is anything to do by comparing the
+    times of the files listed in the tracking logs (*.read.*.tlog and *.write.*.tlog) that the tools
+    write.  The Qt build rules write none for lrelease, so a change to a .ts file went unnoticed, and
+    the program kept its old translations until something else in the project was changed.
+
+    So write the logs here: the .ts files are what is read, and the .qm files are what is written.
+
+    This is done in every build, not only when lrelease has something to do, so that the logs are always
+    there and complete.  It isn't done when only selected files are compiled, as then the list of
+    translations has only those in it.
+  -->
+  <Target Name="TrackTranslations"
+    AfterTargets="QtTranslation"
+    Condition="'@(QtTranslation)' != '' AND '$(SelectedFiles)' == '' AND '$(DesignTimeBuild)' != 'true'">
+    <!-- A line that starts with ^ is a source file, and those after it are what was read or written for it -->
+    <WriteLinesToFile
+      File="$(TLogLocation)translations.read.1.tlog"
+      Lines="@(QtTranslation->'^%(FullPath)%0D%0A%(FullPath)')"
+      Overwrite="true"
+      Encoding="Unicode"/>
+    <WriteLinesToFile
+      File="$(TLogLocation)translations.write.1.tlog"
+      Lines="@(QtTranslation->'^%(FullPath)%0D%0A$(MSBuildProjectDirectory)\%(QmFile)')"
+      Overwrite="true"
+      Encoding="Unicode"/>
+  </Target>
+</Project>

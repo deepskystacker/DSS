@@ -62,6 +62,21 @@
     <ClCompile Include=".\MatchingStars.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\MosaicAlign.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\MosaicSky.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GradientRemoval.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PhotometricColour.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\RobustStatistics.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\MultiBitmapProcess.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -87,6 +102,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include=".\Workspace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\ChannelCombinationSettings.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\ChannelCombine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include=".\ChannelStackingEngine.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include=".\avx.cpp">
@@ -301,6 +325,21 @@
     <ClInclude Include=".\MatchingStars.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include=".\MosaicAlign.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\MosaicSky.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LeastSquares.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PhotometricColour.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\RobustStatistics.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include=".\Multitask.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -326,6 +365,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\Workspace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelCombinationSettings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelCombine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\ChannelStackingEngine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\avx.h">

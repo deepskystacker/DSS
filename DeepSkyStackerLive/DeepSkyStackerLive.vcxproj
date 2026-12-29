@@ -332,6 +332,7 @@
     <Import Project="$(QtMsBuild)\qt.targets" />
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\Translations.targets" />
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>

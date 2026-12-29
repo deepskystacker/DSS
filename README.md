@@ -12,7 +12,7 @@ It was open sourced in 2018 and is maintained by a small and dedicated team:
 
 The code is open source under the terms of the BSD 3-Clause License (see LICENSE).
 
-Copyright (c) 2018-2025, David C. Partridge, Tony Cook, Mat Draper,
+Copyright (c) 2018-2026, David C. Partridge, Tony Cook, Mat Draper,
 					Simon C. Smith, Vitali Pelenjow, Michal Schulz,
 					Martin Toeltsch, Iustin Amihaesei
 
@@ -23,27 +23,27 @@ Copyright (c) 2006-2019, Luc Coiffier
 Building DeepSkyStacker:
 ------------------------
 
-To work on the current development codebase (for DeepSkyStacker 6.1.2) which uses a VS solution file called DeepSkyStacker.VS2022.sln,
+To work on the current development codebase (for DeepSkyStacker 6.3.1) which uses a VS solution file called DeepSkyStacker.VS2022.sln,
 you will need to install Visual Studio 2026.   For earlier code versions either VS2019 or VS2022 will work.
 
 If you open a DeepSkyStacker solution file for 6.1.1 or earlier releases, please **do not** accept VS2026's offer to upgrade the build
 environment the first time you open the solution file.
 
-In addition to Visual Studio, you will need to install Qt 6.10.0, Qt VS Tools and Visual Leak Detector (see below).
+In addition to Visual Studio, you will need to install Qt 6.12.1, Qt VS Tools and Visual Leak Detector (see below).
 
 You also need to install vcpkg on Windows and create an Lubuntu 22.04 build system (typically in a Virtual Machine).
 Instructions on setting up the Linux build system are in "Setup Linux.txt".
 
 There are also instructions for setting up a macOS build system.
 
-### Qt 6.10.0,Qt VS Tools
-Qt 6.10.0 is needed to build DeepSkyStacker 6.1.1 and the current development (master branch).
+### Qt 6.12.1,Qt VS Tools
+Qt 6.12.1 is needed to build DeepSkyStacker 6.3.0 and the current development (master branch).
 
 In addition to you you will also need to install the Visual Studio Extension *Qt VS Tools* : (Extensions/Manage Extensions).
 
 You will need to use *Extensions/Qt VS Tools/Qt Versions* to set up the named Qt Installation called:
 
-*6.10.0_msvc2022_64*
+*6.12.1_msvc2022_64*
 	
 pointing to the relevant sub-directory of your Qt installations (for example C:\Qt\6.10.0\msvc2022_64).
 

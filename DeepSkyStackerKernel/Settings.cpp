@@ -57,9 +57,9 @@ bool	CGlobalSettings::ReadFromFile(const fs::path& file)
 	m_vFiles.clear();
 	if (std::FILE* hFile =
 #if defined(Q_OS_WIN)
-		_wfopen(file.c_str(), L"wt")
+		_wfopen(file.c_str(), L"rt")
 #else
-		std::fopen(file.c_str(), "wt")
+		std::fopen(file.c_str(), "rt")
 #endif
 		)
 	{
@@ -139,8 +139,7 @@ bool	CGlobalSettings::InitFromCurrent(CTaskInfo * pTask, const fs::path& file)
 
 		for (size_t i = 0; i < pTask->m_vBitmaps.size(); i++)
 		{
-			const QString strFile(QString("%1[%2]").arg(pTask->m_vBitmaps[i].filePath.u8string().c_str()).arg(pTask->m_vBitmaps[i].m_strDateTime));
-			m_vFiles.push_back(strFile);
+			m_vFiles.push_back(fileStamp(pTask->m_vBitmaps[i].filePath, pTask->m_vBitmaps[i].m_strDateTime));
 
 			if (!bFITS && (pTask->m_vBitmaps[i].m_strInfos.left(4) == "FITS"))
 				bFITS = true;
@@ -162,6 +161,7 @@ bool	CGlobalSettings::InitFromCurrent(CTaskInfo * pTask, const fs::path& file)
 		if (!bmpInfo.m_bMaster)
 			bResult = false;
 
+		AddVariable("Master.Version", masterVersion);
 		AddFileVariable("Bitmap.FileName", file);
 		AddVariable("Bitmap.Width", lWidth);
 		AddVariable("Bitmap.Height", lHeight);

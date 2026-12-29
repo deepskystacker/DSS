@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.3.0
+Welcome to DeepSkyStacker 6.3.1
 ===============================
 
 Reporting problems:
@@ -13,6 +13,193 @@ Known problems:
    then the exposure is set to zero.   This would be a lot of work to fix as it would require us to implement our own
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
+
+Changes for DeepSkyStacker 6.3.1
+================================
+
+1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
+
+2.  Add Channel Combination, which stacks the light frames taken through each filter separately, and then combines the
+    stacks into one colour image (RGB, or LRGB if luminance frames are used).   It is turned on in the new "Channel
+    Combination" tab of the Stacking Settings, where a table sets how much each filter contributes to the red, green
+    and blue channels, so narrowband filters such as Ha, SII and OIII can be used as well.
+    - The filter is taken from the FITS file header, so this is intended for FITS files.   Light frames with no
+      filter name are treated as luminance if "Use luminance frames" is checked.
+    - If "Use luminance frames" is checked, but none of the light frames being stacked is a luminance frame (that is,
+      none has the name of a luminance filter or no filter name), a synthetic luminance image is built and used
+      instead.   It is a weighted average of the stacks of all the filters that contribute to the red, green or blue
+      channel, after scaling them to the same brightness, and the stacks with less noise are given more weight.   It
+      is used in the same way as real luminance, so the "Luminance blend" setting applies to it.   It is saved with
+      the stacks for the filters, with "_SyntheticL" added to the file name, and the recap that is displayed before
+      stacking says when it will be built.   If there are any luminance frames, only those are used for the luminance.
+      To combine the colours without any luminance, uncheck "Use luminance frames".
+    - Flat frames are matched to the light frames taken through the same filter.   Dark flats are used for the flats
+      of every filter.
+    - Frames with different binning (e.g. 1x1 luminance and 2x2 colour) can be used together.
+    - All the light frames must be plate-solved when they are registered, as that is how the filters are aligned.
+      Plate-solving is turned on when Channel Combination is enabled.
+    - The stack for each filter is saved as well as the combined image.
+    - It can't be used with comet stacking, or with images that are already in colour, although Bayer (CFA) images
+      can be used.
+
+3.  Bug fix: Stacking with Bayer Drizzle gave wrong results when 2x or 3x drizzle was used, or when the stacking mode
+    was Intersection or Mosaic.   The adjustment for the coverage of each colour ignored the drizzle factor, which gave
+    a strong repeating pattern in the image, and used the size of the output image rather than that of the light
+    frame, so pixels close to the right-hand and bottom edges could be too bright or too dark.   The offsets of the
+    Bayer pattern (XBAYROFF and YBAYROFF in FITS files) were ignored as well.   The code was changed to calculate the
+    coverage in exactly the same way as the light frames are stacked.   Images stacked with 1x Bayer Drizzle in
+    Standard mode are not affected, unless the FITS files specify a Bayer pattern offset.
+
+    Note that 2x and 3x Bayer Drizzle need plenty of dithered light frames.   With only a few, some pixels will have no
+    red or blue data at all.
+
+4.  Bug fix: Existing master calibration files were never used again, so they were re-created each time.   Masters
+    created by earlier releases will be re-created once.   A master flat is now re-created if its dark flat has changed.
+
+5.  Bug fix: More than one reference frame could be chosen if they were in different groups, although only one was used.
+    Now there can only be one.   A reference frame that has not been registered yet is now marked in the list, and is
+    no longer forgotten when a file list is loaded.
+
+6.  Files in a file list that can't be found are now reported.   Previously they were ignored without any message.
+
+7.  Batch stacking changes:
+    - If a file list fails, the remaining file lists are still processed, and the failures are reported in one message
+      at the end.   Previously the lists after the one that failed were not processed.
+    - The batch no longer stops to wait for an answer to a question.   The answer is taken to be No, so that file list
+      fails and the question is included in the message at the end.
+    - Light frames that could not be registered or aligned are reported.
+    - A file list that was cancelled stays checked.
+
+8.  DeepSkyStackerCL changes:
+    - Bug fix: The reference frame chosen in the file list was not used for stacking.
+    - Bug fix: If /s was used without /r, light frames that had not been registered were left out of the stack.   Now
+      they are registered first.
+    - It now returns an exit code: 0 if it worked, 1 if registering, stacking or saving the result failed, and 2 if the
+      command line was wrong.   Previously it always returned 0, so scripts that check the exit code may be affected.
+    - Warnings, and the names of light frames that could not be stacked, are written to the error output.
+
+9.  Bug fix: Numbers and dates were still displayed in the format of the system locale after a different language was
+    chosen in the About dialogue.
+
+10. Bug fix: DeepSkyStackerLive accepted thresholds with a decimal comma (e.g. "7,5" in German) but saved them as zero.
+
+11. Bug fix: Some French, German, Dutch and Spanish translations displayed the wrong values in the stacking steps, and
+    the Czech translation used the same name for flats and dark flats.   Translate the text for the offset frames used
+    with flats, which had not been translated in any language.
+
+12. macOS 14.4 or later is now required, as that is the oldest version that Qt 6.12.1 supports.   The installer displays
+    an error message and stops if the version of macOS is older than that.
+
+13. Bug fix: The "Black Point" slider on the ASinH stretch tab only went up to 0.02, although values of up to 0.2 could
+    be typed in the box beside it.   It now covers the whole range.
+
+14. Mosaic stacking no longer needs a reference frame that overlaps all the other frames.
+
+    Why it was changed: Without plate-solving, every light frame was aligned by matching its stars with those of the
+    reference frame.   If the reference frame, whether chosen by you or automatically, was at the edge of the mosaic,
+    the frames on the far side had too few stars in common with it, or none, and were left out of the stack.   So it
+    only worked well with a reference frame in the centre.
+
+    Why the new code is better:
+    - Frames that can't be matched with the reference frame are now aligned using the frames between them and the
+      reference frame, step by step until the whole mosaic is covered.   So any frame can be the reference frame, as
+      long as there is a chain of overlapping frames from it to all the others.   In a test with a real mosaic of 36
+      frames (four corner panels and a central one) and a reference frame in a corner, only 18 frames could be
+      aligned before, and now all 36 are.
+    - Frames that have only a partial overlap with the reference frame are aligned more accurately.   Previously only
+      the stars in that overlap were used, so the opposite side of the frame could be several pixels out.   Now the
+      stars in the overlaps with all the neighbouring frames are used, which avoids blurred or doubled stars there.
+    - If plate-solving is used but some of the frames could not be solved, the solved frames are placed by their plate
+      solutions, and the others are aligned to them by their stars.   For this the reference frame must be solved.
+      Previously, if any frame was not solved, none of the plate solutions were used.
+    - Frames placed by their plate solutions are positioned more accurately if they are far from the reference frame.
+
+15. Bug fix: Frames with few stars and a small overlap could be rejected although they had been matched correctly.   The
+    check for false matches, added in 6.3.0, required a number of matching stars that such frames can't reach, so a
+    panel of a mosaic could be left out even if the reference frame was in the centre.   Fewer matching stars are now
+    accepted, but only if the frame is not distorted by the alignment and a good part of the stars in the overlap match.
+
+16. Bug fix: There were thin dark or coloured lines along the edges of the light frames where only a few frames overlap,
+    mostly in mosaics.   Entropy Weighted Average gave the wrong brightness to pixels that a frame only partly covers,
+    the other methods except Average and Maximum now ignore such pixels.   Also, the bilinear interpolation of Bayer
+    images gave the wrong colours to the outermost pixels of each frame.
+
+17. Mosaics: if background calibration is on, the sky background of the light frames is now matched where they overlap.
+    Making the medians of the frames the same, as is done for other images, left visible steps between the panels if
+    some of them contained more nebulosity than others.   The light frames are read twice for this, so it takes longer.
+
+18. Improvements to the ASinH stretch:
+    - The Autostretch button now gives much better results.   The sky background is put at 12.5% of full brightness, as
+      the MTF Autostretch does, and parts of the image that no light frame covers are ignored.   Previously the result
+      depended on how much of the image the objects filled, so images with only small objects, and images with a large
+      nebula, were stretched wrongly.
+    - Add a "White Point" control, which Autostretch also sets.   Reducing it gives more contrast to the fainter parts
+      of the image, such as the arms of a galaxy.   The brightest parts, such as its core, are compressed so that they
+      keep their detail.
+    - Add a "Neutral sky background" option, which is on by default.   It gives the sky background the same level in
+      the red, green and blue channels, which removes the colour cast caused by light pollution or the camera.   Turn
+      it off if a nebula fills the whole image, as the nebula would lose its colour.
+    - The stretch factor can now be up to 10000 (was 2000), and the black point up to 0.5 (was 0.2).   The slider for
+      the stretch factor is now logarithmic.
+    - Bug fix: The part of the stretch that is meant to keep the colour of very bright areas never had any effect.
+
+19. The help is now available in Dutch, and is displayed if the language is set to Dutch.
+
+20. Bug fix: DeepSkyStackerLive could not display the help, as it looked for the help file in the wrong folder, and the
+    names of some of the help files for other languages were wrong as well.   The help now opens at the section about
+    DeepSkyStacker Live.
+
+21. Correct about 100 labels and messages in the Dutch translation that were wrong or misspelt.   For example, "Median"
+    was translated as "Rechtlijnig", which means rectilinear, and is now "Mediaan".
+
+22. Add a "Preserve colour" slider to the MTF stretch tab.   The MTF stretch made the colours of anything bright, such
+    as stars and the cores of galaxies, fade towards white.   The slider sets how much of that to prevent: at 0% the
+    result is the same as before, and at 100% as much of the colour as possible is kept.   The default is 60%, so
+    images will look more colourful than before.   Higher values also make colour noise in the sky more visible.
+
+23. Add a "Gradient Removal" tab to the processing panel.   It measures the sky background, and subtracts the gradient
+    caused by light pollution or moonlight.
+    - It must be used before the image is stretched, so it is the tab that is selected when an image is opened.   The
+      image is displayed with a strong stretch while the tab is selected, so that the gradient can be seen.   This
+      doesn't change the image itself.
+    - Nebulae and galaxies must not be mistaken for sky.   DeepSkyStacker looks for them and marks those it finds with
+      boxes, which can be moved, resized or removed, and more can be added by dragging on the image.
+    - "Complexity of the gradient" sets how complicated a gradient can be followed.   It should be as low as possible,
+      as higher values may also remove faint nebulosity.
+    - Click on "Remove gradient" to see the result, and then use Apply to keep it.
+    - Don't use it if nebulosity fills the whole image, as that can't be distinguished from a gradient.
+
+24. Add a "Photometric Colour" tab to the processing panel.   It measures the stars in the image, compares them with
+    their known colours in the Gaia star catalogue, and corrects the colours of the image.   A star like the Sun
+    becomes white, and the sky background neutral.
+    - It is best used after removing any gradient, and before stretching the image.   It can also be used after
+      stretching, but then the result is only approximate.   That isn't possible if the image had already been
+      stretched when it was opened.
+    - Click on "Calculate" to see the result, and then use Apply to keep it.   The tab shows how many stars were used,
+      and how closely their colours match the expected ones.
+    - The image is plate-solved to identify its stars.   If the files needed for that, or the file of star colours
+      (58 MB), are not installed, DeepSkyStacker asks whether to download them.
+    - Don't use it for images taken with narrowband filters, as they don't have natural colours.
+    - The star colours come from the Gaia mission of the European Space Agency.   Credit: ESA/Gaia/DPAC.   The licence
+      of this data (CC BY-NC 3.0 IGO) doesn't allow commercial use.
+
+25. The MTF Autostretch now keeps the colours right when the sliders are not linked.   Previously each channel was
+    stretched by a different amount, so the colours of stars and galaxies depended on any gradient in the sky.   Now
+    only the black points differ, which makes the sky background neutral, and all the channels are stretched by the
+    same amount.
+
+26. Changes to saving the final image:
+    - Bug fix: The image could be saved without a ".tif" or ".fits" extension if there was a '.' in the file name, or
+      with the wrong one if the file type was changed.   The extension now always matches the file type, so "M31.x5"
+      is saved as "M31.x5.tif" or "M31.x5.fits".   The extensions ".tiff", ".fit" and ".fts" can still be used.
+    - The Compression options are now only displayed for TIFF files.   Compression of FITS files is controlled by the
+      "Intermediate Files" tab of the Stacking Settings.
+
+27. Changes to saving a star mask:
+    - Bug fix: The file could be saved with an extension that didn't match the file type, for example a TIFF file with
+      the name "mask.fits".   The extension is now corrected if necessary.
+    - Bug fix: If the file dialogue was cancelled, DeepSkyStacker still tried to create the star mask, but without a
+      file name.   Now it returns to the star mask dialogue.
 
 Changes for DeepSkyStacker 6.3.0
 ================================

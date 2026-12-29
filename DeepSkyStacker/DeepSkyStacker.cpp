@@ -251,6 +251,12 @@ bool loadTranslations()
 	loadTranslationUnit(*qApp, theAppTranslator, "DeepSkyStacker_", ":/i18n/", language);
 	loadTranslationUnit(*qApp, theKernelTranslator, "DeepSkyStackerKernel_", ":/i18n/", language);
 
+	//
+	// The translators only change the text.  The way numbers (and dates) are shown and read comes from
+	// the default locale, which must follow the language chosen, or the system's if none was.
+	//
+	QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale{ language });
+
 	return true;
 }
 
@@ -272,17 +278,23 @@ DeepSkyStacker::DeepSkyStacker() :
 	statusBarText{ new QLabel("") },
 	errorMessageDialog{ new QErrorMessage(this) },
 	eMDI{ nullptr },		// errorMessageDialogIcon pointer
-	helpShortCut{ new QShortcut(QKeySequence::HelpContents, this) }
+	helpShortCut{ new QShortcut(this) }
 	// progressDlg{ new DSS::ProgressDlg(this)}
 {
 	ZFUNCTRACE_RUNTIME();
+
 	DSSBase::setInstance(this);
 	ZTRACE_RUNTIME(baseTitle);		// Report version in the trace file
 	
 	//
-	// Set to F1 (Windows) or Command + ? (MacOs) or ?? to invoke help
+	// Set F1 or Command + Shift + H to invoke help
 	//
+	helpShortCut->setKeys({
+		QKeySequence(Qt::Key_F1),
+		QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_H)
+		});	// Cmd+Shift+H on macOS
 	helpShortCut->setContext(Qt::ApplicationShortcut);
+
 	setAcceptDrops(true);
 
 	errorMessageDialog->setWindowTitle("DeepSkyStacker");
@@ -436,6 +448,17 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 	Method method, bool terminate)
 {
 	if (terminate) traceControl.setDeleteOnExit(false);
+	if (!terminate)
+	{
+		const QMutexLocker lock{ &collectedErrorsMutex };
+		if (collectErrors)
+		{
+			// The same thing may be wrong with every frame, but need only be said once
+			if (!collectedErrors.contains(message))
+				collectedErrors.append(message);
+			return;
+		}
+	}
 	if (Method::QMessageBox == method)
 	{
 		QMetaObject::invokeMethod(this, "qMessageBox", Qt::ConnectionType::AutoConnection,
@@ -450,6 +473,23 @@ void DeepSkyStacker::reportError(const QString& message, const QString& type, Se
 			Q_ARG(QMessageBox::Icon, static_cast<QMessageBox::Icon>(severity)),
 			Q_ARG(bool, terminate));
 	}
+}
+
+/* ------------------------------------------------------------------- */
+
+void DeepSkyStacker::setCollectErrors(bool collect)
+{
+	const QMutexLocker lock{ &collectedErrorsMutex };
+	collectErrors = collect;
+	collectedErrors.clear();
+}
+
+/* ------------------------------------------------------------------- */
+
+QStringList DeepSkyStacker::takeCollectedErrors()
+{
+	const QMutexLocker lock{ &collectedErrorsMutex };
+	return std::exchange(collectedErrors, QStringList{});
 }
 
 /* ------------------------------------------------------------------- */
@@ -711,7 +751,7 @@ void DeepSkyStacker::help()
 				helpProcess = nullptr;
 			});
 	}
-	QStringList arguments{ "-token", "com.github.deepskystacker", helpFile };
+	QStringList arguments{ "-token", "com.github.deepskystacker", "-showPage", tr("english/userguide.htm"), helpFile };
 	if (QProcess::NotRunning == helpProcess->state())
 	{
 		//

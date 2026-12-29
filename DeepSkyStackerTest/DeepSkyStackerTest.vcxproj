@@ -150,6 +150,7 @@
     <ClCompile Include="AvxCfaTest.cpp" />
     <ClCompile Include="AvxEntropyTest.cpp" />
     <ClCompile Include="AvxHistogramTest.cpp" />
+    <ClCompile Include="AsinhAutoStretchTest.cpp" />
     <ClCompile Include="AvxStackingTest.cpp" />
     <ClCompile Include="BilinearParametersTest.cpp" />
     <ClCompile Include="BitMapFillerTest.cpp" />
@@ -157,6 +158,12 @@
     <ClCompile Include="DeepSkyStackerTest.cpp" />
     <ClCompile Include="DssRectTest.cpp" />
     <ClCompile Include="MatchingStarsTest.cpp" />
+    <ClCompile Include="MosaicAlignTest.cpp" />
+    <ClCompile Include="MosaicSkyTest.cpp" />
+    <ClCompile Include="GradientRemovalTest.cpp" />
+    <ClCompile Include="PhotometricColourTest.cpp" />
+    <ClCompile Include="MtfStretchTest.cpp" />
+    <ClCompile Include="RobustStatisticsTest.cpp" />
     <ClCompile Include="OpenMpTest.cpp" />
     <ClCompile Include="PixelIteratorTest.cpp" />
     <ClCompile Include="ProgressTest.cpp" />
@@ -168,6 +175,8 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="TimeStampTest.cpp" />
+    <ClCompile Include="ChannelCombinationTest.cpp" />
+    <ClCompile Include="MasterReuseTest.cpp" />
     <ClCompile Include="WcsInfoTest.cpp" />
   </ItemGroup>
   <ItemGroup>

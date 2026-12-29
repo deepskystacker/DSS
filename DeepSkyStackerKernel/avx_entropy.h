@@ -59,6 +59,9 @@ private:
 	EntropyLayerVectorType redEntropyLayer;
 	EntropyLayerVectorType greenEntropyLayer;
 	EntropyLayerVectorType blueEntropyLayer;
+	// How much light each output pixel has got from the frame: 1 = all, less at the edges of the frame.
+	// Both the colors and the entropies are reduced by this fraction.
+	EntropyLayerVectorType weightLayer;
 	bool avxEnabled{ false };
 
 public:
@@ -69,6 +72,7 @@ public:
 	AvxEntropy& operator=(const AvxEntropy&) = delete;
 #if defined(UNIT_TESTS) 
 	float* getRedEntropyLayer() { return reinterpret_cast<float*>(redEntropyLayer.data()); }
+	float* getWeightLayer() { return reinterpret_cast<float*>(weightLayer.data()); }
 #endif 
 
 	int calcEntropies(const int squareSize, const int nSquaresX, const int nSquaresY, EntropyVectorType& redEntropies, EntropyVectorType& greenEntropies, EntropyVectorType& blueEntropies);

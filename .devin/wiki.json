@@ -1,0 +1,302 @@
+{
+  "repo_notes": [
+    {
+      "content": ""
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "Introduce DeepSkyStacker at a high level, explaining its purpose as an astrophotography image stacking suite, the three application variants (GUI, Live, CLI), and the overall system architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Installation and Setup",
+      "purpose": "Guide users through installing and configuring DeepSkyStacker on different platforms, linking to child pages",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Pre-built Installers",
+      "purpose": "Document the pre-built installer packages for Windows, macOS, and Linux, including system requirements, installation process, file associations, and platform-specific considerations",
+      "parent": "Installation and Setup",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Building from Source",
+      "purpose": "Provide comprehensive instructions for building DeepSkyStacker from source, including CMake configuration, VCPKG setup, Qt installation, and platform-specific build steps",
+      "parent": "Installation and Setup",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Application Architecture",
+      "purpose": "Explain the high-level architecture of the DeepSkyStacker suite, linking to child pages for details on the application suite, project structure, dependencies, and cross-platform support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Application Suite Overview",
+      "purpose": "Detail the three main applications (DeepSkyStacker GUI, DeepSkyStackerLive, DeepSkyStackerCL), their entry points, use cases, and how they share the DeepSkyStackerKernel",
+      "parent": "Application Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Project Structure and Build Configuration",
+      "purpose": "Document the project organization (CMakeLists.txt hierarchy, vcxproj files), module dependencies, library structure (Kernel, AVX, ZClass, qwt), and build system design",
+      "parent": "Application Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Dependency Management",
+      "purpose": "Explain VCPKG integration, custom overlay ports (LibRaw, SmtpMime, uchmviewer, cfitsio, skyshot-solver), external library versions, and dependency resolution strategy",
+      "parent": "Application Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Cross-Platform Support",
+      "purpose": "Document platform-specific implementations (Windows registry, macOS code signing, Linux XDG integration), conditional compilation, simde for ARM, and deployment strategies",
+      "parent": "Application Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Core Processing Pipeline",
+      "purpose": "Explain the image processing workflow from input to output, linking to child pages covering image loading, registration, plate solving, stacking, calibration, AVX optimization, and image algorithms",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Image Loading and Format Support",
+      "purpose": "Document support for RAW (LibRaw), FITS (CFITSIO), TIFF, and other formats; CFA pattern detection; EXIF metadata extraction; bitmap classes and image decoders",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Image Registration Engine",
+      "purpose": "Explain the star detection algorithm (registerSubRect), auto-threshold optimization, Quality metric computation, star matching, and transformation parameter calculation",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Image Stacking Engine",
+      "purpose": "Document the stacking methods (Average, Median, Kappa-Sigma, Entropy-weighted), offset computation, background calibration models, and multi-bitmap processing",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Calibration Frame Processing",
+      "purpose": "Explain how dark, flat, and bias/offset frames are used for calibration; master frame creation; cosmetic corrections (hot/cold pixels); and the calibration workflow",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "AVX and SIMD Optimization",
+      "purpose": "Document the AVX/AVX2 optimization system, runtime CPU detection (avx_simd_check), SIMD Everywhere (simde) for ARM macOS, compilation flags, and performance-critical code paths",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Image Processing Algorithms",
+      "purpose": "Detail algorithms for debayering, histogram adjustment, ASinH/MTF stretch, saturation shifts, star masks, and RGB-HSL color space conversions",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Plate Solving and WCS Astrometry",
+      "purpose": "Document the astrometric plate-solving subsystem: the skyshot-solver port, index file download/management (PlateSolveDownloader, PlateSolveData), WCSInfo TAN/SIP fitting, and how WCS solutions drive frame alignment",
+      "parent": "Core Processing Pipeline",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "User Interface Components",
+      "purpose": "Document the Qt-based GUI architecture and user interaction components, linking to child pages for the main window, stacking workflow, post-processing, settings, editing tools, and visualization",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Main Window Architecture",
+      "purpose": "Explain the main DeepSkyStacker window structure: QMainWindow with dock widgets, ExplorerBar, QStackedWidget panel switching, progress dialogs, and shared Tools widgets (ImageView, QLinearGradientCtrl, GridData)",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Stacking Workflow Interface",
+      "purpose": "Document StackingDlg, PictureList, FrameList organization (Light, Dark, Flat, Dark Flat, Bias), image list model, drag-drop file import, and batch stacking interface",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Post-Processing Interface",
+      "purpose": "Explain ProcessingDlg, RGB histogram adjustments, ASinH stretch, MTF stretch (QMTFSlider, MtfAutostretchSettings), luminance/saturation sliders, undo/redo, saving pictures, and real-time preview",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Settings and Configuration Dialogs",
+      "purpose": "Document RegisterSettings, StackSettings and its sub-widgets (StackingParameters, ResultParameters, OutputTab, AlignmentParameters, BackgroundOptions), RawDDPSettings, RecommendedSettings, StackRecap and PostCalibration",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Interactive Editing Tools",
+      "purpose": "Explain EditStars and SelectRect overlays on ImageView, star/comet editing workflow, mouse event handling, coordinate transformations, SaveEditChanges, and toolbar mode switching",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Visualization and Quality Charts",
+      "purpose": "Document QualityChart, FlatChart, ChartTab in DeepSkyStackerLive, image viewers, FWHM/quality/stars visualization; qwt plotting library integration and griddata interpolation",
+      "parent": "User Interface Components",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Data Management and Persistence",
+      "purpose": "Overview of how DeepSkyStacker manages frame lists, task scheduling, settings persistence, and file format metadata, linking to child pages for each subsystem",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Frame List and Task Management",
+      "purpose": "Document FrameList structure, Group objects, ImageListModel, CAllStackingTasks, task resolution, and how images are organized into processing groups",
+      "parent": "Data Management and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Settings Persistence",
+      "purpose": "Explain the Workspace system, QSettings integration, push/pop transaction semantics, .dsssettings files, MRU paths, and how settings are stored/restored",
+      "parent": "Data Management and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "File Format Metadata",
+      "purpose": "Document .info.txt files (star data cache), .stackinfo.txt files (transformation cache), TIFF custom tags, FITS keywords/WCS, and EXIF metadata handling",
+      "parent": "Data Management and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Specialized Processing Modes",
+      "purpose": "Document application variants and specialized processing features beyond the standard stacking workflow, linking to child pages on live stacking, CLI, batch processing, and comet tracking",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Live Stacking System",
+      "purpose": "Explain DeepSkyStackerLive architecture: FolderMonitor, FileRegistrar thread, FileStacker thread, RunningStackingEngine, ProgressLive, settings/email notifications",
+      "parent": "Specialized Processing Modes",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    }
+  ]
+}

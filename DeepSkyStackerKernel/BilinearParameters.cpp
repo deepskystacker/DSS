@@ -294,3 +294,61 @@ void CBilinearParameters::Footprint(QPointF& pt1, QPointF& pt2, QPointF& pt3, QP
 	pt3 = transform(pt3);
 	pt4 = transform(pt4);
 }
+
+//
+// In one dimension, the parabola c0 + c1*t + c2*t^2 that has the values f0, f1
+// and f2 at t = 0, 1/2 and 1 is given by
+//
+//		c0 = f0,	c1 = -3*f0 + 4*f1 - f2,		c2 = 2*f0 - 4*f1 + 2*f2
+//
+// The bisquared polynomial is the product of such parabolas in X and Y, so the
+// same can be done in one direction after the other: first along Y for each of
+// the three columns of points, which gives three coefficients per column, and then
+// along X for each of these.  The result, c[p][q], is the coefficient of X^p * Y^q.
+//
+// There are nine points and nine coefficients (for each of x and y), so the
+// result is exact at the points, and there is nothing to be fitted.
+//
+CBilinearParameters bisquaredThroughPoints(const std::array<std::array<QPointF, 3>, 3>& points, const double width, const double height) noexcept
+{
+	// QPointF does the calculation for x and y at the same time
+	using Coefficients = std::array<QPointF, 3>;
+	const auto parabola = [](const QPointF& f0, const QPointF& f1, const QPointF& f2) -> Coefficients
+	{
+		return { f0, -3.0 * f0 + 4.0 * f1 - f2, 2.0 * f0 - 4.0 * f1 + 2.0 * f2 };
+	};
+
+	std::array<Coefficients, 3> columns;
+	for (size_t i = 0; i < 3; ++i)
+		columns[i] = parabola(points[i][0], points[i][1], points[i][2]);
+
+	std::array<Coefficients, 3> c;
+	for (size_t q = 0; q < 3; ++q)
+	{
+		const Coefficients alongX = parabola(columns[0][q], columns[1][q], columns[2][q]);
+		for (size_t p = 0; p < 3; ++p)
+			c[p][q] = alongX[p];
+	}
+
+	// The order of the coefficients is that of CBilinearParameters::transform(), whose
+	// result is multiplied by the width and height, so they are divided by these here.
+	CBilinearParameters parameters;
+	parameters.Type = TT_BISQUARED;
+	parameters.fXWidth = width;
+	parameters.fYWidth = height;
+	const auto set = [&](double& a, double& b, const QPointF& coefficient)
+	{
+		a = coefficient.x() / width;
+		b = coefficient.y() / height;
+	};
+	set(parameters.a0, parameters.b0, c[0][0]);
+	set(parameters.a1, parameters.b1, c[1][0]);		// X
+	set(parameters.a2, parameters.b2, c[0][1]);		// Y
+	set(parameters.a3, parameters.b3, c[1][1]);		// X Y
+	set(parameters.a4, parameters.b4, c[2][0]);		// X^2
+	set(parameters.a5, parameters.b5, c[0][2]);		// Y^2
+	set(parameters.a6, parameters.b6, c[2][1]);		// X^2 Y
+	set(parameters.a7, parameters.b7, c[1][2]);		// X Y^2
+	set(parameters.a8, parameters.b8, c[2][2]);		// X^2 Y^2
+	return parameters;
+}

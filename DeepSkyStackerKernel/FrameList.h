@@ -42,6 +42,9 @@ namespace DSS
 		template <auto Selector, bool, typename... Args>
 		requires (std::invocable<decltype(Selector), ListBitMap&, bool, const Args&...>)
 		void checkSelective(const bool check, const Args&... args);
+		bool areCheckedImagesCompatibleForChannels(QString& reason) const;
+		// Tells the user which files in a file list were not found, if there are any
+		void reportMissingFiles(const fs::path& fileList, const QStringList& missing) const;
 	public:
 		void checkAbove(double threshold);
 
@@ -127,6 +130,10 @@ namespace DSS
 		void updateItemScores(const fs::path& fileName);
 
 		QString getReferenceFrame() const;
+
+		// Makes the light frame in this row of the current group the reference frame, or if it
+		// already is, leaves no reference frame.  There is only one for all the groups.
+		void toggleReferenceFrame(const int row);
 
 		// Return true if all of the checked light frames have a Quality parameter calculated/read (> 0).
 		bool isQualityAvailable() const;

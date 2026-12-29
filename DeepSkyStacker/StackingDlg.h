@@ -318,6 +318,9 @@ namespace DSS
 
 		bool showRecap(CAllStackingTasks& tasks);
 
+		// Makes the tasks from the checked files, in place of any already there
+		void makeTasks(CAllStackingTasks& tasks);
+
 		void doStacking(CAllStackingTasks& tasks, const double fPercent);
 
 		void updateCheckedAndOffsets(CStackingEngine& StackingEngine);

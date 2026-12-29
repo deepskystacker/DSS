@@ -227,6 +227,16 @@
         </widget>
        </item>
        <item>
+        <widget class="QLabel" name="plateSolveNote">
+         <property name="text">
+          <string notr="true"/>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="label_4">
          <property name="text">
           <string>Star detection threshold</string>

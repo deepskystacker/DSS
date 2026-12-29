@@ -19,7 +19,7 @@ using namespace DSS;
 namespace
 {
 
-constexpr size_t NRCUSTOMTIFFTAGS = 12;
+constexpr size_t NRCUSTOMTIFFTAGS = 13;
 
 constexpr std::array<TIFFFieldInfo, NRCUSTOMTIFFTAGS> DssTiffFieldTable {
 {
@@ -46,7 +46,9 @@ constexpr std::array<TIFFFieldInfo, NRCUSTOMTIFFTAGS> DssTiffFieldTable {
 	{ TIFFTAG_DSS_CFATYPE,	1, 1, TIFF_LONG, FIELD_CUSTOM,
 	  false,	false,	const_cast<char*>("DSSCFATYPE") },
 	{ TIFFTAG_DSS_APERTURE, 1, 1, TIFF_FLOAT, FIELD_CUSTOM,
-	  false,	false,	const_cast<char*>("DSSAperture") }
+	  false,	false,	const_cast<char*>("DSSAperture") },
+	{ TIFFTAG_DSS_FILTER, -1, -1, TIFF_ASCII, FIELD_CUSTOM,
+	  false,	false,	const_cast<char*>("DSSFilter") }
 } };
 
 constexpr std::array<uint8_t, 4> TIFF_CFAPattern_RGGB{ 0, 1, 1, 2 };
@@ -243,6 +245,13 @@ bool CTIFFReader::Open()
 		else if (TIFFGetField(m_tiff, TIFFTAG_MAKE, &szMake))
 			strMakeModel = szMake;
 
+		// The filter is only there if the frames had one, and only in files DSS wrote
+		char* szFilter = nullptr;
+		if (TIFFGetField(m_tiff, TIFFTAG_DSS_FILTER, &szFilter) && szFilter != nullptr)
+			filter = QString::fromUtf8(szFilter).simplified();
+		else
+			filter.clear();
+
 		if (!TIFFGetField(m_tiff, TIFFTAG_DSS_ISO, &isospeed))
 			isospeed = 0;
 		if (!TIFFGetField(m_tiff, TIFFTAG_DSS_GAIN, &gain))
@@ -290,9 +299,9 @@ bool CTIFFReader::Open()
 			if (bResult)
 			{
 				if ((spp == 3) || (spp == 4))
-					bResult = (PHOTOMETRIC_RGB == photo);
+					bResult = (PHOTOMETRIC_RGB == photo || PhotometricLinearRaw == photo);
 				else if (spp == 1)
-					bResult = (PHOTOMETRIC_MINISBLACK == photo || PHOTOMETRIC_CFA == photo);
+					bResult = (PHOTOMETRIC_MINISBLACK == photo || PHOTOMETRIC_CFA == photo || PhotometricLinearRaw == photo);
 			}
 		}
 
@@ -318,6 +327,7 @@ bool CTIFFReader::Open()
 		if (bResult && 1 == spp)
 		{
 			if (PHOTOMETRIC_CFA == photo) ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to PHOTOMETRIC_CFA");
+			else if (PhotometricLinearRaw == photo) ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to LinearRaw");
 			else ZTRACE_RUNTIME("TIFFTAG_PHOTOMETRIC is set to PHOTOMETRIC_MINISBLACK");
 			int count{ 0 };
 
@@ -907,7 +917,7 @@ bool CTIFFWriter::Open()
 				if (cfa && cfatype >= static_cast<uint32_t>(CFATYPE_BGGR) && cfatype <= static_cast<uint32_t>(CFATYPE_RGGB))
 				{
 					cfaDimPat = {};
-					// TIFFSetField(m_tiff, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_CFA);  // Don't use this - breaks too many things
+					// TIFFSetField(m_tiff, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_CFA);  // Don't use this - breaks too many things, such as Photoshop
 					cfaDimPat.dim[0] = 2; cfaDimPat.dim[1] = 2;
 					TIFFSetField(m_tiff, TIFFTAG_CFAREPEATPATTERNDIM, cfaDimPat.dim);
 					//
@@ -984,6 +994,9 @@ bool CTIFFWriter::Open()
 
 			if (master)
 				TIFFSetField(m_tiff, TIFFTAG_DSS_MASTER, master);
+
+			if (!filter.isEmpty())
+				TIFFSetField(m_tiff, TIFFTAG_DSS_FILTER, filter.toUtf8().constData());
 
 			if (isospeed)
 				TIFFSetField(m_tiff, TIFFTAG_DSS_ISO, isospeed);
@@ -1532,6 +1545,7 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void
 		else
 			tiff.SetAperture(pBitmap->GetAperture());
 		tiff.SetNrFrames(pBitmap->GetNrFrames());
+		tiff.setFilterName(pBitmap->filterName());
 		if (tiff.Open())
 		{
 			bResult = tiff.Write();
@@ -1582,6 +1596,7 @@ bool WriteTIFF(const fs::path& szFileName, CMemoryBitmap* pBitmap, QPromise<void
 		else
 			tiff.SetAperture(pBitmap->GetAperture());
 		tiff.SetNrFrames(pBitmap->GetNrFrames());
+		tiff.setFilterName(pBitmap->filterName());
 		tiff.SetFormatAndCompression(TIFFFormat, TIFFCompression);
 
 		if (tiff.Open())
@@ -1703,6 +1718,7 @@ bool CTIFFReadInMemoryBitmap::OnOpen()
 		m_pBitmap->SetGain(gain);
 		m_pBitmap->SetExposure(exposureTime);
 		m_pBitmap->SetAperture(aperture);
+		m_pBitmap->setFilterName(filter);
 		m_pBitmap->m_DateTime = m_DateTime;
 
 		QString strDescription;
@@ -1811,6 +1827,7 @@ bool	GetTIFFInfo(const fs::path& szFileName, BitmapInfo & BitmapInfo)
 		BitmapInfo.m_fExposure		= tiff.GetExposureTime();
 		BitmapInfo.m_fAperture		= tiff.GetAperture();
 		BitmapInfo.m_DateTime		= tiff.GetDateTime();
+		BitmapInfo.m_filterName		= tiff.filterName();
 		bResult = true; //tiff.Close();
 	}
 

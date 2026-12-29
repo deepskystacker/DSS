@@ -1,6 +1,7 @@
 // StackRecap.cpp : implementation file
 //
 #include "pch.h"
+#include "ChannelStackingEngine.h"
 #include "StackRecap.h"
 #include "ui/ui_StackRecap.h"
 #include "DeepSkyStacker.h"
@@ -18,11 +19,12 @@ extern bool	g_bShowRefStars;
 constexpr int SSTAB_RESULT = 0;
 constexpr int SSTAB_COMET = 1;
 constexpr int SSTAB_LIGHT = 2;
-constexpr int SSTAB_DARK = 3;
-constexpr int SSTAB_FLAT = 4;
-constexpr int SSTAB_OFFSET = 5;
-constexpr int SSTAB_ALIGNMENT = 6;
-//constexpr int SSTAB_INTERMEDIATE = 7;
+constexpr int SSTAB_CHANNEL = 3;
+constexpr int SSTAB_DARK = 4;
+constexpr int SSTAB_FLAT = 5;
+constexpr int SSTAB_OFFSET = 6;
+constexpr int SSTAB_ALIGNMENT = 7;
+//constexpr int SSTAB_INTERMEDIATE = 8;
 constexpr int SSTAB_POSTCALIBRATION = 9;
 //constexpr int SSTAB_OUTPUT = 10;
 
@@ -244,7 +246,7 @@ namespace DSS
 			{
 				// Warning about the available space on drive
 				strHTML +=
-					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+					"<table border='1' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
 					"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
 				strText = tr("The process temporarily requires %1 of free space on the %2 drive.<br>"
 					"Only %3 are available on this drive.", "IDS_RECAP_WARNINGDISKSPACE")
@@ -266,13 +268,34 @@ namespace DSS
 			if (pStackingTasks->AreCalibratingJPEGFiles())
 			{
 				strHTML +=
-					"<table border='1px' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0"
+					"<table border='1' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
 					"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
 				strText = tr("Warning: you are using dark, flat or bias frames with JPEG files.<br>"
 					"Because of the lossy compression, calibration doesn't work with JPEG files.", "IDS_RECAP_WARNINGJPEG");
 				insertHTML(strHTML, strText, QColorConstants::Red, true, false);
 				strHTML += "</td></tr></table>";
 			};
+
+			if (pStackingTasks->isChannelCombining())
+			{
+				const QStringList problems = DSS::validateChannelCombination(*pStackingTasks);
+				if (!problems.isEmpty())
+				{
+					strHTML +=
+						"<table border='1' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
+						"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
+					insertHTML(strHTML, problems.join("<br>"), QColorConstants::Red, true, false);
+					strHTML += "</td></tr></table>";
+				}
+
+				const QStringList lines = DSS::describeChannelCombination(*pStackingTasks);
+				for (const QString& line : lines)
+				{
+					insertHTML(strHTML, line, windowTextColour, false, false, SSTAB_CHANNEL);
+					strHTML += "<br>";
+				}
+				strHTML += "<br>";
+			}
 
 			strHTML += "<table border=0 valign=middle cellspacing=0 width='100%'><tr>";
 			strHTML += "<td width='48%'>";
@@ -417,7 +440,7 @@ namespace DSS
 				if (si.m_pLightTask)
 				{
 					strHTML +=
-						"<table border='1px' bgcolorleft=#fff9fa bgcolorright=#f9fbff bordercolordark=#fafafa"
+						"<table border='1' bgcolorleft=#fff9fa bgcolorright=#f9fbff bordercolordark=#fafafa "
 						"bordercolor=#c0c0c0 bordercolorlight=#c0c0c0  cellspacing=0 cellpadding=5 width='100%'><tr><td>";
 					int			lTaskExposure = 0;
 
@@ -429,12 +452,21 @@ namespace DSS
 					strExposure = exposureToString(lTaskExposure);
 					GetISOGainStrings(si.m_pLightTask, strISOText, strGainText, strISOGainText, strISOGainValue);
 
+					// With channel combination there is a step for each filter (and size), so say which
+					// this is, or the user couldn't tell what e.g. "No Dark" below applies to.
+					QString step = QString::number(i + 1);
+					if (pStackingTasks->isChannelCombining())
+					{
+						const QString& filter = si.m_pLightTask->m_filterName;
+						step += QString(" - %1, %2 x %3").arg(
+							filter.isEmpty() ? tr("no filter") : filter.toHtmlEscaped(),
+							QString::number(si.m_pLightTask->m_width),
+							QString::number(si.m_pLightTask->m_height));
+					}
+					// All the arguments are given at once, as a filter name might have a % in it
 					strText = tr("Stacking step %1<br>  ->%2 frames (%3: %4) - total exposure: ",
 						"IDS_RECAP_STEP")
-						.arg(i + 1)
-						.arg(si.m_pLightTask->m_vBitmaps.size())
-						.arg(strISOGainText)
-						.arg(strISOGainValue);
+						.arg(step, QString::number(si.m_pLightTask->m_vBitmaps.size()), strISOGainText, strISOGainValue);
 					insertHTML(strHTML, strText, windowTextColour, true);
 					insertHTML(strHTML, strExposure, QColorConstants::DarkGreen, true);
 					strHTML += "<ul style=\"list-style: none; \">";
@@ -817,6 +849,11 @@ namespace DSS
 
 		if (dlg.exec())
 		{
+			// The tasks have the channel combination settings from when they were made.  If the
+			// user changed them (the dialog saves its changes in the Workspace) the tasks have
+			// to be made again, or the stack would be done as before, and the recap not show them.
+			if (rebuildTasks && pStackingTasks->channelSettings() != DSS::ChannelCombinationSettings::load())
+				rebuildTasks();
 			pStackingTasks->UpdateTasksMethods();
 			fillWithAllTasks();
 		};

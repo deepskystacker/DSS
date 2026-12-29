@@ -267,6 +267,11 @@
     <ClCompile Include=".\MatchingStars.cpp" />
     <ClCompile Include=".\MedianFilterEngine.cpp" />
     <ClCompile Include=".\MemoryBitmap.cpp" />
+    <ClCompile Include=".\MosaicAlign.cpp" />
+    <ClCompile Include=".\MosaicSky.cpp" />
+    <ClCompile Include="GradientRemoval.cpp" />
+    <ClCompile Include="PhotometricColour.cpp" />
+    <ClCompile Include=".\RobustStatistics.cpp" />
     <ClCompile Include=".\MultiBitmapProcess.cpp" />
     <ClCompile Include=".\Multitask.cpp" />
     <ClCompile Include=".\RAWUtils.cpp" />
@@ -277,6 +282,9 @@
     <ClCompile Include=".\TaskInfo.cpp" />
     <ClCompile Include=".\TIFFUtil.cpp" />
     <ClCompile Include=".\Workspace.cpp" />
+    <ClCompile Include=".\ChannelCombinationSettings.cpp" />
+    <ClCompile Include=".\ChannelCombine.cpp" />
+    <ClCompile Include=".\ChannelStackingEngine.cpp" />
     <ClCompile Include="asinhstretch.cpp" />
     <ClCompile Include="mtfstretch.cpp" />
     <ClCompile Include="avx_1.cpp" />
@@ -362,6 +370,11 @@
     <ClInclude Include=".\MasterFrames.h" />
     <ClInclude Include=".\MatchingStars.h" />
     <ClInclude Include=".\MemoryBitmap.h" />
+    <ClInclude Include=".\MosaicAlign.h" />
+    <ClInclude Include=".\MosaicSky.h" />
+    <ClInclude Include="LeastSquares.h" />
+    <ClInclude Include="PhotometricColour.h" />
+    <ClInclude Include=".\RobustStatistics.h" />
     <ClInclude Include=".\Multitask.h" />
     <ClInclude Include=".\PixelTransform.h" />
     <ClInclude Include=".\RAWUtils.h" />
@@ -372,6 +385,9 @@
     <ClInclude Include=".\TaskInfo.h" />
     <ClInclude Include=".\TIFFUtil.h" />
     <ClInclude Include=".\Workspace.h" />
+    <ClInclude Include=".\ChannelCombinationSettings.h" />
+    <ClInclude Include=".\ChannelCombine.h" />
+    <ClInclude Include=".\ChannelStackingEngine.h" />
     <ClInclude Include="avx_median.h" />
     <ClInclude Include="BilinearParameters.h" />
     <ClInclude Include="BitmapCharacteristics.h" />
@@ -438,5 +454,6 @@
     <Import Project="$(QtMsBuild)\qt.targets" />
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\Translations.targets" />
   </ImportGroup>
 </Project>

@@ -35,6 +35,9 @@
 **
 ****************************************************************************/
 
+#include <array>
+#include <QPointF>
+
 typedef enum TRANSFORMATIONTYPE
 {
 	TT_LINEAR = 0,
@@ -85,3 +88,11 @@ public:
 	void Offsets(double& dX, double& dY) const noexcept;
 	void Footprint(QPointF& pt1, QPointF& pt2, QPointF& pt3, QPointF& pt4) const noexcept;
 };
+
+//
+// The bisquared transformation (TT_BISQUARED) of a frame of the given size that
+// takes nine points of the frame exactly to the given positions (in pixels):
+// points[i][j] is where the point x = i/2 * width, y = j/2 * height has to go.
+// These are the corners, the middles of the edges, and the centre.
+//
+CBilinearParameters bisquaredThroughPoints(const std::array<std::array<QPointF, 3>, 3>& points, double width, double height) noexcept;

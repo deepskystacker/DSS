@@ -107,6 +107,24 @@ TEST_CASE("Progress", "[progress]")
 {
 	application();	// Must exist before any QEventLoop or QTimer is used
 
+	SECTION("The subject is put before the titles until it is removed")
+	{
+		Recorder recorder;
+		run(recorder, [](DSS::ProgressBars* progress, const std::function<void()>&)
+			{
+				progress->beginMain("Offsets", 10);
+				progress->setSubject("Red (1/2)");
+				progress->beginMain("Stacking", 10);
+				progress->beginMain({}, 10);			// No title leaves it as it is
+				progress->setSubject("100%2 (2/2)");	// Not a place for an argument
+				progress->beginMain("Stacking", 10);
+				progress->setSubject({});
+				progress->setSubject({});				// Nothing left to remove
+				progress->beginMain("Saving", 10);
+			});
+		CHECK(recorder.titles == QStringList{ "Offsets", "Red (1/2) - Stacking", "100%2 (2/2) - Stacking", "Stacking", "Saving" });
+	}
+
 	SECTION("Each beginMain restarts the bar, with its own range")
 	{
 		Recorder recorder;

@@ -40,6 +40,10 @@
 #include "MtfAutostretchSettings.h"
 #include "progressdlg.h"
 #include "selectrect.h"
+#include "exclusionrects.h"
+#include "PhotometricColour.h"
+#include "PlateSolveDownloadDlg.h"
+#include "StarColourDownload.h"
 #include "FrameInfoSupport.h"
 #include "SavePicture.h"
 #include "StarMaskDlg.h"
@@ -47,6 +51,7 @@
 #include "FITSUtil.h"
 #include "TIFFUtil.h"
 #include "QLinearGradientCtrl.h"
+#include "RobustStatistics.h"
 #include <QMenu>
 #define dssApp DeepSkyStacker::instance()
 
@@ -102,7 +107,10 @@ namespace DSS
 		blueSliderTimer{ this },
 		mtfSliderTimer{ this },
 		saturationTimer{ this },
-		vibranceTimer{ this }
+		vibranceTimer{ this },
+		exclusionRects{ nullptr },
+		gradientDisplayTimer{ this },
+		photometricDisplayTimer{ this }
 	{
 		ZFUNCTRACE_RUNTIME();
 		setupUi(this);
@@ -113,6 +121,13 @@ namespace DSS
 		selectRect = new SelectRect(picture);
 		selectRect->setShowDrizzle(false);
 		selectRect->rectButtonPressed();
+
+		exclusionRects = new ExclusionRects(picture);
+		controls->gradientOrder->setMaximum(StackedBitmap::MaxGradientOrder);
+		gradientDisplayTimer.setInterval(0);
+		gradientDisplayTimer.setSingleShot(true);
+		photometricDisplayTimer.setInterval(0);
+		photometricDisplayTimer.setSingleShot(true);
 
 		previewTimer.setInterval(200);		// 200ms
 		previewTimer.setSingleShot(true);	// Fires only once after started
@@ -130,6 +145,7 @@ namespace DSS
 		// signal is only emitted when the user has finished changing the value
 		//
 		controls->asinhBPSpinBox->setKeyboardTracking(false);
+		controls->asinhWPSpinBox->setKeyboardTracking(false);
 		controls->asinhStretchSpinBox->setKeyboardTracking(false);
 
 		//
@@ -137,6 +153,7 @@ namespace DSS
 		// only emitted when the user has finished changing the value
 		// 
 		controls->asinhBPSlider->setTracking(false);
+		controls->asinhWPSlider->setTracking(false);
 		controls->asinhStretchSlider->setTracking(false);
 
 		controls->showClipping->setChecked(QSettings{}.value("ShowBlackWhiteClipping", true).toBool());
@@ -174,15 +191,56 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	//
+	// The useful stretch values span several orders of magnitude, so the slider needs a logarithmic scale.
+	// A logarithm can't go down to zero, so the position is asinh(beta / knee) instead: this is linear well
+	// below the knee, and logarithmic well above it.
+	//
+	// Each step of the slider changes the stretch by at least 0.15.  That must be more than the resolution
+	// of the spin box (0.1), as otherwise the rounding could move the slider back to where it was.
+	//
+	int ProcessingDlg::asinhStretchToSlider(const float beta)
+	{
+		return qRound(AsinhStretchSliderMaximum * std::asinh(beta / AsinhStretchSliderKnee)
+			/ std::asinh(StackedBitmap::MaxAsinhBeta / AsinhStretchSliderKnee));
+	}
+
+	float ProcessingDlg::sliderToAsinhStretch(const int position)
+	{
+		const float beta = AsinhStretchSliderKnee * std::sinh(static_cast<float>(position) / AsinhStretchSliderMaximum
+			* std::asinh(StackedBitmap::MaxAsinhBeta / AsinhStretchSliderKnee));
+		// Round to the resolution of the spin box, so that what is shown is what is applied
+		return std::min(std::round(beta * 10.0f) / 10.0f, StackedBitmap::MaxAsinhBeta);
+	}
+
+	//
+	// The scale of the white point slider is logarithmic, from MinAsinhWhitePoint at the left to 1 at the
+	// right.  Each step changes the white point by at least 0.000014, which has to be more than the resolution
+	// of the spin box (0.00001) for the same reason as above.
+	//
+	int ProcessingDlg::asinhWPToSlider(const float whitePoint)
+	{
+		return qRound(AsinhWPSliderMaximum * (1.0f - std::log(whitePoint) / std::log(StackedBitmap::MinAsinhWhitePoint)));
+	}
+
+	float ProcessingDlg::sliderToAsinhWP(const int position)
+	{
+		const float whitePoint = std::pow(StackedBitmap::MinAsinhWhitePoint, 1.0f - static_cast<float>(position) / AsinhWPSliderMaximum);
+		return std::round(whitePoint * 100000.0f) / 100000.0f;
+	}
+
 	void ProcessingDlg::zeroAsinHControls()
 	{
 		const QSignalBlocker betaSpinBoxBlocker(controls->asinhStretchSpinBox);
 		const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 		const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 		const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+		const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+		const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 
 		asinhBeta = 0.0f;
 		asinhBP = 0.0f;
+		asinhWP = 1.0f;		// Full scale, so has no effect
 		controls->asinhStretchSpinBox->setValue(0.0f);
 		controls->asinhStretchSlider->setValue(0);
 		controls->asinhStretchSlider->setSliderPosition(0);
@@ -190,6 +248,9 @@ namespace DSS
 		controls->asinhBPSpinBox->setValue(0.0f);
 		controls->asinhBPSlider->setValue(0);
 		controls->asinhBPSlider->setSliderPosition(0);
+
+		controls->asinhWPSpinBox->setValue(asinhWP);
+		controls->asinhWPSlider->setValue(asinhWPToSlider(asinhWP));
 	}
 
 	void ProcessingDlg::zeroMtfControls()
@@ -258,31 +319,49 @@ namespace DSS
 		const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 		const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 		const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+		const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+		const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 		const QSignalBlocker humanWeightedBlocker(controls->asinhHumanWeighted);
+		const QSignalBlocker neutralSkyBlocker(controls->asinhNeutralSky);
 		const QSignalBlocker previewBlocker(controls->previewCB);
 
 		asinhBeta = DefaultAsinhBeta;
 		asinhBP = DefaultAsinhBP;
+		asinhWP = DefaultAsinhWP;
 
 		controls->asinhStretchSpinBox->setValue(DefaultAsinhBeta);
-		controls->asinhStretchSlider->setValue(static_cast<int>(DefaultAsinhBeta * 10.0f));
+		controls->asinhStretchSlider->setValue(asinhStretchToSlider(DefaultAsinhBeta));
 
 		controls->asinhBPSpinBox->setValue(DefaultAsinhBP);
-		controls->asinhBPSlider->setValue(static_cast<int>(DefaultAsinhBP * AsinHBPSliderScale));
+		controls->asinhBPSlider->setValue(qRound(DefaultAsinhBP * AsinHBPSliderScale));
+
+		controls->asinhWPSpinBox->setValue(DefaultAsinhWP);
+		controls->asinhWPSlider->setValue(asinhWPToSlider(DefaultAsinhWP));
 
 		zeroColourBalanceControls();
 		zeroMtfControls();
 
+		// Like the check boxes below this is a preference, so zeroMtfControls() leaves it as it is
+		const QSignalBlocker mtfColourBlocker(controls->mtfColourSlider);
+		mtfColour = DefaultMtfColour;
+		controls->mtfColourSlider->setValue(mtfColour);
+		controls->mtfColourValueLabel->setText(QString{ "%L1%" }.arg(mtfColour));
+
 		asinhHWLuminance = true;
 		controls->asinhHumanWeighted->setChecked(true);
+		asinhNeutralSky = true;
+		controls->asinhNeutralSky->setChecked(true);
 
 		preview = true;
 		controls->previewCB->setChecked(true);
 
 		//
-		// Finally select the stretch tab
+		// Finally select the stretch tab, unless the user is removing a gradient or correcting the
+		// colour: then an undo or a reset is most likely for trying that again
 		//
-		controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
+		if (const ProcessingFunction function = currentFunction();
+			function != ProcessingFunction::GradientRemoval && function != ProcessingFunction::PhotometricColour)
+			controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -313,6 +392,8 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(true);
 				controls->mtfBlueGradient->setVisible(true);
 				controls->mtfLinkButton->setEnabled(true);
+				controls->mtfColourSlider->setEnabled(true);
+				controls->asinhNeutralSky->setEnabled(true);
 			}
 			else
 			{
@@ -321,6 +402,8 @@ namespace DSS
 				controls->mtfGreenGradient->setVisible(false);
 				controls->mtfBlueGradient->setVisible(false);
 				controls->mtfLinkButton->setEnabled(false);
+				controls->mtfColourSlider->setEnabled(false);
+				controls->asinhNeutralSky->setEnabled(false);
 			}
 			syncMtfSpinBoxesFromModel();
 		}
@@ -328,6 +411,7 @@ namespace DSS
 		{
 			controls->setEnabled(false);
 		};
+		updateToolModes();
 	};
 
 
@@ -369,6 +453,7 @@ namespace DSS
 		connect(controls->mtfShadowsSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfShadowsSpinBoxChanged);
 		connect(controls->mtfMidtonesSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfMidtonesSpinBoxChanged);
 		connect(controls->mtfHighlightsSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::mtfHighlightsSpinBoxChanged);
+		connect(controls->mtfColourSlider, &QSlider::valueChanged, this, &ProcessingDlg::mtfColourSliderChanged);
 
 		connect(&mtfSliderTimer, &QTimer::timeout, this, [this]() {
 			if (preview) emit onPreview(ProcessingFunction::MtfStretch);
@@ -397,7 +482,12 @@ namespace DSS
 		connect(controls->asinhBPSlider, &QSlider::valueChanged, this, &ProcessingDlg::asinhBPSliderChanged);
 		connect(this, &ProcessingDlg::asinhBPChanged, this, &ProcessingDlg::asinhBPChangedHandler);
 
+		connect(controls->asinhWPSpinBox, &QDoubleSpinBox::valueChanged, this, &ProcessingDlg::asinhWPSpinBoxChanged);
+		connect(controls->asinhWPSlider, &QSlider::valueChanged, this, &ProcessingDlg::asinhWPSliderChanged);
+		connect(this, &ProcessingDlg::asinhWPChanged, this, &ProcessingDlg::asinhWPChangedHandler);
+
 		connect(controls->asinhHumanWeighted, &QCheckBox::checkStateChanged, this, &ProcessingDlg::asinhHumanWeightedChanged);
+		connect(controls->asinhNeutralSky, &QCheckBox::toggled, this, &ProcessingDlg::asinhNeutralSkyChanged);
 
 		connect(controls->asinhAutostretchButton, &QPushButton::clicked, this, &ProcessingDlg::onAsinhAutostretch);
 
@@ -429,6 +519,26 @@ namespace DSS
 		
 		connect(controls->tabWidget, &QTabWidget::currentChanged,
 			this, &ProcessingDlg::tabChanged);
+
+		connect(controls->gradientDetect, &QPushButton::clicked, this, &ProcessingDlg::gradientDetectClicked);
+		connect(controls->gradientClear, &QPushButton::clicked, exclusionRects, &ExclusionRects::clear);
+		connect(controls->gradientRemove, &QPushButton::clicked, this, &ProcessingDlg::gradientRemoveClicked);
+		connect(controls->gradientApply, &QPushButton::clicked, this, &ProcessingDlg::gradientApplyClicked);
+		connect(controls->gradientOrder, &QSpinBox::valueChanged, this, &ProcessingDlg::gradientSettingsChanged);
+		connect(exclusionRects, &ExclusionRects::rectsChanged, this, &ProcessingDlg::gradientSettingsChanged);
+		connect(&gradientDisplayTimer, &QTimer::timeout, this, [this]()
+			{
+				if (gradientActive)
+					startGradientJob(!nebulaeDetected, false);
+			});
+
+		connect(controls->photometricCalculate, &QPushButton::clicked, this, &ProcessingDlg::photometricCalculateClicked);
+		connect(controls->photometricApply, &QPushButton::clicked, this, &ProcessingDlg::photometricApplyClicked);
+		connect(&photometricDisplayTimer, &QTimer::timeout, this, [this]()
+			{
+				if (photometricActive)
+					startPhotometricJob(false);
+			});
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -495,6 +605,7 @@ namespace DSS
 	void ProcessingDlg::loadStackedImage(const fs::path& file)
 	{
 		ZFUNCTRACE_RUNTIME();
+		resetGradientState();
 		imageLoaded = false;
 
 		//
@@ -534,6 +645,8 @@ namespace DSS
 
 			picture->clear();
 			setAdjustmentControlDefaults();
+			// Removing a gradient is the first step in processing an image
+			controls->tabWidget->setCurrentWidget(controls->gradientTab);
 
 			updateControls();
 
@@ -612,6 +725,7 @@ namespace DSS
 				settings.setValue("Folders/SaveDSIFolder", directory);
 				settings.setValue("Folders/SavePictureExtension", extension);
 
+				resetGradientState();
 				undoRedoStack.clear();
 				//
 				// Initialize the undo-redo image stack with an unpopulated DeepStack
@@ -642,6 +756,8 @@ namespace DSS
 
 					picture->clear();
 					setAdjustmentControlDefaults();
+					// Removing a gradient is the first step in processing an image
+					controls->tabWidget->setCurrentWidget(controls->gradientTab);
 
 					updateControls();
 
@@ -741,12 +857,7 @@ namespace DSS
 				// current image from the undo-redo stack, otherwise use the original
 				// stacked bitmap
 				//
-				StackedBitmap& stackedBitmap{ undoRedoStack.at(0).GetStackedBitmap() };
-
-				if (apply)
-				{
-					stackedBitmap = undoRedoStack.current().GetStackedBitmap();
-				}
+				StackedBitmap& stackedBitmap{ apply ? undoRedoStack.current().GetStackedBitmap() : undoRedoStack.at(0).GetStackedBitmap() };
 
 				QGuiApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
 
@@ -808,6 +919,23 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	void ProcessingDlg::changeEvent(QEvent* event)
+	{
+		//
+		// The text above the image is only created when an image is loaded, so
+		// if there is one it has to be created again in the new language.
+		//
+		if (event->type() == QEvent::LanguageChange && imageLoaded)
+		{
+			updateInformation();
+			updateGradientControls();
+		}
+
+		QWidget::changeEvent(event);
+	}
+
+	/* ------------------------------------------------------------------- */
+
 	void ProcessingDlg::updateInformation()
 	{
 		ZFUNCTRACE_RUNTIME();
@@ -855,7 +983,10 @@ namespace DSS
 
 	void ProcessingDlg::showHistogram()
 	{
-		
+		// That of the stretched copy is shown along with it
+		if (gradientActive || photometricActive)
+			return;
+
 		// Adjust Histogram
 		RGBHistogram histogram{};
 		histogram.SetSize(65535.0, static_cast<size_t>(controls->histogram->width()));
@@ -1212,6 +1343,18 @@ namespace DSS
 
 	void ProcessingDlg::processAndShow()
 	{
+		// Show a stretched copy instead
+		if (gradientActive)
+		{
+			gradientDisplayTimer.start();
+			return;
+		}
+		if (photometricActive)
+		{
+			photometricDisplayTimer.start();
+			return;
+		}
+
 		DSSRect			cell;
 		//
 		// selectionRect is set whenever signal SelectRect::selectRectChanged is emitted
@@ -1266,6 +1409,10 @@ namespace DSS
 	void ProcessingDlg::doPreview(ProcessingFunction function)
 	{
 		QMutexLocker locker(&displayMutex);
+		// This may have been waiting since before the tab of one of these was selected
+		if (gradientActive || photometricActive)
+			return;
+
 		// Copy the current DeepStack object from the undo-redo stack and process it with the current settings	
 		previewDeepStack = undoRedoStack.current();
 
@@ -1283,14 +1430,14 @@ namespace DSS
 			//
 			// Apply the MTF stretch using specific shadow, midtone, and highlight parameters
 			//
-			bitmap.mtfStretch(mtfParameters);
+			bitmap.mtfStretch(mtfParameters, static_cast<float>(mtfColour) / 100.0f);
 			break;
 
 		case ProcessingFunction::AsinhStretch:
 			//
 			// Apply the ASinH stretch to the image
 			//
-			bitmap.asinhStretch(asinhBeta, asinhBP, asinhHWLuminance);
+			bitmap.asinhStretch(asinhBeta, asinhBP, asinhWP, asinhHWLuminance, asinhNeutralSky);
 			break;
 
 		case ProcessingFunction::ColourBalance:
@@ -1416,11 +1563,12 @@ namespace DSS
 			//
 			// Apply the MTF stretch and set the stretch values to zero
 			//
-			bitmap.mtfStretch(mtfParameters);
-			deepStack.setDescription(tr("MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9")
+			bitmap.mtfStretch(mtfParameters, static_cast<float>(mtfColour) / 100.0f);
+			deepStack.setDescription(tr("MTF stretch: R %L1 %L2 %L3, G %L4 %L5 %L6, B %L7 %L8 %L9, colour %L10%")
 				.arg(mtfParameters.clipPoint[0], 0, 'f', 4).arg(mtfParameters.midtoneBalance[0], 0, 'f', 4).arg(mtfParameters.whitePoint[0], 0, 'f', 4)
 				.arg(mtfParameters.clipPoint[1], 0, 'f', 4).arg(mtfParameters.midtoneBalance[1], 0, 'f', 4).arg(mtfParameters.whitePoint[1], 0, 'f', 4)
-				.arg(mtfParameters.clipPoint[2], 0, 'f', 4).arg(mtfParameters.midtoneBalance[2], 0, 'f', 4).arg(mtfParameters.whitePoint[2], 0, 'f', 4));
+				.arg(mtfParameters.clipPoint[2], 0, 'f', 4).arg(mtfParameters.midtoneBalance[2], 0, 'f', 4).arg(mtfParameters.whitePoint[2], 0, 'f', 4)
+				.arg(mtfColour));
 
 			zeroMtfControls();
 			break;
@@ -1429,9 +1577,9 @@ namespace DSS
 			//
 			// Apply the ASinH stretch to the image and set the stretch values to zero
 			//
-			bitmap.asinhStretch(asinhBeta, asinhBP, asinhHWLuminance);
-			deepStack.setDescription(tr("ASinH stretch: beta %L1, bp %L2, hw %3")
-				.arg(asinhBeta, 0, 'f', 1).arg(asinhBP, 0, 'f', 4).arg(QVariant(asinhHWLuminance).toString()));
+			bitmap.asinhStretch(asinhBeta, asinhBP, asinhWP, asinhHWLuminance, asinhNeutralSky);
+			deepStack.setDescription(tr("ASinH stretch: beta %L1, bp %L2, wp %L3, hw %4, ns %5")
+				.arg(asinhBeta, 0, 'f', 1).arg(asinhBP, 0, 'f', 5).arg(asinhWP, 0, 'f', 5).arg(QVariant(asinhHWLuminance).toString()).arg(QVariant(asinhNeutralSky).toString()));
 
 			zeroAsinHControls();
 			break;
@@ -1483,6 +1631,7 @@ namespace DSS
 		controls->redoButton->setToolTip(tr("Redo %1").arg(undoRedoStack.current().description()));
 
 		undoRedoStack.moveBackward();
+		forgetGradientStretch();
 
 		if (undoRedoStack.backwardAvailable())
 		{
@@ -1504,24 +1653,8 @@ namespace DSS
 		}
 
 		updateControls();
-		auto index = controls->tabWidget->currentIndex();
-		if (undoRedoStack.index() == 0 && preview)
-		{
-			switch (index)
-			{
-			case 0: // MTF stretch tab
-				emit onPreview(ProcessingFunction::MtfStretch);
-				break;
-			case 1:	// Asinh stretch tab
-				emit onPreview(ProcessingFunction::AsinhStretch);
-				break;
-			case 2: // Colour balance tab
-				emit onPreview(ProcessingFunction::ColourBalance);
-				break;
-			default:
-				break;
-			}
-		}
+		if (undoRedoStack.index() == 0)
+			previewCurrentTab();
 		processAndShow();
 		showHistogram();
 	}
@@ -1558,6 +1691,7 @@ namespace DSS
 		// Reset the undo-redo stack to the original image, which is the first entry in the stack
 		//
 		undoRedoStack.reset();
+		forgetGradientStretch();
 
 		//
 		// Restore the processing settings for the image to the original values and update the controls to match.
@@ -1571,24 +1705,7 @@ namespace DSS
 		// 
 		setDirty(false);
 
-		auto index = controls->tabWidget->currentIndex();
-		if (preview)
-		{
-			switch (index)
-			{
-			case 0: // MTF stretch tab
-				emit onPreview(ProcessingFunction::MtfStretch);
-				break;
-			case 1:	// Asinh stretch tab
-				emit onPreview(ProcessingFunction::AsinhStretch);
-				break;
-			case 2: // Colour balance tab
-				emit onPreview(ProcessingFunction::ColourBalance);
-				break;
-			default:
-				break;
-			}
-		}
+		previewCurrentTab();
 
 		processAndShow();
 		showHistogram();
@@ -1602,24 +1719,18 @@ namespace DSS
 	{
 		Qt::CheckState checked{ static_cast<Qt::CheckState>(state) };
 		QSettings{}.setValue("ShowBlackWhiteClipping", (Qt::Checked == checked));
-		if (preview)
-		{
-			if (controls->tabWidget->currentWidget() == controls->mtfStretchTab)
-			{
-				// Apply the stretch asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::MtfStretch);
-			}
-			if (controls->tabWidget->currentWidget() == controls->asinhStretchTab)
-			{
-				// Apply the stretch asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::AsinhStretch);
-			}
-			if (controls->tabWidget->currentWidget() == controls->colourBalanceTab)
-			{
-				// Apply the adjustment asynchronously to the preview image.
-				emit onPreview(ProcessingFunction::ColourBalance);
-			}
-		}
+		if (gradientActive || photometricActive)
+			processAndShow();
+		else
+			previewCurrentTab();
+	}
+
+	void ProcessingDlg::mtfColourSliderChanged(const int value)
+	{
+		mtfColour = value;
+		controls->mtfColourValueLabel->setText(QString{ "%L1%" }.arg(value));
+		// Wait until the slider stops moving before doing the work
+		mtfSliderTimer.start(mtfPreviewDelay);
 	}
 
 	void ProcessingDlg::onLinkToggled()
@@ -1669,13 +1780,15 @@ namespace DSS
 
 		float beta{ 0.0f };
 		float blackPoint{ 0.0f };
-		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint);
+		float whitePoint{ 1.0f };
+		tempBitmap.asinhComputeAutoStretchParameters(asinhHWLuminance, beta, blackPoint, whitePoint);
 
 		//
 		// Round to the precision the controls can display, so that what is shown is what is applied
 		//
 		asinhBeta = std::round(beta * 10.0f) / 10.0f;
 		asinhBP = std::round(blackPoint * 100000.0f) / 100000.0f;
+		asinhWP = std::round(whitePoint * 100000.0f) / 100000.0f;
 
 		previewTimer.stop();	// Discard any pending slider/spin box change
 
@@ -1684,11 +1797,15 @@ namespace DSS
 			const QSignalBlocker betaSliderBlocker(controls->asinhStretchSlider);
 			const QSignalBlocker bpSpinBoxBlocker(controls->asinhBPSpinBox);
 			const QSignalBlocker bpSliderBlocker(controls->asinhBPSlider);
+			const QSignalBlocker wpSpinBoxBlocker(controls->asinhWPSpinBox);
+			const QSignalBlocker wpSliderBlocker(controls->asinhWPSlider);
 
 			controls->asinhStretchSpinBox->setValue(asinhBeta);
-			controls->asinhStretchSlider->setValue(static_cast<int>(asinhBeta * 10.0f));
+			controls->asinhStretchSlider->setValue(asinhStretchToSlider(asinhBeta));
 			controls->asinhBPSpinBox->setValue(asinhBP);
-			controls->asinhBPSlider->setValue(static_cast<int>(asinhBP * AsinHBPSliderScale));
+			controls->asinhBPSlider->setValue(qRound(asinhBP * AsinHBPSliderScale));
+			controls->asinhWPSpinBox->setValue(asinhWP);
+			controls->asinhWPSlider->setValue(asinhWPToSlider(asinhWP));
 		}
 
 		if (preview) emit onPreview(ProcessingFunction::AsinhStretch);
@@ -1793,9 +1910,14 @@ namespace DSS
 		float s, m, h;
 		getCurrentChannelValues(s, m, h);
 
-		QColor labelColour{ Qt::black };
+		//
+		// If the channels are adjusted separately, the labels show which of them the values are
+		// for.  Otherwise there is no style, so that they have the same colour as other labels.
+		//
+		QString style;
 		if (!controls->mtfLinkButton->isChecked() && !mtfMonochrome)
 		{
+			QColor labelColour;
 			switch (activeMtfChannel)
 			{
 			case 0: labelColour = Qt::red; break;
@@ -1803,8 +1925,9 @@ namespace DSS
 			case 2: labelColour = QColorConstants::Svg::deepskyblue; break;
 			default: break;
 			}
+			if (labelColour.isValid())
+				style = QString("color: %1;").arg(labelColour.name());
 		}
-		const QString style{ QString("color: %1;").arg(labelColour.name()) };
 		controls->mtfShadowsSpinLabel->setStyleSheet(style);
 		controls->mtfMidtonesSpinLabel->setStyleSheet(style);
 		controls->mtfHighlightsSpinLabel->setStyleSheet(style);
@@ -1932,5 +2055,621 @@ namespace DSS
 		controls->mtfApply->setEnabled(false);
 		emit onApply(ProcessingFunction::MtfStretch);
 		zeroMtfControls();
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	ProcessingDlg::ProcessingFunction ProcessingDlg::currentFunction() const
+	{
+		const QWidget* const tab = controls->tabWidget->currentWidget();
+		if (tab == controls->gradientTab)
+			return ProcessingFunction::GradientRemoval;
+		if (tab == controls->photometricTab)
+			return ProcessingFunction::PhotometricColour;
+		if (tab == controls->asinhStretchTab)
+			return ProcessingFunction::AsinhStretch;
+		if (tab == controls->colourBalanceTab)
+			return ProcessingFunction::ColourBalance;
+		if (tab == controls->saturationTab)
+			return ProcessingFunction::Saturation;
+		return ProcessingFunction::MtfStretch;
+	}
+
+	void ProcessingDlg::previewCurrentTab()
+	{
+		const ProcessingFunction function = currentFunction();
+		if (preview && function != ProcessingFunction::Saturation && function != ProcessingFunction::GradientRemoval
+			&& function != ProcessingFunction::PhotometricColour)
+			emit onPreview(function);
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	//
+	// Gradient removal: see the explanation in ProcessingDlg.h
+	//
+	struct ProcessingDlg::GradientJob
+	{
+		std::shared_ptr<const StackedBitmap> source;
+		bool detect;
+		bool remove;
+		std::vector<DSSRect> excluded;
+		int order;
+		std::optional<MTFStretchParameters> stretch;	// Determined from the image if there are none yet
+	};
+
+	struct ProcessingDlg::GradientOutcome
+	{
+		bool detected{ false };
+		std::vector<DSSRect> nebulae;
+		bool limited{ false };		// There were too many nebulae
+		bool failed{ false };		// Too little sky to remove the gradient: there is no image
+		bool brightSky{ false };	// The image may have been stretched by another program
+		int order{ 0 };
+		MTFStretchParameters stretch{};
+		std::shared_ptr<DeepStack> display;
+		std::shared_ptr<StackedBitmap> result;	// If the gradient was removed
+	};
+
+	// This runs in another thread, so must not use any member variables
+	std::shared_ptr<ProcessingDlg::GradientOutcome> ProcessingDlg::runGradientJob(const GradientJob& job)
+	{
+		ZFUNCTRACE_RUNTIME();
+		// Brighter than for a normal autostretch, to show the gradient well
+		constexpr float TargetBackground{ 0.25f };
+		constexpr float ShadowClip{ 2.8f };
+		// The sky of a linear image is rarely brighter than this fraction of full scale
+		constexpr double BrightSkyLevel{ 0.12 };
+
+		auto outcome = std::make_shared<GradientOutcome>();
+		outcome->order = job.order;
+		auto bitmap = std::make_shared<StackedBitmap>(*job.source);
+		bitmap->normalise();
+
+		if (job.stretch)
+			outcome->stretch = *job.stretch;
+		else
+			// Not linked, so that the gradient can be seen in all the channels whatever the colour of the sky
+			bitmap->mtfComputeAutoStretchParameters(false, outcome->stretch, TargetBackground, ShadowClip);
+
+		std::vector<float> samples = samplePixels(bitmap->getRedPixels());
+		outcome->brightSky = median(samples) > BrightSkyLevel;
+
+		if (job.detect)
+		{
+			outcome->nebulae = bitmap->detectNebulae(outcome->limited);
+			outcome->detected = true;
+		}
+
+		if (job.remove && !bitmap->removeGradient(job.excluded, job.order))
+		{
+			outcome->failed = true;
+			return outcome;
+		}
+
+		outcome->display = std::make_shared<DeepStack>();
+		StackedBitmap& stretched{ outcome->display->GetStackedBitmap() };
+		stretched = *bitmap;
+		stretched.mtfStretch(outcome->stretch, 0.0f);
+		stretched.deNormalise();
+		outcome->display->computeHistogram();
+		DSSRect all;	// Empty means everything
+		outcome->display->PartialProcess(all);
+
+		if (job.remove)
+		{
+			bitmap->deNormalise();
+			outcome->result = std::move(bitmap);
+		}
+		return outcome;
+	}
+
+	void ProcessingDlg::startGradientJob(const bool detect, const bool remove)
+	{
+		gradientDisplayTimer.stop();
+		gradientResult.reset();
+		gradientBusy = true;
+		controls->gradientNote->setText(remove ? tr("Removing the gradient ...") : detect ? tr("Looking for nebulae ...") : QString{});
+		updateGradientControls();
+
+		GradientJob job{ std::make_shared<StackedBitmap>(undoRedoStack.current().GetStackedBitmap()), detect, remove,
+			exclusionRects->rects(), controls->gradientOrder->value(), gradientStretch };
+
+		// If something else has been started, or another image loaded, the outcome isn't wanted any more
+		const int jobNumber = ++gradientJobNumber;
+		QtConcurrent::run([gradientJob = std::move(job)]() { return runGradientJob(gradientJob); })
+			.then(this, [this, jobNumber](const std::shared_ptr<GradientOutcome>& outcome)
+				{
+					if (jobNumber == gradientJobNumber)
+						gradientJobFinished(*outcome);
+				})
+			.onFailed(this, [this, jobNumber](const std::exception& e)
+				{
+					ZTRACE_RUNTIME("Gradient removal failed: %s", e.what());
+					if (jobNumber != gradientJobNumber)
+						return;
+					gradientBusy = false;
+					controls->gradientNote->setText(tr("This failed, probably because there isn't enough memory."));
+					updateGradientControls();
+				});
+	}
+
+	void ProcessingDlg::gradientJobFinished(const GradientOutcome& outcome)
+	{
+		gradientBusy = false;
+		gradientStretch = outcome.stretch;
+
+		QString note;
+		if (outcome.failed)
+			note = tr("There is too little sky outside the boxes to measure the gradient. Remove some boxes, or make them smaller.");
+		else if (outcome.result)
+			note = tr("The gradient has been removed. Use Apply to keep this.");
+		else if (outcome.limited)
+			note = tr("Nebulosity seems to cover most of the image, so only the brightest parts have been marked. Please check the boxes.");
+		else if (outcome.detected && outcome.nebulae.empty())
+			note = tr("No nebulae were found. If there are any, please mark them yourself.");
+		else if (outcome.detected)
+			note = tr("The nebulae that were found have been marked. Please check the boxes.");
+		if (outcome.brightSky && !outcome.result && !outcome.failed)
+			note += (note.isEmpty() ? "" : "\n") + tr("The sky is very bright. Has this image been stretched by another program? Then its gradient can't be removed correctly.");
+
+		if (outcome.detected)
+		{
+			nebulaeDetected = true;
+			exclusionRects->setAutomaticRects(outcome.nebulae);
+		}
+
+		if (outcome.display)
+		{
+			// The ImageView must have the new image before the old one is destroyed
+			picture->setImage(outcome.display->getImage());
+			gradientDisplay = outcome.display;
+
+			RGBHistogram histogram{};
+			histogram.SetSize(65535.0, static_cast<size_t>(controls->histogram->width()));
+			gradientDisplay->computeDisplayHistogram(histogram);
+			drawHistogram(histogram);
+		}
+		gradientResult = outcome.result;
+		gradientResultOrder = outcome.order;
+		controls->gradientNote->setText(note);
+		updateGradientControls();
+	}
+
+	void ProcessingDlg::updateGradientMode()
+	{
+		const bool loaded = imageLoaded && !undoRedoStack.empty() && undoRedoStack.current().IsLoaded();
+		const bool active = loaded && currentFunction() == ProcessingFunction::GradientRemoval
+			&& undoRedoStack.current().GetStackedBitmap().isLinear();
+
+		if (active && !gradientActive)
+		{
+			{
+				// Wait until any preview has finished: it uses the same display
+				QMutexLocker locker(&displayMutex);
+				gradientActive = true;
+			}
+			gradientStretch.reset();
+			controls->gradientNote->clear();
+			selectRect->starsButtonPressed();	// This hides it, and stops it from using the mouse
+			exclusionRects->setActive(true);
+			processAndShow();
+		}
+		else if (!active && gradientActive)
+		{
+			gradientActive = false;
+			gradientBusy = false;
+			++gradientJobNumber;
+			gradientDisplayTimer.stop();
+			gradientResult.reset();
+			exclusionRects->setActive(false);
+			selectRect->rectButtonPressed();
+			if (loaded)
+			{
+				processAndShow();
+				showHistogram();
+			}
+			else
+				picture->clear();
+			gradientDisplay.reset();	// Nothing refers to its image any more
+		}
+		updateGradientControls();
+	}
+
+	void ProcessingDlg::updateGradientControls()
+	{
+		const bool ready = gradientActive && !gradientBusy;
+		controls->previewCB->setEnabled(!gradientActive && !photometricActive);
+		controls->gradientDetect->setEnabled(ready);
+		controls->gradientClear->setEnabled(ready);
+		controls->gradientOrder->setEnabled(ready);
+		controls->gradientRemove->setEnabled(ready);
+		controls->gradientApply->setEnabled(ready && gradientResult);
+		exclusionRects->setEditable(ready);
+
+		if (!gradientActive)
+		{
+			const bool stretched = imageLoaded && !undoRedoStack.empty() && !undoRedoStack.current().GetStackedBitmap().isLinear();
+			controls->gradientNote->setText(stretched
+				? tr("A gradient can only be removed before the image is stretched. Undo the stretch or the change of saturation first.")
+				: QString{});
+		}
+	}
+
+	void ProcessingDlg::gradientSettingsChanged()
+	{
+		//
+		// Keep the result if the gradient has already been removed: the user may only have
+		// removed a box to see the image better.  Apply always uses what is displayed.  The
+		// changed settings aren't used until the user asks for that.
+		//
+		if (gradientResult)
+			controls->gradientNote->setText(tr("Use Apply to keep what is displayed, or Remove gradient to start again with the changed settings."));
+	}
+
+	void ProcessingDlg::forgetGradientStretch()
+	{
+		//
+		// Going back to an image that still has its gradient: a stretch that was
+		// worked out for the flattened one is much too strong for it. This isn't
+		// done for redo, so that undo and redo compare the two images fairly.
+		//
+		gradientStretch.reset();
+		// Don't let a job that is still running put the old stretch back
+		++gradientJobNumber;
+	}
+
+	void ProcessingDlg::resetGradientState()
+	{
+		// This also stops the gradient removal if it is active
+		controls->tabWidget->setCurrentWidget(controls->mtfStretchTab);
+		exclusionRects->clear();
+		nebulaeDetected = false;
+		photometricSolution.reset();
+	}
+
+	void ProcessingDlg::gradientDetectClicked()
+	{
+		startGradientJob(true, false);
+	}
+
+	void ProcessingDlg::gradientRemoveClicked()
+	{
+		startGradientJob(false, true);
+	}
+
+	void ProcessingDlg::gradientApplyClicked()
+	{
+		if (!gradientActive || !gradientResult)
+			return;
+
+		undoRedoStack.add(undoRedoStack.current());
+		DeepStack& deepStack = undoRedoStack.current();
+		deepStack.GetStackedBitmap() = std::move(*gradientResult);
+		gradientResult.reset();
+		deepStack.setDescription(tr("Gradient removal: complexity %L1").arg(gradientResultOrder));
+		controls->undoButton->setToolTip(tr("Undo %1").arg(deepStack.description()));
+		controls->redoButton->setToolTip("");
+
+		// What is displayed is already right
+		updateControls();
+		controls->gradientNote->clear();
+		setDirty(true);
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	//
+	// Photometric colour: see the explanation in ProcessingDlg.h
+	//
+	struct ProcessingDlg::PhotometricJob
+	{
+		std::shared_ptr<const StackedBitmap> source;
+		std::shared_ptr<const StackedBitmap> linear;	// In which to measure the stars: nullptr to only display the source
+		std::shared_ptr<const TanSipSolution> solution;	// nullptr if it isn't known yet
+		fs::path file;
+	};
+
+	struct ProcessingDlg::PhotometricOutcome
+	{
+		enum class Problem
+		{
+			None,
+			NotSolved,
+			NoStarColours,
+			TooFewStars,
+		};
+
+		Problem problem{ Problem::None };
+		bool brightSky{ false };	// The image may have been stretched by another program
+		std::shared_ptr<const TanSipSolution> solution;
+		ColourCalibration calibration;
+		std::shared_ptr<DeepStack> display;
+		std::shared_ptr<StackedBitmap> result;	// If the colours were corrected
+	};
+
+	// This runs in another thread, so must not use any member variables
+	std::shared_ptr<ProcessingDlg::PhotometricOutcome> ProcessingDlg::runPhotometricJob(const PhotometricJob& job)
+	{
+		ZFUNCTRACE_RUNTIME();
+		constexpr float TargetBackground{ 0.125f };
+		constexpr float ShadowClip{ 2.8f };
+		constexpr float KeepColour{ 0.6f };
+		constexpr double BrightSkyLevel{ 0.12 };	// As for gradient removal
+		using Problem = PhotometricOutcome::Problem;
+
+		auto outcome = std::make_shared<PhotometricOutcome>();
+		outcome->solution = job.solution;
+		if (job.linear)
+		{
+			if (!outcome->solution)
+			{
+				const TanSipSolution solution = job.linear->plateSolve(job.file);
+				if (!solution.linear.ok)
+				{
+					outcome->problem = Problem::NotSolved;
+					return outcome;
+				}
+				outcome->solution = std::make_shared<TanSipSolution>(solution);
+			}
+
+			std::vector<CatalogueStar> stars;
+			try
+			{
+				const SkyArea area = skyArea(*outcome->solution, job.linear->GetWidth(), job.linear->GetHeight());
+				stars = StarColours::read(StarColours::defaultFile(), area.ra, area.dec, area.radius);
+			}
+			catch (const std::runtime_error& e)
+			{
+				ZTRACE_RUNTIME("Photometric colour: %s", e.what());
+				outcome->problem = Problem::NoStarColours;
+				return outcome;
+			}
+
+			StackedBitmap linear{ *job.linear };
+			linear.normalise();
+			outcome->calibration = calibrateColour(linear, *outcome->solution, stars);
+			if (!outcome->calibration.ok)
+			{
+				outcome->problem = Problem::TooFewStars;
+				return outcome;
+			}
+		}
+
+		auto bitmap = std::make_shared<StackedBitmap>(*job.source);
+		bitmap->normalise();
+		if (bitmap->isLinear())
+		{
+			std::vector<float> samples = samplePixels(bitmap->getGreenPixels());
+			outcome->brightSky = median(samples) > BrightSkyLevel;
+		}
+		if (job.linear)
+			bitmap->applyColourGains(outcome->calibration.gains);
+
+		outcome->display = std::make_shared<DeepStack>();
+		StackedBitmap& displayed{ outcome->display->GetStackedBitmap() };
+		displayed = *bitmap;
+		if (displayed.isLinear())
+		{
+			MTFStretchParameters stretch{};
+			displayed.mtfComputeAutoStretchParameters(true, stretch, TargetBackground, ShadowClip);
+			displayed.mtfStretch(stretch, KeepColour);
+		}
+		displayed.deNormalise();
+		outcome->display->computeHistogram();
+		DSSRect all;	// Empty means everything
+		outcome->display->PartialProcess(all);
+
+		if (job.linear)
+		{
+			bitmap->deNormalise();
+			outcome->result = std::move(bitmap);
+		}
+		return outcome;
+	}
+
+	const StackedBitmap* ProcessingDlg::lastLinearImage()
+	{
+		for (size_t index = undoRedoStack.index() + 1; index-- > 0;)
+		{
+			const StackedBitmap& bitmap = undoRedoStack.at(index).GetStackedBitmap();
+			if (bitmap.isLinear())
+				return &bitmap;
+		}
+		return nullptr;
+	}
+
+	void ProcessingDlg::startPhotometricJob(const bool calculate)
+	{
+		photometricDisplayTimer.stop();
+		photometricResult.reset();
+		photometricBusy = true;
+		controls->photometricNote->setText(calculate ? tr("Measuring the colours of the stars ...") : QString{});
+		updatePhotometricControls();
+
+		const StackedBitmap& current = undoRedoStack.current().GetStackedBitmap();
+		PhotometricJob job{ std::make_shared<StackedBitmap>(current), nullptr, photometricSolution, currentFile };
+		if (calculate)
+			job.linear = current.isLinear() ? job.source : std::make_shared<StackedBitmap>(*lastLinearImage());
+
+		// If something else has been started, or another image loaded, the outcome isn't wanted any more
+		const int jobNumber = ++photometricJobNumber;
+		QtConcurrent::run([photometricJob = std::move(job)]() { return runPhotometricJob(photometricJob); })
+			.then(this, [this, jobNumber](const std::shared_ptr<PhotometricOutcome>& outcome)
+				{
+					if (jobNumber == photometricJobNumber)
+						photometricJobFinished(*outcome);
+				})
+			.onFailed(this, [this, jobNumber](const std::exception& e)
+				{
+					ZTRACE_RUNTIME("Photometric colour failed: %s", e.what());
+					if (jobNumber != photometricJobNumber)
+						return;
+					photometricBusy = false;
+					updatePhotometricControls();
+					controls->photometricNote->setText(tr("This failed, probably because there isn't enough memory."));
+				});
+	}
+
+	void ProcessingDlg::photometricJobFinished(const PhotometricOutcome& outcome)
+	{
+		using Problem = PhotometricOutcome::Problem;
+
+		photometricBusy = false;
+		photometricSolution = outcome.solution;
+		photometricResult = outcome.result;
+		photometricGains = outcome.calibration.gains;
+
+		if (outcome.display)
+		{
+			// The ImageView must have the new image before the old one is destroyed
+			picture->setImage(outcome.display->getImage());
+			photometricDisplay = outcome.display;
+
+			RGBHistogram histogram{};
+			histogram.SetSize(65535.0, static_cast<size_t>(controls->histogram->width()));
+			photometricDisplay->computeDisplayHistogram(histogram);
+			drawHistogram(histogram);
+		}
+		updatePhotometricControls();
+
+		QString note;
+		switch (outcome.problem)
+		{
+		case Problem::NotSolved:
+			note = tr("The position of this image in the sky couldn't be found by plate solving, so its stars can't be identified.");
+			break;
+		case Problem::NoStarColours:
+			note = tr("The file of star colours is missing or damaged: %1")
+				.arg(QDir::toNativeSeparators(QString::fromStdU16String(StarColours::defaultFile().generic_u16string())));
+			break;
+		case Problem::TooFewStars:
+			note = tr("Too few stars could be measured to find the right colours (%L1). Stars that are saturated, very faint or close to others can't be used.")
+				.arg(outcome.calibration.starsMeasured);
+			break;
+		case Problem::None:
+			if (outcome.result)
+			{
+				note = tr("Stars used: %L1 of %L2. Typical difference from the expected colour: %L3%.\nFactors: red %L4, green %L5, blue %L6.")
+					.arg(outcome.calibration.starsUsed).arg(outcome.calibration.starsMeasured)
+					.arg(100.0 * outcome.calibration.scatter, 0, 'f', 1)
+					.arg(photometricGains[0], 0, 'f', 3).arg(photometricGains[1], 0, 'f', 3).arg(photometricGains[2], 0, 'f', 3)
+					+ "\n" + (outcome.result->isLinear() ? tr("Use Apply to keep this.")
+						: tr("This is approximate, as the image has already been stretched. Use Apply to keep it."));
+			}
+			break;
+		default:
+			ZASSERT(false);	// Invalid problem
+			break;
+		}
+		if (outcome.brightSky)
+			note += (note.isEmpty() ? "" : "\n") + tr("The sky is very bright. Has this image been stretched by another program? Then its colours can't be measured correctly.");
+		if (!note.isEmpty())
+			controls->photometricNote->setText(note);
+	}
+
+	void ProcessingDlg::updateToolModes()
+	{
+		// The one that has to stop must do so first, as only one can control the display
+		if (currentFunction() == ProcessingFunction::GradientRemoval)
+		{
+			updatePhotometricMode();
+			updateGradientMode();
+		}
+		else
+		{
+			updateGradientMode();
+			updatePhotometricMode();
+		}
+	}
+
+	void ProcessingDlg::updatePhotometricMode()
+	{
+		const bool loaded = imageLoaded && !undoRedoStack.empty() && undoRedoStack.current().IsLoaded();
+		const bool active = loaded && currentFunction() == ProcessingFunction::PhotometricColour
+			&& !undoRedoStack.current().GetStackedBitmap().isMonochrome();
+
+		if (active && !photometricActive)
+		{
+			{
+				// Wait until any preview has finished: it uses the same display
+				QMutexLocker locker(&displayMutex);
+				photometricActive = true;
+			}
+			processAndShow();
+		}
+		else if (!active && photometricActive)
+		{
+			photometricActive = false;
+			photometricBusy = false;
+			++photometricJobNumber;
+			photometricDisplayTimer.stop();
+			photometricResult.reset();
+			if (loaded)
+			{
+				processAndShow();
+				showHistogram();
+			}
+			else
+				picture->clear();
+			photometricDisplay.reset();	// Nothing refers to its image any more
+		}
+		updatePhotometricControls();
+	}
+
+	// This also explains why the colours can't be calculated, if so
+	void ProcessingDlg::updatePhotometricControls()
+	{
+		QString obstacle;
+		if (photometricActive)
+		{
+			const StackedBitmap& bitmap = undoRedoStack.current().GetStackedBitmap();
+			if (lastLinearImage() == nullptr)
+				obstacle = tr("This image had already been stretched when it was loaded, so the colours of its stars can't be measured.");
+			else if (bitmap.isStretchedColourCorrected())
+				obstacle = tr("The colours of this image have already been corrected.");
+		}
+		else if (imageLoaded && !undoRedoStack.empty() && undoRedoStack.current().GetStackedBitmap().isMonochrome())
+			obstacle = tr("This is only for colour images.");
+
+		const bool ready = photometricActive && !photometricBusy;
+		controls->previewCB->setEnabled(!gradientActive && !photometricActive);
+		controls->photometricCalculate->setEnabled(ready && obstacle.isEmpty());
+		controls->photometricApply->setEnabled(ready && photometricResult);
+		if (!photometricActive || !obstacle.isEmpty())
+			controls->photometricNote->setText(obstacle);
+	}
+
+	void ProcessingDlg::photometricCalculateClicked()
+	{
+		if (PlateSolveDownloadDlg::ensureDataAvailable(this) && ensureStarColoursAvailable(this) && photometricActive)
+			startPhotometricJob(true);
+	}
+
+	void ProcessingDlg::photometricApplyClicked()
+	{
+		if (!photometricActive || !photometricResult)
+			return;
+
+		undoRedoStack.add(undoRedoStack.current());
+		DeepStack& deepStack = undoRedoStack.current();
+		deepStack.GetStackedBitmap() = std::move(*photometricResult);
+		photometricResult.reset();
+		deepStack.setDescription(tr("Photometric colour: R %L1, G %L2, B %L3")
+			.arg(photometricGains[0], 0, 'f', 3).arg(photometricGains[1], 0, 'f', 3).arg(photometricGains[2], 0, 'f', 3));
+		controls->undoButton->setToolTip(tr("Undo %1").arg(deepStack.description()));
+		controls->redoButton->setToolTip("");
+
+		// The channels are right relative to each other, so should be stretched alike
+		{
+			const QSignalBlocker blocker{ controls->mtfLinkButton };
+			controls->mtfLinkButton->setChecked(true);
+		}
+		syncMtfSpinBoxesFromModel();
+
+		// What is displayed is already right
+		controls->photometricNote->clear();
+		updateControls();
+		setDirty(true);
 	}
 } // namespace DSS

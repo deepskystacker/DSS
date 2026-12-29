@@ -43,6 +43,8 @@ set(Dialogs__Registering
     "PlateSolveDownloader.h"
     "PlateSolveElevation.cpp"
     "PlateSolveElevation.h"
+    "StarColourDownload.cpp"
+    "StarColourDownload.h"
     "RegisterSettings.cpp"
     "RegisterSettings.h"
 )
@@ -51,6 +53,8 @@ source_group("Dialogs\\Registering" FILES ${Dialogs__Registering})
 set(Dialogs__Settings
     "AlignmentParameters.cpp"
     "AlignmentParameters.h"
+    "ChannelCombination.cpp"
+    "ChannelCombination.h"
     "CometStacking.cpp"
     "CometStacking.h"
     "IntermediateFiles.cpp"
@@ -114,6 +118,7 @@ set(Header_Files
     "mrulist.h"
     "pch.h"
     "selectrect.h"
+    "exclusionrects.h"
     "toolbar.h"
 
 )
@@ -126,6 +131,7 @@ set(Source_Files
     "editstars.cpp"
     "lowerdockwidget.cpp"
     "selectrect.cpp"
+    "exclusionrects.cpp"
     "toolbar.cpp"
 )
 if (LINUX)
@@ -143,6 +149,7 @@ set(Ui_Files
 	"ui/BackgroundOptions.ui"
 	"ui/BatchStacking.ui"
 	"ui/CheckAbove.ui"
+	"ui/ChannelCombination.ui"
 	"ui/CometStacking.ui"
 	"ui/DropFilesDlg.ui"
 	"ui/ExplorerBar.ui"
@@ -353,6 +360,7 @@ set(Help_Files
     "${CMAKE_SOURCE_DIR}/Help/DeepSkyStacker Help_ES.chm"
     "${CMAKE_SOURCE_DIR}/Help/DeepSkyStacker Help_FR.chm"
     "${CMAKE_SOURCE_DIR}/Help/DeepSkyStacker Help_JP.chm"
+    "${CMAKE_SOURCE_DIR}/Help/DeepSkyStacker Help_NL.chm"
     "${CMAKE_SOURCE_DIR}/Help/DeepSkyStacker Help_PT.chm"
 	)
 source_group("Help" FILES ${Help_Files})
@@ -517,7 +525,7 @@ target_link_libraries(DeepSkyStacker PRIVATE
     Qt6::Concurrent
     Qt6::Svg
     Qt6::PrintSupport
-	DeepSkyStackerKernel
+    DeepSkyStackerKernel
     DeepSkyStackerAVX
     ZClass
     qwt
@@ -528,6 +536,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE expat::expat)
 target_link_libraries(${PROJECT_NAME} PRIVATE libraw::raw_r)
 target_link_libraries(${PROJECT_NAME} PRIVATE CFITSIO::cfitsio)
 target_link_libraries(${PROJECT_NAME} PRIVATE TIFF::TIFF)
+target_link_libraries(${PROJECT_NAME} PRIVATE skyshot::skyshot)
 target_link_libraries(${PROJECT_NAME} PRIVATE ZLIB::ZLIB)
 if(LINUX)
 target_link_libraries(${PROJECT_NAME} PRIVATE

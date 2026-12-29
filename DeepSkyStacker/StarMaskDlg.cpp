@@ -36,6 +36,7 @@
 // StarMaskDlg.cpp : implementation file
 //
 #include "pch.h"
+#include "SavePicture.h"
 #include "StarMaskDlg.h"
 
 #include "DSSCommon.h"
@@ -207,7 +208,7 @@ namespace DSS
 		};
 
 		//
-		// SavePicture is a sub-class of QFileDialog, we'll set the QFileDialog vars first
+		// This is the native file dialog, except on Linux
 		//
 		QFileDialog fileDialog{ this, tr("Save the StarMask as ...", "IDS_TITLE_MASK"), QString::fromStdU16String(file.generic_u16string()) };
 		fileDialog.setNameFilters(fileFilters);
@@ -225,50 +226,79 @@ namespace DSS
 		//
 		// display the dialogue
 		//
-		// There are known memory leaks in QFileDialog::exec() on Windows, many
-		// of them on the shell's own threads, so disable VLD for all threads
-		VLDGlobalDisable();
-		const auto result = fileDialog.exec();
-		VLDGlobalEnable();
-		if (QDialog::Accepted == result)
+		QString outputName;
+		while (outputName.isEmpty())
 		{
-			outputFile_ = fileDialog.selectedFiles().at(0).toStdU16String();
+			// There are known memory leaks in QFileDialog::exec() on Windows, many
+			// of them on the shell's own threads, so disable VLD for all threads
+			VLDGlobalDisable();
+			const auto result = fileDialog.exec();
+			VLDGlobalEnable();
 			//
-			// For compatability with the old code add one so this is a 1 based index
-			// 
-			auto index{ fileFilters.indexOf(fileDialog.selectedNameFilter()) + 1 };
+			// If the user cancels there's no file to write, so just go back to
+			// the star mask dialog
+			//
+			if (QDialog::Accepted != result)
+				return;
 
-			settings.setValue("StarMask/FileType", static_cast<uint>(index));
-			switch (index)
+			//
+			// The native Windows dialog adds an extension if there isn't one that it
+			// recognises, but leaves "a.fits" alone when saving as TIFF.  The Qt
+			// dialog used on Linux adds nothing if there's no default suffix.  So
+			// make sure that the extension matches the format.
+			//
+			const QString selectedName{ fileDialog.selectedFiles().at(0) };
+			const bool fitsSelected{ 1 == fileFilters.indexOf(fileDialog.selectedNameFilter()) };
+			outputName = SavePicture::withExtension(selectedName, fitsSelected);
+
+			//
+			// The file dialog only checked for overwriting a file with the name
+			// it returned, so if that was changed it's necessary to check again.
+			//
+			if (outputName != selectedName && QFileInfo::exists(outputName) &&
+				QMessageBox::Yes != QMessageBox::warning(this, "DeepSkyStacker",
+					tr("%1 already exists.\nDo you want to replace it?").arg(QDir::toNativeSeparators(outputName)),
+					QMessageBox::Yes | QMessageBox::No, QMessageBox::No))
 			{
-			case 1:
-				isFits = false;
-				break;
-			case 2: 
-				isFits = true;
-				break;
-			default: break;
+				fileDialog.selectFile(outputName);
+				outputName.clear();		// Ask again
 			}
-
-			//
-			// Save the selected options for use by the Star Mask Engine
-			//
-			settings.setValue("StarMask/StarShape", starShape->currentIndex());
-
-			settings.setValue("StarMask/DetectionThreshold", thresholdSlider->value());
-			
-			settings.setValue("StarMask/DetectHotPixels", detectHotPixels->isChecked());
-
-			settings.setValue("StarMask/MinSize", minSizeSlider->value());
-
-			settings.setValue("StarMask/MaxSize", maxSizeSlider->value());
-
-			settings.setValue("StarMask/PercentRadius", percentSlider->value());
-
-			settings.setValue("StarMask/PixelIncrease", pixelsSlider->value());
-
 		}
-			
+
+		outputFile_ = outputName.toStdU16String();
+		//
+		// For compatability with the old code add one so this is a 1 based index
+		// 
+		auto index{ fileFilters.indexOf(fileDialog.selectedNameFilter()) + 1 };
+
+		settings.setValue("StarMask/FileType", static_cast<uint>(index));
+		switch (index)
+		{
+		case 1:
+			isFits = false;
+			break;
+		case 2: 
+			isFits = true;
+			break;
+		default: break;
+		}
+
+		//
+		// Save the selected options for use by the Star Mask Engine
+		//
+		settings.setValue("StarMask/StarShape", starShape->currentIndex());
+
+		settings.setValue("StarMask/DetectionThreshold", thresholdSlider->value());
+		
+		settings.setValue("StarMask/DetectHotPixels", detectHotPixels->isChecked());
+
+		settings.setValue("StarMask/MinSize", minSizeSlider->value());
+
+		settings.setValue("StarMask/MaxSize", maxSizeSlider->value());
+
+		settings.setValue("StarMask/PercentRadius", percentSlider->value());
+
+		settings.setValue("StarMask/PixelIncrease", pixelsSlider->value());
 
 		accept();
 	}

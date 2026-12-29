@@ -223,6 +223,10 @@ namespace DSS
 
 		// The title of the window (what bar 1 is doing is its text)
 		void setTitle(const QString& title);
+		// What the work is being done for (one filter of several, say).  It is put before
+		// each title from the next one on, as the stages that set the titles don't know.
+		// An empty subject removes it, from the title that is displayed as well.
+		void setSubject(const QString& subject);
 		void setCancelEnabled(bool enabled);
 		bool isCanceled() const { return main_.isCanceled(); }
 		// Ask the user, which waits for them
@@ -235,6 +239,8 @@ namespace DSS
 		QPromise<void>& main_;
 		QPromise<void> detail_;
 		Hooks hooks_;
+		QString title_;			// Without the subject
+		QString subject_;
 		bool joint_{ false };
 	};
 }

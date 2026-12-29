@@ -124,10 +124,8 @@ Natürlich, wenn Ihr Flatframe vollkommen rot ist, wird es nur für den Rotkanal
 DeepSkyStacker unterstützt nur unkomprimierte TIFFDateien oder  LZW und ZIP 
 (Deflate) komprimierte Dateien.<br>
 Leider gibt es unterschiedliche TIFF-Dateien, von denen manche beim Dekodieren Fehler verursachen. Hauptsächlich, während des Auslesens der EXIF-Informationen.<br>
-Es ist möglich, mit einer Änderung des Registrierungsschlüssels, das Dekodieren beim Lesen von TIFF-Dateien abzustellen. Dazu ändern Sie in der Registry  den Eintrag <b>HKEY_CURRENT_USER\Software\DeepSkyStacker</b>: 
-SkipTIFFExifInfo (DWORD) auf einen  Wert von 1 setzen.<br>
-<br>
-Wenn Sie nicht wissen, wie man einen Registrierungs-Schlüssel ändert, können Sie hier eine <A href="../download/DSS_SkipTIFFExifInfo.reg">kleine Datei</A> downloaden und mit einem Doppelklick öffnen. Damit können Sie den Eintrag ganz einfach ändern lassen.</span></p>
+Es ist möglich, mit einer Änderung des Registrierungsschlüssels, das Dekodieren beim Lesen von TIFF-Dateien abzustellen. Dazu ändern Sie in der Registry  den Eintrag <b>HKEY_CURRENT_USER\Software\DeepSkyStacker\DeepSkyStacker5</b>: 
+SkipTIFFExifInfo (DWORD) auf einen  Wert von 1 setzen.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify">
 <font size="2" face="Arial"><b>Meine FITS-Dateien werden nicht richtig dekodiert.<br>
@@ -229,7 +227,12 @@ In diesem Falle können Sie die Belichtungszeitwerte jedes Frames erzwingen, ind
 Um Details besser sichtbar zu machen, muss das Bild eventuell vorher mit den RGB Reglern und der Luminanz-Einstellung einem sogenannten "Stretching" unterzogen werden. Dies kann man in dem <span style="FONT-SIZE: 10pt; FONT-FAMILY: Arial"><A href="userguide.htm#processingtab">Register Entwicklung</A></span>  einstellen.</span></p>
 <hr color="#0000ff" size="1">
 <p align="justify"><font size="2"><span style="FONT-FAMILY: Arial"><b>Wie richte ich das fertige Bild, bestehend aus 4 Stacks aus (Rot, Grün, Blau und Luminanz)?<br>
-</b>Zum Ausrichten des fertigen Bildes an dem selben Refferenz-Frame, müssen Sie das Refferenz-Frame zur Liste hinzufügen, sogar wenn es nicht vom gleichen Stack ist. Sagen Sie 
+</b>Am einfachsten nehmen Sie alle Lightframes in eine einzige Dateiliste auf und verwenden 
+die <A href="technical.htm#channelcombination">Kanalkombination</A>. Sie stackt die 
+Bilder jedes Filters getrennt, richtet die Stacks aus und kombiniert sie zu einem 
+Farbbild.<br>
+<br>
+Wenn Sie die Bilder lieber selbst stacken möchten, schalten Sie die Kanalkombination aus. Zum Ausrichten des fertigen Bildes an dem selben Refferenz-Frame, müssen Sie das Refferenz-Frame zur Liste hinzufügen, sogar wenn es nicht vom gleichen Stack ist. Sagen Sie 
 DeepSkyStacker, dass er dieses Bild als Refferenz-Frame verwenden soll (benutzen Sie dazu das <A href="userguide.htm#contextmenu">Kontext-Menü</A>) aber haken Sie es nicht an.<br>
 Das sagt DeepSkyStacker, dass er es nur als Refferenz-Frame verwenden soll, <strong>ohne</strong> es im Stacking-Prozess mit einzubinden.</span></font></p>
 <div class="MsoNormal" align="center" style="TEXT-ALIGN: center">

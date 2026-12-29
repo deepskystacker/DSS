@@ -200,6 +200,36 @@ namespace DSS
 		return QString();
 	}
 
+	void FrameList::toggleReferenceFrame(const int row)
+	{
+		constexpr int QualityColumn = static_cast<int>(Column::Quality);	// Where the mark is shown
+
+		ImageListModel* const current = currentTableModel();
+		if (row < 0 || row >= current->rowCount())
+			return;
+		const bool wasReference = std::next(current->begin(), row)->m_bUseAsStarting;
+
+		// The old one may be in any of the groups
+		for (auto& group : imageGroups)
+		{
+			for (int r = 0; auto& image : *group.pictures)
+			{
+				if (image.m_bUseAsStarting)
+				{
+					image.m_bUseAsStarting = false;
+					group.pictures->emitChanged(r, r, QualityColumn, QualityColumn);
+				}
+				++r;
+			}
+		}
+
+		if (auto& image = *std::next(current->begin(), row); !wasReference && image.IsLightFrame())
+		{
+			image.m_bUseAsStarting = true;
+			current->emitChanged(row, row, QualityColumn, QualityColumn);
+		}
+	}
+
 	bool FrameList::isQualityAvailable() const
 	{
 		for (const Group& group : imageGroups)
@@ -239,6 +269,9 @@ namespace DSS
 //		bool				bReferenceFrameHasComet = false;
 		bool				bReferenceFrameSet = false;
 		double				fMaxScore = std::numeric_limits<double>::min();
+
+		// Must be set before any file is added: it changes how the tasks are keyed.
+		tasks.setChannelSettings(ChannelCombinationSettings::load());
 
 		// Iterate over all groups.
 		for (std::uint32_t group = 0; group != imageGroups.size(); ++group)
@@ -354,9 +387,25 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
+	void FrameList::reportMissingFiles(const fs::path& fileList, const QStringList& missing) const
+	{
+		if (missing.isEmpty())
+			return;
+
+		const QString message = QCoreApplication::translate("DSS::FrameList",
+			"These files are in the file list %1, but could not be found, so they will not be used:\n\n%2")
+			.arg(QString::fromStdU16String(fileList.generic_u16string()), fileNamesForMessage(missing));
+
+		// (Batch stacking keeps this until all the lists have been processed)
+		DSSBase::instance()->reportError(message, "", DSSBase::Severity::Warning);
+	}
+
+	/* ------------------------------------------------------------------- */
+
 	FrameList& FrameList::loadFilesFromList(fs::path fileList)
 	{
 		int groupId = 0;
+		QStringList missing;
 		std::error_code ec;
 
 		//
@@ -482,7 +531,10 @@ namespace DSS
 							}
 
 							// Check that the file exists and that it hasn't already been loaded
-							if (is_regular_file(filePath))
+							// (if that can't be found out, such as when a network drive isn't
+							// connected, then it can't be loaded either)
+							std::error_code fileError;
+							if (fs::is_regular_file(filePath, fileError))
 							{
 								//
 								// Check all groups to see if this file has already been loaded
@@ -510,6 +562,11 @@ namespace DSS
 									endInsertRows();
 								}
 							}
+							// Unchecked files wouldn't have been used, and it is quite usual to
+							// uncheck the bad frames and then delete them, so don't mention those.
+							// But the reference frame matters even if it isn't checked.
+							else if (checkState == 1 || PICTURETYPE_REFLIGHTFRAME == Type)
+								missing.append(QString::fromStdU16String(filePath.generic_u16string()));
 						}
 					}
 				}
@@ -520,6 +577,7 @@ namespace DSS
 
 		fs::current_path(oldCWD, ec);
 		setDirty(false);
+		reportMissingFiles(fileList, missing);
 		return *this;
 	}
 
@@ -541,6 +599,9 @@ namespace DSS
 
 	bool FrameList::areCheckedImagesCompatible(QString& reason) const
 	{
+		if (ChannelCombinationSettings::load().enabled)
+			return areCheckedImagesCompatibleForChannels(reason);
+
 		bool				bResult = true;
 		bool				bFirst = true;
 		DSS::ImageListModel::const_iterator lb;
@@ -572,6 +633,53 @@ namespace DSS
 		}
 
 		return bResult;
+	}
+
+	/* ------------------------------------------------------------------- */
+
+	//
+	// When channel combining each filter is stacked on its own, and the filters may
+	// have different image sizes (e.g. binned colour frames with an unbinned luminance),
+	// so lights only have to match the other lights of their filter.  Every
+	// calibration frame has to match at least one light.
+	//
+	bool FrameList::areCheckedImagesCompatibleForChannels(QString& reason) const
+	{
+		std::vector<const ListBitMap*> filterReferences;		// the first light of each filter
+		std::vector<const ListBitMap*> calibrationFrames;
+
+		for (const auto& group : imageGroups)
+		{
+			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
+			{
+				if (it->m_bChecked != Qt::Checked)
+					continue;
+				if (it->IsLightFrame())
+				{
+					const auto reference = std::ranges::find_if(filterReferences, [&](const ListBitMap* lb) { return ChannelCombinationSettings::sameFilter(lb->m_filterName, it->m_filterName); });
+					if (reference == filterReferences.end())
+						filterReferences.push_back(std::addressof(*it));
+					else if (!(*reference)->IsCompatible(*it))
+					{
+						reason = (*reference)->incompatibilityReason;
+						return false;
+					}
+				}
+				else
+					calibrationFrames.push_back(std::addressof(*it));
+			}
+		}
+
+		for (const auto* frame : calibrationFrames)
+		{
+			const bool matchesALight = std::ranges::any_of(filterReferences, [&](const ListBitMap* lb) { return lb->IsCompatible(*frame); });
+			if (!matchesALight && !filterReferences.empty())
+			{
+				reason = filterReferences.front()->incompatibilityReason;
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -1019,6 +1127,11 @@ namespace DSS
 
 	bool FrameList::addFile(fs::path file, PICTURETYPE PictureType, bool bCheck, int)
 	{
+		// There can only be one reference frame, but a file list saved by an earlier version may
+		// have one in several groups, or a second list may be loaded.  The first is kept, as
+		// that is the one that was used for stacking.
+		if (PictureType == PICTURETYPE_REFLIGHTFRAME && !getReferenceFrame().isEmpty())
+			PictureType = PICTURETYPE_LIGHTFRAME;
 		imageGroups[index].addFile(file, PictureType, bCheck);
 		return true;
 	}

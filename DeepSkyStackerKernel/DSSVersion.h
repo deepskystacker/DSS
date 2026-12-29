@@ -10,7 +10,7 @@ constexpr int DSSBETAEXPIREMONTH = 03;
 
 #define DSSVER_MAJOR			6
 #define DSSVER_MINOR			3
-#define DSSVER_SUB				0
+#define DSSVER_SUB				1
 
 #ifdef DSSBETA
 #define DSSVER_BUILD			DSSBETARELEASE

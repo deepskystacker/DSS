@@ -280,6 +280,92 @@ TEST_CASE("WCS transformation follows the exact mapping across the frame", "[WCS
 	}
 }
 
+TEST_CASE("WCS transformation of mosaic frames is bisquared", "[WCS][transformation]")
+{
+	// 3"/pixel, so the frames are 2.5 x 1.7 degrees.
+	constexpr double Scale = 3.0;
+
+	// The largest error if only the corners are used, as the bilinear
+	// transformation does.  This shows that the bisquared one is needed.
+	const auto worstBilinearError = [](const DSS::WCSInfo& frame, const DSS::WCSInfo& ref)
+	{
+		const auto corner = [&](double x, double y)
+		{
+			const auto mapped = frame.mapTo(ref, x, y);
+			REQUIRE(mapped.has_value());
+			return QPointF(std::get<0>(*mapped) / frameWidth, std::get<1>(*mapped) / frameHeight);
+		};
+		const QPointF p00 = corner(0.0, 0.0);
+		const QPointF p10 = corner(frameWidth, 0.0);
+		const QPointF p01 = corner(0.0, frameHeight);
+		const QPointF p11 = corner(frameWidth, frameHeight);
+		CBilinearParameters bilinear;
+		bilinear.fXWidth = frameWidth;
+		bilinear.fYWidth = frameHeight;
+		bilinear.a0 = p00.x(); bilinear.a1 = p10.x() - p00.x(); bilinear.a2 = p01.x() - p00.x();
+		bilinear.a3 = p11.x() - p10.x() - p01.x() + p00.x();
+		bilinear.b0 = p00.y(); bilinear.b1 = p10.y() - p00.y(); bilinear.b2 = p01.y() - p00.y();
+		bilinear.b3 = p11.y() - p10.y() - p01.y() + p00.y();
+		return worstError(bilinear, frame, ref);
+	};
+
+	for (const double dec0 : { 0.0, 45.0, 80.0 })
+	{
+		const auto ref = makeWcs(210.0, dec0, 1500.0, 1000.0, 12.0, Scale);
+		// One and two frames away from the reference frame, in both directions
+		for (const auto [x, y] : { std::pair{ 3600.0, 1000.0 }, std::pair{ 1500.0, -400.0 }, std::pair{ -2700.0, 3800.0 }, std::pair{ 5700.0, 3800.0 } })
+		{
+			CAPTURE(dec0, x, y);
+			const auto [ra, dec] = ref.pixelToWorld(x, y);
+			const auto frame = makeWcs(ra, dec, 1500.0, 1000.0, 14.0, Scale);
+			const auto t = frame.transformationTo(ref, frameWidth, frameHeight);
+			REQUIRE(t.has_value());
+			CHECK(t->Type == TT_BISQUARED);
+
+			const double bilinearError = worstBilinearError(frame, ref);
+			const double error = worstError(*t, frame, ref);
+			CAPTURE(bilinearError, error);
+			CHECK(bilinearError > 0.1);
+			CHECK(error < 0.05);
+			CHECK(error < bilinearError / 10.0);
+
+			// It has to survive being written to and read from a file
+			QString text;
+			t->ToText(text);
+			CBilinearParameters copy;
+			REQUIRE(copy.FromText(text));
+			CHECK(copy.Type == TT_BISQUARED);
+			CHECK(worstError(copy, frame, ref) == Catch::Approx(error).margin(1e-6));
+		}
+	}
+
+	// A dithered frame of the same field doesn't need it
+	const auto ref = makeWcs(210.0, 45.0, 1500.0, 1000.0, 12.0, Scale);
+	const auto [ra, dec] = ref.pixelToWorld(1530.0, 980.0);
+	const auto dithered = makeWcs(ra, dec, 1500.0, 1000.0, 12.5, Scale).transformationTo(ref, frameWidth, frameHeight);
+	REQUIRE(dithered.has_value());
+	CHECK(dithered->Type == TT_BILINEAR);
+}
+
+TEST_CASE("WCS bisquared transformation with super-pixel binning", "[WCS][transformation]")
+{
+	// As the test below, but for a frame that is one frame away in a mosaic
+	const auto ref = makeWcs(150.0, 30.0, 1500.0, 1000.0, 10.0, 3.0);
+	const auto [ra, dec] = ref.pixelToWorld(3900.0, 2500.0);
+	const auto frame = makeWcs(ra, dec, 1500.0, 1000.0, 13.0, 3.0);
+	const auto t = frame.transformationTo(ref, frameWidth / 2, frameHeight / 2, 2, 2);
+	REQUIRE(t.has_value());
+	CHECK(t->Type == TT_BISQUARED);
+	for (const auto [x, y] : { std::pair{ 0.0, 0.0 }, std::pair{ 750.0, 500.0 }, std::pair{ 1400.0, 30.0 }, std::pair{ 400.0, 700.0 } })
+	{
+		const auto exact = frame.mapTo(ref, 2.0 * x + 0.5, 2.0 * y + 0.5);
+		REQUIRE(exact.has_value());
+		const QPointF pt = t->transform(QPointF(x, y));
+		CHECK(pt.x() == Catch::Approx((std::get<0>(*exact) - 0.5) / 2.0).margin(0.05));
+		CHECK(pt.y() == Catch::Approx((std::get<1>(*exact) - 0.5) / 2.0).margin(0.05));
+	}
+}
+
 TEST_CASE("WCS transformation with super-pixel binning", "[WCS][transformation]")
 {
 	const auto ref = makeWcs(150.0, 30.0, 1500.0, 1000.0, 10.0);

@@ -5,7 +5,7 @@ set(CMAKE_SYSTEM_VERSION 10.0 CACHE STRING "" FORCE)
 cmake_policy(SET CMP0115 NEW)
 
 if (APPLE)
-set(CMAKE_OSX_DEPLOYMENT_TARGET 13.4 CACHE STRING "Minimum operating system version for deployment" FORCE)
+set(CMAKE_OSX_DEPLOYMENT_TARGET 14.4 CACHE STRING "Minimum operating system version for deployment" FORCE)
 set(CMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM "VH8AYT3C7Y" CACHE STRING "")
 set(CMAKE_XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "Developer ID Application: David Partridge (VH8AYT3C7Y)" CACHE STRING "")
 set(CMAKE_XCODE_ATTRIBUTE_CODE_SIGN_STYLE "Manual" CACHE STRING "")
@@ -36,7 +36,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 
-project(DeepSkyStacker VERSION 6.2.3 LANGUAGES C CXX)
+project(DeepSkyStacker VERSION 6.3.1 LANGUAGES C CXX)
 
 message ("System Name is: " ${CMAKE_SYSTEM_NAME})
 message ("Prefix path: " ${CMAKE_PREFIX_PATH})
@@ -132,7 +132,11 @@ endif()
 if(LINUX)
 	set(CMAKE_CXX_FLAGS "-g -Wno-ignored-attributes -msse -msse2 -mfpmath=sse -pthread")
 	if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-		set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -fsanitize=address -fsanitize=undefined -D_GLIBCXX_DEBUG")
+		# Don't use _GLIBCXX_DEBUG here: it changes the type and layout of the
+		# standard containers, so passing them to or from the C++ libraries that
+		# vcpkg and Qt build without it fails to link, or corrupts memory.
+		# _GLIBCXX_ASSERTIONS adds bounds checks without changing the ABI.
+		set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -fsanitize=address -fsanitize=undefined -D_GLIBCXX_ASSERTIONS")
 	endif()
 	message("Linux CMAKE_CXX_FLAGS = " ${CMAKE_CXX_FLAGS})
 endif()

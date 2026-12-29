@@ -174,6 +174,23 @@ public:
 	double m_fYOffset;
 	double m_fAngle;
 
+	// True if m_BilinearParameters comes from the plate solutions (the WCS information)
+	// of this frame and the reference frame, not from matching their stars.
+	bool alignedByWCS{ false };
+
+	// Channel combination: frame scale / reference scale (1 if the same)
+	double resampleFactor{ 1.0 };
+
+	// Size of the image when stacked: the rendered size after resampling to the reference scale
+	int StackedWidth() const
+	{
+		return static_cast<int>(std::lround(RenderedWidth() * resampleFactor));
+	}
+	int StackedHeight() const
+	{
+		return static_cast<int>(std::lround(RenderedHeight() * resampleFactor));
+	}
+
 	bool m_bDisabled;
 	QPromise<void>* m_pProgress;
 

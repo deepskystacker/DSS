@@ -372,6 +372,12 @@ bool CFITSReader::Open()
 			//
 			ReadKey("NCOMBINE", m_nrframes);
 
+			//
+			// Written by DSS if the image was stretched before it was saved
+			//
+			int stretchedValue = 0;
+			stretched = ReadKey("DSSSTRCH", stretchedValue) && stretchedValue != 0;
+
 			if (ReadKey("ISOSPEED", strISOSpeed))
 			{
 
@@ -1788,6 +1794,8 @@ bool CFITSWriter::Open()
 				{
 					bResult = bResult && WriteKey("NCOMBINE", m_nrframes, "Number of stacked frames");
 				}
+				if (stretched)
+					bResult = bResult && WriteKey("DSSSTRCH", 1, "Image has been stretched, so is not linear");
 				if ((m_lNrChannels == 1) && (m_CFAType != CFATYPE_NONE))
 					bResult = bResult && WriteKey("DSSCFATYPE", static_cast<int>(m_CFAType));
 

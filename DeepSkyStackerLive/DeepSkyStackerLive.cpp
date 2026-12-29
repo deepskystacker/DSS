@@ -179,6 +179,9 @@ bool loadTranslations()
 	LoadTranslationUnit(*qApp, theAppTranslator, "DeepSkyStackerLive_", ":/i18n/", language);
 	LoadTranslationUnit(*qApp, theKernelTranslator, "DeepSkyStackerKernel_", ":/i18n/", language);
 
+	// The translators only change the text: numbers and dates follow the default locale
+	QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale{ language });
+
 	return true;
 }
 
@@ -201,7 +204,7 @@ DeepSkyStackerLive::DeepSkyStackerLive() :
 	baseTitle{ QString("DeepSkyStackerLive %1").arg(VERSION_DEEPSKYSTACKER) },
 	errorMessageDialog{ new QErrorMessage(this) },
 	eMDI{ nullptr },		// errorMessageDialogIcon pointer
-	helpShortCut{ new QShortcut(QKeySequence::HelpContents, this) },
+	helpShortCut{ new QShortcut(this) },
 	linkColour{ palette().color(QPalette::ColorRole::Link).name() },
 	folderMonitor { nullptr },
 	fileRegistrar { nullptr },
@@ -223,8 +226,12 @@ DeepSkyStackerLive::DeepSkyStackerLive() :
 
 
 	//
-	// Set to F1 (Windows) or Command + ? (MacOs) or ?? to invoke help
+	// Set F1 or Command + Shift + H to invoke help
 	//
+	helpShortCut->setKeys({
+		QKeySequence(Qt::Key_F1),
+		QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_H)
+		});	// Cmd+Shift+H on macOS
 	helpShortCut->setContext(Qt::ApplicationShortcut);
 }
 
@@ -500,6 +507,15 @@ void DeepSkyStackerLive::onInitialise()
 	{
 		ZTRACE_RUNTIME("Loading DSSLive settings from: %s", fileName.generic_u8string().c_str());
 		workspace.ReadFromFile(fileName);
+		//
+		// DSSLive doesn't support Channel Combination, so, if it is set active in the workspace,
+		// quietly clear it and rewrite the DSSLive settings file.
+		//
+		if (workspace.value("Stacking/Channel_Enabled").toBool())
+		{
+			workspace.setValue("Stacking/Channel_Enabled", false);
+		}
+		workspace.SaveToFile(fileName);
 	}
 
 	if (liveSettings->IsProcess_RAW()) validExtensions += rawExtensions;
@@ -748,13 +764,67 @@ void DeepSkyStackerLive::stopStacking()
 void DeepSkyStackerLive::help()
 {
 	ZFUNCTRACE_RUNTIME();
-#if defined(Q_OS_WIN)
+#if defined(Q_OS_MACOS)
+	QDir applicationDir{ QCoreApplication::applicationDirPath() };
+	applicationDir.cdUp(); applicationDir.cdUp(); applicationDir.cdUp();	// Move up to the containing folder on macOS
+	applicationDir.cd("DeepSkyStacker.app/Contents/MacOS");
+	QString appPath{ applicationDir.absolutePath() };
+#else
+	QString appPath{ QCoreApplication::applicationDirPath() };
+#endif
 
-	QString helpFile{ QCoreApplication::applicationDirPath() + "/" + tr("DeepSkyStacker Help.chm","IDS_HELPFILE") };
+#if defined(Q_OS_WIN) || defined(Q_OS_LINUX)
+	QString helpFile{ appPath + "/Help/" + tr("DeepSkyStacker Help.chm","IDS_HELPFILE") };
+	//	QString helpFile{ appPath + "/Help/" + "DeepSkyStacker Help.chm" };
+#elif defined(Q_OS_MACOS)
+	QString helpFile{ appPath + "/../Resources/" + tr("DeepSkyStacker Help.chm","IDS_HELPFILE") };
+	//	QString helpFile{ appPath + "/../Resources/" + "DeepSkyStacker Help.chm" };
+#endif
+
+#if defined(Q_OS_LINUX)
+// On Linux, we use the kchmviewer application to display the help file
+	QString program{ "kchmviewer" };
+#elif defined(Q_OS_MACOS)
+	// On macOS, we use the uchmviewer application to display the help file
+	// which we've bundled with the application
+	QString program{ appPath + "/uchmviewer" };
+#endif
+
+#if defined(Q_OS_WIN)
+	//
+	// Open the help at the section about DeepSkyStacker Live rather than at the
+	// first page. The pages are in a different folder in the help file for each
+	// language, so the path of the page has to be translated as well.
+	//
+	helpFile += "::/" + tr("english/live.htm");
 
 	::HtmlHelp(::GetDesktopWindow(), helpFile.toStdWString().c_str(), HH_DISPLAY_TOPIC, 0);
-#else
-	QMessageBox::information(this, "DeepSkyStacker", "Sorry, there's no help available for Linux yet");
+#elif defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
+	//
+	// On Linux and macOS, we use a QProcess to start the help viewer
+	//	
+	if (!helpProcess)
+	{
+		helpProcess = new QProcess(this);
+		connect(helpProcess, &QProcess::finished, this, [this]
+			{
+				helpProcess->deleteLater();
+				helpProcess = nullptr;
+			});
+	}
+	QStringList arguments{ "-token", "com.github.deepskystackerlive", "-showPage", tr("english/live.htm"), helpFile};
+	if (QProcess::NotRunning == helpProcess->state())
+	{
+		//
+		// Start the help display program (kchmviewer or uchmviewer)
+		//
+		helpProcess->start(program, arguments);
+		if (!helpProcess->waitForStarted())
+		{
+			qWarning() << "Failed to start help process:" << helpProcess->errorString();
+			return;
+		}
+	}
 #endif
 }
 

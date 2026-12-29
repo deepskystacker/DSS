@@ -950,21 +950,7 @@ namespace DSS
 		else if (Menuitem::markAsReference == item)
 		{
 			if (rowCount == 1)
-			{
-				const int row = selectedRows.front().row();
-				const bool oldValue = imageModel->mydata[row].m_bUseAsStarting;
-				for (int r = 0; auto& image : imageModel->mydata) // Set all images to "not reference".
-				{
-					if (image.m_bUseAsStarting) // If it was set as reference before
-					{
-						image.m_bUseAsStarting = false; // Uncheck it.
-						imageModel->emitChanged(r, r, static_cast<int>(Column::Quality), static_cast<int>(Column::Quality));
-					}
-					++r;
-				}
-				imageModel->mydata[row].m_bUseAsStarting = !oldValue; // Toggle selected image.
-				imageModel->emitChanged(row, row, static_cast<int>(Column::Quality), static_cast<int>(Column::Quality));
-			}
+				frameList.toggleReferenceFrame(selectedRows.front().row());
 		}
 		else
 		{
@@ -2220,10 +2206,7 @@ namespace DSS
 
 			CAllStackingTasks tasks;
 
-			frameList.fillTasks(tasks);
-			tasks.ResolveTasks();
-			if (!selectionRect.isEmpty())
-				tasks.setCustomRectangle(selectionRect);
+			makeTasks(tasks);
 
 			dlgSettings.setStackingTasks(&tasks);
 
@@ -2232,6 +2215,13 @@ namespace DSS
 				double fPercent = 20.0;
 				const bool bForceRegister = dlgSettings.isForceRegister();
 				const bool bStackAfter = dlgSettings.isStackAfter(fPercent);
+
+				// The stacking settings can be changed from the register dialog.  The channel
+				// combination settings decide how frames are put into tasks, so if they were
+				// changed the tasks made above are no use.  This has to be before the checks
+				// below, which use the current settings, or they would not match the tasks.
+				if (tasks.channelSettings() != ChannelCombinationSettings::load())
+					makeTasks(tasks);
 
 				if (checkReadOnlyFolders(tasks))
 				{
@@ -2310,10 +2300,7 @@ namespace DSS
 
 			emit statusMessage("");
 
-			frameList.fillTasks(tasks);
-			tasks.ResolveTasks();
-			if (!selectionRect.isEmpty())
-				tasks.setCustomRectangle(selectionRect);
+			makeTasks(tasks);
 
 			if (checkReadOnlyFolders(tasks))
 			{
@@ -2501,8 +2488,33 @@ namespace DSS
 		StackRecap	dlg(this);
 
 		dlg.setStackingTasks(&tasks);
-		return dlg.exec();
+		// The same as when the tasks were first made, for when the channel combination settings change
+		bool rebuilt = false;
+		dlg.setRebuildTasks([this, &tasks, &rebuilt]()
+			{
+				makeTasks(tasks);
+				rebuilt = true;
+			});
+
+		if (!dlg.exec())
+			return false;
+
+		// The pictures were checked before the recap was shown, but what is compatible depends
+		// on the channel combination settings (with it on, filters may differ in size, which
+		// can't be stacked together with it off), so if they were changed check again.
+		return !rebuilt || checkStacking(tasks);
 	};
+
+	/* ------------------------------------------------------------------- */
+
+	void StackingDlg::makeTasks(CAllStackingTasks& tasks)
+	{
+		tasks.Clear();
+		frameList.fillTasks(tasks);
+		tasks.ResolveTasks();
+		if (!selectionRect.isEmpty())
+			tasks.setCustomRectangle(selectionRect);
+	}
 
 	/* ------------------------------------------------------------------- */
 
@@ -2548,6 +2560,7 @@ namespace DSS
 
 			const bool completed = DSS::runWithProgress(DeepSkyStacker::instance(), [&](DSS::ProgressBars* progress)
 				{
+					StackingEngine.SetFileList(fileList);
 					bContinue = StackingEngine.StackLightFrames(tasks, progress, pBitmap);
 					const auto now{ std::chrono::steady_clock::now() };
 					std::chrono::duration<double> elapsed{ now - start };

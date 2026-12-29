@@ -45,8 +45,8 @@
 #include "RecommendedSettings.h"
 #include "StackSettings.h"
 #include "RegisterEngine.h"
-#include "PlateSolveData.h"
 #include "PlateSolveDownloadDlg.h"
+#include "ChannelCombinationSettings.h"
 
 extern bool		g_bShowRefStars;
 
@@ -250,6 +250,7 @@ namespace DSS
 
 		ui->forceRegister->setChecked(forceRegister);
 		// The signals aren't connected yet, so set the enabled states explicitly
+		updatePlateSolve();
 		updateDetectionControls();
 		connectSignalsToSlots();
 
@@ -276,7 +277,7 @@ namespace DSS
 
 		// If the files can't be had turn plate solving back off, which calls
 		// this slot again
-		if (plateSolve && !plateSolveDataAvailable())
+		if (plateSolve && !PlateSolveDownloadDlg::ensureDataAvailable(this))
 		{
 			ui->plateSolve->setChecked(false);
 			return;
@@ -293,25 +294,41 @@ namespace DSS
 		if (plateSolve)
 			workspace->setValue("Stacking/UseWCS", true);
 
+		updatePlateSolve();
 		updateDetectionControls();
 	}
 
 	//
-	// Plate solving needs the index files.  If they aren't present offer to
-	// download them.  Returns false if they are still not available.
+	// Channel combination can only align the frames by plate solving, so while it
+	// is on plate solving can't be turned off.  Otherwise the user would only find
+	// out when stacking, and have to register all the light frames again.
 	//
-	bool RegisterSettings::plateSolveDataAvailable()
+	void RegisterSettings::updatePlateSolve()
 	{
-		if (PlateSolveData::isInstalled(PlateSolveData::directory()))
-			return true;
+		const bool needed = ChannelCombinationSettings::load().enabled;
+		const bool plateSolve = ui->plateSolve->isChecked();
 
-		PlateSolveDownloadDlg dlg{ this };
-		return dlg.exec() == QDialog::Accepted;
+		// If it is off although it is needed (the user didn't download the files),
+		// the user must still be able to turn it on
+		ui->plateSolve->setEnabled(!needed || !plateSolve);
+
+		QString note;
+		if (needed && plateSolve)
+			note = tr("Channel combination needs plate solving.  To turn it off, first turn off channel combination in the stacking settings.");
+		else if (needed)
+			note = tr("Channel combination can't be used without plate solving.  Turn on plate solving, or turn off channel combination in the stacking settings.");
+		ui->plateSolveNote->setText(note);
+		ui->plateSolveNote->setVisible(!note.isEmpty());
 	}
 
 	void RegisterSettings::checkPlateSolveData()
 	{
-		if (ui->plateSolve->isChecked() && !plateSolveDataAvailable())
+		// It may be off although channel combination needs it, if the settings came
+		// from a file list or were saved by an earlier version.  Turning it on calls
+		// plateSolve_stateChanged(), which also checks for the files.
+		if (!ui->plateSolve->isChecked() && ChannelCombinationSettings::load().enabled)
+			ui->plateSolve->setChecked(true);
+		else if (ui->plateSolve->isChecked() && !PlateSolveDownloadDlg::ensureDataAvailable(this))
 			ui->plateSolve->setChecked(false);
 	}
 
@@ -434,6 +451,19 @@ namespace DSS
 
 		if (dlg.exec() && pStackingTasks)
 			pStackingTasks->UpdateTasksMethods();
+
+		//
+		// Enabling channel combination in that dialog turns on plate solving, and
+		// disabling it allows plate solving to be turned off, so show it here.  The
+		// signal is blocked as nothing is to be changed: the slot would turn "use
+		// WCS" back on if the user has just turned it off.
+		//
+		{
+			const QSignalBlocker blocker{ ui->plateSolve };
+			ui->plateSolve->setChecked(workspace->value("Register/PlateSolve", false).toBool());
+		}
+		updatePlateSolve();
+		updateDetectionControls();
 	}
 
 	void RegisterSettings::accept()
