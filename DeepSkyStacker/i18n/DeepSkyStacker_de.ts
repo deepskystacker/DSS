@@ -9,10 +9,6 @@
         <comment>IDS_SAVINGFINAL</comment>
         <translation>Fertiges Bild speichern in %1</translation>
     </message>
-<<<<<<< HEAD
-  </context>
-  <context>
-=======
     <message>
         <location filename="../BatchStacking.cpp" line="150"/>
         <source>The final image could not be saved in %1</source>
@@ -20,7 +16,6 @@
     </message>
 </context>
 <context>
->>>>>>> master
     <name>DSS</name>
     <message>
       <location filename="../StackingDlg.cpp" line="118"/>
