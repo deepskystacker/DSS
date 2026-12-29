@@ -970,6 +970,7 @@ namespace DSS
 			CRegisteredFrame previous;
 			previous.LoadRegisteringInfo(file);
 			regFrame.solvedWcs_ = previous.solvedWcs_;
+			regFrame.plateSolveTried = previous.plateSolveTried;
 			regFrame.whiteBalance = previous.whiteBalance;
 
 			regFrame.SaveRegisteringInfo(file.generic_wstring().c_str());

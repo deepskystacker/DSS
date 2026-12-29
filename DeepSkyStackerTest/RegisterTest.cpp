@@ -448,6 +448,124 @@ TEST_CASE("Registering by star detection computes the quality", "[Register][Qual
 	}
 }
 
+// The WCS in an image file may be left over from the plate solve of another image, so
+// with plate solving enabled it must never stand in for a solution that is missing.
+TEST_CASE("WCS from the image file isn't used instead of plate solving", "[Register][WCS]")
+{
+	Workspace workspace;
+	workspace.Push();
+	const auto restore = qScopeGuard([&workspace] { workspace.Pop(); });
+	const bool plateSolve = GENERATE(false, true);
+	workspace.setValue("Register/PlateSolve", plateSolve);
+
+	const auto makeWcs = [](const double ra)
+	{
+		DSS::WCSInfo wcs;
+		wcs.crval1 = ra;
+		wcs.crval2 = 20.0;
+		wcs.cd11 = wcs.cd22 = 0.001;
+		wcs.ok = true;
+		return wcs;
+	};
+
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	CFrameInfo fromFile;
+	fromFile.filePath = folder / "frame.fits";
+	fromFile.wcsInfo = makeWcs(10.0);
+
+	// As when stacking: load the .info.txt file, then copy what was read from the image
+	const auto load = [&](const DSS::WCSInfo& solved)
+	{
+		CRegisteredFrame registered;
+		registered.solvedWcs_ = solved;
+		REQUIRE(registered.SaveRegisteringInfo(folder / "frame.info.txt"));
+		CLightFrameInfo frame;
+		frame.SetBitmap(fromFile.filePath);
+		REQUIRE(frame.IsRegistered());
+		frame = fromFile;
+		return frame;
+	};
+
+	SECTION("Not plate solved")
+	{
+		CHECK(load({}).wcsInfo.ok == !plateSolve);
+		CHECK(CLightFrameInfo{ fromFile }.wcsInfo.ok == !plateSolve);
+	}
+	SECTION("Plate solved")
+	{
+		const auto frame = load(makeWcs(50.0));
+		REQUIRE(frame.wcsInfo.ok);
+		CHECK(frame.wcsInfo.crval1 == Catch::Approx(50.0));
+	}
+}
+
+TEST_CASE("Frames registered without plate solving are registered again with it", "[Register][WCS]")
+{
+	Workspace workspace;
+	workspace.Push();
+	const auto restore = qScopeGuard([&workspace] { workspace.Pop(); });
+
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	REQUIRE(WriteTIFF(folder / "frame.tif", &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	// Both the decision for the frame and the count for the list, which decides
+	// whether registering is started before stacking, have to agree
+	const auto check = [&](const bool withoutPlateSolving, const bool withPlateSolving)
+	{
+		CLightFrameInfo frame;
+		frame.SetBitmap(folder / "frame.tif");
+		DSS::FrameList frames;
+		frames.beginInsertRows(1);
+		frames.addFile(folder / "frame.tif", PICTURETYPE_LIGHTFRAME, true);
+		frames.endInsertRows();
+
+		// The setting is changed after the frame was loaded
+		for (const bool plateSolve : { false, true })
+		{
+			CAPTURE(plateSolve);
+			const bool expected = plateSolve ? withPlateSolving : withoutPlateSolving;
+			workspace.setValue("Register/PlateSolve", plateSolve);
+			CHECK(frame.needsRegistering() == expected);
+			CHECK(frames.countUnregisteredCheckedLightFrames() == (expected ? 1 : 0));
+			frames.updateCheckedItemScores();
+			CHECK(frames.countUnregisteredCheckedLightFrames() == (expected ? 1 : 0));
+		}
+		frames.clear();		// Which files are loaded is remembered outside the list
+	};
+
+	CRegisteredFrame registered;
+	const auto save = [&] { REQUIRE(registered.SaveRegisteringInfo(folder / "frame.info.txt")); };
+
+	SECTION("Not registered")
+	{
+		check(true, true);
+	}
+	SECTION("Registered by star detection")
+	{
+		save();
+		check(false, true);
+	}
+	SECTION("Plate solving failed, so don't try every time")
+	{
+		registered.plateSolveTried = true;
+		save();
+		check(false, false);
+	}
+	SECTION("Plate solved, by a version that didn't save plateSolveTried")
+	{
+		registered.solvedWcs_.cd11 = registered.solvedWcs_.cd22 = 0.001;
+		registered.solvedWcs_.ok = true;
+		save();
+		check(false, false);
+	}
+}
+
 TEST_CASE("White balance is kept in the info file", "[Register][InfoFile]")
 {
 	QTemporaryDir directory;

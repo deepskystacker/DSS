@@ -88,9 +88,12 @@ cellPadding=5 width="100%" border=1>
       dan niet van uit dat ze het coördinatenstelsel van de FITS-standaard
       volgen, dat bij 1 begint. DSS gebruikt coördinaten die bij 0 beginnen.</FONT></P>
       <P><FONT size=2>De oorspronkelijke registratiecode schrijft deze gegevens niet. Als u
-      afbeeldingen al op de "oude" manier hebt geregistreerd, moet u op het
-      tabblad Acties "Registreer al geregistreerde platen" aanvinken. De
-      afbeeldingen worden dan opnieuw geregistreerd met plate solving.</FONT></P>
+      afbeeldingen al op de "oude" manier hebt geregistreerd en daarna plate
+      solving inschakelt, registreert DeepSkyStacker ze opnieuw met plate solving
+      zodra u ze weer registreert of stapelt. Wijzigingen die u in de sterren van
+      die afbeeldingen hebt aangebracht, gaan daarbij verloren. Afbeeldingen
+      waarbij plate solving niet is gelukt, worden niet opnieuw geprobeerd, tenzij
+      u op het tabblad Acties "Registreer al geregistreerde platen" aanvinkt.</FONT></P>
       <P><FONT size=2>FITS-afbeeldingen die WCS-gegevens bevatten, worden altijd opnieuw met plate
       solving opgelost, waarbij de WCS-gegevens en andere gegevens uit de
       FITS-headers als "hint" dienen. Dit is nodig omdat sommige programma's

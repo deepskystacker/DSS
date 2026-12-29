@@ -52,7 +52,7 @@
       style='FONT-SIZE: 10.5pt; FONT-FAMILY: "MS PGothic",sans-serif; BACKGROUND: aqua; mso-ansi-language: EN-US; mso-fareast-language: JA; mso-bidi-language: AR-SA; mso-ascii-font-family: "Segoe UI"; mso-hansi-font-family: "Segoe UI"; mso-bidi-font-family: "Segoe UI"; mso-font-kerning: 0pt; mso-ligatures: none; mso-highlight: aqua'><FONT style="BACKGROUND-COLOR: #ffffff" size=2 face="Times New Roman">このWCS座標を他の天文ソフトで使うときは、FITS標準の1始まりと思い込まないでください。DSSでは0始まりです。</FONT></SPAN><SPAN 
       lang=JA 
       style='FONT-SIZE: 10.5pt; FONT-FAMILY: "MS PGothic",sans-serif; BACKGROUND: aqua; mso-ansi-language: EN-US; mso-fareast-language: JA; mso-bidi-language: AR-SA; mso-ascii-font-family: "Segoe UI"; mso-hansi-font-family: "Segoe UI"; mso-bidi-font-family: "Segoe UI"; mso-font-kerning: 0pt; mso-ligatures: none; mso-highlight: aqua'></SPAN> </FONT></P>
-      <P><FONT size=2>この情報は従来の星検出コードでは書き込まれないため、すでに「従来の」方法で星検出済みの画像がある場合は、「操作」タブで「すでに検出済みの画像を再検出する」をDeepSkyStackerに指示する必要があります。これにより、画像がプレートソルブのコードで再度処理されます。</FONT></P>
+      <P><FONT size=2>この情報は従来の星検出コードでは書き込まれません。すでに「従来の」方法で星検出済みの画像がある場合は、プレートソルブを有効にすると、次に星検出またはスタックを行うときに、DeepSkyStackerがプレートソルブを使ってそれらの画像を自動的に再処理します。このとき、それらの画像の星に加えた変更は失われます。プレートソルブに失敗した画像は、「操作」タブで「すでに検出済みの画像を再検出する」を選択しない限り、再試行されません。</FONT></P>
       <P><FONT size=2>WCSデータを含むFITS画像は、FITSヘッダーのWCSデータやその他の情報をプレートソルブのコードへの「ヒント」として使用して、常に再度プレートソルブされます。&nbsp; これは、一部のアプリケーションが、フレームごとにプレートソルブを行わず、最後に行ったプレートソルブの古いWCSデータをFITSヘッダーに書き込むことがあるためです。&nbsp;&nbsp; 「skyshot-solver」のプレートソルブのコードは非常に高速なので、パフォーマンス上の問題にはなりません。</FONT></P>
       <P><FONT size=2>最終的なスタッキング結果をFITSファイル（TIFFファイルではなく）に書き込む場合、その画像はプレートソルブされ、完全なWCSデータがFITSファイルのヘッダーに書き込まれます。</FONT></P>
       <P><FONT size=2>(<SPAN lang=JA 

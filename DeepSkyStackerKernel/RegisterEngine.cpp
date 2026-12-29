@@ -92,6 +92,13 @@ void CRegisteredFrame::Reset()
 	quality = 0;
 	whiteBalance.clear();
 	solvedWcs_ = {};
+	plateSolveTried = false;
+}
+
+bool CRegisteredFrame::needsRegistering() const
+{
+	return !IsRegistered() ||
+		(!registeredByPlateSolving() && Workspace{}.value("Register/PlateSolve", false).toBool());
 }
 
 //
@@ -194,6 +201,7 @@ namespace {
 	}
 
 	constexpr char ThresholdParam[] = "ThresholdPercent";
+	constexpr char PlateSolveTriedParam[] = "PlateSolveTried";
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
 	constexpr char WhiteBalanceParam[] = "WhiteBalance";
@@ -252,6 +260,8 @@ bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 		fileOut << QString("Comet = %1, %2").arg(m_fXComet, 0, 'f', 2).arg(m_fYComet, 0, 'f', 2) << Qt::endl;
 	fileOut << QString("SkyBackground = %1").arg(m_SkyBackground.m_fLight, 0, 'f', 4) << Qt::endl;
 	fileOut << paramString(ThresholdParam, " = %1").arg(100.0 * this->usedDetectionThreshold, 0, 'f', 3) << Qt::endl;
+	if (plateSolveTried)
+		fileOut << PlateSolveTriedParam << " = 1" << Qt::endl;
 	if (solvedWcs_.ok)
 	{
 		for (const auto& [keyword, member] : wcsKeywords)
@@ -300,6 +310,7 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 	};
 
 	solvedWcs_ = {};
+	plateSolveTried = false;
 	whiteBalance.clear();
 
 	QFile data(szInfoFileName);
@@ -328,6 +339,9 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 		if (0 == strVariable.compare(WhiteBalanceParam, Qt::CaseInsensitive))
 			whiteBalance = strValue;
+
+		if (0 == strVariable.compare(PlateSolveTriedParam, Qt::CaseInsensitive))
+			plateSolveTried = strValue.toInt() != 0;
 
 		if (0 == strVariable.compare("Comet", Qt::CaseInsensitive))
 		{
@@ -443,6 +457,7 @@ CLightFrameInfo::CLightFrameInfo() : CFrameInfo{}, CRegisteredFrame{}
 CLightFrameInfo::CLightFrameInfo(const CFrameInfo& cbi) : CFrameInfo{ cbi }, CRegisteredFrame{}
 {
 	Reset();
+	chooseWcs();
 }
 
 CLightFrameInfo::CLightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
@@ -454,10 +469,32 @@ CLightFrameInfo::CLightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, CRe
 CLightFrameInfo& CLightFrameInfo::operator=(const CFrameInfo& cbi)
 {
 	CFrameInfo::operator=(cbi);
-	// A plate solve of this image supersedes any WCS read from the file
+	chooseWcs();
+	return *this;
+}
+
+//
+// Decide which WCS information is used to align this frame.
+//
+// A plate solve of this image supersedes any WCS read from the image file.
+// If plate solving is enabled but there is no solution (the solve failed, or
+// the frame was registered without it), the WCS from the file must not be
+// used in its place: some applications write the result of an earlier plate
+// solve to the files, so it may be wrong for this frame.  Without any WCS the
+// frame is aligned by matching stars, or reported as not plate solved.
+//
+// The WCS from the file is only used if plate solving is turned off.
+//
+void CLightFrameInfo::chooseWcs()
+{
 	if (solvedWcs_.ok)
 		wcsInfo = solvedWcs_;
-	return *this;
+	else if (wcsInfo.ok && Workspace{}.value("Register/PlateSolve", false).toBool())
+	{
+		ZTRACE_RUNTIME("Ignoring the WCS information in %s, as it hasn't been plate solved",
+			filePath.generic_u8string().c_str());
+		wcsInfo = {};
+	}
 }
 
 void CLightFrameInfo::Reset()
@@ -1194,6 +1231,8 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 		}
 
 		result = skyshot::pipeline::solve_gray(*indexes.main, grayImage, sourceInfo, config);
+		// Not set if there was an error, as it might work the next time
+		plateSolveTried = true;
 	}
 	catch (const std::exception& e)
 	{
@@ -1215,11 +1254,7 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 
 	// Record the solution so that stacking can compute offsets from it
 	if (solution.wcs)
-	{
 		solvedWcs_ = toWcsInfo(*solution.wcs, grayImage.width, grayImage.height, binning);
-		if (solvedWcs_.ok)
-			wcsInfo = solvedWcs_;
-	}
 
 	//
 	// A match gives the position of a star and its place in the sky.  The
@@ -1463,6 +1498,7 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 		m_bApplyMedianFilter = false;
 
 	solvedWcs_ = {};
+	plateSolveTried = false;
 
 	BitmapInfo pictureInfo;
 	const bool isRaw = GetPictureInfo(filePath, pictureInfo) && pictureInfo.m_strFileType == "RAW";
@@ -1494,6 +1530,7 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 			m_SkyBackground.m_fLight = m_fBackground;
 
 			PlateSolvePicture(grayImage, sourceInfo);
+			chooseWcs();	// Whether or not it was solved
 
 			//
 			// If the computed quality is 0, it means that no stars were found. In that case, we set the quality to a very low value
@@ -1722,8 +1759,7 @@ void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminan
 bool CLightFrameInfo::ReadInfoFileName()
 {
 	const bool result = LoadRegisteringInfo(infoFile);
-	if (solvedWcs_.ok)
-		wcsInfo = solvedWcs_;
+	chooseWcs();
 	return result;
 };
 
@@ -1839,7 +1875,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 
 		auto lfInfo = std::make_unique<CLightFrameInfo>();
 		lfInfo->SetBitmap(pBitmap->filePath);
-		if (!bForce && lfInfo->IsRegistered())
+		if (!bForce && !lfInfo->needsRegistering())
 			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
 
 		auto bmpInfo = std::make_unique<BitmapInfo>();
@@ -1867,7 +1903,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 					return true;
 				CLightFrameInfo info;
 				info.SetBitmap(frame.filePath);
-				return !info.IsRegistered();
+				return info.needsRegistering();
 			});
 	});
 	if (needsRegistering && !DSS::preparePlateSolving())

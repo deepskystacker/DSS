@@ -128,6 +128,26 @@ public:
 	//
 	DSS::WCSInfo solvedWcs_;
 
+	//
+	// True if the frame was registered by plate solving, even if it couldn't
+	// be solved.  It is kept in the .info.txt file, so that a frame that can't
+	// be solved isn't registered again every time.
+	//
+	bool plateSolveTried{ false };
+
+	// True if this was registered by plate solving.  Files written before
+	// plateSolveTried was added only show it by having a solution.
+	bool registeredByPlateSolving() const
+	{
+		return solvedWcs_.ok || plateSolveTried;
+	}
+
+	//
+	// True if the frame isn't registered, or if plate solving is now selected
+	// but the frame was registered without it.
+	//
+	bool needsRegistering() const;
+
 	bool	SaveRegisteringInfo(const fs::path& szInfoFileName);
 	bool	LoadRegisteringInfo(const fs::path& szInfoFileName);
 };
@@ -222,6 +242,7 @@ public:
 private:
 	void PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
 	bool ReadInfoFileName();
+	void chooseWcs();
 	double RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
 	double ComputeMedianValue(const CGrayBitmap& Bitmap) const;
 	bool ComputeStarShifts(CMemoryBitmap * pBitmap, CStar & star, double & fRedXShift, double & fRedYShift, double & fBlueXShift, double & fBlueYShift);

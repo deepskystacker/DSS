@@ -111,6 +111,7 @@ public:
 	QString					m_strPath;
 	QString					m_strFile;
 	bool					m_bRegistered{ false };
+	bool					registeredByPlateSolving{ false };
 	Qt::CheckState			m_bChecked{ Qt::Unchecked };
 	double					quality{ 0.0 };
 	double					m_fFWHM{ 0.0 };
