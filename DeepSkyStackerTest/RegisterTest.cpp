@@ -6,7 +6,9 @@
 #include "FrameList.h"
 #include "GrayBitmap.h"
 #include "TIFFUtil.h"
+#include "Workspace.h"
 #include <QFile>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 
 
@@ -384,6 +386,65 @@ TEST_CASE("Register engine", "[Register][RegisterSubrect]")
 		REQUIRE(star1.m_rcStar.right == star2.m_rcStar.right);
 		REQUIRE(star1.m_rcStar.top == star2.m_rcStar.top);
 		REQUIRE(star1.m_rcStar.bottom == star2.m_rcStar.bottom);
+	}
+}
+
+// Star detection used to leave the quality at 0, which was then reported as 0.01, the
+// value that means no stars were found.
+TEST_CASE("Registering by star detection computes the quality", "[Register][Quality]")
+{
+	constexpr int W = 400;
+	constexpr int H = 300;
+	constexpr std::uint16_t Background = 10 * 256;
+
+	C16BitGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(W, H));
+	std::ranges::fill(bitmap.m_vPixels, Background);
+
+	const auto registerBitmap = [&bitmap](const double threshold)
+	{
+		// Push and Pop so that the settings of the other tests aren't changed
+		Workspace workspace;
+		workspace.Push();
+		const auto restore = qScopeGuard([&workspace] { workspace.Pop(); });
+		workspace.setValue("Register/PlateSolve", false);
+		workspace.setValue("Register/ApplyMedianFilter", false);
+		workspace.setValue("Register/DetectHotPixels", false);
+
+		CLightFrameInfo frame;
+		frame.SetDetectionThreshold(threshold);
+		frame.RegisterPicture(&bitmap, -1);
+		return frame;
+	};
+
+	// A threshold of 0 means that it is found automatically
+	const double threshold = GENERATE(0.1, 0.0);
+
+	SECTION("With stars")
+	{
+		for (const auto& [starX, starY] : { std::pair{ 120, 100 }, std::pair{ 200, 180 }, std::pair{ 290, 130 } })
+		{
+			for (int y = starY - 12; y <= starY + 12; ++y)
+			{
+				for (int x = starX - 12; x <= starX + 12; ++x)
+				{
+					const double r2 = (x - starX) * (x - starX) + (y - starY) * (y - starY);
+					bitmap.m_vPixels[static_cast<size_t>(y) * W + x] += static_cast<std::uint16_t>(150.0 * 256.0 * std::exp(-r2 / 8.0));
+				}
+			}
+		}
+
+		const auto frame = registerBitmap(threshold);
+		REQUIRE(frame.m_vStars.size() == 3);
+		CHECK(frame.quality > 1.0);
+		CHECK(frame.quality == CRegisteredFrame::ComputeScore(frame.m_vStars));
+	}
+
+	SECTION("Without stars")
+	{
+		const auto frame = registerBitmap(threshold);
+		CHECK(frame.m_vStars.empty());
+		CHECK(frame.quality == Catch::Approx(0.01));
 	}
 }
 

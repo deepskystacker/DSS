@@ -781,6 +781,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 
 
 	m_vStars.assign(stars1.cbegin(), stars1.cend());
+	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
 	// We return the threshold of the last iteration. This can be used by the caller as starting value for the next light-frame.
 	return usedThreshold;
