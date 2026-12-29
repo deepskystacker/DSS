@@ -201,6 +201,12 @@ Changes for DeepSkyStacker 6.3.1
     - Bug fix: If the file dialogue was cancelled, DeepSkyStacker still tried to create the star mask, but without a
       file name.   Now it returns to the star mask dialogue.
 
+28. Bug fix: When light frames were registered without plate-solving, the quality was always 0.01.   Because of this,
+    stacking only the best frames, and the automatic choice of the reference frame, didn't work properly.   This was
+    wrong in 6.3.0, and in the first installers for 6.3.1 (dated 28 December 2026).   Light frames that were registered
+    without plate-solving by those versions must be registered again, as the wrong value is saved in their .info.txt
+    files.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 
