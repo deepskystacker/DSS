@@ -103,6 +103,8 @@ namespace DSS
 
 		size_t checkedImageCount(const PICTURETYPE type, const int id = -1) const;
 
+		// Includes the frames that must be registered again, because plate solving
+		// is now selected but they were registered without it
 		size_t countUnregisteredCheckedLightFrames(const int id = -1) const;
 
 		void fillTasks(CAllStackingTasks& tasks);

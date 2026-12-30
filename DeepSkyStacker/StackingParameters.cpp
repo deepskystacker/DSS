@@ -153,8 +153,11 @@ namespace DSS
 			setControls();
 
 			ui->useWCS->setVisible(true);
-			isChecked = workspace->value("Stacking/UseWCS", true).toBool();
+			isChecked = workspace->value("Stacking/UseWCS", false).toBool();
 			ui->useWCS->setChecked(isChecked);
+			// When plate solving, its solutions are used and never the data in the files.
+			// Channel combination can turn it on, but this is called again on returning to this tab.
+			ui->useWCS->setEnabled(!workspace->value("Register/PlateSolve", false).toBool());
 
 			//
 			// Use our friendship with StackSettings to get at pStackingTasks pointer

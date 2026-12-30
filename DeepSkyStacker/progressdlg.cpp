@@ -216,6 +216,7 @@ namespace DSS
 		hooks.cancelEnabled = [post](bool enabled) { post([enabled](ProgressDlg& d) { d.setCancelEnabled(enabled); }); };
 		hooks.mainText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showMainText(text); }); };
 		hooks.detailText = [post](const QString& text) { post([text](ProgressDlg& d) { d.showDetailText(text); }); };
+		hooks.processors = [post](int count) { post([count](ProgressDlg& d) { d.showProcessorsUsed(count); }); };
 		hooks.detail = [post](const QFuture<void>& f) { post([f](ProgressDlg& d) { d.setDetailFuture(f); }); };
 		hooks.warning = [dialog, questions](const QString& text)
 		{

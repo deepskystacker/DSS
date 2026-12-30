@@ -3528,8 +3528,8 @@ Do you want to save the changes?</source>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>使用 WCS 資料</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>使用 FITS 檔案中的 WCS 資料</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

@@ -91,6 +91,7 @@ namespace DSS
 		void setTitleText(const QString& title) { applyTitleText(title); }
 		void showMainText(const QString& text) { applyMainText(text); }
 		void showDetailText(const QString& text) { applyDetailText(text); }
+		void showProcessorsUsed(int count) { applyProcessorsUsed(count); }
 		void setCancelEnabled(bool enabled);
 
 		// Start watching the work: the future's progress drives bar 1, and
@@ -184,6 +185,7 @@ namespace DSS
 			std::function<void(const QString&)> detailText;
 			std::function<void(const QFuture<void>&)> detail;		// The future of bar 2
 			std::function<bool(const QString&)> warning;			// May block, true for yes
+			std::function<void(int)> processors;					// How many are used
 		};
 
 		ProgressBars(QPromise<void>& main, Hooks hooks);
@@ -228,6 +230,9 @@ namespace DSS
 		// An empty subject removes it, from the title that is displayed as well.
 		void setSubject(const QString& subject);
 		void setCancelEnabled(bool enabled);
+		// The number of processors used, see ProcessorLimit
+		void setProcessorsUsed(int count);
+		bool ownsBar(const QPromise<void>* bar) const { return bar == &main_ || bar == &detail_; }
 		bool isCanceled() const { return main_.isCanceled(); }
 		// Ask the user, which waits for them
 		bool warning(const QString& text);
@@ -242,6 +247,26 @@ namespace DSS
 		QString title_;			// Without the subject
 		QString subject_;
 		bool joint_{ false };
+	};
+
+	//
+	// The display shows Multitask::GetNrProcessors() as the number of processors
+	// used.  Code that uses fewer than that (a num_threads() clause, or a parallel
+	// region that is switched off) makes one of these for as long as it runs, so
+	// that the display shows the number that it does use.
+	//
+	// It only affects the display, and does nothing if there is no progress.
+	//
+	class ProcessorLimit
+	{
+	public:
+		ProcessorLimit(const QPromise<void>* bar, int count);
+		~ProcessorLimit();
+		ProcessorLimit(const ProcessorLimit&) = delete;
+		ProcessorLimit& operator=(const ProcessorLimit&) = delete;
+
+	private:
+		const QPromise<void>* bar_{ nullptr };	// Null if there is nothing to undo
 	};
 }
 

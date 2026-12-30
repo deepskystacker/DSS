@@ -23,7 +23,7 @@ Copyright (c) 2006-2019, Luc Coiffier
 Building DeepSkyStacker:
 ------------------------
 
-To work on the current development codebase (for DeepSkyStacker 6.3.1) which uses a VS solution file called DeepSkyStacker.VS2022.sln,
+To work on the current development codebase (for DeepSkyStacker 6.3.2) which uses a VS solution file called DeepSkyStacker.VS2022.sln,
 you will need to install Visual Studio 2026.   For earlier code versions either VS2019 or VS2022 will work.
 
 If you open a DeepSkyStacker solution file for 6.1.1 or earlier releases, please **do not** accept VS2026's offer to upgrade the build

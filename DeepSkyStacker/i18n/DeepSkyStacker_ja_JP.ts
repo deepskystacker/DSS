@@ -3509,8 +3509,8 @@ Offset/Bias Frames: %5</source>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>WCSデータを使用</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>FITSファイルのWCSデータを使用</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

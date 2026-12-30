@@ -89,6 +89,9 @@ namespace DSS
 	size_t FrameList::countUnregisteredCheckedLightFrames(const int id) const
 	{
 		size_t result = 0;
+		// The same rule as CRegisteredFrame::needsRegistering(), which decides which
+		// frames are registered.  The setting may have changed since they were loaded.
+		const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
 
 		// Iterate over all groups
 		for (const auto& group : imageGroups)
@@ -100,7 +103,8 @@ namespace DSS
 			{
 				for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
 				{
-					if (it->IsLightFrame() && it->m_bChecked == Qt::Checked && !it->m_bRegistered)
+					if (it->IsLightFrame() && it->m_bChecked == Qt::Checked &&
+						(!it->m_bRegistered || (plateSolve && !it->registeredByPlateSolving)))
 						++result;
 				}
 			}
@@ -712,6 +716,7 @@ namespace DSS
 					if (bmpInfo.m_bInfoOk)
 					{
 						it->m_bRegistered = true;
+						it->registeredByPlateSolving = bmpInfo.registeredByPlateSolving();
 						group.pictures->setData(row, Column::Quality, bmpInfo.quality);
 						group.pictures->setData(row, Column::FWHM, bmpInfo.m_fFWHM);
 						it->m_bComet = bmpInfo.m_bComet;		// MUST Set this Before updating Column::Stars
@@ -753,6 +758,7 @@ namespace DSS
 				if (bmpInfo.m_bInfoOk)
 				{
 					it->m_bRegistered = true;
+					it->registeredByPlateSolving = bmpInfo.registeredByPlateSolving();
 					group.pictures->setData(row, Column::Quality, bmpInfo.quality);
 					group.pictures->setData(row, Column::FWHM, bmpInfo.m_fFWHM);
 					it->m_bComet = bmpInfo.m_bComet;		// MUST Set this Before updating Column::Stars

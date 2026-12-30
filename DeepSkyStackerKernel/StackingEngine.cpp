@@ -744,8 +744,16 @@ namespace
 			}
 		}
 		Workspace workspace;
-		// Channel combination aligns everything on the one reference frame by WCS, always
-		bool useWCS = pStackingEngine->channelMode() || workspace.value("Stacking/UseWCS", true).toBool();
+		//
+		// Channel combination aligns everything on the one reference frame by WCS, always.
+		//
+		// If plate solving is enabled our own solutions are used, whatever "Use WCS" is set to: that setting is only
+		// for the WCS data in FITS files.  CLightFrameInfo::chooseWcs() ensures that with plate solving the frames
+		// never have the WCS data of the file, so if one wasn't solved haveWCS is false, and the stars are matched.
+		//
+		const bool useWCS = pStackingEngine->channelMode() ||
+			workspace.value("Register/PlateSolve", false).toBool() ||
+			workspace.value("Stacking/UseWCS", false).toBool();
 
 		LIGHTFRAMEINFOVECTOR& lightFrames = pStackingEngine->LightFrames();
 		const DSS::WCSInfo& referenceWCSInfo = lightFrames[0].wcsInfo; // Get the WCS Info of the reference frame.
@@ -774,7 +782,11 @@ namespace
 		if (pProg != nullptr)
 			pProg->setMainProgress(0, strText);
 
-	#pragma omp parallel for schedule(dynamic) default(shared) shared(stop, nLoopCount, strText) if(nrProcessors > 1 && !(haveWCS && useWCS))
+		// Aligning by WCS is so quick that it isn't worth using more than one thread
+		const bool parallel = nrProcessors > 1 && !(haveWCS && useWCS);
+		const DSS::ProcessorLimit processorLimit{ mainBar(pProg), parallel ? nrProcessors : 1 };
+
+	#pragma omp parallel for schedule(dynamic) default(shared) shared(stop, nLoopCount, strText) if(parallel)
 		for (int i = 1; i < nrBitmaps; ++i)
 		{
 			// OpenMP loops need to loop till the end, breaking earlier is difficult. 

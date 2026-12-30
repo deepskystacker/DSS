@@ -255,7 +255,9 @@ TEST_CASE("AVX Entropy", "[AVX][Entropy]")
 	}
 }
 
-int Multitask::GetNrProcessors(bool) { return 1; }
+// Only the test of the progress display changes it (see ProgressTest.cpp)
+int testProcessorCount{ 1 };
+int Multitask::GetNrProcessors(bool) { return testProcessorCount; }
 
  void TestEntropyInfo::InitSquareEntropies()
  {

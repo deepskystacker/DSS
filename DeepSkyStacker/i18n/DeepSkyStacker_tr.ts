@@ -3526,8 +3526,8 @@ Değişiklikler kaydedilsin mi?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>WCS verilerini kullan</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>FITS dosyalarındaki WCS verilerini kullan</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

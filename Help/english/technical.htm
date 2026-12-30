@@ -86,8 +86,14 @@ cellPadding=5 width="100%" border=1>
       downloaded and installed.&nbsp;&nbsp; If the download and install fails 
       part way through, it will resume&nbsp;the next time that you attempt to 
       use plate-solving.</FONT></P>
-      <P><FONT size=2>When you enable plate-solving, the "Use WCS data" option 
-      is also enabled.&nbsp;&nbsp; Any image type that DeepSkyStacker supports 
+      <P><FONT size=2>While plate-solving is enabled, the images are aligned 
+      using the plate solutions that DeepSkyStacker found itself, and the "Use WCS data from FITS 
+      files" option has no effect.&nbsp; If an image can't be plate-solved, its stars are 
+      detected in the original way instead, using the star detection settings.&nbsp; All 
+      the images are then aligned by matching their stars, except in a mosaic, where 
+      this is only done for the images that weren't solved.&nbsp; Channel combination needs 
+      every image to be plate-solved.</FONT></P>
+      <P><FONT size=2> Any image type that DeepSkyStacker supports 
       can be plate-solved.&nbsp;&nbsp; The plate-solving code writes the WCS 
       information&nbsp;&nbsp;for light frames into&nbsp;the "info.txt" files in 
       this format:</FONT></P>
@@ -100,10 +106,12 @@ cellPadding=5 width="100%" border=1>
       other astronomy software, please do not assume they follow the FITS 
       standard 1-based coordinate system. DSS uses 0-based coordinates.</FONT></P>
       <P><FONT size=2>This information isn't written by the original 
-      registration code, so if you have already registered images the "old" way, 
-      you need to tell DeepSkyStacker to "Register already registered 
-      images"&nbsp;on the Actions tab - this forces the images to be registered 
-      using the plate-solving code.</FONT></P>
+      registration code, so if you have already registered images the "old" way 
+      and then enable plate-solving, DeepSkyStacker registers them again using 
+      the plate-solving code the next time you register or stack them.&nbsp; 
+      Any changes you made to the stars of those images are lost.&nbsp; Images 
+      that could not be plate-solved are not tried again unless you select 
+      "Register already registered pictures" on the Actions tab.</FONT></P>
       <P><FONT size=2>FITS images that contain WCS data are always plate-solved 
       again using the WCS data and other information from the FITS headers to 
       provide a "hint" to the plate-solving code.&nbsp; This is done because 

@@ -153,6 +153,7 @@ namespace DSS
 				if (bmpInfo.m_bInfoOk)
 				{
 					lb.m_bRegistered = true;
+					lb.registeredByPlateSolving = bmpInfo.registeredByPlateSolving();
 					lb.quality = bmpInfo.quality;
 					lb.m_fFWHM = bmpInfo.m_fFWHM;
 					lb.m_lNrStars = static_cast<decltype(lb.m_lNrStars)>(bmpInfo.m_vStars.size());

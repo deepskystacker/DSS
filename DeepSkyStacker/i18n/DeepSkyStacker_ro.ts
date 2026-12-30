@@ -3538,8 +3538,8 @@ Vreți să salvați modificările?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>Utilizați datele WCS</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>Utilizați datele WCS din fișierele FITS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>

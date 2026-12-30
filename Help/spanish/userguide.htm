@@ -42,7 +42,7 @@ cellSpacing=0 cellPadding=0 width="89%" border=0>
       <p class=Standard><font size=2 face=Arial       >Para cambiar la pestaña actual puede pinchar en 
       cualquier lado de la pestaña.</font></p>
           <p class="Standard"><FONT size=2 face=Arial><STRONG>DeepSkyStacker ahora puede resolver astrométricamente (plate-solving) las imágenes para el registrado y el apilado, y ahora también puede apilar con la combinación de canales, por ejemplo para conjuntos de imágenes LRGB</STRONG></FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.1 añadió muchas funciones nuevas. La más importante es la
+    <p class="Standard"><FONT size=2 face=Arial>DeepSkyStacker 6.3.2 añadió muchas funciones nuevas. La más importante es la
       combinación de canales, que apila por separado las imágenes light tomadas con
       cada filtro y después combina los apilados en una sola imagen en color (RGB, o
       LRGB si se utilizan imágenes de luminancia).&nbsp;&nbsp; Se activa en la nueva
@@ -245,10 +245,10 @@ ellos. Todo lo que impediría apilar las imágenes se muestra en rojo.</font></p
       columnas defectuosas</A> de los archivos de imagen dark.</font></p>
       <p class=Standard><A name=lightsettings></A><FONT size=2 face=Arial       >Si todos tus fotogramas de luz son archivos FITS y 
       contienen datos válidos del Sistema de Coordenadas Mundiales (WCS) en los 
-      encabezados de los archivos FITS, la casilla «Utilizar datos WCS» 
+      encabezados de los archivos FITS, la casilla «Utilizar datos WCS de los archivos FITS» 
       determina si se utilizan esos datos para calcular los desplazamientos y la 
       rotación de la imagen con respecto al marco de referencia.</FONT></p>
-    <p class="Standard"><FONT size=2 face=Arial>Esta casilla también activa el uso de los datos WCS creados para todas las imágenes por el resolutor integrado (skyshot-solver), si está activado en el cuadro de diálogo Configuración de Registrado (al marcarlo se activa esta opción).&nbsp;&nbsp; En ese caso, la información WCS (si existe) y otra información de los encabezados FITS se suministra al resolutor como «pista» para acelerar aún más este resolutor ya muy rápido (normalmente milisegundos por imagen).&nbsp;&nbsp; Para más información, consulte <A href="technical.htm#Registering">aquí</A>.</FONT></p>
+    <p class="Standard"><FONT size=2 face=Arial>Esta casilla aparece atenuada y no tiene efecto si el resolutor integrado (skyshot-solver) está activado en el cuadro de diálogo Configuración de Registrado.&nbsp;&nbsp; DeepSkyStacker utiliza entonces siempre sus propias soluciones, o compara las estrellas si alguna de las imágenes no se pudo resolver.&nbsp;&nbsp; Durante la resolución, la información WCS (si existe) y otra información de los encabezados FITS se suministra al resolutor como «pista» para acelerar aún más este resolutor ya muy rápido (normalmente milisegundos por imagen).&nbsp;&nbsp; Para más información, consulte <A href="technical.htm#Registering">aquí</A>.</FONT></p>
 
       <p class=Standard><FONT size=2 face=Arial       >Si está marcada, los desplazamientos y la rotación de 
       la imagen con respecto al fotograma de referencia se derivarán de los 

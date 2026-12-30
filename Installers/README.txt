@@ -1,4 +1,4 @@
-Welcome to DeepSkyStacker 6.3.1
+Welcome to DeepSkyStacker 6.3.2
 ===============================
 
 Reporting problems:
@@ -14,7 +14,7 @@ Known problems:
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
 
-Changes for DeepSkyStacker 6.3.1
+Changes for DeepSkyStacker 6.3.2
 ================================
 
 1.  When using plate-solving, only write the information about the 100 brightest stars into the info.txt files.
@@ -203,9 +203,37 @@ Changes for DeepSkyStacker 6.3.1
 
 28. Bug fix: When light frames were registered without plate-solving, the quality was always 0.01.   Because of this,
     stacking only the best frames, and the automatic choice of the reference frame, didn't work properly.   This was
-    wrong in 6.3.0, and in the first installers for 6.3.1 (dated 28 December 2026).   Light frames that were registered
+    wrong in 6.3.0, and in the withdrawn 6.3.1 release.   Light frames that were registered
     without plate-solving by those versions must be registered again, as the wrong value is saved in their .info.txt
     files.
+
+29. Bug fix: When plate-solving was enabled, the WCS data in the header of a FITS file was used to align a light frame if
+    there was no plate solution for it, without saying so.   That happened if the frame could not be solved, or if it
+    had been registered before plate-solving was enabled.   Some applications write WCS data left over from another
+    image, so such frames could be badly aligned.
+    - The WCS data in the file is now only used to align frames if plate-solving is turned off.   When plate-solving,
+      it is still used as a hint of where to look first.
+    - Light frames that were registered without plate-solving are now registered again automatically, the next time
+      they are registered or stacked with plate-solving enabled.   Any changes made to the stars of those frames are
+      lost.   Previously "Register already registered pictures" had to be checked.
+    - Frames that could not be solved are not tried again each time, unless "Register already registered pictures" is
+      checked.
+
+30. Plate-solving and the use of WCS data from FITS files are now separate settings:
+    - When plate-solving is enabled, the light frames are always aligned using the solutions found by DeepSkyStacker.
+      Previously that also needed "Use WCS Data" to be checked in the stacking settings.
+    - That setting is now called "Use WCS data from FITS files", and only applies when plate-solving is turned off.
+      Enabling plate-solving or channel combination no longer turns it on.   It may still be on because an earlier
+      version did that, so uncheck it if the WCS data in your files isn't reliable.
+    - If a light frame can't be plate-solved, its stars are now found by star detection, using the detection threshold
+      and median filter settings.   Previously it had no stars, so it was never stacked.   If any light frame isn't
+      solved, all of them are aligned by matching their stars, except in a mosaic (see item 14).   Channel combination
+      still needs all the frames to be solved.
+
+31. Bug fix: The new progress dialogue always displayed "1 Processor Used".   It now displays the number of processors
+    that DeepSkyStacker is allowed to use, or the number in use while detecting stars or aligning by plate solutions,
+    as those use fewer.   On Linux and macOS, the maximum number of processors set in the Stacking
+    Settings was ignored while registering and stacking, and all of them were used.
 
 Changes for DeepSkyStacker 6.3.0
 ================================

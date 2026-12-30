@@ -3540,8 +3540,8 @@ Chcete změny uložit?</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="227"/>
-        <source>Use WCS Data</source>
-        <translation>Použít data WCS</translation>
+        <source>Use WCS data from FITS files</source>
+        <translation>Použít data WCS ze souborů FITS</translation>
     </message>
     <message>
         <location filename="../ui/StackingParameters.ui" line="280"/>
