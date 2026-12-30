@@ -29,12 +29,12 @@
               ".vs",
               ".git",
               "*.exe",
-			  "*.qm",
-			  "*.vcxproj",
-			  "*.vcxproj.user",
+              "*.qm",
+              "*.vcxproj",
+              "*.vcxproj.user",
               "build",
-			  "GeneratedFiles/",
-			  "out/",
+              "GeneratedFiles/",
+              "out/",
               "vcpkg_installed/",
               "x64/"
             ]
