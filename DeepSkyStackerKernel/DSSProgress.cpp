@@ -65,6 +65,10 @@ namespace DSS
 		applyMainRange(0, 0);	// Busy until the worker sets a real range
 		applyTimeRemaining(QCoreApplication::translate("DSS::ProgressBase",
 			"Estimated remaining time: Unknown", "IDS_ESTIMATEDUNKNOWN"));
+		// The number the worker may use: code that uses fewer tells us with a
+		// ProcessorLimit.  OpenMP can't be asked how many threads
+		// are running, as we are not on the worker's thread: it would say 1.
+		applyProcessorsUsed(Multitask::GetNrProcessors());
 		mainWatcher.setFuture(future);
 	}
 
@@ -115,7 +119,6 @@ namespace DSS
 	{
 		applyMainValue(value);
 		updateTimeRemaining(value);
-		applyProcessorsUsed(Multitask::GetNrCurrentOmpThreads());
 	}
 
 	void ProgressBase::updateTimeRemaining(int value)
@@ -164,6 +167,8 @@ namespace DSS
 		main_{ main },
 		hooks_{ std::move(hooks) }
 	{
+		// We are made on the worker thread, which must keep to the limit as well
+		Multitask::applyMaxProcessors();
 		{
 			std::lock_guard lock{ registryMutex };
 			registry.push_back(this);
@@ -231,9 +236,50 @@ namespace DSS
 			hooks_.cancelEnabled(enabled);
 	}
 
+	void ProgressBars::setProcessorsUsed(int count)
+	{
+		if (hooks_.processors)
+			hooks_.processors(count);
+	}
+
 	bool ProgressBars::warning(const QString& text)
 	{
 		return hooks_.warning ? hooks_.warning(text) : true;
+	}
+
+	//
+	// ProcessorLimit
+	//
+	namespace
+	{
+		void showProcessors(const QPromise<void>* bar, int count)
+		{
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wthread-safety-negative"
+#endif
+			std::lock_guard lock{ registryMutex };
+			for (ProgressBars* bars : registry)
+				if (bars->ownsBar(bar))
+					bars->setProcessorsUsed(count);
+#if defined(Q_CC_CLANG)
+#pragma clang diagnostic pop
+#endif
+		}
+	}
+
+	ProcessorLimit::ProcessorLimit(const QPromise<void>* bar, int count)
+	{
+		if (bar == nullptr || count >= Multitask::GetNrProcessors())
+			return;
+		bar_ = bar;
+		showProcessors(bar_, count);
+	}
+
+	ProcessorLimit::~ProcessorLimit()
+	{
+		if (bar_ != nullptr)
+			showProcessors(bar_, Multitask::GetNrProcessors());
 	}
 }
 

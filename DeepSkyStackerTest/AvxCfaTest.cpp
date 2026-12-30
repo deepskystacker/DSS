@@ -305,7 +305,6 @@ TEST_CASE("AVX CFA", "[AVX][CFA]")
 
 
 bool Multitask::GetUseSimd() { return true; }
-int Multitask::GetNrCurrentOmpThreads() { return 1; } // Placeholder!!!
 
 //void CYMGToRGB(double, double, double, double, double&, double&, double&) {}
 // std::shared_ptr<CMemoryBitmap> CGrayMedianFilterEngineT<unsigned short>::GetFilteredImage(int, class OldProgressBase*) const { return std::shared_ptr<CMemoryBitmap>{}; }

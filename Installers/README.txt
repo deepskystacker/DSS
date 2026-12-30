@@ -230,6 +230,11 @@ Changes for DeepSkyStacker 6.3.2
       solved, all of them are aligned by matching their stars, except in a mosaic (see item 14).   Channel combination
       still needs all the frames to be solved.
 
+31. Bug fix: The new progress dialogue always displayed "1 Processor Used".   It now displays the number of processors
+    that DeepSkyStacker is allowed to use, or the number in use while detecting stars or aligning by plate solutions,
+    as those use fewer.   On Linux and macOS, the maximum number of processors set in the Stacking
+    Settings was ignored while registering and stacking, and all of them were used.
+
 Changes for DeepSkyStacker 6.3.0
 ================================
 

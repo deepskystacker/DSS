@@ -782,7 +782,11 @@ namespace
 		if (pProg != nullptr)
 			pProg->setMainProgress(0, strText);
 
-	#pragma omp parallel for schedule(dynamic) default(shared) shared(stop, nLoopCount, strText) if(nrProcessors > 1 && !(haveWCS && useWCS))
+		// Aligning by WCS is so quick that it isn't worth using more than one thread
+		const bool parallel = nrProcessors > 1 && !(haveWCS && useWCS);
+		const DSS::ProcessorLimit processorLimit{ mainBar(pProg), parallel ? nrProcessors : 1 };
+
+	#pragma omp parallel for schedule(dynamic) default(shared) shared(stop, nLoopCount, strText) if(parallel)
 		for (int i = 1; i < nrBitmaps; ++i)
 		{
 			// OpenMP loops need to loop till the end, breaking earlier is difficult. 

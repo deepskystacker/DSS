@@ -6,6 +6,15 @@
 #include <QTimer>
 #include <thread>
 #include "DSSProgress.h"
+#include "Multitask.h"
+
+// The stand-in for Multitask::GetNrProcessors() returns this (AvxEntropyTest.cpp)
+extern int testProcessorCount;
+
+// A stand-in that just records the thread it was called on, so that the other
+// tests go on using the same number of threads
+static std::thread::id maxProcessorsThread;
+void Multitask::applyMaxProcessors() { maxProcessorsThread = std::this_thread::get_id(); }
 
 //
 // Tests of ProgressBase, driven by a worker thread through ProgressBars,
@@ -33,6 +42,7 @@ namespace
 		QList<int> detailValues;
 		QStringList detailTexts;
 		QStringList titles;
+		QList<int> processors;
 		bool detailVisible{ false };
 		bool finishedCanceled{ false };
 		bool finishedCalled{ false };
@@ -50,7 +60,7 @@ namespace
 		void applyDetailText(const QString& text) override { detailTexts << text; }
 		void applyDetailVisible(bool visible) override { detailVisible = visible; }
 		void applyTimeRemaining(const QString&) override {}
-		void applyProcessorsUsed(int) override {}
+		void applyProcessorsUsed(int count) override { processors << count; }
 		void progressFinished(bool cancel) override
 		{
 			finishedCalled = true;
@@ -75,6 +85,7 @@ namespace
 		hooks.title = [&](const QString& t) { post([&recorder, t]() { recorder.setTitleText(t); }); };
 		hooks.mainText = [&](const QString& t) { post([&recorder, t]() { recorder.showMainText(t); }); };
 		hooks.detailText = [&](const QString& t) { post([&recorder, t]() { recorder.showDetailText(t); }); };
+		hooks.processors = [&](int count) { post([&recorder, count]() { recorder.showProcessorsUsed(count); }); };
 		hooks.detail = [&](const QFuture<void>& f) { post([&recorder, f]() { recorder.setDetailFuture(f); }); };
 
 		// What QtConcurrent::run() does for a worker taking a QPromise
@@ -219,6 +230,42 @@ TEST_CASE("Progress", "[progress]")
 		REQUIRE(recorder.finishedCanceled);
 		REQUIRE(recorder.isCanceled());
 	}
+}
+
+TEST_CASE("Progress shows the number of processors", "[progress]")
+{
+	// Not 1, which is what OpenMP says on the thread of the display
+	testProcessorCount = 3;
+	maxProcessorsThread = std::thread::id{};
+
+	Recorder recorder;
+	std::thread::id workerThread;
+	run(recorder, [&workerThread](DSS::ProgressBars* progress, const std::function<void()>& sync)
+		{
+			workerThread = std::this_thread::get_id();
+			progress->beginMain("Title", 2);
+			progress->mainBar().setProgressValue(1);
+			sync();
+			{
+				// Code that uses fewer, reporting on either of the bars
+				const DSS::ProcessorLimit limit{ &progress->detailBar(), 2 };
+				sync();
+			}
+			{
+				const DSS::ProcessorLimit limit{ &progress->mainBar(), 1 };
+				sync();
+			}
+			// These are not limits, so there is nothing to show
+			const DSS::ProcessorLimit same{ &progress->mainBar(), 3 };
+			const DSS::ProcessorLimit more{ &progress->mainBar(), 4 };
+			const DSS::ProcessorLimit noProgress{ nullptr, 1 };
+			sync();
+		});
+	testProcessorCount = 1;
+
+	REQUIRE(recorder.processors == QList<int>{ 3, 2, 3, 1, 3 });
+	// The limit has to be set on the thread of the worker
+	REQUIRE(maxProcessorsThread == workerThread);
 }
 
 //

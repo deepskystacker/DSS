@@ -1,11 +1,6 @@
 #include "pch.h"
 #include "Multitask.h"
 
-int Multitask::GetNrCurrentOmpThreads()
-{
-	return omp_get_num_threads();	// Returns 1 if outside parallel region, else will return threads/cores used!
-}
-
 int Multitask::GetNrProcessors(bool bReal)
 {
 	const auto nrProcessorsSetting = QSettings{}.value("MaxProcessors", uint{ 0 }).toUInt();
@@ -34,6 +29,15 @@ void Multitask::setMaxProcessors(uint processors)
 		settings.setValue("MaxProcessors", uint{ 0 });
 	else
 		settings.setValue("MaxProcessors", processors);
+}
+
+void Multitask::applyMaxProcessors()
+{
+	// The OpenMP standard makes the number of threads a setting of the thread
+	// that calls omp_set_num_threads(), and other threads start with the default
+	// of all processors.  GCC and Clang do that (with MSVC it is global), so
+	// setMaxProcessors() on the main thread has no effect on a worker thread.
+	omp_set_num_threads(GetNrProcessors());
 }
 
 bool Multitask::GetReducedThreadsPriority()

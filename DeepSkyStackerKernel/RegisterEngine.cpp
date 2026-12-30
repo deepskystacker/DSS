@@ -707,6 +707,9 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 	// The loop continues until stop(threshold, stars1.size()) == true;
 	//
 	std::atomic<int> nrSubrects{ 0 };
+	// There are only four areas that can be processed at the same time
+	const int nrThreads = std::min(nrEnabledThreads, 4);
+	const DSS::ProcessorLimit processorLimit{ m_pProgress, nrThreads };
 	do
 	{
 		stars1.clear();
@@ -760,7 +763,7 @@ double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double thresh
 			}
 		};
 
-#pragma omp parallel default(shared) shared(stars1, stars2, stars3, stars4, ePointers, threshold) num_threads(std::min(nrEnabledThreads, 4)) if(nrEnabledThreads > 1)
+#pragma omp parallel default(shared) shared(stars1, stars2, stars3, stars4, ePointers, threshold) num_threads(nrThreads) if(nrEnabledThreads > 1)
 {
 #pragma omp sections
 		{
