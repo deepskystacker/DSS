@@ -934,6 +934,7 @@ void DeepSkyStackerLive::writeLogMessage(const QString& message, [[maybe_unused]
 
 bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link)
 {
+	ZFUNCTRACE_RUNTIME();
 	bool result{ false };
 	if (folderMonitor)
 	{
@@ -948,6 +949,8 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 		QString startDir{ settings.value("MonitoredFolder", "").toString() };
 		if (startDir.isEmpty())
 			startDir = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).first();
+
+		ZTRACE_RUNTIME("Current monitored folder %s", startDir.toUtf8().constData());
 
 		// There are known memory leaks in the Windows file dialog, many of them
 		// on the shell's own threads, so disable VLD for all threads
@@ -968,6 +971,8 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 
 		if (!dir.isEmpty())
 		{
+			ZTRACE_RUNTIME("New monitored folder %s", dir.toUtf8().constData());
+
 			settings.setValue("MonitoredFolder", dir);
 
 			folderName->setText(dir);
@@ -975,6 +980,8 @@ bool DeepSkyStackerLive::setMonitoredFolder([[maybe_unused]] const QString& link
 			monitoredFolder = dir;
 			result = true;
 		}
+		else ZTRACE_RUNTIME("No folder selected");
+
 		settings.endGroup();
 	}
 	return result;
