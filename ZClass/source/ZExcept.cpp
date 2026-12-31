@@ -109,6 +109,8 @@ extern "C"
 
 #define ZC_ASSERTPARM 1
 
+#include <utility>
+
 /*------------------------------------------------------------------------------
 | ZBaseErrorInfo::ZBaseErrorInfo                                               |
 ------------------------------------------------------------------------------*/
@@ -238,14 +240,14 @@ ZGUIErrorInfo::ZGUIErrorInfo ( const char *pGUIFunctionName )
   {
     this->pClFuncNameText = new char[strlen(pGUIFunctionName) +
                                      strlen(pErrText)+2];
-    strcpy(this->pClFuncNameText, pGUIFunctionName);
-    strcat(this->pClFuncNameText, ":");
-    strcat(this->pClFuncNameText, pErrText);
+    strcpy_s(this->pClFuncNameText, strlen(pGUIFunctionName) + 1, pGUIFunctionName);
+    strcat_s(this->pClFuncNameText, strlen(pGUIFunctionName) + strlen(pErrText) + 2, ":");
+    strcat_s(this->pClFuncNameText, strlen(pGUIFunctionName) + strlen(pErrText) + 2, pErrText);
   }
   else
   {
     this->pClFuncNameText = new char[strlen(pErrText)+1];
-    strcpy(this->pClFuncNameText, pErrText);
+    strcpy_s(this->pClFuncNameText, strlen(pErrText) + 1, pErrText);
   }
 }
 
@@ -347,7 +349,7 @@ ZSystemErrorInfo::ZSystemErrorInfo ( unsigned long ulSystemErrorId,
   {
     this->bClError = false;
     szMessageLength = strlen(defaultMessage);
-    strcpy(szText, defaultMessage);
+    strcpy_s(szText, sizeof(szText), defaultMessage);
   }
 
   /********************************************************************/
@@ -361,17 +363,17 @@ ZSystemErrorInfo::ZSystemErrorInfo ( unsigned long ulSystemErrorId,
 
   if (pSystemFunctionName)
   {
-    this->pClErrorText = new char[szMessageLength +
-                                  strlen(pSystemFunctionName) + 2];
-    strcpy(this->pClErrorText, pSystemFunctionName);
-    strcat(this->pClErrorText, ":");
-    strncat(this->pClErrorText, szText, szMessageLength);
+	size_t len = strlen(pSystemFunctionName) + szMessageLength + 2;
+
+    this->pClErrorText = new char[len];
+    strcpy_s(this->pClErrorText, len, pSystemFunctionName);
+    strcat_s(this->pClErrorText, len, ":");
+    strncat_s(this->pClErrorText, len, szText, szMessageLength);
   }
   else
   {
     this->pClErrorText = new char[szMessageLength + 1];
-    strncpy(this->pClErrorText, szText, szMessageLength);
-    this->pClErrorText[szMessageLength] = '\0';
+    strncpy_s(this->pClErrorText, szMessageLength + 1, szText, szMessageLength);
   }
 }
 
@@ -548,43 +550,44 @@ bool ZCLibErrorInfo::isAvailable ( ) const
 ------------------------------------------------------------------------------*/
 ZCLibErrorInfo::ZCLibErrorInfo ( const char *pCLibFunctionName )
 {
-  char *pErrorStr = strerror(errno);
+  char errorText[512];
+  std::ignore = strerror_s(errorText, sizeof(errorText), errno);
   char noErrorText[] = "No Error text is available";
 
   this->ulClErrno = (unsigned long) errno;
 
-  this->bClError = strlen(pErrorStr) ? true : false;
+  this->bClError = strlen(errorText) ? true : false;
 
   if (pCLibFunctionName)
   {
     if (this->bClError)
     {
-      this->pClErrorText = new char[strlen(pErrorStr) +
+      this->pClErrorText = new char[strlen(errorText) +
                                     strlen(pCLibFunctionName) + 2];
-      strcpy(this->pClErrorText, pCLibFunctionName);
-      strcat(this->pClErrorText, ":");
-      strcat(this->pClErrorText, pErrorStr);
+      strcpy_s(this->pClErrorText, strlen(pCLibFunctionName) + 1, pCLibFunctionName);
+      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(errorText) + 2, ":");
+      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(errorText) + 2, errorText);
     }
     else
     {
       this->pClErrorText = new char[strlen(noErrorText) +
                                     strlen(pCLibFunctionName) + 2];
-      strcpy(this->pClErrorText, pCLibFunctionName);
-      strcat(this->pClErrorText, ":");
-      strcat(this->pClErrorText, noErrorText);
+      strcpy_s(this->pClErrorText, strlen(pCLibFunctionName) + 1, pCLibFunctionName);
+      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(noErrorText) + 2, ":");
+      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(noErrorText) + 2, noErrorText);
     }
   }
   else
   {
     if (this->bClError)
     {
-      this->pClErrorText = new char[strlen(pErrorStr) + 1];
-      strcpy(this->pClErrorText, pErrorStr);
+      this->pClErrorText = new char[strlen(errorText) + 1];
+      strcpy_s(this->pClErrorText, strlen(errorText) + 1, errorText);
     }
     else
     {
       this->pClErrorText = new char[strlen(noErrorText) + 1];
-      strcpy(this->pClErrorText, noErrorText);
+      strcpy_s(this->pClErrorText, strlen(noErrorText) + 1, noErrorText);
     }
   }
 }

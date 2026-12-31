@@ -259,9 +259,8 @@ ZOutOfMemoryHandler :: ~ZOutOfMemoryHandler()
 
 #if defined(_MSC_VER)
 #pragma warning(disable : 4702)  // Unreachable code
-int ZOutOfMemoryHandler::newHandler(size_t size)
+int ZOutOfMemoryHandler::newHandler([[maybe_unused]] size_t size)
 {
-  size = size;
   ZOutOfMemory exception("Unable to allocate memory", 0, ZException::unrecoverable);
   ZTHROW(exception);
 }
@@ -288,7 +287,7 @@ ZExcText :: ZExcText ( const char* errText,
     void(*poldnh)() = std::set_new_handler(0);
     pszClMsg = new char[strlen(errText)+1];
     if (pszClMsg)
-      strcpy(pszClMsg, errText);
+      strcpy_s(pszClMsg, strlen(errText) + 1, errText);
     msgtxtClNext = (ZExcText*)msgtxtOld;
     std::set_new_handler(poldnh);
 }
@@ -303,7 +302,7 @@ ZExcText :: ZExcText ( const ZExcText& msg )
     pszClMsg = new char[strlen(msg.pszClMsg)+1];
     if (pszClMsg)
     {
-       strcpy(pszClMsg, msg.pszClMsg);
+       strcpy_s(pszClMsg, strlen(msg.pszClMsg) + 1, msg.pszClMsg);
        if (msg.msgtxtClNext)
        {
           msgtxtClNext = new ZExcText(*(msg.msgtxtClNext));
@@ -333,14 +332,14 @@ void ZExcText :: appendText ( const char* errText )
     {
       if (pszClMsg)
       {
-         strcpy(pszText, pszClMsg);
+         strcpy_s (pszText, strlen(pszClMsg) + 1, pszClMsg);
          delete [] pszClMsg;
-         strcat(pszText, errText);
+         strcat_s(pszText, strlen(pszClMsg) + strlen(errText) + 1, errText);
          pszClMsg = pszText;
       }
       else
       {
-         strcpy(pszText, errText);
+         strcpy_s(pszText, strlen(errText) + 1, errText);
          pszClMsg = pszText;
       }
     }

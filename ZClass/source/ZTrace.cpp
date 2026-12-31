@@ -150,7 +150,7 @@ ZTrace::Destination ZTrace::iClTraceLocation = ZTrace::standardError;
 
 static unsigned ZTrace__uClIndent[Z_MAX_THREADS] = {0};
 static unsigned long ZTrace__ulClProcessId =0;
-static bool ZTrace__fCheckMemory = false;
+[[maybe_unused]] static bool ZTrace__fCheckMemory = false;
 static bool ZTrace__fCheckStack = false;
 static const unsigned INDENT_LEVEL = 2;
 static unsigned long indentThreadID[Z_MAX_THREADS] = {0};
@@ -519,7 +519,7 @@ void  ZTrace :: writeFormattedString(const std::string& strString,
 #if (__cplusplus > 201703L) && defined(__cpp_lib_format)
           const auto now{ std::chrono::system_clock::now() };
           const std::string s{ std::format("{:%F %T}", std::chrono::floor<std::chrono::milliseconds>(now)) };
-          std::strncpy(buffer, s.c_str(), sizeof(buffer) - 1);
+          strncpy_s(buffer, sizeof(buffer) - 1, s.c_str(), s.length());
 #else
           char timebuff[21] = { 0 };
           struct timeb tstruct = { 0,0,0,0 };
@@ -742,7 +742,8 @@ void  ZTrace :: writeString(const char* pszString)
 
            // check to see whether the environment variable
            // is defined
-           wchar_t* envptr = _wgetenv(L"Z_TRACEFILE");
+		   wchar_t* envptr = nullptr;
+           _wdupenv_s(&envptr, nullptr, L"Z_TRACEFILE");
 
            // If (environment variable defined) {
            //   - strip the leading and trailing blanks from the value
@@ -760,6 +761,7 @@ void  ZTrace :: writeString(const char* pszString)
            if (envptr)
            {
                std::wstring strTraceOutputFile(envptr);
+			   free(envptr); envptr = nullptr;
 
                // Strip leading and trailing blanks
                std::wstring::size_type index =
@@ -771,7 +773,8 @@ void  ZTrace :: writeString(const char* pszString)
                if (index < (strTraceOutputFile.length() - 1))
                    strTraceOutputFile.erase(1 + index);
 
-               fp = _wfopen(strTraceOutputFile.c_str(), L"a");
+               
+               _wfopen_s(&fp, strTraceOutputFile.c_str(), L"a");
            }
 #else
            // check to see whether the environment variable
@@ -863,10 +866,11 @@ void ZTraceSetup::initialize()
 #endif
 
    /* Decide whether tracing is on */
-   envptr = getenv("Z_TRACE");
+   _dupenv_s(&envptr, nullptr, "Z_TRACE");
    if (0 != envptr)
    {
      std::string strTrace(envptr);
+	 free(envptr); envptr = nullptr;
      // Strip leading and trailing blanks
      index = strTrace.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -890,10 +894,11 @@ void ZTraceSetup::initialize()
    }
 
    /* decide where to send the output */
-   envptr = getenv("Z_TRACETO");
+   _dupenv_s(&envptr, nullptr, "Z_TRACETO");
    if (0 != envptr)
    {
      std::string strTraceTo(envptr);
+	 free(envptr); envptr = nullptr;
      // Strip leading and trailing blanks
      index = strTraceTo.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -952,10 +957,11 @@ void ZTraceSetup::initialize()
 #endif
 
    /* decide whether to check stack usage */
-   envptr = getenv("Z_CHECKSTACK");
+   _dupenv_s(&envptr, nullptr, "Z_CHECKSTACK");
    if (0 != envptr)
    {
      std::string strCheckStack(envptr);
+	 free(envptr); envptr = nullptr;
      // Strip leading and trailing blanks
      index = strCheckStack.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -971,7 +977,7 @@ void ZTraceSetup::initialize()
 
      if(strCheckStack.length() > 1)
      {
-        if(strCheckStack=="ON" | strCheckStack=="TRUE")
+        if(strCheckStack=="ON" || strCheckStack=="TRUE")
           ZTrace__fCheckStack = true;
      }
    }
