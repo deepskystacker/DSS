@@ -234,6 +234,8 @@ TEST_CASE("Progress", "[progress]")
 
 TEST_CASE("Progress shows the number of processors", "[progress]")
 {
+	application();	// Must exist before any QEventLoop or QTimer is used
+
 	// Not 1, which is what OpenMP says on the thread of the display
 	testProcessorCount = 3;
 	maxProcessorsThread = std::thread::id{};

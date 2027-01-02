@@ -156,7 +156,7 @@ TEST_CASE("AVX Stacking, transform, no calib", "[AVX][Stacking][transform]")
 		REQUIRE(pBitmap->Init(W, H) == true);
 		auto* pGray = dynamic_cast<CGrayBitmapT<T>*>(pBitmap.get());
 		for (int i = 0; i < W * H; ++i)
-			pGray->m_vPixels[i] = 2632.598002f - i * i * 1e-6f;
+			pGray->m_vPixels[i] = 2632.598002f - static_cast<float>(i) * static_cast<float>(i) * 1e-6f; // i * i is too large for an int
 
 		CEntropyInfo entropyInfo;
 		entropyInfo.Init(pTempBitmap, 10, nullptr);
@@ -202,7 +202,7 @@ TEST_CASE("AVX Stacking, transform, no calib", "[AVX][Stacking][transform]")
 		REQUIRE(pBitmap->Init(W, H) == true);
 		auto* pGray = dynamic_cast<CGrayBitmapT<T>*>(pBitmap.get());
 		for (int i = 0; i < W * H; ++i)
-			pGray->m_vPixels[i] = 36032.598087f - i * i * 1e-6f;
+			pGray->m_vPixels[i] = 36032.598087f - static_cast<float>(i) * static_cast<float>(i) * 1e-6f; // i * i is too large for an int
 
 		CEntropyInfo entropyInfo;
 		entropyInfo.Init(pTempBitmap, 10, nullptr);
