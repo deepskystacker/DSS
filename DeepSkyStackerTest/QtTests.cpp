@@ -6,7 +6,7 @@ TEST_CASE("Qt")
 {
 	SECTION("Basename")
 	{
-		const QFileInfo fileInfo("\\p1\\p2\\file.name.haha.martin.txt");
+		const QFileInfo fileInfo("/p1/p2/file.name.haha.martin.txt");
 		const auto bn = fileInfo.baseName();
 		const auto cbn = fileInfo.completeBaseName();
 		const auto p = fileInfo.path();

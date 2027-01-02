@@ -38,6 +38,7 @@ set(Source_Files
     "OpenMpTest.cpp"
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"
+    "QtTests.cpp"
     "RegisterTest.cpp"
     "RobustStatisticsTest.cpp"
     "SkyBackGroupTest.cpp"
