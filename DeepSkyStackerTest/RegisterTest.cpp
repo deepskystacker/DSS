@@ -994,6 +994,72 @@ TEST_CASE("Files missing from a file list are reported", "[Register][FileList]")
 	}
 }
 
+// A list is saved without its empty groups, so their numbers are missing from it.  Such
+// a list could not be loaded: the exception ended the program.
+TEST_CASE("Group numbers can be missing from a file list", "[Register][FileList]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	for (const char* name : { "a.tif", "b.tif", "c.tif" })
+		REQUIRE(WriteTIFF(folder / name, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	const auto write = [&folder](const char* const name, const QByteArray& lines)
+	{
+		const fs::path list = folder / name;
+		QFile file{ QString::fromStdU16String(list.generic_u16string()) };
+		REQUIRE(file.open(QIODevice::WriteOnly));
+		file.write("DSS file list\nCHECKED\tTYPE\tFILE\n" + lines);
+		return list;
+	};
+	// The number of files in each group
+	const auto sizes = [](const DSS::FrameList& frames)
+	{
+		std::vector<size_t> result;
+		for (int group = 0; group <= frames.lastGroupId(); ++group)
+			result.push_back(frames.groupSize(group));
+		return result;
+	};
+	using Sizes = std::vector<size_t>;
+
+	DSS::FrameList frames;
+	frames.clear();		// Number the groups from 1, whatever other tests have done
+
+	SECTION("The files stay in the groups with these numbers, also when saved again")
+	{
+		frames.loadFilesFromList(write("gap.dssfilelist",
+			"#GROUPID#1\tFirst\n1\tlight\ta.tif\n#GROUPID#4\tLast\n1\tlight\tb.tif\n1\tlight\tc.tif\n"));
+		CHECK(sizes(frames) == Sizes{ 0, 1, 0, 0, 2 });
+		CHECK(frames.groupName(1) == "First");
+		CHECK(frames.groupName(4) == "Last");
+
+		const fs::path saved = folder / "saved.dssfilelist";
+		frames.saveListToFile(saved);
+		frames.clear();
+		frames.loadFilesFromList(saved);
+		CHECK(sizes(frames) == Sizes{ 0, 1, 0, 0, 2 });
+		CHECK(frames.groupName(4) == "Last");
+	}
+	SECTION("The groups don't have to be in order")
+	{
+		frames.loadFilesFromList(write("order.dssfilelist",
+			"#GROUPID#3\n1\tlight\ta.tif\n#GROUPID#2\n1\tlight\tb.tif\n"));
+		CHECK(sizes(frames) == Sizes{ 0, 0, 1, 1 });
+	}
+	SECTION("The next list starts with the Main Group again, as in batch stacking")
+	{
+		frames.loadFilesFromList(write("one.dssfilelist", "#GROUPID#1\n1\tlight\ta.tif\n"));
+		frames.clear();
+		CHECK(frames.index == 0);
+		frames.loadFilesFromList(write("two.dssfilelist", "1\tlight\tb.tif\n"));
+		CHECK(sizes(frames) == Sizes{ 1, 0 });
+	}
+
+	frames.clear();		// Which files are loaded is remembered outside the list
+}
+
 TEST_CASE("There is only one reference frame for all the groups", "[Register][FileList]")
 {
 	QTemporaryDir directory;

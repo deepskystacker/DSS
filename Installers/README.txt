@@ -80,6 +80,13 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
 9.  Bug fix: If only some of the groups had offset/bias frames, the wrong black point could be used for the RAW files of
     the other groups.
 
+10. Bug fix: DeepSkyStacker and DeepSkyStackerCL crashed when loading a file list in which a group number was missing,
+    such as one with files in groups 1 and 3 but none in group 2.   DeepSkyStacker saves such a list if a group is
+    empty.
+
+11. Bug fix: In batch stacking, after a file list with several groups the Main Group files of the next list could be put
+    in another group.
+
 Changes for DeepSkyStacker 6.3.2
 ================================
 

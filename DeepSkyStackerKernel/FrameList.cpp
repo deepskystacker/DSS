@@ -8,6 +8,7 @@
 #include "ztrace.h"
 #include "RegisterEngine.h"
 #include <cinttypes>
+#include <limits>
 
 namespace {
 
@@ -486,12 +487,15 @@ namespace DSS
 					else if (isChangeGroupLine(strLine, groupId, strGroupName))
 					{
 						//
-						// Zero index groupId must be same as count of groups when adding
-						// a group
+						// Group numbers can be missing, as empty groups aren't saved, so add
+						// every group up to this one.  That way the files stay in the group
+						// with the number (and so the default name) that they were saved with.
+						// A number that can't be a group is an error, and mustn't add groups.
 						//
-						if (static_cast<size_t>(groupId) == imageGroups.size())
+						ZASSERTSTATE(groupId >= 0
+							&& groupId <= std::numeric_limits<decltype(ListBitMap::m_groupId)>::max());
+						while (imageGroups.size() <= static_cast<size_t>(groupId))
 							addGroup();
-						ZASSERTSTATE(static_cast<size_t>(groupId) < (1 + imageGroups.size()));
 
 						setGroup(groupId);	// Select the group in question
 						if (!strGroupName.isEmpty())
@@ -1168,6 +1172,9 @@ namespace DSS
 		imageGroups.resize(1);
 		Group::reset();
 		addGroup();
+		// The current group may not exist any longer, and the files at the start of the
+		// next list that is loaded belong in the Main Group
+		index = 0;
 	}
 
 	size_t FrameList::groupSize(const int id) const
