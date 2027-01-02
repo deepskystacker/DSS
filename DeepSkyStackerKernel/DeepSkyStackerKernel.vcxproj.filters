@@ -74,6 +74,9 @@
     <ClCompile Include=".\SkyResampler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\FineAlignment.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\FrameCoverage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -347,6 +350,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\SkyResampler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\FineAlignment.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\FrameCoverage.h">

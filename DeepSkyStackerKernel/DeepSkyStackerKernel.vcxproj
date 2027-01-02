@@ -271,6 +271,7 @@
     <ClCompile Include=".\MosaicSky.cpp" />
     <ClCompile Include=".\StarFlux.cpp" />
     <ClCompile Include=".\SkyResampler.cpp" />
+    <ClCompile Include=".\FineAlignment.cpp" />
     <ClCompile Include=".\FrameCoverage.cpp" />
     <ClCompile Include=".\MixedStack.cpp" />
     <ClCompile Include="GradientRemoval.cpp" />
@@ -378,6 +379,7 @@
     <ClInclude Include=".\MosaicSky.h" />
     <ClInclude Include=".\StarFlux.h" />
     <ClInclude Include=".\SkyResampler.h" />
+    <ClInclude Include=".\FineAlignment.h" />
     <ClInclude Include=".\FrameCoverage.h" />
     <ClInclude Include=".\MixedStack.h" />
     <ClInclude Include="CatmullRom.h" />

@@ -44,6 +44,7 @@ set(Source_Files
     "StarFluxTest.cpp"
     "SkyResamplerTest.cpp"
     "AvxOutputTest.cpp"
+    "FineAlignmentTest.cpp"
     "FrameCoverageTest.cpp"
     "MixedStackTest.cpp"
     "TimeStampTest.cpp"

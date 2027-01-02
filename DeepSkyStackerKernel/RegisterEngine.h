@@ -42,6 +42,7 @@
 #include "DSSProgress.h"
 #include "GrayBitmap.h"
 #include "StarFlux.h"
+#include "FineAlignment.h"
 
 
 /* ------------------------------------------------------------------- */
@@ -239,6 +240,9 @@ public:
 	// True if m_BilinearParameters comes from the plate solutions (the WCS information)
 	// of this frame and the reference frame, not from matching their stars.
 	bool alignedByWCS{ false };
+
+	// Mixed stacks: what its plate solution is out by, compared with the other lights
+	DSS::GridCorrection gridCorrection{};
 
 	// Channel combination: frame scale / reference scale (1 if the same)
 	double resampleFactor{ 1.0 };

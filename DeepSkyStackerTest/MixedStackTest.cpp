@@ -86,6 +86,8 @@ namespace
 		bool measured{ true };	// Registered by a version that looks for the distortion
 		double quality{ 100.0 };
 		double brightness{ 1.0 };
+		double solutionError{ 0.0 };	// Pixels, in x and y
+		bool stars{ true };				// Whether it has stars to correct that with
 	};
 
 	// A file list of images of the sky.  The settings are put back at the end.
@@ -145,7 +147,22 @@ namespace
 				registered.quality = options.quality;
 				registered.plateSolveTried = true;
 				if (options.solved)
+				{
 					registered.solvedWCS = solution;
+					registered.solvedWCS.crpix1 += options.solutionError;
+					registered.solvedWCS.crpix2 += options.solutionError;
+				}
+				// These needn't be visible in the image
+				for (int star = 0; options.stars && star < 60; ++star)
+				{
+					const double ra = Ra + (star * 37 % 60 - 30) * 9.0 / 3600.0;
+					const double dec = Dec + (star % 8 - 4) * 24.0 / 3600.0;
+					const auto position = solution.worldToPixel(ra, dec);
+					REQUIRE(position.has_value());
+					const auto [x, y] = *position;
+					if (x > 0.0 && y > 0.0 && x < setup.width && y < setup.height)
+						registered.fluxStars.push_back({ x, y, { 1.0, 1.0, 1.0 } });
+				}
 				registered.distortionMeasured = options.solved && options.measured;
 				REQUIRE(registered.SaveRegisteringInfo(folder / (name + ".info.txt")));
 			}
@@ -337,6 +354,43 @@ TEST_CASE("Lights of two setups are stacked at the same place in the sky", "[Mix
 	// Not exact, as the limits of the resampler take up to 4 % off the peak of a star of the
 	// coarse lights that is exactly between its pixels
 	CHECK(largestError(*result, Fine) < 3.0);
+}
+
+TEST_CASE("Errors of the plate solutions are corrected in a mixed stack", "[MixedStack]")
+{
+	const bool stars = GENERATE(true, false);
+	CAPTURE(stars);
+	MixedList list;
+	// The errors add up to 0, so that the average positions are the right ones
+	list.add(1, Coarse, { .solutionError = 0.5, .stars = stars });
+	list.add(1, Coarse, { .solutionError = -0.5, .stars = stars });
+	list.add(2, Fine, { .quality = 200.0, .solutionError = 1.0, .stars = stars });
+	list.add(2, Fine, { .solutionError = -1.0, .stars = stars });
+	list.workspace.setValue("Stacking/PixelSizeMultiplier", 2);
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(MBP_MAXIMUM));
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	REQUIRE(result->Width() == 2 * Fine.width);
+
+	// The grid comes from the solution of the reference frame, including its error.  So that is where
+	// the stars belong.  There are two pixels of the result per pixel of the light.
+	DSS::WCSInfo solution = solutionOf(Fine);
+	solution.crpix1 += 1.0;
+	solution.crpix2 += 1.0;
+	double largest = 0.0;
+	for (int j = 10; j < result->Height() - 10; ++j)
+	{
+		for (int i = 10; i < result->Width() - 10; ++i)
+		{
+			const auto [ra, dec] = solution.pixelToWorld((i + 0.5) / 2.0 - 0.5, (j + 0.5) / 2.0 - 0.5);
+			largest = std::max(largest, std::abs(pixel(*result, i, j) - skyAt(ra, dec)));
+		}
+	}
+	if (stars)
+		CHECK(largest < 4.0);
+	else
+		CHECK(largest > 15.0);
 }
 
 TEST_CASE("The reference frame chosen by the user decides the grid of a mixed stack", "[MixedStack]")

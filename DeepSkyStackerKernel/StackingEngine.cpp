@@ -1210,6 +1210,30 @@ void CStackingEngine::computeMixedOffsets()
 		ZTRACE_RUNTIME("%s: %.2f arc seconds per pixel, offset x=%.1f, y=%.1f, rotation %.2f deg", light.filePath.generic_u8string().c_str(),
 			light.solvedPixelScale(), light.m_fXOffset, light.m_fYOffset, light.m_fAngle * 180.0 / std::numbers::pi);
 	}
+
+	// The plate solutions aren't exact, so compare the positions of the stars that the lights share
+	std::vector<LightFrameInfo*> stackedLights;
+	std::vector<DSS::LightStars> lightStars;
+	for (LightFrameInfo& light : bitmapsToStack)
+	{
+		light.gridCorrection = {};
+		if (light.m_bDisabled)
+			continue;
+		stackedLights.push_back(&light);
+		lightStars.push_back({ { DSS::bestSolution(light), light.m_lWidth, light.m_lHeight }, light.fluxStars });
+	}
+	const auto corrections = DSS::measureGridCorrections(grid, lightStars);
+	for (size_t i = 0; i < corrections.size(); ++i)
+	{
+		LightFrameInfo& light = *stackedLights[i];
+		light.gridCorrection = corrections[i];
+		const auto& [factor, shift, measured] = light.gridCorrection;
+		if (measured)
+			ZTRACE_RUNTIME("%s: corrected by x=%.3f, y=%.3f pixels, rotation %.4f deg, scale %.6f", light.filePath.generic_u8string().c_str(),
+				shift.real() / grid.pixelScale(), shift.imag() / grid.pixelScale(), std::arg(factor) * 180.0 / std::numbers::pi, std::abs(factor));
+		else
+			ZTRACE_RUNTIME("%s: not corrected, its plate solution is used as it is", light.filePath.generic_u8string().c_str());
+	}
 }
 
 
@@ -2300,7 +2324,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			if (isMixedStack)
 			{
 				const LightFrameInfo& light = bitmapsToStack[bitmapIndex];
-				const DSS::SkyResampler resampler{ resultGrid, DSS::bestSolution(light), light.IsSuperPixel() ? 2 : 1, margin };
+				const DSS::SkyResampler resampler{ light.gridCorrection.applyTo(resultGrid), DSS::bestSolution(light), light.IsSuperPixel() ? 2 : 1, margin };
 				if (!resampler.resample(*pBitmap, *StackTask.m_pTempBitmap))
 					throw std::runtime_error{ "The light frame can't be resampled: " + light.filePath.string() };
 				DSS::applyBackgroundCalibration(*StackTask.m_pTempBitmap, *backgroundCalib);

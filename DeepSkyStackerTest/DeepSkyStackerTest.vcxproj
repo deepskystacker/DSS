@@ -173,6 +173,7 @@
     <ClCompile Include="StarFluxTest.cpp" />
     <ClCompile Include="SkyResamplerTest.cpp" />
     <ClCompile Include="AvxOutputTest.cpp" />
+    <ClCompile Include="FineAlignmentTest.cpp" />
     <ClCompile Include="FrameCoverageTest.cpp" />
     <ClCompile Include="MixedStackTest.cpp" />
     <ClCompile Include="pch.cpp">
