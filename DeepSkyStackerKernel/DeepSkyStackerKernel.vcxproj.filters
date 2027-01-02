@@ -71,6 +71,9 @@
     <ClCompile Include=".\StarFlux.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\SkyResampler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="GradientRemoval.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -335,6 +338,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\StarFlux.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\SkyResampler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CatmullRom.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LeastSquares.h">

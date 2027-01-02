@@ -1,0 +1,504 @@
+﻿/****************************************************************************
+**
+** Copyright (C) 2026 David C. Partridge
+**
+** BSD License Usage
+** You may use this file under the terms of the BSD license as follows:
+**
+** "Redistribution and use in source and binary forms, with or without
+** modification, are permitted provided that the following conditions are
+** met:
+**   * Redistributions of source code must retain the above copyright
+**     notice, this list of conditions and the following disclaimer.
+**   * Redistributions in binary form must reproduce the above copyright
+**     notice, this list of conditions and the following disclaimer in
+**     the documentation and/or other materials provided with the
+**     distribution.
+**   * Neither the name of DeepSkyStacker nor the names of its
+**     contributors may be used to endorse or promote products derived
+**     from this software without specific prior written permission.
+**
+**
+** THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+** "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+** LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+** A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+** OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+** SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+** LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+** DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+** THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+** (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+** OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+**
+**
+****************************************************************************/
+#include "pch.h"
+#include "SkyResampler.h"
+#include "CatmullRom.h"
+#include "ColorBitmap.h"
+#include "GrayBitmap.h"
+#include "Multitask.h"
+#include "dssrect.h"
+
+namespace DSS
+{
+	namespace
+	{
+		struct Point
+		{
+			double x;
+			double y;
+		};
+
+		// Converts pixels of the grid to pixels of the light's bitmap
+		class Mapping
+		{
+		public:
+			Mapping(const WCSInfo& resultGrid, const WCSInfo& lightSolution, const int pixelBinning, const int width, const int height) :
+				grid{ resultGrid },
+				solution{ lightSolution },
+				linear{ lightSolution.withoutDistortion() },
+				binning{ static_cast<double>(pixelBinning) },
+				scaleRatio{ resultGrid.pixelScale() / (lightSolution.pixelScale() * pixelBinning) }
+			{
+				//
+				// The distortion terms are only valid within the light.  Far outside it they
+				// can give any position, even one inside it.  So find out how far they move
+				// the pixels of the light: whatever is further out without them can't be
+				// inside with them.
+				//
+				double largest = 0.0;
+				if (solution.hasDistortion())
+				{
+					constexpr int Steps = 16;
+					for (int j = 0; j <= Steps; ++j)
+					{
+						for (int i = 0; i <= Steps; ++i)
+						{
+							const double x = binning * width * i / Steps;
+							const double y = binning * height * j / Steps;
+							const auto [ra, dec] = solution.pixelToWorld(x, y);
+							if (const auto moved = linear.worldToPixel(ra, dec))
+								largest = std::max(largest, std::hypot(std::get<0>(*moved) - x, std::get<1>(*moved) - y));
+						}
+					}
+				}
+				const double reach = 1.2 * largest / binning + scaleRatio + 2.0;
+				left = top = -reach;
+				right = width + reach;
+				bottom = height + reach;
+			}
+
+			// The size of a grid pixel in pixels of the light
+			double ratio() const
+			{
+				return scaleRatio;
+			}
+
+			std::optional<Point> exact(const double x, const double y) const
+			{
+				return convert(solution, x, y);
+			}
+
+			// False if all of the square is certainly outside of the light
+			bool mayOverlap(const double x, const double y, const double size) const
+			{
+				double minX = std::numeric_limits<double>::max(), maxX = std::numeric_limits<double>::lowest();
+				double minY = minX, maxY = maxX;
+				int nrFailed = 0;
+				for (const auto& corner : { convert(linear, x, y), convert(linear, x + size, y), convert(linear, x, y + size), convert(linear, x + size, y + size) })
+				{
+					if (!corner)
+					{
+						++nrFailed;
+						continue;
+					}
+					minX = std::min(minX, corner->x);
+					maxX = std::max(maxX, corner->x);
+					minY = std::min(minY, corner->y);
+					maxY = std::max(maxY, corner->y);
+				}
+				// A position fails if it is 90 degrees or more away
+				if (nrFailed != 0)
+					return nrFailed != 4;
+				return maxX >= left && minX <= right && maxY >= top && minY <= bottom;
+			}
+
+		private:
+			std::optional<Point> convert(const WCSInfo& wcs, const double x, const double y) const
+			{
+				const auto [ra, dec] = grid.pixelToWorld(x, y);
+				const auto pixel = wcs.worldToPixel(ra, dec);
+				if (!pixel)
+					return std::nullopt;
+				// Pixel centres have integer coordinates, so that the edge of the image is
+				// at -0.5 before and after the binning
+				return Point{ (std::get<0>(*pixel) + 0.5) / binning - 0.5, (std::get<1>(*pixel) + 0.5) / binning - 0.5 };
+			}
+
+			const WCSInfo& grid;
+			const WCSInfo& solution;
+			WCSInfo linear;
+			double binning;
+			double scaleRatio;
+			double left, top, right, bottom;	// Limits for positions without distortion
+		};
+
+		using Colours = std::array<double, 3>;
+
+		// Reads the pixels of any bitmap, but rather slowly
+		class AnyPixels
+		{
+		public:
+			explicit AnyPixels(const CMemoryBitmap& source) :
+				bitmap{ source },
+				isColour{ !source.IsMonochrome() }
+			{}
+
+			Colours operator()(const int x, const int y) const
+			{
+				Colours value{};
+				if (isColour)
+					bitmap.GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value[0], value[1], value[2]);
+				else
+				{
+					bitmap.GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value[0]);
+					value[1] = value[2] = value[0];
+				}
+				return value;
+			}
+
+		private:
+			const CMemoryBitmap& bitmap;
+			bool isColour;
+		};
+
+		// Reads the pixels of a bitmap whose type is known, without virtual calls
+		template <typename T>
+		class DirectPixels
+		{
+		public:
+			explicit DirectPixels(const CColorBitmapT<T>& bitmap) :
+				planes{ bitmap.m_Red.m_vPixels.data(), bitmap.m_Green.m_vPixels.data(), bitmap.m_Blue.m_vPixels.data() },
+				width{ static_cast<size_t>(bitmap.Width()) },
+				factor{ 1.0 / bitmap.GetMultiplier() }
+			{}
+
+			explicit DirectPixels(const CGrayBitmapT<T>& bitmap) :
+				planes{ bitmap.m_vPixels.data(), bitmap.m_vPixels.data(), bitmap.m_vPixels.data() },
+				width{ static_cast<size_t>(bitmap.Width()) },
+				factor{ 1.0 / bitmap.GetMultiplier() }
+			{}
+
+			Colours operator()(const int x, const int y) const
+			{
+				const size_t offset = static_cast<size_t>(y) * width + static_cast<size_t>(x);
+				return { planes[0][offset] * factor, planes[1][offset] * factor, planes[2][offset] * factor };
+			}
+
+		private:
+			std::array<const T*, 3> planes;
+			size_t width;
+			double factor;
+		};
+
+		template <typename Pixels>
+		class Renderer
+		{
+		public:
+			Renderer(const Mapping& gridToLight, const Pixels& lightPixels, const CMemoryBitmap& lightBitmap, CMemoryBitmap& targetBitmap, const int edge) :
+				mapping{ gridToLight },
+				light{ lightPixels },
+				target{ targetBitmap },
+				width{ targetBitmap.Width() },
+				height{ targetBitmap.Height() },
+				targetIsColour{ !targetBitmap.IsMonochrome() },
+				first{ edge },
+				lastX{ lightBitmap.Width() - 1 - edge },
+				lastY{ lightBitmap.Height() - 1 - edge }
+			{
+				//
+				// If the pixels of the light are smaller than those of the grid, one sample
+				// would use only some of them, which wastes signal and aliases the noise.
+				// A few percent don't matter: two lights from the same telescope must not be
+				// treated differently because of tiny differences in scale.
+				//
+				constexpr double Tolerance = 0.1;
+				nrSamples = std::max(1, static_cast<int>(std::ceil(mapping.ratio() - Tolerance)));
+			}
+
+			//
+			// Calculating the exact position for every pixel is slow.  So do that only for
+			// the corners of a cell, and interpolate between them.  If that isn't accurate
+			// enough the cell is divided into four.
+			//
+			void renderCell(const int x, const int y, const int size) const
+			{
+				if (x >= width || y >= height)
+					return;
+				const int endX = std::min(x + size, width);
+				const int endY = std::min(y + size, height);
+				if (!mapping.mayOverlap(x, y, size))
+				{
+					for (int j = y; j < endY; ++j)
+						for (int i = x; i < endX; ++i)
+							setNoData(i, j);
+					return;
+				}
+				if (size == 1)
+				{
+					setPixel(x, y, [this](const double px, const double py) { return mapping.exact(px, py); });
+					return;
+				}
+
+				const auto corner00 = mapping.exact(x, y);
+				const auto corner10 = mapping.exact(x + size, y);
+				const auto corner01 = mapping.exact(x, y + size);
+				const auto corner11 = mapping.exact(x + size, y + size);
+				if (corner00 && corner10 && corner01 && corner11)
+				{
+					const auto interpolate = [&](const double px, const double py) -> std::optional<Point>
+					{
+						const double u = (px - x) / size;
+						const double v = (py - y) / size;
+						const double w00 = (1.0 - u) * (1.0 - v), w10 = u * (1.0 - v), w01 = (1.0 - u) * v, w11 = u * v;
+						return Point{ w00 * corner00->x + w10 * corner10->x + w01 * corner01->x + w11 * corner11->x,
+							w00 * corner00->y + w10 * corner10->y + w01 * corner01->y + w11 * corner11->y };
+					};
+					const auto isAccurate = [&](const double px, const double py)
+					{
+						constexpr double Accuracy = 0.02;	// Pixels of the light
+						const auto exact = mapping.exact(px, py);
+						const auto approximate = interpolate(px, py);
+						return exact && std::hypot(exact->x - approximate->x, exact->y - approximate->y) <= Accuracy;
+					};
+					// At the centre the errors along x and y can cancel out, so check two of the
+					// sides as well
+					const double half = 0.5 * size;
+					if (isAccurate(x + half, y + half) && isAccurate(x + half, y) && isAccurate(x, y + half))
+					{
+						for (int j = y; j < endY; ++j)
+							for (int i = x; i < endX; ++i)
+								setPixel(i, j, interpolate);
+						return;
+					}
+				}
+
+				const int half = size / 2;
+				renderCell(x, y, half);
+				renderCell(x + half, y, half);
+				renderCell(x, y + half, half);
+				renderCell(x + half, y + half, half);
+			}
+
+		private:
+			void setNoData(const int x, const int y) const
+			{
+				if (targetIsColour)
+					target.SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), 0.0, 0.0, 0.0);
+				else
+					target.SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), 0.0);
+			}
+
+			template <typename Position>
+			void setPixel(const int x, const int y, const Position& position) const
+			{
+				Colours sum{};
+				for (int j = 0; j < nrSamples; ++j)
+				{
+					for (int i = 0; i < nrSamples; ++i)
+					{
+						const auto point = position(x + (i + 0.5) / nrSamples - 0.5, y + (j + 0.5) / nrSamples - 0.5);
+						if (!point || !addSample(*point, sum))
+						{
+							// An incomplete pixel would be a wrong value, not a darker one
+							setNoData(x, y);
+							return;
+						}
+					}
+				}
+
+				// 0 means "no data", so a pixel that does have data needs another value
+				constexpr double Smallest = 1e-5;
+				const double factor = 1.0 / (nrSamples * nrSamples);
+				for (double& value : sum)
+				{
+					value *= factor;
+					if (!(value > Smallest))	// Also if it is NaN
+						value = Smallest;
+				}
+				if (targetIsColour)
+					target.SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), sum[0], sum[1], sum[2]);
+				else
+					target.SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), sum[0]);
+			}
+
+			// Catmull-Rom interpolation.  Returns false if the point is outside of the light.
+			bool addSample(const Point& point, Colours& sum) const
+			{
+				// The positions aren't exact, and that must not cost a row at the edge
+				constexpr double Tolerance = 0.05;
+				if (!(point.x >= first - Tolerance && point.x <= lastX + Tolerance && point.y >= first - Tolerance && point.y <= lastY + Tolerance))
+					return false;
+
+				const double px = std::clamp(point.x, static_cast<double>(first), static_cast<double>(lastX));
+				const double py = std::clamp(point.y, static_cast<double>(first), static_cast<double>(lastY));
+				const int x1 = static_cast<int>(px);
+				const int y1 = static_cast<int>(py);
+				const auto wx = catmullRom(px - x1);
+				const auto wy = catmullRom(py - y1);
+
+				Colours value{};
+				Colours lowest, highest;
+				lowest.fill(std::numeric_limits<double>::max());
+				highest.fill(std::numeric_limits<double>::lowest());
+				for (int j = 0; j < 4; ++j)
+				{
+					for (int i = 0; i < 4; ++i)
+					{
+						// At the edges the outermost pixel is repeated
+						const Colours pixel = light(std::clamp(x1 - 1 + i, first, lastX), std::clamp(y1 - 1 + j, first, lastY));
+						const double weight = wx[i] * wy[j];
+						const bool isNearest = (i == 1 || i == 2) && (j == 1 || j == 2);
+						for (size_t c = 0; c < pixel.size(); ++c)
+						{
+							value[c] += weight * pixel[c];
+							if (isNearest)
+							{
+								lowest[c] = std::min(lowest[c], pixel[c]);
+								highest[c] = std::max(highest[c], pixel[c]);
+							}
+						}
+					}
+				}
+				// Without this limit there would be dark rings around the stars
+				for (size_t c = 0; c < value.size(); ++c)
+					sum[c] += std::min(std::max(value[c], lowest[c]), highest[c]);
+				return true;
+			}
+
+			const Mapping& mapping;
+			const Pixels& light;
+			CMemoryBitmap& target;
+			int width;
+			int height;
+			bool targetIsColour;
+			int first;		// Of the usable pixels, along both axes
+			int lastX;
+			int lastY;
+			int nrSamples;	// Per pixel of the target, along each axis
+		};
+
+		template <typename Pixels>
+		void render(const Mapping& mapping, const Pixels& pixels, const CMemoryBitmap& light, CMemoryBitmap& target, const int margin)
+		{
+			constexpr int CellSize = 32;	// Must be a power of 2
+			const Renderer<Pixels> renderer{ mapping, pixels, light, target, margin };
+			const int width = target.Width();
+			const int height = target.Height();
+			const int nrProcessors = Multitask::GetNrProcessors();
+			// Rows outside of the light take far less time than the others
+#pragma omp parallel for schedule(dynamic) default(shared) if(nrProcessors > 1)
+			for (int y = 0; y < height; y += CellSize)
+				for (int x = 0; x < width; x += CellSize)
+					renderer.renderCell(x, y, CellSize);
+		}
+
+		// Returns false if the values of the light aren't of type T
+		template <typename T>
+		bool renderDirectly(const Mapping& mapping, const CMemoryBitmap& light, CMemoryBitmap& target, const int margin)
+		{
+			if (const auto* const colour = dynamic_cast<const CColorBitmapT<T>*>(&light))
+				render(mapping, DirectPixels<T>{ *colour }, light, target, margin);
+			else if (const auto* const grey = dynamic_cast<const CGrayBitmapT<T>*>(&light))
+				render(mapping, DirectPixels<T>{ *grey }, light, target, margin);
+			else
+				return false;
+			return true;
+		}
+	}
+
+	WCSInfo makeResultGrid(const WCSInfo& reference, const int width, const int height, const int drizzle, const DSSRect& result)
+	{
+		if (!reference.ok || width <= 0 || height <= 0 || drizzle <= 0)
+			return {};
+
+		const double centreX = 0.5 * (width - 1);
+		const double centreY = 0.5 * (height - 1);
+		WCSInfo grid;
+		std::tie(grid.crval1, grid.crval2) = reference.pixelToWorld(centreX, centreY);
+
+		//
+		// The matrix for the centre of the reference frame.  It can't be copied, as its
+		// reference pixel may be elsewhere, where north has another direction.  So measure
+		// it: with this WCS worldToPixel() gives tangent plane coordinates in degrees.
+		//
+		WCSInfo tangentPlane;
+		tangentPlane.crval1 = grid.crval1;
+		tangentPlane.crval2 = grid.crval2;
+		tangentPlane.cd11 = tangentPlane.cd22 = 1.0;
+		tangentPlane.ok = true;
+		const auto project = [&](const double x, const double y)
+		{
+			const auto [ra, dec] = reference.pixelToWorld(x, y);
+			return tangentPlane.worldToPixel(ra, dec);
+		};
+		constexpr double Step = 10.0;	// pixels
+		const auto left = project(centreX - Step, centreY);
+		const auto right = project(centreX + Step, centreY);
+		const auto top = project(centreX, centreY - Step);
+		const auto bottom = project(centreX, centreY + Step);
+		if (!left || !right || !top || !bottom)
+			return {};
+		const double m11 = (std::get<0>(*right) - std::get<0>(*left)) / (2.0 * Step);
+		const double m21 = (std::get<1>(*right) - std::get<1>(*left)) / (2.0 * Step);
+		const double m12 = (std::get<0>(*bottom) - std::get<0>(*top)) / (2.0 * Step);
+		const double m22 = (std::get<1>(*bottom) - std::get<1>(*top)) / (2.0 * Step);
+
+		//
+		// Square pixels at right angles have a matrix of the form (p, -q; q, p), or
+		// (p, q; q, -p) if it is mirrored, which is when the determinant is negative.
+		// These are the p and q that are closest to the measured matrix.
+		//
+		const double determinant = m11 * m22 - m12 * m21;
+		const double parity = determinant < 0.0 ? -1.0 : 1.0;
+		const double p = m11 + parity * m22;
+		const double q = m21 - parity * m12;
+		const double length = std::hypot(p, q);
+		if (!(std::fabs(determinant) > 0.0) || !(length > 0.0))
+			return {};
+		const double factor = std::sqrt(std::fabs(determinant)) / (length * drizzle);
+		grid.cd11 = p * factor;
+		grid.cd21 = q * factor;
+		grid.cd12 = -parity * grid.cd21;
+		grid.cd22 = parity * grid.cd11;
+
+		// Pixel centres have integer coordinates, so the edge of the image is at -0.5
+		grid.crpix1 = (centreX + 0.5) * drizzle - 0.5 - result.left;
+		grid.crpix2 = (centreY + 0.5) * drizzle - 0.5 - result.top;
+		grid.matrixSource = WCSInfo::MatrixSource::CD;
+		grid.ok = true;
+		return grid;
+	}
+
+	SkyResampler::SkyResampler(const WCSInfo& resultGrid, const WCSInfo& lightSolution, const int pixelBinning, const int edge) :
+		grid{ resultGrid },
+		solution{ lightSolution },
+		binning{ pixelBinning },
+		margin{ edge }
+	{}
+
+	bool SkyResampler::resample(const CMemoryBitmap& light, CMemoryBitmap& target) const
+	{
+		ZFUNCTRACE_RUNTIME();
+		if (!grid.ok || !solution.ok || binning <= 0 || margin < 0 || !light.IsOk() || !target.IsOk() || (!light.IsMonochrome() && target.IsMonochrome()))
+			return false;
+
+		const Mapping mapping{ grid, solution, binning, light.Width(), light.Height() };
+		// GetPixel() debayers the pixels of a CFA image, so those can't be read directly
+		if (light.IsCFA() || !(renderDirectly<std::uint16_t>(mapping, light, target, margin) || renderDirectly<float>(mapping, light, target, margin)))
+			render(mapping, AnyPixels{ light }, light, target, margin);
+		return true;
+	}
+}

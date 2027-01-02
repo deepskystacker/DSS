@@ -4,6 +4,7 @@
 #include "GrayBitmap.h"
 #include "ColorBitmap.h"
 #include "AHDDemosaicing.h"
+#include "CatmullRom.h"
 #include "RobustStatistics.h"
 #include "ztrace.h"
 
@@ -14,22 +15,6 @@ namespace DSS
 		// The brightest value a picture can have (65535 in 16 bits), in the units of GetPixel()
 		// and SetPixel().  It is what is saved as 1.0 (DATAMAX) in a floating point FITS file.
 		constexpr double FullScale = 65535.0 / 256.0;
-
-		// Catmull-Rom weights for the four pixels around a position that is t
-		// after the second one (so t is 0..1, and the weights add up to 1).  It is
-		// a cubic through the pixel values, which keeps stars sharper than
-		// bilinear interpolation does.
-		std::array<double, 4> catmullRom(const double t)
-		{
-			const double t2 = t * t;
-			const double t3 = t2 * t;
-			return {
-				-0.5 * t3 + t2 - 0.5 * t,
-				1.5 * t3 - 2.5 * t2 + 1.0,
-				-1.5 * t3 + 2.0 * t2 + 0.5 * t,
-				0.5 * t3 - 0.5 * t2
-			};
-		}
 
 		// The pixel values as floats in rows of Width(), for the grey bitmaps
 		// of the stacks.  Values are in the range of the bitmap's GetPixel
