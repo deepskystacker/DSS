@@ -41,6 +41,7 @@ class CTaskInfo;
 class DSSRect;
 class CMemoryBitmap;
 class AvxEntropy;
+namespace DSS { class FrameCoverage; }
 
 class AvxAccumulation
 {
@@ -57,10 +58,16 @@ public:
 	AvxAccumulation(AvxAccumulation&&) = delete;
 	AvxAccumulation& operator=(const AvxAccumulation&) = delete;
 
+	// As if all the bitmaps covered everything
 	int accumulate(const int nrStackedBitmaps);
+
+	// coverage:  the pixels that the bitmap covers.  Only the fast average uses it.
+	// nrCovering: for each pixel, the number of bitmaps so far that cover it.  The fast average
+	//             divides by it, and counts the new one.
+	int accumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering);
 private:
-	int avxAccumulate(const int nrStackedBitmaps);
+	int avxAccumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering);
 
 	template <class T_IN, class T_OUT>
-	int doAccumulate(const int nrStackedBitmaps);
+	int doAccumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering);
 };

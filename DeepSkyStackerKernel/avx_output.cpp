@@ -506,27 +506,58 @@ int AvxOutputComposition::doProcessAutoAdaptiveWeightedAverage(const int line, s
 	const int nIterations = std::get<1>(inputBitmap.GetProcessingParameters());
 	const int width = outputBitmap.RealWidth();
 	const int nrVectors = width / 16;
-	const __m256 N = _mm256_set1_ps(static_cast<float>(lineAddresses.size()));
+	const int nrFrames = static_cast<int>(lineAddresses.size());
+
+	// Frames that don't cover a pixel are left out.  Their value is 0, but so can be that of a frame
+	// that does cover it, hence the coverages.  If there are none, all the frames cover everything.
+	const auto& coverages = inputBitmap.coverages();
+	const bool hasCoverage = coverages.size() == lineAddresses.size();
+	// All bits are set for those of the 8 pixels from x on that the frame covers
+	const auto coverageMask = [&coverages, hasCoverage, line](const int frame, const int x) -> __m256
+	{
+		if (!hasCoverage)
+			return _mm256_castsi256_ps(_mm256_set1_epi32(-1));
+		const __m256i columns = _mm256_add_epi32(_mm256_set1_epi32(x), _mm256_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7));
+		__m256i mask = _mm256_setzero_si256();
+		for (const auto& [begin, end] : coverages[static_cast<size_t>(frame)].row(line))
+			mask = _mm256_or_si256(mask, _mm256_and_si256(_mm256_cmpgt_epi32(columns, _mm256_set1_epi32(begin - 1)), _mm256_cmpgt_epi32(_mm256_set1_epi32(end), columns)));
+		return _mm256_castsi256_ps(mask);
+	};
+	const auto oneIfZero = [](const __m256 x) -> __m256
+	{
+		return _mm256_blendv_ps(x, _mm256_set1_ps(1.0f), _mm256_cmp_ps(x, _mm256_setzero_ps(), 0));
+	};
 	const size_t outputWidth = outputBitmap.Width();
 
-	const auto autoAdaptLoop = [line, &lineAddresses, nIterations, width, nrVectors, N, outputWidth](float* pOut, const int colorOffset) -> void
+	const auto autoAdaptLoop = [&](float* pOut, const int colorOffset) -> void
 	{
 		// Loop over the pixels of the row, process 16 at a time.
 		for (int counter = 0; counter < nrVectors; ++counter, pOut += 16)
 		{
 			__m256 my1 = _mm256_setzero_ps();
 			__m256 my2 = _mm256_setzero_ps();
+			__m256 N1 = _mm256_setzero_ps(); // Number of frames that cover the pixels
+			__m256 N2 = _mm256_setzero_ps();
+			const __m256 one = _mm256_set1_ps(1.0f);
+			const int column = counter * 16;
 
 			// Calculate initial (unweighted) mean.
-			for (auto frameAddress : lineAddresses)
+			for (int frame = 0; frame < nrFrames; ++frame)
 			{
-				const T *const pColor = static_cast<T*>(frameAddress) + counter * 16ULL + colorOffset;
+				const T *const pColor = static_cast<T*>(lineAddresses[frame]) + counter * 16ULL + colorOffset;
 				const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
-				my1 = _mm256_add_ps(my1, lo8);
-				my2 = _mm256_add_ps(my2, hi8);
+				const __m256 covered1 = coverageMask(frame, column);
+				const __m256 covered2 = coverageMask(frame, column + 8);
+				my1 = _mm256_add_ps(my1, _mm256_and_ps(lo8, covered1));
+				my2 = _mm256_add_ps(my2, _mm256_and_ps(hi8, covered2));
+				N1 = _mm256_add_ps(N1, _mm256_and_ps(one, covered1));
+				N2 = _mm256_add_ps(N2, _mm256_and_ps(one, covered2));
 			}
-			my1 = _mm256_div_ps(my1, N); // N != 0 guaranteed
-			my2 = _mm256_div_ps(my2, N);
+			// If no frame covers a pixel, all its sums are 0, and so is the result.
+			N1 = oneIfZero(N1);
+			N2 = oneIfZero(N2);
+			my1 = _mm256_div_ps(my1, N1);
+			my2 = _mm256_div_ps(my2, N2);
 
 			for (int iteration = 0; iteration < nIterations; ++iteration)
 			{
@@ -534,78 +565,87 @@ int AvxOutputComposition::doProcessAutoAdaptiveWeightedAverage(const int line, s
 				__m256 S2 = _mm256_setzero_ps();
 
 				// Calculate sigma² related to µ of last iteration.
-				for (auto frameAddress : lineAddresses)
+				for (int frame = 0; frame < nrFrames; ++frame)
 				{
-					const T *const pColor = static_cast<T*>(frameAddress) + counter * 16ULL + colorOffset;
+					const T *const pColor = static_cast<T*>(lineAddresses[frame]) + counter * 16ULL + colorOffset;
 					const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
-					const __m256 d1 = _mm256_sub_ps(lo8, my1);
-					const __m256 d2 = _mm256_sub_ps(hi8, my2);
+					const __m256 d1 = _mm256_and_ps(_mm256_sub_ps(lo8, my1), coverageMask(frame, column));
+					const __m256 d2 = _mm256_and_ps(_mm256_sub_ps(hi8, my2), coverageMask(frame, column + 8));
 					S1 = _mm256_fmadd_ps(d1, d1, S1); // Sum of (x-µ)²
 					S2 = _mm256_fmadd_ps(d2, d2, S2);
 				}
-				const __m256 sigmaSq1 = _mm256_div_ps(S1, N); // sigma² = sum(x-µ)² / N
-				const __m256 sigmaSq2 = _mm256_div_ps(S2, N);
+				const __m256 sigmaSq1 = _mm256_div_ps(S1, N1); // sigma² = sum(x-µ)² / N
+				const __m256 sigmaSq2 = _mm256_div_ps(S2, N2);
 
 				// Calculate new µ using current sigma².
 				__m256 W1 = _mm256_setzero_ps();
 				__m256 W2 = _mm256_setzero_ps();
 				S1 = _mm256_setzero_ps();
 				S2 = _mm256_setzero_ps();
-				for (auto frameAddress : lineAddresses)
+				for (int frame = 0; frame < nrFrames; ++frame)
 				{
-					const T *const pColor = static_cast<T*>(frameAddress) + counter * 16ULL + colorOffset;
+					const T *const pColor = static_cast<T*>(lineAddresses[frame]) + counter * 16ULL + colorOffset;
 					const auto [lo8, hi8] = AvxSupport::read16PackedSingle(pColor);
 					const __m256 d1 = _mm256_sub_ps(lo8, my1); // x-µ
 					const __m256 d2 = _mm256_sub_ps(hi8, my2);
 					const __m256 denominator1 = _mm256_fmadd_ps(d1, d1, sigmaSq1); // sigma² + (x-µ)²
 					const __m256 denominator2 = _mm256_fmadd_ps(d2, d2, sigmaSq2);
-					const __m256 weight1 = _mm256_blendv_ps(_mm256_div_ps(sigmaSq1, denominator1), _mm256_set1_ps(1.0f), _mm256_cmp_ps(denominator1, _mm256_setzero_ps(), 0)); // sigma� / (sigma� + (x-�)�) = 1 / (1 + (x-�)�/sigma�)
-					const __m256 weight2 = _mm256_blendv_ps(_mm256_div_ps(sigmaSq2, denominator2), _mm256_set1_ps(1.0f), _mm256_cmp_ps(denominator2, _mm256_setzero_ps(), 0)); // Set weight to 1 when sigma==0.
+					const __m256 weight1 = _mm256_and_ps(coverageMask(frame, column), _mm256_blendv_ps(_mm256_div_ps(sigmaSq1, denominator1), _mm256_set1_ps(1.0f), _mm256_cmp_ps(denominator1, _mm256_setzero_ps(), 0))); // sigma² / (sigma² + (x-µ)²) = 1 / (1 + (x-µ)²/sigma²)
+					const __m256 weight2 = _mm256_and_ps(coverageMask(frame, column + 8), _mm256_blendv_ps(_mm256_div_ps(sigmaSq2, denominator2), _mm256_set1_ps(1.0f), _mm256_cmp_ps(denominator2, _mm256_setzero_ps(), 0))); // Set weight to 1 when sigma==0, and to 0 if the frame doesn't cover the pixel.
 					W1 = _mm256_add_ps(W1, weight1); // W = sum(weights)
 					W2 = _mm256_add_ps(W2, weight2);
 					S1 = _mm256_fmadd_ps(lo8, weight1, S1); // S = sum(x * weight)
 					S2 = _mm256_fmadd_ps(hi8, weight2, S2);
 				}
 
-				my1 = _mm256_div_ps(S1, W1); // W == 0 (sum of weights) cannot happen.
-				my2 = _mm256_div_ps(S2, W2);
+				my1 = _mm256_div_ps(S1, oneIfZero(W1)); // W == 0 (sum of weights) can only happen if no frame covers the pixel.
+				my2 = _mm256_div_ps(S2, oneIfZero(W2));
 			}
 			_mm256_storeu_ps(pOut     + static_cast<size_t>(line) * outputWidth, my1);
 			_mm256_storeu_ps(pOut + 8 + static_cast<size_t>(line) * outputWidth, my2);
 		}
 
 		// Rest of line
-		const float nLineAddresses = static_cast<float>(lineAddresses.size());
+		const auto isCovered = [&](const int frame, const int x) { return !hasCoverage || coverages[static_cast<size_t>(frame)].contains(x, line); };
 		for (int n = nrVectors * 16; n < width; ++n, ++pOut)
 		{
 			float my = 0.0f;
+			float N = 0.0f;
 			// Calculate initial (unweighted) mean.
-			for (auto frameAddress : lineAddresses)
+			for (int frame = 0; frame < nrFrames; ++frame)
 			{
-				const T *const pColor = static_cast<T*>(frameAddress) + n + colorOffset;
+				if (!isCovered(frame, n))
+					continue;
+				const T *const pColor = static_cast<T*>(lineAddresses[frame]) + n + colorOffset;
 				my += convertToFloat(*pColor);
+				++N;
 			}
-			my /= nLineAddresses;
+			if (N != 0.0f)
+				my /= N;
 
-			for (int iteration = 0; iteration < nIterations; ++iteration)
+			for (int iteration = 0; iteration < nIterations && N != 0.0f; ++iteration)
 			{
 				float S{ 0.0f };
 
 				// Calculate sigma² related to µ of last iteration.
-				for (auto frameAddress : lineAddresses)
+				for (int frame = 0; frame < nrFrames; ++frame)
 				{
-					const T *const pColor = static_cast<T*>(frameAddress) + n + colorOffset;
+					if (!isCovered(frame, n))
+						continue;
+					const T *const pColor = static_cast<T*>(lineAddresses[frame]) + n + colorOffset;
 					const float d = convertToFloat(*pColor) - my;
 					S += (d * d);
 				}
-				const float sigmaSq = S / nLineAddresses;
+				const float sigmaSq = S / N;
 
 				// Calculate new µ using current sigma².
 				float W{ 0.0f };
 				S = 0.0f;
-				for (auto frameAddress : lineAddresses)
+				for (int frame = 0; frame < nrFrames; ++frame)
 				{
-					const T *const pColor = static_cast<T*>(frameAddress) + n + colorOffset;
+					if (!isCovered(frame, n))
+						continue;
+					const T *const pColor = static_cast<T*>(lineAddresses[frame]) + n + colorOffset;
 					const float color = convertToFloat(*pColor);
 					const float d = color - my;
 					const float denominator = sigmaSq + d * d;

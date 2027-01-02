@@ -145,6 +145,8 @@ private:
 	double m_fTotalExposure;
 	std::shared_ptr<CMemoryBitmap> m_pOutput;
 	std::shared_ptr<CMemoryBitmap> m_pEntropyCoverage;
+	// For the fast average: the number of lights so far that cover each pixel of m_pOutput
+	std::vector<std::uint16_t> nrCoveringLights;
 	std::shared_ptr<CMemoryBitmap> m_pComet;
 	std::vector<CImageCometShift> m_vCometShifts;
 	double m_fStarTrailsAngle;

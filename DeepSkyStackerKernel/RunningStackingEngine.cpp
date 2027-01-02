@@ -7,6 +7,7 @@
 #include "StackingTasks.h"
 #include "FrameInfo.h"
 #include "PixelTransform.h"
+#include "FrameCoverage.h"
 #include "Stars.h"
 #include "RegisterEngine.h"
 
@@ -37,16 +38,18 @@ void CRunningStackingEngine::CreatePublicBitmap()
 		{
 			for (int i = 0; i < lWidth; i++)
 			{
+				// Where no image covers the pixel, its sum is 0
+				const double nrImages = std::max(nrCovering[static_cast<size_t>(j) * lWidth + i], std::uint16_t{ 1 });
 				if (bMonochrome)
 				{
-					const double gray = itIn.GetPixel() / m_lNrStacked;
+					const double gray = itIn.GetPixel() / nrImages;
 					itOut.SetPixel(std::min(gray, 255.0));
 				}
 				else
 				{
 					double fRed, fGreen, fBlue;
 					itIn.GetPixel(fRed, fGreen, fBlue);
-					itOut.SetPixel(std::min(fRed / m_lNrStacked, 255.0), std::min(fGreen / m_lNrStacked, 255.0), std::min(fBlue / m_lNrStacked, 255.0));
+					itOut.SetPixel(std::min(fRed / nrImages, 255.0), std::min(fGreen / nrImages, 255.0), std::min(fBlue / nrImages, 255.0));
 				}
 				++itIn;
 				++itOut;
@@ -79,6 +82,7 @@ bool CRunningStackingEngine::AddImage(LightFrameInfo& lfi, QPromise<void>* pProg
 			else
 				m_pStackedBitmap = std::make_shared<C32BitFloatGrayBitmap>();
 			m_pStackedBitmap->Init(lWidth, lHeight);
+			nrCovering.assign(static_cast<size_t>(lWidth) * lHeight, 0);
 		}
 
 		const bool isFirst = m_lNrStacked == 0;
@@ -92,6 +96,16 @@ bool CRunningStackingEngine::AddImage(LightFrameInfo& lfi, QPromise<void>* pProg
 		// Stack it (average)
 		CPixelTransform PixTransform(lfi.m_BilinearParameters);
 		PIXELDISPATCHVECTOR vPixels;
+
+		// Where the image doesn't cover a pixel completely, it isn't used.  So each pixel is divided by
+		// the number of images that do cover it.  Otherwise the edges would become too dark.
+		const int outputWidth = m_pStackedBitmap->Width();
+		const int outputHeight = m_pStackedBitmap->Height();
+		const auto coverage = FrameCoverage::ofFrame(PixTransform, lWidth, lHeight, 0, outputWidth, outputHeight);
+		for (int y = 0; y < outputHeight; ++y)
+			for (const auto [begin, end] : coverage.row(y))
+				for (int x = begin; x < end; ++x)
+					++nrCovering[static_cast<size_t>(y) * outputWidth + x];
 
 		vPixels.reserve(16);
 
@@ -126,7 +140,8 @@ bool CRunningStackingEngine::AddImage(LightFrameInfo& lfi, QPromise<void>* pProg
 					for (const CPixelDispatch& Pixel : vPixels)
 					{
 						// For each plane adjust the values
-						if (Pixel.m_lX >= 0 && Pixel.m_lX < lWidth && Pixel.m_lY >= 0 && Pixel.m_lY < lHeight)
+						if (Pixel.m_lX >= 0 && Pixel.m_lX < outputWidth && Pixel.m_lY >= 0 && Pixel.m_lY < outputHeight
+							&& coverage.contains(Pixel.m_lX, Pixel.m_lY))
 						{
 							double fPreviousRed, fPreviousGreen, fPreviousBlue;
 							m_pStackedBitmap->GetPixel(Pixel.m_lX, Pixel.m_lY, fPreviousRed, fPreviousGreen, fPreviousBlue);

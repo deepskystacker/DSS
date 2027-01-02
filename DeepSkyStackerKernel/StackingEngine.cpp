@@ -7,6 +7,7 @@
 #include "MosaicAlign.h"
 #include "MosaicSky.h"
 #include "MixedStack.h"
+#include "FrameCoverage.h"
 #include "SkyResampler.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
@@ -1678,58 +1679,20 @@ void DSS::addBayerDrizzleCoverage(C96BitFloatColorBitmap& coverage, const BayerD
 
 /* ------------------------------------------------------------------- */
 
-// Each pixel of a frame is spread over the output pixels that it overlaps.  Those along
-// the edge of the frame get only a part of the light, as there are no more pixels beyond
-// the edge that would add the rest.  Most stacking methods ignore zeros, but would use
-// such a pixel as if it were a complete, but much darker one.  Where only a few frames
-// overlap, as in a mosaic, that is visible as a dark line along the edge of each frame.
-//
-// To find these pixels, imagine that the frame had one more row or column on each side:
-// the output pixels that would get light from there are the ones that are incomplete.
+// Sets the pixels that the frame only covers partly to zero.  Most stacking methods ignore zeros,
+// but would use such a pixel as if it were a complete, but much darker one.  Where only a few
+// frames overlap, as in a mosaic, that is visible as a dark line along the edge of each frame.
 //
 void DSS::clearIncompleteEdges(CMemoryBitmap& registered, const CPixelTransform& transform, const int width, const int height, const int margin)
 {
-	// Rounding errors must not clear pixels that are complete
-	constexpr double MinimumFraction = 1e-3;
-	const int outputWidth = registered.Width();
-	const int outputHeight = registered.Height();
 	const bool isColor = !registered.IsMonochrome();
-
-	PIXELDISPATCHVECTOR dispatches;
-	dispatches.reserve(16);
-
-	const auto clearPixelsUnder = [&](const int x, const int y)
-	{
-		dispatches.clear();
-		ComputePixelDispatch(transform.transform(QPointF(x, y)), transform.m_lPixelSizeMultiplier, dispatches);
-		for (const CPixelDispatch& pixel : dispatches)
+	forEachIncompletePixel(transform, width, height, margin, registered.Width(), registered.Height(), [&registered, isColor](const int x, const int y)
 		{
-			if (pixel.m_fPercentage < MinimumFraction || pixel.m_lX < 0 || pixel.m_lX >= outputWidth
-				|| pixel.m_lY < 0 || pixel.m_lY >= outputHeight)
-				continue;
 			if (isColor)
-				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0, 0.0, 0.0);
+				registered.SetPixel(x, y, 0.0, 0.0, 0.0);
 			else
-				registered.SetPixel(pixel.m_lX, pixel.m_lY, 0.0);
-		}
-	};
-
-	// Ring -1 is just outside of the frame, 0 is its outermost row or column
-	for (int ring = -1; ring < margin; ++ring)
-	{
-		const int right = width - 1 - ring;
-		const int bottom = height - 1 - ring;
-		for (int x = ring; x <= right; ++x)
-		{
-			clearPixelsUnder(x, ring);
-			clearPixelsUnder(x, bottom);
-		}
-		for (int y = ring; y <= bottom; ++y)
-		{
-			clearPixelsUnder(ring, y);
-			clearPixelsUnder(right, y);
-		}
-	}
+				registered.SetPixel(x, y, 0.0);
+		});
 }
 
 /* ------------------------------------------------------------------- */
@@ -2323,6 +2286,8 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 					m_pOutput = std::make_shared<C32BitFloatGrayBitmap>();
 
 				m_pOutput->Init(m_rcResult.width(), m_rcResult.height());
+				if (pTaskInfo->m_Method == MBP_FASTAVERAGE)
+					nrCoveringLights.assign(static_cast<size_t>(m_rcResult.width()) * m_rcResult.height(), 0);
 			}
 		}
 
@@ -2347,10 +2312,9 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			}
 
 			//
-			// Some methods must keep the incomplete pixels: entropy average takes into account how much
-			// of them the frame covers, fast average divides by the number of frames, zeros included
-			// (or by the coverage for Bayer drizzle), and for the maximum a pixel that is too dark does
-			// no harm.
+			// Some methods don't need this: entropy average takes into account how much of these pixels
+			// the frame covers, fast average has its own way to leave them out (see below), and for the
+			// maximum a pixel that is too dark does no harm.
 			//
 			if (!isMixedStack && pTaskInfo->m_Method != MBP_ENTROPYAVERAGE && pTaskInfo->m_Method != MBP_FASTAVERAGE && pTaskInfo->m_Method != MBP_MAXIMUM)
 			{
@@ -2368,9 +2332,25 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 				ShiftAndSubtract(StackTask.m_pTempBitmap, m_pComet, subBar(m_pProgress), -PixTransform.m_fXCometShift, -PixTransform.m_fYCometShift);
 			}
 
+			//
+			// The averages need to know which pixels the light covers, to leave it out for the others.
+			// With Bayer drizzle each pixel gets only some of the colours from a light, so these are added as
+			// they are.  AdjustBayerDrizzleCoverage() corrects that in the end.
+			//
+			const auto findCoverage = [&]() -> DSS::FrameCoverage
+			{
+				if (isMixedStack)
+					return DSS::FrameCoverage::ofPixels(*StackTask.m_pTempBitmap);
+				if (pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_RAWBAYER)
+					return DSS::FrameCoverage::everything(m_rcResult.width(), m_rcResult.height());
+				return DSS::FrameCoverage::ofFrame(PixTransform, pBitmap->Width(), pBitmap->Height(), margin, m_rcResult.width(), m_rcResult.height());
+			};
+			const bool isFastAverage = pTaskInfo->m_Method == MBP_FASTAVERAGE;
+			const DSS::FrameCoverage coverage = isFastAverage ? findCoverage() : DSS::FrameCoverage::everything(0, 0);
+
 			// First try AVX accelerated code, if not supported -> run conventional code.
 			AvxAccumulation avxAccumulation(m_rcResult, *pTaskInfo, *StackTask.m_pTempBitmap, m_pOutput, avxEntropy);
-			const int avxResult = avxAccumulation.accumulate(m_lNrStacked);
+			const int avxResult = avxAccumulation.accumulate(coverage, nrCoveringLights);
 
 			if (this->pTaskInfo->m_Method == MBP_FASTAVERAGE)
 			{
@@ -2379,29 +2359,34 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 					// Use the result to average
 					for (int j = 0; j < m_rcResult.height(); j++)
 					{
-						for (int i = 0; i < m_rcResult.width(); i++)
+						for (const auto [begin, end] : coverage.row(j))
 						{
-							if (bColor)
+							for (int i = begin; i < end; i++)
 							{
-								double			fOutRed, fOutGreen, fOutBlue;
-								double			fNewRed, fNewGreen, fNewBlue;
+								std::uint16_t& nrLights = nrCoveringLights[static_cast<size_t>(j) * m_rcResult.width() + i];
+								if (bColor)
+								{
+									double			fOutRed, fOutGreen, fOutBlue;
+									double			fNewRed, fNewGreen, fNewBlue;
 
-								m_pOutput->GetPixel(i, j, fOutRed, fOutGreen, fOutBlue);
-								StackTask.m_pTempBitmap->GetPixel(i, j, fNewRed, fNewGreen, fNewBlue);
-								fOutRed = (fOutRed * m_lNrStacked + fNewRed) / static_cast<double>((m_lNrStacked + 1));
-								fOutGreen = (fOutGreen * m_lNrStacked + fNewGreen) / static_cast<double>((m_lNrStacked + 1));
-								fOutBlue = (fOutBlue * m_lNrStacked + fNewBlue) / static_cast<double>((m_lNrStacked + 1));
-								m_pOutput->SetPixel(i, j, fOutRed, fOutGreen, fOutBlue);
-							}
-							else
-							{
-								double			fOutGray;
-								double			fNewGray;
+									m_pOutput->GetPixel(i, j, fOutRed, fOutGreen, fOutBlue);
+									StackTask.m_pTempBitmap->GetPixel(i, j, fNewRed, fNewGreen, fNewBlue);
+									fOutRed = (fOutRed * nrLights + fNewRed) / (nrLights + 1.0);
+									fOutGreen = (fOutGreen * nrLights + fNewGreen) / (nrLights + 1.0);
+									fOutBlue = (fOutBlue * nrLights + fNewBlue) / (nrLights + 1.0);
+									m_pOutput->SetPixel(i, j, fOutRed, fOutGreen, fOutBlue);
+								}
+								else
+								{
+									double			fOutGray;
+									double			fNewGray;
 
-								m_pOutput->GetPixel(i, j, fOutGray);
-								StackTask.m_pTempBitmap->GetPixel(i, j, fNewGray);
-								fOutGray = (fOutGray * m_lNrStacked + fNewGray) / static_cast<double>((m_lNrStacked + 1));
-								m_pOutput->SetPixel(i, j, fOutGray);
+									m_pOutput->GetPixel(i, j, fOutGray);
+									StackTask.m_pTempBitmap->GetPixel(i, j, fNewGray);
+									fOutGray = (fOutGray * nrLights + fNewGray) / (nrLights + 1.0);
+									m_pOutput->SetPixel(i, j, fOutGray);
+								}
+								++nrLights;
 							}
 						}
 					}
@@ -2450,6 +2435,8 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 					return masterLight->AddBitmap(tempBitmap.get(), nullptr);
 				};
 //				m_pMasterLight->AddBitmap(StackTask.m_pTempBitmap.get(), subBar(m_pProgress));
+				if (pTaskInfo->m_Method == MBP_AUTOADAPTIVE)
+					m_pMasterLight->addCoverage(findCoverage());
 				futureForWrite = std::async(std::launch::async, writeTask, StackTask.m_pTempBitmap);
 			}
 
@@ -3078,6 +3065,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 	// Clear everything
 	m_pOutput.reset();
 	m_pEntropyCoverage.reset();
+	nrCoveringLights = {};
 
 	if (!bResult)
 		rpBitmap.reset();

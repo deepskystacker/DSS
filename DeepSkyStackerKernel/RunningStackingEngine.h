@@ -10,7 +10,8 @@ class LightFrameInfo;
 class CRunningStackingEngine
 {
 private:
-	std::shared_ptr<CMemoryBitmap> m_pStackedBitmap{};
+	std::shared_ptr<CMemoryBitmap> m_pStackedBitmap{};	// The sum of the images
+	std::vector<std::uint16_t> nrCovering;	// How many of them cover each pixel of it
 	std::shared_ptr<CMemoryBitmap> m_pPublicBitmap{};
 	std::unique_ptr<BackgroundCalibrator> backgroundCalibration{};
 	int m_lNrStacked{ 0 };
@@ -44,6 +45,7 @@ public:
 	void Clear()
 	{
 		m_pStackedBitmap.reset();
+		nrCovering.clear();
 		m_pPublicBitmap.reset();
 		m_lNrStacked = 0;
 		m_fTotalExposure = 0;

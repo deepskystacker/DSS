@@ -1,5 +1,5 @@
-Welcome to DeepSkyStacker 6.3.2
-===============================
+Welcome to DeepSkyStacker 6.3.3 Beta 1
+======================================
 
 Reporting problems:
 
@@ -13,6 +13,61 @@ Known problems:
    then the exposure is set to zero.   This would be a lot of work to fix as it would require us to implement our own
    custom edit control for the table cell.
    This is considered a LOW priority issue - if anyone wants to develop code to do this a pull request will be considered.
+
+Changes for DeepSkyStacker 6.3.3 Beta 1
+=======================================
+
+1.  Light frames taken with different cameras and/or telescopes can now be stacked together.   Turn on "Stack images
+    from different cameras or telescopes" on the Light tab of the Stacking Settings (it is off by default).   The
+    light frames are aligned by plate-solving instead of by matching stars, lens distortion is corrected, and they are
+    all resampled to the scale of the reference frame.
+    - Put the images of each camera and telescope, with their calibration frames, in a group of their own.   There
+      must be no checked images in the Main Group.
+    - Plate-solving is turned on with this setting, and every light frame must have been plate-solved.   Light frames
+      that were registered by an earlier release must be registered again.
+    - If you don't choose a reference frame, the best light frame of the camera and telescope with the finest image
+      scale is used.   The percentage of frames to stack applies to each camera and telescope separately.
+    - Bayer Drizzle is replaced by bilinear interpolation for these stacks.
+    - Not possible yet: Mosaic mode, different cameras or telescopes for the same filter in Channel Combination, and
+      stacking monochrome and colour light frames together.   The Entropy Weighted Average and comet stacking can't be
+      used either.   A message is displayed in each case.
+    - The brightness of the images isn't matched yet, so if it differs much between the cameras or telescopes the
+      result may not be good, particularly with the Kappa-Sigma methods.
+
+2.  The image list has a new Scale column, which displays the image scale in arc seconds per pixel of light frames that
+    have been plate-solved.   There is a warning before stacking if the scales differ by more than 1%, unless this is
+    expected because of the new setting or because the frames are for different filters of a Channel Combination.
+
+3.  The check that the checked images can be used together has been improved:
+    - The message now names the files and groups that don't match.
+    - Images that don't match are now found in every group.   Previously a mismatch in one group could be missed if
+      there was another group after it.
+    - Batch stacking and DeepSkyStackerCL now make this check too, so file lists with images that don't match are now
+      reported as an error.
+    - Images from different cameras can be registered together if they are in different groups.
+
+4.  The Average and Auto Adaptive Weighted Average methods now ignore light frames that don't cover a pixel, in all
+    stacks, and so does DeepSkyStackerLive.   Previously these counted as black, so the parts of the image that only
+    some of the light frames cover, such as the edges of a dithered stack, were too dark.   Now they are as bright as
+    the rest of the image, but they have more noise as fewer light frames are used there.   The rest of the image
+    isn't affected.
+
+5.  Bug fix: With the Kappa-Sigma Clipping and Median Kappa-Sigma Clipping methods, the last columns at the right-hand
+    edge of the image (up to 15) were not clipped properly if its width was not a multiple of 16, so satellite trails
+    and hot pixels could remain there.
+
+6.  Bug fix: Kappa-Sigma Clipping could occasionally produce black pixels when stacking images with floating point
+    pixels.
+
+7.  Bug fix: Light frames could be calibrated with calibration frames of a different image size.   This is no longer
+    possible.
+
+8.  Bug fix: If there were calibration frames of several groups in the same folder, the master file of one group could
+    overwrite that of another, and was then used for both.   Now the group number is added to the file name if that
+    would happen.   Existing master files can still be used.
+
+9.  Bug fix: If only some of the groups had offset/bias frames, the wrong black point could be used for the RAW files of
+    the other groups.
 
 Changes for DeepSkyStacker 6.3.2
 ================================

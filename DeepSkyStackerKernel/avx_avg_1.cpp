@@ -37,6 +37,8 @@
 #include "dssrect.h"
 #include "avx_includes.h"
 #include "avx_avg.h"
+#include "FrameCoverage.h"
+#include "TaskInfo.h"
 #include "avx_simd_check.h"
 
 AvxAccumulation::AvxAccumulation(const DSSRect& resultRect, const CTaskInfo& tInfo, CMemoryBitmap& tempbm, std::shared_ptr<CMemoryBitmap> outbm, AvxEntropy& entroinfo) noexcept :
@@ -51,7 +53,15 @@ AvxAccumulation::AvxAccumulation(const DSSRect& resultRect, const CTaskInfo& tIn
 
 int AvxAccumulation::accumulate(const int nrStackedBitmaps)
 {
+	std::vector<std::uint16_t> nrCovering;
+	if (taskInfo.m_Method == MBP_FASTAVERAGE)
+		nrCovering.assign(static_cast<size_t>(resultWidth) * resultHeight, static_cast<std::uint16_t>(nrStackedBitmaps));
+	return accumulate(DSS::FrameCoverage::everything(resultWidth, resultHeight), nrCovering);
+}
+
+int AvxAccumulation::accumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering)
+{
 	if (!avxEnabled)
 		return 1;
-	return avxAccumulate(nrStackedBitmaps);
+	return avxAccumulate(coverage, nrCovering);
 }

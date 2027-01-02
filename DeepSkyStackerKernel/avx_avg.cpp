@@ -40,6 +40,7 @@
 #include "avx_support.h"
 #include "avx_bitmap_util.h"
 #include "TaskInfo.h"
+#include "FrameCoverage.h"
 #include "ztrace.h"
 
 // *********************************************************************************************
@@ -47,12 +48,12 @@
 // There is a static type check below.
 // *********************************************************************************************
 
-int AvxAccumulation::avxAccumulate(const int nrStackedBitmaps)
+int AvxAccumulation::avxAccumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering)
 {
 	int rval = 1;
-	if (   doAccumulate<std::uint16_t, float>(nrStackedBitmaps) == 0
-		|| doAccumulate<std::uint32_t, float>(nrStackedBitmaps) == 0
-		|| doAccumulate<float, float>(nrStackedBitmaps) == 0)
+	if (   doAccumulate<std::uint16_t, float>(coverage, nrCovering) == 0
+		|| doAccumulate<std::uint32_t, float>(coverage, nrCovering) == 0
+		|| doAccumulate<float, float>(coverage, nrCovering) == 0)
 	{
 		rval = 0;
 	}
@@ -60,7 +61,7 @@ int AvxAccumulation::avxAccumulate(const int nrStackedBitmaps)
 }
 
 template <class T_IN, class T_OUT>
-int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
+int AvxAccumulation::doAccumulate(const DSS::FrameCoverage& coverage, std::vector<std::uint16_t>& nrCovering)
 {
 	// Output bitmap is always float
 	if constexpr (!std::is_same<T_OUT, float>::value)
@@ -87,73 +88,62 @@ int AvxAccumulation::doAccumulate(const int nrStackedBitmaps)
 
 	if (taskInfo.m_Method == MBP_FASTAVERAGE)
 	{
-		const __m256 nrStacked = _mm256_set1_ps(static_cast<float>(nrStackedBitmaps));
-		const __m256 nrStacked1 = _mm256_set1_ps(static_cast<float>(nrStackedBitmaps + 1));
+		const size_t nrPixels = static_cast<size_t>(resultWidth) * resultHeight;
+		if (nrCovering.size() != nrPixels)
+			return 1;
 
-		const auto accumulate = [&nrStacked, &nrStacked1](const T_IN* pIn, T_OUT* pOut) -> void
+		// The running average of one colour for the pixels of a row from begin to end:
+		// (oldColor * n + newColor) / (n + 1), n being the number of bitmaps that cover the pixel so far.
+		const auto average = [](const T_IN* pIn, T_OUT* pOut, const std::uint16_t* pNr, const int nrColumns) -> void
 		{
-			const auto [newColorLo8, newColorHi8] = AvxSupport::read16PackedSingle(pIn);
-			const auto [oldColorLo8, oldColorHi8] = AvxSupport::read16PackedSingle(pOut);
-			// If T_OUT != float, then we need to change these lines (below too).
-			_mm256_storeu_ps(pOut,     _mm256_div_ps(_mm256_fmadd_ps(oldColorLo8, nrStacked, newColorLo8), nrStacked1)); // (oldColor * nrStacked + newColor) / (nrStacked + 1)
-			_mm256_storeu_ps(pOut + 8, _mm256_div_ps(_mm256_fmadd_ps(oldColorHi8, nrStacked, newColorHi8), nrStacked1));
+			const __m256 one = _mm256_set1_ps(1.0f);
+			int n = 0;
+			for (; n + static_cast<int>(vectorLen) <= nrColumns; n += static_cast<int>(vectorLen), pIn += vectorLen, pOut += vectorLen, pNr += vectorLen)
+			{
+				const auto [newColorLo8, newColorHi8] = AvxSupport::read16PackedSingle(pIn);
+				const auto [oldColorLo8, oldColorHi8] = AvxSupport::read16PackedSingle(pOut);
+				const auto [nrLo8, nrHi8] = AvxSupport::read16PackedSingle(pNr);
+				// If T_OUT != float, then we need to change these lines (below too).
+				_mm256_storeu_ps(pOut,     _mm256_div_ps(_mm256_fmadd_ps(oldColorLo8, nrLo8, newColorLo8), _mm256_add_ps(nrLo8, one)));
+				_mm256_storeu_ps(pOut + 8, _mm256_div_ps(_mm256_fmadd_ps(oldColorHi8, nrHi8, newColorHi8), _mm256_add_ps(nrHi8, one)));
+			}
+			// The remaining pixels
+			for (; n < nrColumns; ++n, ++pIn, ++pOut, ++pNr)
+			{
+				const float nr = static_cast<float>(*pNr);
+				float newColor;
+				if constexpr (std::is_same_v<T_IN, std::uint32_t>)
+					newColor = static_cast<float>(*pIn >> 16);
+				else
+					newColor = static_cast<float>(*pIn);
+				*pOut = std::fma(*pOut, nr, newColor) / (nr + 1.0f); // Rounded in the same way as above
+			}
 		};
 
-		if (avxTempBitmap.isColorBitmap())
-		{
-			const T_IN* pRed = avxTempBitmap.redPixels<T_IN>().data();
-			const T_IN* pGreen = avxTempBitmap.greenPixels<T_IN>().data();
-			const T_IN* pBlue = avxTempBitmap.bluePixels<T_IN>().data();
-			T_OUT* pOutRed = pColorOutput->m_Red.m_vPixels.data();
-			T_OUT* pOutGreen = pColorOutput->m_Green.m_vPixels.data();
-			T_OUT* pOutBlue = pColorOutput->m_Blue.m_vPixels.data();
+		const bool isColor = avxTempBitmap.isColorBitmap();
+		if (isColor ? pColorOutput == nullptr : (!avxTempBitmap.isMonochromeBitmap() || pGrayOutput == nullptr))
+			return 1;
 
-			for (int row = 0; row < resultHeight; ++row)
-			{
-				for (int counter = 0; counter < nrVectors; ++counter, pRed += vectorLen, pGreen += vectorLen, pBlue += vectorLen, pOutRed += vectorLen, pOutGreen += vectorLen, pOutBlue += vectorLen)
-				{
-					accumulate(pRed, pOutRed);
-					accumulate(pGreen, pOutGreen);
-					accumulate(pBlue, pOutBlue);
-				}
-				// Rest of line
-				for (int n = nrVectors * vectorLen; n < resultWidth; ++n, ++pRed, ++pGreen, ++pBlue, ++pOutRed, ++pOutGreen, ++pOutBlue)
-				{
-					if constexpr (std::is_same_v<T_IN, std::uint32_t>)
-					{
-						*pOutRed = (*pOutRed * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pRed >> 16)) / static_cast<float>(nrStackedBitmaps + 1);
-						*pOutGreen = (*pOutGreen * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pGreen >> 16)) / static_cast<float>(nrStackedBitmaps + 1);
-						*pOutBlue = (*pOutBlue * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pBlue >> 16)) / static_cast<float>(nrStackedBitmaps + 1);
-					}
-					else
-					{
-						*pOutRed = (*pOutRed * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pRed)) / static_cast<float>(nrStackedBitmaps + 1);
-						*pOutGreen = (*pOutGreen * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pGreen)) / static_cast<float>(nrStackedBitmaps + 1);
-						*pOutBlue = (*pOutBlue * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pBlue)) / static_cast<float>(nrStackedBitmaps + 1);
-					}
-				}
-			}
-			return 0;
-		}
-		if (avxTempBitmap.isMonochromeBitmap())
+		for (int row = 0; row < resultHeight; ++row)
 		{
-			const T_IN* pGray = avxTempBitmap.grayPixels<T_IN>().data();
-			T_OUT* pOut = pGrayOutput->m_vPixels.data();
-
-			for (int row = 0; row < resultHeight; ++row)
+			for (const auto [begin, end] : coverage.row(row))
 			{
-				for (int counter = 0; counter < nrVectors; ++counter, pGray += vectorLen, pOut += vectorLen)
-					accumulate(pGray, pOut);
-				// Rest of line
-				for (int n = nrVectors * vectorLen; n < resultWidth; ++n, ++pGray, ++pOut)
-					if constexpr (std::is_same_v<T_IN, std::uint32_t>)
-						*pOut = (*pOut * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pGray >> 16)) / static_cast<float>(nrStackedBitmaps + 1);
-					else
-						*pOut = (*pOut * static_cast<float>(nrStackedBitmaps) + static_cast<float>(*pGray)) / static_cast<float>(nrStackedBitmaps + 1);
+				const size_t offset = static_cast<size_t>(row) * resultWidth + begin;
+				std::uint16_t* const pNr = nrCovering.data() + offset;
+				if (isColor)
+				{
+					average(avxTempBitmap.redPixels<T_IN>().data() + offset, pColorOutput->m_Red.m_vPixels.data() + offset, pNr, end - begin);
+					average(avxTempBitmap.greenPixels<T_IN>().data() + offset, pColorOutput->m_Green.m_vPixels.data() + offset, pNr, end - begin);
+					average(avxTempBitmap.bluePixels<T_IN>().data() + offset, pColorOutput->m_Blue.m_vPixels.data() + offset, pNr, end - begin);
+				}
+				else
+					average(avxTempBitmap.grayPixels<T_IN>().data() + offset, pGrayOutput->m_vPixels.data() + offset, pNr, end - begin);
+
+				for (int n = 0; n < end - begin; ++n)
+					++pNr[n];
 			}
-			return 0;
 		}
-		return 1;
+		return 0;
 	}
 	else if (taskInfo.m_Method == MBP_MAXIMUM)
 	{
