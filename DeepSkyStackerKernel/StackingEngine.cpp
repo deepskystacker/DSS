@@ -889,10 +889,10 @@ namespace
 
 	constexpr auto QualityComp = [](const LightFrameInfo& l, const LightFrameInfo& r)
 	{
-		if (l.m_bStartingFrame)
-			return true;
-		if (r.m_bStartingFrame)
-			return false;
+		// The reference frame comes first.  But it mustn't come before itself, which a sort may
+		// ask: then the order would be invalid, and the sort might do anything.
+		if (l.m_bStartingFrame != r.m_bStartingFrame)
+			return l.m_bStartingFrame;
 		return l.quality > r.quality;
 	};
 }
