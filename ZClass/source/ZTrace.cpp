@@ -169,6 +169,36 @@ namespace
   }
 }
 
+//
+// The Debug versions for macOS and Linux are built with the address sanitizer, which
+// calls this function at the start of the program to get its default options.  The
+// environment variable ASAN_OPTIONS can still be used to override them.
+//
+// The check for container overflows is turned off, as it reports errors that aren't
+// there (such as in ZTrace::write()) if some of the libraries, like those of vcpkg and
+// Qt, are built without the sanitizer.  All the other checks are still made.
+//
+// This is here because this file is part of every DSS program: the linker would leave
+// out a file of its own in a static library, as nothing in the programs refers to it.
+//
+#if defined(Q_OS_MACOS) || defined(Q_OS_LINUX)
+#if defined(__SANITIZE_ADDRESS__)			// GCC
+#define Z_ADDRESS_SANITIZER
+#elif defined(__has_feature)				// Clang
+#if __has_feature(address_sanitizer)
+#define Z_ADDRESS_SANITIZER
+#endif
+#endif
+#endif
+
+#if defined(Z_ADDRESS_SANITIZER)
+extern "C" __attribute__((used, visibility("default"))) const char* __asan_default_options();
+extern "C" const char* __asan_default_options()
+{
+  return "detect_container_overflow=0";
+}
+#endif
+
 #define Z_MAX_THREADS 255
 int ZTrace::iClState = ZTrace::uninitialized;
 
