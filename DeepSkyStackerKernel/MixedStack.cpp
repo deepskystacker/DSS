@@ -59,9 +59,6 @@ namespace DSS
 		if (!workspace.value("Register/PlateSolve", false).toBool())
 			problems << QCoreApplication::translate("StackingEngine",
 				"Stacking images from different cameras or telescopes needs plate solving.  Enable \"Plate solve\" in the Register settings and register the light frames again");
-		if (workspace.value("Stacking/Channel_Enabled", false).toBool())
-			problems << QCoreApplication::translate("StackingEngine",
-				"Images of one filter that are from different cameras or telescopes can't be used for channel combination yet");
 		if (workspace.value("Stacking/Light_Method", static_cast<uint>(MBP_AVERAGE)).toUInt() == static_cast<uint>(MBP_ENTROPYAVERAGE))
 			problems << QCoreApplication::translate("StackingEngine",
 				"The entropy weighted average can't be used for images from different cameras or telescopes.  Choose another method on the Light tab of the Stacking settings");
@@ -103,7 +100,7 @@ namespace DSS
 	MixedStackCheck checkMixedStack(const CAllStackingTasks& tasks)
 	{
 		MixedStackCheck result;
-		if (!mixedStacksEnabled() || tasks.isChannelCombining())
+		if (!mixedStacksEnabled())
 		{
 			result.warning = describeScaleDifferences(tasks);
 			return result;
@@ -120,10 +117,17 @@ namespace DSS
 			}
 			bool isOneScale() const { return largest == 0.0 || isSameScale(smallest, largest); }
 		};
-		Range all;
-		std::map<std::uint32_t, Range> groups;
-		const CFrameInfo* first = nullptr;
-		bool sameType = true;
+		// The lights that are stacked together: those of one filter with channel combination, otherwise all
+		struct Lights
+		{
+			QString filter;
+			Range all{};
+			std::map<std::uint32_t, Range> groups{};
+			const CFrameInfo* first{ nullptr };
+			bool sameType{ true };
+		};
+		std::vector<Lights> stacks;
+		const bool channels = tasks.isChannelCombining();
 		bool anyColour = false;
 		QStringList monoFilters;
 		bool mainGroupUsed = false;
@@ -131,15 +135,21 @@ namespace DSS
 
 		for (const CTaskInfo& task : tasks.m_vTasks)
 		{
+			if (task.m_TaskType == PICTURETYPE_LIGHTFRAME && channels && !tasks.channelSettings().isUsed(task.m_filterName))
+				continue;
 			mainGroupUsed = mainGroupUsed || (task.m_groupID == 0 && !task.m_vBitmaps.empty());
 			if (task.m_TaskType != PICTURETYPE_LIGHTFRAME)
 				continue;
+			const auto isSameStack = [&](const Lights& stack) { return !channels || ChannelCombinationSettings::sameFilter(stack.filter, task.m_filterName); };
+			auto lights = std::ranges::find_if(stacks, isSameStack);
+			if (lights == stacks.end())
+				lights = stacks.insert(stacks.end(), Lights{ task.m_filterName });
 			for (const CFrameInfo& frame : task.m_vBitmaps)
 			{
-				if (first == nullptr)
-					first = &frame;
+				if (lights->first == nullptr)
+					lights->first = &frame;
 				else
-					sameType = sameType && first->IsCompatible(frame);
+					lights->sameType = lights->sameType && lights->first->IsCompatible(frame);
 				if (isColourLight(frame))
 					anyColour = true;
 				else
@@ -150,8 +160,8 @@ namespace DSS
 				const QString name = QString::fromStdU16String(frame.filePath.filename().generic_u16string());
 				if (const double scale = info.solvedPixelScale(); scale > 0.0)
 				{
-					all.add(scale);
-					groups[task.m_groupID].add(scale);
+					lights->all.add(scale);
+					lights->groups[task.m_groupID].add(scale);
 					if (!info.distortionMeasured)
 						outdated << name;
 					else if (!info.hasPresentImageSettings())
@@ -162,15 +172,19 @@ namespace DSS
 			}
 		}
 
-		const bool oneScalePerGroup = std::ranges::all_of(groups, [](const auto& group) { return group.second.isOneScale(); });
-		if (!oneScalePerGroup || (sameType && mainGroupUsed))
-			result.warning = describeScaleDifferences(tasks);
-		result.mixed = !sameType || (!all.isOneScale() && oneScalePerGroup && !mainGroupUsed);
+		for (const Lights& lights : stacks)
+		{
+			const bool oneScalePerGroup = std::ranges::all_of(lights.groups, [](const auto& group) { return group.second.isOneScale(); });
+			if (result.warning.isEmpty() && (!oneScalePerGroup || (lights.sameType && mainGroupUsed)))
+				result.warning = describeScaleDifferences(tasks);
+			result.mixed = result.mixed || !lights.sameType || (!lights.all.isOneScale() && oneScalePerGroup && !mainGroupUsed);
+		}
 		if (!result.mixed)
 			return result;
 
 		QStringList problems = mixedStackSettingProblems();
-		if (const QString filters = mixedFilterProblem(anyColour, monoFilters); !filters.isEmpty())
+		// With channel combination all the lights become grey, and the filter says what they are for
+		if (const QString filters = mixedFilterProblem(anyColour && !channels, monoFilters); !filters.isEmpty())
 			problems << filters;
 		if (tasks.IsCometAvailable() && CAllStackingTasks::GetCometStackingMode() != CSM_STANDARD)
 			problems << QCoreApplication::translate("StackingEngine", "Comet stacking can't be used for images from different cameras or telescopes");

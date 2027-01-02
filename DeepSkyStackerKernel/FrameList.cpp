@@ -753,7 +753,8 @@ namespace DSS
 				else
 					monoFilters << it->m_filterName;
 			}
-		if (const QString filters = mixedFilterProblem(anyColour, monoFilters); !filters.isEmpty())
+		// With channel combination all the lights become grey, and the filter says what they are for
+		if (const QString filters = mixedFilterProblem(anyColour && !ChannelCombinationSettings::load().enabled, monoFilters); !filters.isEmpty())
 			problems << filters;
 		return problems.isEmpty() ? QString{} : reason + "\n\n" + problems.join("\n\n");
 	}

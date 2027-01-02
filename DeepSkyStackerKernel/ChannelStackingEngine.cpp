@@ -5,6 +5,7 @@
 #include "ChannelCombinationSettings.h"
 #include "DSSProgress.h"
 #include "MemoryBitmap.h"
+#include "MixedStack.h"
 #include "FITSUtil.h"
 #include "TIFFUtil.h"
 #include "ztrace.h"
@@ -241,13 +242,21 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 			"Channel combination needs every light frame to be plate solved.  These were not:\n%1\n\nRegister the light frames again with plate solving enabled.")
 			.arg(unsolved.join('\n')));
 
+	// If the lights of any filter are from different cameras or telescopes, all the filters are stacked as mixed
+	// stacks.  The ordinary way leaves the distortion of the reference frame in the result, and the
+	// other doesn't, so the colours wouldn't match towards the edges.
+	const DSS::MixedStackCheck mixedCheck = DSS::mixedStacksEnabled() ? DSS::checkMixedStack(work) : DSS::MixedStackCheck{};
+	if (!mixedCheck.problem.isEmpty())
+		return fail(mixedCheck.problem);
+
 	// One reference frame for everything: the one chosen, else the best luminance frame,
 	// or if there is no luminance the best frame of the filter that matters most to green.
 	// Luminance has the finest detail, and the scale of the picture is its scale.  Green
 	// is the colour the eye sees most detail in, so the best second choice.  The quality
 	// scores of different filters aren't comparable, so luminance always wins, then
 	// the filter with the biggest multiplier, and the quality only decides between
-	// frames of the same filter.
+	// frames of the same filter.  In a mixed stack that is only so for the same scale, so there
+	// the finest scale comes before the quality.
 	if (referenceFrame.empty())
 	{
 		const LightFrameInfo* best = nullptr;
@@ -263,7 +272,15 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 				priority = mapping->green;
 			if (priority <= 0.0)
 				continue;
-			if (best == nullptr || priority > bestPriority || (priority == bestPriority && lfi.quality > best->quality))
+			const auto isBetter = [&lfi, &mixedCheck](const LightFrameInfo& other)
+			{
+				const double scale = lfi.solvedPixelScale() * (lfi.IsSuperPixel() ? 2 : 1);
+				const double otherScale = other.solvedPixelScale() * (other.IsSuperPixel() ? 2 : 1);
+				if (mixedCheck.mixed && !DSS::isSameScale(scale, otherScale))
+					return scale < otherScale;
+				return lfi.quality > other.quality;
+			};
+			if (best == nullptr || priority > bestPriority || (priority == bestPriority && isBetter(*best)))
 			{
 				best = &lfi;
 				bestPriority = priority;
@@ -320,6 +337,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	const auto configure = [&](CStackingEngine& engine)
 	{
 		engine.SetChannelMode(true);
+		engine.isMixedChannel = mixedCheck.mixed;
 		engine.SetReferenceFrame(referenceFrame);
 		engine.SetFileList(m_fileList);
 		engine.SetSaveCalibrated(m_bSaveCalibrated);
@@ -333,6 +351,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// as a rectangle in the coordinates of the reference frame.  Each stack takes its size from
 	// the same rectangle, whichever frames it has (in a mosaic it may only have some of the area).
 	DSSRect rect;
+	std::map<fs::path, DSS::GridCorrection> corrections;
 	{
 		CStackingEngine sizing;
 		configure(sizing);
@@ -340,6 +359,9 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		everything.ResolveTasks();
 		if (!sizing.ComputeRectangle(everything, pProgress, rect))
 			return fail(QCoreApplication::translate("StackingEngine", "The size of the colour image could not be worked out."));
+		if (mixedCheck.mixed)
+			for (const LightFrameInfo& light : sizing.bitmapsToStack)
+				corrections.emplace(light.filePath, light.gridCorrection);
 	}
 	m_rcResult = rect;
 
@@ -410,6 +432,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		// can only be compared between frames of the same filter
 		engine.SetKeptPercentage(m_fKeptPercentage);
 		engine.SetFixedRectangle(rect);
+		engine.channelCorrections = corrections;
 
 		std::shared_ptr<CMemoryBitmap> filterStack;
 		ZTRACE_RUNTIME("Channel combination: stacking filter '%s'", filter.toUtf8().constData());

@@ -75,6 +75,10 @@ namespace DSS
 	// same and nothing is in the Main Group.  Otherwise there is no way to know which
 	// calibration frames belong to which telescope.
 	//
+	// With channel combination each filter is stacked by itself, so only the lights of the same filter are
+	// compared.  It is a mixed stack if that is so for any of the filters.  The others are ignored if
+	// channel combination doesn't use them.
+	//
 	MixedStackCheck checkMixedStack(const CAllStackingTasks& tasks);
 
 	// Whether two image scales are the same, given the accuracy of a plate solution

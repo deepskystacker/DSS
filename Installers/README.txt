@@ -33,8 +33,8 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
       with a luminance filter.
     - Mosaic mode can be used.   The result is as large as necessary to contain all the light frames, in the image
       scale of the reference frame, so there is a question first if it would be very large.
-    - Not possible yet: different cameras or telescopes for the same filter in Channel Combination.   The
-      Entropy Weighted Average and comet stacking can't be used either.   A message is displayed in each case.
+    - Channel Combination can be used, also if the light frames of one filter are from different cameras or telescopes.
+    - The Entropy Weighted Average and comet stacking can't be used.   A message is displayed in each case.
     - The brightness of the images from each camera and telescope is matched automatically, using the stars that they
       have in common.   There is a warning if there are too few of these.
     - If background calibration is enabled it always uses the Offset method, whatever is selected in the settings, as

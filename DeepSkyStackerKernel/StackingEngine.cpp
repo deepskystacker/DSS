@@ -1081,9 +1081,14 @@ bool CStackingEngine::prepareMixedStack(const CAllStackingTasks& tasks)
 {
 	isMixedStack = false;
 	resultGrid = {};
-	// The check reads the registration data of all the lights, so avoid it if possible.  The filters
-	// of a channel combination are stacked in the ordinary way.
-	if (m_bChannelMode || tasks.isChannelCombining() || !DSS::mixedStacksEnabled())
+	// For channel combination stackChannels() has done the check, for all the filters together
+	if (m_bChannelMode)
+	{
+		isMixedStack = isMixedChannel;
+		return true;
+	}
+	// The check reads the registration data of all the lights, so avoid it if possible
+	if (!DSS::mixedStacksEnabled())
 		return true;
 
 	const DSS::MixedStackCheck check = DSS::checkMixedStack(tasks);
@@ -1224,7 +1229,8 @@ void CStackingEngine::computeMixedOffsets(const bool mosaic)
 			light.solvedPixelScale(), light.m_fXOffset, light.m_fYOffset, light.m_fAngle * 180.0 / std::numbers::pi);
 	}
 
-	if (!tooFarAway.isEmpty())
+	// With channel combination the engine that finds the size of the result has all the lights, and has said so
+	if (!tooFarAway.isEmpty() && !m_hasFixedRect)
 		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
 			"These light frames are too far away from the reference frame on the sky to be part of the same mosaic, so they won't be stacked:\n%1")
 			.arg(DSS::fileNamesForMessage(tooFarAway)), "", DSSBase::Severity::Warning);
@@ -1241,11 +1247,14 @@ void CStackingEngine::computeMixedOffsets(const bool mosaic)
 		stackedLights.push_back(&light);
 		lightStars.push_back({ { DSS::bestSolution(light), light.m_lWidth, light.m_lHeight }, light.fluxStars });
 	}
-	const auto corrections = DSS::measureGridCorrections(grid, lightStars);
-	for (size_t i = 0; i < corrections.size(); ++i)
+	const auto corrections = channelCorrections.empty() ? DSS::measureGridCorrections(grid, lightStars) : std::vector<DSS::GridCorrection>{};
+	for (size_t i = 0; i < stackedLights.size(); ++i)
 	{
 		LightFrameInfo& light = *stackedLights[i];
-		light.gridCorrection = corrections[i];
+		if (!corrections.empty())
+			light.gridCorrection = corrections[i];
+		else if (const auto known = channelCorrections.find(light.filePath); known != channelCorrections.end())
+			light.gridCorrection = known->second;
 		const auto& [factor, shift, measured] = light.gridCorrection;
 		if (measured)
 			ZTRACE_RUNTIME("%s: corrected by x=%.3f, y=%.3f pixels, rotation %.4f deg, scale %.6f", light.filePath.generic_u8string().c_str(),
@@ -2254,7 +2263,9 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		// The bilinear interpolation gives correct colours up to the border, but super pixels
 		// leaves the outermost pixels empty, and AHD has less to go by there.
 		const bool isBilinear = pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_BILINEAR;
-		const int margin = pInBitmap->IsCFA() && !isBilinear ? 1 : 0;
+		// With channel combination the light has been made grey already, so assume the worst.
+		const bool isGreyCFA = isMixedStack && m_bChannelMode && DSS::isColourLight(bitmapsToStack[bitmapIndex]);
+		const int margin = (pInBitmap->IsCFA() && !isBilinear) || isGreyCFA ? 1 : 0;
 
 		if (pGrayBitmap != nullptr && pTaskInfo->m_Method == MBP_FASTAVERAGE)
 		{
@@ -2718,8 +2729,9 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 	ZFUNCTRACE_RUNTIME();
 
 	mosaicSkyOffsets.clear();
-	// Channel combination scales the frames to the reference frame, and stacks each filter by itself
-	if (tasks.getStackingMode() != SM_MOSAIC || m_bChannelMode || CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
+	// Channel combination scales the frames to the reference frame, and stacks each filter by itself.  In a mixed
+	// stack that isn't a problem, as the lights are compared by way of the sky.
+	if (tasks.getStackingMode() != SM_MOSAIC || (m_bChannelMode && !isMixedStack) || CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
 		return true;
 	//
 	// In a mixed stack the sky of colour and mono lights can't be compared, so this is called for each kind.
@@ -2803,7 +2815,7 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 		auto nextFrame = std::async(std::launch::async, readFrame, indexes[0]);
 		for (size_t i = 0; i < indexes.size(); ++i)
 		{
-			const std::shared_ptr<CMemoryBitmap> bitmap = nextFrame.get();
+			std::shared_ptr<CMemoryBitmap> bitmap = nextFrame.get();
 			if (i + 1 < indexes.size())
 				nextFrame = std::async(std::launch::async, readFrame, indexes[i + 1]);
 
@@ -2823,6 +2835,8 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 			}
 			if (isMixedStack)
 			{
+				if (bitmap != nullptr && m_bChannelMode)
+					bitmap = DSS::makeStackingGrey(bitmap, 0, 0, subBar(m_pProgress));
 				if (bitmap != nullptr)
 					skyMaps[index] = DSS::measureSky(*bitmap, grid, DSS::bestSolution(lightFrame), lightFrame.IsSuperPixel() ? 2 : 1, lightFrame.brightnessFactors, cellSize);
 				continue;
@@ -2892,7 +2906,11 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 	try
 	{
 		if (m_hasFixedRect)
+		{
 			m_rcResult = m_rcFixed;
+			if (isMixedStack)
+				resultGrid = makeGrid(m_lPixelSizeMultiplier, m_rcResult);
+		}
 		else
 			bContinue = computeResultRectangle(tasks);
 
@@ -3105,8 +3123,11 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 							cfa->UseBilinear(true);
 
 						// Every light is stacked as a grey image when combining colours,
-						// at the pixel scale of the reference frame.
-						if (m_bChannelMode)
+						// at the pixel scale of the reference frame.  In a mixed stack the size
+						// stays as it is, as the resampler takes care of the scale.
+						if (m_bChannelMode && isMixedStack)
+							pBitmap = DSS::makeStackingGrey(pBitmap, 0, 0, subBar(m_pProgress));
+						else if (m_bChannelMode)
 							pBitmap = DSS::makeStackingGrey(pBitmap, lightframeInfo.StackedWidth(), lightframeInfo.StackedHeight(), subBar(m_pProgress));
 
 #if (0)
@@ -3227,9 +3248,15 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 /* ------------------------------------------------------------------- */
 
 // Whether the light is one of those that StackAll() is to stack
+// With channel combination all the lights are made grey before they are stacked
+bool CStackingEngine::isStackedInColour(const LightFrameInfo& light) const
+{
+	return !m_bChannelMode && DSS::isColourLight(light);
+}
+
 bool CStackingEngine::isStackedNow(const LightFrameInfo& light) const
 {
-	return !light.m_bDisabled && (!stackedKind.has_value() || DSS::isColourLight(light) == *stackedKind);
+	return !light.m_bDisabled && (!stackedKind.has_value() || isStackedInColour(light) == *stackedKind);
 }
 
 //
@@ -3259,24 +3286,39 @@ void CStackingEngine::measureMixedBrightness()
 	{
 		std::vector<LightFrameInfo*> lights;
 		std::vector<DSS::LightStars> stars;
+		std::list<std::vector<DSS::FluxStar>> greyStars;	// Mustn't move, as stars refers to it
 		std::vector<size_t> groupOf;
 		std::vector<const LightFrameInfo*> groups;
 		for (LightFrameInfo& light : bitmapsToStack)
 		{
-			if (light.m_bDisabled || DSS::isColourLight(light) != colour)
+			if (light.m_bDisabled || isStackedInColour(light) != colour)
 				continue;
 			const auto group = std::ranges::find_if(groups, [&](const LightFrameInfo* const first) { return isSameGroup(*first, light); });
 			groupOf.push_back(static_cast<size_t>(std::distance(groups.begin(), group)));
 			if (group == groups.end())
 				groups.push_back(&light);
 			lights.push_back(&light);
-			stars.push_back({ { DSS::bestSolution(light), light.m_lWidth, light.m_lHeight }, light.fluxStars });
+			std::span<const DSS::FluxStar> fluxStars = light.fluxStars;
+			if (m_bChannelMode)
+			{
+				// The light is made grey, see makeStackingGrey()
+				auto& grey = greyStars.emplace_back(light.fluxStars);
+				for (DSS::FluxStar& star : grey)
+					std::ranges::fill(star.flux, (star.flux[0] + star.flux[1] + star.flux[2]) / 3.0);
+				fluxStars = grey;
+			}
+			stars.push_back({ { DSS::bestSolution(light), light.m_lWidth, light.m_lHeight }, fluxStars });
 		}
 		if (groups.size() < 2)
 			continue;
 
-		// The first light is the reference frame, or else the best one
-		const auto brightness = DSS::measureBrightness(grid, stars, groupOf, 0);
+		// The others are adjusted to the reference frame.  If that isn't among these lights, to
+		// those with the finest scale.
+		size_t reference = 0;
+		if (lights.front() != &bitmapsToStack.front())
+			reference = static_cast<size_t>(std::distance(groups.begin(),
+				std::ranges::min_element(groups, {}, [](const LightFrameInfo* const light) { return light->solvedPixelScale(); })));
+		const auto brightness = DSS::measureBrightness(grid, stars, groupOf, reference);
 		for (size_t group = 0; group < groups.size(); ++group)
 		{
 			const auto& [factors, nrStars, spread, measured] = brightness[group];
@@ -3305,9 +3347,9 @@ bool CStackingEngine::stackColourAndMono(CAllStackingTasks& tasks, std::shared_p
 {
 	ZFUNCTRACE_RUNTIME();
 	const auto nrColour = static_cast<int>(std::ranges::count_if(bitmapsToStack,
-		[](const LightFrameInfo& light) { return !light.m_bDisabled && DSS::isColourLight(light); }));
+		[this](const LightFrameInfo& light) { return !light.m_bDisabled && isStackedInColour(light); }));
 	const auto nrMono = static_cast<int>(std::ranges::count_if(bitmapsToStack,
-		[](const LightFrameInfo& light) { return !light.m_bDisabled && !DSS::isColourLight(light); }));
+		[this](const LightFrameInfo& light) { return !light.m_bDisabled && !isStackedInColour(light); }));
 	measureMixedBrightness();
 	if (nrColour == 0 || nrMono == 0)
 	{

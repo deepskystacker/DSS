@@ -8,6 +8,7 @@
 #include <QAbstractTableModel>	// FrameList.h needs it
 #include <QTemporaryDir>
 #include "DSSProgress.h"
+#include "FITSUtil.h"
 #include "FrameList.h"
 #include "ColorBitmap.h"
 #include "GrayBitmap.h"
@@ -98,6 +99,7 @@ namespace
 		bool stars{ true };				// Whether it has stars to correct that with
 		double fluxError{ 1.0 };
 		double sky{ 0.0 };		// Added to the background
+		QString filter{};
 		QString imageAdjustment{};
 	};
 
@@ -111,6 +113,7 @@ namespace
 	public:
 		Workspace workspace;
 		DSS::FrameList frames;
+		std::set<int> fitsGroups;	// The images of these groups are FITS files, the others are TIFF
 
 		MixedList()
 		{
@@ -127,6 +130,9 @@ namespace
 			workspace.setValue("Stacking/Light_Iteration", 5U);
 			workspace.setValue("Stacking/BackgroundCalibration", false);
 			workspace.setValue("Stacking/PerChannelBackgroundCalibration", false);
+			workspace.setValue("FitsDDP/FITSisRAW", false);
+			workspace.setValue("FitsDDP/DataMin", 0.0);
+			workspace.setValue("FitsDDP/DataMax", 1.0);
 			workspace.setValue("RawDDP/Brightness", 1.0);
 			workspace.setValue("RawDDP/RedScale", 1.0);
 			workspace.setValue("RawDDP/BlueScale", 1.0);
@@ -145,7 +151,8 @@ namespace
 			const DSS::WCSInfo solution = solutionOf(setup);
 			const std::string name = "image" + std::to_string(++count);
 			const fs::path folder{ directory.path().toStdU16String() };
-			const fs::path file = folder / (name + ".tif");
+			const bool isFits = fitsGroups.contains(group);
+			const fs::path file = folder / (name + (isFits ? ".fits" : ".tif"));
 			C32BitFloatGrayBitmap grey;
 			C96BitFloatColorBitmap rgb;
 			CMemoryBitmap& bitmap = options.colour ? static_cast<CMemoryBitmap&>(rgb) : grey;
@@ -169,7 +176,11 @@ namespace
 						bitmap.SetPixel(x, y, make(1.0));
 				}
 			}
-			REQUIRE(WriteTIFF(file, &bitmap, nullptr, options.colour ? TF_32BITRGBFLOAT : TF_32BITGRAYFLOAT, TC_NONE));
+			bitmap.setFilterName(options.filter);
+			if (isFits)
+				REQUIRE(WriteFITS(file, &bitmap, nullptr, options.colour ? FF_32BITRGBFLOAT : FF_32BITGRAYFLOAT));
+			else
+				REQUIRE(WriteTIFF(file, &bitmap, nullptr, options.colour ? TF_32BITRGBFLOAT : TF_32BITGRAYFLOAT, TC_NONE));
 			if (type == PICTURETYPE_LIGHTFRAME)
 			{
 				RegisteredFrame registered;
@@ -213,6 +224,33 @@ namespace
 			return file;
 		}
 
+		// The stack of one filter, after a channel combination
+		std::shared_ptr<CMemoryBitmap> filterStack(const QString& filter) const
+		{
+			std::shared_ptr<CMemoryBitmap> bitmap;
+			const fs::path file = fs::path{ directory.path().toStdU16String() } / ("result_" + filter + ".tif").toStdU16String();
+			REQUIRE(ReadTIFF(file, bitmap, nullptr));
+			// A file with float values returns them multiplied by 255 / 256.  For the lights that is
+			// allowed for in the limits of the tests, but here it happens for the second time.
+			for (int y = 0; y < bitmap->Height(); ++y)
+				for (int x = 0; x < bitmap->Width(); ++x)
+				{
+					double value = 0.0;
+					bitmap->GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value);
+					bitmap->SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value * 256.0 / 255.0);
+				}
+			return bitmap;
+		}
+
+		// Red, green and blue, without luminance
+		void combineChannels()
+		{
+			DSS::ChannelCombinationSettings channels;
+			channels.enabled = true;
+			channels.useLuminance = false;
+			channels.save();
+		}
+
 		DSS::MixedStackCheck check()
 		{
 			CAllStackingTasks tasks;
@@ -225,6 +263,9 @@ namespace
 			CAllStackingTasks tasks;
 			frames.fillTasks(tasks);
 			tasks.ResolveTasks();
+			// Channel combination saves the stacks of the filters there, see filterStack()
+			engine.OverrideIntermediateFileFormat(IFF_TIFF);
+			engine.SetOutputFile(fs::path{ directory.path().toStdU16String() } / "result.tif");
 			std::shared_ptr<CMemoryBitmap> result;
 			if (!engine.StackLightFrames(tasks, nullptr, result))
 				return nullptr;
@@ -630,6 +671,8 @@ TEST_CASE("Lights of different brightness are matched in a mixed stack", "[Mixed
 	const bool calibrated = GENERATE(true, false);
 	CAPTURE(method, calibrated);
 	MixedList list;
+	list.fitsGroups = GENERATE(std::set<int>{}, std::set<int>{ 2 }, std::set<int>{ 1, 2 });
+	CAPTURE(list.fitsGroups);
 	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
 	list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", calibrated);
 	// Linear and rational would change the scale again, so mixed stacks always use an offset
@@ -729,6 +772,8 @@ TEST_CASE("A mosaic of lights from different setups", "[MixedStack][MixedMosaic]
 	const auto mode = GENERATE(BCM_PERCHANNEL, BCM_RGB);
 	CAPTURE(method, mode);
 	MixedList list;
+	list.fitsGroups = GENERATE(std::set<int>{}, std::set<int>{ 2 }, std::set<int>{ 1, 2 });
+	CAPTURE(list.fitsGroups);
 	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
 	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
 	list.workspace.setValue(mode == BCM_RGB ? "Stacking/BackgroundCalibration" : "Stacking/PerChannelBackgroundCalibration", true);
@@ -778,6 +823,8 @@ TEST_CASE("Lights on the other side of the sky aren't part of a mosaic", "[Mixed
 TEST_CASE("A mosaic of colour and mono lights", "[MixedStack][MixedMosaic]")
 {
 	MixedList list;
+	list.fitsGroups = GENERATE(std::set<int>{}, std::set<int>{ 2 }, std::set<int>{ 1, 2 });
+	CAPTURE(list.fitsGroups);
 	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
 	list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", true);
 	list.add(1, MosaicReference, { .quality = 300.0, .colour = true });
@@ -801,5 +848,156 @@ TEST_CASE("A mosaic of colour and mono lights", "[MixedStack][MixedMosaic]")
 		CHECK(std::abs(red - SkyLevel) < 1.0);
 		CHECK(std::abs(green - SkyLevel) < 1.0);
 		CHECK(std::abs(blue - SkyLevel) < 1.0);
+	}
+}
+
+namespace
+{
+	std::array<double, 3> colourAt(const CMemoryBitmap& bitmap, const int x, const int y)
+	{
+		std::array<double, 3> value{};
+		bitmap.GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value[0], value[1], value[2]);
+		return value;
+	}
+}
+
+TEST_CASE("Which channel combinations are mixed stacks", "[MixedStack][MixedChannel]")
+{
+	MixedList list;
+	list.combineChannels();
+	list.add(1, Fine, { .filter = "G" });
+	list.add(1, Fine, { .filter = "B" });
+	list.add(2, Coarse, { .filter = "R" });
+	// Each filter has only one setup
+	CHECK_FALSE(list.check().mixed);
+
+	SECTION("A filter that isn't used doesn't matter")
+	{
+		list.add(1, Fine, { .filter = "Other" });
+		list.add(2, Coarse, { .solved = false, .filter = "Other" });
+		CHECK_FALSE(list.check().mixed);
+		CHECK(list.check().problem.isEmpty());
+	}
+	SECTION("A filter with two setups")
+	{
+		list.add(1, Fine, { .filter = "r" });
+		CHECK(list.check().mixed);
+		CHECK(list.check().problem.isEmpty());
+		CHECK(list.frames.whyIncompatible(false).isEmpty());
+		list.workspace.setValue(DSS::MixedImagesKey, false);
+		CHECK_FALSE(list.check().mixed);
+		CHECK_FALSE(list.frames.whyIncompatible(false).isEmpty());
+	}
+	SECTION("A light that can't be used")
+	{
+		list.add(1, Fine, { .measured = false, .filter = "R" });
+		CHECK(list.check().problem.contains("image4.tif"));
+	}
+}
+
+TEST_CASE("A filter with two setups is combined with the others", "[MixedStack][MixedChannel]")
+{
+	const auto method = GENERATE(MBP_AVERAGE, MBP_MAXIMUM);
+	// A Bayer camera isn't tested here, but its lights are made grey first as well
+	CAPTURE(method);
+	MixedList list;
+	list.fitsGroups = GENERATE(std::set<int>{}, std::set<int>{ 2 }, std::set<int>{ 1, 2 });
+	CAPTURE(list.fitsGroups);
+	list.combineChannels();
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
+	// The reference frame is the green one with the finest scale, which isn't the best one
+	list.add(2, Coarse, { .quality = 300.0, .filter = "G" });
+	list.add(1, Fine, { .quality = 100.0, .filter = "G" });
+	list.add(1, Fine, { .filter = "R" });
+	list.add(2, Coarse, { .brightness = 0.4, .filter = "R" });
+	// The position errors of a filter must be corrected to match the others
+	list.add(1, Fine, { .solutionError = 0.6, .filter = "B" });
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	CAPTURE(recorder.messages.join("|").toStdString());
+	REQUIRE(result != nullptr);
+	REQUIRE(result->Width() == Fine.width);
+	REQUIRE(result->Height() == Fine.height);
+	REQUIRE_FALSE(result->IsMonochrome());
+
+	double brightest = 0.0, redError = 0.0, blueError = 0.0;
+	for (int y = 3; y < result->Height() - 3; ++y)
+		for (int x = 3; x < result->Width() - 3; ++x)
+		{
+			const auto [red, green, blue] = colourAt(*result, x, y);
+			brightest = std::max(brightest, green);
+			redError = std::max(redError, std::abs(red - green));
+			blueError = std::max(blueError, std::abs(blue - green));
+		}
+	CAPTURE(brightest, redError, blueError);
+	CHECK(brightest > 50.0);
+	CHECK(redError < 0.04 * brightest);
+	// That of an uncorrected position would be several times as large
+	CHECK(blueError < 0.04 * brightest);
+	for (const char* const filter : { "R", "G", "B" })
+	{
+		CAPTURE(filter);
+		const auto stack = list.filterStack(filter);
+		REQUIRE(stack->Width() == Fine.width);
+		CHECK(largestError(*stack, Fine) < 4.0);
+	}
+}
+
+TEST_CASE("Channel combination without a mixed filter isn't changed by the setting", "[MixedStack][MixedChannel]")
+{
+	std::array<std::shared_ptr<CMemoryBitmap>, 2> results;
+	for (const bool enabled : { false, true })
+	{
+		MixedList list;
+		list.combineChannels();
+		list.workspace.setValue(DSS::MixedImagesKey, enabled);
+		list.add(1, Fine, { .filter = "G" });
+		list.add(1, Fine, { .filter = "R" });
+		list.add(2, { 80, 60, 4.0 }, { .filter = "B" });
+		MessageRecorder recorder;
+		CStackingEngine engine;
+		results[enabled ? 1 : 0] = list.stack(engine);
+		CAPTURE(recorder.messages.join("|").toStdString());
+		REQUIRE(results[enabled ? 1 : 0] != nullptr);
+	}
+	REQUIRE(results[0]->Width() == results[1]->Width());
+	REQUIRE(results[0]->Height() == results[1]->Height());
+	int nrDifferent = 0;
+	for (int y = 0; y < results[0]->Height(); ++y)
+		for (int x = 0; x < results[0]->Width(); ++x)
+			if (colourAt(*results[0], x, y) != colourAt(*results[1], x, y))
+				++nrDifferent;
+	CHECK(nrDifferent == 0);
+}
+
+TEST_CASE("A mosaic with a mixed filter", "[MixedStack][MixedChannel][MixedMosaic]")
+{
+	MixedList list;
+	list.combineChannels();
+	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
+	list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", true);
+	for (const char* const filter : { "R", "G", "B" })
+	{
+		list.add(1, MosaicReference, { .filter = filter });
+		list.add(2, MosaicMiddle, { .brightness = 0.5, .sky = 7.0, .filter = filter });
+	}
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	CAPTURE(recorder.messages.join("|").toStdString());
+	REQUIRE(result != nullptr);
+	const DSSRect area = mosaicArea(MosaicReference, { MosaicReference, MosaicMiddle });
+	CHECK(result->Width() == area.width());
+	CHECK(result->Height() == area.height());
+	// The combined image has no sky, so look for seams in the stacks of the filters
+	for (const char* const filter : { "R", "G", "B" })
+	{
+		CAPTURE(filter);
+		const auto stack = list.filterStack(filter);
+		REQUIRE(stack->Width() == area.width());
+		const MosaicErrors errors = mosaicErrors(*stack, MosaicReference, area);
+		CHECK(errors.sky < 0.1);
+		CHECK(errors.stars < 5.0);
 	}
 }

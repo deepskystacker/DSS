@@ -176,6 +176,11 @@ private:
 	bool m_bChannelMode{ false };
 	bool m_hasFixedRect{ false };
 	DSSRect m_rcFixed{};
+	// For channel combination: whether any of the filters is a mixed stack.  Then all of them are stacked in
+	// that way, so that they have the same grid.  The corrections are those of the lights of all the filters
+	// together, so that the colours match.
+	bool isMixedChannel{ false };
+	std::map<fs::path, DSS::GridCorrection> channelCorrections{};
 	// The lights are of different cameras or telescopes, so they are aligned by their plate
 	// solutions and resampled to resultGrid (see MixedStack.h)
 	bool isMixedStack{ false };
@@ -238,6 +243,7 @@ private:
 	void	computeMixedOffsets(bool mosaic);
 	std::optional<DSSRect> computeMixedMosaicRectangle() const;
 	void	measureMixedBrightness();
+	bool	isStackedInColour(const LightFrameInfo& light) const;
 	bool	isStackedNow(const LightFrameInfo& light) const;
 	bool	stackColourAndMono(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 	DSS::WCSInfo makeGrid(double pixelSizeMultiplier, const DSSRect& rect) const;
