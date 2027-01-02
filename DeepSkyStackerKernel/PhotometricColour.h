@@ -96,7 +96,7 @@ namespace DSS
 		double dec{ 0.0 };
 		double radius{ 0.0 };
 	};
-	SkyArea skyArea(const TanSipSolution& solution, int width, int height);
+	SkyArea skyArea(const WCSInfo& solution, int width, int height);
 
 	//
 	// Compare the colours of the stars in the image with those in the catalogue.  The gains make a star like
@@ -104,6 +104,6 @@ namespace DSS
 	//
 	// The image must be linear, in colour, and normalised to the range [0.0, 1.0].
 	//
-	ColourCalibration calibrateColour(const StackedBitmap& bitmap, const TanSipSolution& solution,
+	ColourCalibration calibrateColour(const StackedBitmap& bitmap, const WCSInfo& solution,
 		const std::vector<CatalogueStar>& catalogue);
 }

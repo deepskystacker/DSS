@@ -970,6 +970,9 @@ namespace DSS
 			RegisteredFrame previous;
 			previous.LoadRegisteringInfo(file);
 			regFrame.solvedWCS = previous.solvedWCS;
+			regFrame.solvedSip = previous.solvedSip;
+			regFrame.fluxStars = previous.fluxStars;
+			regFrame.distortionMeasured = previous.distortionMeasured;
 			regFrame.plateSolveTried = previous.plateSolveTried;
 			regFrame.whiteBalance = previous.whiteBalance;
 

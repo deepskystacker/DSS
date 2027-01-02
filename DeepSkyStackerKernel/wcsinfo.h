@@ -59,6 +59,17 @@ namespace DSS
 		QString cunit1, cunit2;
 	};
 
+	// One term, coefficient * u^p * v^q, of a SIP distortion polynomial
+	struct SipTerm
+	{
+		int p, q;
+		double a, b;	// Coefficients for the first and second axis
+	};
+
+	//
+	// A plate solution: a TAN projection, optionally with the distortion of the
+	// lens as SIP terms, as in FITS files (Shupe et al, "The SIP Convention").
+	//
 	class WCSInfo
 	{
 	public:
@@ -87,6 +98,29 @@ namespace DSS
 		MatrixSource matrixSource{ MatrixSource::None };
 		bool ok{ false };
 
+		//
+		// The distortion, which most solutions don't have.  Distortion terms in a
+		// FITS header aren't read, only those found by fitTanSip() are used.
+		//
+		// With (u, v) the pixel offsets from CRPIX, the CD matrix is applied to
+		// (u + A(u, v), v + B(u, v)).  The inverse terms (AP, BP) take the result
+		// of applying the inverse CD matrix, (U, V), back to
+		// (U + AP(U, V), V + BP(U, V)).
+		//
+		int sipOrder{ 0 };					// Of A and B, 0 if there is no distortion
+		int sipInverseOrder{ 0 };			// Of AP and BP, 0 if there is no distortion
+		std::vector<SipTerm> sipForward;	// A and B
+		std::vector<SipTerm> sipInverse;	// AP and BP
+
+		bool hasDistortion() const
+		{
+			return !sipForward.empty();
+		}
+
+		// Only the reference point and the CD matrix.  Note that this isn't the
+		// best solution without distortion: that would have another CD matrix.
+		WCSInfo withoutDistortion() const;
+
 		// Populates the reference point and CD matrix from FITS keywords,
 		// deriving the CD matrix from CDELT + PC or CDELT + CROTA2 if there
 		// are no CD keywords.  Sets and returns ok, which is true only for
@@ -95,7 +129,8 @@ namespace DSS
 
 		// The keywords that describe this solution in a FITS file whose rows
 		// are stored top-down (as DSS writes them).  The inverse of
-		// setFromKeywords() followed by toBitmapCoordinates().
+		// setFromKeywords() followed by toBitmapCoordinates().  They don't include
+		// any distortion terms.
 		WCSKeywords toKeywords() const;
 
 		// True for any keyword that forms part of a WCS solution, including
@@ -107,10 +142,12 @@ namespace DSS
 		// reversed if the file is stored bottom-up.  height is NAXIS2.
 		void toBitmapCoordinates(int height, bool bottomUp);
 
+		// This and worldToPixel() include the distortion, if there is any
 		std::tuple<double, double> pixelToWorld(double x, double y) const;
 
 		// Returns nullopt if the CD matrix is singular or the position is
-		// not on the visible hemisphere of the tangent plane.
+		// not on the visible hemisphere of the tangent plane.  With distortion
+		// also for a position so far outside the image that its terms aren't valid.
 		std::optional<std::tuple<double, double>> worldToPixel(double ra, double dec) const;
 
 		double rotationAngle() const;
@@ -134,37 +171,21 @@ namespace DSS
 			int renderedWidth, int renderedHeight, double binning = 1.0, int referenceBinning = 1) const;
 	};
 
-	// One term, coefficient * u^p * v^q, of a SIP distortion polynomial
-	struct SipTerm
+	// The rms errors, in pixels, that are allowed by fitTanSip()
+	struct TanSipLimits
 	{
-		int p, q;
-		double a, b;	// Coefficients for the first and second axis
-	};
-
-	//
-	// A TAN projection, with SIP distortion terms if it needs them, as written
-	// to FITS files (Shupe et al, "The SIP Convention").  With (u, v) the
-	// pixel offsets from CRPIX, the CD matrix is applied to
-	// (u + A(u, v), v + B(u, v)).  The inverse terms (AP, BP) take the result
-	// of applying the inverse CD matrix, (U, V), back to
-	// (U + AP(U, V), V + BP(U, V)).
-	//
-	struct TanSipSolution
-	{
-		WCSInfo linear;				// ok is false if there is no solution
-		int order{ 0 };				// Of A and B, 0 if there is no distortion
-		int inverseOrder{ 0 };		// Of AP and BP, 0 if there is no distortion
-		std::vector<SipTerm> forward;	// A and B
-		std::vector<SipTerm> inverse;	// AP and BP
+		double plainTan{ 1.0 };		// Without any distortion terms
+		double good{ 0.25 };		// No higher order is tried once this is reached
+		double maximum{ 1.0 };		// There is no solution if it is worse than this
 	};
 
 	//
 	// Describe any pixel to sky mapping (RA and Dec in degrees, pixel centres
 	// 0-based) over an image of the given size.  A plain TAN projection is
-	// used unless its rms error exceeds one pixel, in which case distortion
-	// terms are added.
-	// linear.ok is false if the mapping can't be represented.
+	// used unless its rms error exceeds limits.plainTan, in which case
+	// distortion terms are added.
+	// ok is false if the mapping can't be represented.
 	//
-	TanSipSolution fitTanSip(int width, int height,
-		const std::function<std::tuple<double, double>(double, double)>& pixelToSky);
+	WCSInfo fitTanSip(int width, int height,
+		const std::function<std::tuple<double, double>(double, double)>& pixelToSky, const TanSipLimits& limits = {});
 }

@@ -174,16 +174,16 @@ public:
 	QString m_strDescription;
 	//
 	// Set this for a final image.  Any WCS keywords in m_ExtraInfo are then
-	// discarded, and the solution is written if there is one (linear.ok).
+	// discarded, and the solution is written if there is one (ok).
 	//
-	std::optional<DSS::TanSipSolution> plateSolution;
+	std::optional<DSS::WCSInfo> plateSolution;
 
 private :
 	bool	WriteKey(const char * szKey, double fValue, const char * szComment = nullptr);
 	bool	WriteKey(const char * szKey, int lValue, const char * szComment = nullptr);
 	bool	WriteKey(const char * szKey, const QString& szValue, const char * szComment = nullptr);
 	void	WriteAllKeys();
-	bool	WritePlateSolution(const DSS::TanSipSolution& solution);
+	bool	WritePlateSolution(const DSS::WCSInfo& solution);
 
 protected:
 	void SetFormat(int lWidth, int lHeight, FITSFORMAT FITSFormat, CFATYPE CFAType);

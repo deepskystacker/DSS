@@ -328,10 +328,10 @@ namespace DSS
 		void applyColourGains(const std::array<double, 3>& gains);
 
 		//
-		// Plate solve the image, which must not have been normalised.  linear.ok is false in the result if that
+		// Plate solve the image, which must not have been normalised.  ok is false in the result if that
 		// isn't possible.  The name of the file is only used in messages.
 		//
-		TanSipSolution plateSolve(const fs::path& file) const;
+		WCSInfo plateSolve(const fs::path& file) const;
 
 		void Clear();
 		inline bool isLinear() const

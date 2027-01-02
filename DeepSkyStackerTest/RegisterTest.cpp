@@ -748,6 +748,111 @@ TEST_CASE("White balance is kept in the info file", "[Register][InfoFile]")
 	REQUIRE(saveAndReload(QString{}).isEmpty());
 }
 
+TEST_CASE("The plate solution with distortion is kept in the info file", "[Register][InfoFile][sip]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path path = fs::path{ directory.path().toStdU16String() } / "frame.info.txt";
+
+	DSS::WCSInfo wcs;
+	wcs.crval1 = 19.9;
+	wcs.crval2 = 58.3;
+	wcs.crpix1 = 2735.5;
+	wcs.crpix2 = 1823.5;
+	wcs.cd11 = wcs.cd22 = 5e-4;
+	wcs.cd12 = 2e-4;
+	wcs.cd21 = -2e-4;
+	wcs.ok = true;
+	const double k = GENERATE(0.0, 1e-9);
+	const auto sky = [&wcs, k](const double x, const double y)
+	{
+		const double u = x - wcs.crpix1;
+		const double v = y - wcs.crpix2;
+		const double factor = 1.0 + k * (u * u + v * v);
+		return wcs.pixelToWorld(wcs.crpix1 + factor * u, wcs.crpix2 + factor * v);
+	};
+
+	RegisteredFrame frame;
+	frame.solvedWCS = wcs;
+	frame.solvedSip = DSS::fitTanSip(5472, 3648, sky, { .plainTan = 0.1, .good = 0.1, .maximum = 1.0 });
+	REQUIRE(frame.solvedSip.ok);
+	REQUIRE((frame.solvedSip.sipOrder > 0) == (k > 0.0));
+	frame.distortionMeasured = true;
+	CStar star{ 100.0, 200.0 };
+	star.m_fIntensity = 0.5;
+	star.m_fMeanRadius = star.m_fCircularity = 2.0;
+	frame.m_vStars.push_back(star);
+	frame.fluxStars.push_back({ 1000.25, 2000.5, { 1234.5, 2345.6, 345.67 } });
+	frame.fluxStars.push_back({ 3000.0, 100.0, { 12.0, 13.0, 14.0 } });
+	REQUIRE(frame.SaveRegisteringInfo(path));
+
+	SECTION("It is the same after loading")
+	{
+		RegisteredFrame loaded;
+		REQUIRE(loaded.LoadRegisteringInfo(path));
+		CHECK(loaded.distortionMeasured);
+		CHECK(loaded.solvedWCS.ok);
+		REQUIRE(loaded.solvedSip.ok);
+		CHECK(loaded.solvedSip.sipOrder == frame.solvedSip.sipOrder);
+		for (const double x : { 0.0, 2000.0, 5471.0 })
+		{
+			for (const double y : { 0.0, 1000.0, 3647.0 })
+			{
+				const auto [ra, dec] = sky(x, y);
+				const auto before = frame.solvedSip.worldToPixel(ra, dec);
+				const auto after = loaded.solvedSip.worldToPixel(ra, dec);
+				REQUIRE(before);
+				REQUIRE(after);
+				CHECK(std::get<0>(*after) == Catch::Approx(std::get<0>(*before)).margin(0.01));
+				CHECK(std::get<1>(*after) == Catch::Approx(std::get<1>(*before)).margin(0.01));
+			}
+		}
+		CHECK(loaded.m_vStars.size() == 1);
+		REQUIRE(loaded.fluxStars.size() == 2);
+		CHECK(loaded.fluxStars[0].x == Catch::Approx(1000.25));
+		CHECK(loaded.fluxStars[0].y == Catch::Approx(2000.5));
+		CHECK(loaded.fluxStars[0].flux[0] == Catch::Approx(1234.5));
+		CHECK(loaded.fluxStars[0].flux[1] == Catch::Approx(2345.6));
+		CHECK(loaded.fluxStars[0].flux[2] == Catch::Approx(345.67));
+		CHECK(loaded.fluxStars[1].flux[2] == Catch::Approx(14.0));
+	}
+
+	SECTION("A distortion that couldn't be described isn't looked for again")
+	{
+		frame.solvedSip = {};
+		REQUIRE(frame.SaveRegisteringInfo(path));
+		RegisteredFrame loaded;
+		REQUIRE(loaded.LoadRegisteringInfo(path));
+		CHECK(loaded.distortionMeasured);
+		CHECK_FALSE(loaded.solvedSip.ok);
+	}
+
+	SECTION("Files that are incomplete, or from an older version")
+	{
+		// Leave out the lines that start with this
+		const QByteArray without = GENERATE("Sip", "SipCD1_2", "SipInverseOrder");
+		QFile file{ path };
+		REQUIRE(file.open(QFile::ReadOnly | QFile::Text));
+		QByteArray contents;
+		while (!file.atEnd())
+			if (const QByteArray line = file.readLine(); !line.startsWith(without))
+				contents += line;
+		file.close();
+		REQUIRE(file.open(QFile::WriteOnly | QFile::Truncate | QFile::Text));
+		file.write(contents);
+		file.close();
+
+		RegisteredFrame loaded;
+		loaded.distortionMeasured = true;	// Must not be left as it was
+		loaded.solvedSip = frame.solvedSip;
+		REQUIRE(loaded.LoadRegisteringInfo(path));
+		CHECK_FALSE(loaded.distortionMeasured);
+		CHECK_FALSE(loaded.solvedSip.ok);
+		CHECK(loaded.fluxStars.empty());
+		CHECK(loaded.solvedWCS.ok);		// Ordinary stacks can still use it
+	}
+}
+
 // The user can choose the reference frame before anything is registered.  It used to be
 // forgotten when the list was loaded, so another frame was used without saying so.
 TEST_CASE("An unregistered reference frame is kept when a file list is loaded", "[Register][FileList]")

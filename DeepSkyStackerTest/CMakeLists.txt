@@ -41,6 +41,7 @@ set(Source_Files
     "RegisterTest.cpp"
     "RobustStatisticsTest.cpp"
     "SkyBackGroupTest.cpp"
+    "StarFluxTest.cpp"
     "TimeStampTest.cpp"
     "ChannelCombinationTest.cpp"
     "CompatibilityTest.cpp"

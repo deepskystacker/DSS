@@ -998,7 +998,7 @@ void StackedBitmap::plateSolve(CFITSWriter& fitsWriter, const DSSRect& rect, con
 	fitsWriter.plateSolution = plateSolveImage(right - left, bottom - top, luminance, bmpInfo.m_ExtraInfo, file, pProgress);
 }
 
-TanSipSolution StackedBitmap::plateSolve(const fs::path& file) const
+WCSInfo StackedBitmap::plateSolve(const fs::path& file) const
 {
 	const auto luminance = [this](const int x, const int y) -> double
 	{

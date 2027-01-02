@@ -1547,10 +1547,10 @@ bool	CFITSWriter::WriteKey(const char * szKey, const QString& szValue, const cha
 
 /* ------------------------------------------------------------------- */
 
-bool CFITSWriter::WritePlateSolution(const TanSipSolution& solution)
+bool CFITSWriter::WritePlateSolution(const WCSInfo& solution)
 {
-	const WCSKeywords keys{ solution.linear.toKeywords() };
-	const bool distorted = solution.order != 0;
+	const WCSKeywords keys{ solution.toKeywords() };
+	const bool distorted = solution.hasDistortion();
 	const QString suffix{ distorted ? "-SIP" : "" };
 
 	bool result = WriteKey("WCSAXES", 2);
@@ -1583,8 +1583,8 @@ bool CFITSWriter::WritePlateSolution(const TanSipSolution& solution)
 		return written;
 	};
 
-	result = result && writePolynomials("A", "B", solution.order, solution.forward);
-	result = result && writePolynomials("AP", "BP", solution.inverseOrder, solution.inverse);
+	result = result && writePolynomials("A", "B", solution.sipOrder, solution.sipForward);
+	result = result && writePolynomials("AP", "BP", solution.sipInverseOrder, solution.sipInverse);
 	return result;
 }
 
@@ -1809,7 +1809,7 @@ bool CFITSWriter::Open()
 				{
 					std::erase_if(m_ExtraInfo.m_vExtras,
 						[](const ExtraInfo& extra) { return WCSInfo::isWcsKeyword(extra.m_strName); });
-					if (plateSolution->linear.ok)
+					if (plateSolution->ok)
 						bResult = bResult && WritePlateSolution(*plateSolution);
 				}
 

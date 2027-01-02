@@ -977,7 +977,7 @@ namespace
 	}
 
 	// Largest errors, in pixels, of the forward and inverse transformations
-	std::pair<double, double> sipErrors(const DSS::TanSipSolution& s, int width, int height,
+	std::pair<double, double> sipErrors(const DSS::WCSInfo& s, int width, int height,
 		const std::function<std::tuple<double, double>(double, double)>& sky)
 	{
 		const auto apply = [](const std::vector<DSS::SipTerm>& terms, double x, double y)
@@ -990,6 +990,7 @@ namespace
 				}
 				return std::pair{ a, b };
 			};
+		const DSS::WCSInfo linear = s.withoutDistortion();
 		double forward = 0, inverse = 0;
 		for (int j = 0; j <= 10; ++j)
 		{
@@ -998,15 +999,15 @@ namespace
 				const double x = i * (width - 1) / 10.0;
 				const double y = j * (height - 1) / 10.0;
 				const auto [ra, dec] = sky(x, y);
-				const auto [U, V] = apply(s.forward, x - s.linear.crpix1, y - s.linear.crpix2);
-				const auto [fitRa, fitDec] = s.linear.pixelToWorld(s.linear.crpix1 + U, s.linear.crpix2 + V);
+				const auto [U, V] = apply(s.sipForward, x - linear.crpix1, y - linear.crpix2);
+				const auto [fitRa, fitDec] = linear.pixelToWorld(linear.crpix1 + U, linear.crpix2 + V);
 				forward = std::max(forward, std::hypot((fitRa - ra) * std::cos(dec * M_PI / 180.0), fitDec - dec)
-					* 3600.0 / s.linear.pixelScale());
+					* 3600.0 / linear.pixelScale());
 
-				const auto linearPixel = s.linear.worldToPixel(ra, dec);
-				const auto [u, v] = apply(s.inverse, std::get<0>(*linearPixel) - s.linear.crpix1,
-					std::get<1>(*linearPixel) - s.linear.crpix2);
-				inverse = std::max(inverse, std::hypot(u + s.linear.crpix1 - x, v + s.linear.crpix2 - y));
+				const auto linearPixel = linear.worldToPixel(ra, dec);
+				const auto [u, v] = apply(s.sipInverse, std::get<0>(*linearPixel) - linear.crpix1,
+					std::get<1>(*linearPixel) - linear.crpix2);
+				inverse = std::max(inverse, std::hypot(u + linear.crpix1 - x, v + linear.crpix2 - y));
 			}
 		}
 		return { forward, inverse };
@@ -1019,12 +1020,12 @@ TEST_CASE("TAN-SIP fit of an undistorted image has no distortion terms", "[WCS][
 	const auto sky = distortedSky(wcs, 0.0);
 	const auto s = DSS::fitTanSip(4000, 3000, sky);
 
-	REQUIRE(s.linear.ok);
-	CHECK(s.order == 0);
-	CHECK(s.forward.empty());
-	CHECK(s.inverse.empty());
-	CHECK(s.linear.cd11 == Catch::Approx(wcs.cd11));
-	CHECK(s.linear.cd22 == Catch::Approx(wcs.cd22));
+	REQUIRE(s.ok);
+	CHECK(s.sipOrder == 0);
+	CHECK(s.sipForward.empty());
+	CHECK(s.sipInverse.empty());
+	CHECK(s.cd11 == Catch::Approx(wcs.cd11));
+	CHECK(s.cd22 == Catch::Approx(wcs.cd22));
 	CHECK(sipErrors(s, 4000, 3000, sky).first < 0.01);
 }
 
@@ -1034,9 +1035,9 @@ TEST_CASE("TAN-SIP fit keeps plain TAN for errors below a pixel", "[WCS][sip]")
 	const auto sky = distortedSky(makeWcs(210.0, 45.0, 1999.5, 1499.5, 37.0, 2.0), 2e-10);
 	const auto s = DSS::fitTanSip(4000, 3000, sky);
 
-	REQUIRE(s.linear.ok);
-	CHECK(s.order == 0);
-	CHECK(s.forward.empty());
+	REQUIRE(s.ok);
+	CHECK(s.sipOrder == 0);
+	CHECK(s.sipForward.empty());
 	// The error is big enough that distortion terms would have reduced it
 	CHECK(sipErrors(s, 4000, 3000, sky).first > 0.5);
 }
@@ -1047,12 +1048,111 @@ TEST_CASE("TAN-SIP fit adds distortion terms when needed", "[WCS][sip]")
 	const auto sky = distortedSky(makeWcs(0.1, 70.0, 1999.5, 1499.5, 20.0, 10.0), 2e-9);
 	const auto s = DSS::fitTanSip(4000, 3000, sky);
 
-	REQUIRE(s.linear.ok);
-	CHECK(s.order == 3);
-	CHECK(s.inverseOrder == 5);
+	REQUIRE(s.ok);
+	CHECK(s.sipOrder == 3);
+	CHECK(s.sipInverseOrder == 5);
 	const auto [forward, inverse] = sipErrors(s, 4000, 3000, sky);
 	CHECK(forward < 0.05);
 	CHECK(inverse < 0.25);
+}
+
+TEST_CASE("TAN-SIP fit with strict limits keeps small distortions", "[WCS][sip]")
+{
+	constexpr DSS::TanSipLimits Limits{ .plainTan = 0.1, .good = 0.1, .maximum = 1.0 };
+	const auto wcs = makeWcs(210.0, 45.0, 1999.5, 1499.5, 37.0, 2.0);
+
+	// The same distortion that is ignored with the normal limits
+	const auto sky = distortedSky(wcs, 2e-10);
+	const auto s = DSS::fitTanSip(4000, 3000, sky, Limits);
+	REQUIRE(s.ok);
+	CHECK(s.sipOrder == 3);
+	CHECK(sipErrors(s, 4000, 3000, sky).first < 0.05);
+
+	CHECK(DSS::fitTanSip(4000, 3000, distortedSky(wcs, 0.0), Limits).sipOrder == 0);
+}
+
+TEST_CASE("TAN-SIP solution maps to the sky and back", "[WCS][sip]")
+{
+	// None, about 31 pixels in the corners, and the same the other way for a mirror image
+	const double k = GENERATE(0.0, 2e-9, -2e-9);
+	auto wcs = makeWcs(0.1, 70.0, 1999.5, 1499.5, 20.0, 10.0);
+	if (k < 0)
+	{
+		wcs.cd11 = -wcs.cd11;
+		wcs.cd21 = -wcs.cd21;
+	}
+	const auto sky = distortedSky(wcs, k);
+	const auto s = DSS::fitTanSip(4000, 3000, sky);
+	REQUIRE(s.ok);
+
+	double worst = 0.0;
+	for (int y = 0; y <= 2999; y += 2999 / 7)
+	{
+		for (int x = 0; x <= 3999; x += 3999 / 9)
+		{
+			const auto [ra, dec] = s.pixelToWorld(x, y);
+			const auto pixel = s.worldToPixel(ra, dec);
+			REQUIRE(pixel);
+			worst = std::max(worst, std::hypot(std::get<0>(*pixel) - x, std::get<1>(*pixel) - y));
+		}
+	}
+	CHECK(worst < 0.001);
+	CHECK_FALSE(s.worldToPixel(180.1, -70.0));	// The other side of the sky
+}
+
+TEST_CASE("Distortion is flipped along with the rows of the image", "[WCS][sip]")
+{
+	constexpr int Height = 3000;
+	const auto wcs = makeWcs(0.1, 70.0, 1999.5, 1499.5, 20.0, 10.0);
+	// Not symmetrical, so that wrong signs are noticed
+	const auto sky = [&wcs](const double x, const double y)
+	{
+		const double u = x - wcs.crpix1;
+		const double v = y - wcs.crpix2;
+		return wcs.pixelToWorld(x + 2e-6 * u * v + 3e-6 * v * v, y + 4e-6 * u * u - 1e-6 * u * v + 1e-9 * v * v * v);
+	};
+	const auto upright = DSS::fitTanSip(4000, Height, sky);
+	REQUIRE(upright.ok);
+	REQUIRE(upright.hasDistortion());
+
+	// FITS pixel (x + 1, Height - y) is bitmap pixel (x, y)
+	auto flipped = upright;
+	flipped.toBitmapCoordinates(Height, true);
+	for (const double x : { 0.0, 1000.0, 3999.0 })
+	{
+		for (const double y : { 0.0, 700.0, 2999.0 })
+		{
+			const auto [ra, dec] = upright.pixelToWorld(x + 1.0, Height - y);
+			const auto [flippedRa, flippedDec] = flipped.pixelToWorld(x, y);
+			CHECK(flippedRa == Catch::Approx(ra).margin(1e-9));
+			CHECK(flippedDec == Catch::Approx(dec).margin(1e-9));
+			const auto pixel = flipped.worldToPixel(ra, dec);
+			REQUIRE(pixel);
+			CHECK(std::get<0>(*pixel) == Catch::Approx(x).margin(0.001));
+			CHECK(std::get<1>(*pixel) == Catch::Approx(y).margin(0.001));
+		}
+	}
+}
+
+TEST_CASE("Distortion is used when mapping between frames, and not left behind", "[WCS][sip]")
+{
+	const auto wcs = makeWcs(210.0, 45.0, 1999.5, 1499.5, 37.0, 2.0);
+	const auto distorted = DSS::fitTanSip(4000, 3000, distortedSky(wcs, 2e-9));
+	REQUIRE(distorted.hasDistortion());
+
+	// At the corner the distortion is about 31 pixels outwards
+	const auto mapped = distorted.mapTo(wcs, 3999.0, 2999.0);
+	REQUIRE(mapped);
+	CHECK(std::hypot(std::get<0>(*mapped) - 3999.0, std::get<1>(*mapped) - 2999.0) == Catch::Approx(31.2).margin(0.5));
+
+	CHECK_FALSE(distorted.withoutDistortion().hasDistortion());
+	CHECK(distorted.withoutDistortion().pixelScale() == distorted.pixelScale());
+
+	// Reading another solution replaces the distortion too
+	auto reused = distorted;
+	REQUIRE(reused.setFromKeywords(wcs.toKeywords()));
+	CHECK_FALSE(reused.hasDistortion());
+	CHECK(reused.sipInverse.empty());
 }
 
 TEST_CASE("TAN-SIP fit fails for a mapping it can't represent", "[WCS][sip]")
@@ -1060,6 +1160,6 @@ TEST_CASE("TAN-SIP fit fails for a mapping it can't represent", "[WCS][sip]")
 	const auto wcs = makeWcs(100.0, 20.0, 1999.5, 1499.5);
 	// A 50 pixel step half way across the image
 	const auto sky = [&wcs](double x, double y) { return wcs.pixelToWorld(x < 2000 ? x : x + 50, y); };
-	CHECK_FALSE(DSS::fitTanSip(4000, 3000, sky).linear.ok);
-	CHECK_FALSE(DSS::fitTanSip(1, 3000, sky).linear.ok);
+	CHECK_FALSE(DSS::fitTanSip(4000, 3000, sky).ok);
+	CHECK_FALSE(DSS::fitTanSip(1, 3000, sky).ok);
 }

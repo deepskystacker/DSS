@@ -23,16 +23,16 @@ namespace
 		return fs::path{ directory.path().toStdU16String() } / name;
 	}
 
-	DSS::TanSipSolution createSolution()
+	DSS::WCSInfo createSolution()
 	{
-		DSS::TanSipSolution solution;
-		solution.linear.crval1 = 359.9;		// So that the image includes RA 0
-		solution.linear.crval2 = 40.0;
-		solution.linear.crpix1 = 0.5 * Width;
-		solution.linear.crpix2 = 0.5 * Height;
-		solution.linear.cd11 = -0.0005;
-		solution.linear.cd22 = 0.0005;
-		solution.linear.ok = true;
+		DSS::WCSInfo solution;
+		solution.crval1 = 359.9;		// So that the image includes RA 0
+		solution.crval2 = 40.0;
+		solution.crpix1 = 0.5 * Width;
+		solution.crpix2 = 0.5 * Height;
+		solution.cd11 = -0.0005;
+		solution.cd22 = 0.0005;
+		solution.ok = true;
 		return solution;
 	}
 
@@ -58,7 +58,7 @@ namespace
 		}
 
 		Scene scene;
-		const DSS::TanSipSolution solution = createSolution();
+		const DSS::WCSInfo solution = createSolution();
 		int number = 0;
 		for (int row = 0; row < rows; ++row)
 		{
@@ -85,7 +85,7 @@ namespace
 							planes[channel][static_cast<size_t>(py) * Width + static_cast<size_t>(px)] += peak * light[channel] * profile;
 					}
 				}
-				const auto [ra, dec] = solution.linear.pixelToWorld(x, y);
+				const auto [ra, dec] = solution.pixelToWorld(x, y);
 				scene.catalogue.push_back({ ra, dec, 10.0 - 2.5 * std::log10(peak), bpRp });
 			}
 		}
@@ -144,10 +144,11 @@ TEST_CASE("Colour calibration uses the distortion of the optics", "[Photometric]
 {
 	const Scene scene = createScene(12, 9, 0.5);
 	// The plain projection is 20 pixels out, which the distortion terms correct
-	DSS::TanSipSolution solution = createSolution();
-	solution.linear.crpix1 -= 20.0;
+	DSS::WCSInfo solution = createSolution();
+	solution.crpix1 -= 20.0;
 	REQUIRE_FALSE(DSS::calibrateColour(scene.image, solution, scene.catalogue).ok);
-	solution.inverse.push_back({ 0, 0, 20.0, 0.0 });
+	solution.sipForward.push_back({ 0, 0, -20.0, 0.0 });
+	solution.sipInverse.push_back({ 0, 0, 20.0, 0.0 });
 	checkGains(DSS::calibrateColour(scene.image, solution, scene.catalogue));
 }
 

@@ -93,6 +93,9 @@
     <ClCompile Include="CompatibilityTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="StarFluxTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MasterReuseTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

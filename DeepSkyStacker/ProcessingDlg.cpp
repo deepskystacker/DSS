@@ -2366,7 +2366,7 @@ namespace DSS
 	{
 		std::shared_ptr<const StackedBitmap> source;
 		std::shared_ptr<const StackedBitmap> linear;	// In which to measure the stars: nullptr to only display the source
-		std::shared_ptr<const TanSipSolution> solution;	// nullptr if it isn't known yet
+		std::shared_ptr<const WCSInfo> solution;	// nullptr if it isn't known yet
 		fs::path file;
 	};
 
@@ -2382,7 +2382,7 @@ namespace DSS
 
 		Problem problem{ Problem::None };
 		bool brightSky{ false };	// The image may have been stretched by another program
-		std::shared_ptr<const TanSipSolution> solution;
+		std::shared_ptr<const WCSInfo> solution;
 		ColourCalibration calibration;
 		std::shared_ptr<DeepStack> display;
 		std::shared_ptr<StackedBitmap> result;	// If the colours were corrected
@@ -2404,13 +2404,13 @@ namespace DSS
 		{
 			if (!outcome->solution)
 			{
-				const TanSipSolution solution = job.linear->plateSolve(job.file);
-				if (!solution.linear.ok)
+				const WCSInfo solution = job.linear->plateSolve(job.file);
+				if (!solution.ok)
 				{
 					outcome->problem = Problem::NotSolved;
 					return outcome;
 				}
-				outcome->solution = std::make_shared<TanSipSolution>(solution);
+				outcome->solution = std::make_shared<WCSInfo>(solution);
 			}
 
 			std::vector<CatalogueStar> stars;

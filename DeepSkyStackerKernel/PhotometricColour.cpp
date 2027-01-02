@@ -104,26 +104,6 @@ namespace
 		return 2.0 * std::asin(std::sqrt(std::clamp(h, 0.0, 1.0))) / Degree;
 	}
 
-	// The position of a star in the image, including the distortion of the optics if that is known
-	std::optional<std::pair<double, double>> toPixel(const DSS::TanSipSolution& solution, const double ra, const double dec)
-	{
-		const auto linear = solution.linear.worldToPixel(ra, dec);
-		if (!linear)
-			return std::nullopt;
-		const auto [x, y] = *linear;
-		const double u = x - solution.linear.crpix1;
-		const double v = y - solution.linear.crpix2;
-		double dx = 0.0;
-		double dy = 0.0;
-		for (const DSS::SipTerm& term : solution.inverse)
-		{
-			const double factor = std::pow(u, term.p) * std::pow(v, term.q);
-			dx += term.a * factor;
-			dy += term.b * factor;
-		}
-		return std::pair{ x + dx, y + dy };
-	}
-
 	struct Position
 	{
 		double x;
@@ -443,22 +423,22 @@ namespace DSS
 			throw std::runtime_error{ "The file of star colours can't be written" };
 	}
 
-	SkyArea skyArea(const TanSipSolution& solution, const int width, const int height)
+	SkyArea skyArea(const WCSInfo& solution, const int width, const int height)
 	{
 		SkyArea area;
-		std::tie(area.ra, area.dec) = solution.linear.pixelToWorld(0.5 * width, 0.5 * height);
+		std::tie(area.ra, area.dec) = solution.pixelToWorld(0.5 * width, 0.5 * height);
 		for (const double x : { 0.0, static_cast<double>(width) })
 		{
 			for (const double y : { 0.0, static_cast<double>(height) })
 			{
-				const auto [ra, dec] = solution.linear.pixelToWorld(x, y);
+				const auto [ra, dec] = solution.pixelToWorld(x, y);
 				area.radius = std::max(area.radius, separation(area.ra, area.dec, ra, dec));
 			}
 		}
 		return area;
 	}
 
-	ColourCalibration calibrateColour(const StackedBitmap& bitmap, const TanSipSolution& solution, const std::vector<CatalogueStar>& catalogue)
+	ColourCalibration calibrateColour(const StackedBitmap& bitmap, const WCSInfo& solution, const std::vector<CatalogueStar>& catalogue)
 	{
 		ZFUNCTRACE_RUNTIME();
 		// The colour of the Sun in the Gaia system, which is the reference for white.  It is 0.818 in
@@ -477,15 +457,19 @@ namespace DSS
 		ColourCalibration result;
 		const int width = bitmap.GetWidth();
 		const int height = bitmap.GetHeight();
-		if (bitmap.isMonochrome() || width <= 0 || height <= 0 || !solution.linear.ok)
+		if (bitmap.isMonochrome() || width <= 0 || height <= 0 || !solution.ok)
 			return result;
 
 		std::vector<Position> positions;
 		for (const CatalogueStar& star : catalogue)
 		{
-			const auto pixel = toPixel(solution, star.ra, star.dec);
-			if (pixel && pixel->first >= 0.0 && pixel->second >= 0.0 && pixel->first < width && pixel->second < height)
-				positions.push_back({ pixel->first, pixel->second, &star });
+			// This includes the distortion of the optics if that is known
+			const auto pixel = solution.worldToPixel(star.ra, star.dec);
+			if (!pixel)
+				continue;
+			const auto [x, y] = *pixel;
+			if (x >= 0.0 && y >= 0.0 && x < width && y < height)
+				positions.push_back({ x, y, &star });
 		}
 		std::ranges::sort(positions, {}, [](const Position& position) { return position.star->magnitude; });
 

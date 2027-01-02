@@ -36,6 +36,7 @@
 
 #include "pch.h"
 #include "RegisterEngine.h"
+#include "StarFlux.h"
 #include "Workspace.h"
 #include "PixelTransform.h"
 #include "ztrace.h"
@@ -61,6 +62,7 @@
 #include <skyshot/hints.hpp>
 #include <skyshot/image_io.hpp>
 #include <skyshot/pipeline.hpp>
+#include <skyshot/wcsfit.hpp>
 
 #include <bitset>
 #include <numbers>
@@ -92,6 +94,9 @@ void RegisteredFrame::Reset()
 	quality = 0;
 	whiteBalance.clear();
 	solvedWCS = {};
+	solvedSip = {};
+	fluxStars.clear();
+	distortionMeasured = false;
 	plateSolveTried = false;
 }
 
@@ -207,6 +212,7 @@ namespace {
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
 	constexpr char WhiteBalanceParam[] = "WhiteBalance";
+	constexpr char FluxStarParam[] = "FluxStar";	// X, Y, and the flux in red, green and blue
 
 	// The RAW white balance setting, in the precedence used by RAWUtils
 	QString rawWhiteBalanceSetting()
@@ -240,6 +246,119 @@ namespace {
 		{ "CD2_1", &DSS::WCSInfo::cd21 },
 		{ "CD2_2", &DSS::WCSInfo::cd22 }
 	} };
+
+	//
+	// The solution with distortion is saved in the same way, with the prefix "Sip", and
+	// then the distortion terms with the names of their FITS keywords (e.g. A_2_0).  The
+	// order comes first, and is NoSipSolution if there is no such solution.
+	//
+	constexpr char SipPrefix[] = "Sip";
+	constexpr char SipOrderParam[] = "SipOrder";
+	constexpr char SipInverseOrderParam[] = "SipInverseOrder";
+	constexpr int NoSipSolution = -1;
+	constexpr int MaxSipOrder = 9;		// By definition
+
+	void saveSip(QTextStream& fileOut, const DSS::WCSInfo& sip)
+	{
+		fileOut << SipOrderParam << " = " << (sip.ok ? sip.sipOrder : NoSipSolution) << Qt::endl;
+		if (!sip.ok)
+			return;
+		fileOut << SipInverseOrderParam << " = " << sip.sipInverseOrder << Qt::endl;
+		for (const auto& [keyword, member] : wcsKeywords)
+			fileOut << SipPrefix << keyword << " = " << QString::number(sip.*member, 'g', 12) << Qt::endl;
+
+		const auto saveTerms = [&fileOut](const std::vector<DSS::SipTerm>& terms, const char* const first, const char* const second)
+		{
+			for (const auto& [p, q, a, b] : terms)
+			{
+				fileOut << first << "_" << p << "_" << q << " = " << QString::number(a, 'g', 12) << Qt::endl;
+				fileOut << second << "_" << p << "_" << q << " = " << QString::number(b, 'g', 12) << Qt::endl;
+			}
+		};
+		saveTerms(sip.sipForward, "A", "B");
+		saveTerms(sip.sipInverse, "AP", "BP");
+	}
+
+	// Collects the lines written by saveSip()
+	class SipReader
+	{
+		std::map<QString, double> values;
+
+		std::optional<double> value(const QString& name) const
+		{
+			const auto it = values.find(name.toUpper());
+			return it != values.end() ? std::make_optional(it->second) : std::nullopt;
+		}
+
+		// All the terms with minimum <= p + q <= order, or nullopt if any is missing
+		std::optional<std::vector<DSS::SipTerm>> terms(const char* const first, const char* const second, const int minimum, const int order) const
+		{
+			std::vector<DSS::SipTerm> result;
+			for (int degree = minimum; degree <= order; ++degree)
+			{
+				for (int p = degree; p >= 0; --p)
+				{
+					const int q = degree - p;
+					const auto a = value(QString("%1_%2_%3").arg(first).arg(p).arg(q));
+					const auto b = value(QString("%1_%2_%3").arg(second).arg(p).arg(q));
+					if (!a || !b)
+						return std::nullopt;
+					result.emplace_back(p, q, *a, *b);
+				}
+			}
+			return result;
+		}
+
+	public:
+		void add(const QString& name, const QString& text)
+		{
+			static const QRegularExpression pattern{ QRegularExpression::anchoredPattern("SIP\\w+|(A|B|AP|BP)_\\d_\\d"),
+				QRegularExpression::CaseInsensitiveOption };
+			bool valid = false;
+			const double number = text.toDouble(&valid);
+			if (valid && std::isfinite(number) && pattern.match(name).hasMatch())
+				values[name.toUpper()] = number;
+		}
+
+		// Returns nullopt if there are no such lines, or they are incomplete
+		std::optional<DSS::WCSInfo> solution() const
+		{
+			const auto order = value(SipOrderParam);
+			if (!order)
+				return std::nullopt;
+			DSS::WCSInfo sip;
+			sip.sipOrder = static_cast<int>(*order);
+			if (sip.sipOrder == NoSipSolution)
+				return DSS::WCSInfo{};
+
+			const auto inverseOrder = value(SipInverseOrderParam);
+			if (!inverseOrder)
+				return std::nullopt;
+			sip.sipInverseOrder = static_cast<int>(*inverseOrder);
+			if (sip.sipOrder < 0 || sip.sipOrder > MaxSipOrder || sip.sipInverseOrder < 0 || sip.sipInverseOrder > MaxSipOrder)
+				return std::nullopt;
+			for (const auto& [keyword, member] : wcsKeywords)
+			{
+				const auto number = value(QString{ SipPrefix } + keyword);
+				if (!number)
+					return std::nullopt;
+				sip.*member = *number;
+			}
+			if (sip.sipOrder > 0)
+			{
+				// As fitTanSip(): only the inverse has terms below the second degree
+				const auto forward = terms("A", "B", 2, sip.sipOrder);
+				const auto inverse = terms("AP", "BP", 0, sip.sipInverseOrder);
+				if (!forward || !inverse)
+					return std::nullopt;
+				sip.sipForward = *forward;
+				sip.sipInverse = *inverse;
+			}
+			sip.matrixSource = DSS::WCSInfo::MatrixSource::CD;
+			sip.ok = true;
+			return sip;
+		}
+	};
 }
 
 bool RegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
@@ -268,6 +387,14 @@ bool RegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 	{
 		for (const auto& [keyword, member] : wcsKeywords)
 			fileOut << keyword << " = " << QString::number(solvedWCS.*member, 'g', 12) << Qt::endl;
+	}
+	if (distortionMeasured)
+	{
+		saveSip(fileOut, solvedSip);
+		// Before the number of stars, so that older versions ignore them
+		for (const auto& [x, y, flux] : fluxStars)
+			fileOut << FluxStarParam << " = " << QString::number(x, 'f', 2) << ", " << QString::number(y, 'f', 2) << ", "
+				<< QString::number(flux[0], 'g', 7) << ", " << QString::number(flux[1], 'g', 7) << ", " << QString::number(flux[2], 'g', 7) << Qt::endl;
 	}
 	fileOut << "NrStars = " << m_vStars.size() << Qt::endl;
 
@@ -312,6 +439,9 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 	};
 
 	solvedWCS = {};
+	solvedSip = {};
+	fluxStars.clear();
+	distortionMeasured = false;
 	plateSolveTried = false;
 	whiteBalance.clear();
 
@@ -329,6 +459,7 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 	DSS::WCSInfo savedWcs;
 	std::bitset<wcsKeywords.size()> wcsFound;
+	SipReader sipReader;
 
 	// Read overall quality
 	while (!bEnd)
@@ -364,6 +495,12 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 			bEnd = true;
 		}
 
+		sipReader.add(strVariable, strValue);
+		if (0 == strVariable.compare(FluxStarParam, Qt::CaseInsensitive))
+		{
+			if (const QStringList items(strValue.split(",")); items.count() == 5)
+				fluxStars.push_back({ items[0].toDouble(), items[1].toDouble(), { items[2].toDouble(), items[3].toDouble(), items[4].toDouble() } });
+		}
 		for (size_t i = 0; i < wcsKeywords.size(); ++i)
 		{
 			if (0 == strVariable.compare(QLatin1StringView{ wcsKeywords[i].first }, Qt::CaseInsensitive))
@@ -382,6 +519,13 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 		savedWcs.ok = true;
 		solvedWCS = savedWcs;
 	}
+	if (const auto sip = sipReader.solution())
+	{
+		solvedSip = *sip;
+		distortionMeasured = true;
+	}
+	else
+		fluxStars.clear();
 
 	// Jump to the first [Star#]
 	GetNextValue(&fileIn, strVariable, strValue);
@@ -1059,6 +1203,56 @@ namespace
 #endif
 
 	}
+
+	//
+	// The solver only adds distortion terms if they make the fit at least 10 % better.  For a
+	// small distortion that differs between the frames of the same telescope, some having none,
+	// and then their positions differ by up to about a pixel.  So if there are enough stars fit
+	// terms of the same order to all of them.
+	//
+	skyshot::Wcs fitDistortion(const skyshot::solve::Solution& solution)
+	{
+		constexpr uint32_t Order = 3;
+		// The fit has 20 unknowns, and each star gives two values
+		constexpr size_t MinimumNrMatches = 100;
+
+		const skyshot::Wcs& solved = *solution.wcs;
+		// For a wide field the solver always fits the distortion, with terms that may be better
+		if (!skyshot::is_tan(solved.proj) || solved.local_grid || (solved.sip && solved.sip->order >= Order) || solution.matches.size() < MinimumNrMatches)
+			return solved;
+
+		skyshot::wcsfit::Pairs pairs;
+		for (const auto& match : solution.matches)
+			pairs.push_back({ match.x, match.y, match.ra, match.dec });
+		const skyshot::Vec2 tangent = solved.pixel_to_sky(solved.crpix[0], solved.crpix[1]);
+		auto fit = skyshot::wcsfit::robust_fit(pairs, solved.crpix, tangent, Order);
+		if (!fit)
+			return solved;
+
+		ZTRACE_RUNTIME("Distortion fitted to %zu of %zu stars", static_cast<size_t>(std::ranges::count(fit->keep, true)), pairs.size());
+		return std::move(fit->wcs);
+	}
+
+	//
+	// As toWcsInfo(), but with distortion terms.  The errors of toWcsInfo() are nearly the
+	// same for all the frames of one telescope, so they hardly matter when those are aligned
+	// with each other.  For different telescopes they do, so the limits are much stricter.
+	//
+	DSS::WCSInfo toTanSip(const skyshot::Wcs& solved, const uint32_t width, const uint32_t height, const double binning)
+	{
+		constexpr DSS::TanSipLimits Limits{ .plainTan = 0.1, .good = 0.1, .maximum = 1.0 };
+
+		// This is done for the pixels of the image file, of which there are binning along
+		// each side of a pixel of the image that was solved
+		const int fileWidth = static_cast<int>(std::lround(width * binning));
+		const int fileHeight = static_cast<int>(std::lround(height * binning));
+		return DSS::fitTanSip(fileWidth, fileHeight, [&solved, binning](const double x, const double y)
+			{
+				const double offset = (binning - 1.0) / 2.0;
+				const auto sky = solved.pixel_to_sky((x - offset) / binning, (y - offset) / binning);
+				return std::make_tuple(sky[0], sky[1]);
+			}, Limits);
+	}
 }
 
 #ifdef __clang__
@@ -1095,7 +1289,7 @@ bool DSS::preparePlateSolving()
 	}
 }
 
-DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, const std::function<double(int, int)>& luminance,
+DSS::WCSInfo DSS::plateSolveImage(const int width, const int height, const std::function<double(int, int)>& luminance,
 	const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -1125,7 +1319,7 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 	if (progress != nullptr)
 		progress->setProgressRange(0, 0);
 
-	DSS::TanSipSolution result;
+	DSS::WCSInfo result;
 	try
 	{
 		skyshot::image_io::GrayImage grayImage{ static_cast<uint32_t>(width), static_cast<uint32_t>(height), {}, std::nullopt };
@@ -1182,15 +1376,56 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 }
 
 //
+// Measure the flux of the brightest of the candidates that can be relied on.  The image that
+// was solved has binning pixels of the image file along each side of its pixels.
+//
+void LightFrameInfo::measureFluxStars(const CMemoryBitmap& bitmap, std::vector<const skyshot::Star*> candidates,
+	const std::vector<skyshot::Star>& detected, const double binning)
+{
+	constexpr size_t MaxFluxStars = 300;
+	// A star nearby is no problem if it has less than this part of the flux
+	constexpr double NegligibleFlux = 0.01;
+
+	std::ranges::sort(candidates, std::ranges::greater{}, [](const skyshot::Star* star) { return star->flux; });
+	fluxStars.clear();
+	for (const skyshot::Star* const star : candidates)
+	{
+		if (fluxStars.size() == MaxFluxStars)
+			break;
+		// The size of the circle that is measured, and some of the light of the other star
+		const double separation = 3.0 * std::max(star->fwhm, 2.0);
+		const bool isCrowded = std::ranges::any_of(detected, [star, separation](const skyshot::Star& other)
+			{
+				return std::addressof(other) != star && other.flux > NegligibleFlux * star->flux &&
+					std::hypot(other.x - star->x, other.y - star->y) < separation;
+			});
+		if (isCrowded || star->saturated)
+			continue;
+
+		const auto measured = DSS::measureStarFlux(bitmap, star->x, star->y, star->fwhm);
+		if (!measured || measured->saturated || !std::ranges::all_of(measured->flux, [](const double flux) { return flux > 0.0; }))
+			continue;
+
+		// For the area of the pixels of the image file, as is the image scale
+		const double offset = (binning - 1.0) / 2.0;
+		DSS::FluxStar result{ binning * star->x + offset, binning * star->y + offset };
+		std::ranges::transform(measured->flux, result.flux.begin(), [binning](const double flux) { return flux * binning * binning; });
+		fluxStars.push_back(result);
+	}
+	ZTRACE_RUNTIME("Measured the flux of %zu stars of %zu", fluxStars.size(), candidates.size());
+}
+
+//
 // Register the picture by plate solving it.  The stars recorded are the
 // brightest of those that the solver identified in its catalogue, so noise,
 // hot pixels, satellite trails and the like are left out.  Their positions and
 // brightness are as measured in this image.
 //
-// grayImage holds the luminance in the range [0, 65536).  If the image can't
+// bitmap is the image itself, to measure the brightness of the stars in each
+// colour, and grayImage its luminance in the range [0, 65536).  If the image can't
 // be solved no stars are recorded.
 //
-void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo)
+void LightFrameInfo::PlateSolvePicture(const CMemoryBitmap& bitmap, const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1259,7 +1494,11 @@ void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayI
 
 	// Record the solution so that stacking can compute offsets from it
 	if (solution.wcs)
+	{
 		solvedWCS = toWcsInfo(*solution.wcs, grayImage.width, grayImage.height, binning);
+		solvedSip = toTanSip(fitDistortion(solution), grayImage.width, grayImage.height, binning);
+		distortionMeasured = true;
+	}
 
 	//
 	// A match gives the position of a star and its place in the sky.  The
@@ -1276,6 +1515,7 @@ void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayI
 	const int height = static_cast<int>(grayImage.height);
 	const double background = m_fBackground;	// [0, 1)
 	STARSET stars;								// Ordered by position, no duplicates
+	std::vector<const skyshot::Star*> identified;
 
 	for (const auto& match : solution.matches)
 	{
@@ -1294,6 +1534,7 @@ void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayI
 		}
 		if (found == nullptr)
 			continue;
+		identified.push_back(found);
 
 		const int x = std::clamp(static_cast<int>(std::lround(found->x)), 0, width - 1);
 		const int y = std::clamp(static_cast<int>(std::lround(found->y)), 0, height - 1);
@@ -1344,6 +1585,8 @@ void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayI
 	m_vStars.resize(std::min(stars.size(), MaxNumberOfConsideredStars));
 	std::ranges::partial_sort_copy(stars, m_vStars, CompareStarLuminancy);
 	std::ranges::sort(m_vStars);
+
+	measureFluxStars(bitmap, std::move(identified), result.stars->stars, binning);
 
 	this->quality = ComputeScore(m_vStars);
 	ComputeFWHM();
@@ -1502,6 +1745,9 @@ void LightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapInd
 	const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
 
 	solvedWCS = {};
+	solvedSip = {};
+	fluxStars.clear();
+	distortionMeasured = false;
 	plateSolveTried = false;
 
 	BitmapInfo pictureInfo;
@@ -1536,7 +1782,7 @@ void LightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapInd
 			m_fBackground = ComputeMedianValue(*pGrayBitmap);
 			m_SkyBackground.m_fLight = m_fBackground;
 
-			PlateSolvePicture(grayImage, sourceInfo);
+			PlateSolvePicture(*pBitmap, grayImage, sourceInfo);
 			chooseWcs();	// Whether or not it was solved
 
 			//

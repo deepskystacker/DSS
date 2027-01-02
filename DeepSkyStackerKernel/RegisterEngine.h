@@ -41,10 +41,15 @@
 #include "MatchingStars.h"
 #include "DSSProgress.h"
 #include "GrayBitmap.h"
+#include "StarFlux.h"
 
 
 /* ------------------------------------------------------------------- */
 
+namespace skyshot
+{
+	struct Star;
+}
 namespace skyshot::image_io
 {
 	struct GrayImage;
@@ -129,6 +134,30 @@ public:
 	DSS::WCSInfo solvedWCS;
 
 	//
+	// The same solution with the distortion of the lens, which solvedWCS leaves out.
+	// It is needed to align images of different telescopes.  As solvedWCS, it refers
+	// to the pixels of the image file.  ok is false if there is none.
+	//
+	// Both are needed: without its distortion terms this is a worse solution than
+	// solvedWCS, which is the best one that there is without them.
+	//
+	DSS::WCSInfo solvedSip;
+
+	//
+	// The brightest stars that aren't saturated or crowded, the brightest first.  They are
+	// for matching the brightness of different cameras and telescopes.  m_vStars can't be used
+	// for that, as many of its stars may be saturated.
+	//
+	std::vector<DSS::FluxStar> fluxStars;
+
+	//
+	// True if the distortion was looked for, even if solvedSip couldn't be found, and
+	// fluxStars were measured.  Otherwise the frame was registered by an older
+	// version, and has to be registered again before it can be used in a mixed stack.
+	//
+	bool distortionMeasured{ false };
+
+	//
 	// True if the frame was registered by plate solving, even if it couldn't
 	// be solved.  It is kept in the .info.txt file, so that a frame that can't
 	// be solved isn't registered again every time.
@@ -145,11 +174,14 @@ public:
 	//
 	// The image scale in arc seconds per pixel of the image file, or 0 if the
 	// frame wasn't plate solved.  A WCS read from the image file isn't used, as
-	// it may be wrong.
+	// it may be wrong.  Only solvedSip is there if the distortion is too large for
+	// solvedWCS, and then it is the scale at the centre.
 	//
 	double solvedPixelScale() const
 	{
-		return solvedWCS.ok ? solvedWCS.pixelScale() : 0.0;
+		if (solvedWCS.ok)
+			return solvedWCS.pixelScale();
+		return solvedSip.ok ? solvedSip.pixelScale() : 0.0;
 	}
 
 	//
@@ -179,11 +211,11 @@ namespace DSS {
 	// any header keywords that hint where the telescope was pointing.
 	//
 	// The result refers to the bitmap's own pixel coordinates, and includes
-	// distortion terms if they are needed.  linear.ok is false if the image
+	// distortion terms if they are needed.  ok is false if the image
 	// couldn't be solved, e.g. because the star index files
 	// haven't been downloaded.
 	//
-	TanSipSolution plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
+	WCSInfo plateSolveImage(int width, int height, const std::function<double(int, int)>& luminance,
 		const CBitmapExtraInfo& extraInfo, const fs::path& file, QPromise<void>* progress);
 }
 
@@ -250,7 +282,9 @@ public:
 	void SaveRegisteringInfo();
 
 private:
-	void PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
+	void measureFluxStars(const CMemoryBitmap& bitmap, std::vector<const skyshot::Star*> candidates,
+		const std::vector<skyshot::Star>& detected, double binning);
+	void PlateSolvePicture(const CMemoryBitmap& bitmap, const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo);
 	bool ReadInfoFileName();
 	void chooseWcs();
 	double RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);

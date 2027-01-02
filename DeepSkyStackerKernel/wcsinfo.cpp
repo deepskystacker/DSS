@@ -158,6 +158,56 @@ namespace DSS
 			}
 			return { a, b };
 		}
+
+		//
+		// Solves u + A(u, v) = U and v + B(u, v) = V for (u, v).
+		//
+		// The inverse terms are themselves a fit, and not as accurate as the forward
+		// ones.  So they only give the starting point, and then the forward terms are
+		// solved for the position by Newton's method.
+		//
+		std::optional<std::pair<double, double>> removeDistortion(const WCSInfo& wcs, const double U, const double V)
+		{
+			constexpr int MaxIterations = 5;
+			constexpr double Accuracy = 1e-4;	// pixels
+			const auto [startX, startY] = evaluate(wcs.sipInverse, U, V);
+			double u = U + startX;
+			double v = V + startY;
+			for (int i = 0; i < MaxIterations; ++i)
+			{
+				const auto [a, b] = evaluate(wcs.sipForward, u, v);
+				const double errorU = u + a - U;
+				const double errorV = v + b - V;
+				if (std::hypot(errorU, errorV) < Accuracy)
+					return std::pair{ u, v };
+
+				// The derivatives of (u + A, v + B)
+				double uu = 1.0, uv = 0.0, vu = 0.0, vv = 1.0;
+				for (const SipTerm& term : wcs.sipForward)
+				{
+					if (term.p > 0)
+					{
+						const double du = term.p * std::pow(u, term.p - 1) * std::pow(v, term.q);
+						uu += term.a * du;
+						vu += term.b * du;
+					}
+					if (term.q > 0)
+					{
+						const double dv = term.q * std::pow(u, term.p) * std::pow(v, term.q - 1);
+						uv += term.a * dv;
+						vv += term.b * dv;
+					}
+				}
+				const double determinant = uu * vv - uv * vu;
+				if (!(std::fabs(determinant) > 1e-6))
+					break;
+				u -= (vv * errorU - uv * errorV) / determinant;
+				v -= (uu * errorV - vu * errorU) / determinant;
+			}
+			// The distortion terms are only valid within the image, so this is what
+			// happens for a position far outside it.
+			return std::nullopt;
+		}
 	}
 
 	// The FITS WCS standard (Greisen & Calabretta, papers I and II) allows
@@ -188,6 +238,10 @@ namespace DSS
 		const bool haveReference = keys.crpix1 && keys.crpix2 && keys.crval1 && keys.crval2 &&
 			std::isfinite(crpix1) && std::isfinite(crpix2) &&
 			std::isfinite(crval1) && std::isfinite(crval2);
+
+		sipOrder = sipInverseOrder = 0;
+		sipForward.clear();
+		sipInverse.clear();
 
 		matrixSource = MatrixSource::None;
 		cd11 = cd12 = cd21 = cd22 = 0.0;
@@ -240,6 +294,10 @@ namespace DSS
 	// it loads it, so bitmap row = height - FITS row.  That mirrors the Y
 	// axis, which negates the second column of the CD matrix (the
 	// derivatives with respect to Y).
+	//
+	// For the distortion terms it changes the sign of v, and so that of the
+	// terms with an odd power of v, and also of the whole of B and BP, as those
+	// are offsets in the direction of v.
 	void WCSInfo::toBitmapCoordinates(int height, bool bottomUp)
 	{
 		crpix1 -= 1.0;
@@ -248,9 +306,28 @@ namespace DSS
 			crpix2 = height - crpix2;
 			cd12 = -cd12;
 			cd22 = -cd22;
+			for (auto* const terms : { &sipForward, &sipInverse })
+			{
+				for (SipTerm& term : *terms)
+				{
+					if (term.q % 2 != 0)
+						term.a = -term.a;
+					else
+						term.b = -term.b;
+				}
+			}
 		}
 		else
 			crpix2 -= 1.0;
+	}
+
+	WCSInfo WCSInfo::withoutDistortion() const
+	{
+		WCSInfo result{ *this };
+		result.sipOrder = result.sipInverseOrder = 0;
+		result.sipForward.clear();
+		result.sipInverse.clear();
+		return result;
 	}
 
 	// Bitmap pixel centres are 0-based, FITS ones 1-based.  The rows are in
@@ -290,13 +367,9 @@ namespace DSS
 	// have no constant term.  Their linear terms are the CD matrix, and the
 	// inverse of that applied to the rest gives the SIP A and B terms.
 	//
-	TanSipSolution fitTanSip(int width, int height,
-		const std::function<std::tuple<double, double>(double, double)>& pixelToSky)
+	WCSInfo fitTanSip(int width, int height,
+		const std::function<std::tuple<double, double>(double, double)>& pixelToSky, const TanSipLimits& limits)
 	{
-		constexpr double GoodRmsPixels = 0.25;	// No need for a higher SIP order
-		// A plain TAN projection is used up to this error, and nothing worse
-		// than it is any use
-		constexpr double MaxRmsPixels = 1.0;
 		constexpr int MaxOrder = 7;
 		constexpr int MaxSipOrder = 9;
 		constexpr int GridSize = 31;
@@ -334,21 +407,20 @@ namespace DSS
 			}
 		}
 
-		TanSipSolution best;
+		WCSInfo best;
 		double bestRms = std::numeric_limits<double>::infinity();
 
-		for (int order = 1; order <= MaxOrder && bestRms > GoodRmsPixels; ++order)
+		for (int order = 1; order <= MaxOrder && bestRms > limits.good; ++order)
 		{
 			// Only add distortion terms if plain TAN isn't good enough
-			if (order == 2 && bestRms <= MaxRmsPixels)
+			if (order == 2 && bestRms <= limits.plainTan)
 				break;
 
 			const auto fit = fitPolynomials(samples, polynomialTerms(1, order), scale);
 			if (!fit)
 				break;
 
-			TanSipSolution solution;
-			WCSInfo& wcs = solution.linear;
+			WCSInfo wcs;
 			wcs.crval1 = ra0;
 			wcs.crval2 = dec0;
 			wcs.crpix1 = centreX;
@@ -374,16 +446,16 @@ namespace DSS
 			{
 				const SipTerm& term = (*fit)[k];
 				const auto [a, b] = toPixels(term.a, term.b);
-				solution.forward.push_back({ term.p, term.q, a, b });
+				wcs.sipForward.push_back({ term.p, term.q, a, b });
 			}
-			solution.order = order > 1 ? order : 0;
+			wcs.sipOrder = order > 1 ? order : 0;
 
 			double sumSquares = 0.0;
 			std::vector<Sample> inverseSamples;
 			for (const Sample& sample : samples)
 			{
 				const auto [U, V] = toPixels(sample.f, sample.g);
-				const auto [a, b] = evaluate(solution.forward, sample.x, sample.y);
+				const auto [a, b] = evaluate(wcs.sipForward, sample.x, sample.y);
 				const double errorX = sample.x + a - U;
 				const double errorY = sample.y + b - V;
 				sumSquares += errorX * errorX + errorY * errorY;
@@ -396,23 +468,23 @@ namespace DSS
 				continue;
 
 			// The inverse of a polynomial needs a higher order to match it
-			if (solution.order != 0)
+			if (wcs.sipOrder != 0)
 			{
-				solution.inverseOrder = std::min(order + 2, MaxSipOrder);
-				const auto inverse = fitPolynomials(inverseSamples, polynomialTerms(0, solution.inverseOrder), scale);
+				wcs.sipInverseOrder = std::min(order + 2, MaxSipOrder);
+				const auto inverse = fitPolynomials(inverseSamples, polynomialTerms(0, wcs.sipInverseOrder), scale);
 				if (!inverse)
 					break;
-				solution.inverse = *inverse;
+				wcs.sipInverse = *inverse;
 			}
 
-			best = std::move(solution);
+			best = std::move(wcs);
 			bestRms = rms;
 		}
 
-		if (!(bestRms <= MaxRmsPixels))
+		if (!(bestRms <= limits.maximum))
 			return {};
 
-		ZTRACE_RUNTIME("TAN projection with SIP order %d fitted with rms error of %.3f pixels", best.order, bestRms);
+		ZTRACE_RUNTIME("TAN projection with SIP order %d fitted with rms error of %.3f pixels", best.sipOrder, bestRms);
 
 #if defined(Q_CC_CLANG)
 #pragma clang diagnostic push
@@ -432,8 +504,14 @@ namespace DSS
 	std::tuple<double, double> WCSInfo::pixelToWorld(double x, double y) const
 	{
 		ZASSERT(ok);
-		const double deltaX = x - crpix1;
-		const double deltaY = y - crpix2;
+		double deltaX = x - crpix1;
+		double deltaY = y - crpix2;
+		if (hasDistortion())
+		{
+			const auto [a, b] = evaluate(sipForward, deltaX, deltaY);
+			deltaX += a;
+			deltaY += b;
+		}
 		const double xi = (cd11 * deltaX + cd12 * deltaY) * degToRad;
 		const double eta = (cd21 * deltaX + cd22 * deltaY) * degToRad;
 
@@ -486,9 +564,15 @@ namespace DSS
 		const double eta = (cos(dec0) * sin(decR) - sin(dec0) * cos(decR) * cos(dRa)) / cosC * radToDeg;
 
 		// Invert the CD matrix.
-		const double x = crpix1 + (cd22 * xi - cd12 * eta) / determinant;
-		const double y = crpix2 + (-cd21 * xi + cd11 * eta) / determinant;
-		return std::make_tuple(x, y);
+		const double deltaX = (cd22 * xi - cd12 * eta) / determinant;
+		const double deltaY = (-cd21 * xi + cd11 * eta) / determinant;
+		if (!hasDistortion())
+			return std::make_tuple(crpix1 + deltaX, crpix2 + deltaY);
+
+		const auto offset = removeDistortion(*this, deltaX, deltaY);
+		if (!offset)
+			return std::nullopt;
+		return std::make_tuple(crpix1 + offset->first, crpix2 + offset->second);
 	}
 
 	// Direction of the image +Y axis, in degrees from north, positive
@@ -523,7 +607,8 @@ namespace DSS
 	// Both frames are gnomonic projections of the same sky, so the exact
 	// mapping between them is a projective one (straight lines stay
 	// straight).  DSS has no transformation of that kind, so it has to be
-	// approximated by one of the polynomials that it does have.
+	// approximated by one of the polynomials that it does have.  (With distortion
+	// the mapping isn't projective, but is approximated in the same way.)
 	//
 	// For frames that overlap a lot, such as the dithered frames of one
 	// target, the mapping is very nearly affine, and the DSS "bilinear"

@@ -323,7 +323,7 @@ namespace DSS
 		std::atomic<bool> photometricActive{ false };	// See gradientActive
 		bool photometricBusy{ false };
 		int photometricJobNumber{ 0 };
-		std::shared_ptr<const TanSipSolution> photometricSolution;	// Of the current image, once it is known
+		std::shared_ptr<const WCSInfo> photometricSolution;	// Of the current image, once it is known
 		std::shared_ptr<DeepStack> photometricDisplay;		// The ImageView refers to its image
 		std::shared_ptr<StackedBitmap> photometricResult;	// Not applied yet
 		std::array<double, 3> photometricGains{ 1.0, 1.0, 1.0 };
