@@ -35,12 +35,10 @@
 **
 ****************************************************************************/
 #include <QStringList>
-#include "BackgroundCalibration.h"
 #include "wcsinfo.h"
 
 class CAllStackingTasks;
 class CFrameInfo;
-class CMemoryBitmap;
 class RegisteredFrame;
 
 //
@@ -85,11 +83,4 @@ namespace DSS
 	// The plate solution of a light with the distortion if that is known, otherwise without.
 	// ok is false if it wasn't solved.
 	const WCSInfo& bestSolution(const RegisteredFrame& frame);
-
-	//
-	// Applies the background calibration to a light that has been resampled.  For ordinary
-	// stacks that is done by the code that aligns the lights.
-	// Pixels without data (zeros) are left alone.
-	//
-	void applyBackgroundCalibration(CMemoryBitmap& resampled, const BackgroundCalibrator& calibrator);
 }

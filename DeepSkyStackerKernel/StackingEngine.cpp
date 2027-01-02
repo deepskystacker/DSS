@@ -10,6 +10,7 @@
 #include "FrameCoverage.h"
 #include "SkyResampler.h"
 #include "MonoLuminance.h"
+#include "BrightnessMatch.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -1218,6 +1219,7 @@ void CStackingEngine::computeMixedOffsets()
 	for (LightFrameInfo& light : bitmapsToStack)
 	{
 		light.gridCorrection = {};
+		light.brightnessFactors = { 1.0, 1.0, 1.0 };
 		if (light.m_bDisabled)
 			continue;
 		stackedLights.push_back(&light);
@@ -2219,7 +2221,9 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			const auto& offset = *mosaicSkyOffsets[bitmapIndex];
 			backgroundCalib->setSkyOffsets(offset[0], offset[1], offset[2]);
 		}
-		else
+		// The background calibration of a mixed stack is done after resampling, by matchBrightness().  If it is
+		// enabled that always uses an offset, whatever the settings say: see measureMixedBrightness().
+		else if (!isMixedStack)
 		{
 			const bool isReference = isFirstLightframe && !isSkyMatched;
 			backgroundCalib->calculateModelParameters(*pBitmap, isReference, isReference ? currentLightFrame.generic_u8string().c_str() : nullptr);
@@ -2330,7 +2334,10 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 				const DSS::SkyResampler resampler{ light.gridCorrection.applyTo(resultGrid), DSS::bestSolution(light), light.IsSuperPixel() ? 2 : 1, margin };
 				if (!resampler.resample(*pBitmap, *StackTask.m_pTempBitmap))
 					throw std::runtime_error{ "The light frame can't be resampled: " + light.filePath.string() };
-				DSS::applyBackgroundCalibration(*StackTask.m_pTempBitmap, *backgroundCalib);
+				if (isFirstLightframe)
+					mixedReferenceSky.reset();
+				DSS::matchBrightness(*StackTask.m_pTempBitmap, light.brightnessFactors, CAllStackingTasks::GetBackgroundCalibrationMode(),
+					CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), mixedReferenceSky);
 			}
 			else
 			{
@@ -3120,6 +3127,70 @@ bool CStackingEngine::isStackedNow(const LightFrameInfo& light) const
 }
 
 //
+// Finds out what the lights of a mixed stack have to be multiplied by, so that the stars are equally bright
+// whatever camera or telescope was used.  Mono lights are compared with each other, and not with
+// the colour lights: see DSS::applyMonoLuminance().
+//
+void CStackingEngine::measureMixedBrightness()
+{
+	ZFUNCTRACE_RUNTIME();
+	// The linear and rational background calibrations change the scale of the values, which would undo this
+	if (CAllStackingTasks::GetBackgroundCalibrationMode() != BCM_NONE && CAllStackingTasks::GetBackgroundCalibrationInterpolation() != BCI_OFFSET)
+		ZTRACE_RUNTIME("The background calibration uses an offset, as this is a mixed stack");
+
+	const LightFrameInfo& gridFrame = bitmapsToStack.front();
+	const DSS::WCSInfo grid = makeGrid(1.0, DSSRect{ 0, 0, gridFrame.RenderedWidth(), gridFrame.RenderedHeight() });
+	const auto isSameGroup = [](const LightFrameInfo& left, const LightFrameInfo& right)
+	{
+		// The flux also depends on the exposure
+		return left.IsCompatible(right) && DSS::isSameScale(left.solvedPixelScale(), right.solvedPixelScale()) &&
+			left.m_lISOSpeed == right.m_lISOSpeed && left.m_lGain == right.m_lGain &&
+			std::abs(left.m_fExposure - right.m_fExposure) <= 0.01 * std::max(left.m_fExposure, right.m_fExposure);
+	};
+
+	QStringList unmatched;
+	for (const bool colour : { true, false })
+	{
+		std::vector<LightFrameInfo*> lights;
+		std::vector<DSS::LightStars> stars;
+		std::vector<size_t> groupOf;
+		std::vector<const LightFrameInfo*> groups;
+		for (LightFrameInfo& light : bitmapsToStack)
+		{
+			if (light.m_bDisabled || DSS::isColourLight(light) != colour)
+				continue;
+			const auto group = std::ranges::find_if(groups, [&](const LightFrameInfo* const first) { return isSameGroup(*first, light); });
+			groupOf.push_back(static_cast<size_t>(std::distance(groups.begin(), group)));
+			if (group == groups.end())
+				groups.push_back(&light);
+			lights.push_back(&light);
+			stars.push_back({ { DSS::bestSolution(light), light.m_lWidth, light.m_lHeight }, light.fluxStars });
+		}
+		if (groups.size() < 2)
+			continue;
+
+		// The first light is the reference frame, or else the best one
+		const auto brightness = DSS::measureBrightness(grid, stars, groupOf, 0);
+		for (size_t group = 0; group < groups.size(); ++group)
+		{
+			const auto& [factors, nrStars, spread, measured] = brightness[group];
+			ZTRACE_RUNTIME("Brightness of lights such as %s: %s, factors %.4f, %.4f, %.4f from %zu stars, spread %.3f",
+				groups[group]->filePath.generic_u8string().c_str(), measured ? "matched" : "not matched", factors[0], factors[1], factors[2], nrStars, spread);
+		}
+		for (size_t i = 0; i < lights.size(); ++i)
+		{
+			lights[i]->brightnessFactors = brightness[groupOf[i]].factors;
+			if (!brightness[groupOf[i]].measured)
+				unmatched << QString::fromStdU16String(lights[i]->filePath.filename().generic_u16string());
+		}
+	}
+	if (!unmatched.isEmpty())
+		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
+			"The brightness of these light frames can't be adjusted to that of the others, as they have too few stars in common with them:\n%1")
+			.arg(DSS::fileNamesForMessage(unmatched)), "", DSSBase::Severity::Warning);
+}
+
+//
 // Stacks the lights of a mixed stack.  If there are both colour and mono lights, each kind is stacked by
 // itself, so that they are only compared with their own kind (e.g. by kappa-sigma clipping).  Then the
 // mono stack is used as luminance.
@@ -3131,11 +3202,14 @@ bool CStackingEngine::stackColourAndMono(CAllStackingTasks& tasks, std::shared_p
 		[](const LightFrameInfo& light) { return !light.m_bDisabled && DSS::isColourLight(light); }));
 	const auto nrMono = static_cast<int>(std::ranges::count_if(bitmapsToStack,
 		[](const LightFrameInfo& light) { return !light.m_bDisabled && !DSS::isColourLight(light); }));
+	measureMixedBrightness();
 	if (nrColour == 0 || nrMono == 0)
 	{
 		const bool stacked = StackAll(tasks, rpBitmap);
 		if (stacked && m_bChannelAlign)
 			CChannelAlign::AlignChannels(rpBitmap, m_pProgress);
+		if (stacked)
+			DSS::limitToFullScale(*rpBitmap);
 		return stacked;
 	}
 
@@ -3163,6 +3237,7 @@ bool CStackingEngine::stackColourAndMono(CAllStackingTasks& tasks, std::shared_p
 		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
 			"The monochrome light frames have too little in common with the colour light frames to compare their brightness, so they haven't been used."),
 			"", DSSBase::Severity::Warning);
+	DSS::limitToFullScale(*colour);
 	// The second total includes the colour lights
 	colour->SetExposure(m_fTotalExposure);
 	colour->SetNrFrames(nrColour + nrMono);

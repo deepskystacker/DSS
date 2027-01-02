@@ -61,7 +61,14 @@ namespace DSS
 		{
 			size_t star;			// Which star of the sky it is
 			Position position;		// By the plate solution, relative to the reference point of the grid
+			size_t index;			// Of the star in the list of the light
 			double distance;		// From the star of the sky when they were matched
+		};
+
+		struct PlacedStar
+		{
+			Position position;
+			size_t index;
 		};
 
 		struct Light
@@ -111,7 +118,7 @@ namespace DSS
 		// do that by their positions alone, and fluxStars has no stars that are close together.
 		// Returns the number of different stars.
 		//
-		size_t matchStars(std::vector<Light>& lights, const std::vector<std::vector<Position>>& positions)
+		size_t matchStars(std::vector<Light>& lights, const std::vector<std::vector<PlacedStar>>& positions)
 		{
 			struct SkyStar
 			{
@@ -140,8 +147,8 @@ namespace DSS
 			{
 				Light& light = lights[n];
 				std::map<size_t, Observation> found;	// By star, as it can only be there once
-				std::vector<Position> unknown;
-				for (const Position& position : positions[n])
+				std::vector<PlacedStar> unknown;
+				for (const auto& [position, index] : positions[n])
 				{
 					const auto [column, row] = squareOf(position);
 					double nearest = MatchRadius * light.pixelSize;
@@ -163,9 +170,9 @@ namespace DSS
 						}
 					}
 					if (star == stars.size())
-						unknown.push_back(position);
+						unknown.push_back({ position, index });
 					else if (const auto it = found.find(star); it == found.end() || nearest < it->second.distance)
-						found[star] = { star, position, nearest };
+						found[star] = { star, position, index, nearest };
 				}
 
 				for (const auto& [star, observation] : found)
@@ -175,14 +182,52 @@ namespace DSS
 					stars[star].sum += observation.position;
 					++stars[star].count;
 				}
-				for (const Position& position : unknown)
+				for (const auto& [position, index] : unknown)
 				{
-					light.observations.push_back({ stars.size(), position, 0.0 });
+					light.observations.push_back({ stars.size(), position, index, 0.0 });
 					squares.emplace(squareOf(position), stars.size());
 					stars.push_back({ position, 1.0 });
 				}
 			}
 			return stars.size();
+		}
+
+		// Where a pixel of a light is by its plate solution, relative to the reference point of the grid
+		std::optional<Position> placeOnGrid(const WCSInfo& grid, const WCSInfo& solution, const double x, const double y)
+		{
+			const auto [ra, dec] = solution.pixelToWorld(x, y);
+			const auto pixel = grid.worldToPixel(ra, dec);
+			if (!pixel)
+				return std::nullopt;
+			return Position{ std::get<0>(*pixel) - grid.crpix1, std::get<1>(*pixel) - grid.crpix2 };
+		}
+
+		// Fills lights with what is known from the plate solutions.  Returns the number of different stars.
+		size_t placeLights(const WCSInfo& grid, const std::span<const LightStars> input, std::vector<Light>& lights)
+		{
+			lights.assign(input.size(), Light{});
+			std::vector<std::vector<PlacedStar>> positions(input.size());
+			for (size_t n = 0; n < input.size(); ++n)
+			{
+				const auto& [area, stars] = input[n];
+				if (!area.solution.ok)
+					continue;
+				const auto toGrid = [&grid, &solution = area.solution](const double x, const double y) { return placeOnGrid(grid, solution, x, y); };
+				Light& light = lights[n];
+				light.pixelSize = std::max(1.0, area.solution.pixelScale() / grid.pixelScale());
+				for (const double x : { 0.0, area.width - 1.0 })
+					for (const double y : { 0.0, area.height - 1.0 })
+						if (const auto corner = toGrid(x, y))
+							light.corners.push_back(*corner);
+				// If a corner is on the other side of the sky, something is wrong
+				light.used = light.corners.size() == 4;
+				if (!light.used)
+					continue;
+				for (size_t i = 0; i < stars.size(); ++i)
+					if (const auto position = toGrid(stars[i].x, stars[i].y))
+						positions[n].push_back({ *position, i });
+			}
+			return matchStars(lights, positions);
 		}
 
 		struct StarAverage
@@ -354,6 +399,34 @@ namespace DSS
 		return result;
 	}
 
+	IdentifiedStars identifyStars(const WCSInfo& grid, const std::span<const LightStars> input)
+	{
+		IdentifiedStars result;
+		result.ofLight.resize(input.size());
+		if (!grid.ok)
+			return result;
+		std::vector<Light> lights;
+		result.nrStars = placeLights(grid, input, lights);
+		for (size_t n = 0; n < lights.size(); ++n)
+		{
+			const auto& [area, stars] = input[n];
+			for (const Observation& observation : lights[n].observations)
+			{
+				// The area isn't the same everywhere, because of the distortion and the projection
+				constexpr double Step = 10.0;
+				const auto& star = stars[observation.index];
+				const auto right = placeOnGrid(grid, area.solution, star.x + Step, star.y);
+				const auto below = placeOnGrid(grid, area.solution, star.x, star.y + Step);
+				if (!right || !below)
+					continue;
+				const Position u = (*right - observation.position) / Step;
+				const Position v = (*below - observation.position) / Step;
+				result.ofLight[n].push_back({ observation.star, observation.index, std::abs(u.real() * v.imag() - u.imag() * v.real()) });
+			}
+		}
+		return result;
+	}
+
 	std::vector<GridCorrection> measureGridCorrections(const WCSInfo& grid, const std::span<const LightStars> input)
 	{
 		ZFUNCTRACE_RUNTIME();
@@ -361,36 +434,8 @@ namespace DSS
 		if (!grid.ok)
 			return result;
 
-		std::vector<Light> lights(input.size());
-		std::vector<std::vector<Position>> positions(input.size());
-		for (size_t n = 0; n < input.size(); ++n)
-		{
-			const auto& [area, stars] = input[n];
-			if (!area.solution.ok)
-				continue;
-			const auto toGrid = [&](const double x, const double y) -> std::optional<Position>
-			{
-				const auto [ra, dec] = area.solution.pixelToWorld(x, y);
-				const auto pixel = grid.worldToPixel(ra, dec);
-				if (!pixel)
-					return std::nullopt;
-				return Position{ std::get<0>(*pixel) - grid.crpix1, std::get<1>(*pixel) - grid.crpix2 };
-			};
-			Light& light = lights[n];
-			light.pixelSize = std::max(1.0, area.solution.pixelScale() / grid.pixelScale());
-			for (const double x : { 0.0, area.width - 1.0 })
-				for (const double y : { 0.0, area.height - 1.0 })
-					if (const auto corner = toGrid(x, y))
-						light.corners.push_back(*corner);
-			// If a corner is on the other side of the sky, something is wrong
-			light.used = light.corners.size() == 4;
-			if (!light.used)
-				continue;
-			for (const FluxStar& star : stars)
-				if (const auto position = toGrid(star.x, star.y))
-					positions[n].push_back(*position);
-		}
-		const size_t nrStars = matchStars(lights, positions);
+		std::vector<Light> lights;
+		const size_t nrStars = placeLights(grid, input, lights);
 
 		//
 		// The averages depend on the corrections and the other way round, so they are calculated in

@@ -130,7 +130,7 @@ namespace DSS
 		bool anyColour = false;
 		QStringList monoFilters;
 		bool mainGroupUsed = false;
-		QStringList unsolved, outdated;
+		QStringList unsolved, outdated, changed;
 
 		for (const CTaskInfo& task : tasks.m_vTasks)
 		{
@@ -157,6 +157,8 @@ namespace DSS
 					groups[task.m_groupID].add(scale);
 					if (!info.distortionMeasured)
 						outdated << name;
+					else if (!info.hasPresentImageSettings())
+						changed << name;
 				}
 				else
 					unsolved << name;
@@ -181,43 +183,11 @@ namespace DSS
 		if (!outdated.isEmpty())
 			problems << QCoreApplication::translate("StackingEngine",
 				"These light frames were registered by an older version, and have to be registered again:\n%1").arg(fileNamesForMessage(outdated));
+		if (!changed.isEmpty())
+			problems << QCoreApplication::translate("StackingEngine",
+				"The white balance, brightness or colour scales in the RAW/FITS settings have changed since these light frames were registered, so they have to be registered again:\n%1")
+				.arg(fileNamesForMessage(changed));
 		result.problem = problems.join("\n\n");
 		return result;
-	}
-
-	void applyBackgroundCalibration(CMemoryBitmap& resampled, const BackgroundCalibrator& calibrator)
-	{
-		if (std::holds_alternative<NoneModel>(calibrator.getCalibratorVariant()))
-			return;
-
-		auto* const colour = dynamic_cast<C96BitFloatColorBitmap*>(&resampled);
-		auto* const grey = dynamic_cast<C32BitFloatGrayBitmap*>(&resampled);
-		ZASSERTSTATE(colour != nullptr || grey != nullptr);
-		float* const red = colour != nullptr ? colour->m_Red.m_vPixels.data() : grey->m_vPixels.data();
-		float* const green = colour != nullptr ? colour->m_Green.m_vPixels.data() : red;
-		float* const blue = colour != nullptr ? colour->m_Blue.m_vPixels.data() : red;
-
-		const int height = resampled.Height();
-		const size_t width = static_cast<size_t>(resampled.Width());
-		const int nrProcessors = Multitask::GetNrProcessors();
-		// A pixel that has data must not become 0, as that means "no data"
-		constexpr double Smallest = 1e-3;
-#pragma omp parallel for schedule(static) default(shared) if(nrProcessors > 1)
-		for (int y = 0; y < height; ++y)
-		{
-			const size_t begin = static_cast<size_t>(y) * width;
-			for (size_t i = begin; i < begin + width; ++i)
-			{
-				if (red[i] == 0.0f && green[i] == 0.0f && blue[i] == 0.0f)
-					continue;
-				const auto [r, g, b] = calibrator.calibratePixel(red[i], green[i], blue[i]);
-				red[i] = static_cast<float>(std::max(r, Smallest));
-				if (colour != nullptr)
-				{
-					green[i] = static_cast<float>(std::max(g, Smallest));
-					blue[i] = static_cast<float>(std::max(b, Smallest));
-				}
-			}
-		}
 	}
 }

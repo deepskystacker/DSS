@@ -102,6 +102,9 @@
     <ClCompile Include="AvxOutputTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BrightnessMatchTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="FineAlignmentTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

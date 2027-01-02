@@ -80,6 +80,9 @@
     <ClCompile Include=".\FrameCoverage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\BrightnessMatch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include=".\MixedStack.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -359,6 +362,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\FrameCoverage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\BrightnessMatch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\MixedStack.h">

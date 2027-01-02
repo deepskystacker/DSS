@@ -81,6 +81,13 @@ public:
 	// the same one.
 	//
 	QString whiteBalance;
+	//
+	// The brightness and the red and blue scales of the RAW/FITS settings that were used when the frame was
+	// registered.  Empty if they were all 1, or if it was registered by an older version.
+	//
+	QString imageAdjustment;
+	// Whether these two are the same as in the present settings.  If not, fluxStars aren't right.
+	bool hasPresentImageSettings() const;
 protected:
 	double usedDetectionThreshold{ 0.0 };
 
@@ -243,6 +250,8 @@ public:
 
 	// Mixed stacks: what its plate solution is out by, compared with the other lights
 	DSS::GridCorrection gridCorrection{};
+	// And what its pixels are multiplied by, to be as bright as the others
+	std::array<double, 3> brightnessFactors{ 1.0, 1.0, 1.0 };
 
 	// Channel combination: frame scale / reference scale (1 if the same)
 	double resampleFactor{ 1.0 };

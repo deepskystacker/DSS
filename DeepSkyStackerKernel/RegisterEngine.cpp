@@ -93,6 +93,7 @@ void RegisteredFrame::Reset()
 	m_fFWHM = 0;
 	quality = 0;
 	whiteBalance.clear();
+	imageAdjustment.clear();
 	solvedWCS = {};
 	solvedSip = {};
 	fluxStars.clear();
@@ -212,6 +213,7 @@ namespace {
 	constexpr char CircularityParam[] = "Circularity";
 	constexpr char QualityParam[] = "Quality";
 	constexpr char WhiteBalanceParam[] = "WhiteBalance";
+	constexpr char ImageAdjustmentParam[] = "ImageAdjustment";	// Brightness, red and blue scale
 	constexpr char FluxStarParam[] = "FluxStar";	// X, Y, and the flux in red, green and blue
 
 	// The RAW white balance setting, in the precedence used by RAWUtils
@@ -223,6 +225,21 @@ namespace {
 		if (workspace.value("RawDDP/CameraWB", false).toBool())
 			return QStringLiteral("Camera");
 		return QStringLiteral("Daylight");
+	}
+
+	// Empty if nothing is changed
+	QString imageAdjustmentSetting()
+	{
+		const Workspace workspace;
+		QStringList values;
+		bool isChanged = false;
+		for (const char* const key : { "RawDDP/Brightness", "RawDDP/RedScale", "RawDDP/BlueScale" })
+		{
+			const double value = workspace.value(key, 1.0).toDouble();
+			isChanged = isChanged || value != 1.0;
+			values << QString::number(value, 'g', 6);
+		}
+		return isChanged ? values.join(", ") : QString{};
 	}
 
 	const QString paramString(std::string_view param, std::string_view part2)
@@ -361,6 +378,12 @@ namespace {
 	};
 }
 
+bool RegisteredFrame::hasPresentImageSettings() const
+{
+	// The white balance is only known for RAW files
+	return imageAdjustment == imageAdjustmentSetting() && (whiteBalance.isEmpty() || whiteBalance == rawWhiteBalanceSetting());
+}
+
 bool RegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 {
 	QFile data(szInfoFileName);
@@ -377,6 +400,8 @@ bool RegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 	fileOut << "BlueYShift = 0.0" << Qt::endl;
 	if (!whiteBalance.isEmpty())
 		fileOut << WhiteBalanceParam << " = " << whiteBalance << Qt::endl;
+	if (!imageAdjustment.isEmpty())
+		fileOut << ImageAdjustmentParam << " = " << imageAdjustment << Qt::endl;
 	if (m_bComet)
 		fileOut << QString("Comet = %1, %2").arg(m_fXComet, 0, 'f', 2).arg(m_fYComet, 0, 'f', 2) << Qt::endl;
 	fileOut << QString("SkyBackground = %1").arg(m_SkyBackground.m_fLight, 0, 'f', 4) << Qt::endl;
@@ -444,6 +469,7 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 	distortionMeasured = false;
 	plateSolveTried = false;
 	whiteBalance.clear();
+	imageAdjustment.clear();
 
 	QFile data(szInfoFileName);
 	if (!data.open(QFile::ReadOnly | QIODeviceBase::Text))
@@ -472,6 +498,9 @@ bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 		if (0 == strVariable.compare(WhiteBalanceParam, Qt::CaseInsensitive))
 			whiteBalance = strValue;
+
+		if (0 == strVariable.compare(ImageAdjustmentParam, Qt::CaseInsensitive))
+			imageAdjustment = strValue.trimmed();
 
 		if (0 == strVariable.compare(PlateSolveTriedParam, Qt::CaseInsensitive))
 			plateSolveTried = strValue.toInt() != 0;
@@ -1753,6 +1782,7 @@ void LightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapInd
 	BitmapInfo pictureInfo;
 	const bool isRaw = GetPictureInfo(filePath, pictureInfo) && pictureInfo.m_strFileType == "RAW";
 	whiteBalance = isRaw ? rawWhiteBalanceSetting() : QString{};
+	imageAdjustment = imageAdjustmentSetting();
 
 	// The median filter is for star detection, so isn't used when plate solving
 	std::shared_ptr<const CGrayBitmap> pGrayBitmap = ComputeLuminanceBitmap(pBitmap);

@@ -75,6 +75,20 @@ namespace DSS
 		std::span<const FluxStar> stars;
 	};
 
+	// Which stars of the lights are the same
+	struct IdentifiedStars
+	{
+		struct Star
+		{
+			size_t star;		// The same number for the same star in all the lights
+			size_t index;		// Of the star in LightStars::stars
+			double pixelArea;	// Of a pixel of the light at this place, in pixels of the grid
+		};
+		size_t nrStars{ 0 };	// Different ones, in all the lights together
+		std::vector<std::vector<Star>> ofLight;
+	};
+	IdentifiedStars identifyStars(const WCSInfo& grid, std::span<const LightStars> lights);
+
 	//
 	// Returns the correction of each light.  They are adjusted to the average positions of the stars,
 	// not to those of the reference frame, whose own errors would be passed on to all the others.

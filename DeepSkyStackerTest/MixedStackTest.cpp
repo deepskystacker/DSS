@@ -96,6 +96,8 @@ namespace
 		double noise{ 0.0 };
 		double solutionError{ 0.0 };	// Pixels, in x and y
 		bool stars{ true };				// Whether it has stars to correct that with
+		double fluxError{ 1.0 };
+		QString imageAdjustment{};
 	};
 
 	// A file list of images of the sky.  The settings are put back at the end.
@@ -123,6 +125,10 @@ namespace
 			workspace.setValue("Stacking/Light_Kappa", 2.0);
 			workspace.setValue("Stacking/Light_Iteration", 5U);
 			workspace.setValue("Stacking/BackgroundCalibration", false);
+			workspace.setValue("Stacking/PerChannelBackgroundCalibration", false);
+			workspace.setValue("RawDDP/Brightness", 1.0);
+			workspace.setValue("RawDDP/RedScale", 1.0);
+			workspace.setValue("RawDDP/BlueScale", 1.0);
 			workspace.setValue("Stacking/PixelSizeMultiplier", 1);
 		}
 		~MixedList()
@@ -168,6 +174,7 @@ namespace
 				RegisteredFrame registered;
 				registered.quality = options.quality;
 				registered.plateSolveTried = true;
+				registered.imageAdjustment = options.imageAdjustment;
 				if (options.solved)
 				{
 					registered.solvedWCS = solution;
@@ -183,7 +190,14 @@ namespace
 					REQUIRE(position.has_value());
 					const auto [x, y] = *position;
 					if (x > 0.0 && y > 0.0 && x < setup.width && y < setup.height)
-						registered.fluxStars.push_back({ x, y, { 1.0, 1.0, 1.0 } });
+					{
+						// The fluxes of the image file, so they depend on the size of its pixels
+						const double flux = options.brightness * options.fluxError * (100.0 + star) / (setup.scale * setup.scale);
+						if (options.colour)
+							registered.fluxStars.push_back({ x, y, { Colours[0] * flux, Colours[1] * flux, Colours[2] * flux } });
+						else
+							registered.fluxStars.push_back({ x, y, { flux, flux, flux } });
+					}
 				}
 				registered.distortionMeasured = options.solved && options.measured;
 				REQUIRE(registered.SaveRegisteringInfo(folder / (name + ".info.txt")));
@@ -462,9 +476,11 @@ TEST_CASE("Errors of the plate solutions are corrected in a mixed stack", "[Mixe
 	list.add(2, Fine, { .solutionError = -1.0, .stars = stars });
 	list.workspace.setValue("Stacking/PixelSizeMultiplier", 2);
 	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(MBP_MAXIMUM));
+	MessageRecorder recorder;		// Without stars the brightness can't be matched either
 	CStackingEngine engine;
 	const auto result = list.stack(engine);
 	REQUIRE(result != nullptr);
+	CHECK(recorder.messages.size() == (stars ? 0 : 1));
 	REQUIRE(result->Width() == 2 * Fine.width);
 
 	// The grid comes from the solution of the reference frame, including its error.  So that is where
@@ -608,21 +624,52 @@ TEST_CASE("The largest rectangle that all lights cover", "[MixedStack]")
 	}
 }
 
-TEST_CASE("The background calibration of a resampled light leaves missing pixels alone", "[MixedStack]")
+TEST_CASE("Lights of different brightness are matched in a mixed stack", "[MixedStack]")
 {
-	C32BitFloatGrayBitmap bitmap;
-	REQUIRE(bitmap.Init(4, 1));
-	bitmap.m_vPixels = { 0.0f, 1000.0f, 2000.0f, 10.0f };
-	OffsetModel model;
-	for (OffsetParams* params : { &model.redParams, &model.greenParams, &model.blueParams })
+	const auto method = GENERATE(MBP_AVERAGE, MBP_MAXIMUM, MBP_SIGMACLIP);
+	const bool calibrated = GENERATE(true, false);
+	CAPTURE(method, calibrated);
+	MixedList list;
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
+	list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", calibrated);
+	// Linear and rational would change the scale again, so mixed stacks always use an offset
+	const auto interpolation = GENERATE(BCI_OFFSET, BCI_LINEAR, BCI_RATIONAL);
+	CAPTURE(interpolation);
+	list.workspace.setValue("Stacking/BackgroundCalibrationInterpolation", static_cast<uint>(interpolation));
+	for (int i = 0; i < 3; ++i)
 	{
-		params->offset = -500.0;
-		params->minValue = 0.0;
-		params->maxValue = 65535.0;
+		list.add(1, Coarse, { .brightness = 0.4 });
+		list.add(2, Fine);
 	}
-	DSS::applyBackgroundCalibration(bitmap, BackgroundCalibrator{ model, 1.0, Mode::PerChannel, RgbMethod::Median });
-	CHECK(bitmap.m_vPixels[0] == 0.0f);
-	CHECK(bitmap.m_vPixels[1] == Catch::Approx(500.0));
-	CHECK(bitmap.m_vPixels[2] == Catch::Approx(1500.0));
-	CHECK(bitmap.m_vPixels[3] > 0.0f);
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	CHECK(recorder.messages.isEmpty());
+	CHECK(largestError(*result, Fine) < 3.0);
+}
+
+TEST_CASE("Lights whose brightness can't be matched are reported", "[MixedStack]")
+{
+	MixedList list;
+	list.add(1, Coarse, { .stars = false });
+	list.add(2, Fine);
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	CHECK(list.stack(engine) != nullptr);
+	REQUIRE(recorder.messages.size() == 1);
+	CHECK(recorder.messages[0].contains("image1.tif"));
+	CHECK_FALSE(recorder.messages[0].contains("image2.tif"));
+}
+
+TEST_CASE("Lights registered with other image settings must be registered again for a mixed stack", "[MixedStack]")
+{
+	MixedList list;
+	list.add(1, Coarse, { .imageAdjustment = "1.5, 1, 1" });
+	list.add(2, Fine);
+	CHECK(list.check().problem.contains("image1.tif"));
+	CHECK_FALSE(list.check().problem.contains("image2.tif"));
+	list.workspace.setValue("RawDDP/Brightness", 1.5);
+	CHECK_FALSE(list.check().problem.contains("image1.tif"));
+	CHECK(list.check().problem.contains("image2.tif"));
 }
