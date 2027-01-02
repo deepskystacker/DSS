@@ -285,9 +285,10 @@ ZExcText :: ZExcText ( const char* errText,
 /****************************************************************/
 {
     void(*poldnh)() = std::set_new_handler(0);
-    pszClMsg = new char[strlen(errText)+1];
+    const size_t size = strlen(errText) + 1; // Includes the terminating null
+    pszClMsg = new char[size];
     if (pszClMsg)
-      strcpy_s(pszClMsg, strlen(errText) + 1, errText);
+      memcpy(pszClMsg, errText, size);
     msgtxtClNext = (ZExcText*)msgtxtOld;
     std::set_new_handler(poldnh);
 }
@@ -299,10 +300,11 @@ ZExcText :: ZExcText ( const ZExcText& msg )
 /****************************************************************/
 {
     void(*poldnh)() = std::set_new_handler(0);
-    pszClMsg = new char[strlen(msg.pszClMsg)+1];
+    const size_t size = strlen(msg.pszClMsg) + 1; // Includes the terminating null
+    pszClMsg = new char[size];
     if (pszClMsg)
     {
-       strcpy_s(pszClMsg, strlen(msg.pszClMsg) + 1, msg.pszClMsg);
+       memcpy(pszClMsg, msg.pszClMsg, size);
        if (msg.msgtxtClNext)
        {
           msgtxtClNext = new ZExcText(*(msg.msgtxtClNext));
@@ -323,25 +325,17 @@ void ZExcText :: appendText ( const char* errText )
 /****************************************************************/
 {
     void(*poldnh)() = std::set_new_handler(0);
-    char* pszText;
-    if (pszClMsg)
-       pszText = new char[strlen(pszClMsg)+strlen(errText)+1];
-    else
-       pszText = new char[strlen(errText)+1];
+    const size_t oldLength = pszClMsg ? strlen(pszClMsg) : 0;
+    const size_t errSize = strlen(errText) + 1; // Includes the terminating null
+    char* pszText = new char[oldLength + errSize];
     if (pszText)
     {
       if (pszClMsg)
-      {
-         strcpy_s (pszText, strlen(pszClMsg) + 1, pszClMsg);
-         delete [] pszClMsg;
-         strcat_s(pszText, strlen(pszClMsg) + strlen(errText) + 1, errText);
-         pszClMsg = pszText;
-      }
-      else
-      {
-         strcpy_s(pszText, strlen(errText) + 1, errText);
-         pszClMsg = pszText;
-      }
+         memcpy(pszText, pszClMsg, oldLength);
+      memcpy(pszText + oldLength, errText, errSize);
+      // Only now is the old text no longer needed (errText might point to it)
+      delete [] pszClMsg;
+      pszClMsg = pszText;
     }
     std::set_new_handler(poldnh);
 }

@@ -109,7 +109,25 @@ extern "C"
 
 #define ZC_ASSERTPARM 1
 
-#include <utility>
+#include <string>
+#include <system_error>
+
+namespace
+{
+  //
+  // Return a copy of the text in a char array allocated with new[], which the
+  // caller must release with delete[]. This uses only standard functions that
+  // all compilers have: strcpy_s() and friends exist only with MSVC, while MSVC
+  // reports strcpy() and friends as deprecated.
+  //
+  char* duplicateText(const std::string& text)
+  {
+    const size_t size = text.length() + 1; // Includes the terminating null
+    char* copy = new char[size];
+    memcpy(copy, text.c_str(), size);
+    return copy;
+  }
+}
 
 /*------------------------------------------------------------------------------
 | ZBaseErrorInfo::ZBaseErrorInfo                                               |
@@ -237,18 +255,9 @@ ZGUIErrorInfo::ZGUIErrorInfo ( const char *pGUIFunctionName )
 #endif
 
   if (pGUIFunctionName)
-  {
-    this->pClFuncNameText = new char[strlen(pGUIFunctionName) +
-                                     strlen(pErrText)+2];
-    strcpy_s(this->pClFuncNameText, strlen(pGUIFunctionName) + 1, pGUIFunctionName);
-    strcat_s(this->pClFuncNameText, strlen(pGUIFunctionName) + strlen(pErrText) + 2, ":");
-    strcat_s(this->pClFuncNameText, strlen(pGUIFunctionName) + strlen(pErrText) + 2, pErrText);
-  }
+    this->pClFuncNameText = duplicateText(std::string(pGUIFunctionName) + ":" + pErrText);
   else
-  {
-    this->pClFuncNameText = new char[strlen(pErrText)+1];
-    strcpy_s(this->pClFuncNameText, strlen(pErrText) + 1, pErrText);
-  }
+    this->pClFuncNameText = duplicateText(pErrText);
 }
 
 /*------------------------------------------------------------------------------
@@ -349,7 +358,7 @@ ZSystemErrorInfo::ZSystemErrorInfo ( unsigned long ulSystemErrorId,
   {
     this->bClError = false;
     szMessageLength = strlen(defaultMessage);
-    strcpy_s(szText, sizeof(szText), defaultMessage);
+    memcpy(szText, defaultMessage, sizeof(defaultMessage));
   }
 
   /********************************************************************/
@@ -361,20 +370,11 @@ ZSystemErrorInfo::ZSystemErrorInfo ( unsigned long ulSystemErrorId,
     szMessageLength = szMessageLength - 2;
   }
 
+  const std::string message(szText, szMessageLength);
   if (pSystemFunctionName)
-  {
-	size_t len = strlen(pSystemFunctionName) + szMessageLength + 2;
-
-    this->pClErrorText = new char[len];
-    strcpy_s(this->pClErrorText, len, pSystemFunctionName);
-    strcat_s(this->pClErrorText, len, ":");
-    strncat_s(this->pClErrorText, len, szText, szMessageLength);
-  }
+    this->pClErrorText = duplicateText(std::string(pSystemFunctionName) + ":" + message);
   else
-  {
-    this->pClErrorText = new char[szMessageLength + 1];
-    strncpy_s(this->pClErrorText, szMessageLength + 1, szText, szMessageLength);
-  }
+    this->pClErrorText = duplicateText(message);
 }
 
 /*------------------------------------------------------------------------------
@@ -546,50 +546,24 @@ bool ZCLibErrorInfo::isAvailable ( ) const
 /*------------------------------------------------------------------------------
 | ZCLibErrorInfo::ZCLibErrorInfo                                               |
 |                                                                              |
-|  The strerror C function is used to retrieve the error text for errno.       |
+|  The generic error category is used to retrieve the error text for errno.    |
 ------------------------------------------------------------------------------*/
 ZCLibErrorInfo::ZCLibErrorInfo ( const char *pCLibFunctionName )
 {
-  char errorText[512];
-  std::ignore = strerror_s(errorText, sizeof(errorText), errno);
-  char noErrorText[] = "No Error text is available";
+  // Save errno first, as the calls below might change it
+  const int errorNumber = errno;
+  std::string errorText = std::generic_category().message(errorNumber);
 
-  this->ulClErrno = (unsigned long) errno;
+  this->ulClErrno = static_cast<unsigned long>(errorNumber);
 
-  this->bClError = strlen(errorText) ? true : false;
+  this->bClError = !errorText.empty();
+  if (!this->bClError)
+    errorText = "No Error text is available";
 
   if (pCLibFunctionName)
-  {
-    if (this->bClError)
-    {
-      this->pClErrorText = new char[strlen(errorText) +
-                                    strlen(pCLibFunctionName) + 2];
-      strcpy_s(this->pClErrorText, strlen(pCLibFunctionName) + 1, pCLibFunctionName);
-      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(errorText) + 2, ":");
-      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(errorText) + 2, errorText);
-    }
-    else
-    {
-      this->pClErrorText = new char[strlen(noErrorText) +
-                                    strlen(pCLibFunctionName) + 2];
-      strcpy_s(this->pClErrorText, strlen(pCLibFunctionName) + 1, pCLibFunctionName);
-      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(noErrorText) + 2, ":");
-      strcat_s(this->pClErrorText, strlen(pCLibFunctionName) + strlen(noErrorText) + 2, noErrorText);
-    }
-  }
+    this->pClErrorText = duplicateText(std::string(pCLibFunctionName) + ":" + errorText);
   else
-  {
-    if (this->bClError)
-    {
-      this->pClErrorText = new char[strlen(errorText) + 1];
-      strcpy_s(this->pClErrorText, strlen(errorText) + 1, errorText);
-    }
-    else
-    {
-      this->pClErrorText = new char[strlen(noErrorText) + 1];
-      strcpy_s(this->pClErrorText, strlen(noErrorText) + 1, noErrorText);
-    }
-  }
+    this->pClErrorText = duplicateText(errorText);
 }
 
 /*------------------------------------------------------------------------------

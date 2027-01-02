@@ -104,6 +104,8 @@ extern "C"
 #include "zmstrlck.h"
 #include "zptr.h"
 
+#include <optional>
+#include <string>
 #include <vector>
 #include <QString>
 
@@ -142,6 +144,30 @@ extern "C"
 #define timeb _timeb
 #define ftime _ftime
 #endif
+
+namespace
+{
+  //
+  // Return the value of an environment variable, or nothing if it isn't defined.
+  // MSVC reports getenv() as deprecated, but only MSVC has _dupenv_s().
+  //
+  std::optional<std::string> environmentVariable(const char* name)
+  {
+#if defined(_MSC_VER)
+    char* value = nullptr;
+    if (0 != _dupenv_s(&value, nullptr, name) || nullptr == value)
+      return std::nullopt;
+    std::string result(value);
+    free(value);
+    return result;
+#else
+    const char* value = getenv(name);
+    if (nullptr == value)
+      return std::nullopt;
+    return std::string(value);
+#endif
+  }
+}
 
 #define Z_MAX_THREADS 255
 int ZTrace::iClState = ZTrace::uninitialized;
@@ -519,7 +545,7 @@ void  ZTrace :: writeFormattedString(const std::string& strString,
 #if (__cplusplus > 201703L) && defined(__cpp_lib_format)
           const auto now{ std::chrono::system_clock::now() };
           const std::string s{ std::format("{:%F %T}", std::chrono::floor<std::chrono::milliseconds>(now)) };
-          strncpy_s(buffer, sizeof(buffer) - 1, s.c_str(), s.length());
+          strWork.append(s).append(" ");
 #else
           char timebuff[21] = { 0 };
           struct timeb tstruct = { 0,0,0,0 };
@@ -529,9 +555,9 @@ void  ZTrace :: writeFormattedString(const std::string& strString,
           gmt = gmtime(&(tstruct.time));
           strftime(&timebuff[0], sizeof(timebuff) - 1, "%Y/%m/%d %H:%M:%S", gmt);
           snprintf(buffer, sizeof(buffer), "%s.%03u", &timebuff[0], tstruct.millitm);
-#endif
           strWork.append(&buffer[0]).append(" ");
           memset(buffer, 0, sizeof(buffer));
+#endif
       }
 
       // Output the process id right justified with leading zeros to a width of 6
@@ -846,8 +872,6 @@ void  ZTrace :: writeString(const char* pszString)
 
 void ZTraceSetup::initialize()
 {
-   char *envptr = 0;
-
    std::string::size_type index = 0;
    std::string::iterator si;
    /******************************************************************/
@@ -866,11 +890,9 @@ void ZTraceSetup::initialize()
 #endif
 
    /* Decide whether tracing is on */
-   _dupenv_s(&envptr, nullptr, "Z_TRACE");
-   if (0 != envptr)
+   if (const auto value = environmentVariable("Z_TRACE"))
    {
-     std::string strTrace(envptr);
-	 free(envptr); envptr = nullptr;
+     std::string strTrace(*value);
      // Strip leading and trailing blanks
      index = strTrace.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -894,11 +916,9 @@ void ZTraceSetup::initialize()
    }
 
    /* decide where to send the output */
-   _dupenv_s(&envptr, nullptr, "Z_TRACETO");
-   if (0 != envptr)
+   if (const auto value = environmentVariable("Z_TRACETO"))
    {
-     std::string strTraceTo(envptr);
-	 free(envptr); envptr = nullptr;
+     std::string strTraceTo(*value);
      // Strip leading and trailing blanks
      index = strTraceTo.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -931,10 +951,9 @@ void ZTraceSetup::initialize()
 
 #ifndef NDEBUG
    /* decide whether to check memory */
-   envptr = getenv("Z_CHECKMEMORY");
-   if (0 != envptr)
+   if (const auto value = environmentVariable("Z_CHECKMEMORY"))
    {
-     std::string strCheckMemory(envptr);
+     std::string strCheckMemory(*value);
      // Strip leading and trailing blanks
      index = strCheckMemory.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
@@ -957,11 +976,9 @@ void ZTraceSetup::initialize()
 #endif
 
    /* decide whether to check stack usage */
-   _dupenv_s(&envptr, nullptr, "Z_CHECKSTACK");
-   if (0 != envptr)
+   if (const auto value = environmentVariable("Z_CHECKSTACK"))
    {
-     std::string strCheckStack(envptr);
-	 free(envptr); envptr = nullptr;
+     std::string strCheckStack(*value);
      // Strip leading and trailing blanks
      index = strCheckStack.find_first_not_of(' ');
      if (0 != index && std::string::npos != index)
