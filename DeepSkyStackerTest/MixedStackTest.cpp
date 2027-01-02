@@ -97,6 +97,7 @@ namespace
 		double solutionError{ 0.0 };	// Pixels, in x and y
 		bool stars{ true };				// Whether it has stars to correct that with
 		double fluxError{ 1.0 };
+		double sky{ 0.0 };		// Added to the background
 		QString imageAdjustment{};
 	};
 
@@ -160,7 +161,7 @@ namespace
 					const auto y = static_cast<size_t>(j);
 					const auto make = [&](const double factor)
 					{
-						return options.brightness * (SkyLevel + factor * (value - SkyLevel)) + options.noise * noise(random);
+						return options.brightness * (SkyLevel + options.sky + factor * (value - SkyLevel)) + options.noise * noise(random);
 					};
 					if (options.colour)
 						bitmap.SetPixel(x, y, make(Colours[0]), make(Colours[1]), make(Colours[2]));
@@ -339,7 +340,6 @@ TEST_CASE("What prevents a mixed stack is reported", "[MixedStack]")
 
 		const auto [key, value] = GENERATE(
 			std::pair{ "Register/PlateSolve", QVariant{ false } },
-			std::pair{ "Stacking/Mosaic", QVariant{ static_cast<uint>(SM_MOSAIC) } },
 			std::pair{ "Stacking/Light_Method", QVariant{ static_cast<uint>(MBP_ENTROPYAVERAGE) } });
 		CAPTURE(key);
 		list.workspace.setValue(key, value);
@@ -672,4 +672,134 @@ TEST_CASE("Lights registered with other image settings must be registered again 
 	list.workspace.setValue("RawDDP/Brightness", 1.5);
 	CHECK_FALSE(list.check().problem.contains("image1.tif"));
 	CHECK(list.check().problem.contains("image2.tif"));
+}
+
+namespace
+{
+	// Each overlaps the next by a third or more of its height
+	constexpr Setup MosaicReference{ 200, 160, 2.0, 0.0, -150.0 };
+	constexpr Setup MosaicMiddle{ 180, 160, 3.0, 180.0, 60.0 };
+	constexpr Setup MosaicTop{ 200, 160, 2.0, 0.0, 330.0 };
+
+	// Like largestError(), but only where there is data, and separately for stars and sky
+	struct MosaicErrors
+	{
+		double stars{ 0.0 };
+		double sky{ 0.0 };
+		int nrMissing{ 0 };		// Pixels without data
+	};
+	MosaicErrors mosaicErrors(const CMemoryBitmap& result, const Setup& setup, const DSSRect& area)
+	{
+		const DSS::WCSInfo solution = solutionOf(setup);
+		MosaicErrors errors;
+		for (int j = 0; j < result.Height(); ++j)
+		{
+			for (int i = 0; i < result.Width(); ++i)
+			{
+				const double value = pixel(result, i, j);
+				if (!(value > 0.0))
+				{
+					++errors.nrMissing;
+					continue;
+				}
+				const auto [ra, dec] = solution.pixelToWorld(i + area.left, j + area.top);
+				const double expected = skyAt(ra, dec);
+				double& largest = expected > SkyLevel + 0.01 ? errors.stars : errors.sky;
+				largest = std::max(largest, std::abs(value - expected));
+			}
+		}
+		return errors;
+	}
+
+	DSSRect mosaicArea(const Setup& reference, const std::vector<Setup>& setups)
+	{
+		std::vector<DSS::LightArea> areas;
+		for (const Setup& setup : setups)
+			areas.push_back({ solutionOf(setup), setup.width, setup.height });
+		const DSS::WCSInfo grid = DSS::makeResultGrid(solutionOf(reference), reference.width, reference.height, 1.0, DSSRect{});
+		const auto area = DSS::boundingRectangle(grid, areas);
+		REQUIRE(area.has_value());
+		return *area;
+	}
+}
+
+TEST_CASE("A mosaic of lights from different setups", "[MixedStack][MixedMosaic]")
+{
+	const auto method = GENERATE(MBP_AVERAGE, MBP_MEDIAN);
+	const auto mode = GENERATE(BCM_PERCHANNEL, BCM_RGB);
+	CAPTURE(method, mode);
+	MixedList list;
+	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
+	list.workspace.setValue(mode == BCM_RGB ? "Stacking/BackgroundCalibration" : "Stacking/PerChannelBackgroundCalibration", true);
+	// The last one doesn't overlap the reference frame, only the one between them
+	const fs::path reference = list.add(1, MosaicReference, { .quality = 300.0 });
+	list.add(2, MosaicMiddle, { .brightness = 0.5, .sky = 9.0 });
+	list.add(1, MosaicTop, { .sky = -6.0 });
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	CAPTURE(recorder.messages.join("|").toStdString());
+	REQUIRE(result != nullptr);
+
+	// The middle one is the widest, and the others determine the height: 480 arc seconds plus 160 pixels
+	const DSSRect area = mosaicArea(MosaicReference, { MosaicReference, MosaicMiddle, MosaicTop });
+	CHECK(result->Width() == area.width());
+	CHECK(result->Height() == area.height());
+	CHECK(std::abs(area.width() - 269) <= 1);
+	CHECK(std::abs(area.height() - 400) <= 1);
+	const MosaicErrors errors = mosaicErrors(*result, MosaicReference, area);
+	// Neither seams nor differences in the sky
+	CHECK(errors.sky < 0.1);
+	// Some stars are only in the light with the coarse scale, whose interpolated peaks are a bit too low
+	CHECK(errors.stars < 5.0);
+	CHECK(errors.nrMissing > 0);
+	CHECK(errors.nrMissing < result->Width() * result->Height() / 4);
+}
+
+TEST_CASE("Lights on the other side of the sky aren't part of a mosaic", "[MixedStack][MixedMosaic]")
+{
+	MixedList list;
+	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
+	list.add(1, MosaicReference, { .quality = 300.0 });
+	list.add(2, MosaicMiddle);
+	list.add(3, { 200, 160, 2.0, 0.0, -100.0 * 3600.0 }, { .stars = false });
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	REQUIRE_FALSE(recorder.messages.isEmpty());
+	CHECK(recorder.messages[0].contains("image3.tif"));
+	const DSSRect area = mosaicArea(MosaicReference, { MosaicReference, MosaicMiddle });
+	CHECK(result->Width() == area.width());
+	CHECK(result->Height() == area.height());
+}
+
+TEST_CASE("A mosaic of colour and mono lights", "[MixedStack][MixedMosaic]")
+{
+	MixedList list;
+	list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_MOSAIC));
+	list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", true);
+	list.add(1, MosaicReference, { .quality = 300.0, .colour = true });
+	list.add(1, MosaicMiddle, { .colour = true, .sky = 8.0 });
+	list.add(2, MosaicMiddle, { .brightness = 1.5 });
+	list.add(2, MosaicTop, { .brightness = 1.5, .sky = -5.0 });
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	const DSSRect area = mosaicArea(MosaicReference, { MosaicReference, MosaicMiddle, MosaicTop });
+	REQUIRE(result->Width() == area.width());
+	REQUIRE(result->Height() == area.height());
+	REQUIRE_FALSE(result->IsMonochrome());
+	// The sky is the same everywhere, in the colour, the mono and the common part
+	for (const int y : { 15, 200, 385 })
+	{
+		double red = 0.0, green = 0.0, blue = 0.0;
+		result->GetPixel(static_cast<size_t>(50 - area.left), static_cast<size_t>(y), red, green, blue);
+		CAPTURE(y, red, green, blue);
+		CHECK(std::abs(red - SkyLevel) < 1.0);
+		CHECK(std::abs(green - SkyLevel) < 1.0);
+		CHECK(std::abs(blue - SkyLevel) < 1.0);
+	}
 }

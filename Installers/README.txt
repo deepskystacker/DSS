@@ -31,8 +31,10 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
     - Monochrome and colour light frames can be stacked together.   The monochrome ones are used as luminance, so they
       reduce the noise and add detail without diluting the colours.   They must have been taken without a filter or
       with a luminance filter.
-    - Not possible yet: Mosaic mode, and different cameras or telescopes for the same filter in Channel Combination.
-      The Entropy Weighted Average and comet stacking can't be used either.   A message is displayed in each case.
+    - Mosaic mode can be used.   The result is as large as necessary to contain all the light frames, in the image
+      scale of the reference frame, so there is a question first if it would be very large.
+    - Not possible yet: different cameras or telescopes for the same filter in Channel Combination.   The
+      Entropy Weighted Average and comet stacking can't be used either.   A message is displayed in each case.
     - The brightness of the images from each camera and telescope is matched automatically, using the stars that they
       have in common.   There is a warning if there are too few of these.
     - If background calibration is enabled it always uses the Offset method, whatever is selected in the settings, as

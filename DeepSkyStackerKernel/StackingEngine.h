@@ -183,7 +183,7 @@ private:
 	// Colour and mono lights of a mixed stack are stacked separately.  True while only the colour lights
 	// are stacked, false for the mono ones, and nullopt for all of them.
 	std::optional<bool> stackedKind{};
-	// The sky level that the lights of a mixed stack are adjusted to, set by the first of them
+	// The sky level that the lights of a mixed stack are adjusted to, set by the first of them or by matchMosaicSky()
 	std::optional<std::array<double, 3>> mixedReferenceSky{};
 
 	std::mutex mutex;
@@ -235,7 +235,8 @@ private:
 	void	ComputeOffsets(bool mosaic);
 	bool	alignRemainingMosaicFrames(int nrBitmaps);
 	bool	prepareMixedStack(const CAllStackingTasks& tasks);
-	void	computeMixedOffsets();
+	void	computeMixedOffsets(bool mosaic);
+	std::optional<DSSRect> computeMixedMosaicRectangle() const;
 	void	measureMixedBrightness();
 	bool	isStackedNow(const LightFrameInfo& light) const;
 	bool	stackColourAndMono(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap);

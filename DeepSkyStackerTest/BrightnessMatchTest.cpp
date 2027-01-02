@@ -45,6 +45,13 @@
 
 namespace
 {
+	// What the stacking engine does with each light
+	void match(CMemoryBitmap& light, const std::array<double, 3>& factors, const BACKGROUNDCALIBRATIONMODE mode,
+		const RGBBACKGROUNDCALIBRATIONMETHOD rgbMethod, std::optional<std::array<double, 3>>& referenceSky)
+	{
+		DSS::applyBrightness(light, factors, DSS::backgroundOffsets(light, factors, mode, rgbMethod, referenceSky));
+	}
+
 	// North is up, and the pixels have the given size in arc seconds
 	DSS::WCSInfo makeSolution(const double scale, const int width, const int height, const double east = 0.0)
 	{
@@ -187,7 +194,7 @@ TEST_CASE("Applying the brightness leaves missing pixels alone", "[BrightnessMat
 
 	SECTION("Without background calibration")
 	{
-		DSS::matchBrightness(second, { 0.5, 1.0, 2.0 }, BCM_NONE, RBCM_MAXIMUM, referenceSky);
+		match(second, { 0.5, 1.0, 2.0 }, BCM_NONE, RBCM_MAXIMUM, referenceSky);
 		CHECK_FALSE(referenceSky.has_value());
 		CHECK(second.m_Red.m_vPixels[70] == Catch::Approx(1500.0));
 		CHECK(second.m_Blue.m_vPixels[99] == Catch::Approx(26000.0));
@@ -196,9 +203,9 @@ TEST_CASE("Applying the brightness leaves missing pixels alone", "[BrightnessMat
 	SECTION("For each channel")
 	{
 		const auto before = first.m_Green.m_vPixels;
-		DSS::matchBrightness(first, { 1.0, 1.0, 1.0 }, BCM_PERCHANNEL, RBCM_MAXIMUM, referenceSky);
+		match(first, { 1.0, 1.0, 1.0 }, BCM_PERCHANNEL, RBCM_MAXIMUM, referenceSky);
 		CHECK(first.m_Green.m_vPixels == before);
-		DSS::matchBrightness(second, { 0.5, 0.5, 0.5 }, BCM_PERCHANNEL, RBCM_MAXIMUM, referenceSky);
+		match(second, { 0.5, 0.5, 0.5 }, BCM_PERCHANNEL, RBCM_MAXIMUM, referenceSky);
 		CHECK(second.m_Red.m_vPixels[70] == Catch::Approx(1000.0));
 		CHECK(second.m_Green.m_vPixels[70] == Catch::Approx(1200.0));
 		CHECK(second.m_Blue.m_vPixels[99] == Catch::Approx(5800.0));
@@ -209,8 +216,8 @@ TEST_CASE("Applying the brightness leaves missing pixels alone", "[BrightnessMat
 	SECTION("For all channels together")
 	{
 		const auto [method, sky] = GENERATE(std::pair{ RBCM_MINIMUM, 800.0 }, std::pair{ RBCM_MIDDLE, 1000.0 }, std::pair{ RBCM_MAXIMUM, 1200.0 });
-		DSS::matchBrightness(first, { 1.0, 1.0, 1.0 }, BCM_RGB, method, referenceSky);
-		DSS::matchBrightness(second, { 0.5, 0.5, 0.5 }, BCM_RGB, method, referenceSky);
+		match(first, { 1.0, 1.0, 1.0 }, BCM_RGB, method, referenceSky);
+		match(second, { 0.5, 0.5, 0.5 }, BCM_RGB, method, referenceSky);
 		for (const auto* const bitmap : { &first, &second })
 		{
 			CHECK(bitmap->m_Red.m_vPixels[70] == Catch::Approx(sky));

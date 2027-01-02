@@ -1018,7 +1018,7 @@ void CStackingEngine::ComputeOffsets(const bool mosaic)
 
 	if (isMixedStack)
 	{
-		computeMixedOffsets();
+		computeMixedOffsets(mosaic);
 		return;
 	}
 
@@ -1111,7 +1111,7 @@ DSS::WCSInfo CStackingEngine::makeGrid(const double pixelSizeMultiplier, const D
 // Unlike ordinary stacks, the best x % are those of each setup.  The quality depends on the
 // camera and the telescope, so otherwise all the lights of a setup might be left out.
 //
-void CStackingEngine::computeMixedOffsets()
+void CStackingEngine::computeMixedOffsets(const bool mosaic)
 {
 	ZFUNCTRACE_RUNTIME();
 	m_lNrStackable = 0;
@@ -1173,6 +1173,7 @@ void CStackingEngine::computeMixedOffsets()
 			++setups[setupOf[i]].nrLights;
 	}
 
+	QStringList tooFarAway;
 	for (size_t i = 0; i < bitmapsToStack.size(); ++i)
 	{
 		LightFrameInfo& light = bitmapsToStack[i];
@@ -1186,7 +1187,17 @@ void CStackingEngine::computeMixedOffsets()
 		++setup.nrUsed;
 
 		const DSS::WCSInfo& solution = DSS::bestSolution(light);
-		if (!DSS::overlapsGrid(grid, width, height, { solution, light.m_lWidth, light.m_lHeight }))
+		const DSS::LightArea area{ solution, light.m_lWidth, light.m_lHeight };
+		if (mosaic)
+		{
+			// It needn't overlap the reference frame, as the result is made as large as necessary
+			if (!DSS::boundingRectangle(grid, std::span{ &area, 1 }))
+			{
+				tooFarAway << QString::fromStdU16String(light.filePath.filename().generic_u16string());
+				continue;
+			}
+		}
+		else if (!DSS::overlapsGrid(grid, width, height, area))
 		{
 			ZTRACE_RUNTIME("%s doesn't overlap the reference frame", light.filePath.generic_u8string().c_str());
 			continue;
@@ -1212,6 +1223,11 @@ void CStackingEngine::computeMixedOffsets()
 		ZTRACE_RUNTIME("%s: %.2f arc seconds per pixel, offset x=%.1f, y=%.1f, rotation %.2f deg", light.filePath.generic_u8string().c_str(),
 			light.solvedPixelScale(), light.m_fXOffset, light.m_fYOffset, light.m_fAngle * 180.0 / std::numbers::pi);
 	}
+
+	if (!tooFarAway.isEmpty())
+		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
+			"These light frames are too far away from the reference frame on the sky to be part of the same mosaic, so they won't be stacked:\n%1")
+			.arg(DSS::fileNamesForMessage(tooFarAway)), "", DSSBase::Severity::Warning);
 
 	// The plate solutions aren't exact, so compare the positions of the stars that the lights share
 	std::vector<LightFrameInfo*> stackedLights;
@@ -2210,7 +2226,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 		// In a mosaic the sky backgrounds have been matched already, and backgroundCalib has been set
 		// up with the reference frame.
-		const bool isSkyMatched = bitmapIndex < mosaicSkyOffsets.size();
+		const bool isSkyMatched = !isMixedStack && bitmapIndex < mosaicSkyOffsets.size();
 		if (isFirstLightframe && !isSkyMatched)
 		{
 			this->backgroundCalib = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
@@ -2221,7 +2237,7 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			const auto& offset = *mosaicSkyOffsets[bitmapIndex];
 			backgroundCalib->setSkyOffsets(offset[0], offset[1], offset[2]);
 		}
-		// The background calibration of a mixed stack is done after resampling, by matchBrightness().  If it is
+		// The background calibration of a mixed stack is done after resampling, by applyBrightness().  If it is
 		// enabled that always uses an offset, whatever the settings say: see measureMixedBrightness().
 		else if (!isMixedStack)
 		{
@@ -2334,10 +2350,14 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 				const DSS::SkyResampler resampler{ light.gridCorrection.applyTo(resultGrid), DSS::bestSolution(light), light.IsSuperPixel() ? 2 : 1, margin };
 				if (!resampler.resample(*pBitmap, *StackTask.m_pTempBitmap))
 					throw std::runtime_error{ "The light frame can't be resampled: " + light.filePath.string() };
-				if (isFirstLightframe)
+				// In a mosaic the sky backgrounds have been matched already.  If that wasn't possible for
+				// this light, it gets the same median as the others.
+				if (isFirstLightframe && mosaicSkyOffsets.empty())
 					mixedReferenceSky.reset();
-				DSS::matchBrightness(*StackTask.m_pTempBitmap, light.brightnessFactors, CAllStackingTasks::GetBackgroundCalibrationMode(),
-					CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), mixedReferenceSky);
+				const bool isMatched = bitmapIndex < mosaicSkyOffsets.size() && mosaicSkyOffsets[bitmapIndex].has_value();
+				DSS::applyBrightness(*StackTask.m_pTempBitmap, light.brightnessFactors, isMatched ? *mosaicSkyOffsets[bitmapIndex] :
+					DSS::backgroundOffsets(*StackTask.m_pTempBitmap, light.brightnessFactors, CAllStackingTasks::GetBackgroundCalibrationMode(),
+						CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), mixedReferenceSky));
 			}
 			else
 			{
@@ -2498,6 +2518,16 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 	return std::make_pair(bResult, std::move(futureForWrite));
 }
 
+// The rectangle that contains all the lights of a mixed stack, or nullopt if that isn't possible
+std::optional<DSSRect> CStackingEngine::computeMixedMosaicRectangle() const
+{
+	std::vector<DSS::LightArea> lights;
+	for (const LightFrameInfo& light : bitmapsToStack)
+		if (!light.m_bDisabled)
+			lights.emplace_back(DSS::bestSolution(light), light.m_lWidth, light.m_lHeight);
+	return DSS::boundingRectangle(makeGrid(m_lPixelSizeMultiplier, DSSRect{}), lights);
+}
+
 bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 {
 	bool bContinue = true;
@@ -2512,7 +2542,31 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 			QString strFreeSpace;
 			QString strNeededSpace;
 
-			m_rcResult = computeLargestRectangle();
+			if (isMixedStack)
+			{
+				//
+				// A light with a wide field can be enormous at the scale of a long telescope
+				//
+				const auto rectangle = computeMixedMosaicRectangle();
+				const auto nrPixels = rectangle ? static_cast<std::int64_t>(rectangle->width()) * rectangle->height() : 0;
+				if (nrPixels <= 0 || nrPixels > std::numeric_limits<int>::max())
+				{
+					DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
+						"The mosaic would be too large.  Choose a reference frame with a coarser image scale, or reduce the drizzle factor."), "");
+					return false;
+				}
+				m_rcResult = *rectangle;
+
+				// Ask only once if the colour and the mono lights are stacked separately
+				constexpr std::int64_t VeryLarge = 500'000'000;
+				if (nrPixels > VeryLarge && m_pProgress != nullptr && stackedKind.value_or(true) && !m_pProgress->warning(
+					QCoreApplication::translate("StackingEngine", "The mosaic will have %1 x %2 pixels, and needs a lot of memory and time.  "
+						"It will be smaller if you choose a reference frame with a coarser image scale.").arg(m_rcResult.width()).arg(m_rcResult.height()) +
+					QCoreApplication::translate("StackingEngine", "\nDo you really want to continue?", "IDS_WANTTOCONTINUE")))
+					return false;
+			}
+			else
+				m_rcResult = computeLargestRectangle();
 			std::uintmax_t neededSpace;
 			std::uintmax_t freeSpace;
 			DSSRect rcResult;
@@ -2521,6 +2575,8 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 				m_rcResult.right / m_lPixelSizeMultiplier, m_rcResult.bottom / m_lPixelSizeMultiplier);
 
 			neededSpace = tasks.computeNecessaryDiskSpace(rcResult);
+			if (isMixedStack)
+				neededSpace *= 2;	// These have 32 bits per channel, and not 16
 			freeSpace = tasks.AvailableDiskSpace(strDrive);
 
 			if (m_pProgress != nullptr && (neededSpace > freeSpace))
@@ -2663,13 +2719,26 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 
 	mosaicSkyOffsets.clear();
 	// Channel combination scales the frames to the reference frame, and stacks each filter by itself
-	if (tasks.getStackingMode() != SM_MOSAIC || m_bChannelMode || m_lNrStackable < 2 || bitmapsToStack[0].m_bDisabled
-		|| CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
+	if (tasks.getStackingMode() != SM_MOSAIC || m_bChannelMode || CAllStackingTasks::GetBackgroundCalibrationMode() == BCM_NONE)
+		return true;
+	//
+	// In a mixed stack the sky of colour and mono lights can't be compared, so this is called for each kind.
+	// Then the first light of that kind takes the place of the reference frame.
+	//
+	int referenceIndex = 0;
+	if (isMixedStack)
+	{
+		const auto first = std::ranges::find_if(bitmapsToStack, [this](const LightFrameInfo& light) { return isStackedNow(light); });
+		if (first == bitmapsToStack.end() || m_lNrCurrentStackable < 2)
+			return true;
+		referenceIndex = static_cast<int>(std::distance(bitmapsToStack.begin(), first));
+	}
+	else if (m_lNrStackable < 2 || bitmapsToStack[0].m_bDisabled)
 		return true;
 
 	const QString strText(QCoreApplication::translate("StackingEngine", "Matching the sky background of the frames"));
 	if (m_pProgress != nullptr)
-		m_pProgress->beginMain(strText, m_lNrStackable, true);
+		m_pProgress->beginMain(strText, isMixedStack ? m_lNrCurrentStackable : static_cast<int>(m_lNrStackable), true);
 
 	auto calibrator = std::make_shared<BackgroundCalibrator>(makeBackgroundCalibrator(CAllStackingTasks::GetBackgroundCalibrationInterpolation(),
 		CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod(), 1.0));
@@ -2685,10 +2754,22 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 	std::vector<DSS::SkyMap> skyMaps(bitmapsToStack.size());
 	int cellSize = 0;
 	int nrMeasured = 0;
+	DSS::WCSInfo grid;
+	if (isMixedStack)
+	{
+		const LightFrameInfo& gridFrame = bitmapsToStack.front();
+		grid = makeGrid(1.0, DSSRect{});
+		cellSize = DSS::skyCellSize(gridFrame.RenderedWidth(), gridFrame.RenderedHeight());
+		// There must be enough pixels in a cell of the light with the coarsest scale too
+		constexpr double Smallest = 16.0;
+		for (const LightFrameInfo& light : bitmapsToStack)
+			if (isStackedNow(light))
+				cellSize = std::max(cellSize, static_cast<int>(std::ceil(Smallest * light.solvedPixelScale() * (light.IsSuperPixel() ? 2 : 1) / grid.pixelScale())));
+	}
 
 	// The frames whose masters are the same are measured together. Those of the reference frame need to be
 	// the first ones, as its size determines the size of the cells.
-	const int referenceStack = tasks.FindStackID(bitmapsToStack[0].filePath);
+	const int referenceStack = tasks.FindStackID(bitmapsToStack[referenceIndex].filePath);
 	std::vector<const CStackingInfo*> stacks;
 	for (const CStackingInfo& stack : tasks.m_vStacks)
 	{
@@ -2708,7 +2789,7 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 		for (const CFrameInfo& frame : stack->m_pLightTask->m_vBitmaps)
 		{
 			const int index = findBitmapIndex(frame.filePath);
-			if (index >= 0 && !bitmapsToStack[index].m_bDisabled && skyMaps[index].empty())
+			if (index >= 0 && isStackedNow(bitmapsToStack[index]) && skyMaps[index].empty())
 				indexes.push_back(index);
 		}
 		if (indexes.empty())
@@ -2740,6 +2821,12 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 				masterFrames.ApplyAllMasters(bitmap, std::addressof(lightFrame.m_vStars), subBar(m_pProgress));
 				applyImageAdjustment(bitmap.get());
 			}
+			if (isMixedStack)
+			{
+				if (bitmap != nullptr)
+					skyMaps[index] = DSS::measureSky(*bitmap, grid, DSS::bestSolution(lightFrame), lightFrame.IsSuperPixel() ? 2 : 1, lightFrame.brightnessFactors, cellSize);
+				continue;
+			}
 			if (index == 0)
 			{
 				if (bitmap == nullptr)
@@ -2754,12 +2841,31 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 		}
 	}
 
-	mosaicSkyOffsets = DSS::matchSky(skyMaps);
-	backgroundCalib = std::move(calibrator);
+	if (isMixedStack)
+	{
+		if (skyMaps[referenceIndex].empty())
+			return true;	// Nothing to compare with
+		// matchSky() expects the reference frame to be the first
+		std::swap(skyMaps[0], skyMaps[referenceIndex]);
+		mosaicSkyOffsets = DSS::matchSky(skyMaps);
+		std::swap(mosaicSkyOffsets[0], mosaicSkyOffsets[referenceIndex]);
+
+		// With the RGB calibration the sky of all the lights is also changed to grey
+		const auto sky = DSS::skyLevel(skyMaps[0]);
+		mixedReferenceSky = DSS::commonSkyLevel(sky, CAllStackingTasks::GetBackgroundCalibrationMode(), CAllStackingTasks::GetRGBBackgroundCalibrationMethod());
+		for (auto& offset : mosaicSkyOffsets)
+			for (size_t c = 0; offset && c < sky.size(); ++c)
+				(*offset)[c] += (*mixedReferenceSky)[c] - sky[c];
+	}
+	else
+	{
+		mosaicSkyOffsets = DSS::matchSky(skyMaps);
+		backgroundCalib = std::move(calibrator);
+	}
 
 	for (size_t i = 0; i < mosaicSkyOffsets.size(); ++i)
 	{
-		if (bitmapsToStack[i].m_bDisabled)
+		if (!isStackedNow(bitmapsToStack[i]))
 			continue;
 		const std::string file = bitmapsToStack[i].filePath.filename().string();
 		if (const auto& offset = mosaicSkyOffsets[i])
@@ -3217,6 +3323,7 @@ bool CStackingEngine::stackColourAndMono(CAllStackingTasks& tasks, std::shared_p
 	{
 		stackedKind = colour;
 		m_lNrCurrentStackable = nrLights;
+		mosaicSkyOffsets.clear();	// Those of the other kind
 		tasks.ResetTasksStatus();
 		if (m_pProgress != nullptr)
 			m_pProgress->beginMain(colour ? QCoreApplication::translate("StackingEngine", "Stacking the colour light frames")

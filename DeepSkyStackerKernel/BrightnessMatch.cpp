@@ -55,6 +55,28 @@ namespace DSS
 		{
 			return static_cast<float>(median(values));
 		}
+
+		// Red, green and blue.  They are all the same if the bitmap is monochrome.
+		template <typename T>
+		using Planes = std::array<std::span<T>, 3>;
+
+		template <typename T, typename Bitmap>
+		Planes<T> planesOf(Bitmap& bitmap)
+		{
+			constexpr bool IsConst = std::is_const_v<Bitmap>;
+			if (auto* const colour = dynamic_cast<std::conditional_t<IsConst, const C96BitFloatColorBitmap, C96BitFloatColorBitmap>*>(&bitmap))
+				return { std::span<T>{ colour->m_Red.m_vPixels }, std::span<T>{ colour->m_Green.m_vPixels }, std::span<T>{ colour->m_Blue.m_vPixels } };
+			auto* const grey = dynamic_cast<std::conditional_t<IsConst, const C32BitFloatGrayBitmap, C32BitFloatGrayBitmap>*>(&bitmap);
+			ZASSERTSTATE(grey != nullptr);
+			const std::span<T> plane{ grey->m_vPixels };
+			return { plane, plane, plane };
+		}
+
+		template <typename T>
+		bool hasData(const Planes<T>& planes, const size_t i)
+		{
+			return planes[0][i] != 0.0f || planes[1][i] != 0.0f || planes[2][i] != 0.0f;
+		}
 	}
 
 	std::vector<BrightnessFactors> measureBrightness(const WCSInfo& grid, const std::span<const LightStars> lights,
@@ -161,66 +183,65 @@ namespace DSS
 		return result;
 	}
 
-	void matchBrightness(CMemoryBitmap& resampled, const std::array<double, 3>& factors, const BACKGROUNDCALIBRATIONMODE mode,
+	std::array<double, 3> commonSkyLevel(const std::array<double, 3>& sky, const BACKGROUNDCALIBRATIONMODE mode, const RGBBACKGROUNDCALIBRATIONMETHOD rgbMethod)
+	{
+		if (mode != BCM_RGB)
+			return sky;
+		std::array<double, 3> sorted = sky;
+		std::ranges::sort(sorted);
+		std::array<double, 3> result;
+		result.fill(rgbMethod == RBCM_MINIMUM ? sorted[0] : rgbMethod == RBCM_MAXIMUM ? sorted[2] : sorted[1]);
+		return result;
+	}
+
+	std::array<double, 3> backgroundOffsets(const CMemoryBitmap& resampled, const std::array<double, 3>& factors, const BACKGROUNDCALIBRATIONMODE mode,
 		const RGBBACKGROUNDCALIBRATIONMETHOD rgbMethod, std::optional<std::array<double, 3>>& referenceSky)
 	{
-		auto* const colour = dynamic_cast<C96BitFloatColorBitmap*>(&resampled);
-		auto* const grey = dynamic_cast<C32BitFloatGrayBitmap*>(&resampled);
-		ZASSERTSTATE(colour != nullptr || grey != nullptr);
-		std::vector<std::span<float>> planes;
-		if (colour != nullptr)
-			planes = { std::span<float>{ colour->m_Red.m_vPixels }, std::span<float>{ colour->m_Green.m_vPixels }, std::span<float>{ colour->m_Blue.m_vPixels } };
-		else
-			planes = { std::span<float>{ grey->m_vPixels } };
-
-		const size_t count = planes.front().size();
-		const auto hasData = [&planes](const size_t i) { return std::ranges::any_of(planes, [i](const std::span<float> plane) { return plane[i] != 0.0f; }); };
-
 		std::array<double, 3> offsets{};
-		if (mode != BCM_NONE)
-		{
-			// The sky of the light after the multiplication, from the pixels that have data
-			std::array<double, 3> sky{};
-			const size_t step = std::max<size_t>(1, count / 1'000'000);
-			std::vector<float> values;
-			for (size_t c = 0; c < planes.size(); ++c)
-			{
-				values.clear();
-				for (size_t i = 0; i < count; i += step)
-					if (hasData(i))
-						values.push_back(planes[c][i]);
-				sky[c] = values.empty() ? 0.0 : factors[c] * median(values);
-			}
+		if (mode == BCM_NONE)
+			return offsets;
 
-			if (!referenceSky)
-			{
-				referenceSky = sky;
-				if (mode == BCM_RGB && colour != nullptr)
-				{
-					std::array<double, 3> sorted = sky;
-					std::ranges::sort(sorted);
-					referenceSky->fill(rgbMethod == RBCM_MINIMUM ? sorted[0] : rgbMethod == RBCM_MAXIMUM ? sorted[2] : sorted[1]);
-				}
-			}
-			for (size_t c = 0; c < planes.size(); ++c)
-				offsets[c] = (*referenceSky)[c] - sky[c];
+		// The sky of the light after the multiplication, from the pixels that have data
+		const Planes<const float> planes = planesOf<const float>(resampled);
+		const size_t count = planes[0].size();
+		const size_t step = std::max<size_t>(1, count / 1'000'000);
+		std::array<double, 3> sky{};
+		std::vector<float> values;
+		for (size_t c = 0; c < planes.size(); ++c)
+		{
+			values.clear();
+			for (size_t i = 0; i < count; i += step)
+				if (hasData(planes, i))
+					values.push_back(planes[c][i]);
+			sky[c] = values.empty() ? 0.0 : factors[c] * median(values);
 		}
 
+		if (!referenceSky)
+			referenceSky = commonSkyLevel(sky, mode, rgbMethod);
+		for (size_t c = 0; c < offsets.size(); ++c)
+			offsets[c] = (*referenceSky)[c] - sky[c];
+		return offsets;
+	}
+
+	void applyBrightness(CMemoryBitmap& resampled, const std::array<double, 3>& factors, const std::array<double, 3>& offsets)
+	{
 		const auto isOne = [](const double factor) { return factor == 1.0; };
 		const auto isZero = [](const double offset) { return offset == 0.0; };
 		if (std::ranges::all_of(factors, isOne) && std::ranges::all_of(offsets, isZero))
 			return;
 
+		const Planes<float> planes = planesOf<float>(resampled);
+		const size_t nrPlanes = resampled.IsMonochrome() ? 1 : 3;
 		// A pixel that has data must not become 0, as that means "no data"
 		constexpr double Smallest = 1e-3;
-		const auto nrPixels = static_cast<std::ptrdiff_t>(count);
+		const auto nrPixels = static_cast<std::ptrdiff_t>(planes[0].size());
 #pragma omp parallel for schedule(static) default(shared)
 		for (std::ptrdiff_t i = 0; i < nrPixels; ++i)
 		{
 			const auto pixel = static_cast<size_t>(i);
-			if (!hasData(pixel))
+			if (!hasData(planes, pixel))
 				continue;
-			for (size_t c = 0; c < planes.size(); ++c)
+			for (size_t c = 0; c < nrPlanes; ++c)
 				planes[c][pixel] = static_cast<float>(std::max(factors[c] * planes[c][pixel] + offsets[c], Smallest));
 		}
 	}

@@ -34,6 +34,7 @@
 **
 ****************************************************************************/
 #include "pch.h"
+#include <numbers>
 #include "SkyResampler.h"
 #include "CatmullRom.h"
 #include "ColorBitmap.h"
@@ -502,6 +503,54 @@ namespace DSS
 				if (mapping.covers((width - 1.0) * i / Steps, (height - 1.0) * j / Steps, light.width, light.height, 0.0))
 					return true;
 		return false;
+	}
+
+	std::optional<DSSRect> boundingRectangle(const WCSInfo& grid, const std::span<const LightArea> lights)
+	{
+		if (!grid.ok || lights.empty())
+			return std::nullopt;
+
+		constexpr double Radians = std::numbers::pi / 180.0;
+		const double smallestCosine = std::cos(80.0 * Radians);
+		double left = std::numeric_limits<double>::max(), right = std::numeric_limits<double>::lowest();
+		double top = left, bottom = right;
+		for (const auto& [solution, width, height] : lights)
+		{
+			if (!solution.ok)
+				return std::nullopt;
+			const auto add = [&](const double x, const double y)
+			{
+				const auto [ra, dec] = solution.pixelToWorld(x, y);
+				const double cosine = std::sin(dec * Radians) * std::sin(grid.crval2 * Radians)
+					+ std::cos(dec * Radians) * std::cos(grid.crval2 * Radians) * std::cos((ra - grid.crval1) * Radians);
+				const auto pixel = grid.worldToPixel(ra, dec);
+				if (!(cosine >= smallestCosine) || !pixel)
+					return false;
+				left = std::min(left, std::get<0>(*pixel));
+				right = std::max(right, std::get<0>(*pixel));
+				top = std::min(top, std::get<1>(*pixel));
+				bottom = std::max(bottom, std::get<1>(*pixel));
+				return true;
+			};
+			// The edges are curved on the grid, so the corners aren't enough
+			constexpr int Steps = 64;
+			for (int i = 0; i <= Steps; ++i)
+			{
+				const double x = (width - 1.0) * i / Steps;
+				const double y = (height - 1.0) * i / Steps;
+				if (!add(x, 0.0) || !add(x, height - 1.0) || !add(0.0, y) || !add(width - 1.0, y))
+					return std::nullopt;
+			}
+		}
+
+		constexpr double Largest = 1e9;
+		if (std::max({ -left, right, -top, bottom }) > Largest)
+			return std::nullopt;
+		// Only pixels whose centres are inside a light have data.  The positions aren't exact, and that must
+		// not cost a row at the edge.
+		constexpr double Tolerance = 0.05;
+		return DSSRect{ static_cast<int>(std::ceil(left - Tolerance)), static_cast<int>(std::ceil(top - Tolerance)),
+			static_cast<int>(std::floor(right + Tolerance)) + 1, static_cast<int>(std::floor(bottom + Tolerance)) + 1 };
 	}
 
 	std::optional<DSSRect> commonRectangle(const WCSInfo& grid, const int width, const int height, const std::span<const LightArea> lights)

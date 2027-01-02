@@ -72,6 +72,15 @@ namespace DSS
 	// a sample of them, so an overlap that is too narrow to be of use may not be noticed.
 	bool overlapsGrid(const WCSInfo& grid, int width, int height, const LightArea& light);
 
+	//
+	// The smallest rectangle of the grid that contains all of the lights, for a mosaic.  Its pixels have the
+	// same coordinates as those of the grid, so they can be negative.
+	//
+	// nullopt if it would be far too large, or if a light is more than 80 degrees from the reference point of
+	// the grid: a TAN projection stretches the sky there so much that it is useless.
+	//
+	std::optional<DSSRect> boundingRectangle(const WCSInfo& grid, std::span<const LightArea> lights);
+
 	// The largest rectangle within the width x height pixels of the grid that is completely
 	// covered by all of the lights, or nullopt if there is none of a usable size
 	std::optional<DSSRect> commonRectangle(const WCSInfo& grid, int width, int height, std::span<const LightArea> lights);

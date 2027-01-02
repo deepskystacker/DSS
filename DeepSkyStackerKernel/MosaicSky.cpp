@@ -42,6 +42,8 @@
 #include "CFABitmapInfo.h"
 #include "MemoryBitmap.h"
 #include "PixelTransform.h"
+#include "RobustStatistics.h"
+#include "wcsinfo.h"
 #include "ztrace.h"
 
 namespace
@@ -103,6 +105,71 @@ namespace
 			overlap.difference[channel] = middleMean(differences[channel]);
 		return overlap;
 	}
+
+	struct Samples
+	{
+		size_t nrPixels{ 0 };
+		std::array<std::vector<double>, 3> values;
+	};
+	using Cells = std::map<std::pair<int, int>, Samples>;	// The key is row, column
+
+	// Sorts a sample of the pixels into the cells.  toMosaic returns the position of a pixel, or nullopt.
+	template <typename ToMosaic>
+	Cells collectCells(const CMemoryBitmap& bitmap, const int step, const int cellSize, const ToMosaic& toMosaic)
+	{
+		Cells cells;
+
+		// With Bayer drizzle each pixel has only one of the colours, the others are zero
+		const auto* const pCfaInfo = dynamic_cast<const CCFABitmapInfo*>(&bitmap);
+		const bool skipZeros = pCfaInfo != nullptr && pCfaInfo->GetCFATransformation() == CFAT_RAWBAYER;
+
+		const int width = bitmap.Width();
+		const int height = bitmap.Height();
+		for (int y = 0; y < height; y += step)
+		{
+			std::pair<int, int> position{};
+			Samples* samples = nullptr;
+			for (int x = 0; x < width; x += step)
+			{
+				const std::optional<QPointF> point = toMosaic(x, y);
+				if (!point)
+					continue;
+				const std::pair newPosition{ static_cast<int>(std::floor(point->y() / cellSize)), static_cast<int>(std::floor(point->x() / cellSize)) };
+				if (samples == nullptr || newPosition != position)
+				{
+					position = newPosition;
+					samples = &cells[position];
+				}
+
+				std::array<double, 3> value{};
+				bitmap.GetPixel(x, y, value[0], value[1], value[2]);
+				++samples->nrPixels;
+				for (size_t channel = 0; channel < 3; ++channel)
+				{
+					if (!skipZeros || value[channel] > 0.0)
+						samples->values[channel].push_back(value[channel] * 256.0);
+				}
+			}
+		}
+		return cells;
+	}
+
+	template <typename IsComplete>
+	DSS::SkyMap makeSkyMap(Cells& cells, const IsComplete& isComplete)
+	{
+		DSS::SkyMap result;
+		result.reserve(cells.size());
+		for (auto& [position, samples] : cells)
+		{
+			if (!isComplete(position, samples) || std::ranges::any_of(samples.values, [](const auto& values) { return values.empty(); }))
+				continue;
+			DSS::SkyCell cell{ position.first, position.second, {} };
+			for (size_t channel = 0; channel < 3; ++channel)
+				cell.level[channel] = middleMean(samples.values[channel]);
+			result.push_back(cell);
+		}
+		return result;
+	}
 }
 
 int DSS::skyCellSize(const int width, const int height)
@@ -114,47 +181,9 @@ int DSS::skyCellSize(const int width, const int height)
 
 DSS::SkyMap DSS::measureSky(const CMemoryBitmap& bitmap, const CPixelTransform& transform, const int cellSize)
 {
-	struct Samples
-	{
-		size_t nrPixels{ 0 };
-		std::array<std::vector<double>, 3> values;
-	};
-	std::map<std::pair<int, int>, Samples> cells;	// The key is row, column
-
-	// With Bayer drizzle each pixel has only one of the colours, the others are zero
-	const auto* const pCfaInfo = dynamic_cast<const CCFABitmapInfo*>(&bitmap);
-	const bool skipZeros = pCfaInfo != nullptr && pCfaInfo->GetCFATransformation() == CFAT_RAWBAYER;
-
 	// Some hundred pixels per cell are enough. The step is odd, so that it hits all the Bayer colours.
 	const int step = std::max(3, (cellSize / 20) | 1);
-	const int width = bitmap.Width();
-	const int height = bitmap.Height();
-
-	for (int y = 0; y < height; y += step)
-	{
-		std::pair<int, int> position{};
-		Samples* samples = nullptr;
-		for (int x = 0; x < width; x += step)
-		{
-			const QPointF point = transform.transform(QPointF(x, y));
-			const std::pair newPosition{ static_cast<int>(std::floor(point.y() / cellSize)), static_cast<int>(std::floor(point.x() / cellSize)) };
-			if (samples == nullptr || newPosition != position)
-			{
-				position = newPosition;
-				samples = &cells[position];
-			}
-
-			std::array<double, 3> value{};
-			bitmap.GetPixel(x, y, value[0], value[1], value[2]);
-			++samples->nrPixels;
-			for (size_t channel = 0; channel < 3; ++channel)
-			{
-				if (!skipZeros || value[channel] > 0.0)
-					samples->values[channel].push_back(value[channel] * 256.0);
-			}
-		}
-	}
-
+	Cells cells = collectCells(bitmap, step, cellSize, [&transform](const int x, const int y) { return std::optional{ transform.transform(QPointF(x, y)) }; });
 	if (cells.empty())
 		return {};
 
@@ -168,17 +197,61 @@ DSS::SkyMap DSS::measureSky(const CMemoryBitmap& bitmap, const CPixelTransform& 
 	std::nth_element(counts.begin(), middle, counts.end());
 	const double minimumPixels = 0.9 * static_cast<double>(*middle);
 
-	SkyMap result;
-	result.reserve(cells.size());
-	for (auto& [position, samples] : cells)
+	return makeSkyMap(cells, [minimumPixels](const std::pair<int, int>&, const Samples& samples) { return static_cast<double>(samples.nrPixels) >= minimumPixels; });
+}
+
+DSS::SkyMap DSS::measureSky(const CMemoryBitmap& bitmap, const WCSInfo& grid, const WCSInfo& solution, const int binning,
+	const std::array<double, 3>& factors, const int cellSize)
+{
+	if (!grid.ok || !solution.ok)
+		return {};
+
+	// The cells have another size in pixels of this light
+	const double ownSize = cellSize * grid.pixelScale() / (solution.pixelScale() * binning);
+	const int step = std::max(1, static_cast<int>(ownSize / 20.0) | 1);
+	// Pixel centres have integer coordinates, so the edge of the image is at -0.5 before and after the binning
+	Cells cells = collectCells(bitmap, step, cellSize, [&](const int x, const int y) -> std::optional<QPointF>
 	{
-		if (static_cast<double>(samples.nrPixels) < minimumPixels
-			|| std::ranges::any_of(samples.values, [](const auto& values) { return values.empty(); }))
-			continue;
-		SkyCell cell{ position.first, position.second, {} };
+		const auto [ra, dec] = solution.pixelToWorld((x + 0.5) * binning - 0.5, (y + 0.5) * binning - 0.5);
+		const auto pixel = grid.worldToPixel(ra, dec);
+		if (!pixel)
+			return std::nullopt;
+		return QPointF{ std::get<0>(*pixel), std::get<1>(*pixel) };
+	});
+
+	//
+	// Leave out the cells that are only partly inside the light.  Here the number of pixels can't tell that:
+	// in a wide field the scale of the projection changes, so complete cells differ in it.
+	//
+	const double right = static_cast<double>(bitmap.Width()) * binning;
+	const double bottom = static_cast<double>(bitmap.Height()) * binning;
+	const auto isInside = [&](const int column, const int row)
+	{
+		const auto [ra, dec] = grid.pixelToWorld(static_cast<double>(column) * cellSize, static_cast<double>(row) * cellSize);
+		const auto pixel = solution.worldToPixel(ra, dec);
+		return pixel && std::get<0>(*pixel) >= 0.0 && std::get<0>(*pixel) < right && std::get<1>(*pixel) >= 0.0 && std::get<1>(*pixel) < bottom;
+	};
+	SkyMap result = makeSkyMap(cells, [&isInside](const std::pair<int, int>& position, const Samples&)
+	{
+		const auto [row, column] = position;
+		return isInside(column, row) && isInside(column + 1, row) && isInside(column, row + 1) && isInside(column + 1, row + 1);
+	});
+	for (SkyCell& cell : result)
 		for (size_t channel = 0; channel < 3; ++channel)
-			cell.level[channel] = middleMean(samples.values[channel]);
-		result.push_back(cell);
+			cell.level[channel] *= factors[channel];
+	return result;
+}
+
+std::array<double, 3> DSS::skyLevel(const SkyMap& map)
+{
+	std::array<double, 3> result{};
+	if (map.empty())
+		return result;
+	std::vector<float> levels(map.size());
+	for (size_t channel = 0; channel < 3; ++channel)
+	{
+		std::ranges::transform(map, levels.begin(), [channel](const SkyCell& cell) { return static_cast<float>(cell.level[channel]); });
+		result[channel] = median(levels);
 	}
 	return result;
 }

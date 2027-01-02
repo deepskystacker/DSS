@@ -2218,7 +2218,7 @@ std::uintmax_t	CAllStackingTasks::computeNecessaryDiskSpace(const DSSRect& rcOut
 			ulLSpace = static_cast<std::uintmax_t>(lWidth) * lHeight * 2 * 3;
 
 			if (!rcOutput.isEmpty())
-				ulLSpace = rcOutput.width() * rcOutput.height() * 2 * 3;
+				ulLSpace = static_cast<std::uintmax_t>(rcOutput.width()) * rcOutput.height() * 2 * 3;
 
 			if (m_vStacks[i].m_pLightTask->m_Method == MBP_AVERAGE && (!IsCometAvailable() || GetCometStackingMode() != CSM_COMETSTAR))
 			{

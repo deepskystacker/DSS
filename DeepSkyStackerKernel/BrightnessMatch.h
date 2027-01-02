@@ -72,15 +72,22 @@ namespace DSS
 		std::span<const size_t> groupOf, size_t reference);
 
 	//
-	// Multiplies a resampled light by the factors, and then does the background calibration: an offset gives it
-	// the sky level of the reference.  The other kinds of background calibration aren't used, as they change the
-	// scale again so that the brightest pixels match.
+	// The background calibration of a mixed stack: the offsets that give a resampled light the sky level of the
+	// reference, after it has been multiplied by the factors.  The other kinds of background calibration
+	// aren't used, as they change the scale again so that the brightest pixels match.
 	//
 	// referenceSky is set by the first light, so it must be empty for that one.
-	// Pixels without data (zeros) are left alone.
 	//
-	void matchBrightness(CMemoryBitmap& resampled, const std::array<double, 3>& factors, BACKGROUNDCALIBRATIONMODE mode,
+	std::array<double, 3> backgroundOffsets(const CMemoryBitmap& resampled, const std::array<double, 3>& factors, BACKGROUNDCALIBRATIONMODE mode,
 		RGBBACKGROUNDCALIBRATIONMETHOD rgbMethod, std::optional<std::array<double, 3>>& referenceSky);
+
+	// The sky level that all the lights get if that of the reference is as given: the same, or with BCM_RGB
+	// one of its colours for all three
+	std::array<double, 3> commonSkyLevel(const std::array<double, 3>& sky, BACKGROUNDCALIBRATIONMODE mode, RGBBACKGROUNDCALIBRATIONMETHOD rgbMethod);
+
+	// Multiplies a resampled light by the factors, and then adds the offsets.  Pixels without data (zeros)
+	// are left alone.
+	void applyBrightness(CMemoryBitmap& resampled, const std::array<double, 3>& factors, const std::array<double, 3>& offsets);
 
 	// The factors can take bright stars above the largest value that a file can have.  This reduces such
 	// pixels to that value, and keeps their colour.

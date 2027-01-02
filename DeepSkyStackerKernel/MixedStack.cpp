@@ -62,9 +62,6 @@ namespace DSS
 		if (workspace.value("Stacking/Channel_Enabled", false).toBool())
 			problems << QCoreApplication::translate("StackingEngine",
 				"Images of one filter that are from different cameras or telescopes can't be used for channel combination yet");
-		if (workspace.value("Stacking/Mosaic", 0U).toUInt() == static_cast<uint>(SM_MOSAIC))
-			problems << QCoreApplication::translate("StackingEngine",
-				"Images from different cameras or telescopes can't be stacked as a mosaic yet.  Choose another mode on the Result tab of the Stacking settings");
 		if (workspace.value("Stacking/Light_Method", static_cast<uint>(MBP_AVERAGE)).toUInt() == static_cast<uint>(MBP_ENTROPYAVERAGE))
 			problems << QCoreApplication::translate("StackingEngine",
 				"The entropy weighted average can't be used for images from different cameras or telescopes.  Choose another method on the Light tab of the Stacking settings");

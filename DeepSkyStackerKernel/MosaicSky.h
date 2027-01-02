@@ -41,6 +41,11 @@
 class CMemoryBitmap;
 class CPixelTransform;
 
+namespace DSS
+{
+	class WCSInfo;
+}
+
 //
 // Matching of the sky background of the frames of a mosaic.
 //
@@ -83,6 +88,19 @@ namespace DSS
 
 	// transform: from the frame to the reference frame, without any shift or drizzle
 	SkyMap measureSky(const CMemoryBitmap& bitmap, const CPixelTransform& transform, int cellSize);
+
+	//
+	// The same for a light of a mixed stack, by way of the sky.
+	//
+	// grid, solution  see SkyResampler.h.  The cells are counted from pixel (0, 0) of the grid.
+	// binning         pixels of the file per pixel of the bitmap along each axis
+	// factors         what the light will be multiplied by, see BrightnessMatch.h
+	//
+	SkyMap measureSky(const CMemoryBitmap& bitmap, const WCSInfo& grid, const WCSInfo& solution, int binning,
+		const std::array<double, 3>& factors, int cellSize);
+
+	// The median of the cells
+	std::array<double, 3> skyLevel(const SkyMap& map);
 
 	// frames[0] is the reference frame. The result has one element for each frame, which is
 	// empty if the frame isn't connected to the reference frame by large enough overlaps.
