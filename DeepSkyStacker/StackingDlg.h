@@ -314,7 +314,8 @@ namespace DSS
 
 		bool checkReadOnlyFolders(CAllStackingTasks& tasks);
 
-		bool checkStacking([[maybe_unused]] CAllStackingTasks& tasks);
+		// registerOnly: frames of different cameras can be registered together, but not (yet) stacked
+		bool checkStacking(bool registerOnly = false);
 
 		bool showRecap(CAllStackingTasks& tasks);
 

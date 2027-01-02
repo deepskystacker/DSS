@@ -89,6 +89,14 @@ namespace DSS
 			}
 		}
 
+		if (const auto [verdict, reason] = stackingDlg->frameList.checkCompatibility();
+			!tasks.m_vStacks.empty() && verdict != FrameList::Compatibility::Compatible)
+		{
+			workspace.Pop();
+			DSSBase::instance()->reportError(tr("The checked pictures are not compatible: %1.").arg(reason), "");
+			return Result::Failed;
+		}
+
 		if (!tasks.m_vStacks.empty())
 		{
 			bool bContinue = true;
@@ -114,6 +122,10 @@ namespace DSS
 
 					if (bContinue)
 					{
+						// Only a message, as there may be nobody there to ask
+						if (const QString difference = describeScaleDifferences(tasks); !difference.isEmpty())
+							DSSBase::instance()->reportError(difference, "", DSSBase::Severity::Warning);
+
 						if (!referenceFrame.isEmpty())
 							StackingEngine.SetReferenceFrame(referenceFrame.toStdU16String());
 

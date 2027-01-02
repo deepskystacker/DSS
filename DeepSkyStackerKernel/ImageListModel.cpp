@@ -291,6 +291,12 @@ namespace DSS
                 }
                 break;
 
+            case Column::Scale:
+                // Only known for light frames that have been plate solved
+                if (Qt::EditRole == role)
+                    return file.solvedPixelScale;
+                return file.solvedPixelScale > 0.0 ? QString::number(file.solvedPixelScale, 'f', 2) : QString("-");
+
             default:
                 return QVariant();
             }
@@ -389,6 +395,8 @@ namespace DSS
                 return tr("#Stars", "IDS_COLUMN_STARS");
             case Column::Background:
                 return tr("Sky Background %", "IDS_COLUMN_SKYBACKGROUND");
+            case Column::Scale:
+                return tr("Scale (\xe2\x80\xb3/pixel)");
             default:
                 break;
             }
@@ -486,6 +494,9 @@ namespace DSS
                     break;
                 case Column::Stars:
                     file.m_lNrStars = value.toUInt();
+                    break;
+                case Column::Scale:
+                    file.solvedPixelScale = value.toDouble();
                     break;
                 default:
                     changed = false;

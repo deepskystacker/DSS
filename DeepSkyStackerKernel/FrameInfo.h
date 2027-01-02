@@ -127,6 +127,7 @@ public:
 	CBilinearParameters		m_Transformation;
 	VOTINGPAIRVECTOR		m_vVotedPairs;
 	int						m_lNrStars{ 0 };
+	double					solvedPixelScale{ 0.0 };	// Arc seconds per pixel of the file, 0 if not plate solved
 	bool					m_bComet{ false };
 
 public:

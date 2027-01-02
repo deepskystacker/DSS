@@ -2225,7 +2225,7 @@ namespace DSS
 
 				if (checkReadOnlyFolders(tasks))
 				{
-					bContinue = checkStacking(tasks);
+					bContinue = checkStacking(!bStackAfter);
 					if (bStackAfter)
 						bContinue = bContinue && showRecap(tasks);
 
@@ -2304,7 +2304,7 @@ namespace DSS
 
 			if (checkReadOnlyFolders(tasks))
 			{
-				bContinue = checkStacking(tasks);
+				bContinue = checkStacking();
 				if (bContinue)
 					bContinue = showRecap(tasks);
 				if (bContinue)
@@ -2358,12 +2358,13 @@ namespace DSS
 
 	/* ------------------------------------------------------------------- */
 
-	bool StackingDlg::checkStacking([[maybe_unused]] CAllStackingTasks& tasks)
+	bool StackingDlg::checkStacking(const bool registerOnly)
 	{
+		using enum FrameList::Compatibility;
 		bool result = false;
-		QString reason;
+		const auto [verdict, reason] = frameList.checkCompatibility();
 
-		if (!frameList.areCheckedImagesCompatible(reason))
+		if (verdict == Incompatible || (verdict == Mixed && !registerOnly))
 			QMessageBox::critical(this, "DeepSkyStacker",
 				tr("The checked pictures are not compatible: %1.",
 					"IDS_ERROR_NOTCOMPATIBLE").arg(reason));
@@ -2502,7 +2503,7 @@ namespace DSS
 		// The pictures were checked before the recap was shown, but what is compatible depends
 		// on the channel combination settings (with it on, filters may differ in size, which
 		// can't be stacked together with it off), so if they were changed check again.
-		return !rebuilt || checkStacking(tasks);
+		return !rebuilt || checkStacking();
 	};
 
 	/* ------------------------------------------------------------------- */
@@ -2522,14 +2523,22 @@ namespace DSS
 	{
 		ZFUNCTRACE_RUNTIME();
 
-		bool bContinue = true;
-		const auto start{ std::chrono::steady_clock::now() };
-
 		if (tasks.m_vStacks.empty())
 		{
 			frameList.fillTasks(tasks);
 			tasks.ResolveTasks();
 		}
+
+		// This can't be checked any earlier, as the scales are only known after registering
+		if (const QString difference = DSS::describeScaleDifferences(tasks); !difference.isEmpty())
+		{
+			if (QMessageBox::warning(this, "DeepSkyStacker", difference + "\n\n" + tr("Do you want to continue?"),
+				QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes)
+				return;
+		}
+
+		bool bContinue = true;
+		const auto start{ std::chrono::steady_clock::now() };
 
 		if (!tasks.m_vStacks.empty() && tasks.m_vStacks.cbegin()->m_pLightTask != nullptr && !tasks.m_vStacks.cbegin()->m_pLightTask->m_vBitmaps.empty()
 			&& tasks.m_vStacks.cbegin()->m_pLightTask->m_vBitmaps.cbegin()->filePath.empty() != true)

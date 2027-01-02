@@ -26,12 +26,11 @@ public:
 	int m_lNrIterations{ 5 };
 	std::shared_ptr<CMultiBitmap> m_pMaster{};
 
-	// Only set when channel combination is enabled (see CAllStackingTasks::AddFileToTask):
-	QString m_filterName{};		// light and flat tasks
+	QString m_filterName{};		// Light and flat tasks, only when channel combination is enabled
 	int m_width{ 0 };
 	int m_height{ 0 };
 	CFATYPE m_cfaType{ CFATYPE_NONE };
-	QString m_masterSuffix{};	// keeps the master file names of different filters / sizes apart
+	QString m_masterSuffix{};	// Keeps the master file names of different filters / sizes / groups apart
 
 public:
 //	CTaskInfo() = default;

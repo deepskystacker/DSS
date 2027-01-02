@@ -601,89 +601,129 @@ namespace DSS
 		}
 	}
 
-	bool FrameList::areCheckedImagesCompatible(QString& reason) const
+	//
+	// Which frames have to match depends on what they are used for:
+	//
+	// - The lights of a group must all match, as a group is for the frames of one
+	//   camera and telescope.
+	// - The calibration frames of a group are only used for the lights of that group,
+	//   so must match those.  Without any lights they aren't used at all.
+	// - The calibration frames of the Main Group can be used for the lights of every
+	//   group, so must match those.
+	// - Lights of different groups may differ.  If they do it is a mixed stack, and
+	//   then nothing in the Main Group can be right for all the groups.
+	//
+	// With channel combination each filter is stacked on its own, and the filters may
+	// have different image sizes (e.g. binned colour frames with an unbinned luminance).
+	// So lights only have to match the other lights of their filter, and a calibration
+	// frame has to match at least one of the lights that it can be used for.
+	//
+	FrameList::CompatibilityResult FrameList::checkCompatibility() const
 	{
-		if (ChannelCombinationSettings::load().enabled)
-			return areCheckedImagesCompatibleForChannels(reason);
+		const bool channels = ChannelCombinationSettings::load().enabled;
+		constexpr size_t MainGroup = 0;
 
-		bool				bResult = true;
-		bool				bFirst = true;
-		DSS::ImageListModel::const_iterator lb;
-
-		// Iterate over all groups.
-		for (const auto& group : imageGroups)
+		struct Reference
 		{
-			// and then over each image in the group
-			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
+			const ListBitMap* light;	// The first light of a group (and filter)
+			size_t group;
+		};
+		std::vector<Reference> references;
+
+		const auto sameStack = [channels](const ListBitMap& left, const ListBitMap& right)
+		{
+			return !channels || ChannelCombinationSettings::sameFilter(left.m_filterName, right.m_filterName);
+		};
+		const auto describe = [this](const ListBitMap& frame, const size_t group)
+		{
+			return QCoreApplication::translate("DSS::FrameList", "%1 (%2)").arg(frame.m_strFile, groupName(static_cast<int>(group)));
+		};
+		// light.IsCompatible(frame) must have been called, and returned false
+		const auto mismatch = [&describe](const Reference& reference, const ListBitMap& frame, const size_t group)
+		{
+			QString why = reference.light->incompatibilityReason;
+			if (why.isEmpty())	// It isn't always set
+				why = QCoreApplication::translate("DSS::StackingDlg", "Number of channels mismatch");
+			return QCoreApplication::translate("DSS::FrameList", "%1 doesn't match %2: %3")
+				.arg(describe(frame, group), describe(*reference.light, reference.group), why);
+		};
+		const auto matches = [](const Reference& reference, const ListBitMap& frame)
+		{
+			// Or there may be the reason of an earlier comparison
+			reference.light->incompatibilityReason.clear();
+			return reference.light->IsCompatible(frame);
+		};
+
+		// The lights of each group
+		for (size_t group = 0; group < imageGroups.size(); ++group)
+		{
+			const auto& pictures = imageGroups[group].pictures;
+			for (auto it = pictures->cbegin(); it != pictures->cend(); ++it)
 			{
-				if (it->m_bChecked == Qt::Checked)
+				if (it->m_bChecked != Qt::Checked || !it->IsLightFrame())
+					continue;
+				const auto reference = std::ranges::find_if(references,
+					[&](const Reference& r) { return r.group == group && sameStack(*r.light, *it); });
+				if (reference == references.end())
+					references.push_back({ std::addressof(*it), group });
+				else if (!matches(*reference, *it))
+					return { Compatibility::Incompatible, mismatch(*reference, *it, group) };
+			}
+		}
+
+		// The lights of different groups
+		CompatibilityResult result;
+		for (size_t i = 0; i < references.size() && result.verdict == Compatibility::Compatible; ++i)
+		{
+			for (size_t j = i + 1; j < references.size(); ++j)
+			{
+				if (sameStack(*references[i].light, *references[j].light) && !matches(references[i], *references[j].light))
 				{
-					if (bFirst)
-					{
-						lb = it;
-						bFirst = false;
-					}
-					else
-					{
-						bResult = lb->IsCompatible(*it);
-						if (false == bResult)
-						{
-							reason = lb->incompatibilityReason;
-							break;
-						}
-					}
+					result = { Compatibility::Mixed, mismatch(references[i], *references[j].light, references[j].group) };
+					break;
 				}
 			}
 		}
 
-		return bResult;
-	}
-
-	/* ------------------------------------------------------------------- */
-
-	//
-	// When channel combining each filter is stacked on its own, and the filters may
-	// have different image sizes (e.g. binned colour frames with an unbinned luminance),
-	// so lights only have to match the other lights of their filter.  Every
-	// calibration frame has to match at least one light.
-	//
-	bool FrameList::areCheckedImagesCompatibleForChannels(QString& reason) const
-	{
-		std::vector<const ListBitMap*> filterReferences;		// the first light of each filter
-		std::vector<const ListBitMap*> calibrationFrames;
-
-		for (const auto& group : imageGroups)
+		// The calibration frames, and in a mixed stack anything in the Main Group
+		for (size_t group = 0; group < imageGroups.size(); ++group)
 		{
-			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
+			const auto& pictures = imageGroups[group].pictures;
+			for (auto it = pictures->cbegin(); it != pictures->cend(); ++it)
 			{
 				if (it->m_bChecked != Qt::Checked)
 					continue;
+				if (group == MainGroup && result.verdict == Compatibility::Mixed)
+					return { Compatibility::Incompatible, result.reason + "\n\n" +
+						QCoreApplication::translate("DSS::FrameList", "When the light frames are from different cameras or telescopes there must be no checked "
+							"images in the %1, but %2 is there.  Move it to the group for its camera and telescope")
+							.arg(groupName(static_cast<int>(MainGroup)), it->m_strFile) };
 				if (it->IsLightFrame())
-				{
-					const auto reference = std::ranges::find_if(filterReferences, [&](const ListBitMap* lb) { return ChannelCombinationSettings::sameFilter(lb->m_filterName, it->m_filterName); });
-					if (reference == filterReferences.end())
-						filterReferences.push_back(std::addressof(*it));
-					else if (!(*reference)->IsCompatible(*it))
-					{
-						reason = (*reference)->incompatibilityReason;
-						return false;
-					}
-				}
-				else
-					calibrationFrames.push_back(std::addressof(*it));
-			}
-		}
+					continue;
 
-		for (const auto* frame : calibrationFrames)
-		{
-			const bool matchesALight = std::ranges::any_of(filterReferences, [&](const ListBitMap* lb) { return lb->IsCompatible(*frame); });
-			if (!matchesALight && !filterReferences.empty())
-			{
-				reason = filterReferences.front()->incompatibilityReason;
-				return false;
+				const Reference* different = nullptr;
+				bool matched = false;
+				for (const Reference& reference : references)
+				{
+					if (group != MainGroup && reference.group != group)
+						continue;
+					if (matches(reference, *it))
+					{
+						matched = true;
+						break;
+					}
+					if (different == nullptr)
+						different = &reference;
+				}
+				if (!matched && different != nullptr)
+				{
+					// Again, for the reason, as others may have been compared since
+					std::ignore = matches(*different, *it);
+					return { Compatibility::Incompatible, mismatch(*different, *it, group) };
+				}
 			}
 		}
-		return true;
+		return result;
 	}
 
 	/* ------------------------------------------------------------------- */
@@ -723,6 +763,7 @@ namespace DSS
 						group.pictures->setData(row, Column::Stars, static_cast<int>(bmpInfo.m_vStars.size()));
 						group.pictures->setData(row, Column::Background, static_cast<int>(bmpInfo.m_vStars.size()));
 						group.pictures->setSkyBackground(row, bmpInfo.m_SkyBackground);
+						group.pictures->setData(row, Column::Scale, bmpInfo.solvedPixelScale());
 					}
 					else
 					{
@@ -765,6 +806,7 @@ namespace DSS
 					group.pictures->setData(row, Column::Stars, static_cast<int>(bmpInfo.m_vStars.size()));
 					group.pictures->setData(row, Column::Background, static_cast<int>(bmpInfo.m_vStars.size()));
 					group.pictures->setSkyBackground(row, bmpInfo.m_SkyBackground);
+					group.pictures->setData(row, Column::Scale, bmpInfo.solvedPixelScale());
 				}
 				else
 				{

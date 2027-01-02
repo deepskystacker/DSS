@@ -158,6 +158,7 @@ namespace DSS
 					lb.m_fFWHM = bmpInfo.m_fFWHM;
 					lb.m_lNrStars = static_cast<decltype(lb.m_lNrStars)>(bmpInfo.m_vStars.size());
 					lb.m_bComet = bmpInfo.m_bComet;
+					lb.solvedPixelScale = bmpInfo.solvedPixelScale();
 					lb.m_SkyBackground = bmpInfo.m_SkyBackground;
 				}
 			}

@@ -7,6 +7,7 @@
 #include "BitmapExt.h"
 #include "RAWUtils.h"
 #include "TaskInfo.h"
+#include "RegisterEngine.h"
 #include "TIFFUtil.h"
 #include "Settings.h"
 #include "zexcbase.h"
@@ -1272,11 +1273,20 @@ bool CAllStackingTasks::IsTaskCompatible(const CTaskInfo& baseTask, const CTaskI
 {
 	if (!IsTaskGroupOk(baseTask, const_cast<CTaskInfo*>(pCurrentTask), const_cast<CTaskInfo*>(pNewTask)))
 		return false;
-	if (!channel.enabled)
-		return true;
 
-	// Binned and unbinned frames (and mono and CFA ones) can't be calibrated by each other
-	if (pNewTask->m_width != baseTask.m_width || pNewTask->m_height != baseTask.m_height || pNewTask->m_cfaType != baseTask.m_cfaType)
+	// Frames of different sizes (other cameras, or binned and unbinned) can't be calibrated by each other
+	if (pNewTask->m_width != baseTask.m_width || pNewTask->m_height != baseTask.m_height)
+		return false;
+
+	if (!channel.enabled)
+	{
+		// The pattern isn't always known, and CFrameInfo::IsCompatible() allows some frames
+		// without one, so only a pattern that is definitely another one is refused.
+		return pNewTask->m_cfaType == baseTask.m_cfaType || pNewTask->m_cfaType == CFATYPE_NONE || baseTask.m_cfaType == CFATYPE_NONE;
+	}
+
+	// Nor can mono and CFA ones
+	if (pNewTask->m_cfaType != baseTask.m_cfaType)
 		return false;
 	// A flat has to be taken through the filter of the light it calibrates
 	if (pNewTask->m_TaskType == PICTURETYPE_FLATFRAME && !DSS::ChannelCombinationSettings::sameFilter(pNewTask->m_filterName, baseTask.m_filterName))
@@ -1289,11 +1299,12 @@ void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::ui
 	bool bFound = false;
 	const bool colour = channel.enabled;
 
-	// Add this frame to an already existing task, IF (1) same picture type, (2) same file group, (3) same ISO or gain, (4) same exposure.
+	// Add this frame to an already existing task, IF (1) same picture type, (2) same file group, (3) same size, (4) same ISO or gain, (5) same exposure.
 	for (CTaskInfo& task : m_vTasks)
 	{
 		if (task.m_TaskType == frameInfo.m_PictureType && task.m_groupID == dwGroupID &&
-			(!colour || (task.m_width == frameInfo.m_lWidth && task.m_height == frameInfo.m_lHeight && task.m_cfaType == frameInfo.GetCFAType() &&
+			task.m_width == frameInfo.m_lWidth && task.m_height == frameInfo.m_lHeight &&
+			(!colour || (task.m_cfaType == frameInfo.GetCFAType() &&
 				(!isFilterSpecific(task.m_TaskType) || DSS::ChannelCombinationSettings::sameFilter(task.m_filterName, frameInfo.m_filterName)))))
 		{
 			// Check ISO, gain and exposure time
@@ -1331,12 +1342,13 @@ void CAllStackingTasks::AddFileToTask(const CFrameInfo& frameInfo, const std::ui
 			.m_vBitmaps{ frameInfo }
 		});
 
+		CTaskInfo& task = m_vTasks.back();
+		task.m_width = frameInfo.m_lWidth;
+		task.m_height = frameInfo.m_lHeight;
+		task.m_cfaType = frameInfo.GetCFAType();
+
 		if (colour)
 		{
-			CTaskInfo& task = m_vTasks.back();
-			task.m_width = frameInfo.m_lWidth;
-			task.m_height = frameInfo.m_lHeight;
-			task.m_cfaType = frameInfo.GetCFAType();
 			if (isFilterSpecific(task.m_TaskType))
 				task.m_filterName = frameInfo.m_filterName.simplified();
 
@@ -1599,10 +1611,66 @@ CTaskInfo *	CAllStackingTasks::FindBestMatchingTask(const CTaskInfo & BaseTask, 
 
 /* ------------------------------------------------------------------- */
 
+//
+// The name of a master file has the type, ISO (gain) and exposure of its frames, and it is put in
+// the folder of the first of them.  So if frames of several groups are in the same folder, their
+// masters could have the same name.  As all the masters are made before any is used, the last one
+// would be used for all the groups.
+//
+// The first keeps its name, so that masters that exist already are used again.  A name that depends
+// on which other groups there are is safe, as a master is only used again if its description matches
+// the frames that it is wanted for.
+//
+void CAllStackingTasks::makeMasterNamesUnique()
+{
+	const auto masterName = [](CTaskInfo& task) -> QString
+	{
+		// A master is only made from two frames or more
+		if (task.m_vBitmaps.size() < 2)
+			return {};
+
+		QString type;
+		bool exposure = true;
+		switch (task.m_TaskType)
+		{
+		case PICTURETYPE_OFFSETFRAME: type = "MasterOffset"; exposure = false; break;
+		case PICTURETYPE_DARKFRAME: type = "MasterDark"; break;
+		case PICTURETYPE_DARKFLATFRAME: type = "MasterDarkFlat"; break;
+		case PICTURETYPE_FLATFRAME: type = "MasterFlat"; exposure = false; break;
+		default: return {};
+		}
+		fs::path master;
+		fs::path info;
+		BuildMasterFileNames(&task, type, exposure, task.m_vBitmaps[0].filePath, master, info);
+		// Windows and macOS ignore the case of file names
+		return QString::fromStdU16String(master.generic_u16string()).toCaseFolded();
+	};
+
+	QStringList used;
+	for (CTaskInfo& task : m_vTasks)
+	{
+		QString name = masterName(task);
+		if (name.isEmpty())
+			continue;
+
+		const QString suffix = task.m_masterSuffix;
+		for (int n = 1; used.contains(name); ++n)
+		{
+			task.m_masterSuffix = QString("%1_Group%2").arg(suffix).arg(task.m_groupID);
+			if (n > 1)
+				task.m_masterSuffix += QString("_%1").arg(n);
+			name = masterName(task);
+		}
+		used.append(name);
+	}
+}
+
 void CAllStackingTasks::ResolveTasks()
 {
 	ZFUNCTRACE_RUNTIME();
 	Workspace workspace;
+
+	makeMasterNamesUnique();
 
 	m_vStacks.clear();
 	for (auto& task : this->m_vTasks)
@@ -1623,7 +1691,10 @@ void CAllStackingTasks::ResolveTasks()
 			//
 			// If there's an offset/bias task then set black point to zero
 			//
-			bool blackPointToZero = (si.m_pOffsetTask == nullptr) ? false : true;
+			// This is for showing images.  Stacking uses BlackPointSetting, as there may be
+			// stacks with and without an offset.
+			//
+			const bool blackPointToZero = si.blackPointToZero();
 			//ZTRACE_RUNTIME("***************************************");
 			//ZTRACE_RUNTIME(" Offset task was %s therefore",(blackPointToZero ? "found," : "not found,"));
 			//ZTRACE_RUNTIME(" Setting RawDDP/BlackPointTo0 %s",(blackPointToZero ? "true" : "false"));
@@ -1738,6 +1809,83 @@ QString DSS::fileNamesForMessage(const QStringList& names)
 	return result;
 }
 
+QString DSS::describeScaleDifferences(const CAllStackingTasks& tasks)
+{
+	// The frames with the smallest and largest scale, for each filter with channel combination
+	struct Range
+	{
+		QString filter;
+		double smallest, largest;
+		QString smallestFile, largestFile;
+	};
+	std::vector<Range> ranges;
+
+	for (const CTaskInfo& task : tasks.m_vTasks)
+	{
+		if (task.m_TaskType != PICTURETYPE_LIGHTFRAME
+			|| (tasks.isChannelCombining() && !tasks.channelSettings().isUsed(task.m_filterName)))
+			continue;
+		for (const CFrameInfo& frame : task.m_vBitmaps)
+		{
+			CLightFrameInfo info;
+			info.SetBitmap(frame.filePath);
+			const double scale = info.solvedPixelScale();
+			if (!(scale > 0.0))
+				continue;
+			const QString name = QString::fromStdU16String(frame.filePath.filename().generic_u16string());
+
+			// Without channel combination the tasks have no filter name, so there is one range
+			const auto range = std::ranges::find_if(ranges, [&task](const Range& r)
+				{ return ChannelCombinationSettings::sameFilter(r.filter, task.m_filterName); });
+			if (range == ranges.end())
+				ranges.push_back({ task.m_filterName, scale, scale, name, name });
+			else if (scale < range->smallest)
+			{
+				range->smallest = scale;
+				range->smallestFile = name;
+			}
+			else if (scale > range->largest)
+			{
+				range->largest = scale;
+				range->largestFile = name;
+			}
+		}
+	}
+
+	// Less than this can be due to focusing, or the accuracy of the plate solution
+	constexpr double Tolerance = 1.01;
+	for (const Range& range : ranges)
+	{
+		if (range.largest > range.smallest * Tolerance)
+		{
+			return QCoreApplication::translate("StackingTasks",
+				"The light frames have different image scales, so they may be from different telescopes:\n"
+				"%1: %2 arc seconds per pixel\n%3: %4 arc seconds per pixel\n\n"
+				"They may not be aligned well, and their flat frames may not be right for all of them.")
+				.arg(range.smallestFile, QString::number(range.smallest, 'f', 2), range.largestFile, QString::number(range.largest, 'f', 2));
+		}
+	}
+	return {};
+}
+
+/* ------------------------------------------------------------------- */
+
+BlackPointSetting::BlackPointSetting() :
+	original{ Workspace{}.value("RawDDP/BlackPointTo0", false).toBool() }
+{}
+
+BlackPointSetting::~BlackPointSetting()
+{
+	Workspace{}.setValue("RawDDP/BlackPointTo0", original);
+}
+
+void BlackPointSetting::set(const CStackingInfo& stack) const
+{
+	Workspace{}.setValue("RawDDP/BlackPointTo0", stack.blackPointToZero());
+}
+
+/* ------------------------------------------------------------------- */
+
 void CAllStackingTasks::ResetTasksStatus()
 {
 	for (auto& task : m_vTasks)
@@ -1840,8 +1988,10 @@ bool CAllStackingTasks::DoOffsetTasks(DSS::ProgressBars* pProgress)
 	// 1. create all the offset masters: the one for the lights (and darks) and
 	// the one for the flats (and dark flats), which may be at a different ISO.
 	// A task shared between stacks or roles is only built once (m_bDone).
+	const BlackPointSetting blackPoint;
 	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
+		blackPoint.set(m_vStacks[i]);
 		for (CTaskInfo* const pOffsetTask : { m_vStacks[i].m_pOffsetTask, m_vStacks[i].m_pFlatOffsetTask })
 		{
 			if (pOffsetTask != nullptr && !pOffsetTask->m_bDone && bResult)
@@ -1866,8 +2016,10 @@ bool CAllStackingTasks::DoDarkTasks(DSS::ProgressBars* pProgress)
 	bool				bResult = true;
 
 	// 2. create all the dark masters (using the offset master if necessary)
+	const BlackPointSetting blackPoint;
 	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
+		blackPoint.set(m_vStacks[i]);
 		if (m_vStacks[i].m_pDarkTask)
 		{
 			if (!m_vStacks[i].m_pDarkTask->m_bDone)
@@ -1899,8 +2051,10 @@ bool CAllStackingTasks::DoDarkFlatTasks(DSS::ProgressBars* pProgress)
 	bool				bResult = true;
 
 	// 2. create all the dark masters (using the offset master if necessary)
+	const BlackPointSetting blackPoint;
 	for (size_t i = 0; i < m_vStacks.size() && bResult; i++)
 	{
+		blackPoint.set(m_vStacks[i]);
 		if (m_vStacks[i].m_pDarkFlatTask)
 		{
 			if (!m_vStacks[i].m_pDarkFlatTask->m_bDone)
@@ -1941,10 +2095,12 @@ bool CAllStackingTasks::DoFlatTasks(DSS::ProgressBars* pProgress)
 	bool bResult = true;
 
 	// 3. create all the flat masters (using the offset master if necessary)
+	const BlackPointSetting blackPoint;
 	for (auto& stack : m_vStacks)
 	{
 		if (!bResult)
 			break;
+		blackPoint.set(stack);
 
 		if (stack.m_pFlatTask)
 		{

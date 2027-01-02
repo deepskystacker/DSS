@@ -42,7 +42,6 @@ namespace DSS
 		template <auto Selector, bool, typename... Args>
 		requires (std::invocable<decltype(Selector), ListBitMap&, bool, const Args&...>)
 		void checkSelective(const bool check, const Args&... args);
-		bool areCheckedImagesCompatibleForChannels(QString& reason) const;
 		// Tells the user which files in a file list were not found, if there are any
 		void reportMissingFiles(const fs::path& fileList, const QStringList& missing) const;
 	public:
@@ -125,7 +124,20 @@ namespace DSS
 
 		void blankCheckedItemScores() const;
 
-		bool areCheckedImagesCompatible(QString& reason) const;
+		enum class Compatibility
+		{
+			Compatible,
+			Mixed,			// Lights of different cameras or telescopes, each in groups of their own
+			Incompatible
+		};
+		struct CompatibilityResult
+		{
+			Compatibility verdict{ Compatibility::Compatible };
+			QString reason{};	// Names the files that differ, empty if Compatible
+		};
+		// Whether the checked images can be stacked together.  The image scale isn't looked
+		// at, as it is only known after registering, see DSS::describeScaleDifferences().
+		CompatibilityResult checkCompatibility() const;
 
 		void updateCheckedItemScores();
 

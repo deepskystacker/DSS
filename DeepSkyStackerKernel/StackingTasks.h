@@ -195,12 +195,40 @@ public :
 		return (*this);
 	}
 
+	// The black point of RAW files must be zero if an offset is going to be subtracted,
+	// as otherwise it would be subtracted twice.
+	bool blackPointToZero() const
+	{
+		return m_pOffsetTask != nullptr;
+	}
+
 	// Builds (or finds) the master for the given offset task, which is either
 	// m_pOffsetTask (lights, darks) or m_pFlatOffsetTask (flats, dark flats).
 	bool	DoOffsetTask(CTaskInfo* pOffsetTask, DSS::ProgressBars* const pProgress);
 	bool	DoDarkTask(DSS::ProgressBars* const pProgress);
 	bool	DoFlatTask(DSS::ProgressBars* const pProgress);
 	bool	DoDarkFlatTask(DSS::ProgressBars* const pProgress);
+};
+
+/* ------------------------------------------------------------------- */
+
+//
+// The RAW decoder takes the black point from the workspace, but what it must be can
+// differ between the stacks: one camera may have offset frames and another not.  So call
+// set() before reading any files for a stack.  The value there was is put back at the end.
+//
+class BlackPointSetting final
+{
+private:
+	bool original;
+
+public:
+	BlackPointSetting();
+	~BlackPointSetting();
+	BlackPointSetting(const BlackPointSetting&) = delete;
+	BlackPointSetting& operator=(const BlackPointSetting&) = delete;
+
+	void set(const CStackingInfo& stack) const;
 };
 
 /* ------------------------------------------------------------------- */
@@ -233,8 +261,10 @@ public:
 
 private:
 	CTaskInfo* FindBestMatchingTask(const CTaskInfo& ti, PICTURETYPE TaskType);
-	// Group rules, and when channel combining also the filter, size and CFA rules
+	// Group, size and CFA rules, and when channel combining also the filter rules
 	bool IsTaskCompatible(const CTaskInfo& baseTask, const CTaskInfo* pCurrentTask, const CTaskInfo* pNewTask) const;
+	// Changes the names of master files that would otherwise overwrite each other
+	void makeMasterNamesUnique();
 
 public:
 	CAllStackingTasks() = default;
@@ -445,6 +475,11 @@ namespace DSS
 	// The names on a line each, for a message.  There may be hundreds (if a folder was moved,
 	// say), so only the first ten are given, and how many more there are.
 	QString fileNamesForMessage(const QStringList& names);
+
+	// A message if light frames that will be stacked together have image scales that differ
+	// by more than 1 %, or empty if not.  They are only known for frames that have been
+	// registered with plate solving.
+	QString describeScaleDifferences(const CAllStackingTasks& tasks);
 }
 
 /* ------------------------------------------------------------------- */

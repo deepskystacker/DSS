@@ -2493,8 +2493,10 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 			stacks.push_back(&stack);
 	}
 
+	const BlackPointSetting blackPoint;
 	for (const CStackingInfo* const stack : stacks)
 	{
+		blackPoint.set(*stack);
 		std::vector<int> indexes;
 		for (const CFrameInfo& frame : stack->m_pLightTask->m_vBitmaps)
 		{
@@ -2596,6 +2598,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 			bool bStop = false;
 			QString strText;
 
+			const BlackPointSetting blackPoint;
 			int lFirstTaskID = bitmapsToStack.empty() ? 0 : tasks.FindStackID(bitmapsToStack.cbegin()->filePath);
 
 			while (!bEnd)
@@ -2627,6 +2630,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 				if (pStackingInfo != nullptr && pStackingInfo->m_pLightTask != nullptr && !pStackingInfo->m_pLightTask->m_vBitmaps.empty())
 				{
 					// Do stack these
+					blackPoint.set(*pStackingInfo);
 					CMasterFrames MasterFrames;
 					MasterFrames.LoadMasters(*pStackingInfo, subBar(m_pProgress));
 

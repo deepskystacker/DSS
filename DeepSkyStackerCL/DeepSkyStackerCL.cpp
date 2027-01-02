@@ -109,6 +109,16 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		}
 	}
 
+	// The same check as when stacking in DeepSkyStacker.  Frames of different cameras can be
+	// registered together, but not stacked.
+	if (const auto [verdict, reason] = frameList.checkCompatibility();
+		verdict == DSS::FrameList::Compatibility::Incompatible ||
+		(verdict == DSS::FrameList::Compatibility::Mixed && stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING)))
+	{
+		std::cerr << "The checked images are not compatible: " << reason.toUtf8().constData() << std::endl;
+		return false;
+	}
+
 	// The frame chosen as the reference in the file list, or empty if none was
 	const QString referenceFrame{ frameList.getReferenceFrame() };
 
@@ -145,6 +155,10 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	}
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING))
 	{
+		// Nobody can be asked here, so only say so
+		if (const QString difference = DSS::describeScaleDifferences(tasks); !difference.isEmpty())
+			std::cerr << difference.toUtf8().constData() << std::endl;
+
 		// Stack register light frames
 		CStackingEngine StackingEngine;
 		std::shared_ptr<CMemoryBitmap> pBitmap;

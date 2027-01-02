@@ -143,6 +143,16 @@ public:
 	}
 
 	//
+	// The image scale in arc seconds per pixel of the image file, or 0 if the
+	// frame wasn't plate solved.  A WCS read from the image file isn't used, as
+	// it may be wrong.
+	//
+	double solvedPixelScale() const
+	{
+		return solvedWcs_.ok ? solvedWcs_.pixelScale() : 0.0;
+	}
+
+	//
 	// True if the frame isn't registered, or if plate solving is now selected
 	// but the frame was registered without it.
 	//

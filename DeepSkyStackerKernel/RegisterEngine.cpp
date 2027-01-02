@@ -2055,6 +2055,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 	};
 	const auto removeFilter = qScopeGuard([pProgress] { if (pProgress != nullptr) pProgress->setSubject({}); });
 
+	const BlackPointSetting blackPoint;
 	bool bResult = true;
 	//
 	// Check if there is a reference frame set by the user.
@@ -2068,6 +2069,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			if (referenceFrame.compare(frame.filePath.generic_u16string()) == 0)
 			{
 				showFilter(*it);
+				blackPoint.set(*it);
 				CMasterFrames masterFrames;
 				masterFrames.LoadMasters(*it, subBar(pProgress));
 				DoRegister(ReadTask(&frame, subBar(pProgress)), masterFrames, *it, 0, true); // true = this is the reference frame.
@@ -2084,6 +2086,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			continue;
 
 		showFilter(*it);
+		blackPoint.set(*it);
 		CMasterFrames MasterFrames;
 		MasterFrames.LoadMasters(*it, subBar(pProgress));
 
