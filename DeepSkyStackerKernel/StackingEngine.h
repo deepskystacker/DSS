@@ -6,6 +6,7 @@
 #include "BackgroundCalibration.h"
 #include "ColorBitmap.h"
 #include "StackingTasks.h"
+#include "wcsinfo.h"
 
 class CComputeOffsetTask;
 
@@ -173,6 +174,10 @@ private:
 	bool m_bChannelMode{ false };
 	bool m_hasFixedRect{ false };
 	DSSRect m_rcFixed{};
+	// The lights are of different cameras or telescopes, so they are aligned by their plate
+	// solutions and resampled to resultGrid (see MixedStack.h)
+	bool isMixedStack{ false };
+	DSS::WCSInfo resultGrid{};
 
 	std::mutex mutex;
 
@@ -222,6 +227,9 @@ private:
 	// mosaic: also align the frames that only overlap other frames, not the reference frame
 	void	ComputeOffsets(bool mosaic);
 	bool	alignRemainingMosaicFrames(int nrBitmaps);
+	bool	prepareMixedStack(const CAllStackingTasks& tasks);
+	void	computeMixedOffsets();
+	DSS::WCSInfo makeGrid(double pixelSizeMultiplier, const DSSRect& rect) const;
 	bool	matchMosaicSky(CAllStackingTasks& tasks);
 	bool	isLightFrameStackable(const fs::path& file) const;
 	void	RemoveNonStackableLightFrames(CAllStackingTasks & tasks);

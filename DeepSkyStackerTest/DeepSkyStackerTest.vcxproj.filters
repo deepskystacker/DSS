@@ -102,6 +102,9 @@
     <ClCompile Include="AvxOutputTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MixedStackTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MasterReuseTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

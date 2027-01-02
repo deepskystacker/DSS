@@ -47,6 +47,7 @@
 #include "editstars.h"
 #include "selectrect.h"
 #include "SaveEditChanges.h"
+#include "MixedStack.h"
 #include "RegisterEngine.h"
 #include "StackingEngine.h"
 #include "DeepSkyStacker.h"
@@ -2360,11 +2361,9 @@ namespace DSS
 
 	bool StackingDlg::checkStacking(const bool registerOnly)
 	{
-		using enum FrameList::Compatibility;
 		bool result = false;
-		const auto [verdict, reason] = frameList.checkCompatibility();
 
-		if (verdict == Incompatible || (verdict == Mixed && !registerOnly))
+		if (const QString reason = frameList.whyIncompatible(registerOnly); !reason.isEmpty())
 			QMessageBox::critical(this, "DeepSkyStacker",
 				tr("The checked pictures are not compatible: %1.",
 					"IDS_ERROR_NOTCOMPATIBLE").arg(reason));
@@ -2530,7 +2529,7 @@ namespace DSS
 		}
 
 		// This can't be checked any earlier, as the scales are only known after registering
-		if (const QString difference = DSS::describeScaleDifferences(tasks); !difference.isEmpty())
+		if (const QString difference = DSS::checkMixedStack(tasks).warning; !difference.isEmpty())
 		{
 			if (QMessageBox::warning(this, "DeepSkyStacker", difference + "\n\n" + tr("Do you want to continue?"),
 				QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes)

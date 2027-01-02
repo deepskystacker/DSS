@@ -271,6 +271,7 @@
     <ClCompile Include=".\MosaicSky.cpp" />
     <ClCompile Include=".\StarFlux.cpp" />
     <ClCompile Include=".\SkyResampler.cpp" />
+    <ClCompile Include=".\MixedStack.cpp" />
     <ClCompile Include="GradientRemoval.cpp" />
     <ClCompile Include="PhotometricColour.cpp" />
     <ClCompile Include=".\RobustStatistics.cpp" />
@@ -376,6 +377,7 @@
     <ClInclude Include=".\MosaicSky.h" />
     <ClInclude Include=".\StarFlux.h" />
     <ClInclude Include=".\SkyResampler.h" />
+    <ClInclude Include=".\MixedStack.h" />
     <ClInclude Include="CatmullRom.h" />
     <ClInclude Include="LeastSquares.h" />
     <ClInclude Include="PhotometricColour.h" />

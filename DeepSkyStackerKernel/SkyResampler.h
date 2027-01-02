@@ -34,10 +34,12 @@
 **
 **
 ****************************************************************************/
+#include <optional>
+#include <span>
+#include "dssrect.h"
 #include "wcsinfo.h"
 
 class CMemoryBitmap;
-class DSSRect;
 
 namespace DSS
 {
@@ -49,13 +51,30 @@ namespace DSS
 	//
 	// reference      solution of the reference frame, in pixels of the image file
 	// width, height  size of the reference frame, also in pixels of the file
-	// drizzle        pixels of the result per pixel of the reference frame
+	// drizzle        pixels of the result per pixel of the file, along each axis.  It is
+	//                0.5 if the reference frame is in super-pixel mode.
 	// result         the part of the grid that is wanted, in pixels of the result.
 	//                (0, 0) is the top left corner of the reference frame.
 	//
 	// ok is false in the returned value if the reference frame has no solution.
 	//
-	WCSInfo makeResultGrid(const WCSInfo& reference, int width, int height, int drizzle, const DSSRect& result);
+	WCSInfo makeResultGrid(const WCSInfo& reference, int width, int height, double drizzle, const DSSRect& result);
+
+	// The area of the sky that a light covers
+	struct LightArea
+	{
+		WCSInfo solution;	// In pixels of the image file
+		int width{ 0 };		// Of the file too
+		int height{ 0 };
+	};
+
+	// Whether any of the width x height pixels of the grid is covered by the light.  It looks at
+	// a sample of them, so an overlap that is too narrow to be of use may not be noticed.
+	bool overlapsGrid(const WCSInfo& grid, int width, int height, const LightArea& light);
+
+	// The largest rectangle within the width x height pixels of the grid that is completely
+	// covered by all of the lights, or nullopt if there is none of a usable size
+	std::optional<DSSRect> commonRectangle(const WCSInfo& grid, int width, int height, std::span<const LightArea> lights);
 
 	//
 	// Transfers a light to the grid of the result by way of the sky, whatever its

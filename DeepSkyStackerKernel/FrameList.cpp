@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "FrameList.h"
+#include "MixedStack.h"
 #include "ImageListModel.h"
 #include "zexcept.h"
 #include "StackingTasks.h"
@@ -724,6 +725,30 @@ namespace DSS
 			}
 		}
 		return result;
+	}
+
+	QString FrameList::whyIncompatible(const bool registerOnly) const
+	{
+		const auto [verdict, reason] = checkCompatibility();
+		if (verdict == Compatibility::Compatible || (verdict == Compatibility::Mixed && registerOnly))
+			return {};
+		if (verdict == Compatibility::Incompatible)
+			return reason;
+
+		if (!mixedStacksEnabled())
+			return reason + "\n\n" + QCoreApplication::translate("DSS::FrameList", "If they are from different cameras or telescopes, turn on "
+				"\"Stack images from different cameras or telescopes\" on the Light tab of the Stacking settings");
+
+		// Registering can take a long time, so report now what would only stop the stacking later
+		QStringList problems = mixedStackSettingProblems();
+		bool anyMono = false, anyColour = false;
+		for (const auto& group : imageGroups)
+			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
+				if (it->m_bChecked == Qt::Checked && it->IsLightFrame())
+					(isColourLight(*it) ? anyColour : anyMono) = true;
+		if (const QString colours = mixedColourProblem(anyMono, anyColour); !colours.isEmpty())
+			problems << colours;
+		return problems.isEmpty() ? QString{} : reason + "\n\n" + problems.join("\n\n");
 	}
 
 	/* ------------------------------------------------------------------- */

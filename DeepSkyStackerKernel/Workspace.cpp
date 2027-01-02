@@ -144,6 +144,7 @@ void	WorkspaceSettings::InitToDefault(WORKSPACESETTINGVECTOR & vSettings)
 	vSettings.emplace_back(WorkspaceSetting("Stacking/Offset_Kappa", QVariant(2.0)));
 
 	vSettings.emplace_back(WorkspaceSetting("Stacking/UseWCS", QVariant(false))); 
+	vSettings.emplace_back(WorkspaceSetting("Stacking/MixedImages", QVariant(false)));
 
 	vSettings.emplace_back(WorkspaceSetting("Stacking/BackgroundCalibration", QVariant(false)));
 	vSettings.emplace_back(WorkspaceSetting("Stacking/PerChannelBackgroundCalibration", QVariant(true)));

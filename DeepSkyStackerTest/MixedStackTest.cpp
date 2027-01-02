@@ -1,0 +1,480 @@
+﻿#include "pch.h"
+#include "catch_amalgamated.hpp"
+
+#include <numbers>
+#include <set>
+#include <QAbstractTableModel>	// FrameList.h needs it
+#include <QTemporaryDir>
+#include "DSSProgress.h"
+#include "FrameList.h"
+#include "GrayBitmap.h"
+#include "MixedStack.h"
+#include "RegisterEngine.h"
+#include "SkyResampler.h"
+#include "StackingEngine.h"
+#include "StackingTasks.h"
+#include "TIFFUtil.h"
+#include "Workspace.h"
+
+// Tests of stacks of lights from different cameras and telescopes: when a stack is such a mixed
+// stack, what is wrong with it, and that its lights are aligned.
+
+namespace
+{
+	constexpr double Ra = 150.0;
+	constexpr double Dec = 40.0;
+	constexpr double SkyLevel = 20.0;
+
+	struct Setup
+	{
+		int width;
+		int height;
+		double scale;			// Arc seconds per pixel
+		double rotation{ 0.0 };	// Degrees
+		double shift{ 0.0 };	// Of the centre towards north, in arc seconds
+	};
+	constexpr Setup Fine{ 160, 120, 2.0 };
+	constexpr Setup Coarse{ 200, 180, 3.0, 30.0 };
+
+	DSS::WCSInfo solutionOf(const Setup& setup)
+	{
+		const double s = setup.scale / 3600.0;
+		const double angle = setup.rotation * std::numbers::pi / 180.0;
+		DSS::WCSInfo wcs;
+		wcs.crval1 = Ra;
+		wcs.crval2 = Dec + setup.shift / 3600.0;
+		wcs.crpix1 = 0.5 * (setup.width - 1);
+		wcs.crpix2 = 0.5 * (setup.height - 1);
+		wcs.cd11 = -s * std::cos(angle);
+		wcs.cd12 = s * std::sin(angle);
+		wcs.cd21 = -s * std::sin(angle);
+		wcs.cd22 = -s * std::cos(angle);
+		wcs.ok = true;
+		return wcs;
+	}
+
+	// The brightness of the sky: a few wide stars, at positions in arc seconds from Ra, Dec
+	double skyAt(const double ra, const double dec)
+	{
+		constexpr double Sigma = 6.0;
+		const double x = (ra - Ra) * std::cos(Dec * std::numbers::pi / 180.0) * 3600.0;
+		const double y = (dec - Dec) * 3600.0;
+		double value = SkyLevel;
+		for (const auto& [starX, starY] : { std::pair{ 0.0, 0.0 }, { 70.0, 50.0 }, { -90.0, 30.0 }, { 60.0, -70.0 } })
+			value += 100.0 * std::exp(-((x - starX) * (x - starX) + (y - starY) * (y - starY)) / (2.0 * Sigma * Sigma));
+		return value;
+	}
+
+	class MessageRecorder final : public DSSBase
+	{
+	public:
+		QStringList messages;
+
+		MessageRecorder() : previous{ DSSBase::instance() } { DSSBase::setInstance(this); }
+		~MessageRecorder() override { DSSBase::setInstance(previous); }
+		MessageRecorder(const MessageRecorder&) = delete;
+		MessageRecorder& operator=(const MessageRecorder&) = delete;
+		void reportError(const QString& message, const QString&, Severity, Method, bool) override { messages << message; }
+
+	private:
+		DSSBase* previous;
+	};
+
+	struct Options
+	{
+		bool solved{ true };
+		bool measured{ true };	// Registered by a version that looks for the distortion
+		double quality{ 100.0 };
+		double brightness{ 1.0 };
+	};
+
+	// A file list of images of the sky.  The settings are put back at the end.
+	class MixedList
+	{
+		QTemporaryDir directory;
+		int count{ 0 };
+
+	public:
+		Workspace workspace;
+		DSS::FrameList frames;
+
+		MixedList()
+		{
+			REQUIRE(directory.isValid());
+			workspace.Push();
+			auto channels = DSS::ChannelCombinationSettings::load();
+			channels.enabled = false;
+			channels.save();
+			workspace.setValue(DSS::MixedImagesKey, true);
+			workspace.setValue("Register/PlateSolve", true);
+			workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_NORMAL));
+			workspace.setValue("Stacking/Light_Method", static_cast<uint>(MBP_MEDIAN));
+			workspace.setValue("Stacking/Light_Kappa", 2.0);
+			workspace.setValue("Stacking/Light_Iteration", 5U);
+			workspace.setValue("Stacking/BackgroundCalibration", false);
+			workspace.setValue("Stacking/PixelSizeMultiplier", 1);
+		}
+		~MixedList()
+		{
+			frames.clear();		// Which files are loaded is remembered outside the list
+			workspace.Pop();
+		}
+		MixedList(const MixedList&) = delete;
+		MixedList& operator=(const MixedList&) = delete;
+
+		fs::path add(const int group, const Setup& setup, const Options& options = {}, const PICTURETYPE type = PICTURETYPE_LIGHTFRAME, const bool check = true)
+		{
+			const DSS::WCSInfo solution = solutionOf(setup);
+			const std::string name = "image" + std::to_string(++count);
+			const fs::path folder{ directory.path().toStdU16String() };
+			const fs::path file = folder / (name + ".tif");
+			C32BitFloatGrayBitmap bitmap;
+			REQUIRE(bitmap.Init(setup.width, setup.height));
+			for (int j = 0; j < setup.height; ++j)
+			{
+				for (int i = 0; i < setup.width; ++i)
+				{
+					const auto [ra, dec] = solution.pixelToWorld(i, j);
+					bitmap.SetPixel(static_cast<size_t>(i), static_cast<size_t>(j), options.brightness * skyAt(ra, dec));
+				}
+			}
+			REQUIRE(WriteTIFF(file, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+			if (type == PICTURETYPE_LIGHTFRAME)
+			{
+				RegisteredFrame registered;
+				registered.quality = options.quality;
+				registered.plateSolveTried = true;
+				if (options.solved)
+					registered.solvedWCS = solution;
+				registered.distortionMeasured = options.solved && options.measured;
+				REQUIRE(registered.SaveRegisteringInfo(folder / (name + ".info.txt")));
+			}
+
+			while (static_cast<int>(frames.groupCount()) <= group)
+				frames.addGroup();
+			frames.setGroup(group);
+			frames.beginInsertRows(1);
+			frames.addFile(file, type, check);
+			frames.endInsertRows();
+			return file;
+		}
+
+		DSS::MixedStackCheck check()
+		{
+			CAllStackingTasks tasks;
+			frames.fillTasks(tasks);
+			return DSS::checkMixedStack(tasks);
+		}
+
+		std::shared_ptr<CMemoryBitmap> stack(CStackingEngine& engine)
+		{
+			CAllStackingTasks tasks;
+			frames.fillTasks(tasks);
+			tasks.ResolveTasks();
+			std::shared_ptr<CMemoryBitmap> result;
+			if (!engine.StackLightFrames(tasks, nullptr, result))
+				return nullptr;
+			return result;
+		}
+	};
+
+	double pixel(const CMemoryBitmap& bitmap, const int x, const int y)
+	{
+		double value = 0.0;
+		bitmap.GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), value);
+		return value;
+	}
+
+	// The largest difference between the result and the sky, for a result whose pixel 0, 0 is at
+	// left, top of the image of the setup
+	double largestError(const CMemoryBitmap& result, const Setup& setup, const int left = 0, const int top = 0)
+	{
+		const DSS::WCSInfo solution = solutionOf(setup);
+		double largest = 0.0;
+		// The outermost pixels may only be covered by some of the lights
+		for (int j = 2; j < result.Height() - 2; ++j)
+		{
+			for (int i = 2; i < result.Width() - 2; ++i)
+			{
+				const auto [ra, dec] = solution.pixelToWorld(i + left, j + top);
+				largest = std::max(largest, std::abs(pixel(result, i, j) - skyAt(ra, dec)));
+			}
+		}
+		return largest;
+	}
+}
+
+TEST_CASE("Which stacks are mixed stacks", "[MixedStack]")
+{
+	MixedList list;
+	constexpr Setup SameSizeCoarse{ Fine.width, Fine.height, 3.0 };
+
+	SECTION("One setup, also if it is in several groups")
+	{
+		list.add(1, Fine);
+		list.add(2, { Fine.width, Fine.height, Fine.scale * 1.005 });
+		CHECK_FALSE(list.check().mixed);
+		CHECK(list.check().warning.isEmpty());
+	}
+	SECTION("Two cameras")
+	{
+		list.add(1, Fine);
+		list.add(2, Coarse);
+		CHECK(list.check().mixed);
+		CHECK(list.check().problem.isEmpty());
+		CHECK(list.check().warning.isEmpty());
+
+		list.workspace.setValue(DSS::MixedImagesKey, false);
+		CHECK_FALSE(list.check().mixed);
+	}
+	SECTION("One camera on two telescopes, each with its own group")
+	{
+		list.add(1, Fine);
+		list.add(2, SameSizeCoarse);
+		CHECK(list.check().mixed);
+		CHECK(list.check().warning.isEmpty());
+
+		// Without the setting it is stacked as before, with a warning
+		list.workspace.setValue(DSS::MixedImagesKey, false);
+		CHECK_FALSE(list.check().mixed);
+		CHECK_FALSE(list.check().warning.isEmpty());
+	}
+	SECTION("One camera on two telescopes, with images in the Main Group")
+	{
+		list.add(0, Fine);
+		list.add(1, SameSizeCoarse);
+		CHECK_FALSE(list.check().mixed);
+		CHECK_FALSE(list.check().warning.isEmpty());
+	}
+	SECTION("Two scales in one group")
+	{
+		list.add(1, Fine);
+		list.add(1, SameSizeCoarse);
+		CHECK_FALSE(list.check().mixed);
+		CHECK_FALSE(list.check().warning.isEmpty());
+	}
+}
+
+TEST_CASE("What prevents a mixed stack is reported", "[MixedStack]")
+{
+	MixedList list;
+	list.add(1, Fine);
+
+	SECTION("Lights that aren't solved")
+	{
+		list.add(2, Coarse, { .solved = false });
+		CHECK(list.check().problem.contains("image2.tif"));
+		CHECK_FALSE(list.check().problem.contains("image1.tif"));
+
+		// The engine refuses it too
+		MessageRecorder recorder;
+		CStackingEngine engine;
+		CHECK(list.stack(engine) == nullptr);
+		REQUIRE(recorder.messages.size() == 1);
+		CHECK(recorder.messages[0].contains("image2.tif"));
+	}
+	SECTION("Lights registered by an older version")
+	{
+		list.add(2, Coarse, { .measured = false });
+		CHECK(list.check().problem.contains("image2.tif"));
+		CHECK_FALSE(list.check().problem.contains("image1.tif"));
+	}
+	SECTION("Settings, before registering and after it")
+	{
+		list.add(2, Coarse);
+		CHECK(list.frames.whyIncompatible(false).isEmpty());
+
+		const auto [key, value] = GENERATE(
+			std::pair{ "Register/PlateSolve", QVariant{ false } },
+			std::pair{ "Stacking/Mosaic", QVariant{ static_cast<uint>(SM_MOSAIC) } },
+			std::pair{ "Stacking/Light_Method", QVariant{ static_cast<uint>(MBP_ENTROPYAVERAGE) } });
+		CAPTURE(key);
+		list.workspace.setValue(key, value);
+		CHECK_FALSE(list.frames.whyIncompatible(false).isEmpty());
+		CHECK_FALSE(list.check().problem.isEmpty());
+		// They don't matter if the lights are only to be registered
+		CHECK(list.frames.whyIncompatible(true).isEmpty());
+	}
+	SECTION("The setting itself")
+	{
+		list.add(2, Coarse);
+		list.workspace.setValue(DSS::MixedImagesKey, false);
+		CHECK(list.frames.whyIncompatible(false).contains("Light tab"));
+		CHECK(list.frames.whyIncompatible(true).isEmpty());
+	}
+	SECTION("Calibration frames that don't match are wrong whatever the setting")
+	{
+		list.add(1, Coarse, {}, PICTURETYPE_DARKFRAME);
+		CHECK_FALSE(list.frames.whyIncompatible(false).isEmpty());
+		CHECK_FALSE(list.frames.whyIncompatible(true).isEmpty());
+	}
+}
+
+TEST_CASE("Monochrome and colour lights aren't mixed yet", "[MixedStack]")
+{
+	CHECK(DSS::mixedColourProblem(true, false).isEmpty());
+	CHECK(DSS::mixedColourProblem(false, true).isEmpty());
+	CHECK_FALSE(DSS::mixedColourProblem(true, true).isEmpty());
+}
+
+TEST_CASE("Lights of two setups are stacked at the same place in the sky", "[MixedStack]")
+{
+	MixedList list;
+	// The coarse lights are the better ones, which must not make one of them the reference frame
+	list.add(1, Coarse, { .quality = 900.0 });
+	list.add(2, Fine);
+	list.add(1, Coarse, { .quality = 800.0 });
+	list.add(2, Fine);
+
+	const auto method = GENERATE(MBP_AVERAGE, MBP_MEDIAN, MBP_SIGMACLIP, MBP_MAXIMUM, MBP_FASTAVERAGE);
+	CAPTURE(method);
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	REQUIRE(result->Width() == Fine.width);
+	REQUIRE(result->Height() == Fine.height);
+	// Not exact, as the limits of the resampler take up to 4 % off the peak of a star of the
+	// coarse lights that is exactly between its pixels
+	CHECK(largestError(*result, Fine) < 3.0);
+}
+
+TEST_CASE("The reference frame chosen by the user decides the grid of a mixed stack", "[MixedStack]")
+{
+	MixedList list;
+	const bool isStacked = GENERATE(true, false);
+	CAPTURE(isStacked);
+	list.add(1, Fine);
+	list.add(2, { 220, 200, 2.5, 10.0 });
+	const fs::path reference = list.add(3, Coarse, {}, PICTURETYPE_LIGHTFRAME, isStacked);
+
+	CStackingEngine engine;
+	engine.SetReferenceFrame(reference);
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	CHECK(result->Width() == Coarse.width);
+	CHECK(result->Height() == Coarse.height);
+	// The fine lights cover the centre only
+	const auto [ra, dec] = solutionOf(Coarse).pixelToWorld(100, 90);
+	CHECK(pixel(*result, 100, 90) == Catch::Approx(skyAt(ra, dec)).margin(3.0));
+}
+
+TEST_CASE("The size of the result of a mixed stack", "[MixedStack]")
+{
+	MixedList list;
+	list.add(1, Fine);
+	// Covers all of the width, but the bottom 40 pixels of the fine light are outside
+	list.add(2, { 240, 120, 2.5, 0.0, 110.0 });
+
+	SECTION("Drizzle")
+	{
+		list.workspace.setValue("Stacking/PixelSizeMultiplier", 2);
+		CStackingEngine engine;		// Reads the setting
+		const auto result = list.stack(engine);
+		REQUIRE(result != nullptr);
+		CHECK(result->Width() == 2 * Fine.width);
+		CHECK(result->Height() == 2 * Fine.height);
+		// Pixel 160 of the drizzled image is pixel 79.75 of the light
+		const auto [ra, dec] = solutionOf(Fine).pixelToWorld(79.75, 29.75);
+		CHECK(pixel(*result, 160, 60) == Catch::Approx(skyAt(ra, dec)).margin(3.0));
+	}
+	SECTION("Intersection")
+	{
+		list.workspace.setValue("Stacking/Mosaic", static_cast<uint>(SM_INTERSECTION));
+		CStackingEngine engine;
+		const auto result = list.stack(engine);
+		REQUIRE(result != nullptr);
+		// 150" is half of the height of the other light, and 110" its shift
+		CHECK(result->Width() == Catch::Approx(Fine.width).margin(6));
+		CHECK(result->Height() == Catch::Approx(60 + (150.0 - 110.0) / 2.0).margin(6));
+		CHECK(largestError(*result, Fine, 2, 2) < 3.0);
+	}
+}
+
+TEST_CASE("Lights that are of no use are left out of a mixed stack", "[MixedStack]")
+{
+	MixedList list;
+	const auto stacked = [](CStackingEngine& engine)
+	{
+		std::set<std::string> names;
+		for (const LightFrameInfo& light : engine.LightFrames())
+			if (!light.m_bDisabled)
+				names.insert(light.filePath.stem().string());
+		return names;
+	};
+
+	SECTION("Those of another part of the sky")
+	{
+		list.add(1, Fine);
+		list.add(2, Coarse);
+		list.add(2, { Coarse.width, Coarse.height, Coarse.scale, 0.0, 7200.0 });
+		CStackingEngine engine;
+		REQUIRE(list.stack(engine) != nullptr);
+		CHECK(stacked(engine) == std::set<std::string>{ "image1", "image2" });
+	}
+	SECTION("The percentage kept applies to each setup")
+	{
+		for (const double quality : { 10.0, 40.0, 30.0, 20.0 })
+			list.add(1, Fine, { .quality = quality });
+		list.add(2, Coarse, { .quality = 500.0 });
+		list.add(2, Coarse, { .quality = 600.0 });
+		CStackingEngine engine;
+		engine.SetKeptPercentage(50.0);
+		REQUIRE(list.stack(engine) != nullptr);
+		CHECK(stacked(engine) == std::set<std::string>{ "image2", "image3", "image6" });
+	}
+}
+
+TEST_CASE("The largest rectangle that all lights cover", "[MixedStack]")
+{
+	constexpr int Size = 1000;
+	const Setup base{ Size, Size, 2.0 };
+	const DSS::WCSInfo grid = solutionOf(base);
+	const auto area = [](const Setup& setup) { return DSS::LightArea{ solutionOf(setup), setup.width, setup.height }; };
+
+	SECTION("Shifted lights")
+	{
+		const std::array lights{ area(base), area({ Size, Size, 2.0, 0.0, 200.0 }) };
+		const auto result = DSS::commonRectangle(grid, Size, Size, lights);
+		REQUIRE(result.has_value());
+		// North is up, so the second light is 100 pixels higher
+		CHECK(result->left == 2);
+		CHECK(result->top == 2);
+		CHECK(result->right == Size - 2);
+		CHECK(result->bottom == Catch::Approx(Size - 102).margin(1));
+	}
+	SECTION("A light at 45 degrees")
+	{
+		// The largest rectangle in a square at 45 degrees is half of it, if only that matters
+		const std::array lights{ area({ Size, Size, 2.0, 45.0 }) };
+		const auto result = DSS::commonRectangle(grid, Size, Size, lights);
+		REQUIRE(result.has_value());
+		CHECK(static_cast<double>(result->width()) * result->height() == Catch::Approx(0.5 * Size * Size).epsilon(0.02));
+	}
+	SECTION("Lights that don't overlap, or hardly")
+	{
+		const double shift = GENERATE(1950.0, 2500.0);
+		const std::array lights{ area(base), area({ Size, Size, 2.0, 0.0, shift }) };
+		CHECK_FALSE(DSS::commonRectangle(grid, Size, Size, lights).has_value());
+		CHECK(DSS::overlapsGrid(grid, Size, Size, lights[1]) == (shift < 2000.0));
+	}
+}
+
+TEST_CASE("The background calibration of a resampled light leaves missing pixels alone", "[MixedStack]")
+{
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(4, 1));
+	bitmap.m_vPixels = { 0.0f, 1000.0f, 2000.0f, 10.0f };
+	OffsetModel model;
+	for (OffsetParams* params : { &model.redParams, &model.greenParams, &model.blueParams })
+	{
+		params->offset = -500.0;
+		params->minValue = 0.0;
+		params->maxValue = 65535.0;
+	}
+	DSS::applyBackgroundCalibration(bitmap, BackgroundCalibrator{ model, 1.0, Mode::PerChannel, RgbMethod::Median });
+	CHECK(bitmap.m_vPixels[0] == 0.0f);
+	CHECK(bitmap.m_vPixels[1] == Catch::Approx(500.0));
+	CHECK(bitmap.m_vPixels[2] == Catch::Approx(1500.0));
+	CHECK(bitmap.m_vPixels[3] > 0.0f);
+}

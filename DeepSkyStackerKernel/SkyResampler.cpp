@@ -90,6 +90,15 @@ namespace DSS
 				bottom = height + reach;
 			}
 
+			// Whether a position is inside the light, and at least margin from its edges
+			bool covers(const double x, const double y, const int width, const int height, const double margin) const
+			{
+				if (!mayOverlap(x, y, 0.0))
+					return false;
+				const auto point = exact(x, y);
+				return point && point->x >= margin && point->x <= width - 1 - margin && point->y >= margin && point->y <= height - 1 - margin;
+			}
+
 			// The size of a grid pixel in pixels of the light
 			double ratio() const
 			{
@@ -419,9 +428,9 @@ namespace DSS
 		}
 	}
 
-	WCSInfo makeResultGrid(const WCSInfo& reference, const int width, const int height, const int drizzle, const DSSRect& result)
+	WCSInfo makeResultGrid(const WCSInfo& reference, const int width, const int height, const double drizzle, const DSSRect& result)
 	{
-		if (!reference.ok || width <= 0 || height <= 0 || drizzle <= 0)
+		if (!reference.ok || width <= 0 || height <= 0 || !(drizzle > 0.0))
 			return {};
 
 		const double centreX = 0.5 * (width - 1);
@@ -482,6 +491,113 @@ namespace DSS
 		return grid;
 	}
 
+	bool overlapsGrid(const WCSInfo& grid, const int width, const int height, const LightArea& light)
+	{
+		if (!grid.ok || !light.solution.ok)
+			return false;
+		constexpr int Steps = 50;
+		const Mapping mapping{ grid, light.solution, 1, light.width, light.height };
+		for (int j = 0; j <= Steps; ++j)
+			for (int i = 0; i <= Steps; ++i)
+				if (mapping.covers((width - 1.0) * i / Steps, (height - 1.0) * j / Steps, light.width, light.height, 0.0))
+					return true;
+		return false;
+	}
+
+	std::optional<DSSRect> commonRectangle(const WCSInfo& grid, const int width, const int height, const std::span<const LightArea> lights)
+	{
+		constexpr int Smallest = 50;	// Pixels, along each side
+		if (!grid.ok || lights.empty() || width < Smallest || height < Smallest
+			|| std::ranges::any_of(lights, [](const LightArea& light) { return !light.solution.ok; }))
+			return std::nullopt;
+
+		std::vector<Mapping> mappings;
+		mappings.reserve(lights.size());
+		for (const LightArea& light : lights)
+			mappings.emplace_back(grid, light.solution, 1, light.width, light.height);
+		const auto isCovered = [&](const int x, const int y)
+		{
+			// The outermost pixels of some debayering methods can't be used.  It is a bit less than
+			// 2, so that rounding can't cost a row.
+			constexpr double Margin = 1.99;
+			for (size_t n = 0; n < lights.size(); ++n)
+				if (!mappings[n].covers(x, y, lights[n].width, lights[n].height, Margin))
+					return false;
+			return true;
+		};
+
+		// The lights can have any angle, so there is no formula.  Look for the largest
+		// rectangle between the points of a mesh that are covered by all of them.
+		const int step = std::max(1, std::max(width, height) / 300);
+		const auto makePositions = [step](const int size)
+		{
+			std::vector<int> positions;
+			for (int position = 0; position < size - 1; position += step)
+				positions.push_back(position);
+			positions.push_back(size - 1);
+			return positions;
+		};
+		const std::vector<int> xs = makePositions(width);
+		const std::vector<int> ys = makePositions(height);
+
+		// For each column, the number of the row where the covered points that end at the
+		// current row begin.  Every rectangle that can't be made larger ends at some row, and is
+		// as high as the lowest of its columns.
+		std::vector<size_t> begins(xs.size(), 0);
+		DSSRect best;
+		double bestArea = 0.0;
+		for (size_t row = 0; row < ys.size(); ++row)
+		{
+			for (size_t column = 0; column < xs.size(); ++column)
+				if (!isCovered(xs[column], ys[row]))
+					begins[column] = row + 1;
+			for (size_t first = 0; first < xs.size(); ++first)
+			{
+				size_t begin = 0;
+				for (size_t last = first; last < xs.size(); ++last)
+				{
+					begin = std::max(begin, begins[last]);
+					if (begin >= row)
+						break;
+					const double area = static_cast<double>(xs[last] - xs[first] + 1) * (ys[row] - ys[begin] + 1);
+					if (area > bestArea)
+					{
+						bestArea = area;
+						best = DSSRect{ xs[first], ys[begin], xs[last], ys[row] };
+					}
+				}
+			}
+		}
+		if (bestArea <= 0.0)
+			return std::nullopt;
+
+		// Now move each side outwards by less than a step, as far as it is still covered.  The
+		// sides of a light are nearly straight, so a few points of a side are enough.
+		const auto sideIsCovered = [&](const int x1, const int y1, const int x2, const int y2)
+		{
+			constexpr int Parts = 32;
+			for (int i = 0; i <= Parts; ++i)
+				if (!isCovered(x1 + (x2 - x1) * i / Parts, y1 + (y2 - y1) * i / Parts))
+					return false;
+			return true;
+		};
+		for (int i = 1; i < step && best.left > 0 && sideIsCovered(best.left - 1, best.top, best.left - 1, best.bottom); ++i)
+			--best.left;
+		for (int i = 1; i < step && best.right < width - 1 && sideIsCovered(best.right + 1, best.top, best.right + 1, best.bottom); ++i)
+			++best.right;
+		for (int i = 1; i < step && best.top > 0 && sideIsCovered(best.left, best.top - 1, best.right, best.top - 1); ++i)
+			--best.top;
+		for (int i = 1; i < step && best.bottom < height - 1 && sideIsCovered(best.left, best.bottom + 1, best.right, best.bottom + 1); ++i)
+			++best.bottom;
+
+		// Until now right and bottom were the last pixels, but they are the ones after them
+		++best.right;
+		++best.bottom;
+		if (best.width() < Smallest || best.height() < Smallest)
+			return std::nullopt;
+		return best;
+	}
+
 	SkyResampler::SkyResampler(const WCSInfo& resultGrid, const WCSInfo& lightSolution, const int pixelBinning, const int edge) :
 		grid{ resultGrid },
 		solution{ lightSolution },
@@ -492,12 +608,30 @@ namespace DSS
 	bool SkyResampler::resample(const CMemoryBitmap& light, CMemoryBitmap& target) const
 	{
 		ZFUNCTRACE_RUNTIME();
-		if (!grid.ok || !solution.ok || binning <= 0 || margin < 0 || !light.IsOk() || !target.IsOk() || (!light.IsMonochrome() && target.IsMonochrome()))
+		if (!grid.ok || !solution.ok || binning <= 0 || margin < 0 || !light.IsOk() || !target.IsOk() || ((!light.IsMonochrome() || light.IsCFA()) && target.IsMonochrome()))
 			return false;
 
 		const Mapping mapping{ grid, solution, binning, light.Width(), light.Height() };
-		// GetPixel() debayers the pixels of a CFA image, so those can't be read directly
-		if (light.IsCFA() || !(renderDirectly<std::uint16_t>(mapping, light, target, margin) || renderDirectly<float>(mapping, light, target, margin)))
+		if (light.IsCFA())
+		{
+			// GetPixel() debayers such a light, which is far too slow to do for all the pixels that
+			// each result pixel is made from
+			C96BitFloatColorBitmap debayered;
+			debayered.Init(light.Width(), light.Height());
+			const int nrProcessors = Multitask::GetNrProcessors();
+#pragma omp parallel for schedule(static) default(shared) if(nrProcessors > 1)
+			for (int y = 0; y < debayered.Height(); ++y)
+			{
+				for (int x = 0; x < debayered.Width(); ++x)
+				{
+					double red, green, blue;
+					light.GetPixel(static_cast<size_t>(x), static_cast<size_t>(y), red, green, blue);
+					debayered.SetPixel(static_cast<size_t>(x), static_cast<size_t>(y), red, green, blue);
+				}
+			}
+			render(mapping, DirectPixels<float>{ debayered }, light, target, margin);
+		}
+		else if (!(renderDirectly<std::uint16_t>(mapping, light, target, margin) || renderDirectly<float>(mapping, light, target, margin)))
 			render(mapping, AnyPixels{ light }, light, target, margin);
 		return true;
 	}

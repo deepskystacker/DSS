@@ -7,6 +7,7 @@
 #include "Workspace.h"
 #include "StackingTasks.h"
 #include "FrameList.h"
+#include "MixedStack.h"
 #include "progressdlg.h"
 #include "StackingEngine.h"
 #include "ChannelStackingEngine.h"
@@ -89,8 +90,7 @@ namespace DSS
 			}
 		}
 
-		if (const auto [verdict, reason] = stackingDlg->frameList.checkCompatibility();
-			!tasks.m_vStacks.empty() && verdict != FrameList::Compatibility::Compatible)
+		if (const QString reason = stackingDlg->frameList.whyIncompatible(false); !tasks.m_vStacks.empty() && !reason.isEmpty())
 		{
 			workspace.Pop();
 			DSSBase::instance()->reportError(tr("The checked pictures are not compatible: %1.").arg(reason), "");
@@ -123,7 +123,7 @@ namespace DSS
 					if (bContinue)
 					{
 						// Only a message, as there may be nobody there to ask
-						if (const QString difference = describeScaleDifferences(tasks); !difference.isEmpty())
+						if (const QString difference = checkMixedStack(tasks).warning; !difference.isEmpty())
 							DSSBase::instance()->reportError(difference, "", DSSBase::Severity::Warning);
 
 						if (!referenceFrame.isEmpty())

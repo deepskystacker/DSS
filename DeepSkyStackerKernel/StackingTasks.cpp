@@ -12,6 +12,7 @@
 #include "Settings.h"
 #include "zexcbase.h"
 #include "MemoryBitmap.h"
+#include "MixedStack.h"
 
 using namespace DSS;
 
@@ -1852,11 +1853,9 @@ QString DSS::describeScaleDifferences(const CAllStackingTasks& tasks)
 		}
 	}
 
-	// Less than this can be due to focusing, or the accuracy of the plate solution
-	constexpr double Tolerance = 1.01;
 	for (const Range& range : ranges)
 	{
-		if (range.largest > range.smallest * Tolerance)
+		if (!isSameScale(range.smallest, range.largest))
 		{
 			return QCoreApplication::translate("StackingTasks",
 				"The light frames have different image scales, so they may be from different telescopes:\n"

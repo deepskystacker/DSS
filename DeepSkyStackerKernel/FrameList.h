@@ -139,6 +139,10 @@ namespace DSS
 		// at, as it is only known after registering, see DSS::describeScaleDifferences().
 		CompatibilityResult checkCompatibility() const;
 
+		// Why the checked images can't be stacked together, taking the settings into account, or
+		// empty if they can.  Images that are only registered don't need to match as much.
+		QString whyIncompatible(bool registerOnly) const;
+
 		void updateCheckedItemScores();
 
 		void updateItemScores(const fs::path& fileName);

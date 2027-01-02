@@ -73,6 +73,7 @@ namespace DSS
 		void on_modeMaximum_clicked();
 
 		void on_useWCS_stateChanged(int);
+		void on_mixedImages_clicked(bool checked);
 
 		void on_backgroundCalibration_clicked();
 		void backgroundCalibrationOptions();

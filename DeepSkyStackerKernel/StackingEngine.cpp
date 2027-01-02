@@ -6,6 +6,8 @@
 #include "MatchingStars.h"
 #include "MosaicAlign.h"
 #include "MosaicSky.h"
+#include "MixedStack.h"
+#include "SkyResampler.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -1011,6 +1013,12 @@ void CStackingEngine::ComputeOffsets(const bool mosaic)
 	if (bitmapsToStack.empty())
 		return;
 
+	if (isMixedStack)
+	{
+		computeMixedOffsets();
+		return;
+	}
+
 	std::ranges::sort(bitmapsToStack, QualityComp);
 
 	this->m_lNrStackable = bitmapsToStack[0].m_bDisabled ? 0 : std::min(static_cast<int>(bitmapsToStack.size()), 1);
@@ -1060,6 +1068,146 @@ void CStackingEngine::ComputeOffsets(const bool mosaic)
 			interpolateCometPositions(*this);
 //			ComputeMissingCometPositions();
 		}
+	}
+}
+
+
+// Finds out whether this is a mixed stack.  Returns false, having said why, if it is one that
+// can't be stacked.
+bool CStackingEngine::prepareMixedStack(const CAllStackingTasks& tasks)
+{
+	isMixedStack = false;
+	resultGrid = {};
+	// The check reads the registration data of all the lights, so avoid it if possible.  The filters
+	// of a channel combination are stacked in the ordinary way.
+	if (m_bChannelMode || tasks.isChannelCombining() || !DSS::mixedStacksEnabled())
+		return true;
+
+	const DSS::MixedStackCheck check = DSS::checkMixedStack(tasks);
+	isMixedStack = check.mixed;
+	if (check.problem.isEmpty())
+		return true;
+	DSSBase::instance()->reportError(check.problem, "");
+	return false;
+}
+
+// The grid of a mixed stack, which has the centre, rotation and scale of the reference frame.
+// rect is in pixels of the result.
+DSS::WCSInfo CStackingEngine::makeGrid(const double pixelSizeMultiplier, const DSSRect& rect) const
+{
+	const LightFrameInfo& reference = bitmapsToStack.front();
+	return DSS::makeResultGrid(DSS::bestSolution(reference), reference.m_lWidth, reference.m_lHeight,
+		pixelSizeMultiplier / (reference.IsSuperPixel() ? 2 : 1), rect);
+}
+
+//
+// In a mixed stack the lights are aligned by their plate solutions alone, when they are
+// resampled.  So all there is to do here is to choose the reference frame and the lights to
+// stack, and to work out the offsets that are shown to the user.
+//
+// Unlike ordinary stacks, the best x % are those of each setup.  The quality depends on the
+// camera and the telescope, so otherwise all the lights of a setup might be left out.
+//
+void CStackingEngine::computeMixedOffsets()
+{
+	ZFUNCTRACE_RUNTIME();
+	m_lNrStackable = 0;
+	m_lNrCometStackable = 0;
+
+	// Scale of the pixels that are stacked
+	const auto scaleOf = [](const LightFrameInfo& light) { return light.solvedPixelScale() * (light.IsSuperPixel() ? 2 : 1); };
+	const auto isSameSetup = [&scaleOf](const LightFrameInfo& left, const LightFrameInfo& right)
+	{
+		return left.IsCompatible(right) && DSS::isSameScale(scaleOf(left), scaleOf(right));
+	};
+
+	//
+	// The reference frame decides the scale of the result.  If the user didn't choose one, it is the
+	// best light of the setup with the finest scale, so that no detail is lost.
+	//
+	std::ranges::sort(bitmapsToStack, QualityComp);
+	if (!bitmapsToStack.front().m_bStartingFrame)
+	{
+		const auto finest = std::ranges::min_element(bitmapsToStack, {}, scaleOf);
+		const auto best = std::ranges::find_if(bitmapsToStack, [&](const LightFrameInfo& light) { return isSameSetup(*finest, light); });
+		std::rotate(bitmapsToStack.begin(), best, std::next(best));
+	}
+
+	// The reference frame may be one that isn't to be stacked, so it hasn't been checked before
+	const LightFrameInfo& reference = bitmapsToStack.front();
+	const int width = reference.RenderedWidth();
+	const int height = reference.RenderedHeight();
+	const DSS::WCSInfo grid = makeGrid(1.0, DSSRect{ 0, 0, width, height });
+	if (!grid.ok)
+	{
+		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
+			"The reference frame %1 hasn't been plate solved, so the images from different cameras or telescopes can't be aligned.")
+			.arg(QString::fromStdU16String(reference.filePath.generic_u16string())), "");
+		for (LightFrameInfo& light : bitmapsToStack)
+			light.m_bDisabled = true;
+		return;
+	}
+
+	// The number of lights that each setup has, and that have been used so far.  They are in the order of
+	// their quality, except that the reference frame is always the first.
+	struct Setup
+	{
+		const LightFrameInfo* light;
+		int nrLights;
+		int nrUsed;
+	};
+	std::vector<Setup> setups;
+	std::vector<size_t> setupOf(bitmapsToStack.size());
+	for (size_t i = 0; i < bitmapsToStack.size(); ++i)
+	{
+		const LightFrameInfo& light = bitmapsToStack[i];
+		const auto setup = std::ranges::find_if(setups, [&](const Setup& s) { return isSameSetup(*s.light, light); });
+		setupOf[i] = static_cast<size_t>(std::distance(setups.begin(), setup));
+		if (setup == setups.end())
+			setups.push_back({ &light, 0, 0 });
+		// A reference frame that isn't to be stacked doesn't count
+		if (!light.m_bDisabled)
+			++setups[setupOf[i]].nrLights;
+	}
+
+	for (size_t i = 0; i < bitmapsToStack.size(); ++i)
+	{
+		LightFrameInfo& light = bitmapsToStack[i];
+		if (light.m_bDisabled)
+			continue;
+		light.m_bDisabled = true;
+
+		Setup& setup = setups[setupOf[i]];
+		if (setup.nrUsed >= std::max(1, static_cast<int>(setup.nrLights * m_fKeptPercentage / 100.0)))
+			continue;
+		++setup.nrUsed;
+
+		const DSS::WCSInfo& solution = DSS::bestSolution(light);
+		if (!DSS::overlapsGrid(grid, width, height, { solution, light.m_lWidth, light.m_lHeight }))
+		{
+			ZTRACE_RUNTIME("%s doesn't overlap the reference frame", light.filePath.generic_u8string().c_str());
+			continue;
+		}
+		light.m_bDisabled = false;
+		light.alignedByWCS = true;
+		incStackable();
+
+		// How far the centre of the light is from the centre of the reference frame, and its angle
+		const auto toGrid = [&](const double x, const double y)
+		{
+			const auto [ra, dec] = solution.pixelToWorld(x, y);
+			const auto [gridX, gridY] = grid.worldToPixel(ra, dec).value_or(std::tuple{ 0.0, 0.0 });
+			return QPointF{ gridX, gridY };
+		};
+		const double centreX = 0.5 * (light.m_lWidth - 1);
+		const double centreY = 0.5 * (light.m_lHeight - 1);
+		const QPointF centre = toGrid(centreX, centreY);
+		const QPointF direction = toGrid(centreX + 100.0, centreY) - centre;
+		light.m_fXOffset = centre.x() - 0.5 * (width - 1);
+		light.m_fYOffset = centre.y() - 0.5 * (height - 1);
+		light.m_fAngle = std::atan2(direction.y(), direction.x());
+		ZTRACE_RUNTIME("%s: %.2f arc seconds per pixel, offset x=%.1f, y=%.1f, rotation %.2f deg", light.filePath.generic_u8string().c_str(),
+			light.solvedPixelScale(), light.m_fXOffset, light.m_fYOffset, light.m_fAngle * 180.0 / std::numbers::pi);
 	}
 }
 
@@ -2093,6 +2241,11 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		const int lHeight = pBitmap->Height();
 		const bool bColor = !pBitmap->IsMonochrome() || pBitmap->IsCFA();
 
+		// The bilinear interpolation gives correct colours up to the border, but super pixels
+		// leaves the outermost pixels empty, and AHD has less to go by there.
+		const bool isBilinear = pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_BILINEAR;
+		const int margin = pInBitmap->IsCFA() && !isBilinear ? 1 : 0;
+
 		if (pGrayBitmap != nullptr && pTaskInfo->m_Method == MBP_FASTAVERAGE)
 		{
 			if (pGrayBitmap->GetCFATransformation() == CFAT_RAWBAYER)
@@ -2129,7 +2282,13 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 		{
 			// Create a master light ... but not from the input bitmap
 			// -> use Gray scale or Color depending on the bColor parameter
-			m_pMasterLight = CreateMasterLightMultiBitmap(pInBitmap.get(), bColor);
+			// In a mixed stack the lights may have different types, so float is used for all of them
+			if (isMixedStack && bColor)
+				m_pMasterLight = std::make_shared<CColorMultiBitmapT<float, float>>();
+			else if (isMixedStack)
+				m_pMasterLight = std::make_shared<CGrayMultiBitmapT<float, float>>();
+			else
+				m_pMasterLight = CreateMasterLightMultiBitmap(pInBitmap.get(), bColor);
 			m_pMasterLight->SetProcessingMethod(pTaskInfo->m_Method, pTaskInfo->m_fKappa, pTaskInfo->m_lNrIterations);
 			m_pMasterLight->SetNrBitmaps(m_lNrCurrentStackable);
 
@@ -2173,8 +2332,19 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 
 			AvxEntropy avxEntropy(*pBitmap, StackTask.m_EntropyWindow, m_pEntropyCoverage.get());
 
-			StackTask.init(PixTransform, pTaskInfo, m_rcResult, m_lPixelSizeMultiplier, m_pOutput, std::addressof(avxEntropy));
-			StackTask.process();
+			if (isMixedStack)
+			{
+				const LightFrameInfo& light = bitmapsToStack[bitmapIndex];
+				const DSS::SkyResampler resampler{ resultGrid, DSS::bestSolution(light), light.IsSuperPixel() ? 2 : 1, margin };
+				if (!resampler.resample(*pBitmap, *StackTask.m_pTempBitmap))
+					throw std::runtime_error{ "The light frame can't be resampled: " + light.filePath.string() };
+				DSS::applyBackgroundCalibration(*StackTask.m_pTempBitmap, *backgroundCalib);
+			}
+			else
+			{
+				StackTask.init(PixTransform, pTaskInfo, m_rcResult, m_lPixelSizeMultiplier, m_pOutput, std::addressof(avxEntropy));
+				StackTask.process();
+			}
 
 			//
 			// Some methods must keep the incomplete pixels: entropy average takes into account how much
@@ -2182,12 +2352,8 @@ std::pair<bool, FutureType> CStackingEngine::StackLightFrame(
 			// (or by the coverage for Bayer drizzle), and for the maximum a pixel that is too dark does
 			// no harm.
 			//
-			if (pTaskInfo->m_Method != MBP_ENTROPYAVERAGE && pTaskInfo->m_Method != MBP_FASTAVERAGE && pTaskInfo->m_Method != MBP_MAXIMUM)
+			if (!isMixedStack && pTaskInfo->m_Method != MBP_ENTROPYAVERAGE && pTaskInfo->m_Method != MBP_FASTAVERAGE && pTaskInfo->m_Method != MBP_MAXIMUM)
 			{
-				// The bilinear interpolation gives correct colours up to the border, but super pixels
-				// leaves the outermost pixels empty, and AHD has less to go by there.
-				const bool isBilinear = pGrayBitmap != nullptr && pGrayBitmap->GetCFATransformation() == CFAT_BILINEAR;
-				const int margin = pInBitmap->IsCFA() && !isBilinear ? 1 : 0;
 				DSS::clearIncompleteEdges(*StackTask.m_pTempBitmap, PixTransform, pBitmap->Width(), pBitmap->Height(), margin);
 			}
 
@@ -2349,11 +2515,28 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 
 		case SM_INTERSECTION:
 		{
-			if (!computeSmallestRectangle(m_rcResult))
+			bool found;
+			if (isMixedStack)
+			{
+				const int width = bitmapsToStack.front().RenderedWidth() * m_lPixelSizeMultiplier;
+				const int height = bitmapsToStack.front().RenderedHeight() * m_lPixelSizeMultiplier;
+				std::vector<DSS::LightArea> lights;
+				for (const LightFrameInfo& light : bitmapsToStack)
+					if (!light.m_bDisabled)
+						lights.emplace_back(DSS::bestSolution(light), light.m_lWidth, light.m_lHeight);
+				const auto common = DSS::commonRectangle(makeGrid(m_lPixelSizeMultiplier, DSSRect{ 0, 0, width, height }), width, height, lights);
+				found = common.has_value();
+				if (found)
+					m_rcResult = *common;
+			}
+			else
+				found = computeSmallestRectangle(m_rcResult);
+			if (!found)
 			{
 				// Fall back to normal rectangle
 				// In colour mode the reference frame (always first) sets the size, even if it is not stacked
-				const size_t lBitmapIndice = (!m_bChannelMode && bitmapsToStack[0].m_bDisabled) ? 1 : 0;
+				// (and in a mixed stack, as its solution is that of the grid)
+				const size_t lBitmapIndice = (!m_bChannelMode && !isMixedStack && bitmapsToStack[0].m_bDisabled) ? 1 : 0;
 				
 				m_rcResult.setCoords(0, 0,
 					bitmapsToStack[lBitmapIndice].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2375,7 +2558,7 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 
 		case SM_NORMAL:
 		{
-			const size_t lBitmapIndex = (!m_bChannelMode && bitmapsToStack.cbegin()->m_bDisabled) ? 1 : 0;
+			const size_t lBitmapIndex = (!m_bChannelMode && !isMixedStack && bitmapsToStack.cbegin()->m_bDisabled) ? 1 : 0;
 
 			m_rcResult.setCoords(0, 0,
 				bitmapsToStack[lBitmapIndex].RenderedWidth() * m_lPixelSizeMultiplier,
@@ -2387,6 +2570,9 @@ bool CStackingEngine::computeResultRectangle(CAllStackingTasks& tasks)
 		default: break;
 
 		} // switch
+
+		if (isMixedStack)
+			resultGrid = makeGrid(m_lPixelSizeMultiplier, m_rcResult);
 
 		ZTRACE_RUNTIME("Computed image rectangle m_rcResult. left = %ld, top = %ld, right = %ld, bottom = %ld",
 			m_rcResult.left, m_rcResult.top, m_rcResult.right, m_rcResult.bottom);
@@ -2775,6 +2961,11 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						if (static_cast<bool>(pDelta))
 							SaveDeltaImage(pDelta.get());
 
+						// Bayer drizzle gives one colour per pixel, which can't be resampled: interpolate instead
+						if (auto* const cfa = dynamic_cast<CCFABitmapInfo*>(pBitmap.get());
+							isMixedStack && cfa != nullptr && cfa->GetCFATransformation() == CFAT_RAWBAYER)
+							cfa->UseBilinear(true);
+
 						// Every light is stacked as a grey image when combining colours,
 						// at the pixel scale of the reference frame.
 						if (m_bChannelMode)
@@ -2910,6 +3101,12 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 	mosaicSkyOffsets.clear();
 	m_pProgress = pProgress;
 
+	if (!prepareMixedStack(tasks))
+	{
+		m_pProgress = nullptr;
+		return false;
+	}
+
 	// 1. compute light frames offsets
 	// Only for registered light frame
 	AddLightFramesToList(tasks);
@@ -3020,7 +3217,10 @@ void CStackingEngine::ComputeOffsets(CAllStackingTasks& tasks, DSS::ProgressBars
 
 	m_pProgress = pProgress;
 
-	AddLightFramesToList(tasks);
+	if (prepareMixedStack(tasks))
+		AddLightFramesToList(tasks);
+	else
+		bitmapsToStack.clear();
 	ComputeOffsets(tasks.getStackingMode() == SM_MOSAIC);
 
 	m_pProgress = nullptr;

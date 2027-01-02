@@ -11,6 +11,7 @@
 #endif
 #include "progressconsole.h"
 #include "FrameList.h"
+#include "MixedStack.h"
 #include "StackingEngine.h"
 #include "ChannelStackingEngine.h"
 #include "TIFFUtil.h"
@@ -109,11 +110,9 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		}
 	}
 
-	// The same check as when stacking in DeepSkyStacker.  Frames of different cameras can be
-	// registered together, but not stacked.
-	if (const auto [verdict, reason] = frameList.checkCompatibility();
-		verdict == DSS::FrameList::Compatibility::Incompatible ||
-		(verdict == DSS::FrameList::Compatibility::Mixed && stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING)))
+	// The same check as when stacking in DeepSkyStacker.  Frames of different cameras can always
+	// be registered together, but whether they can be stacked depends on the settings.
+	if (const QString reason = frameList.whyIncompatible(!stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING)); !reason.isEmpty())
 	{
 		std::cerr << "The checked images are not compatible: " << reason.toUtf8().constData() << std::endl;
 		return false;
@@ -156,7 +155,7 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 	if (stackingParams.IsOptionSet(StackingParams::eStackingOption::STACKING))
 	{
 		// Nobody can be asked here, so only say so
-		if (const QString difference = DSS::describeScaleDifferences(tasks); !difference.isEmpty())
+		if (const QString difference = DSS::checkMixedStack(tasks).warning; !difference.isEmpty())
 			std::cerr << difference.toUtf8().constData() << std::endl;
 
 		// Stack register light frames

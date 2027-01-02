@@ -3,6 +3,8 @@
 #include "ui/ui_StackingParameters.h"
 #include "Workspace.h"
 #include "StackSettings.h"
+#include "MixedStack.h"
+#include "PlateSolveDownloadDlg.h"
 #include "zexcept.h"
 #include "StackingTasks.h"
 #include "BackgroundOptions.h"
@@ -34,6 +36,7 @@ namespace DSS
 		// First the light settings
 		//
 		ui->useWCS->setVisible(false);
+		ui->mixedImages->setVisible(false);
 		ui->backgroundCalibration->setVisible(false);
 		ui->debloom->setVisible(false);
 		ui->deBloomSettings->setVisible(false);
@@ -158,6 +161,10 @@ namespace DSS
 			// When plate solving, its solutions are used and never the data in the files.
 			// Channel combination can turn it on, but this is called again on returning to this tab.
 			ui->useWCS->setEnabled(!workspace->value("Register/PlateSolve", false).toBool());
+
+			ui->mixedImages->setVisible(true);
+			ui->mixedImages->setChecked(workspace->value(MixedImagesKey, false).toBool());
+			ui->mixedImagesNote->clear();
 
 			//
 			// Use our friendship with StackSettings to get at pStackingTasks pointer
@@ -459,6 +466,28 @@ namespace DSS
 		// If it's checked then set Use WCS to true
 		//
 		workspace->setValue("Stacking/UseWCS", (Qt::Checked == state) ? true : false);
+	}
+
+	// Images of different cameras and telescopes can only be aligned by plate solving, so turn
+	// that on too, as enabling channel combination does
+	void StackingParameters::on_mixedImages_clicked(bool checked)
+	{
+		ui->mixedImagesNote->clear();
+		// setChecked() doesn't signal clicked()
+		if (checked && !PlateSolveDownloadDlg::ensureDataAvailable(this))
+		{
+			checked = false;
+			ui->mixedImages->setChecked(false);
+			ui->mixedImagesNote->setText(tr("This can't be used without the files that plate solving needs."));
+		}
+		if (checked && !workspace->value("Register/PlateSolve", false).toBool())
+		{
+			workspace->setValue("Register/PlateSolve", true);
+			ui->useWCS->setEnabled(false);
+			ui->mixedImagesNote->setText(tr("Plate solving has been turned on, as it is needed for this.  "
+				"Light frames that were registered without it must be registered again."));
+		}
+		workspace->setValue(MixedImagesKey, checked);
 	}
 
 	void StackingParameters::on_debloom_stateChanged(int state)
