@@ -1385,7 +1385,7 @@ void DeepSkyStackerLive::setImageOffsets(QString name, double dX, double dY, dou
 
 /* ------------------------------------------------------------------- */
 
-void DeepSkyStackerLive::fileRegistered(std::shared_ptr<CLightFrameInfo> lfi)
+void DeepSkyStackerLive::fileRegistered(std::shared_ptr<LightFrameInfo> lfi)
 {
 	QString name{ QString::fromStdU16String(lfi->filePath.filename().generic_u16string().c_str()) };
 	ZTRACE_RUNTIME("File %s registered", name.toUtf8().constData());
@@ -1451,7 +1451,7 @@ void DeepSkyStackerLive::fileRegistered(std::shared_ptr<CLightFrameInfo> lfi)
 	chartTab->addQualityFWHMStars(name, lfi->quality, lfi->m_fFWHM, static_cast<double>(lfi->m_vStars.size()), lfi->m_SkyBackground.m_fLight * 100.0);
 }
 
-void DeepSkyStackerLive::addToStackingQueue(std::shared_ptr<CLightFrameInfo> lfi)
+void DeepSkyStackerLive::addToStackingQueue(std::shared_ptr<LightFrameInfo> lfi)
 {
 	//
 	// Add the file to the stacking work queue 
@@ -1464,7 +1464,7 @@ void DeepSkyStackerLive::addToStackingQueue(std::shared_ptr<CLightFrameInfo> lfi
 
 /* ------------------------------------------------------------------- */
 
-void DeepSkyStackerLive::fileStacked(std::shared_ptr<CLightFrameInfo> lfi)
+void DeepSkyStackerLive::fileStacked(std::shared_ptr<LightFrameInfo> lfi)
 {
 	QString name{ QString::fromStdU16String(lfi->filePath.filename().generic_u16string().c_str()) };
 	ZTRACE_RUNTIME("File %s stacked", name.toUtf8().constData());

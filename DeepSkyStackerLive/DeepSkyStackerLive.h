@@ -42,7 +42,7 @@
 #include "tracecontrol.h"
 
 class QWinHost;
-class CLightFrameInfo;
+class LightFrameInfo;
 
 extern bool g_bShowRefStars;
 extern std::unique_ptr<std::uint8_t[]> backPocket;
@@ -126,16 +126,16 @@ protected slots:
 	void endProgress();
 	void addImageToList(fs::path path);
 	void fileLoaded(std::shared_ptr<LoadedImage> image, const fs::path fileName);
-	void fileRegistered(std::shared_ptr<CLightFrameInfo> lfi);
+	void fileRegistered(std::shared_ptr<LightFrameInfo> lfi);
 	void fileNotStackable(fs::path file);
-	void fileStacked(std::shared_ptr<CLightFrameInfo> p);
+	void fileStacked(std::shared_ptr<LightFrameInfo> p);
 	void changeImageStatus(const QString& name, ImageStatus status);
 	void updateStatusMessage();
 	void handleWarning(QString text);
 	void setImageOffsets(QString name, double dx, double dy, double angle);
 	void setImageFootprint(QPointF p1, QPointF p2, QPointF p3, QPointF p4);
 	void showStackedImage(std::shared_ptr<LoadedImage> li, int count, double exposure);
-	void addToStackingQueue(std::shared_ptr<CLightFrameInfo> p);
+	void addToStackingQueue(std::shared_ptr<LightFrameInfo> p);
 
 private:
 	bool initialised;

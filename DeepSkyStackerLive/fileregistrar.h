@@ -40,7 +40,7 @@
 #include <QObject>
 
 class CMemoryBitmap;
-class CLightFrameInfo;
+class LightFrameInfo;
 class LoadedImage;
 
 namespace DSS
@@ -56,8 +56,8 @@ namespace DSS
 		void writeToLog(const QString& message, bool addTimeStamp = false, bool bold = false, bool italic = false, QColor colour = Qt::green);
 		void addImageToList(fs::path file);
 		void fileLoaded(std::shared_ptr<LoadedImage> image, const fs::path fileName);
-		void fileRegistered(std::shared_ptr<CLightFrameInfo> lfi);
-		void addToStackingQueue(std::shared_ptr<CLightFrameInfo> lfi);
+		void fileRegistered(std::shared_ptr<LightFrameInfo> lfi);
+		void addToStackingQueue(std::shared_ptr<LightFrameInfo> lfi);
 		void fileNotStackable(fs::path file);
 		void setImageInfo(QString name, STACKIMAGEINFO info);
 		void handleWarning(QString text);

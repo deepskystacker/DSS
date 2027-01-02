@@ -56,7 +56,7 @@ void CRunningStackingEngine::CreatePublicBitmap()
 }
 
 
-bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, QPromise<void>* pProgress)
+bool CRunningStackingEngine::AddImage(LightFrameInfo& lfi, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool bResult = false;
@@ -163,7 +163,7 @@ bool CRunningStackingEngine::AddImage(CLightFrameInfo& lfi, QPromise<void>* pPro
 
 /* ------------------------------------------------------------------- */
 
-bool	CRunningStackingEngine::ComputeOffset(CLightFrameInfo & lfi)
+bool	CRunningStackingEngine::ComputeOffset(LightFrameInfo & lfi)
 {
 	ZFUNCTRACE_RUNTIME();
 	bool				bResult = false;

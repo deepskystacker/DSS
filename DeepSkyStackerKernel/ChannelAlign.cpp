@@ -107,9 +107,9 @@ bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::P
 		}
 
 		// Register each channels
-		CLightFrameInfo lfiRed;
-		CLightFrameInfo lfiGreen;
-		CLightFrameInfo lfiBlue;
+		LightFrameInfo lfiRed;
+		LightFrameInfo lfiGreen;
+		LightFrameInfo lfiBlue;
 
 		lfiRed.SetProgress(subBar(pProgress));
 		lfiGreen.SetProgress(subBar(pProgress));
@@ -126,9 +126,9 @@ bool CChannelAlign::AlignChannels(std::shared_ptr<CMemoryBitmap> pBitmap, DSS::P
 			pProgress->mainBar().setProgressValue(3);
 
 		// Get the best one to align the others
-		CLightFrameInfo* pReference;
-		CLightFrameInfo* pSecond;
-		CLightFrameInfo* pThird;
+		LightFrameInfo* pReference;
+		LightFrameInfo* pSecond;
+		LightFrameInfo* pThird;
 
 //		CMemoryBitmap* pReferenceBitmap;
 		CMemoryBitmap* pSecondBitmap;

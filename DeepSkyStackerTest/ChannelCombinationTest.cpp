@@ -830,7 +830,7 @@ TEST_CASE("Light frames that were not stacked are described", "[Channel]")
 
 	// r1 is stacked, r2 couldn't be aligned, and r3 wasn't registered so isn't in the engine's list
 	CStackingEngine engine;
-	CLightFrameInfo frame;
+	LightFrameInfo frame;
 	frame.filePath = "r1.fits";
 	frame.m_bDisabled = false;
 	engine.LightFrames().push_back(frame);

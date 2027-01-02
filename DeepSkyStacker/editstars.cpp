@@ -332,7 +332,7 @@ namespace DSS
 
 	void EditStars::setLightFrame(QString name)
 	{
-		CLightFrameInfo bmpInfo;
+		LightFrameInfo bmpInfo;
 
 //		m_QualityGrid.clear();
 		bmpInfo.SetBitmap(name.toStdWString().c_str());
@@ -369,7 +369,7 @@ namespace DSS
 		}
 		if (m_lNrStars > 0)
 			m_fFWHM /= m_lNrStars;
-		this->m_fQuality = CRegisteredFrame::ComputeScore(stars);
+		this->m_fQuality = RegisteredFrame::ComputeScore(stars);
 	}
 
 //	void EditStars::computeBackgroundValue()
@@ -448,7 +448,7 @@ namespace DSS
 //
 //		initGrayBitmap(rcCheck); // rcCheck: l=MouseX-126, r=MouseX+126, t=MouseY-126, b=MouseY+126
 //
-//		CRegisteredFrame regFrame;
+//		RegisteredFrame regFrame;
 //		DSSRect	rcReg{ STARMAXSIZE, STARMAXSIZE, 
 //			rcCheck.width() - (STARMAXSIZE + 1), rcCheck.height() - (STARMAXSIZE + 1) }; // left=50, top=50, right=202, bottom=202
 //		STARSET starsInRect;
@@ -950,7 +950,7 @@ namespace DSS
 	{
 		if (!fileName.isEmpty())
 		{
-			CRegisteredFrame regFrame;
+			RegisteredFrame regFrame;
 			regFrame.m_bComet = m_bComet;
 			regFrame.m_fXComet = m_fXComet;
 			regFrame.m_fYComet = m_fYComet;
@@ -967,9 +967,9 @@ namespace DSS
 
 			// Editing the stars doesn't change any plate solve of the image,
 			// or the white balance it was registered with
-			CRegisteredFrame previous;
+			RegisteredFrame previous;
 			previous.LoadRegisteringInfo(file);
-			regFrame.solvedWcs_ = previous.solvedWcs_;
+			regFrame.solvedWCS = previous.solvedWCS;
 			regFrame.plateSolveTried = previous.plateSolveTried;
 			regFrame.whiteBalance = previous.whiteBalance;
 

@@ -150,7 +150,7 @@ namespace DSS
 		{
 			xValues.emplace_back(star.m_fX);
 			yValues.emplace_back(star.m_fY);
-			fwhmValues.emplace_back((star.m_fMeanRadius / CRegisteredFrame::RadiusFactor));
+			fwhmValues.emplace_back((star.m_fMeanRadius / RegisteredFrame::RadiusFactor));
 			eccentricityValues.emplace_back(star.eccentricity);
 		}
 

@@ -147,7 +147,7 @@ namespace DSS
 				// depend on there being any registration information.
 				lb.m_bUseAsStarting = (PictureType == PICTURETYPE_REFLIGHTFRAME);
 
-				CLightFrameInfo			bmpInfo;
+				LightFrameInfo			bmpInfo;
 
 				bmpInfo.SetBitmap(file.c_str());
 				if (bmpInfo.m_bInfoOk)

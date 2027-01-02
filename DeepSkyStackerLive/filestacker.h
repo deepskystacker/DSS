@@ -40,7 +40,7 @@
 #include <QThread>
 #include "RunningStackingEngine.h"
 
-class CLightFrameInfo;
+class LightFrameInfo;
 class LoadedImage;
 
 namespace DSS
@@ -57,7 +57,7 @@ namespace DSS
 	signals:
 		void writeToLog(const QString& message, bool addTimeStamp = false, bool bold = false, bool italic = false, QColor colour = Qt::yellow);
 		void setImageOffsets(QString name, double dx, double dy , double angle);
-		void fileStacked(std::shared_ptr<CLightFrameInfo> p);
+		void fileStacked(std::shared_ptr<LightFrameInfo> p);
 		void fileNotStackable(fs::path file);
 		void setImageInfo(QString name, STACKIMAGEINFO info);
 		void setImageFootprint(QPointF p1, QPointF p2, QPointF p3, QPointF p4);
@@ -70,7 +70,7 @@ namespace DSS
 		~FileStacker() override;
 		size_t registeredImageCount();
 
-		void addFile(std::shared_ptr<CLightFrameInfo>& lfi);
+		void addFile(std::shared_ptr<LightFrameInfo>& lfi);
 		void enableStacking(bool enable = true);
 
 	public slots:
@@ -86,7 +86,7 @@ namespace DSS
 		QWaitCondition condvar;
 		QMutex mutex;
 		QMutex stacking;
-		std::deque<std::shared_ptr<CLightFrameInfo>> pending;
+		std::deque<std::shared_ptr<LightFrameInfo>> pending;
 		bool referenceFrameIsSet;
 		CRunningStackingEngine stackingEngine;
 		std::uint32_t unsavedImageCount;

@@ -70,10 +70,10 @@ namespace
 			REQUIRE(WriteTIFF(file, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
 			if (scale > 0.0)
 			{
-				CRegisteredFrame registered;
+				RegisteredFrame registered;
 				registered.plateSolveTried = true;
-				registered.solvedWcs_.cd11 = registered.solvedWcs_.cd22 = scale / 3600.0;
-				registered.solvedWcs_.ok = true;
+				registered.solvedWCS.cd11 = registered.solvedWCS.cd22 = scale / 3600.0;
+				registered.solvedWCS.ok = true;
 				REQUIRE(registered.SaveRegisteringInfo(folder / (name + ".info.txt")));
 			}
 

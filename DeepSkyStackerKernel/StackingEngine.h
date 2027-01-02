@@ -250,7 +250,7 @@ private:
 	TRANSFORMATIONTYPE GetTransformationType() const;
 
 public:
-	CLightFrameInfo& getBitmap(const int n)
+	LightFrameInfo& getBitmap(const int n)
 	{
 		return this->bitmapsToStack[n];
 	}

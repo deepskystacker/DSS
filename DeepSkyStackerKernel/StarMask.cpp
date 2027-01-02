@@ -10,7 +10,7 @@ namespace DSS
 	// Can't be const due to RegisterPicture(pBitmap).
 	std::shared_ptr<CMemoryBitmap> StarMaskEngine::createStarMask(CMemoryBitmap* pBitmap, QPromise<void>* pProgress)
 	{
-		CLightFrameInfo LightFrame;
+		LightFrameInfo LightFrame;
 
 		LightFrame.SetDetectionThreshold(m_fMinLuminancy);
 		LightFrame.SetHotPixelRemoval(m_bRemoveHotPixels);

@@ -115,7 +115,7 @@ namespace {
 		// The radius is the average of the standard deviations
 		star.m_fMeanRadius = (fStdDevX + fStdDevY) * (1.5 / 2.0);
 
-		return std::abs(fStdDevX - fStdDevY) < CRegisteredFrame::RoundnessTolerance;
+		return std::abs(fStdDevX - fStdDevY) < RegisteredFrame::RoundnessTolerance;
 	}
 
 	struct PixelDirection
@@ -532,7 +532,7 @@ namespace DSS {
 										{
 											// Check last overlap condition
 											{
-												constexpr double RadiusFactor = CRegisteredFrame::RadiusFactor;
+												constexpr double RadiusFactor = RegisteredFrame::RadiusFactor;
 												for (auto it = ranges::lower_bound(stars, CStar{ ms.m_fX - ms.m_fMeanRadius * RadiusFactor - STARMAXSIZE, 0.0 });
 													it != ranges::end(stars) && validCandidate; ++it)
 												{

@@ -51,7 +51,7 @@ namespace skyshot::image_io
 	struct SourceInfo;
 }
 
-class CRegisteredFrame
+class RegisteredFrame
 {
 public:
 	constexpr static double RoundnessTolerance = 2.0;
@@ -82,12 +82,12 @@ private:
 	void Reset();
 
 public:
-	CRegisteredFrame();
-	CRegisteredFrame(const CRegisteredFrame&) = default;
-	CRegisteredFrame(CRegisteredFrame&&) = default;
-	CRegisteredFrame& operator=(const CRegisteredFrame&) = default;
-	CRegisteredFrame& operator=(CRegisteredFrame&&) = default;
-	virtual ~CRegisteredFrame() = default;
+	RegisteredFrame();
+	RegisteredFrame(const RegisteredFrame&) = default;
+	RegisteredFrame(RegisteredFrame&&) = default;
+	RegisteredFrame& operator=(const RegisteredFrame&) = default;
+	RegisteredFrame& operator=(RegisteredFrame&&) = default;
+	virtual ~RegisteredFrame() = default;
 
 
 	static double ComputeScore(const STARVECTOR& stars);
@@ -105,7 +105,7 @@ public:
 	void SetStars(const STARVECTOR& vStars)
 	{
 		m_vStars = vStars;
-		this->quality = CRegisteredFrame::ComputeScore(m_vStars);
+		this->quality = RegisteredFrame::ComputeScore(m_vStars);
 		ComputeFWHM();
 	}
 
@@ -126,7 +126,7 @@ public:
 	// otherwise).  It is kept in the .info.txt file and, like a WCS read from
 	// the image file, refers to the pixels of the bitmap as DSS loads it.
 	//
-	DSS::WCSInfo solvedWcs_;
+	DSS::WCSInfo solvedWCS;
 
 	//
 	// True if the frame was registered by plate solving, even if it couldn't
@@ -139,7 +139,7 @@ public:
 	// plateSolveTried was added only show it by having a solution.
 	bool registeredByPlateSolving() const
 	{
-		return solvedWcs_.ok || plateSolveTried;
+		return solvedWCS.ok || plateSolveTried;
 	}
 
 	//
@@ -149,7 +149,7 @@ public:
 	//
 	double solvedPixelScale() const
 	{
-		return solvedWcs_.ok ? solvedWcs_.pixelScale() : 0.0;
+		return solvedWCS.ok ? solvedWCS.pixelScale() : 0.0;
 	}
 
 	//
@@ -189,8 +189,8 @@ namespace DSS {
 
 /* ------------------------------------------------------------------- */
 
-class CLightFrameInfo : public CFrameInfo,
-                        public CRegisteredFrame
+class LightFrameInfo : public CFrameInfo,
+                        public RegisteredFrame
 {
 public:
 	fs::path infoFile;
@@ -230,14 +230,14 @@ private:
 	void Reset();
 
 public:
-	CLightFrameInfo();
-	CLightFrameInfo(const CLightFrameInfo&) = default;
-	explicit CLightFrameInfo(const CFrameInfo& cbi);
-	explicit CLightFrameInfo(QPromise<void>* const pPrg);
-	virtual ~CLightFrameInfo() override = default;
+	LightFrameInfo();
+	LightFrameInfo(const LightFrameInfo&) = default;
+	explicit LightFrameInfo(const CFrameInfo& cbi);
+	explicit LightFrameInfo(QPromise<void>* const pPrg);
+	virtual ~LightFrameInfo() override = default;
 
-	CLightFrameInfo& operator=(const CLightFrameInfo&) = default;
-	CLightFrameInfo& operator=(const CFrameInfo& cbi);
+	LightFrameInfo& operator=(const LightFrameInfo&) = default;
+	LightFrameInfo& operator=(const CFrameInfo& cbi);
 
 
 	void SetHotPixelRemoval(const bool bHotPixels);
@@ -261,7 +261,7 @@ private:
 };
 
 
-using LIGHTFRAMEINFOVECTOR = std::vector<CLightFrameInfo>;
+using LIGHTFRAMEINFOVECTOR = std::vector<LightFrameInfo>;
 
 
 class CRegisterEngine final
@@ -272,7 +272,7 @@ private :
 	bool						m_bSaveCalibratedDebayered;
 
 private :
-	bool SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile);
+	bool SaveCalibratedLightFrame(const LightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile);
 
 public :
 	CRegisterEngine();

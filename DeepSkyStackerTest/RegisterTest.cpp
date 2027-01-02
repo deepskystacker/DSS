@@ -413,7 +413,7 @@ TEST_CASE("Registering by star detection computes the quality", "[Register][Qual
 		workspace.setValue("Register/ApplyMedianFilter", false);
 		workspace.setValue("Register/DetectHotPixels", false);
 
-		CLightFrameInfo frame;
+		LightFrameInfo frame;
 		frame.SetDetectionThreshold(threshold);
 		frame.RegisterPicture(&bitmap, -1);
 		return frame;
@@ -439,7 +439,7 @@ TEST_CASE("Registering by star detection computes the quality", "[Register][Qual
 		const auto frame = registerBitmap(threshold);
 		REQUIRE(frame.m_vStars.size() == 3);
 		CHECK(frame.quality > 1.0);
-		CHECK(frame.quality == CRegisteredFrame::ComputeScore(frame.m_vStars));
+		CHECK(frame.quality == RegisteredFrame::ComputeScore(frame.m_vStars));
 	}
 
 	SECTION("Without stars")
@@ -480,10 +480,10 @@ TEST_CASE("WCS from the image file isn't used instead of plate solving", "[Regis
 	// As when stacking: load the .info.txt file, then copy what was read from the image
 	const auto load = [&](const DSS::WCSInfo& solved)
 	{
-		CRegisteredFrame registered;
-		registered.solvedWcs_ = solved;
+		RegisteredFrame registered;
+		registered.solvedWCS = solved;
 		REQUIRE(registered.SaveRegisteringInfo(folder / "frame.info.txt"));
-		CLightFrameInfo frame;
+		LightFrameInfo frame;
 		frame.SetBitmap(fromFile.filePath);
 		REQUIRE(frame.IsRegistered());
 		frame = fromFile;
@@ -493,7 +493,7 @@ TEST_CASE("WCS from the image file isn't used instead of plate solving", "[Regis
 	SECTION("Not plate solved")
 	{
 		CHECK(load({}).wcsInfo.ok == !plateSolve);
-		CHECK(CLightFrameInfo{ fromFile }.wcsInfo.ok == !plateSolve);
+		CHECK(LightFrameInfo{ fromFile }.wcsInfo.ok == !plateSolve);
 	}
 	SECTION("Plate solved")
 	{
@@ -520,7 +520,7 @@ TEST_CASE("Frames registered without plate solving are registered again with it"
 	// whether registering is started before stacking, have to agree
 	const auto check = [&](const bool withoutPlateSolving, const bool withPlateSolving)
 	{
-		CLightFrameInfo frame;
+		LightFrameInfo frame;
 		frame.SetBitmap(folder / "frame.tif");
 		DSS::FrameList frames;
 		frames.beginInsertRows(1);
@@ -541,7 +541,7 @@ TEST_CASE("Frames registered without plate solving are registered again with it"
 		frames.clear();		// Which files are loaded is remembered outside the list
 	};
 
-	CRegisteredFrame registered;
+	RegisteredFrame registered;
 	const auto save = [&] { REQUIRE(registered.SaveRegisteringInfo(folder / "frame.info.txt")); };
 
 	SECTION("Not registered")
@@ -573,8 +573,8 @@ TEST_CASE("Frames registered without plate solving are registered again with it"
 	}
 	SECTION("Plate solved, by a version that didn't save plateSolveTried")
 	{
-		registered.solvedWcs_.cd11 = registered.solvedWcs_.cd22 = 0.001;
-		registered.solvedWcs_.ok = true;
+		registered.solvedWCS.cd11 = registered.solvedWCS.cd22 = 0.001;
+		registered.solvedWCS.ok = true;
 		save();
 		check(false, false);
 	}
@@ -613,7 +613,7 @@ TEST_CASE("The stars are detected if plate solving fails", "[Register][WCS]")
 	const auto registerBitmap = [&](const bool plateSolve)
 	{
 		workspace.setValue("Register/PlateSolve", plateSolve);
-		CLightFrameInfo frame;
+		LightFrameInfo frame;
 		frame.SetDetectionThreshold(threshold);
 		frame.RegisterPicture(&bitmap, -1);
 		return frame;
@@ -621,7 +621,7 @@ TEST_CASE("The stars are detected if plate solving fails", "[Register][WCS]")
 
 	const auto detected = registerBitmap(false);
 	const auto unsolved = registerBitmap(true);
-	CHECK_FALSE(unsolved.solvedWcs_.ok);
+	CHECK_FALSE(unsolved.solvedWCS.ok);
 	REQUIRE(detected.m_vStars.size() == 3);
 	CHECK(unsolved.m_vStars == detected.m_vStars);
 	CHECK(unsolved.quality == detected.quality);
@@ -663,10 +663,10 @@ TEST_CASE("Which information is used to align the frames", "[Register][WCS]")
 			const double shift = i == 2 ? 1.0 : 0.0;
 			const std::string name = "frame" + std::to_string(i);
 
-			CRegisteredFrame registered;
+			RegisteredFrame registered;
 			registered.plateSolveTried = true;
 			if (i != unsolvedFrame)
-				registered.solvedWcs_ = makeWcs(shift * SolvedOffset);
+				registered.solvedWCS = makeWcs(shift * SolvedOffset);
 			// Scattered, but the same every time
 			for (int s = 0; s < 40; ++s)
 			{
@@ -694,7 +694,7 @@ TEST_CASE("Which information is used to align the frames", "[Register][WCS]")
 		CStackingEngine engine;
 		engine.ComputeOffsets(tasks, nullptr);
 		REQUIRE(engine.LightFrames().size() == 3);
-		const CLightFrameInfo& last = engine.LightFrames()[2];
+		const LightFrameInfo& last = engine.LightFrames()[2];
 		REQUIRE(last.filePath == folder / "frame2.fits");
 		CHECK_FALSE(last.m_bDisabled);
 		return last.m_fXOffset;
@@ -732,11 +732,11 @@ TEST_CASE("White balance is kept in the info file", "[Register][InfoFile]")
 
 	const auto saveAndReload = [&file](const QString& whiteBalance)
 	{
-		CRegisteredFrame frame;
+		RegisteredFrame frame;
 		frame.whiteBalance = whiteBalance;
 		REQUIRE(frame.SaveRegisteringInfo(file));
 
-		CRegisteredFrame loaded;
+		RegisteredFrame loaded;
 		loaded.whiteBalance = "stale";
 		REQUIRE(loaded.LoadRegisteringInfo(file));
 		return loaded.whiteBalance;

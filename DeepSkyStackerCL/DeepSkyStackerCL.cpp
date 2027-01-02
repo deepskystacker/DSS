@@ -139,7 +139,7 @@ bool DeepSkyStackerCommandLine::Process(StackingParams& stackingParams, QTextStr
 		// them.  But if there are none left then it has failed.
 		const auto isRegistered = [](const CFrameInfo& frame)
 		{
-			CLightFrameInfo info;
+			LightFrameInfo info;
 			info.SetBitmap(frame.filePath);
 			return info.IsRegistered();
 		};

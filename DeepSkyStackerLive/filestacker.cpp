@@ -115,7 +115,7 @@ namespace DSS
 		}
 	}
 
-	void FileStacker::addFile(std::shared_ptr<CLightFrameInfo>& lfi)
+	void FileStacker::addFile(std::shared_ptr<LightFrameInfo>& lfi)
 	{
 		QMutexLocker lock(&mutex);
 		pending.emplace_back(lfi);
@@ -168,7 +168,7 @@ namespace DSS
 				return false;
 			else
 			{
-				std::shared_ptr<CLightFrameInfo> lfi;
+				std::shared_ptr<LightFrameInfo> lfi;
 				bool bestFrameFound{ false };
 				{
 					QMutexLocker lock(&mutex);
@@ -176,7 +176,7 @@ namespace DSS
 					// Select the best reference frame from all the available images
 					// (best quality)
 					double maxScore = 0;
-					std::deque<std::shared_ptr<CLightFrameInfo>>::iterator bestit = pending.end();
+					std::deque<std::shared_ptr<LightFrameInfo>>::iterator bestit = pending.end();
 
 					for (auto it = pending.begin(); it != pending.end(); ++it)
 					{
@@ -223,7 +223,7 @@ namespace DSS
 			bool					error = false;
 			QString					warning;
 
-			std::shared_ptr<CLightFrameInfo> pInfo;
+			std::shared_ptr<LightFrameInfo> pInfo;
 
 			{
 				QMutexLocker lock(&mutex);
@@ -234,7 +234,7 @@ namespace DSS
 				pending.pop_front();
 			}
 
-			CLightFrameInfo	lfi{ *pInfo };
+			LightFrameInfo	lfi{ *pInfo };
 
 			QString name{ QString::fromStdU16String(lfi.filePath.filename().generic_u16string()) };
 

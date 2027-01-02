@@ -373,7 +373,7 @@ namespace DSS
 	void RegisterSettings::computeDetectedStars_clicked()
 	{
 		// Retrieve the first checked light frame of the list
-		CLightFrameInfo				fi;
+		LightFrameInfo				fi;
 
 		QFileInfo info(firstLightFrame);
 		QString fileName = info.fileName();

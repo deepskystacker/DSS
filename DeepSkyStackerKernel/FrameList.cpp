@@ -89,7 +89,7 @@ namespace DSS
 	size_t FrameList::countUnregisteredCheckedLightFrames(const int id) const
 	{
 		size_t result = 0;
-		// The same rule as CRegisteredFrame::needsRegistering(), which decides which
+		// The same rule as RegisteredFrame::needsRegistering(), which decides which
 		// frames are registered.  The setting may have changed since they were loaded.
 		const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
 
@@ -740,7 +740,7 @@ namespace DSS
 			{
 				if (it->m_bChecked == Qt::Checked && it->IsLightFrame())
 				{
-					CLightFrameInfo bmpInfo;
+					LightFrameInfo bmpInfo;
 					bmpInfo.SetBitmap(it->filePath);
 
 					//
@@ -783,7 +783,7 @@ namespace DSS
 		{
 			if (it->filePath == fileName && it->IsLightFrame())
 			{
-				CLightFrameInfo bmpInfo;
+				LightFrameInfo bmpInfo;
 				bmpInfo.SetBitmap(it->filePath);
 
 				//

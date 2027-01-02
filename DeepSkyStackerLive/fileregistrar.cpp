@@ -167,7 +167,7 @@ namespace DSS
 
 				emit fileLoaded(loadedImage, file);
 
-				std::shared_ptr<CLightFrameInfo>  lfi {std::make_shared<CLightFrameInfo>()};
+				std::shared_ptr<LightFrameInfo>  lfi {std::make_shared<LightFrameInfo>()};
 				// Now register the image
 
 				lfi->SetBitmap(file);

@@ -1827,7 +1827,7 @@ QString DSS::describeScaleDifferences(const CAllStackingTasks& tasks)
 			continue;
 		for (const CFrameInfo& frame : task.m_vBitmaps)
 		{
-			CLightFrameInfo info;
+			LightFrameInfo info;
 			info.SetBitmap(frame.filePath);
 			const double scale = info.solvedPixelScale();
 			if (!(scale > 0.0))

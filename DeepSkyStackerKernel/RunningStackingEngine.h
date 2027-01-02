@@ -5,7 +5,7 @@
 
 
 class CMemoryBitmap;
-class CLightFrameInfo;
+class LightFrameInfo;
 
 class CRunningStackingEngine
 {
@@ -24,8 +24,8 @@ public:
 	CRunningStackingEngine() = default;
 	~CRunningStackingEngine() = default;
 
-	bool ComputeOffset(CLightFrameInfo& lfi);
-	bool AddImage(CLightFrameInfo& lfi, QPromise<void>* pProgress);
+	bool ComputeOffset(LightFrameInfo& lfi);
+	bool AddImage(LightFrameInfo& lfi, QPromise<void>* pProgress);
 	std::shared_ptr<CMemoryBitmap> getStackedImage()
 	{
 		return m_pPublicBitmap;

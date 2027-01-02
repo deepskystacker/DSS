@@ -228,7 +228,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 
 	// bitmapsToStack now has every light, with its registration data, so whether each one was
 	// plate solved can be checked (that it is turned on was checked with the settings, above)
-	const auto filterOf = [&](const CLightFrameInfo& lfi) -> const QString& { return lfi.m_filterName; };
+	const auto filterOf = [&](const LightFrameInfo& lfi) -> const QString& { return lfi.m_filterName; };
 	QStringList unsolved;
 	for (const auto& lfi : bitmapsToStack)
 	{
@@ -250,7 +250,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// frames of the same filter.
 	if (referenceFrame.empty())
 	{
-		const CLightFrameInfo* best = nullptr;
+		const LightFrameInfo* best = nullptr;
 		double bestPriority = -1.0;
 		for (const auto& lfi : bitmapsToStack)
 		{
@@ -278,7 +278,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// aligned to it, so refuse rather than align on something unchecked.
 	// AddLightFramesToList() adds such a frame to the list if it is registered, so it isn't enough
 	// to look for it there.  But it is added as disabled, and nothing else is disabled yet.
-	if (const auto chosen = std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath);
+	if (const auto chosen = std::ranges::find(bitmapsToStack, referenceFrame, &LightFrameInfo::filePath);
 		chosen == bitmapsToStack.end() || chosen->m_bDisabled)
 		return fail(QCoreApplication::translate("StackingEngine",
 			"The reference frame must be a checked light frame, taken through one of the filters used by channel combination."));
@@ -290,11 +290,11 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	// asked rather than refused, as it may be what they want (a wide field L).
 	// Super-pixel demosaicing halves the size, so doubles the scale.
 	// The 1% allows for the error in the solved scale.
-	if (const auto ref = std::ranges::find(bitmapsToStack, referenceFrame, &CLightFrameInfo::filePath);
+	if (const auto ref = std::ranges::find(bitmapsToStack, referenceFrame, &LightFrameInfo::filePath);
 		ref != bitmapsToStack.end() && ref->wcsInfo.ok && pProgress != nullptr)
 	{
 		const double refScale = ref->wcsInfo.pixelScale() * (ref->IsSuperPixel() ? 2 : 1);
-		const bool finer = std::ranges::any_of(bitmapsToStack, [&](const CLightFrameInfo& lfi)
+		const bool finer = std::ranges::any_of(bitmapsToStack, [&](const LightFrameInfo& lfi)
 			{ return lfi.wcsInfo.ok && lfi.wcsInfo.pixelScale() * (lfi.IsSuperPixel() ? 2 : 1) < refScale * 0.99; });
 		if (finer)
 		{
@@ -385,7 +385,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 	};
 
 	// The frames of all the filters, for the recap and for the description of the result
-	std::vector<CLightFrameInfo> allFrames;
+	std::vector<LightFrameInfo> allFrames;
 	m_fTotalExposure = 0;
 	m_lNrStacked = 0;
 
@@ -453,7 +453,7 @@ bool CStackingEngine::stackChannels(CAllStackingTasks& tasks, DSS::ProgressBars*
 		// so a frame that is disabled in one list may be stacked in another
 		for (auto& lfi : engine.bitmapsToStack)
 		{
-			auto existing = std::ranges::find(allFrames, lfi.filePath, &CLightFrameInfo::filePath);
+			auto existing = std::ranges::find(allFrames, lfi.filePath, &LightFrameInfo::filePath);
 			if (existing == allFrames.end())
 				allFrames.push_back(lfi);
 			else if (existing->m_bDisabled && !lfi.m_bDisabled)

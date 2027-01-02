@@ -441,7 +441,7 @@ bool CStackingEngine::AddLightFramesToList(CAllStackingTasks& tasks)
 		{
 			for (const CFrameInfo& bitmap : task.m_vBitmaps)
 			{
-				CLightFrameInfo lfi;
+				LightFrameInfo lfi;
 				lfi.SetBitmap(bitmap.filePath);
 
 				if (lfi.IsRegistered())
@@ -466,7 +466,7 @@ bool CStackingEngine::AddLightFramesToList(CAllStackingTasks& tasks)
 		CFrameInfo fi;
 		if (fi.InitFromFile(referenceFrame, PICTURETYPE_LIGHTFRAME))
 		{
-			CLightFrameInfo lfi;
+			LightFrameInfo lfi;
 			lfi.SetBitmap(referenceFrame);
 			if (lfi.IsRegistered())
 			{
@@ -489,7 +489,7 @@ bool CStackingEngine::ComputeLightFrameOffset(const size_t lBitmapIndice)
 	bool bResult = false;
 	CBilinearParameters	BilinearParameters;
 
-	CLightFrameInfo& bitmap = bitmapsToStack[lBitmapIndice];
+	LightFrameInfo& bitmap = bitmapsToStack[lBitmapIndice];
 
 #if defined(Q_CC_CLANG)
 #pragma clang diagnostic push
@@ -588,10 +588,10 @@ namespace
 		xPositions.reserve(8);
 		yPositions.reserve(8);
 
-		const CLightFrameInfo& firstLightframe = stackingEngine.getBitmap(0);
+		const LightFrameInfo& firstLightframe = stackingEngine.getBitmap(0);
 
 		std::for_each(stackingEngine.LightFrames().cbegin(), stackingEngine.LightFrames().cend(),
-			[&times, &xPositions, &yPositions, &firstLightframe](const CLightFrameInfo& lightframe) {
+			[&times, &xPositions, &yPositions, &firstLightframe](const LightFrameInfo& lightframe) {
 				// We use all lightframes (even those that are below a possible quality threshold), so there's no check for !lightframe.m_bDisabled.
 				if (lightframe.m_bComet)
 				{
@@ -682,7 +682,7 @@ namespace
 			}
 		}
 
-		for (int i = 0; CLightFrameInfo& lightframe : stackingEngine.LightFrames())
+		for (int i = 0; LightFrameInfo& lightframe : stackingEngine.LightFrames())
 		{
 			// All active lightframes (those that are NOT disabled) without a comet position will get one using the linear regression.
 			if (!lightframe.m_bComet && !lightframe.m_bDisabled)
@@ -702,7 +702,7 @@ namespace
 
 	// How many times bigger the pixels of the frame must be made to match the pixel scale of the
 	// reference.  The scale of a rendered pixel is the WCS pixel scale times the super-pixel binning.
-	double resampleFactorFor(const CLightFrameInfo& frame, const CLightFrameInfo& reference)
+	double resampleFactorFor(const LightFrameInfo& frame, const LightFrameInfo& reference)
 	{
 		if (!frame.wcsInfo.ok || !reference.wcsInfo.ok)
 			return 1.0;
@@ -748,7 +748,7 @@ namespace
 		// Channel combination aligns everything on the one reference frame by WCS, always.
 		//
 		// If plate solving is enabled our own solutions are used, whatever "Use WCS" is set to: that setting is only
-		// for the WCS data in FITS files.  CLightFrameInfo::chooseWcs() ensures that with plate solving the frames
+		// for the WCS data in FITS files.  LightFrameInfo::chooseWcs() ensures that with plate solving the frames
 		// never have the WCS data of the file, so if one wasn't solved haveWCS is false, and the stars are matched.
 		//
 		const bool useWCS = pStackingEngine->channelMode() ||
@@ -810,7 +810,7 @@ namespace
 			if ((frameHasWCS && useWCS) || pStackingEngine->channelMode())
 			{
 				// Get a reference to the current Frameinfo of this bitmap
-				CLightFrameInfo& frameInfo = lightFrames[i];
+				LightFrameInfo& frameInfo = lightFrames[i];
 				// Get a const reference to the WCS info of this bitmap
 				const DSS::WCSInfo& wcsInfo = frameInfo.wcsInfo;
 
@@ -882,7 +882,7 @@ namespace
 	}
 
 
-	constexpr auto QualityComp = [](const CLightFrameInfo& l, const CLightFrameInfo& r)
+	constexpr auto QualityComp = [](const LightFrameInfo& l, const LightFrameInfo& r)
 	{
 		if (l.m_bStartingFrame)
 			return true;
@@ -920,7 +920,7 @@ bool CStackingEngine::alignRemainingMosaicFrames(const int nrBitmaps)
 	// If all the frames were placed by their plate solutions there is nothing to do, as
 	// those are never changed.  Frame 0 is the reference frame, which needs no alignment.
 	if (std::ranges::all_of(bitmapsToStack | std::views::take(nrWanted) | std::views::drop(1),
-		[](const CLightFrameInfo& bitmap) { return !bitmap.m_bDisabled && bitmap.alignedByWCS; }))
+		[](const LightFrameInfo& bitmap) { return !bitmap.m_bDisabled && bitmap.alignedByWCS; }))
 		return true;
 
 	const int width = bitmapsToStack[0].RenderedWidth();
@@ -932,7 +932,7 @@ bool CStackingEngine::alignRemainingMosaicFrames(const int nrBitmaps)
 	std::vector<DSS::MosaicFrame> frames(bitmapsToStack.size());
 	for (size_t i = 0; i < frames.size(); ++i)
 	{
-		const CLightFrameInfo& bitmap = bitmapsToStack[i];
+		const LightFrameInfo& bitmap = bitmapsToStack[i];
 		DSS::MosaicFrame& frame = frames[i];
 		frame.wanted = i < nrWanted;
 		if (i == 0)
@@ -981,7 +981,7 @@ bool CStackingEngine::alignRemainingMosaicFrames(const int nrBitmaps)
 		if (!frames[i].alignedIndirectly && !frames[i].refined)
 			continue;
 
-		CLightFrameInfo& bitmap = bitmapsToStack[i];
+		LightFrameInfo& bitmap = bitmapsToStack[i];
 		bitmap.m_BilinearParameters = *frames[i].toReference;
 		bitmap.m_BilinearParameters.Offsets(bitmap.m_fXOffset, bitmap.m_fYOffset);
 		bitmap.m_fAngle = bitmap.m_BilinearParameters.Angle(width);
@@ -1070,7 +1070,7 @@ bool CStackingEngine::isLightFrameStackable(const fs::path& file) const
 
 	return std::ranges::find_if(
 		this->bitmapsToStack,
-		[&file](const CLightFrameInfo& bitmapToStack) { return !bitmapToStack.m_bDisabled && bitmapToStack.filePath.compare(file) == 0; }
+		[&file](const LightFrameInfo& bitmapToStack) { return !bitmapToStack.m_bDisabled && bitmapToStack.filePath.compare(file) == 0; }
 	) != std::ranges::end(this->bitmapsToStack);
 /*
 	for (const auto& bitmap : this->bitmapsToStack)
@@ -1335,7 +1335,7 @@ int CStackingEngine::findBitmapIndex(const fs::path& file) const
 
 	const auto it = std::ranges::find_if(
 		this->bitmapsToStack,
-		[&file](CLightFrameInfo const& bitmapToStack) { return bitmapToStack.filePath.compare(file) == 0; }
+		[&file](LightFrameInfo const& bitmapToStack) { return bitmapToStack.filePath.compare(file) == 0; }
 	);
 	return it == std::ranges::end(bitmapsToStack) ? -1 : static_cast<int>(std::ranges::distance(std::ranges::begin(bitmapsToStack), it));
 /*
@@ -2527,7 +2527,7 @@ bool CStackingEngine::matchMosaicSky(CAllStackingTasks& tasks)
 			}
 
 			const int index = indexes[i];
-			const CLightFrameInfo& lightFrame = bitmapsToStack[index];
+			const LightFrameInfo& lightFrame = bitmapsToStack[index];
 			if (bitmap != nullptr)
 			{
 				masterFrames.ApplyAllMasters(bitmap, std::addressof(lightFrame.m_vStars), subBar(m_pProgress));

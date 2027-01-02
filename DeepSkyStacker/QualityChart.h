@@ -63,7 +63,7 @@ namespace DSS
 		}
 
 	private:
-		CLightFrameInfo lightFrameInfo;
+		LightFrameInfo lightFrameInfo;
 
 		std::unique_ptr<GridData> gridData;
 

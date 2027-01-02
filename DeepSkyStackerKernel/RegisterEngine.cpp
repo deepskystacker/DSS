@@ -65,12 +65,12 @@
 #include <bitset>
 #include <numbers>
 
-CRegisteredFrame::CRegisteredFrame()
+RegisteredFrame::RegisteredFrame()
 {
 	Reset();
 }
 
-void CRegisteredFrame::Reset()
+void RegisteredFrame::Reset()
 {
 	Workspace workspace;
 
@@ -91,11 +91,11 @@ void CRegisteredFrame::Reset()
 	m_fFWHM = 0;
 	quality = 0;
 	whiteBalance.clear();
-	solvedWcs_ = {};
+	solvedWCS = {};
 	plateSolveTried = false;
 }
 
-bool CRegisteredFrame::needsRegistering() const
+bool RegisteredFrame::needsRegistering() const
 {
 	return !IsRegistered() ||
 		(!registeredByPlateSolving() && Workspace{}.value("Register/PlateSolve", false).toBool());
@@ -138,10 +138,10 @@ bool CRegisteredFrame::needsRegistering() const
 // 
 // The new "Quality" metric is now displayed instead of the old "Score". Users can use it to sort the light-frames.
 // 
-// CRegisteredFrame::ComputeScore is now public static, so it can be used from other parts of the code, too, e.g. in EditStars::computeOverallQuality().
+// RegisteredFrame::ComputeScore is now public static, so it can be used from other parts of the code, too, e.g. in EditStars::computeOverallQuality().
 //
 //
-double CRegisteredFrame::ComputeScore(const STARVECTOR& stars)
+double RegisteredFrame::ComputeScore(const STARVECTOR& stars)
 {
 	namespace vs = std::ranges::views;
 
@@ -242,7 +242,7 @@ namespace {
 	} };
 }
 
-bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
+bool RegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 {
 	QFile data(szInfoFileName);
 	if (!data.open(QFile::WriteOnly | QFile::Truncate | QIODeviceBase::Text))
@@ -264,10 +264,10 @@ bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 	fileOut << paramString(ThresholdParam, " = %1").arg(100.0 * this->usedDetectionThreshold, 0, 'f', 3) << Qt::endl;
 	if (plateSolveTried)
 		fileOut << PlateSolveTriedParam << " = 1" << Qt::endl;
-	if (solvedWcs_.ok)
+	if (solvedWCS.ok)
 	{
 		for (const auto& [keyword, member] : wcsKeywords)
-			fileOut << keyword << " = " << QString::number(solvedWcs_.*member, 'g', 12) << Qt::endl;
+			fileOut << keyword << " = " << QString::number(solvedWCS.*member, 'g', 12) << Qt::endl;
 	}
 	fileOut << "NrStars = " << m_vStars.size() << Qt::endl;
 
@@ -300,7 +300,7 @@ bool CRegisteredFrame::SaveRegisteringInfo(const fs::path& szInfoFileName)
 
 /* ------------------------------------------------------------------- */
 
-bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
+bool RegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 {
 	// TODO: Convert to use std::filepath/QFile and QStrings
 	ZFUNCTRACE_RUNTIME();
@@ -311,7 +311,7 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 		return false;
 	};
 
-	solvedWcs_ = {};
+	solvedWCS = {};
 	plateSolveTried = false;
 	whiteBalance.clear();
 
@@ -380,7 +380,7 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 	{
 		savedWcs.matrixSource = DSS::WCSInfo::MatrixSource::CD;
 		savedWcs.ok = true;
-		solvedWcs_ = savedWcs;
+		solvedWCS = savedWcs;
 	}
 
 	// Jump to the first [Star#]
@@ -451,24 +451,24 @@ bool CRegisteredFrame::LoadRegisteringInfo(const fs::path& szInfoFileName)
 
 /* ------------------------------------------------------------------- */
 
-CLightFrameInfo::CLightFrameInfo() : CFrameInfo{}, CRegisteredFrame{}
+LightFrameInfo::LightFrameInfo() : CFrameInfo{}, RegisteredFrame{}
 {
 	Reset();
 }
 
-CLightFrameInfo::CLightFrameInfo(const CFrameInfo& cbi) : CFrameInfo{ cbi }, CRegisteredFrame{}
+LightFrameInfo::LightFrameInfo(const CFrameInfo& cbi) : CFrameInfo{ cbi }, RegisteredFrame{}
 {
 	Reset();
 	chooseWcs();
 }
 
-CLightFrameInfo::CLightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, CRegisteredFrame{}
+LightFrameInfo::LightFrameInfo(QPromise<void>* const pPrg) : CFrameInfo{}, RegisteredFrame{}
 {
 	Reset();
 	SetProgress(pPrg);
 }
 
-CLightFrameInfo& CLightFrameInfo::operator=(const CFrameInfo& cbi)
+LightFrameInfo& LightFrameInfo::operator=(const CFrameInfo& cbi)
 {
 	CFrameInfo::operator=(cbi);
 	chooseWcs();
@@ -487,10 +487,10 @@ CLightFrameInfo& CLightFrameInfo::operator=(const CFrameInfo& cbi)
 //
 // The WCS from the file is only used if plate solving is turned off.
 //
-void CLightFrameInfo::chooseWcs()
+void LightFrameInfo::chooseWcs()
 {
-	if (solvedWcs_.ok)
-		wcsInfo = solvedWcs_;
+	if (solvedWCS.ok)
+		wcsInfo = solvedWCS;
 	else if (wcsInfo.ok && Workspace{}.value("Register/PlateSolve", false).toBool())
 	{
 		ZTRACE_RUNTIME("Ignoring the WCS information in %s, as it hasn't been plate solved",
@@ -499,10 +499,10 @@ void CLightFrameInfo::chooseWcs()
 	}
 }
 
-void CLightFrameInfo::Reset()
+void LightFrameInfo::Reset()
 {
 //	CFrameInfo::Reset();
-//	CRegisteredFrame::Reset();
+//	RegisteredFrame::Reset();
 
 	m_fXOffset = 0;
 	m_fYOffset = 0;
@@ -517,17 +517,17 @@ void CLightFrameInfo::Reset()
 	m_bRemoveHotPixels = Workspace{}.value("Register/DetectHotPixels", false).toBool();
 }
 
-void CLightFrameInfo::SetHotPixelRemoval(const bool bHotPixels)
+void LightFrameInfo::SetHotPixelRemoval(const bool bHotPixels)
 {
 	m_bRemoveHotPixels = bHotPixels;
 }
 
-void CLightFrameInfo::SetProgress(QPromise<void>* pProgress)
+void LightFrameInfo::SetProgress(QPromise<void>* pProgress)
 {
 	m_pProgress = pProgress;
 }
 
-double CLightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
+double LightFrameInfo::ComputeMedianValue(const CGrayBitmap& bitmap) const
 {
 	return makeBackgroundCalibrator(BCI_LINEAR, BCM_PERCHANNEL, RBCM_MIDDLE, 256.0).calculateModelParameters(bitmap, false, nullptr) / 256.0;
 }
@@ -590,7 +590,7 @@ namespace
 //     Generally speaking, that would not be a disaster, but in this case, we make one more iteration with a slightly increased threshold.
 //     Threshold multiplied by sqrt(lastThreshold / currentThreshold).
 //
-double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold)
+double LightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold)
 {
 	ZFUNCTRACE_RUNTIME();
 	// Try to find star by studying the variation of luminosity
@@ -1190,7 +1190,7 @@ DSS::TanSipSolution DSS::plateSolveImage(const int width, const int height, cons
 // grayImage holds the luminance in the range [0, 65536).  If the image can't
 // be solved no stars are recorded.
 //
-void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo)
+void LightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& grayImage, skyshot::image_io::SourceInfo& sourceInfo)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1259,7 +1259,7 @@ void CLightFrameInfo::PlateSolvePicture(const skyshot::image_io::GrayImage& gray
 
 	// Record the solution so that stacking can compute offsets from it
 	if (solution.wcs)
-		solvedWcs_ = toWcsInfo(*solution.wcs, grayImage.width, grayImage.height, binning);
+		solvedWCS = toWcsInfo(*solution.wcs, grayImage.width, grayImage.height, binning);
 
 	//
 	// A match gives the position of a star and its place in the sky.  The
@@ -1410,7 +1410,7 @@ void CComputeLuminanceTask::processNonAvx(const int lineStart, const int lineEnd
 }
 
 
-std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemoryBitmap* pBitmap)
+std::shared_ptr<const CGrayBitmap> LightFrameInfo::ComputeLuminanceBitmap(CMemoryBitmap* pBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1439,7 +1439,7 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::ComputeLuminanceBitmap(CMemo
 }
 
 // Returns the bitmap unchanged if the median filter isn't selected
-std::shared_ptr<const CGrayBitmap> CLightFrameInfo::applyMedianFilter(std::shared_ptr<const CGrayBitmap> bitmap) const
+std::shared_ptr<const CGrayBitmap> LightFrameInfo::applyMedianFilter(std::shared_ptr<const CGrayBitmap> bitmap) const
 {
 	if (!m_bApplyMedianFilter || !static_cast<bool>(bitmap))
 		return bitmap;
@@ -1455,7 +1455,7 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::applyMedianFilter(std::share
 // New option for registering light-frames: auto-threshold (in the GUI it's called "Use automatic threshold"). 
 // If enabled, the user does not any more have to set a proper threshold in the GUI (using the slider), rather a good threshold is found by a search algorithm. 
 // The algorithm is implemented in the member function 
-//   double CLightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
+//   double LightFrameInfo::RegisterPicture(const CGrayBitmap& Bitmap, double threshold, const size_t numberOfWantedStars, const bool optimizeThreshold);
 // It uses the parameter 'threshold' as starting value to check, if at least 'numberOfWantedStars' are found after the first iteration. If less, 
 // the threshold will be lowered and a new registering-round is done. 
 // This is repeated, until the number of found stars is >= 'numberOfWantedStars'.
@@ -1485,7 +1485,7 @@ std::shared_ptr<const CGrayBitmap> CLightFrameInfo::applyMedianFilter(std::share
 // This will be used instead of the original star detection code in RegisterPicture, and will be used to register the image.
 // If the image can't be solved, its stars are found by the original star detection code after all.
 // 
-void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex)
+void LightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIndex)
 {
 	ZFUNCTRACE_RUNTIME();
 
@@ -1501,7 +1501,7 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 
 	const bool plateSolve = Workspace{}.value("Register/PlateSolve", false).toBool();
 
-	solvedWcs_ = {};
+	solvedWCS = {};
 	plateSolveTried = false;
 
 	BitmapInfo pictureInfo;
@@ -1584,7 +1584,7 @@ void CLightFrameInfo::RegisterPicture(CMemoryBitmap* pBitmap, const int bitmapIn
 	}
 }
 
-bool CLightFrameInfo::ComputeStarShifts(CMemoryBitmap* pBitmap, CStar& star, double& fRedXShift, double& fRedYShift, double& fBlueXShift, double& fBlueYShift)
+bool LightFrameInfo::ComputeStarShifts(CMemoryBitmap* pBitmap, CStar& star, double& fRedXShift, double& fRedYShift, double& fBlueXShift, double& fBlueYShift)
 {
 	// Compute star center for blue and red
 	double fSumRedX = 0;
@@ -1682,7 +1682,7 @@ bool CLightFrameInfo::ComputeStarShifts(CMemoryBitmap* pBitmap, CStar& star, dou
 // Public function to run a test registering of a light-frame using the path to the file.
 // Used in: RegisterSettings::on_computeDetectedStars_clicked().
 //
-void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress)
+void LightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminancy, bool bRemoveHotPixels, bool bApplyMedianFilter, QPromise<void>* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
 	Reset();
@@ -1779,7 +1779,7 @@ void CLightFrameInfo::RegisterPicture(const fs::path& bitmap, double fMinLuminan
 
 /* ------------------------------------------------------------------- */
 
-bool CLightFrameInfo::ReadInfoFileName()
+bool LightFrameInfo::ReadInfoFileName()
 {
 	const bool result = LoadRegisteringInfo(infoFile);
 	chooseWcs();
@@ -1788,14 +1788,14 @@ bool CLightFrameInfo::ReadInfoFileName()
 
 /* ------------------------------------------------------------------- */
 
-void CLightFrameInfo::SaveRegisteringInfo()
+void LightFrameInfo::SaveRegisteringInfo()
 {
-	m_bInfoOk = CRegisteredFrame::SaveRegisteringInfo(infoFile);
+	m_bInfoOk = RegisteredFrame::SaveRegisteringInfo(infoFile);
 };
 
 /* ------------------------------------------------------------------- */
 
-void CLightFrameInfo::SetBitmap(fs::path path/*, bool bProcessIfNecessary, bool bForceRegister*/)
+void LightFrameInfo::SetBitmap(fs::path path/*, bool bProcessIfNecessary, bool bForceRegister*/)
 {
 	Reset();
 	m_bInfoOk = false;
@@ -1820,7 +1820,7 @@ CRegisterEngine::CRegisterEngine()
 	m_bSaveCalibratedDebayered = CAllStackingTasks::GetSaveCalibratedDebayered();
 }
 
-bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile)
+bool CRegisterEngine::SaveCalibratedLightFrame(const LightFrameInfo& lfi, std::shared_ptr<CMemoryBitmap> pBitmap, QPromise<void>* pProgress, QString& strCalibratedFile)
 {
 	bool bResult = false;
 
@@ -1888,22 +1888,22 @@ bool CRegisterEngine::SaveCalibratedLightFrame(const CLightFrameInfo& lfi, std::
 bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QString& referenceFrame, bool bForce, DSS::ProgressBars* pProgress)
 {
 	ZFUNCTRACE_RUNTIME();
-	using ReadReturnType = std::tuple<std::shared_ptr<CMemoryBitmap>, bool, std::unique_ptr<CLightFrameInfo>, std::unique_ptr<BitmapInfo>>;
+	using ReadReturnType = std::tuple<std::shared_ptr<CMemoryBitmap>, bool, std::unique_ptr<LightFrameInfo>, std::unique_ptr<BitmapInfo>>;
 	using FutureType = std::future<ReadReturnType>;
 
 	const auto ReadTask = [bForce](const FRAMEINFOVECTOR::const_pointer pBitmap, QPromise<void>* pTaskProgress) -> ReadReturnType
 	{
 		if (pBitmap == nullptr)
-			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
+			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<LightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
 
-		auto lfInfo = std::make_unique<CLightFrameInfo>();
+		auto lfInfo = std::make_unique<LightFrameInfo>();
 		lfInfo->SetBitmap(pBitmap->filePath);
 		if (!bForce && !lfInfo->needsRegistering())
-			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
+			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<LightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
 
 		auto bmpInfo = std::make_unique<BitmapInfo>();
 		if (!GetPictureInfo(lfInfo->filePath, *bmpInfo) || !bmpInfo->CanLoad())
-			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<CLightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
+			return std::make_tuple(std::shared_ptr<CMemoryBitmap>{}, false, std::unique_ptr<LightFrameInfo>{}, std::unique_ptr<BitmapInfo>{});
 
 		std::shared_ptr<CMemoryBitmap> outputBitmap;
 		std::shared_ptr<QImage> pQImage;
@@ -1924,7 +1924,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 			{
 				if (bForce)
 					return true;
-				CLightFrameInfo info;
+				LightFrameInfo info;
 				info.SetBitmap(frame.filePath);
 				return info.needsRegistering();
 			});
@@ -2034,7 +2034,7 @@ bool CRegisterEngine::RegisterLightFrames(CAllStackingTasks& tasks, const QStrin
 		if (!strCalibratedFile.isEmpty())
 		{
 			fs::path file{ strCalibratedFile.toStdU16String().c_str() };
-			lfInfo->CRegisteredFrame::SaveRegisteringInfo(file.replace_extension(".info.txt"));
+			lfInfo->RegisteredFrame::SaveRegisteringInfo(file.replace_extension(".info.txt"));
 		}
 
 
