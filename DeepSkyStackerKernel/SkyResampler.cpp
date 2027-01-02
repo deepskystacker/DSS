@@ -34,6 +34,8 @@
 **
 ****************************************************************************/
 #include "pch.h"
+#include <cmath>
+#include <limits>
 #include <numbers>
 #include "SkyResampler.h"
 #include "CatmullRom.h"
@@ -436,8 +438,6 @@ namespace DSS
 
 		const double centreX = 0.5 * (width - 1);
 		const double centreY = 0.5 * (height - 1);
-		WCSInfo grid;
-		std::tie(grid.crval1, grid.crval2) = reference.pixelToWorld(centreX, centreY);
 
 		//
 		// The matrix for the centre of the reference frame.  It can't be copied, as its
@@ -445,8 +445,7 @@ namespace DSS
 		// it: with this WCS worldToPixel() gives tangent plane coordinates in degrees.
 		//
 		WCSInfo tangentPlane;
-		tangentPlane.crval1 = grid.crval1;
-		tangentPlane.crval2 = grid.crval2;
+		std::tie(tangentPlane.crval1, tangentPlane.crval2) = reference.pixelToWorld(centreX, centreY);
 		tangentPlane.cd11 = tangentPlane.cd22 = 1.0;
 		tangentPlane.ok = true;
 		const auto project = [&](const double x, const double y)
@@ -479,6 +478,10 @@ namespace DSS
 		if (!(std::fabs(determinant) > 0.0) || !(length > 0.0))
 			return {};
 		const double factor = std::sqrt(std::fabs(determinant)) / (length * drizzle);
+
+		WCSInfo grid;
+		grid.crval1 = tangentPlane.crval1;
+		grid.crval2 = tangentPlane.crval2;
 		grid.cd11 = p * factor;
 		grid.cd21 = q * factor;
 		grid.cd12 = -parity * grid.cd21;

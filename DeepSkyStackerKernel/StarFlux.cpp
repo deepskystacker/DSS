@@ -34,6 +34,7 @@
 **
 ****************************************************************************/
 #include "pch.h"
+#include <cmath>
 #include "StarFlux.h"
 #include "MemoryBitmap.h"
 #include "CFABitmapInfo.h"

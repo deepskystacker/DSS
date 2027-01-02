@@ -34,6 +34,7 @@
 **
 ****************************************************************************/
 #include "pch.h"
+#include <cmath>
 #include "FrameCoverage.h"
 #include "ColorBitmap.h"
 #include "GrayBitmap.h"

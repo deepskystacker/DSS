@@ -699,10 +699,13 @@ namespace DSS
 				if (it->m_bChecked != Qt::Checked)
 					continue;
 				if (group == MainGroup && result.verdict == Compatibility::Mixed)
-					return { Compatibility::Incompatible, result.reason + "\n\n" +
+				{
+					result = { Compatibility::Incompatible, result.reason + "\n\n" +
 						QCoreApplication::translate("DSS::FrameList", "When the light frames are from different cameras or telescopes there must be no checked "
 							"images in the %1, but %2 is there.  Move it to the group for its camera and telescope")
 							.arg(groupName(static_cast<int>(MainGroup)), it->m_strFile) };
+					return result;
+				}
 				if (it->IsLightFrame())
 					continue;
 
@@ -724,7 +727,8 @@ namespace DSS
 				{
 					// Again, for the reason, as others may have been compared since
 					std::ignore = matches(*different, *it);
-					return { Compatibility::Incompatible, mismatch(*different, *it, group) };
+					result = { Compatibility::Incompatible, mismatch(*different, *it, group) };
+					return result;
 				}
 			}
 		}

@@ -34,6 +34,7 @@
 **
 **
 ****************************************************************************/
+#include <cstdint>
 #include <functional>
 #include <QStringList>
 #include "wcsinfo.h"

@@ -786,7 +786,7 @@ TEST_CASE("A mosaic of lights from different setups", "[MixedStack][MixedMosaic]
 	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
 	list.workspace.setValue(mode == BCM_RGB ? "Stacking/BackgroundCalibration" : "Stacking/PerChannelBackgroundCalibration", true);
 	// The last one doesn't overlap the reference frame, only the one between them
-	const fs::path reference = list.add(1, MosaicReference, { .quality = 300.0 });
+	list.add(1, MosaicReference, { .quality = 300.0 });
 	list.add(2, MosaicMiddle, { .brightness = 0.5, .sky = 9.0 });
 	list.add(1, MosaicTop, { .sky = -6.0 });
 	MessageRecorder recorder;
