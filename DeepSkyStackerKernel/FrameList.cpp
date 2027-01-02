@@ -415,16 +415,14 @@ namespace DSS
 		std::error_code ec;
 
 		//
-		// Remember current directory and extract directory containing filelist
+		// The directory containing the file list, which relative file names start from
 		//
-		const fs::path directory = fileList.has_parent_path() ? fileList.parent_path() : fileList.root_path();
-		const fs::path oldCWD = fs::current_path(ec); // Save CWD
+		const fs::path directory = fs::absolute(fileList, ec).parent_path();
 
 		if (ec)
 		{
-			ZTRACE_RUNTIME("fs::current_path() failed with error code %ld, %s",
-				ec.value(), ec.message().c_str());
-			ZTRACE_RUNTIME("oldCWD: %s", oldCWD.generic_string().c_str());
+			ZTRACE_RUNTIME("fs::absolute(%s) failed with error code %ld, %s",
+				fileList.generic_u8string().c_str(), ec.value(), ec.message().c_str());
 		}
 
 		if (std::FILE* hFile =
@@ -437,25 +435,8 @@ namespace DSS
 		{
 			char			charBuffer[10000];
 			QString			strValue;
-			bool			bContinue = false;
-
-			fs::current_path(directory, ec);				// Set CWD to fileList dir
-			if (!ec)
-				bContinue = true;
-			else
-			{
-				ZTRACE_RUNTIME("fs::current_path(%s) failed with error code %ld, %s",
-					directory.generic_u8string().c_str(), ec.value(), ec.message().c_str());
-				bContinue = false;
-			}
-
-			// Read scan line
-			if (fgets(charBuffer, sizeof(charBuffer), hFile))
-			{
-				strValue = QString::fromUtf8(charBuffer).trimmed();	// Remove trailing whitespace
-				if (!strValue.compare("DSS file list", Qt::CaseInsensitive))
-					bContinue = true;
-			}
+			// What the first line says has never mattered, only the second line is checked
+			bool			bContinue = nullptr != fgets(charBuffer, sizeof(charBuffer), hFile);
 
 			if (bContinue)
 			{
@@ -523,21 +504,19 @@ namespace DSS
 						if (Type != PICTURETYPE_UNKNOWN)
 						{
 							//
-							// Convert relative path to absolute path. 
+							// Convert relative path to absolute path.
+							//
+							// This must only look at the names, as saveListToFile() does when it
+							// makes the path relative. Setting the current directory and using
+							// that isn't the same if the directory is reached by a symbolic link,
+							// as the current directory is then where the link points to: on macOS
+							// /var/... becomes /private/var/..., and each ".." in the file list
+							// leads somewhere else.
 							//
 							fs::path filePath{ strFile.toStdU16String() };
 
-							// If it's not already an absolute path
 							if (!filePath.is_absolute())
-							{
-								filePath = fs::absolute(filePath, ec);
-							}
-
-							if (ec)
-							{
-								ZTRACE_RUNTIME("fs::absolute(%s) failed with error code %ld, %s",
-									filePath.generic_u8string().c_str(), ec.value(), ec.message().c_str());
-							}
+								filePath = (directory / filePath).lexically_normal();
 
 							// Check that the file exists and that it hasn't already been loaded
 							// (if that can't be found out, such as when a network drive isn't
@@ -584,7 +563,6 @@ namespace DSS
 			fclose(hFile);
 		}
 
-		fs::current_path(oldCWD, ec);
 		setDirty(false);
 		reportMissingFiles(fileList, missing);
 		return *this;
@@ -1175,6 +1153,9 @@ namespace DSS
 		}
 		imageGroups.resize(1);
 		Group::reset();
+		// The groups are numbered by a counter that all the lists share, so if this isn't
+		// the first list its Main Group has another number, which the files would be given
+		imageGroups[0].Index = 0;
 		addGroup();
 		// The current group may not exist any longer, and the files at the start of the
 		// next list that is loaded belong in the Main Group

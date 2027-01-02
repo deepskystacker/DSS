@@ -1060,6 +1060,63 @@ TEST_CASE("Group numbers can be missing from a file list", "[Register][FileList]
 	frames.clear();		// Which files are loaded is remembered outside the list
 }
 
+// As on macOS, where the folder for temporary files is /var/..., and /var is a link to
+// /private/var.  The files weren't found when a list saved there was loaded again.
+TEST_CASE("A file list can be in a folder that is a symbolic link", "[Register][FileList]")
+{
+	QTemporaryDir directory;
+	REQUIRE(directory.isValid());
+	const fs::path folder{ directory.path().toStdU16String() };
+	// At another depth than the link, so that ".." differs
+	// (mklink needs backslashes)
+	const fs::path real = (folder / "real" / "deep" / "lights").make_preferred();
+	const fs::path link = (folder / "link").make_preferred();
+	fs::create_directories(real);
+	std::error_code ec;
+	fs::create_directory_symlink(real, link, ec);
+#if defined(Q_OS_WIN)
+	// Symbolic links need Developer Mode or administrator rights, but junctions don't
+	if (ec && 0 == _wsystem((L"mklink /J \"" + link.native() + L"\" \"" + real.native() + L"\" >nul").c_str()))
+		ec.clear();
+#endif
+	if (ec)
+		SKIP("Symbolic links can't be created");
+
+	C32BitFloatGrayBitmap bitmap;
+	REQUIRE(bitmap.Init(16, 16));
+	REQUIRE(WriteTIFF(real / "a.tif", &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+	REQUIRE(WriteTIFF(folder / "b.tif", &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+
+	MessageRecorder recorder;
+	DSS::FrameList frames;
+	frames.clear();
+	const auto add = [&frames](const fs::path& file)
+	{
+		frames.beginInsertRows(1);
+		frames.addFile(file, PICTURETYPE_LIGHTFRAME, true);
+		frames.endInsertRows();
+	};
+	const fs::path list = link / "test.dssfilelist";
+	const fs::path oldDirectory = fs::current_path();
+
+	// In the folder, by its real name or by the link, and in another folder
+	const fs::path first = GENERATE(0, 1) ? link / "a.tif" : real / "a.tif";
+	add(first);
+	add(folder / "b.tif");
+	for (int i = 0; i < 2; ++i)		// What was loaded can be saved and loaded again
+	{
+		frames.saveListToFile(list);
+		frames.clear();
+		frames.loadFilesFromList(list);
+		CHECK(recorder.messages.empty());
+		CHECK(frames.groupSize(0) == 2);
+		CHECK(DSS::Group::whichGroupContains(first) == 0);
+	}
+	CHECK(fs::current_path() == oldDirectory);
+
+	frames.clear();		// Which files are loaded is remembered outside the list
+}
+
 TEST_CASE("There is only one reference frame for all the groups", "[Register][FileList]")
 {
 	QTemporaryDir directory;

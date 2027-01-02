@@ -87,6 +87,9 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
 11. Bug fix: In batch stacking, after a file list with several groups the Main Group files of the next list could be put
     in another group.
 
+12. Bug fix: On macOS and Linux, files could be reported as missing when loading a file list that was saved in a folder
+    reached through a symbolic link.
+
 Changes for DeepSkyStacker 6.3.2
 ================================
 
