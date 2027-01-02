@@ -966,7 +966,13 @@ inline void Avx256Stacking::getAvxEntropy(__m256& redEntropy, __m256& greenEntro
 		}
 	};
 
+	// The last vector of a row can extend past the right edge of the image, up to a square that doesn't
+	// exist.  These pixels aren't accumulated, but on the last row of squares their entropies would be
+	// read from after the end of the data, so they must be masked out here as well.
+	const __m256i isValidSquareX = _mm256_cmpgt_epi32(vnrSquaresX, vsquareNdxX);
+
 	// Square 0
+	const __m256 mask0 = _mm256_castsi256_ps(isValidSquareX);
 	const __m256 vd0 = vdistanceTo(vsquareCenterX, vsquareCenterY);
 	// Square 1
 	const __m256i usePreviousSquare = _mm256_castps_si256(_mm256_cmp_ps(vsquareCenterX, vx, 30)); // IF x left of square center -> take previous square ELSE take next square.
@@ -980,7 +986,8 @@ inline void Avx256Stacking::getAvxEntropy(__m256& redEntropy, __m256& greenEntro
 	// Square 2
 	const __m256i useUpperSquare = _mm256_castps_si256(_mm256_cmp_ps(vsquareCenterY, vy, 30)); // IF y above square center -> take upper square ELSE take lower square.
 	const __m256i vndxY = _mm256_add_epi32(vsquareNdxY, _mm256_blendv_epi8(_mm256_set1_epi32(1), useUpperSquare, useUpperSquare));
-	const __m256 mask2 = _mm256_castsi256_ps(_mm256_andnot_si256(_mm256_cmpgt_epi32(_mm256_setzero_si256(), vndxY), _mm256_cmpgt_epi32(vnrSquaresY, vndxY))); // Check bounds of new square index.
+	const __m256 mask2 = _mm256_castsi256_ps(_mm256_and_si256(isValidSquareX,
+		_mm256_andnot_si256(_mm256_cmpgt_epi32(_mm256_setzero_si256(), vndxY), _mm256_cmpgt_epi32(vnrSquaresY, vndxY)))); // Check bounds of new square index.
 	const __m256 vd2 = _mm256_blendv_ps(
 		_mm256_set1_ps(3e5f),
 		vdistanceTo(vsquareCenterX, _mm256_blendv_ps(_mm256_add_ps(vsquareCenterY, vsquareSize), _mm256_sub_ps(vsquareCenterY, vsquareSize), _mm256_castsi256_ps(useUpperSquare))),
@@ -995,7 +1002,7 @@ inline void Avx256Stacking::getAvxEntropy(__m256& redEntropy, __m256& greenEntro
 	if constexpr (ISRGB)
 	{
 		// Entropies of square0, square1, square2
-		const auto [vr0, vg0, vb0] = vgetEntropy(vsquareNdxX, vsquareNdxY, _mm256_castsi256_ps(_mm256_set1_epi32(0xffffffff)));
+		const auto [vr0, vg0, vb0] = vgetEntropy(vsquareNdxX, vsquareNdxY, mask0);
 		const auto [vr1, vg1, vb1] = vgetEntropy(vndxX, vsquareNdxY, mask1);
 		const auto [vr2, vg2, vb2] = vgetEntropy(vsquareNdxX, vndxY, mask2);
 		redEntropy = _mm256_div_ps(_mm256_fmadd_ps(vw0, vr0, _mm256_fmadd_ps(vw1, vr1, _mm256_mul_ps(vw2, vr2))), vdenom);
@@ -1005,7 +1012,7 @@ inline void Avx256Stacking::getAvxEntropy(__m256& redEntropy, __m256& greenEntro
 	else
 	{
 		// Entropies of square0, square1, square2
-		const __m256 vr0 = vgetEntropy(vsquareNdxX, vsquareNdxY, _mm256_castsi256_ps(_mm256_set1_epi32(0xffffffff)));
+		const __m256 vr0 = vgetEntropy(vsquareNdxX, vsquareNdxY, mask0);
 		const __m256 vr1 = vgetEntropy(vndxX, vsquareNdxY, mask1);
 		const __m256 vr2 = vgetEntropy(vsquareNdxX, vndxY, mask2);
 		redEntropy = _mm256_div_ps(_mm256_fmadd_ps(vw0, vr0, _mm256_fmadd_ps(vw1, vr1, _mm256_mul_ps(vw2, vr2))), vdenom);
