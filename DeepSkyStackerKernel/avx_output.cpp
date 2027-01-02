@@ -122,6 +122,21 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 		const __m256d pd = _mm256_cvtps_pd(colorValue);
 		return _mm256_fmadd_pd(pd, pd, accumulator);
 	};
+	// For float pixels the sums have to be double.  Sigma is the small difference between two
+	// large numbers, so the rounding error of a float sum can make it nearly 0 if the values
+	// are close together.  Then they are all out of range, and the result is a black pixel.
+	// Sums of integers don't need that: for up to 256 frames they are exact.
+	constexpr bool UseDouble = std::is_same_v<T, float>;
+	const auto sigmaDouble = [](const __m256d sumLo, const __m256d sumHi, const __m256d sumSqLo, const __m256d sumSqHi, const __m256 N) -> __m256
+	{
+		const auto variance = [](const __m256d sum, const __m256d sumSq, const __m256d n) -> __m128
+		{
+			return _mm256_cvtpd_ps(_mm256_div_pd(_mm256_sub_pd(sumSq, _mm256_div_pd(_mm256_mul_pd(sum, sum), n)), n));
+		};
+		const __m128 lo = variance(sumLo, sumSqLo, _mm256_cvtps_pd(_mm256_castps256_ps128(N)));
+		const __m128 hi = variance(sumHi, sumSqHi, _mm256_cvtps_pd(_mm256_extractf128_ps(N, 1)));
+		return _mm256_sqrt_ps(_mm256_insertf128_ps(_mm256_castps128_ps256(lo), hi, 1));
+	};
 	const auto sigma = [](const __m256 sum, const __m256d sumSqLo, const __m256d sumSqHi, const __m256 N) -> __m256
 	{
 		// Sigma² = sumSquared / N - µ² = 1/N * (sumSquared - sum² / N)
@@ -289,6 +304,8 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 				__m256d sumSq2 = _mm256_setzero_pd();
 				__m256d sumSq3 = _mm256_setzero_pd();
 				__m256d sumSq4 = _mm256_setzero_pd();
+				std::array<__m256d, 4> doubleSums; // Only for float pixels
+				doubleSums.fill(_mm256_setzero_pd());
 
 				if constexpr (Method == MedianKappaSigma)
 				{
@@ -326,6 +343,18 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 					sumSq2 = accumulateSquared(sumSq2, _mm256_extractf128_ps(lo8, 1));
 					sumSq3 = accumulateSquared(sumSq3, _mm256_castps256_ps128(hi8));
 					sumSq4 = accumulateSquared(sumSq4, _mm256_extractf128_ps(hi8, 1));
+					if constexpr (UseDouble)
+					{
+						doubleSums[0] = _mm256_add_pd(doubleSums[0], _mm256_cvtps_pd(_mm256_castps256_ps128(lo8)));
+						doubleSums[1] = _mm256_add_pd(doubleSums[1], _mm256_cvtps_pd(_mm256_extractf128_ps(lo8, 1)));
+						doubleSums[2] = _mm256_add_pd(doubleSums[2], _mm256_cvtps_pd(_mm256_castps256_ps128(hi8)));
+						doubleSums[3] = _mm256_add_pd(doubleSums[3], _mm256_cvtps_pd(_mm256_extractf128_ps(hi8, 1)));
+					}
+				}
+				if constexpr (UseDouble)
+				{
+					sum1 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm256_cvtpd_ps(doubleSums[0])), _mm256_cvtpd_ps(doubleSums[1]), 1);
+					sum2 = _mm256_insertf128_ps(_mm256_castps128_ps256(_mm256_cvtpd_ps(doubleSums[2])), _mm256_cvtpd_ps(doubleSums[3]), 1);
 				}
 				// Calc the new averages
 				const __m256 noValuesMask1 = _mm256_cmp_ps(N1, _mm256_setzero_ps(), 0);
@@ -333,8 +362,17 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 				my1 = _mm256_blendv_ps(_mm256_div_ps(sum1, N1), _mm256_setzero_ps(), noValuesMask1); // Low 8 floats. Set 0 where N==0.
 				my2 = _mm256_blendv_ps(_mm256_div_ps(sum2, N2), _mm256_setzero_ps(), noValuesMask2); // Hi 8 floats. Set 0 where N==0.
 				// Update lower and upper bound with new µ +- kappa * sigma
-				const __m256 sigma1 = sigma(sum1, sumSq1, sumSq2, N1);
-				const __m256 sigma2 = sigma(sum2, sumSq3, sumSq4, N2);
+				__m256 sigma1, sigma2;
+				if constexpr (UseDouble)
+				{
+					sigma1 = sigmaDouble(doubleSums[0], doubleSums[1], sumSq1, sumSq2, N1);
+					sigma2 = sigmaDouble(doubleSums[2], doubleSums[3], sumSq3, sumSq4, N2);
+				}
+				else
+				{
+					sigma1 = sigma(sum1, sumSq1, sumSq2, N1);
+					sigma2 = sigma(sum2, sumSq3, sumSq4, N2);
+				}
 				upperBound1 = _mm256_blendv_ps(_mm256_fmadd_ps(sigma1, kappa, my1), _mm256_setzero_ps(), noValuesMask1); // Set 0 where N==0.
 				upperBound2 = _mm256_blendv_ps(_mm256_fmadd_ps(sigma2, kappa, my2), _mm256_setzero_ps(), noValuesMask2);
 				lowerBound1 = _mm256_blendv_ps(_mm256_fnmadd_ps(sigma1, kappa, my1), _mm256_set1_ps(1.0f), noValuesMask1); // Set 1 where N==0.
@@ -343,27 +381,26 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 			_mm256_storeu_ps(pOut     + static_cast<size_t>(line) * outputWidth, my1);
 			_mm256_storeu_ps(pOut + 8 + static_cast<size_t>(line) * outputWidth, my2);
 		}
-		// Rest of line
+		// Rest of line: the same steps as above, for one pixel at a time.
 		for (int n = nrVectors * 16; n < width; ++n, ++pOut)
 		{
-			float lowerBound = 1.0f;
-			float upperBound = static_cast<float>(std::numeric_limits<T>::max());
+			float lowerBound = 0.0f;
+			float upperBound = initialUpperBound();
 			float my = 0.0f;
-
-			//float median = 0.0f;
+			float median = 0.0f;
 
 			if constexpr (Method == MedianKappaSigma)
 				initMedianData(n + colorOffset, 1); // 1 = only 1 pixel.
 
 			for (int iteration = 0; iteration < std::get<1>(parameters); ++iteration)
 			{
-				float sum{ 0.0f };
+				double sum{ 0.0 };
 				float N{ 0.0f };
-				float sumSq{ 0.0f };
+				double sumSq{ 0.0 };
 
 				if constexpr (Method == MedianKappaSigma)
 				{
-					//median = quickMedian(0, lowerBound, upperBound, median);
+					median = quickMedian(0, lowerBound, upperBound, median);
 					N = static_cast<float>(sizes[0]);
 				}
 
@@ -383,15 +420,15 @@ int AvxOutputComposition::doProcessMedianKappaSigma(const int line, std::vector<
 					}
 
 					sum += colorValue;
-					sumSq += colorValue * colorValue;
+					sumSq += static_cast<double>(colorValue) * colorValue;
 				}
-				my = (N == 0.0f ? 0.0f : (sum / N));
-				if (N == 0.0f || N == static_cast<float>(nrLightframes))
+				my = (N == 0.0f ? 0.0f : static_cast<float>(sum / N));
+				if (N == 0.0f)
 					break;
-				const float sig = sqrtf(sumSq / N - my * my);
-				const float sigmakappa = sig * static_cast<float>(std::get<0>(parameters));
-				lowerBound = my - sigmakappa;
-				upperBound = my + sigmakappa;
+				const float sig = std::sqrt(static_cast<float>((sumSq - sum * sum / N) / N));
+				const float scalarKappa = static_cast<float>(std::get<0>(parameters));
+				lowerBound = std::fma(-sig, scalarKappa, my);
+				upperBound = std::fma(sig, scalarKappa, my);
 			}
 			*(pOut + static_cast<size_t>(line) * outputWidth) = my;
 		}

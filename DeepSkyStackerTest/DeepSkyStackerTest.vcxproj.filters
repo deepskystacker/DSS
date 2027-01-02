@@ -99,6 +99,9 @@
     <ClCompile Include="SkyResamplerTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="AvxOutputTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MasterReuseTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

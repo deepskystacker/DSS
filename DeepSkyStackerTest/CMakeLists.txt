@@ -43,6 +43,7 @@ set(Source_Files
     "SkyBackGroupTest.cpp"
     "StarFluxTest.cpp"
     "SkyResamplerTest.cpp"
+    "AvxOutputTest.cpp"
     "TimeStampTest.cpp"
     "ChannelCombinationTest.cpp"
     "CompatibilityTest.cpp"
