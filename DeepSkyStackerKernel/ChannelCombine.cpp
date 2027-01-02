@@ -12,10 +12,6 @@ namespace DSS
 {
 	namespace
 	{
-		// The brightest value a picture can have (65535 in 16 bits), in the units of GetPixel()
-		// and SetPixel().  It is what is saved as 1.0 (DATAMAX) in a floating point FITS file.
-		constexpr double FullScale = 65535.0 / 256.0;
-
 		// The pixel values as floats in rows of Width(), for the grey bitmaps
 		// of the stacks.  Values are in the range of the bitmap's GetPixel
 		// (so for a 16 bit bitmap 0..256).
@@ -160,6 +156,24 @@ namespace DSS
 		return MadToSigma * medianAbsoluteDeviation(samplePixels(plane), level);
 	}
 
+	double signalRatio(const std::span<const float> reference, const double referenceNoise, const std::span<const float> plane, const double noise)
+	{
+		const size_t count = std::min(reference.size(), plane.size());
+		const size_t step = sampleStep(count);
+		double numerator = 0.0, denominator = 0.0;
+		for (size_t i = 0; i < count; i += step)
+		{
+			if (reference[i] > 2 * referenceNoise && plane[i] > 2 * noise)
+			{
+				numerator += static_cast<double>(reference[i]) * plane[i];
+				denominator += static_cast<double>(plane[i]) * plane[i];
+			}
+		}
+		// Least squares through the origin: minimises sum((reference - factor * plane)^2).
+		// Only pixels well above the noise in both are used, as the noise would bias it
+		return denominator > 0.0 ? numerator / denominator : 0.0;
+	}
+
 	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes)
 	{
 		if (planes.empty())
@@ -184,21 +198,7 @@ namespace DSS
 			double factor = 1.0;
 			const double noise = skyNoise(plane, 0.0);
 			if (p > 0)
-			{
-				const size_t step = sampleStep(count);
-				double numerator = 0.0, denominator = 0.0;
-				for (size_t i = 0; i < count; i += step)
-				{
-					if (planes.front()[i] > 2 * referenceNoise && plane[i] > 2 * noise)
-					{
-						numerator += static_cast<double>(planes.front()[i]) * plane[i];
-						denominator += static_cast<double>(plane[i]) * plane[i];
-					}
-				}
-				// Least squares through the origin: minimises sum((first - factor * plane)^2).
-				// Only pixels well above the noise in both are used, as the noise would bias it
-				factor = denominator > 0.0 ? numerator / denominator : 0.0;
-			}
+				factor = signalRatio(planes.front(), referenceNoise, plane, noise);
 			// A plane with no signal in common with the first, or no noise (it is empty), is left out.
 			// Scaling the plane by factor scales its noise by the same, hence factor^2 * noise^2.
 			if (factor > 0.0 && noise > 0.0)
@@ -223,6 +223,55 @@ namespace DSS
 				result[i] += static_cast<float>(scale * planes[p][i]);
 		}
 		return result;
+	}
+
+	void scaleToLuminance(std::array<std::vector<float>, 3>& colour, const std::span<const float> luminance,
+		const std::array<double, 3>& coefficients, const double blend)
+	{
+		const size_t count = luminance.size();
+
+		// LRGB: keep the colour (the ratios between R, G and B) of the colour image, but
+		// take the brightness from the luminance, which usually has more signal as it is
+		// taken without a filter, and often at a better resolution.
+		const auto& [cr, cg, cb] = coefficients;
+
+		const auto brightness = [&](const size_t i) { return cr * colour[0][i] + cg * colour[1][i] + cb * colour[2][i]; };
+
+		// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale.
+		// The L filter passes much more light than R, G or B, so is nowhere near the same level.
+		const size_t step = sampleStep(count);
+		double sumL = 0, sumY = 0, sumLL = 0, sumLY = 0, n = 0;
+		for (size_t i = 0; i < count; i += step)
+		{
+			const double l = luminance[i];
+			const double y = brightness(i);
+			sumL += l; sumY += y; sumLL += l * l; sumLY += l * y; n += 1;
+		}
+		const double variance = sumLL - sumL * sumL / n;
+		const double slope = variance > 0.0 ? (sumLY - sumL * sumY / n) / variance : 1.0;
+		const double offset = (sumY - slope * sumL) / n;
+
+		std::vector<float> yPlane(count);
+		for (size_t i = 0; i < count; ++i)
+			yPlane[i] = static_cast<float>(brightness(i));
+		// Below the floor the brightness is just noise, and the ratio of two noisy numbers is
+		// meaningless (or infinite when the brightness is 0).  The 1e-3 is for an empty picture.
+		const double floorValue = std::max(skyNoise(yPlane, 0.0), 1e-3);
+
+		for (size_t i = 0; i < count; ++i)
+		{
+			const double y = yPlane[i];
+			// New brightness, and the factor that takes the colour from the old one to it
+			const double newY = (1.0 - blend) * y + blend * (slope * luminance[i] + offset);
+			// The cap stops a star that is bright in L but nearly black in the colour from
+			// being scaled up into a bright, noisy dot
+			const double ratio = std::clamp(newY / std::max(y, floorValue), 0.0, 20.0);
+			// Leave the faint background alone, as the ratio of two noisy numbers is just noise
+			const double t = std::clamp((y - floorValue) / (2.0 * floorValue), 0.0, 1.0);
+			const double factor = 1.0 + t * (ratio - 1.0);
+			for (auto& plane : colour)
+				plane[i] = static_cast<float>(plane[i] * factor);
+		}
 	}
 
 	std::shared_ptr<CMemoryBitmap> combineChannels(const ChannelCombinationSettings& settings, const std::vector<FilterStack>& filterStacks,
@@ -323,51 +372,7 @@ namespace DSS
 		const double pedestal = 3.0 * (skyNoise(colour[0], 0.0) + skyNoise(colour[1], 0.0) + skyNoise(colour[2], 0.0)) / 3.0;
 
 		if (wantLuminance && luminance.size() == count)
-		{
-			// LRGB: keep the colour (the ratios between R, G and B) of the colour image, but
-			// take the brightness from the luminance, which usually has more signal as it is
-			// taken without a filter, and often at a better resolution.
-			const auto& [cr, cg, cb] = settings.luminanceCoefficients;
-
-			const auto brightness = [&](const size_t i) { return cr * colour[0][i] + cg * colour[1][i] + cb * colour[2][i]; };
-
-			// Fit the luminance to the brightness of the colours (y = a * l + b), so the two have the same scale.
-			// The L filter passes much more light than R, G or B, so is nowhere near the same level.
-			const size_t step = sampleStep(count);
-			double sumL = 0, sumY = 0, sumLL = 0, sumLY = 0, n = 0;
-			for (size_t i = 0; i < count; i += step)
-			{
-				const double l = luminance[i];
-				const double y = brightness(i);
-				sumL += l; sumY += y; sumLL += l * l; sumLY += l * y; n += 1;
-			}
-			const double variance = sumLL - sumL * sumL / n;
-			const double slope = variance > 0.0 ? (sumLY - sumL * sumY / n) / variance : 1.0;
-			const double offset = (sumY - slope * sumL) / n;
-
-			std::vector<float> yPlane(count);
-			for (size_t i = 0; i < count; ++i)
-				yPlane[i] = static_cast<float>(brightness(i));
-			// Below the floor the brightness is just noise, and the ratio of two noisy numbers is
-			// meaningless (or infinite when the brightness is 0).  The 1e-3 is for an empty picture.
-			const double floorValue = std::max(skyNoise(yPlane, 0.0), 1e-3);
-			const double blend = settings.luminanceBlend;
-
-			for (size_t i = 0; i < count; ++i)
-			{
-				const double y = yPlane[i];
-				// New brightness, and the factor that takes the colour from the old one to it
-				const double newY = (1.0 - blend) * y + blend * (slope * luminance[i] + offset);
-				// The cap stops a star that is bright in L but nearly black in the colour from
-				// being scaled up into a bright, noisy dot
-				const double ratio = std::clamp(newY / std::max(y, floorValue), 0.0, 20.0);
-				// Leave the faint background alone, as the ratio of two noisy numbers is just noise
-				const double t = std::clamp((y - floorValue) / (2.0 * floorValue), 0.0, 1.0);
-				const double factor = 1.0 + t * (ratio - 1.0);
-				for (auto& plane : colour)
-					plane[i] = static_cast<float>(plane[i] * factor);
-			}
-		}
+			scaleToLuminance(colour, luminance, settings.luminanceCoefficients, settings.luminanceBlend);
 
 		// The luminance, or multipliers that add up to more than 1, can take a bright star over
 		// full scale.  A float bitmap would hold that, but not a valid file: the FITS writer says

@@ -180,6 +180,9 @@ private:
 	// solutions and resampled to resultGrid (see MixedStack.h)
 	bool isMixedStack{ false };
 	DSS::WCSInfo resultGrid{};
+	// Colour and mono lights of a mixed stack are stacked separately.  True while only the colour lights
+	// are stacked, false for the mono ones, and nullopt for all of them.
+	std::optional<bool> stackedKind{};
 
 	std::mutex mutex;
 
@@ -231,6 +234,8 @@ private:
 	bool	alignRemainingMosaicFrames(int nrBitmaps);
 	bool	prepareMixedStack(const CAllStackingTasks& tasks);
 	void	computeMixedOffsets();
+	bool	isStackedNow(const LightFrameInfo& light) const;
+	bool	stackColourAndMono(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap);
 	DSS::WCSInfo makeGrid(double pixelSizeMultiplier, const DSSRect& rect) const;
 	bool	matchMosaicSky(CAllStackingTasks& tasks);
 	bool	isLightFrameStackable(const fs::path& file) const;

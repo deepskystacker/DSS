@@ -111,6 +111,9 @@
     <ClCompile Include="MixedStackTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="MonoLuminanceTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MasterReuseTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

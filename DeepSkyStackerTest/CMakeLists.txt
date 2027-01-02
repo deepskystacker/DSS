@@ -47,6 +47,7 @@ set(Source_Files
     "FineAlignmentTest.cpp"
     "FrameCoverageTest.cpp"
     "MixedStackTest.cpp"
+    "MonoLuminanceTest.cpp"
     "TimeStampTest.cpp"
     "ChannelCombinationTest.cpp"
     "CompatibilityTest.cpp"

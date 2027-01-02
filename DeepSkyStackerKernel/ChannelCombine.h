@@ -34,6 +34,9 @@
 **
 **
 ****************************************************************************/
+#include <array>
+#include <span>
+#include <vector>
 #include "ChannelCombinationSettings.h"
 #include "DSSProgressFwd.h"
 
@@ -41,6 +44,10 @@ class CMemoryBitmap;
 
 namespace DSS
 {
+	// The brightest value a picture can have (65535 in 16 bits), in the units of GetPixel()
+	// and SetPixel().  It is what is saved as 1.0 (DATAMAX) in a floating point FITS file.
+	inline constexpr double FullScale = 65535.0 / 256.0;
+
 	// The stacked, grey image of all the frames taken through one filter.
 	// All the stacks that are combined must be the same size and already
 	// aligned with each other, as they are stacked onto one reference frame.
@@ -81,6 +88,12 @@ namespace DSS
 	double skyNoise(std::span<const float> plane, double level);
 
 	//
+	// What a plane has to be multiplied by to have the same signal as the reference.  The sky must have
+	// been subtracted from both.  Returns 0 if they have no signal in common.
+	//
+	double signalRatio(std::span<const float> reference, double referenceNoise, std::span<const float> plane, double noise);
+
+	//
 	// Luminance made from the (sky subtracted) stacks when there are no luminance frames.
 	// Each stack is scaled to the signal level of the first, then weighted by 1 / noise^2
 	// so that the result has the best signal to noise ratio.  (An unweighted average
@@ -88,6 +101,15 @@ namespace DSS
 	// the same size, any that aren't are ignored.
 	//
 	std::vector<float> syntheticLuminance(const std::vector<std::vector<float>>& planes);
+
+	//
+	// Makes the brightness of a colour image, which is the sum of its planes multiplied by the coefficients,
+	// follow the luminance and keeps the ratios between the colours.  The luminance can have any scale.  The
+	// sky must have been subtracted from all the planes, and the faint background isn't changed.
+	// blend is 1 to use only the luminance for the brightness, and 0 for only that of the colours.
+	//
+	void scaleToLuminance(std::array<std::vector<float>, 3>& colour, std::span<const float> luminance,
+		const std::array<double, 3>& coefficients, double blend);
 
 	//
 	// Combines the stacks as the settings say.  The result is a colour bitmap.

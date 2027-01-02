@@ -274,6 +274,7 @@
     <ClCompile Include=".\FineAlignment.cpp" />
     <ClCompile Include=".\FrameCoverage.cpp" />
     <ClCompile Include=".\MixedStack.cpp" />
+    <ClCompile Include=".\MonoLuminance.cpp" />
     <ClCompile Include="GradientRemoval.cpp" />
     <ClCompile Include="PhotometricColour.cpp" />
     <ClCompile Include=".\RobustStatistics.cpp" />
@@ -382,6 +383,7 @@
     <ClInclude Include=".\FineAlignment.h" />
     <ClInclude Include=".\FrameCoverage.h" />
     <ClInclude Include=".\MixedStack.h" />
+    <ClInclude Include=".\MonoLuminance.h" />
     <ClInclude Include="CatmullRom.h" />
     <ClInclude Include="LeastSquares.h" />
     <ClInclude Include="PhotometricColour.h" />

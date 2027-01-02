@@ -741,13 +741,20 @@ namespace DSS
 
 		// Registering can take a long time, so report now what would only stop the stacking later
 		QStringList problems = mixedStackSettingProblems();
-		bool anyMono = false, anyColour = false;
+		bool anyColour = false;
+		QStringList monoFilters;
 		for (const auto& group : imageGroups)
 			for (auto it = group.pictures->cbegin(); it != group.pictures->cend(); ++it)
-				if (it->m_bChecked == Qt::Checked && it->IsLightFrame())
-					(isColourLight(*it) ? anyColour : anyMono) = true;
-		if (const QString colours = mixedColourProblem(anyMono, anyColour); !colours.isEmpty())
-			problems << colours;
+			{
+				if (it->m_bChecked != Qt::Checked || !it->IsLightFrame())
+					continue;
+				if (isColourLight(*it))
+					anyColour = true;
+				else
+					monoFilters << it->m_filterName;
+			}
+		if (const QString filters = mixedFilterProblem(anyColour, monoFilters); !filters.isEmpty())
+			problems << filters;
 		return problems.isEmpty() ? QString{} : reason + "\n\n" + problems.join("\n\n");
 	}
 

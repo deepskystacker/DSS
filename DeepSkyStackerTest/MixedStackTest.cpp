@@ -1,12 +1,15 @@
 ﻿#include "pch.h"
 #include "catch_amalgamated.hpp"
 
+#include <array>
 #include <numbers>
+#include <random>
 #include <set>
 #include <QAbstractTableModel>	// FrameList.h needs it
 #include <QTemporaryDir>
 #include "DSSProgress.h"
 #include "FrameList.h"
+#include "ColorBitmap.h"
 #include "GrayBitmap.h"
 #include "MixedStack.h"
 #include "RegisterEngine.h"
@@ -80,12 +83,17 @@ namespace
 		DSSBase* previous;
 	};
 
+	// The brightness of the stars in red, green and blue, compared with a mono light.  Their sum is 3.
+	constexpr std::array<double, 3> Colours{ 1.5, 1.0, 0.5 };
+
 	struct Options
 	{
 		bool solved{ true };
 		bool measured{ true };	// Registered by a version that looks for the distortion
 		double quality{ 100.0 };
 		double brightness{ 1.0 };
+		bool colour{ false };			// See Colours
+		double noise{ 0.0 };
 		double solutionError{ 0.0 };	// Pixels, in x and y
 		bool stars{ true };				// Whether it has stars to correct that with
 	};
@@ -95,6 +103,7 @@ namespace
 	{
 		QTemporaryDir directory;
 		int count{ 0 };
+		std::mt19937 random{ 4711 };
 
 	public:
 		Workspace workspace;
@@ -130,17 +139,30 @@ namespace
 			const std::string name = "image" + std::to_string(++count);
 			const fs::path folder{ directory.path().toStdU16String() };
 			const fs::path file = folder / (name + ".tif");
-			C32BitFloatGrayBitmap bitmap;
+			C32BitFloatGrayBitmap grey;
+			C96BitFloatColorBitmap rgb;
+			CMemoryBitmap& bitmap = options.colour ? static_cast<CMemoryBitmap&>(rgb) : grey;
 			REQUIRE(bitmap.Init(setup.width, setup.height));
+			std::normal_distribution<double> noise{ 0.0, 1.0 };
 			for (int j = 0; j < setup.height; ++j)
 			{
 				for (int i = 0; i < setup.width; ++i)
 				{
 					const auto [ra, dec] = solution.pixelToWorld(i, j);
-					bitmap.SetPixel(static_cast<size_t>(i), static_cast<size_t>(j), options.brightness * skyAt(ra, dec));
+					const double value = skyAt(ra, dec);
+					const auto x = static_cast<size_t>(i);
+					const auto y = static_cast<size_t>(j);
+					const auto make = [&](const double factor)
+					{
+						return options.brightness * (SkyLevel + factor * (value - SkyLevel)) + options.noise * noise(random);
+					};
+					if (options.colour)
+						bitmap.SetPixel(x, y, make(Colours[0]), make(Colours[1]), make(Colours[2]));
+					else
+						bitmap.SetPixel(x, y, make(1.0));
 				}
 			}
-			REQUIRE(WriteTIFF(file, &bitmap, nullptr, TF_32BITGRAYFLOAT, TC_NONE));
+			REQUIRE(WriteTIFF(file, &bitmap, nullptr, options.colour ? TF_32BITRGBFLOAT : TF_32BITGRAYFLOAT, TC_NONE));
 			if (type == PICTURETYPE_LIGHTFRAME)
 			{
 				RegisteredFrame registered;
@@ -327,11 +349,83 @@ TEST_CASE("What prevents a mixed stack is reported", "[MixedStack]")
 	}
 }
 
-TEST_CASE("Monochrome and colour lights aren't mixed yet", "[MixedStack]")
+TEST_CASE("Which filters of mono lights can be stacked with colour lights", "[MixedStack]")
 {
-	CHECK(DSS::mixedColourProblem(true, false).isEmpty());
-	CHECK(DSS::mixedColourProblem(false, true).isEmpty());
-	CHECK_FALSE(DSS::mixedColourProblem(true, true).isEmpty());
+	CHECK(DSS::mixedFilterProblem(true, {}).isEmpty());
+	CHECK(DSS::mixedFilterProblem(true, { "", "L", "luminance", " Lum " }).isEmpty());
+	// Without colour lights the mono lights aren't used as luminance
+	CHECK(DSS::mixedFilterProblem(false, { "Ha" }).isEmpty());
+	const QString problem = DSS::mixedFilterProblem(true, { "Ha", "", "OIII", "ha" });
+	CHECK(problem.contains("Ha, OIII"));
+	// Each is named once
+	CHECK_FALSE(problem.contains("OIII, "));
+}
+
+TEST_CASE("Mono lights are the luminance of colour lights in a mixed stack", "[MixedStack]")
+{
+	const auto method = GENERATE(MBP_AVERAGE, MBP_SIGMACLIP);
+	const bool referenceIsMono = GENERATE(true, false);
+	CAPTURE(method, referenceIsMono);
+	MixedList list;
+	list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(method));
+	// The mono lights are much brighter.  Kappa-sigma clipping would reject one of the two kinds if
+	// they were stacked together.
+	constexpr Setup Mono{ 160, 120, 2.0, 90.0 };
+	// One of the stars is south of these
+	constexpr Setup Colour{ 160, 120, 2.0, 0.0, 90.0 };
+	for (int i = 0; i < 4; ++i)
+	{
+		list.add(1, Colour, { .quality = referenceIsMono ? 100.0 : 200.0, .colour = true, .noise = 2.0 });
+		list.add(2, Mono, { .quality = referenceIsMono ? 200.0 : 100.0, .brightness = 1.8, .noise = 0.5 });
+	}
+	REQUIRE(list.check().mixed);
+	REQUIRE(list.check().problem.isEmpty());
+
+	MessageRecorder recorder;
+	CStackingEngine engine;
+	const auto result = list.stack(engine);
+	REQUIRE(result != nullptr);
+	CHECK(recorder.messages.isEmpty());
+	CHECK_FALSE(result->IsMonochrome());
+	CHECK(result->GetNrFrames() == 8);
+
+	const DSS::WCSInfo solution = solutionOf(referenceIsMono ? Mono : Colour);
+	double errorSum = 0.0;
+	int nrBright = 0, nrMono = 0;
+	for (int j = 3; j < result->Height() - 3; ++j)
+	{
+		for (int i = 3; i < result->Width() - 3; ++i)
+		{
+			const auto [ra, dec] = solution.pixelToWorld(i, j);
+			const double signal = skyAt(ra, dec) - SkyLevel;
+			double red = 0.0, green = 0.0, blue = 0.0;
+			result->GetPixel(static_cast<size_t>(i), static_cast<size_t>(j), red, green, blue);
+			REQUIRE(red + green + blue > 0.0);
+			const auto position = solutionOf(Colour).worldToPixel(ra, dec);
+			const auto [x, y] = *position;
+			const bool hasColour = x > 1.5 && y > 1.5 && x < Colour.width - 2.5 && y < Colour.height - 2.5;
+			if (signal < 30.0)
+				continue;
+			if (hasColour)
+			{
+				// The colours are kept
+				++nrBright;
+				errorSum += std::abs((red + green + blue) / 3.0 - SkyLevel - signal) / signal;
+				CHECK((red - SkyLevel) / (green - SkyLevel) == Catch::Approx(1.5).margin(0.25));
+				CHECK((blue - SkyLevel) / (green - SkyLevel) == Catch::Approx(0.5).margin(0.2));
+			}
+			else if (x < -1.5 || y < -1.5 || x > Colour.width + 0.5 || y > Colour.height + 0.5)
+			{
+				++nrMono;
+				CHECK(red - green == Catch::Approx(0.0).margin(0.6));
+				CHECK(red - SkyLevel == Catch::Approx(signal).epsilon(0.1));
+			}
+		}
+	}
+	CHECK(nrBright > 100);
+	if (referenceIsMono)
+		CHECK(nrMono > 10);
+	CHECK(errorSum / nrBright < 0.03);
 }
 
 TEST_CASE("Lights of two setups are stacked at the same place in the sky", "[MixedStack]")

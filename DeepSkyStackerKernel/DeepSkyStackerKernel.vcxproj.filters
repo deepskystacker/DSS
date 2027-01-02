@@ -83,6 +83,9 @@
     <ClCompile Include=".\MixedStack.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include=".\MonoLuminance.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="GradientRemoval.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -359,6 +362,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include=".\MixedStack.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include=".\MonoLuminance.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CatmullRom.h">

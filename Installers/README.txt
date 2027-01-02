@@ -28,9 +28,11 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
     - If you don't choose a reference frame, the best light frame of the camera and telescope with the finest image
       scale is used.   The percentage of frames to stack applies to each camera and telescope separately.
     - Bayer Drizzle is replaced by bilinear interpolation for these stacks.
-    - Not possible yet: Mosaic mode, different cameras or telescopes for the same filter in Channel Combination, and
-      stacking monochrome and colour light frames together.   The Entropy Weighted Average and comet stacking can't be
-      used either.   A message is displayed in each case.
+    - Monochrome and colour light frames can be stacked together.   The monochrome ones are used as luminance, so they
+      reduce the noise and add detail without diluting the colours.   They must have been taken without a filter or
+      with a luminance filter.
+    - Not possible yet: Mosaic mode, and different cameras or telescopes for the same filter in Channel Combination.
+      The Entropy Weighted Average and comet stacking can't be used either.   A message is displayed in each case.
     - The brightness of the images isn't matched yet, so if it differs much between the cameras or telescopes the
       result may not be good, particularly with the Kappa-Sigma methods.
 

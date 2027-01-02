@@ -9,6 +9,7 @@
 #include "MixedStack.h"
 #include "FrameCoverage.h"
 #include "SkyResampler.h"
+#include "MonoLuminance.h"
 #include "PixelTransform.h"
 #include "EntropyInfo.h"
 #include "TIFFUtil.h"
@@ -1349,6 +1350,8 @@ void CStackingEngine::GetResultDateTime()
 
 void CStackingEngine::GetResultExtraInfo()
 {
+	// StackAll(), which calls this, can be run twice for one result
+	m_ExtraInfo.m_vExtras.clear();
 	const auto& extraVector = bitmapsToStack[0].m_ExtraInfo.m_vExtras;
 
 	for (size_t i = 0; i < extraVector.size(); i++)
@@ -2824,6 +2827,17 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 					}
 				}
 
+				// Don't load the master files if none of the lights are wanted this time
+				if (stackedKind.has_value() && pStackingInfo != nullptr && std::ranges::none_of(pStackingInfo->m_pLightTask->m_vBitmaps, [this](const CFrameInfo& frame)
+					{
+						const int index = findBitmapIndex(frame.filePath);
+						return index >= 0 && isStackedNow(bitmapsToStack[static_cast<size_t>(index)]);
+					}))
+				{
+					pStackingInfo->m_pLightTask->m_bDone = true;
+					continue;
+				}
+
 				if (pStackingInfo != nullptr && pStackingInfo->m_pLightTask != nullptr && !pStackingInfo->m_pLightTask->m_vBitmaps.empty())
 				{
 					// Do stack these
@@ -2870,7 +2884,7 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 						if (bitmapNdx < 0)
 							return { {}, -1 };
 						const auto& lightframeInfo = this->bitmapsToStack[bitmapNdx];
-						if (lightframeInfo.m_bDisabled)
+						if (!isStackedNow(lightframeInfo))
 							return { {}, -1 };
 
 						ZTRACE_RUNTIME("StackingEngine: Reading %s", lightframeInfo.filePath.generic_u8string().c_str());
@@ -3099,6 +3113,65 @@ bool CStackingEngine::StackAll(CAllStackingTasks& tasks, std::shared_ptr<CMemory
 
 /* ------------------------------------------------------------------- */
 
+// Whether the light is one of those that StackAll() is to stack
+bool CStackingEngine::isStackedNow(const LightFrameInfo& light) const
+{
+	return !light.m_bDisabled && (!stackedKind.has_value() || DSS::isColourLight(light) == *stackedKind);
+}
+
+//
+// Stacks the lights of a mixed stack.  If there are both colour and mono lights, each kind is stacked by
+// itself, so that they are only compared with their own kind (e.g. by kappa-sigma clipping).  Then the
+// mono stack is used as luminance.
+//
+bool CStackingEngine::stackColourAndMono(CAllStackingTasks& tasks, std::shared_ptr<CMemoryBitmap>& rpBitmap)
+{
+	ZFUNCTRACE_RUNTIME();
+	const auto nrColour = static_cast<int>(std::ranges::count_if(bitmapsToStack,
+		[](const LightFrameInfo& light) { return !light.m_bDisabled && DSS::isColourLight(light); }));
+	const auto nrMono = static_cast<int>(std::ranges::count_if(bitmapsToStack,
+		[](const LightFrameInfo& light) { return !light.m_bDisabled && !DSS::isColourLight(light); }));
+	if (nrColour == 0 || nrMono == 0)
+	{
+		const bool stacked = StackAll(tasks, rpBitmap);
+		if (stacked && m_bChannelAlign)
+			CChannelAlign::AlignChannels(rpBitmap, m_pProgress);
+		return stacked;
+	}
+
+	const auto stackKind = [&](const bool colour, const int nrLights, std::shared_ptr<CMemoryBitmap>& result)
+	{
+		stackedKind = colour;
+		m_lNrCurrentStackable = nrLights;
+		tasks.ResetTasksStatus();
+		if (m_pProgress != nullptr)
+			m_pProgress->beginMain(colour ? QCoreApplication::translate("StackingEngine", "Stacking the colour light frames")
+				: QCoreApplication::translate("StackingEngine", "Stacking the monochrome light frames"), nrLights + 1, true);
+		const bool ok = StackAll(tasks, result);
+		stackedKind.reset();
+		return ok;
+	};
+	std::shared_ptr<CMemoryBitmap> colour, mono;
+	if (!stackKind(true, nrColour, colour) || !stackKind(false, nrMono, mono))
+		return false;
+
+	// The mono lights would hide differences between the colours that this looks for
+	if (m_bChannelAlign)
+		CChannelAlign::AlignChannels(colour, m_pProgress);
+
+	if (!DSS::applyMonoLuminance(*colour, *mono))
+		DSSBase::instance()->reportError(QCoreApplication::translate("StackingEngine",
+			"The monochrome light frames have too little in common with the colour light frames to compare their brightness, so they haven't been used."),
+			"", DSSBase::Severity::Warning);
+	// The second total includes the colour lights
+	colour->SetExposure(m_fTotalExposure);
+	colour->SetNrFrames(nrColour + nrMono);
+	rpBitmap = colour;
+	return true;
+}
+
+/* ------------------------------------------------------------------- */
+
 bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBars* const pProgress, std::shared_ptr<CMemoryBitmap>& rpBitmap)
 {
 	ZFUNCTRACE_RUNTIME();
@@ -3163,7 +3236,7 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 
 			ZTRACE_RUNTIME("CreateCometImage: %s", m_bCreateCometImage ? "true" : "false");
 			std::shared_ptr<CMemoryBitmap> pBitmap;
-			bResult = StackAll(tasks, pBitmap);
+			bResult = isMixedStack ? stackColourAndMono(tasks, pBitmap) : StackAll(tasks, pBitmap);
 			ZTRACE_RUNTIME("StackAll returned %s", bResult ? "true" : "false");
 
 
@@ -3205,7 +3278,8 @@ bool CStackingEngine::StackLightFrames(CAllStackingTasks& tasks, DSS::ProgressBa
 				Add(pBitmap, m_pComet);
 			}
 
-			if (bResult && m_bChannelAlign)
+			// stackColourAndMono() has done this already
+			if (bResult && m_bChannelAlign && !isMixedStack)
 			{
 				CChannelAlign::AlignChannels(pBitmap, m_pProgress);
 			}

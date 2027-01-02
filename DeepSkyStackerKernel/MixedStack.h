@@ -58,8 +58,9 @@ namespace DSS
 	// without a full stop.
 	QStringList mixedStackSettingProblems();
 
-	// The same for lights that can't be used together in a mixed stack, or empty
-	QString mixedColourProblem(bool anyMono, bool anyColour);
+	// The same for the filters of the mono lights, or empty.  If there are colour lights too, the mono
+	// lights are used as luminance, see MonoLuminance.h.  So they can't have any other filter.
+	QString mixedFilterProblem(bool anyColour, const QStringList& monoFilters);
 	bool isColourLight(const CFrameInfo& frame);
 
 	struct MixedStackCheck

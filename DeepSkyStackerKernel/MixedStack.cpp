@@ -37,6 +37,7 @@
 #include <limits>
 #include <map>
 #include "MixedStack.h"
+#include "MonoLuminance.h"
 #include "ColorBitmap.h"
 #include "GrayBitmap.h"
 #include "Multitask.h"
@@ -70,12 +71,19 @@ namespace DSS
 		return problems;
 	}
 
-	QString mixedColourProblem(const bool anyMono, const bool anyColour)
+	QString mixedFilterProblem(const bool anyColour, const QStringList& monoFilters)
 	{
-		if (!anyMono || !anyColour)
+		if (!anyColour)
+			return {};
+		QStringList wrong;
+		for (const QString& filter : monoFilters)
+			if (!isLuminanceFilter(filter) && !wrong.contains(filter.simplified(), Qt::CaseInsensitive))
+				wrong << filter.simplified();
+		if (wrong.isEmpty())
 			return {};
 		return QCoreApplication::translate("StackingEngine",
-			"Monochrome and colour light frames can't be stacked together yet.  Channel combination can be used instead if they have the same filter settings and image size");
+			"When monochrome and colour light frames are stacked together the monochrome ones are used as luminance, which isn't possible with the filter %1.  "
+			"Use channel combination for these light frames instead").arg(wrong.join(", "));
 	}
 
 	bool isColourLight(const CFrameInfo& frame)
@@ -119,7 +127,8 @@ namespace DSS
 		std::map<std::uint32_t, Range> groups;
 		const CFrameInfo* first = nullptr;
 		bool sameType = true;
-		bool anyMono = false, anyColour = false;
+		bool anyColour = false;
+		QStringList monoFilters;
 		bool mainGroupUsed = false;
 		QStringList unsolved, outdated;
 
@@ -134,7 +143,10 @@ namespace DSS
 					first = &frame;
 				else
 					sameType = sameType && first->IsCompatible(frame);
-				(isColourLight(frame) ? anyColour : anyMono) = true;
+				if (isColourLight(frame))
+					anyColour = true;
+				else
+					monoFilters << frame.m_filterName;
 
 				LightFrameInfo info;
 				info.SetBitmap(frame.filePath);
@@ -159,8 +171,8 @@ namespace DSS
 			return result;
 
 		QStringList problems = mixedStackSettingProblems();
-		if (const QString colours = mixedColourProblem(anyMono, anyColour); !colours.isEmpty())
-			problems << colours;
+		if (const QString filters = mixedFilterProblem(anyColour, monoFilters); !filters.isEmpty())
+			problems << filters;
 		if (tasks.IsCometAvailable() && CAllStackingTasks::GetCometStackingMode() != CSM_STANDARD)
 			problems << QCoreApplication::translate("StackingEngine", "Comet stacking can't be used for images from different cameras or telescopes");
 		if (!unsolved.isEmpty())
