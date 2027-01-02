@@ -2488,6 +2488,8 @@ namespace DSS
 		StackRecap	dlg(this);
 
 		dlg.setStackingTasks(&tasks);
+		dlg.setReferenceFrame(frameList.getReferenceFrame());
+		dlg.setGroupNames([this](const std::uint32_t group) { return frameList.groupName(static_cast<int>(group)); });
 		// The same as when the tasks were first made, for when the channel combination settings change
 		bool rebuilt = false;
 		dlg.setRebuildTasks([this, &tasks, &rebuilt]()

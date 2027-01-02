@@ -34,6 +34,15 @@ namespace DSS
 			rebuildTasks = std::move(rebuild);
 		}
 
+		// The list of files has these, and the tasks don't
+		void setReferenceFrame(const QString& file)
+		{
+			referenceFrame = file;
+		}
+		void setGroupNames(std::function<QString(std::uint32_t)> names)
+		{
+			groupName = std::move(names);
+		}
 
 	private slots:
 		void accept() override;
@@ -47,6 +56,8 @@ namespace DSS
 		std::unique_ptr<Workspace> workspace;
 		CAllStackingTasks* pStackingTasks;
 		std::function<void()> rebuildTasks;
+		QString referenceFrame;
+		std::function<QString(std::uint32_t)> groupName;
 		bool	initialised;
 		QColor windowTextColour;
 		QColor blueColour;

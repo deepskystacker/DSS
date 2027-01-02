@@ -248,7 +248,12 @@ Alles, was das Stacken der Bilder verhindern würde, wird rot angezeigt.</font><
       aktiviert, werden die Versätze und die Drehung durch den Vergleich der 
       Positionen der Sterne im Referenzrahmen und im aktuellen Bild berechnet, 
       was wesentlich langsamer ist.</FONT></p>
-      <p class=Standard><FONT size=2 face=Arial       ></FONT></p></FONT></td>
+      <p class=Standard><FONT size=2 face=Arial       ></FONT></p></FONT>
+      <p class=Standard><FONT size=2 face=Arial>Um Lightframes zu stacken, die mit verschiedenen
+Kameras oder Teleskopen aufgenommen wurden, aktivieren Sie "Stack images from different
+cameras or telescopes" (Bilder verschiedener Kameras oder Teleskope stacken) im Register
+"Light". Weitere Informationen finden Sie <A
+href="technical.htm#mixedstacks">hier</A>.</FONT></P></td>
     <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/german/StackingSettings.jpg" width=571 height=534 > 
       <p></p></td></tr>
   <tr>
@@ -1059,46 +1064,51 @@ unterteilt:</FONT></P>
     <td width="83%"><font size=2 face=Arial       >Rotationswinkel (in °) aus dem Stacking-Prozess 
       berechnet</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Datum/Zeit</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Datum und Uhrzeit der entsprechenden 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Maßstab</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Abbildungsmaßstab eines Lightframes
+in Bogensekunden pro Pixel. Er ist bekannt, sobald das Lightframe durch Plate-Solving gelöst
+wurde.</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2       face=Arial>Datum/Zeit</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Datum und Uhrzeit der entsprechenden 
       Datei</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Größe</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Größe des Bildes in Pixel (Breite x 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Größe</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Größe des Bildes in Pixel (Breite x 
 Höhe)</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>CFA</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Wird angezeigt, wenn das Bild mit einem 
+    <td width="17%"><font size=2       face=Arial>CFA</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Wird angezeigt, wenn das Bild mit einem 
       Color Filter Array (CFA) erstellt wurde, was der Fall bei allen 
       RAW-Bildern ist, die eine <A href="technical.htm#rawdecod" >Bayer-Matrix</A> 
   verwenden</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Tiefe</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Art (Graustufen oder RGB) und die Anzahl der Bit/pro 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Tiefe</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Art (Graustufen oder RGB) und die Anzahl der Bit/pro 
       Kanal</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Infos</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Extra Informationen über das Bild (RAW mit 
+    <td width="17%"><font size=2       face=Arial>Infos</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Extra Informationen über das Bild (RAW mit 
       DSLR Information, TIFF oder andere)</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >ISO-Wert des Bildes</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >ISO-Wert des Bildes</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Belichtung</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Belichtungszeit des Bildes</FONT></TD></TR>
+    <td width="17%"><font size=2       face=Arial>Belichtung</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Belichtungszeit des Bildes</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum-Wert (in Pixel).<br 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum-Wert (in Pixel).<br 
       >Das ist der durchschnittliche FWHM Wert aller 
       erkannten Sterne im Bild</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Sterne</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Anzahl der erkannten Sterne.<br 
+    <td width="17%"><font size=2       face=Arial>#Sterne</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Anzahl der erkannten Sterne.<br 
       >Wenn auf dem Bild eine Kometen-Position festgelegt 
       wurde, steht hinter dieser Zahl ein +(C)</FONT></TD></TR>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Himmels-Hintergrund</FONT></TD>
-    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Himmels-Hintergrund-Wert des registrierten 
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Himmels-Hintergrund</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Himmels-Hintergrund-Wert des registrierten 
       Bildes in %</FONT></TD></TR></TABLE>
 <p><font size=2 face=Arial>Sie können 
 jede Spalte durch einen Klick auf die Spaltenüberschrift sortieren lassen (bei 

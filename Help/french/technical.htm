@@ -24,6 +24,7 @@
 <A href="#stackingmethods">Les méthodes d'empilement</A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">Combinaison des canaux</A><br>
+<A href="#mixedstacks">Images de caméras et de télescopes différents</A><br>
 <A href="#cometstacking">Empilement d'images de comète</A><br>
 <A href="#rawdecod">Décodage et traitement des fichiers RAW</A></font></b></p>
 </blockquote>
@@ -703,6 +704,57 @@ le nom du filtre ajouté au nom du fichier. Par exemple, si le résultat est M31
 pile du filtre Ha est M31_Ha.tif. Une luminance synthétique est enregistrée de la même 
 manière sous le nom M31_SyntheticL.tif. Vous pouvez utiliser ces fichiers pour combiner 
 les piles dans un autre logiciel.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Images de caméras et de télescopes différents</font></b><br>
+<font face="Arial" size="2">Des images prises avec des caméras et/ou des télescopes
+différents peuvent être empilées ensemble. C'est ce qu'on appelle une pile mixte. Les images
+sont alignées par <A href="#Registering">résolution astrométrique (plate-solving)</A> et non
+par comparaison des étoiles, la distorsion de l'optique est corrigée, et toutes sont
+rééchantillonnées à l'échelle de l'image de référence.<br>
+Pour cela, activez "Stack images from different cameras or telescopes" (Empiler des images
+de caméras ou de télescopes différents) dans l'onglet Image des paramètres d'empilement.
+Cette option est désactivée par défaut. Elle active aussi la résolution
+astrométrique.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Ce qui est nécessaire</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Placez les images de chaque caméra et télescope, avec leurs
+images de calibration, dans un groupe de fichiers distinct. Ne laissez aucune image cochée
+dans le Groupe Principal.</font></li>
+  <li><font face="Arial" size="2">Toutes les images doivent avoir été résolues
+astrométriquement. Celles qui ont été enregistrées par une version antérieure à la 6.3.3
+doivent être enregistrées à nouveau. Il en va de même pour toutes les images si vous
+modifiez la balance des blancs, la luminosité ou les échelles des couleurs dans les
+paramètres RAW/FITS.</font></li>
+  <li><font face="Arial" size="2">Les images monochromes et couleur peuvent être empilées
+ensemble. Les images monochromes servent de luminance : elles réduisent le bruit et ajoutent
+des détails sans affaiblir les couleurs. Elles doivent avoir été prises sans filtre ou avec
+un filtre de luminance.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Image de référence</b><br> Si vous ne
+choisissez pas d'image de référence, la meilleure image de la caméra et du télescope ayant
+l'échelle la plus fine est utilisée. Si vous en choisissez une dont l'échelle est plus
+grossière, des détails des autres images sont perdus. La colonne Échelle de la liste des
+images affiche les échelles. Le pourcentage d'images à empiler s'applique séparément à
+chaque caméra et télescope.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Luminosité et fond de ciel</b><br> La
+luminosité des images de chaque caméra et télescope est ajustée automatiquement à l'aide des
+étoiles qu'elles ont en commun. Un avertissement est affiché s'il y en a trop peu. Si la
+calibration du fond de ciel est activée, elle utilise toujours la méthode « Compenser »
+(Offset), car les autres méthodes annuleraient l'ajustement de la luminosité.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Couleurs</b><br> Des caméras différentes
+n'enregistrent pas les couleurs exactement de la même façon. Leurs couleurs peuvent donc ne
+pas correspondre parfaitement, surtout dans les nébuleuses. Il est préférable de calibrer
+les couleurs de la pile terminée, dans l'onglet <A
+href="userguide.htm#PhotometricColour">Couleur photométrique</A>.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Autres paramètres</b><br> Le mode Mosaïque
+et la <A href="#channelcombination">Combinaison des canaux</A> peuvent être utilisés, même
+si les images d'un filtre proviennent de caméras ou de télescopes différents.
+L'interpolation bilinéaire remplace le Bayer Drizzle. La moyenne pondérée par l'entropie et
+l'empilement de comètes ne peuvent pas être utilisés.</font></p>
+<p align="justify"><font face="Arial" size="2">L'écran affiché avant l'empilement indique,
+pour chaque caméra et télescope, la taille et l'échelle des images, leur nombre et
+l'exposition totale.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font size="4" face="Arial" color="#ff0000">
 <a name="cometstacking"></a>Empilement d'images de comète</font></b><br>

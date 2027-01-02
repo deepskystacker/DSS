@@ -292,7 +292,12 @@ Met "Selecteer boven een drempel..." kunt u alle afbeeldingen aanvinken waarvan
       referentieplaat uit de WCS-gegevens afgeleid, wat zeer snel gaat. Als het
       niet is aangevinkt, worden ze berekend door de posities van de sterren in
       de referentieplaat en de huidige afbeelding te vergelijken, wat veel
-      langzamer is.</FONT></p></td>
+      langzamer is.</FONT></p>
+      <p class=Standard><FONT size=2 face=Arial>Om light platen te stapelen die met verschillende
+camera's of telescopen zijn gemaakt, schakelt u "Stack images from different cameras or
+telescopes" (Afbeeldingen van verschillende camera's of telescopen stapelen) in op het
+tabblad Light. Meer informatie vindt u <A
+href="technical.htm#mixedstacks">hier</A>.</FONT></P></td>
     <td width="66%" align="center">
     <IMG border=0 alt="DeepSkyStacker - Stapelinstellingen" src ="../images/dutch/StackingSettings.png" width=571 height=508 ><p>&nbsp;</p></td>
   </tr>
@@ -914,41 +919,46 @@ cellSpacing=0 cellPadding=0 width="87%" border=0>
     <td width="17%"><font size=2 face=Arial       >Hoek</FONT></TD>
     <td width="83%"><font size=2 face=Arial       >Rotatiehoek (in °), berekend voor het stapelen</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Datum/Tijd</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Datum en tijd van het bestand</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Schaal</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Schaal van een light plaat, in
+boogseconden per pixel. Die is bekend zodra de light plaat met plate solving is
+opgelost.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Grootte</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Grootte van de afbeelding in pixels (breedte x hoogte)</FONT></TD></TR>
+    <td width="17%"><font size=2       face=Arial>Datum/Tijd</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Datum en tijd van het bestand</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>CFA</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Ja als de afbeelding afkomstig is van een kleurfiltermatrix (Color Filter
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Grootte</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Grootte van de afbeelding in pixels (breedte x hoogte)</FONT></TD></TR>
+  <tr>
+    <td width="17%"><font size=2       face=Arial>CFA</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Ja als de afbeelding afkomstig is van een kleurfiltermatrix (Color Filter
       Array, CFA), zoals bij alle RAW-afbeeldingen die <A href="technical.htm#rawdecod" >een Bayer-matrix</A>
       gebruiken.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Diepte</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Type (grijstinten of RGB) en aantal bits per kanaal van de afbeelding.</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Diepte</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Type (grijstinten of RGB) en aantal bits per kanaal van de afbeelding.</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Informatie</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Extra informatie over de afbeelding (RAW met informatie over de DSLR, TIFF of
+    <td width="17%"><font size=2       face=Arial>Informatie</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Extra informatie over de afbeelding (RAW met informatie over de DSLR, TIFF of
       anders)</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >ISO-waarde van de afbeelding</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >ISO-waarde van de afbeelding</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Belichting</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Belichtingstijd van de afbeelding</FONT></TD></TR>
+    <td width="17%"><font size=2       face=Arial>Belichting</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Belichtingstijd van de afbeelding</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum, de breedte op halve hoogte (in pixels)<br 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >FWHM: Full Width Half Maximum, de breedte op halve hoogte (in pixels)<br 
       >Dit is het gemiddelde van alle gedetecteerde sterren</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Sterren</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Aantal gedetecteerde sterren.<br 
+    <td width="17%"><font size=2       face=Arial>#Sterren</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Aantal gedetecteerde sterren.<br 
       >Als er een komeetpositie is ingesteld, wordt +(C) achter het aantal sterren
       gezet</FONT></TD></TR>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Hemel Achtergrond</FONT></TD>
-    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Waarde van de hemelachtergrond van de geregistreerde afbeelding in %</FONT></TD></TR></TABLE>
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Hemel Achtergrond</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Waarde van de hemelachtergrond van de geregistreerde afbeelding in %</FONT></TD></TR></TABLE>
 <p><font size=2 face=Arial>U kunt de lijst op elke kolom sorteren door op de kolomkop te klikken (en
       nogmaals te klikken om de volgorde om te draaien).<br><br>U kunt de volgorde en de breedte van de kolommen veranderen. Alles wordt bij
       het afsluiten van DeepSkyStacker bewaard en de volgende keer dat u

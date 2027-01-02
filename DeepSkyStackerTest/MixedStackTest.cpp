@@ -258,6 +258,14 @@ namespace
 			return DSS::checkMixedStack(tasks);
 		}
 
+		DSS::MixedStackDescription describe(const fs::path& reference = {})
+		{
+			CAllStackingTasks tasks;
+			frames.fillTasks(tasks);
+			return DSS::describeMixedStack(tasks, QString::fromStdU16String(reference.generic_u16string()),
+				[](const std::uint32_t group) { return "<" + QString::number(group) + " %L1>"; });
+		}
+
 		std::shared_ptr<CMemoryBitmap> stack(CStackingEngine& engine)
 		{
 			CAllStackingTasks tasks;
@@ -999,5 +1007,90 @@ TEST_CASE("A mosaic with a mixed filter", "[MixedStack][MixedChannel][MixedMosai
 		const MosaicErrors errors = mosaicErrors(*stack, MosaicReference, area);
 		CHECK(errors.sky < 0.1);
 		CHECK(errors.stars < 5.0);
+	}
+}
+
+TEST_CASE("The description of a mixed stack", "[MixedStack][MixedRecap]")
+{
+	MixedList list;
+	const QString OffsetNote = "Offset method", ColourNote = "Photometric Colour", Coarser = "coarser image scale";
+	const auto contains = [](const QStringList& texts, const QString& text) { return texts.join("|").contains(text); };
+
+	SECTION("Each setup has one line")
+	{
+		list.add(1, Fine);
+		const fs::path reference = list.add(2, Coarse);
+		list.add(3, Fine);
+		list.add(3, Fine);
+		const auto description = list.describe();
+		CAPTURE(description.lines.join("|").toStdString());
+		REQUIRE(description.lines.size() == 3);
+		// The groups with the same setup are in one line, and their names may contain anything
+		CHECK(description.lines[1].startsWith("<1 %L1>, <3 %L1>: 160 x 120, monochrome, "));
+		CHECK(description.lines[1].contains("light frames: 3"));
+		CHECK(description.lines[2].startsWith("<2 %L1>: 200 x 180, monochrome, "));
+		CHECK(description.lines[2].contains(QLocale{}.toString(3.0, 'f', 2)));
+		CHECK(description.notes.isEmpty());
+		CHECK(description.warnings.isEmpty());
+		CHECK(contains(list.describe(reference).warnings, Coarser));
+	}
+	SECTION("The reference frame with the finest scale is not a problem")
+	{
+		const fs::path reference = list.add(1, Fine);
+		list.add(2, Coarse);
+		CHECK(list.describe(reference).warnings.isEmpty());
+	}
+	SECTION("The settings that are replaced")
+	{
+		list.add(1, Fine);
+		list.add(2, Coarse);
+		list.workspace.setValue("Stacking/PerChannelBackgroundCalibration", true);
+		list.workspace.setValue("Stacking/BackgroundCalibrationInterpolation", static_cast<uint>(BCI_RATIONAL));
+		CHECK(contains(list.describe().notes, OffsetNote));
+		list.workspace.setValue("Stacking/BackgroundCalibrationInterpolation", static_cast<uint>(BCI_OFFSET));
+		CHECK_FALSE(contains(list.describe().notes, OffsetNote));
+		list.workspace.setValue("Stacking/Light_Method", static_cast<uint>(MBP_ENTROPYAVERAGE));
+		CHECK(list.describe().warnings.size() == 1);
+	}
+	SECTION("The colours of two cameras, but not of one")
+	{
+		list.add(1, Fine, { .colour = true });
+		list.add(2, Coarse);
+		CHECK_FALSE(contains(list.describe().notes, ColourNote));
+		list.add(2, Coarse, { .colour = true });
+		CHECK(contains(list.describe().notes, ColourNote));
+	}
+	SECTION("Lights that haven't been registered")
+	{
+		list.add(1, Fine, { .solved = false });
+		list.add(2, Fine, { .solved = false });
+		// They have the same size, so nothing is known yet
+		CHECK(list.describe().lines.isEmpty());
+		CHECK(list.describe().notes.size() == 1);
+		list.add(3, Coarse, { .solved = false });
+		CHECK(list.describe().lines.size() == 3);
+		CHECK(list.describe().notes.isEmpty());
+	}
+	SECTION("An ordinary stack")
+	{
+		list.add(1, Fine);
+		list.add(2, Fine);
+		CHECK(list.describe().lines.isEmpty());
+		CHECK(list.describe().notes.isEmpty());
+		list.add(3, Coarse);
+		list.workspace.setValue(DSS::MixedImagesKey, false);
+		CHECK(list.describe().lines.isEmpty());
+	}
+	SECTION("Channel combination ignores the filters that aren't used")
+	{
+		list.combineChannels();
+		for (const char* const filter : { "R", "G", "B" })
+			list.add(1, Fine, { .filter = filter });
+		list.add(2, Coarse, { .filter = "Unknown" });
+		CHECK(list.describe().lines.isEmpty());
+		list.add(2, Coarse, { .filter = "G" });
+		const auto description = list.describe();
+		REQUIRE(description.lines.size() == 3);
+		CHECK(description.lines[2].contains("light frames: 1"));
 	}
 }

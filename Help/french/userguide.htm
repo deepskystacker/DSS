@@ -296,7 +296,11 @@ empêcherait l'empilement des images est affiché en rouge.</font></p>
       ce qui est très rapide ; en revanche, si elle n'est pas cochée, les 
       décalages et la rotation seront calculés en comparant la position des 
       étoiles dans le cadre de référence et dans l'image actuelle, ce qui est 
-      beaucoup plus lent.</FONT></p></td>
+      beaucoup plus lent.</FONT></p>
+      <p class=Standard><FONT size=2 face=Arial>Pour empiler des images prises avec des caméras ou
+des télescopes différents, activez "Stack images from different cameras or telescopes"
+(Empiler des images de caméras ou de télescopes différents) dans l'onglet Image. Vous
+trouverez plus d'informations <A href="technical.htm#mixedstacks">ici</A>.</FONT></P></td>
     <td width="65%" align=center><IMG border=0 alt="DeepSkyStacker - Paramètres d'empilement" src="../images/french/StackingSettings.jpg" width=621 height=534 > 
       <p>&nbsp;</p></td></tr>
   <tr>
@@ -1101,46 +1105,51 @@ d'enregistrement et d'empilement.<br><br>Les colonnes affichées sont les suivan
     <td width="83%"><font size=2 face=Arial       >Angle de rotation (valeur en °) calculé pour 
       l'empilement</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Date/Heure</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Date et heure du fichier</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Échelle</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Échelle d'une image, en secondes
+d'arc par pixel. Elle est connue une fois que l'image a été résolue
+astrométriquement.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Tailles</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Tailles en pixels de l'image (largeur x 
+    <td width="17%"><font size=2       face=Arial>Date/Heure</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Date et heure du fichier</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Tailles</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Tailles en pixels de l'image (largeur x 
       hauteur)</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>CFA</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Indique si l'image résulte d'un Color 
+    <td width="17%"><font size=2       face=Arial>CFA</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Indique si l'image résulte d'un Color 
       Filter Array (CFA) ce qui est le cas de toutes les images issues des 
       fichiers RAW utilisant une <a 
       href="http://deepskystacker.free.fr/french/technical.htm#rawdecod" 
       >matrice de Bayer</A>.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >Profondeur</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Indique le type d'image (RGB ou monochrome) et le 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >Profondeur</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Indique le type d'image (RGB ou monochrome) et le 
       nombre de bits par canal.</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Infos</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Information complémentaire sur le type 
+    <td width="17%"><font size=2       face=Arial>Infos</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Information complémentaire sur le type 
       d'image (RAW avec le type d'appareil photo, TIFF ou Autres)</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >Sensibilité ISO de l'image </FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >ISO</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >Sensibilité ISO de l'image </FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Temps de pose</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Temps de pose de l'image</FONT></TD></TR>
+    <td width="17%"><font size=2       face=Arial>Temps de pose</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Temps de pose de l'image</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
-    <td width="83%"><font size=2 face=Arial       >FWHM : Full Width Half Maximum (largeur à la moitié 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial       >FWHM</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial       >FWHM : Full Width Half Maximum (largeur à la moitié 
       du maximum). (en pixel)<br>Il s'agit de la moyenne 
       pour toutes les étoiles détectées. </FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>#Etoiles</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Nombre d'étoiles détectées.<br 
+    <td width="17%"><font size=2       face=Arial>#Etoiles</FONT></TD>
+    <td width="83%"><font size=2       face=Arial>Nombre d'étoiles détectées.<br 
       >Lorsque la position d'une comète a été fixée +(C) est 
       ajouté au nombre d'étoiles</FONT></TD></TR>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2       face=Arial>Fond du ciel</FONT></TD>
-    <td bgColor=#ffffff width="83%"><font size=2       face=Arial>Valeur du fond du ciel pour les images 
+    <td bgColor=#ebe9ed width="17%"><font size=2       face=Arial>Fond du ciel</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2       face=Arial>Valeur du fond du ciel pour les images 
       enregistrées en %</FONT></TD></TR></TBODY></TABLE>
 <p><font size=2 face=Arial>Il est 
 possible de trier la liste sur n'importe quelle colonne en cliquant sur 

@@ -300,7 +300,11 @@ borderColor=#111111 cellSpacing=0 cellPadding=0 width="93%" border=0>
       which is very fast, whereas if it is not checked then the offsets and 
       rotation&nbsp;will be calculated by comparing the location of the stars in 
       the reference frame and the current image which is much 
-    slower.</FONT></P></TD>
+    slower.</FONT></P>
+      <p class=Standard><FONT size=2 face=Arial>To stack light frames that were taken with
+different cameras or telescopes, turn on "Stack images from different cameras or telescopes"
+on the Light tab. For more information see <A
+href="technical.htm#mixedstacks">here</A>.</FONT></P></TD>
     <td width="66%" align=center><IMG border=0 alt="DeepSkyStacker - Stacking Parameters" src="../images/english/StackingSettings.jpg" width=571 height=534 > 
       <p>&nbsp;</P></TD></TR>
   <tr>
@@ -1014,44 +1018,48 @@ contains the following columns:</FONT></P>
     <td width="83%"><font size=2 face=Arial >Rotation angle (in °) computed for the stacking 
       process</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Date/Time</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Date and Time of the file</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Scale</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Image scale of a light frame, in arc
+seconds per pixel. It is known when the light frame has been plate-solved.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial >Size</FONT></TD>
-    <td width="83%"><font size=2 face=Arial >Size of the picture in pixel (Width x 
+    <td width="17%"><font size=2 face=Arial>Date/Time</FONT></TD>
+    <td width="83%"><font size=2 face=Arial>Date and Time of the file</FONT></TD></TR>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >Size</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >Size of the picture in pixel (Width x 
   Height)</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>CFA</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Yes if the picture is resulting from a 
+    <td width="17%"><font size=2 face=Arial>CFA</FONT></TD>
+    <td width="83%"><font size=2 face=Arial>Yes if the picture is resulting from a 
       Color Filter Array (CFA) which is the case of all the RAW pictures using 
       <A href="technical.htm#rawdecod" >a Bayer matrix</A>.</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial >Depth</FONT></TD>
-    <td width="83%"><font size=2 face=Arial >Type (gray levels or RGB) and number of bits per 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >Depth</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >Type (gray levels or RGB) and number of bits per 
       channel of the picture.</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Infos</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Extra information about the picture (RAW 
+    <td width="17%"><font size=2 face=Arial>Infos</FONT></TD>
+    <td width="83%"><font size=2 face=Arial>Extra information about the picture (RAW 
       with DSLR information, TIFF or Other)</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial >ISO Speed</FONT></TD>
-    <td width="83%"><font size=2 face=Arial >ISO Speed of the picture</FONT></TD></TR>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >ISO Speed</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >ISO Speed of the picture</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Exposure</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Exposure time of the picture</FONT></TD></TR>
+    <td width="17%"><font size=2 face=Arial>Exposure</FONT></TD>
+    <td width="83%"><font size=2 face=Arial>Exposure time of the picture</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial >FWHM</FONT></TD>
-    <td width="83%"><font size=2 face=Arial >FWHM: Full Width Half Maximum value. (in pixel)<br 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >FWHM</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >FWHM: Full Width Half Maximum value. (in pixel)<br 
       >This is the average for all the detected 
     stars</FONT></TD></TR>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>#Stars</FONT></TD>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Number of detected stars.<br 
+    <td width="17%"><font size=2 face=Arial>#Stars</FONT></TD>
+    <td width="83%"><font size=2 face=Arial>Number of detected stars.<br 
       >When a comet position is set a +(C) is appended to the 
       number of stars</FONT></TD></TR>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2 face=Arial>Sky Background</FONT></TD>
-    <td bgColor=#ffffff width="83%"><font size=2 face=Arial>Sky background value for registered image 
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>Sky Background</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>Sky background value for registered image 
       in %</FONT></TD></TR></TABLE>
 <p><font size=2 face=Arial>You can sort 
 the list on any column by clicking on the column header (and by clicking again 

@@ -33,6 +33,7 @@ details</span></b></p>
 <A href="#stackingmethods">Stacking Methods</A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">Channel Combination</A><br>
+<A href="#mixedstacks">Images from different Cameras and Telescopes</A><br>
 <A href="#cometstacking">Comet Stacking</A><br>
 <A href="#rawdecod">RAW images development process</A></span></b></p>
 </blockquote>
@@ -750,6 +751,52 @@ the filter added to the file name. For example, if the result is M31.tif, the
 stack for the Ha filter is M31_Ha.tif. A synthetic luminance is saved in the same 
 way as M31_SyntheticL.tif. You can use these files to combine the stacks in 
 another application.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Images from different Cameras and Telescopes</font></b><br>
+<font face="Arial" size="2">Light frames that were taken with different cameras and/or
+telescopes can be stacked together. This is called a mixed stack. The light frames are
+aligned by <A href="#Registering">plate-solving</A> instead of by matching stars, lens
+distortion is corrected, and they are all resampled to the image scale of the reference
+frame.<br>
+To use this, turn on "Stack images from different cameras or telescopes" on the Light tab of
+the stacking settings. It is off by default. Plate-solving is turned on with it.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>What you need</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Put the images of each camera and telescope, with their
+calibration frames, in a <A href="#FileGroups">File Group</A> of their own. Don't leave any
+checked images in the Main Group.</font></li>
+  <li><font face="Arial" size="2">Every light frame must have been plate-solved. Those that
+were registered by a release before 6.3.3 must be registered again, and so must all of them
+if you change the white balance, brightness or colour scales in the RAW/FITS
+settings.</font></li>
+  <li><font face="Arial" size="2">Monochrome and colour light frames can be stacked together.
+The monochrome ones are used as luminance, so they reduce the noise and add detail without
+diluting the colours. They must have been taken without a filter, or with a luminance
+filter.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Reference frame</b><br> If you don't
+choose a reference frame, the best light frame of the camera and telescope with the finest
+image scale is used. If you choose one with a coarser scale, detail in the other light
+frames is lost. The Scale column of the picture list displays the image scales. The
+percentage of light frames to stack applies to each camera and telescope
+separately.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Brightness and background</b><br> The
+brightness of the images from each camera and telescope is matched automatically, using the
+stars that they have in common. There is a warning if there are too few of these. If
+background calibration is enabled it always uses the Offset method, as the other methods
+would undo the matching of the brightness.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Colours</b><br> Different cameras don't
+record colours in exactly the same way, so their colours may not match perfectly, especially
+in nebulae. It is best to calibrate the colours of the finished stack, on the <A
+href="userguide.htm#PhotometricColour">Photometric Colour</A> tab.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Other settings</b><br> Mosaic mode and <A
+href="#channelcombination">Channel Combination</A> can be used, also if the light frames of
+one filter are from different cameras or telescopes. Bilinear interpolation is used instead
+of Bayer Drizzle. The Entropy Weighted Average and comet stacking can't be used.</font></p>
+<p align="justify"><font face="Arial" size="2">The screen that is displayed before stacking
+lists the image size, image scale, number of light frames and total exposure for each camera
+and telescope.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Comet Stacking</font></b><br>

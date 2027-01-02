@@ -32,6 +32,7 @@
 <A href="#stackingmethods">Stapelmethoden</A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">Kanaalcombinatie</A><br>
+<A href="#mixedstacks">Afbeeldingen van verschillende camera's en telescopen</A><br>
 <A href="#cometstacking">Kometen stapelen</A><br>
 <A href="#rawdecod">Ontwikkelproces van RAW-afbeeldingen</A></span></b></p>
 </blockquote>
@@ -721,6 +722,55 @@ De stapel van elk filter wordt in dezelfde map als het resultaat bewaard, met
       synthetische luminantie wordt op dezelfde manier bewaard als
       M31_SyntheticL.tif. Met deze bestanden kunt u de stapels in een ander
       programma combineren.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Afbeeldingen van verschillende camera's en telescopen</font></b><br>
+<font face="Arial" size="2">Light platen die met verschillende camera's en/of telescopen
+zijn gemaakt, kunnen samen worden gestapeld. Dit heet een gemengde stapel. De light platen
+worden uitgelijnd met <A href="#Registering">plate solving</A> in plaats van door sterren te
+vergelijken, de vertekening van de optiek wordt gecorrigeerd, en ze worden allemaal
+omgerekend naar de schaal van de referentieplaat.<br>
+Schakel hiervoor "Stack images from different cameras or telescopes" (Afbeeldingen van
+verschillende camera's of telescopen stapelen) in op het tabblad Light van de
+stapelinstellingen. Standaard staat dit uit. Plate solving wordt er ook mee
+ingeschakeld.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Wat u nodig hebt</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Zet de afbeeldingen van elke camera en telescoop, met hun
+calibratieplaten, in een eigen <A href="#FileGroups">bestandsgroep</A>. Laat geen
+aangevinkte afbeeldingen in de Hoofdgroep staan.</font></li>
+  <li><font face="Arial" size="2">Alle light platen moeten met plate solving zijn opgelost.
+Platen die met een versie vóór 6.3.3 zijn geregistreerd, moeten opnieuw worden
+geregistreerd. Dat geldt ook voor alle platen als u de witbalans, de helderheid of de
+kleurschalen in de RAW/FITS-instellingen verandert.</font></li>
+  <li><font face="Arial" size="2">Monochrome light platen en light platen in kleur kunnen
+samen worden gestapeld. De monochrome platen worden als luminantie gebruikt. Ze verminderen
+dus de ruis en voegen details toe zonder de kleuren te verzwakken. Ze moeten zonder filter
+of met een luminantiefilter zijn gemaakt.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Referentieplaat</b><br> Als u geen
+referentieplaat kiest, wordt de beste light plaat van de camera en telescoop met de fijnste
+schaal gebruikt. Als u er een met een grovere schaal kiest, gaan details van de andere light
+platen verloren. De kolom Schaal van de afbeeldinglijst toont de schalen. Het percentage te
+stapelen light platen geldt voor elke camera en telescoop afzonderlijk.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Helderheid en achtergrond</b><br> De
+helderheid van de afbeeldingen van elke camera en telescoop wordt automatisch gelijkgemaakt
+met behulp van de sterren die ze gemeen hebben. U krijgt een waarschuwing als dat er te
+weinig zijn. Als de achtergrondcalibratie is ingeschakeld, gebruikt die altijd de methode
+Offset, omdat de andere methoden het gelijkmaken van de helderheid ongedaan zouden
+maken.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Kleuren</b><br> Verschillende camera's
+leggen kleuren niet precies hetzelfde vast. Hun kleuren komen daarom misschien niet helemaal
+overeen, vooral in nevels. Calibreer de kleuren bij voorkeur in de voltooide stapel, op het
+tabblad <A href="userguide.htm#PhotometricColour">Fotometrische kleur</A>.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Andere instellingen</b><br> De
+mozaïekmodus en <A href="#channelcombination">Kanaalcombinatie</A> kunnen worden gebruikt,
+ook als de light platen van één filter van verschillende camera's of telescopen komen. In
+plaats van Bayer Drizzle wordt bilineaire interpolatie gebruikt. Het entropie-gewogen
+gemiddelde en het stapelen van kometen kunnen niet worden gebruikt.</font></p>
+<p align="justify"><font face="Arial" size="2">Het scherm dat vóór het stapelen verschijnt,
+vermeldt voor elke camera en telescoop de afmetingen en schaal van de afbeeldingen, het
+aantal light platen en de totale belichtingstijd.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Kometen stapelen</font></b><br>

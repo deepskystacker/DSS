@@ -39,6 +39,7 @@ Técnicos</span></b></p>
 Apilamiento</span></A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">Combinación de canales</A><br>
+<A href="#mixedstacks">Imágenes de distintas cámaras y telescopios</A><br>
 <A href="#cometstacking">Apilado de Cometas</A><br>
 <A href="#rawdecod"><span lang="es">Proceso de desarrollo de imágenes R</span>AW</A></span></b></p>
 </blockquote>
@@ -1140,6 +1141,55 @@ del filtro añadido al nombre del archivo. Por ejemplo, si el resultado es M31.t
 apilado del filtro Ha es M31_Ha.tif. Una luminancia sintética se guarda del mismo modo 
 como M31_SyntheticL.tif. Puede utilizar estos archivos para combinar los apilados en 
 otra aplicación.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Imágenes de distintas cámaras y telescopios</font></b><br>
+<font face="Arial" size="2">Las imágenes light tomadas con distintas cámaras y/o telescopios
+se pueden apilar juntas. Esto se llama apilado mixto. Las imágenes se alinean mediante la <A
+href="#Registering">resolución astrométrica (plate-solving)</A> en lugar de comparar las
+estrellas, se corrige la distorsión de la óptica y todas se remuestrean a la escala de la
+imagen de referencia.<br>
+Para utilizarlo, active "Stack images from different cameras or telescopes" (Apilar imágenes
+de distintas cámaras o telescopios) en la pestaña Light de la configuración de apilado. De
+forma predeterminada está desactivado. Al activarlo también se activa la resolución
+astrométrica.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Qué se necesita</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Ponga las imágenes de cada cámara y telescopio, junto con
+sus imágenes de calibración, en un <A href="#FileGroups">grupo de archivos</A> propio. No
+deje ninguna imagen seleccionada en el Grupo Principal.</font></li>
+  <li><font face="Arial" size="2">Todas las imágenes light deben haberse resuelto
+astrométricamente. Las que se registraron con una versión anterior a la 6.3.3 deben
+registrarse de nuevo. Lo mismo ocurre con todas ellas si cambia el balance de blancos, el
+brillo o las escalas de color en la configuración RAW/FITS.</font></li>
+  <li><font face="Arial" size="2">Se pueden apilar juntas imágenes light monocromas y en
+color. Las monocromas se utilizan como luminancia, de modo que reducen el ruido y añaden
+detalle sin diluir los colores. Deben haberse tomado sin filtro o con un filtro de
+luminancia.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Imagen de referencia</b><br> Si no elige
+una imagen de referencia, se utiliza la mejor imagen light de la cámara y el telescopio con
+la escala más fina. Si elige una con una escala más gruesa, se pierden detalles de las
+demás. La columna Escala de la lista de imágenes muestra las escalas. El porcentaje de
+imágenes que se apilan se aplica por separado a cada cámara y telescopio.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Brillo y fondo de cielo</b><br> El brillo
+de las imágenes de cada cámara y telescopio se iguala automáticamente mediante las estrellas
+que tienen en común. Se muestra una advertencia si hay muy pocas. Si la calibración del
+fondo está activada, siempre utiliza el método "Compensar" (Offset), ya que los demás
+métodos anularían el ajuste del brillo.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Colores</b><br> Las distintas cámaras no
+registran los colores exactamente igual, por lo que es posible que sus colores no coincidan
+del todo, sobre todo en las nebulosas. Lo mejor es calibrar los colores del apilado
+terminado, en la pestaña <A href="userguide.htm#PhotometricColour">Color
+fotométrico</A>.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Otras opciones</b><br> Se pueden utilizar
+el modo Mosaico y la <A href="#channelcombination">Combinación de canales</A>, también si
+las imágenes light de un filtro proceden de distintas cámaras o telescopios. Se utiliza la
+interpolación bilineal en lugar de Bayer Drizzle. No se pueden utilizar la media ponderada
+por entropía (Entropy Weighted Average) ni el apilado de cometas.</font></p>
+<p align="justify"><font face="Arial" size="2">La pantalla que se muestra antes de apilar
+indica, para cada cámara y telescopio, el tamaño y la escala de las imágenes, el número de
+imágenes light y la exposición total.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align=justify><span lang=ES-ES><b><font color=#ff0000 size=4 face=Arial><a name=cometstacking></A>Apilado para 
 Cometas</FONT></B><br><font size=2 face=Arial>Los cometas son objetos de movimiento rápido y cuando las 

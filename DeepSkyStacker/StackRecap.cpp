@@ -2,6 +2,7 @@
 //
 #include "pch.h"
 #include "ChannelStackingEngine.h"
+#include "MixedStack.h"
 #include "StackRecap.h"
 #include "ui/ui_StackRecap.h"
 #include "DeepSkyStacker.h"
@@ -297,6 +298,30 @@ namespace DSS
 				strHTML += "<br>";
 			}
 
+			const DSS::MixedStackDescription mixed = DSS::describeMixedStack(*pStackingTasks, referenceFrame, groupName);
+			const bool mixedStack = !mixed.lines.isEmpty();
+			if (!mixed.warnings.isEmpty())
+			{
+				strHTML +=
+					"<table border='1' cellpadding='5' bordercolor=#ffc0c0 bordercolorlight=#ffc0c0 "
+					"bordercolordark=#ffffc0 cellspacing=0 width='100%'><tr><td>";
+				insertHTML(strHTML, mixed.warnings.join("<br>"), QColorConstants::Red, true, false);
+				strHTML += "</td></tr></table>";
+			}
+			for (const QString& line : mixed.lines)
+			{
+				// The names of the groups are whatever the user called them
+				insertHTML(strHTML, line.toHtmlEscaped(), windowTextColour, false, false, SSTAB_LIGHT);
+				strHTML += "<br>";
+			}
+			for (const QString& note : mixed.notes)
+			{
+				insertHTML(strHTML, note, windowTextColour, false, true);
+				strHTML += "<br>";
+			}
+			if (mixedStack || !mixed.notes.isEmpty())
+				strHTML += "<br>";
+
 			strHTML += "<table border=0 valign=middle cellspacing=0 width='100%'><tr>";
 			strHTML += "<td width='48%'>";
 			strText = tr("Stacking mode: ", "IDS_RECAP_STACKINGMODE");
@@ -358,7 +383,8 @@ namespace DSS
 					.arg(dwDrizzle);
 				insertHTML(strHTML, strText, blueColour, false, false, SSTAB_RESULT);
 				strHTML += "<br>";
-				if (IsRawBayer() || IsFITSRawBayer())
+				// A mixed stack doesn't use Bayer Drizzle
+				if (!mixedStack && (IsRawBayer() || IsFITSRawBayer()))
 				{
 					strText = tr("The selected drizzle option is not compatible with Bayer Drizzle mode.",
 						"IDS_RECAP_WARNINGDRIZZLE");
@@ -485,7 +511,7 @@ namespace DSS
 						insertHTML(strHTML, strText, blueColour, false, false, SSTAB_LIGHT);
 						strHTML += "</li>";
 
-						if ((si.m_pLightTask->m_Method != MBP_AVERAGE) &&
+						if (!mixedStack && (si.m_pLightTask->m_Method != MBP_AVERAGE) &&
 							(IsRawBayer() || IsFITSRawBayer()))
 						{
 							strHTML += "<li>";
@@ -847,12 +873,16 @@ namespace DSS
 
 		dlg.setStartingTab(tab);
 
+		const bool mixedBefore = DSS::mixedStacksEnabled();
 		if (dlg.exec())
 		{
 			// The tasks have the channel combination settings from when they were made.  If the
 			// user changed them (the dialog saves its changes in the Workspace) the tasks have
 			// to be made again, or the stack would be done as before, and the recap not show them.
-			if (rebuildTasks && pStackingTasks->channelSettings() != DSS::ChannelCombinationSettings::load())
+			// The same if images from different cameras are no longer (or now) allowed, because then
+			// the pictures have to be checked again.
+			if (rebuildTasks && (pStackingTasks->channelSettings() != DSS::ChannelCombinationSettings::load()
+				|| mixedBefore != DSS::mixedStacksEnabled()))
 				rebuildTasks();
 			pStackingTasks->UpdateTasksMethods();
 			fillWithAllTasks();

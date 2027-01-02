@@ -207,7 +207,8 @@ href="#channeltab">チャンネル合成</A>が有効な場合、この画面に
     <p class="Standard"><FONT size=2 face=Arial>星検出設定ダイアログで内蔵のプレートソルバー（skyshot-solver）を有効にしている場合、このチェックボックスは灰色表示になり、効果はありません。&nbsp;&nbsp; その場合、DeepSkyStackerは常に自身のプレートソルブの結果を使用し、プレートソルブできない画像があれば星の位置を比較します。&nbsp;&nbsp; プレートソルブの際は、（存在すれば）WCS情報とFITSヘッダーのその他の情報が「ヒント」としてプレートソルバーに渡され、すでに非常に高速なプレートソルバー（通常、1画像あたり数ミリ秒）がさらに高速になります。&nbsp;&nbsp; 詳細は<A href="technical.htm#Registering">こちら</A>をご覧ください。</FONT></p>
 
     <p class="Standard">このチェックボックスがオンになっている場合、参照フレームに対する画像のオフセットと回転は WCS 
-      データから導出されるため、処理が非常に高速になります。一方、オフになっている場合は、参照フレームと現在の画像における星の位置を比較してオフセットと回転を計算するため、処理が大幅に遅くなります。</p></td>
+      データから導出されるため、処理が非常に高速になります。一方、オフになっている場合は、参照フレームと現在の画像における星の位置を比較してオフセットと回転を計算するため、処理が大幅に遅くなります。</p>
+      <p class=Standard><FONT size=2 face=Arial>異なるカメラや望遠鏡で撮影したライトフレームをスタックするには、「ライト」タブで"Stack images from different cameras or telescopes"（異なるカメラや望遠鏡の画像をスタックする）をオンにします。詳細は<A href="technical.htm#mixedstacks">こちら</A>をご覧ください。</FONT></P></td>
     <td width="66%" align="center">
     <IMG border  =0 alt="DeepSkyStacker - Stacking Parameters" src="../images/japanese/StackingSettings.jpg" width=601 height=534 ><p>&nbsp;</p></td>
   </tr>
@@ -648,37 +649,40 @@ cellSpacing=0 cellPadding=0 width="87%" border=0>
     <td width="17%"><font size=2 face=Arial >角度</font></td>
     <td width="83%"><font size=2 face=Arial >スタッキングプロセス用に計算された回転角度（°単位）</font></td></tr>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>日付/時刻</font></td>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>ファイルの日付と時刻</font></td></tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>スケール</FONT></TD>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>ライトフレームの画像スケール（1ピクセルあたりの秒角）。ライトフレームがプレートソルブで解決されると表示されます。</FONT></TD></TR>
   <tr>
-    <td width="17%"><font size=2 face=Arial >サイズ</font></td>
-    <td width="83%"><font size=2 face=Arial >ピクセル単位の画像サイズ（幅×高さ）</font></td></tr>
+    <td width="17%"><font size=2 face=Arial>日付/時刻</font></td>
+    <td width="83%"><font size=2 face=Arial>ファイルの日付と時刻</font></td></tr>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>CFA</font></td>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>画像がColor Filter Array（CFA）から生成される場合は「Yes」。これは、<A href="technical.htm#rawdecod" >Bayer行列</A>を使用するすべてのRAW画像に該当します。</font></td></tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >サイズ</font></td>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >ピクセル単位の画像サイズ（幅×高さ）</font></td></tr>
   <tr>
-    <td width="17%"><font size=2 face=Arial >ビット深度</font></td>
-    <td width="83%"><font size=2 face=Arial >画像の種類（グレースケールまたはRGB）と1チャンネルあたりのビット数。</font></td></tr>
+    <td width="17%"><font size=2 face=Arial>CFA</font></td>
+    <td width="83%"><font size=2 face=Arial>画像がColor Filter Array（CFA）から生成される場合は「Yes」。これは、<A href="technical.htm#rawdecod" >Bayer行列</A>を使用するすべてのRAW画像に該当します。</font></td></tr>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>情報</font></td>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>画像に関する追加情報（DSLR情報を含むRAW、TIFFなど）</font></td></tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >ビット深度</font></td>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >画像の種類（グレースケールまたはRGB）と1チャンネルあたりのビット数。</font></td></tr>
   <tr>
-    <td width="17%"><font size=2 face=Arial >ISO感度</font></td>
-    <td width="83%"><font size=2 face=Arial >画像のISO感度</font></td></tr>
+    <td width="17%"><font size=2 face=Arial>情報</font></td>
+    <td width="83%"><font size=2 face=Arial>画像に関する追加情報（DSLR情報を含むRAW、TIFFなど）</font></td></tr>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>露出時間</font></td>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>画像の露出時間</font></td></tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >ISO感度</font></td>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >画像のISO感度</font></td></tr>
   <tr>
-    <td width="17%"><font size=2 face=Arial >FWHM</font></td>
-    <td width="83%"><font size=2 face=Arial >FWHM：半値全幅（Full Width Half Maximum）値（ピクセル単位）<br 
+    <td width="17%"><font size=2 face=Arial>露出時間</font></td>
+    <td width="83%"><font size=2 face=Arial>画像の露出時間</font></td></tr>
+  <tr>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial >FWHM</font></td>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial >FWHM：半値全幅（Full Width Half Maximum）値（ピクセル単位）<br 
       >これは、検出されたすべての星の平均値です。</font></td></tr>
   <tr>
-    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>#星</font></td>
-    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>検出された星の数。<br 
+    <td width="17%"><font size=2 face=Arial>#星</font></td>
+    <td width="83%"><font size=2 face=Arial>検出された星の数。<br 
       >彗星の位置が設定されている場合、星の数の末尾に +(C) が追加されます。</font></td></tr>
   <tr>
-    <td bgColor=#ffffff width="17%"><font size=2 face=Arial>背景の空</font></td>
-    <td bgColor=#ffffff width="83%"><font size=2 face=Arial>登録された画像の背景の明るさ（%）</font></td></tr></table>
+    <td bgColor=#ebe9ed width="17%"><font size=2 face=Arial>背景の空</font></td>
+    <td bgColor=#ebe9ed width="83%"><font size=2 face=Arial>登録された画像の背景の明るさ（%）</font></td></tr></table>
 <p><font size=2 face=Arial>列のヘッダーをクリックすると、任意の列でリストを並べ替えることができます（もう一度クリックすると、並べ替え順序が反転します）。<br><br>列の順序や各列の幅を変更できます。変更内容はDeepSkyStackerを使用するたびに保存されます。列の幅と順序は、次回DeepSkyStackerを使用するときに再読み込みされます。<br><br>リストから画像を選択してプレビューできます。<br>選択した画像がRAWファイルの場合は、RAW DDP設定を使用してRAWファイルをデコードしてからプレビューします。</font></p>
 <table id=AutoNumber11 style="BORDER-COLLAPSE: collapse" borderColor=#111111 
 cellSpacing=0 cellPadding=0 width="94%" border=0>

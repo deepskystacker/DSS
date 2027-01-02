@@ -41,6 +41,9 @@ Changes for DeepSkyStacker 6.3.3 Beta 1
       the Linear and Rational methods would undo the matching of the brightness.
     - If you change the white balance, brightness or colour scales in the RAW/FITS settings, the light frames must be
       registered again.
+    - The window that is displayed before stacking lists the image size, image scale, number of light frames and total
+      exposure for each camera and telescope.
+    - The help has a new section, "Images from different Cameras and Telescopes", on the Technical Details page.
 
 2.  The image list has a new Scale column, which displays the image scale in arc seconds per pixel of light frames that
     have been plate-solved.   There is a warning before stacking if the scales differ by more than 1%, unless this is

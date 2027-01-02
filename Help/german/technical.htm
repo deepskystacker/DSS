@@ -33,6 +33,7 @@ Details</span></b></p>
 <A href="#stackingmethods">Stacking Methoden</A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">Kanalkombination</A><br>
+<A href="#mixedstacks">Bilder verschiedener Kameras und Teleskope</A><br>
 <A href="#cometstacking">Kometen Stacking</A><br>
 <A href="#rawdecod">RAW Bilder Entwicklungsprozess</A></span></b></p>
 </blockquote>
@@ -550,6 +551,57 @@ Name des Filters an den Dateinamen angehängt wird. Heißt das Ergebnis zum Beis
 M31.tif, so heißt der Stack des Ha-Filters M31_Ha.tif. Eine synthetische Luminanz wird 
 ebenso als M31_SyntheticL.tif gespeichert. Mit diesen Dateien können Sie die Stacks in 
 einem anderen Programm kombinieren.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Bilder verschiedener Kameras und Teleskope</font></b><br>
+<font face="Arial" size="2">Lightframes, die mit verschiedenen Kameras und/oder Teleskopen
+aufgenommen wurden, können zusammen gestackt werden. Das wird gemischter Stack genannt. Die
+Lightframes werden durch <A href="#Registering">Plate-Solving</A> statt durch den Vergleich
+der Sterne ausgerichtet, die Verzeichnung der Optik wird korrigiert, und alle werden auf den
+Abbildungsmaßstab des Referenz-Frames umgerechnet.<br>
+Aktivieren Sie dazu "Stack images from different cameras or telescopes" (Bilder
+verschiedener Kameras oder Teleskope stacken) im Register "Light" der
+Stacking-Einstellungen. Standardmäßig ist dies ausgeschaltet. Das Plate-Solving wird damit
+ebenfalls eingeschaltet.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Was Sie benötigen</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Legen Sie die Bilder jeder Kamera und jedes Teleskops
+zusammen mit ihren Kalibrierungsframes in einer eigenen <A
+href="#FileGroups">Datei-Gruppe</A> ab. In der Haupt-Gruppe dürfen keine angehakten Bilder
+bleiben.</font></li>
+  <li><font face="Arial" size="2">Alle Lightframes müssen durch Plate-Solving gelöst worden
+sein. Lightframes, die mit einer Version vor 6.3.3 registriert wurden, müssen erneut
+registriert werden. Das gilt auch für alle Lightframes, wenn Sie den Weißabgleich, die
+Helligkeit oder die Farbskalierung in den RAW/FITS-Einstellungen ändern.</font></li>
+  <li><font face="Arial" size="2">Monochrome und farbige Lightframes können zusammen gestackt
+werden. Die monochromen werden als Luminanz verwendet. Sie verringern also das Rauschen und
+liefern zusätzliche Details, ohne die Farben abzuschwächen. Sie müssen ohne Filter oder mit
+einem Luminanzfilter aufgenommen worden sein.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Referenz-Frame</b><br> Wenn Sie kein
+Referenz-Frame auswählen, wird das beste Lightframe der Kamera und des Teleskops mit dem
+feinsten Abbildungsmaßstab verwendet. Wenn Sie eines mit einem gröberen Maßstab auswählen,
+gehen Details der anderen Lightframes verloren. Die Spalte "Maßstab" der Bilderliste zeigt
+die Abbildungsmaßstäbe an. Der Prozentsatz der zu stackenden Lightframes gilt für jede
+Kamera und jedes Teleskop getrennt.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Helligkeit und Hintergrund</b><br> Die
+Helligkeit der Bilder der einzelnen Kameras und Teleskope wird automatisch anhand der
+gemeinsamen Sterne angeglichen. Gibt es davon zu wenige, werden Sie gewarnt. Wenn die
+Hintergrundkalibrierung aktiviert ist, verwendet sie immer die Methode "Offset", da die
+anderen Methoden die Angleichung der Helligkeit wieder aufheben würden.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Farben</b><br> Verschiedene Kameras
+zeichnen Farben nicht genau gleich auf. Ihre Farben stimmen daher möglicherweise nicht
+völlig überein, besonders in Nebeln. Am besten kalibrieren Sie die Farben des fertigen
+Stacks auf der Registerkarte <A href="userguide.htm#PhotometricColour">Photometrische
+Farbe</A>.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Weitere Einstellungen</b><br> Der
+Mosaik-Modus und die <A href="#channelcombination">Kanalkombination</A> können verwendet
+werden, auch wenn die Lightframes eines Filters von verschiedenen Kameras oder Teleskopen
+stammen. Statt Bayer Drizzle wird die bilineare Interpolation verwendet. Der Entropy
+Weighted Average und das Kometen-Stacking können nicht verwendet werden.</font></p>
+<p align="justify"><font face="Arial" size="2">Das vor dem Stacken angezeigte Fenster nennt
+für jede Kamera und jedes Teleskop die Bildgröße, den Abbildungsmaßstab, die Anzahl der
+Lightframes und die Gesamtbelichtungszeit.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify" style="MARGIN-BOTTOM: 0px; MARGIN-TOP: 0px"><span lang="EN-US"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Kometen Stacking</font></b><br>

@@ -21,6 +21,7 @@
 <A href="#stackingmethods">スタッキング手法</A><br>
 <A href="#Drizzle">Drizzle</A><br>
 <A href="#channelcombination">チャンネル合成</A><br>
+<A href="#mixedstacks">異なるカメラや望遠鏡の画像</A><br>
 <A href="#cometstacking">彗星スタッキング</A><br>
 <A href="#rawdecod">RAW画像の現像プロセス</A></span></b></p>
 </blockquote>
@@ -432,6 +433,26 @@ size="2">彗星スタッキングをチャンネル合成と一緒に使用す�
 合成輝度が作成される場合は、スタッキング前に表示される画面でそのことが示されます。輝度フレームがあるはずの場合は、設定の輝度フィルター名がファイル内の名前と同じであることを確認してください。輝度を使用しない場合は、「輝度フレームを使用する」のチェックを外してください。</font></p>
 <p align="justify"><font face="Arial" size="2"><b>作成されるファイル</b><br>
 各フィルターのスタックは、ファイル名にフィルター名を付加して、結果と同じフォルダに保存されます。たとえば、結果がM31.tifの場合、HaフィルターのスタックはM31_Ha.tifになります。合成輝度も同様にM31_SyntheticL.tifとして保存されます。これらのファイルを使用して、別のアプリケーションでスタックを合成できます。</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>異なるカメラや望遠鏡の画像</font></b><br>
+<font face="Arial" size="2">異なるカメラや望遠鏡で撮影したライトフレームを一緒にスタックできます。これを混合スタックと呼びます。ライトフレームは、星の照合ではなく<A href="#Registering">プレートソルブ</A>によって位置合わせされ、光学系の歪みが補正され、すべて基準フレームの画像スケールにリサンプリングされます。<br>
+使用するには、スタッキング設定の「ライト」タブで"Stack images from different cameras or telescopes"（異なるカメラや望遠鏡の画像をスタックする）をオンにします。既定ではオフです。オンにすると、プレートソルブも有効になります。</font></p>
+<p align="justify"><font face="Arial" size="2"><b>必要なもの</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">カメラと望遠鏡の組み合わせごとに、画像とそのキャリブレーションフレームを専用の<A href="#FileGroups">ファイルグループ</A>に入れてください。メイングループにチェックされた画像を残さないでください。</font></li>
+  <li><font face="Arial" size="2">すべてのライトフレームがプレートソルブで解決されている必要があります。6.3.3より前のバージョンで登録したライトフレームは、もう一度登録する必要があります。RAW/FITS設定のホワイトバランス、明るさ、カラースケールを変更した場合も、すべてのライトフレームをもう一度登録する必要があります。</font></li>
+  <li><font face="Arial" size="2">モノクロとカラーのライトフレームを一緒にスタックできます。モノクロのフレームは輝度として使用されるため、色を薄めることなくノイズを減らし、細部を加えます。フィルターなし、または輝度フィルターで撮影したものでなければなりません。</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>基準フレーム</b><br>
+基準フレームを選択しない場合は、画像スケールが最も細かいカメラと望遠鏡の最良のライトフレームが使用されます。よりスケールの粗いフレームを選択すると、他のライトフレームの細部が失われます。画像スケールは画像リストの「スケール」列に表示されます。スタックするライトフレームの割合は、カメラと望遠鏡の組み合わせごとに適用されます。</font></p>
+<p align="justify"><font face="Arial" size="2"><b>明るさと背景</b><br>
+各カメラと望遠鏡の画像の明るさは、共通して写っている星を使用して自動的に揃えられます。共通の星が少なすぎる場合は警告が表示されます。背景キャリブレーションが有効な場合は、常に「オフセット」方式が使用されます。他の方式では、揃えた明るさが元に戻ってしまうためです。</font></p>
+<p align="justify"><font face="Arial" size="2"><b>色</b><br>
+カメラによって色の記録のされ方は少しずつ異なるため、特に星雲では色が完全には一致しないことがあります。色のキャリブレーションは、完成したスタックに対して<A href="userguide.htm#PhotometricColour">「測光カラー」</A>タブで行うことをお勧めします。</font></p>
+<p align="justify"><font face="Arial" size="2"><b>その他の設定</b><br>
+モザイクモードと<A href="#channelcombination">チャンネル合成</A>を使用できます。1つのフィルターのライトフレームが異なるカメラや望遠鏡のものであってもかまいません。Bayer Drizzleの代わりにバイリニア補間が使用されます。エントロピー加重平均と彗星スタッキングは使用できません。</font></p>
+<p align="justify"><font face="Arial" size="2">スタッキング前に表示される画面に、カメラと望遠鏡の組み合わせごとの画像サイズ、画像スケール、ライトフレームの数、総露出時間が表示されます。</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>コメットスタッキング（Comet Stacking）</font></b><br>

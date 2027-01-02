@@ -32,6 +32,7 @@
 <A href="#stackingmethods">Métodos de Integração</A><br>
 <A href="#Drizzle">Método de Drizzle</A><br>
 <A href="#channelcombination">Combinação de canais</A><br>
+<A href="#mixedstacks">Imagens de câmeras e telescópios diferentes</A><br>
 <A href="#cometstacking">Integração de Cometas</A><br>
 <A href="#rawdecod">Processo de desenvolvimento de imagens RAW</A></span></b></p>
 </blockquote>
@@ -653,6 +654,55 @@ acrescentado ao nome do arquivo. Por exemplo, se o resultado for M31.tif, a inte
 do filtro Ha é M31_Ha.tif. Uma luminância sintética é salva da mesma forma, como 
 M31_SyntheticL.tif. Você pode usar esses arquivos para combinar as integrações em outro 
 programa.</font></p>
+  <hr size="2" width="100%" noshade color="blue" align="center">
+<p align="justify"><b><font face="Arial" size="4" color="#ff0000">
+<a name="mixedstacks"></a>Imagens de câmeras e telescópios diferentes</font></b><br>
+<font face="Arial" size="2">Fotografias obtidas com câmeras e/ou telescópios diferentes
+podem ser integradas em conjunto. Isso é chamado de integração mista. As fotografias são
+alinhadas por <A href="#Registering">resolução astrométrica (plate-solving)</A>, e não pela
+comparação das estrelas, a distorção da óptica é corrigida e todas são reamostradas para a
+escala da fotografia de referência.<br>
+Para usar este recurso, ative "Stack images from different cameras or telescopes" (Integrar
+imagens de câmeras ou telescópios diferentes) na aba Light das configurações de integração.
+Por padrão, ele está desativado. A resolução astrométrica é ativada junto com
+ele.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>O que é necessário</b></font></p>
+<ul>
+  <li><font face="Arial" size="2">Coloque as imagens de cada câmera e telescópio, com suas
+imagens de calibração, em um <A href="#FileGroups">grupo de arquivos</A> próprio. Não deixe
+nenhuma imagem marcada no Grupo Principal.</font></li>
+  <li><font face="Arial" size="2">Todas as fotografias devem ter sido resolvidas
+astrometricamente. As que foram registradas por uma versão anterior à 6.3.3 devem ser
+registradas novamente. O mesmo vale para todas elas se você alterar o balanço de branco, o
+brilho ou as escalas de cor nas configurações RAW/FITS.</font></li>
+  <li><font face="Arial" size="2">Fotografias monocromáticas e coloridas podem ser integradas
+em conjunto. As monocromáticas são usadas como luminância, portanto reduzem o ruído e
+acrescentam detalhes sem diluir as cores. Elas devem ter sido obtidas sem filtro ou com um
+filtro de luminância.</font></li>
+</ul>
+<p align="justify"><font face="Arial" size="2"><b>Fotografia de referência</b><br> Se você
+não escolher uma fotografia de referência, é usada a melhor fotografia da câmera e do
+telescópio com a escala mais fina. Se escolher uma com escala mais grosseira, detalhes das
+outras fotografias são perdidos. A coluna Escala da lista de imagens mostra as escalas. A
+porcentagem de fotografias a integrar se aplica separadamente a cada câmera e
+telescópio.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Brilho e fundo do céu</b><br> O brilho das
+imagens de cada câmera e telescópio é igualado automaticamente, usando as estrelas que elas
+têm em comum. Um aviso é exibido se houver poucas. Se a calibração do fundo estiver ativada,
+ela sempre usa o método "Desvio" (Offset), pois os outros métodos desfariam o ajuste do
+brilho.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Cores</b><br> Câmeras diferentes não
+registram as cores exatamente da mesma forma, portanto suas cores podem não coincidir
+perfeitamente, sobretudo em nebulosas. O melhor é calibrar as cores da integração concluída,
+na aba <A href="userguide.htm#PhotometricColour">Cor fotométrica</A>.</font></p>
+<p align="justify"><font face="Arial" size="2"><b>Outras configurações</b><br> O modo
+Mosaico e a <A href="#channelcombination">Combinação de canais</A> podem ser usados, mesmo
+que as fotografias de um filtro sejam de câmeras ou telescópios diferentes. A interpolação
+bilinear é usada no lugar do Bayer Drizzle. A média ponderada pela entropia (Entropy
+Weighted Average) e a integração de cometas não podem ser usadas.</font></p>
+<p align="justify"><font face="Arial" size="2">A tela exibida antes da integração mostra,
+para cada câmera e telescópio, o tamanho e a escala das imagens, o número de fotografias e a
+exposição total.</font></p>
   <hr size="2" width="100%" noshade color="blue" align="center">
 <p align="justify"><b><font face="Arial" size="4" color="#ff0000">
 <a name="cometstacking"></a>Integração de Cometas</font></b><br>

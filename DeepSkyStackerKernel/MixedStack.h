@@ -34,6 +34,7 @@
 **
 **
 ****************************************************************************/
+#include <functional>
 #include <QStringList>
 #include "wcsinfo.h"
 
@@ -80,6 +81,20 @@ namespace DSS
 	// channel combination doesn't use them.
 	//
 	MixedStackCheck checkMixedStack(const CAllStackingTasks& tasks);
+
+	struct MixedStackDescription
+	{
+		QStringList lines{};		// What is stacked, one line for each setup.  Empty if it isn't a mixed stack
+		QStringList notes{};		// Settings that are replaced by others, and what to expect
+		QStringList warnings{};
+	};
+	//
+	// What the user is told before a mixed stack is started.  This may be before the lights have been
+	// registered, so some of the scales may not be known yet.
+	// The reference frame is the one that the user has chosen, and is empty if there is none.
+	//
+	MixedStackDescription describeMixedStack(const CAllStackingTasks& tasks, const QString& referenceFrame,
+		const std::function<QString(std::uint32_t)>& groupName);
 
 	// Whether two image scales are the same, given the accuracy of a plate solution
 	bool isSameScale(double first, double second);
