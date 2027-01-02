@@ -167,6 +167,7 @@
     <ClCompile Include="OpenMpTest.cpp" />
     <ClCompile Include="PixelIteratorTest.cpp" />
     <ClCompile Include="ProgressTest.cpp" />
+    <ClCompile Include="PictureInfoTest.cpp" />
     <ClCompile Include="QtTests.cpp" />
     <ClCompile Include="RegisterTest.cpp" />
     <ClCompile Include="SkyBackGroupTest.cpp" />

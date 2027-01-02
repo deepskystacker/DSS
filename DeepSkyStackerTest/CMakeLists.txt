@@ -36,6 +36,7 @@ set(Source_Files
     "MosaicSkyTest.cpp"
     "MtfStretchTest.cpp"
     "OpenMpTest.cpp"
+    "PictureInfoTest.cpp"
     "PixelIteratorTest.cpp"
     "ProgressTest.cpp"
     "QtTests.cpp"

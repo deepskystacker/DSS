@@ -854,6 +854,11 @@ bool GetPictureInfo(const fs::path& path, BitmapInfo& bitmapInfo)
 {
 	ZFUNCTRACE_RUNTIME();
 
+	// An image that is only in memory has no file, for example when registering the channels
+	// to align them, or for a star mask.  Qt would complain about opening a file without a name.
+	if (path.empty())
+		return false;
+
 	//const QString name = QString::fromStdU16String(path.generic_u16string());
 
 	ZTRACE_RUNTIME("Getting image information for %s", path.generic_u8string().c_str());
@@ -920,10 +925,10 @@ bool GetPictureInfo(const fs::path& path, BitmapInfo& bitmapInfo)
 			if (file.isOpen())
 			{
 				//
-				// Read the first 128K of the file into a buffer
+				// Read the first 128K of the file into a buffer, or all of it if it is smaller
 				//
 				const QByteArray data{ file.peek(131072LL) };
-				const std::string dataString{ data.constData(), 131072ULL };
+				const std::string dataString{ data.toStdString() };
 				std::istringstream f (dataString);
 				if (isJpeg)
 				{

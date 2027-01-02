@@ -123,6 +123,9 @@
     <ClCompile Include="WcsInfoTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PictureInfoTest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="QtTests.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
