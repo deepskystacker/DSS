@@ -118,8 +118,9 @@
         <source>Image %1 registered: %n star(s) detected - FWHM = %L2 - Quality = %L3
 </source>
         <comment>IDS_LOG_REGISTERRESULTS</comment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>画像 %1 の星検出が完了しました：%n 個の星を検出 - FWHM = %L2 - 品質 = %L3
+</numerusform>
         </translation>
     </message>
     <message>

@@ -30,7 +30,7 @@
     <message numerus="yes">
         <location filename="../progressdlg.cpp" line="185"/>
         <source>%n Processor(s) Used</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Processor used</numerusform>
             <numerusform>%n Processors used</numerusform>
         </translation>
@@ -68,8 +68,8 @@ This operation cannot be reversed or cancelled.</numerusform>
         <location filename="../StarMaskDlg.cpp" line="172"/>
         <source>%n pixel(s)</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n pixel</numerusform>
+            <numerusform>%n pixels</numerusform>
         </translation>
     </message>
 </context>

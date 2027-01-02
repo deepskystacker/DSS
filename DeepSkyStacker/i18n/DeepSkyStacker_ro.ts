@@ -707,7 +707,7 @@ Cometa și stelele vor fi clare. Procesarea durează dublu.</translation>
         <comment>IDC_DROPFILESTEXT</comment>
         <translation>
             <numerusform>Adaugă un fișier ca</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Adaugă %n fișiere ca</numerusform>
             <numerusform>Adaugă %n fișiere ca</numerusform>
         </translation>
     </message>
@@ -3219,7 +3219,8 @@ This operation cannot be reversed or cancelled.</source>
         <translation>
             <numerusform>Sunteți sigur că doriți să ștergeți permanent fișierul?
 Această operație este ireversibilă și nu poate fi întreruptă.</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Sunteți sigur că doriți să ștergeți permanent %n fișiere?
+Această operație este ireversibilă și nu poate fi întreruptă.</numerusform>
             <numerusform>Sunteți sigur că doriți să ștergeți permanent %n fișiere?
 Această operație este ireversibilă și nu poate fi întreruptă.</numerusform>
         </translation>

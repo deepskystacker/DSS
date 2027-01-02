@@ -100,9 +100,11 @@
         <source>Image %1 registered: %n star(s) detected - FWHM = %L2 - Quality = %L3
 </source>
         <comment>IDS_LOG_REGISTERRESULTS</comment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Image %1 registered: %n star detected - FWHM = %L2 - Quality = %L3
+</numerusform>
+            <numerusform>Image %1 registered: %n stars detected - FWHM = %L2 - Quality = %L3
+</numerusform>
         </translation>
     </message>
     <message>
